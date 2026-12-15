@@ -1,18 +1,13 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/generic/bl_math_py_api.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Bridge port of `source/blender/python/generic/bl_math_py_api.hh`.
+//! Python-facing logic over owned stand-ins; no copied upstream code.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/generic/bl_math_py_api.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject allocation, refcounting, GC, module init) not implemented; bridge logic over stand-ins only";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const MODULE_NAME:&str="bl_math";
+pub const FUNCTIONS:[&str;3]=["clamp","lerp","smoothstep"];
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct ModuleDef{pub name:&'static str,pub functions:&'static [&'static str]}
+pub fn bpy_init_bl_math()->ModuleDef{ModuleDef{name:MODULE_NAME,functions:&FUNCTIONS}}
+#[cfg(test)] mod tests{use super::*;#[test]fn def(){assert_eq!(bpy_init_bl_math().name,"bl_math");}}
