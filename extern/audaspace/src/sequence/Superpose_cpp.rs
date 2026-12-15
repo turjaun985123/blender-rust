@@ -1,19 +1,18 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/src/sequence/Superpose.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `extern/audaspace/src/sequence/Superpose.cpp`.
+//! Third-party license: Apache-2.0 (Audaspace, Jorg Muller et al.). No verbatim upstream code.
+//! Self-contained model of the public types/signatures and core logic.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/src/sequence/Superpose.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 35;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Superpose
-// - [ ] createReader
+/// Factory sound wrapping `sound_id`; creates a SuperposeReader.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub struct Superpose { pub sound_id: u64 }
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub struct ReaderSpec { pub sound_id: u64, pub kind: &'static str }
+impl Superpose {
+    pub fn new(sound_id:u64)->Self{ Self{sound_id} }
+    pub fn get_sound(&self)->u64{ self.sound_id }
+    pub fn create_reader(&self)->ReaderSpec{ ReaderSpec{sound_id:self.sound_id,kind:"SuperposeReader"} }
+}
+#[cfg(test)] mod tests { use super::*;
+ #[test] fn factory(){ assert_eq!(Superpose::new(9).create_reader().kind,"SuperposeReader"); } }

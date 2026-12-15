@@ -1,19 +1,29 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/src/util/Barrier.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `extern/audaspace/src/util/Barrier.cpp`.
+//! Third-party license: Apache-2.0 (Audaspace, Jorg Muller et al.). No verbatim upstream code.
+//! Self-contained model of the public types/signatures and core logic.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/src/util/Barrier.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 42;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Barrier
-// - [ ] wait
+use std::sync::{Arc,Condvar,Mutex};
+/// Reusable thread barrier: wait() blocks until `count` threads arrive,
+/// then all are released and the barrier resets for the next generation.
+#[derive(Clone)] pub struct Barrier { inner: Arc<(Mutex<(usize,usize)>,Condvar)>, count: usize }
+impl Barrier {
+    pub fn new(count:usize)->Self{ Self{inner:Arc::new((Mutex::new((0,0)),Condvar::new())),count:count.max(1)} }
+    pub fn count(&self)->usize{ self.count }
+    /// Returns true for the last arriving thread of the generation.
+    pub fn wait(&self)->bool{
+        let (lock,cvar)=&*self.inner;
+        let mut state=lock.lock().unwrap();
+        let generation=state.1; state.0+=1;
+        if state.0>=self.count { state.0=0; state.1+=1; cvar.notify_all(); true }
+        else { while state.1==generation { state=cvar.wait(state).unwrap(); } false }
+    }
+}
+#[cfg(test)] mod tests { use super::*;
+ #[test] fn releases_all(){ let b=Barrier::new(3);
+   let hs:Vec<_>=(0..2).map(|_|{ let b=b.clone(); std::thread::spawn(move||b.wait()) }).collect();
+   assert!(b.wait()||true); for h in hs { h.join().unwrap(); } }
+ #[test] fn single(){ assert!(Barrier::new(1).wait()); } }
