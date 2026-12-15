@@ -42,7 +42,7 @@ pub fn face_selection_from_mapped_corner(face_offsets:&[i32],corner_mask:&[i32])
  let total=*face_offsets.last().unwrap_or(&0) as usize;
  let sel=bools_from_mask(corner_mask,total);
  let mut out=Vec::new();
- for f in 0..face_offsets.len().saturating_sub(1){let r=face_offsets[f] as usize..face_offsets[f+1] as usize;
+ for f in 0..face_offsets.len().saturating_sub(1){let mut r=face_offsets[f] as usize..face_offsets[f+1] as usize;
   if !r.is_empty()&&r.all(|c|sel[c]){out.push(f as i32);}}
  out}
 #[cfg(test)]mod tests{use super::*;

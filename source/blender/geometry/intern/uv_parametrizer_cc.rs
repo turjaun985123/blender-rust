@@ -357,7 +357,7 @@ fn boundary_loops(handle:&ParamHandle,chart:&PChart)->Vec<Vec<usize>>{
    if visited.contains(&cur){break;}
    visited.insert(cur);loop_edges.push(cur);
    let head=handle.edges[handle.edges[cur].next].vert;
-   match next_by_vert.get(&head){Some(&next)=>cur=next,None=>break;}
+   match next_by_vert.get(&head){Some(&next)=>cur=next,None=>{break;}}
    if cur==start{break;}}
   if loop_edges.len()>=3{loops.push(loop_edges);}}
  loops}

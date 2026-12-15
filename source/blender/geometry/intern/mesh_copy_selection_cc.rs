@@ -44,7 +44,7 @@ pub fn normalize(a:[f32;3])->[f32;3]{let l=length(a);if l>1e-12{scale(a,1.0/l)}e
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub enum AttrDomain{Point,Edge,Face,Corner}
 fn selected_faces(m:&Mesh,sel:&[bool],domain:AttrDomain)->Vec<bool>{
- (0..m.faces_num()).map(|f|{let r=m.face_range(f);match domain{
+ (0..m.faces_num()).map(|f|{let mut r=m.face_range(f);match domain{
   AttrDomain::Face=>sel.get(f).copied().unwrap_or(false),
   AttrDomain::Corner=>!r.is_empty()&&r.clone().all(|c|sel.get(c).copied().unwrap_or(false)),
   AttrDomain::Point=>!r.is_empty()&&r.clone().all(|c|sel.get(m.corner_verts[c] as usize).copied().unwrap_or(false)),

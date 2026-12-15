@@ -23,13 +23,13 @@ impl<T:Clone> SparseGrid<T>{
  pub fn is_active(&self,c:Int3)->bool{self.voxels.contains_key(&c)}}
 pub mod kernel{
  pub fn nearest_weight(x:f32)->f32{if(-0.5..0.5).contains(&x){1.0}else{0.0}}
- pub fn linear_weight(x:f32)->f32{if x<-1.0||x>=1.0{0.0}else if x<0.0{x+1.0}else{1.0-x}}
+ pub fn linear_weight(x:f32)->f32{if x < -1.0||x>=1.0{0.0}else if x<0.0{x+1.0}else{1.0-x}}
  pub fn quadratic_weight(x:f32)->f32{
-  if x<-1.5||x>=1.5{0.0}else if x<-0.5{(0.5*x+1.5)*x+1.125}
+  if x < -1.5||x>=1.5{0.0}else if x < -0.5{(0.5*x+1.5)*x+1.125}
   else if x<0.5{-x*x+0.75}else{(0.5*x-1.5)*x+1.125}}
  pub fn cubic_weight(x:f32)->f32{
-  if x<-2.0||x>=2.0{0.0}
-  else if x<-1.0{((x/6.0+1.0)*x+2.0)*x+4.0/3.0}
+  if x < -2.0||x>=2.0{0.0}
+  else if x < -1.0{((x/6.0+1.0)*x+2.0)*x+4.0/3.0}
   else if x<0.0{(-x*0.5-1.0)*x*x+2.0/3.0}
   else if x<1.0{(x*0.5-1.0)*x*x+2.0/3.0}
   else{((-x/6.0+1.0)*x-2.0)*x+4.0/3.0}}

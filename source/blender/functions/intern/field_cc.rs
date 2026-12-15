@@ -254,23 +254,25 @@ impl PartialEq for GField {
 /// hashed structure; here the standard hasher over the same structure).
 #[derive(Default)]
 pub struct FieldHashDeep {
-    cache: HashMap<usize, u64>,
+    // Keyed by node identity plus output index, matching upstream's
+    // GFieldRef cache key (which includes output_i for operations).
+    cache: HashMap<(usize, usize), u64>,
 }
 impl FieldHashDeep {
     pub fn ensure(&mut self, field: &GField) -> u64 {
         let field = field.deref_field_ref();
-        let key = match &field.node {
+        let node_ptr = match &field.node {
             FieldNode::Operation(op) => Rc::as_ptr(op) as *const () as usize,
             FieldNode::Input(input) => Rc::as_ptr(input) as *const () as usize,
             _ => 0,
         };
-        if key != 0 {
+        let key = (node_ptr, field.output_index);
+        if node_ptr != 0 {
             if let Some(hash) = self.cache.get(&key) {
-                // Output index distinguishes multi-output operations.
-                let mut h = DefaultHasher::new();
-                hash.hash(&mut h);
-                field.output_index.hash(&mut h);
-                return h.finish();
+                // Upstream returns the cached hash as-is; output_index is
+                // already folded into it when first computed below, so
+                // re-hashing it here made repeat lookups differ.
+                return *hash;
             }
         }
         let mut h = DefaultHasher::new();
@@ -288,7 +290,7 @@ impl FieldHashDeep {
             FieldNode::Ref(_) => unreachable!(),
         }
         let hash = h.finish();
-        if key != 0 { self.cache.insert(key, hash); }
+        if node_ptr != 0 { self.cache.insert(key, hash); }
         hash
     }
     pub fn lookup(&mut self, field: &GField) -> u64 { self.ensure(field) }

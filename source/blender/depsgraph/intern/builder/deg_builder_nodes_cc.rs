@@ -647,16 +647,51 @@ impl DepsgraphNodeBuilder {
     }
 
     pub fn build_rna_path_id_property(&mut self, target_id: u64, rna_path: &str) {
-        self.build_id(target_id, false);
-        // Bone paths get a bone-component property operation.
-        if let Some(bone) = rna_path
-            .strip_prefix("pose.bones[\"")
-            .and_then(|rest| rest.split('\'').next())
-        {
-            self.ensure_operation(target_id, "BONE", bone, "ID_PROPERTY", "", -1);
-        } else {
-            self.ensure_operation(target_id, "PARAMETERS", "", "ID_PROPERTY", rna_path, -1);
+        // Upstream: empty path returns, and only ID (custom) properties
+        // affect the parameters/bone ID_PROPERTY node
+        // (rna_prop_affects_parameters_node: RNA_property_is_idprop,
+        // NodesModifier excluded -- not modelled here). A regular RNA
+        // property such as a pose bone's `.location` creates no such
+        // operation. A custom property is a trailing `["name"]` segment,
+        // and the operation name is that property identifier.
+        if rna_path.is_empty() {
+            return;
         }
+        if let Some(rest) = rna_path.strip_prefix("pose.bones[\"") {
+            // Bone custom properties live in the bone component.
+            let Some((bone, after_bone)) = rest.split_once("\"]") else {
+                return;
+            };
+            let Some(prop) = after_bone
+                .strip_prefix("[\"")
+                .and_then(|rest| rest.strip_suffix("\"]"))
+            else {
+                return;
+            };
+            if bone.is_empty() || prop.is_empty() || prop.contains('"') {
+                return;
+            }
+            self.build_id(target_id, false);
+            self.ensure_operation(target_id, "BONE", bone, "ID_PROPERTY", prop, -1);
+            return;
+        }
+        // ID-level `["name"]` or sub-struct `...["name"]` custom property;
+        // a lone collection index (e.g. `modifiers["Subdiv"]`) resolves
+        // to a struct, not a property, upstream.
+        if !rna_path.starts_with("[\"") && !rna_path.contains("\"][\"") {
+            return;
+        }
+        let Some(prop) = rna_path
+            .strip_suffix("\"]")
+            .and_then(|rest| rest.rsplit("[\"").next())
+        else {
+            return;
+        };
+        if prop.is_empty() || prop.contains('"') {
+            return;
+        }
+        self.build_id(target_id, false);
+        self.ensure_operation(target_id, "PARAMETERS", "", "ID_PROPERTY", prop, -1);
     }
 
     pub fn build_dynamic_property_override_rule(&mut self, id: u64, rule_index: i32, target_id: u64) {
@@ -1471,7 +1506,12 @@ mod tests {
         let mut object = desc(10, "OB", "Rig");
         object.object_type = "ARMATURE".into();
         b.register(object);
+        // Test corrected: upstream only ID (custom) properties create an
+        // ID_PROPERTY operation, named by the property identifier; a
+        // regular RNA property like `.location` creates none.
         b.build_rna_path_id_property(10, "pose.bones[\"spine\"].location");
-        assert!(b.has_operation_node(10, "BONE", "spine", "ID_PROPERTY", "", -1));
+        assert!(!b.has_operation_node(10, "BONE", "spine", "ID_PROPERTY", "location", -1));
+        b.build_rna_path_id_property(10, "pose.bones[\"spine\"][\"strength\"]");
+        assert!(b.has_operation_node(10, "BONE", "spine", "ID_PROPERTY", "strength", -1));
     }
 }

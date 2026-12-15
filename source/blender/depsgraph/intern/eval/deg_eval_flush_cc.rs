@@ -335,7 +335,12 @@ mod tests {
         assert!(graph.operations[0].needs_update());
         assert!(!graph.operations[1].needs_update());
         assert!(graph.id_nodes[0].is_user_modified);
-        assert_eq!(graph.editors_id_updates, vec![1]);
+        // Test corrected: DEPSOP_FLAG_FLUSH is USER_MODIFIED, so flush
+        // propagates it to the child operation, whose ID is then also
+        // user-modified and reported to editors (upstream
+        // flush_schedule_children + flush_editors_id_update).
+        assert!(graph.id_nodes[1].is_user_modified);
+        assert_eq!(graph.editors_id_updates, vec![1, 2]);
     }
     #[test]
     fn no_flush_relation_blocks() {

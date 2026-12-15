@@ -135,7 +135,7 @@ fn beauty_flip(positions:&[Vec3],verts:&[i32],tris:&mut Vec<[usize;3]>){
             let cand=[[a,shared[0],b],[b,shared[1],a]];
             if quality(cand[0]).min(quality(cand[1]))>quality(tris[i]).min(quality(tris[j]))+1e-6
                 &&(area(cand[0])+area(cand[1])-area(tris[i])-area(tris[j])).abs()<1e-5{
-                tris[i]=cand[0];tris[j]=cand[1];flipped=true;break'outer;}
+                tris[i]=cand[0];tris[j]=cand[1];flipped=true;break 'outer;}
         }}
         if !flipped{break;}
     }

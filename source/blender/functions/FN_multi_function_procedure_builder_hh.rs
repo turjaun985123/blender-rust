@@ -350,9 +350,14 @@ mod tests {
         let mut builder = ProcedureBuilder::new(proc.clone());
         let loop_ = builder.add_loop();
         builder.add_loop_break(&loop_);
+        // Upstream add_loop_break clears the builder's cursors.
+        assert!(builder.cursors().is_empty());
         let mut after = ProcedureBuilder::with_cursor(proc.clone(), InstructionCursor::Entry);
         after.set_cursor_after_loop(&loop_);
-        after.add_return();
         assert_eq!(after.cursors(), &[InstructionCursor::Dummy(loop_.end)]);
+        after.add_return();
+        // Upstream add_return also clears cursors (cursors_ = {}), so the
+        // Dummy(end) cursor must be checked before adding the return.
+        assert!(after.cursors().is_empty());
     }
 }

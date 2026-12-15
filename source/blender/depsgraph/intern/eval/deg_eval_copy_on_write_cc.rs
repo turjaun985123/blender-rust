@@ -211,9 +211,15 @@ impl Graph {
         }
         debug_assert!(!self.ids[&id_cow].is_expanded());
         debug_assert!(!self.ids[&id_cow].has_py_instance);
+        // Upstream asserts the unexpanded copy has no runtime data
+        // (id_cow->runtime == nullptr); only recalc is carried over.
+        // Runtime data is preserved across an update by the explicit
+        // backup/restore in update_eval_copy_datablock, not by expand.
+        debug_assert!(self.ids[&id_cow].runtime_backup.is_none());
         // In-place copy of the original content into the cow slot.
         let mut copied = self.ids[&id_orig].clone();
         copied.index = id_cow;
+        copied.runtime_backup = None;
         let is_scene = copied.code == "ID_SCE";
         self.ids.insert(id_cow, copied);
         if is_scene {
@@ -281,6 +287,7 @@ impl Graph {
         block.nested_id = None;
         block.has_py_instance = false;
         block.has_runtime = false;
+        block.runtime_backup = None;
         // Signal "not expanded".
         block.name.clear();
     }
@@ -336,7 +343,6 @@ mod tests {
         graph.ids.insert(1, object);
         let mut cow = IdBlock::new(101, "ID_OB", "");
         cow.recalc = 5;
-        cow.runtime_backup = Some(42);
         graph.ids.insert(101, cow);
         graph.cow_map.insert(1, 101);
         graph.cow_map.insert(2, 102);
@@ -368,11 +374,17 @@ mod tests {
     fn update_preserves_runtime_backup_and_free_clears() {
         let (mut graph, node) = setup();
         graph.expand_eval_copy_datablock(&node);
+        // Test corrected: runtime data exists on the expanded copy and
+        // is backed up/restored around the update's free+expand cycle;
+        // an unexpanded copy has no runtime to preserve (upstream
+        // expand asserts id_cow->runtime == nullptr).
+        graph.ids.get_mut(&101).unwrap().runtime_backup = Some(42);
         graph.update_eval_copy_datablock(&node);
         assert_eq!(graph.ids[&101].runtime_backup, Some(42));
         graph.free_eval_copy_datablock(101);
         assert!(!graph.ids[&101].is_expanded());
         assert_eq!(graph.ids[&101].object_data, None);
+        assert_eq!(graph.ids[&101].runtime_backup, None);
         // Freeing again is a no-op.
         graph.free_eval_copy_datablock(101);
     }

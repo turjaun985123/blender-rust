@@ -81,10 +81,12 @@ mod tests {
     #[test]
     fn counts_and_lookups() {
         assert_eq!(SOURCES.len(), 17);
-        assert_eq!(HEADERS.len(), 20);
+        // Upstream SRC lists 21 FN_*.hh headers (FN_field.hh through
+        // FN_user_data.hh); the earlier 20/37 counts miscounted them.
+        assert_eq!(HEADERS.len(), 21);
         assert_eq!(LIBRARIES.len(), 6);
         assert_eq!(TEST_SOURCES.len(), 5);
-        assert_eq!(all_library_files().count(), 37);
+        assert_eq!(all_library_files().count(), 38);
         assert!(is_source("intern/field.cc"));
         assert!(is_header("FN_field.hh"));
         assert!(!is_source("FN_field.hh"));

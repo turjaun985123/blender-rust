@@ -157,12 +157,14 @@ pub struct GraphExecutor {
     side_effect_nodes: Vec<usize>,
     values: RefCell<HashMap<usize, i32>>,
     finished_outputs: RefCell<HashMap<usize, Vec<bool>>>,
+    executing: RefCell<Vec<usize>>,
 }
 impl GraphExecutor {
     pub fn new(graph: Graph, side_effect_nodes: Vec<usize>) -> Self {
         Self { graph, side_effect_nodes,
             values: RefCell::new(HashMap::new()),
-            finished_outputs: RefCell::new(HashMap::new()) }
+            finished_outputs: RefCell::new(HashMap::new()),
+            executing: RefCell::new(Vec::new()) }
     }
     pub fn execute(&self, graph_inputs: Vec<i32>) -> Vec<Option<i32>> {
         for (index, &socket) in self.graph.graph_inputs.iter().enumerate() {
@@ -187,14 +189,41 @@ impl GraphExecutor {
         self.values.borrow().get(&origin).copied()
             .or(self.graph.sockets[input_socket].default_value)
     }
+    fn input_values(&self, node: usize) -> Vec<Option<i32>> {
+        self.graph.nodes[node].inputs.iter()
+            .map(|&socket| match self.graph.sockets[socket].origin {
+                Some(origin) => self.values.borrow().get(&origin).copied(),
+                None => self.graph.sockets[socket].default_value,
+            }).collect()
+    }
     fn execute_node(&self, node: usize) {
+        // Re-entering a node that is already executing means its value is
+        // not ready yet (cyclic demand); upstream defers such execution
+        // instead of recursing.
+        if self.executing.borrow().contains(&node) { return; }
+        self.executing.borrow_mut().push(node);
+        self.execute_node_inner(node);
+        self.executing.borrow_mut().retain(|&n| n != node);
+    }
+    fn execute_node_inner(&self, node: usize) {
         let Some(function) = self.graph.nodes[node].function.clone() else { return };
         for _ in 0..32 {
-            let input_values: Vec<Option<i32>> = self.graph.nodes[node].inputs.iter()
-                .map(|&socket| match self.graph.sockets[socket].origin {
-                    Some(origin) => self.values.borrow().get(&origin).copied(),
-                    None => self.graph.sockets[socket].default_value,
-                }).collect();
+            let mut input_values = self.input_values(node);
+            if !function.allow_missing_requested_inputs {
+                // Upstream requests every `Used` input before executing and
+                // does not run the node until they are ready; `Maybe`
+                // inputs are only computed when requested during execution.
+                for (index, (_, usage)) in function.inputs.iter().enumerate() {
+                    if *usage == ValueUsage::Used && input_values[index].is_none() {
+                        self.pull(self.graph.nodes[node].inputs[index]);
+                    }
+                }
+                input_values = self.input_values(node);
+                if function.inputs.iter().enumerate().any(|(index, (_, usage))|
+                    *usage == ValueUsage::Used && input_values[index].is_none()) {
+                    return;
+                }
+            }
             let already_set = self.finished_outputs.borrow()
                 .get(&node).cloned()
                 .unwrap_or_else(|| vec![false; function.outputs.len()]);
@@ -217,6 +246,21 @@ impl GraphExecutor {
             }
             self.finished_outputs.borrow_mut()
                 .insert(node, params.set_outputs.clone());
+            if !params.requested_missing.is_empty() {
+                // Inputs requested via try_get_input_or_request are computed
+                // now and the node executes again with them available
+                // (upstream lazy functions are state machines that may run
+                // more than once), even if it has no outputs left to set.
+                for &index in &params.requested_missing {
+                    self.pull(self.graph.nodes[node].inputs[index]);
+                }
+                let now_available = self.input_values(node);
+                if params.requested_missing.iter()
+                    .any(|&index| now_available[index].is_some()) {
+                    continue;
+                }
+                return;
+            }
             if params.set_outputs.iter().all(|set| *set) {
                 return;
             }

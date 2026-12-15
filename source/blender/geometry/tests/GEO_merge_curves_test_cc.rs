@@ -44,7 +44,7 @@ pub fn curves_merge_endpoints(src:&CurvesGeometry,connect_to_curve:&[i32],flip_d
   if claimed[start]||visited[start]{continue;}
   let mut chain=Vec::new();let mut cur=start;
   loop{visited[cur]=true;chain.push(cur);
-   match successor[cur]{Some(next)if!visited[next]=>cur=next,_=>break;}}
+   match successor[cur]{Some(next)if!visited[next]=>cur=next,_=>{break;}}}
   let cyclic=if chain.len()==1{src.cyclic[start]||self_connected[start]}else{false};
   chains.push((chain,cyclic));}
  // Remaining curves form closed loops.
@@ -52,7 +52,7 @@ pub fn curves_merge_endpoints(src:&CurvesGeometry,connect_to_curve:&[i32],flip_d
   if visited[start]{continue;}
   let mut chain=Vec::new();let mut cur=start;
   while!visited[cur]{visited[cur]=true;chain.push(cur);
-   match successor[cur]{Some(next)=>cur=next,None=>break;}}
+   match successor[cur]{Some(next)=>cur=next,None=>{break;}}}
   chains.push((chain,true));}
  let mut dst=CurvesGeometry{offsets:vec![0],cyclic:Vec::new(),test_index:Vec::new(),positions:Vec::new()};
  for(chain,cyclic)in chains{
