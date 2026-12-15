@@ -50,6 +50,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 18 | misc | 22 | 8 | 14 | 6,707 | 916e85e6 |
 
-| 11 | string-path-file | 39 | 26 | 13 | 7,388 | (this commit) |
+| 11 | string-path-file | 39 | 26 | 13 | 7,388 | 60508fe8 |
 
-Cumulative: 204 written + 163 written-partial of 517; 150 stub remaining.
+| 19 | misc | 45 | 27 | 18 | 8,115 | (this commit) |
+
+Cumulative: 231 written + 181 written-partial of 517; 105 stub remaining.
