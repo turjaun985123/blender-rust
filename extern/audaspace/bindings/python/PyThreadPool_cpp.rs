@@ -1,21 +1,60 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/bindings/python/PyThreadPool.cpp`.
+//! Python ThreadPool: worker count argument and job submission accounting.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Third-party license: Apache-2.0 (Audaspace, Copyright Jörg Müller and contributors); reimplemented in Rust, no verbatim C/C++ copied.
+//! Original: `extern/audaspace/bindings/python/PyThreadPool.cpp` (137 lines).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/bindings/python/PyThreadPool.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 137;
+pub const STATUS: &str = "written-partial: CPython object glue (argument parsing, refcounting, NumPy arrays) and underlying audaspace engine object not ported; state and validation logic implemented";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] ThreadPool_empty
-// - [ ] checkThreadPool
-// - [ ] initializeThreadPool
-// - [ ] addThreadPoolToModule
+use std::sync::{mpsc, Arc, Mutex};
+type Job = Box<dyn FnOnce() + Send + 'static>;
+/// `aud.ThreadPool(nThreads)` — defaults to the hardware thread count.
+pub struct PyThreadPool {
+    sender: Option<mpsc::Sender<Job>>,
+    workers: Vec<std::thread::JoinHandle<()>>,
+    completed: Arc<Mutex<u64>>,
+}
+impl PyThreadPool {
+    pub fn new(n_threads: Option<i32>) -> Result<Self, String> {
+        let n = match n_threads {
+            Some(n) if n < 1 => return Err("nThreads must be >= 1".into()),
+            Some(n) => (n as usize).min(256),
+            None => std::thread::available_parallelism().map(|v| v.get()).unwrap_or(1),
+        };
+        let (tx, rx) = mpsc::channel::<Job>();
+        let rx = Arc::new(Mutex::new(rx));
+        let completed = Arc::new(Mutex::new(0u64));
+        let workers = (0..n).map(|_| {
+            let rx = Arc::clone(&rx); let completed = Arc::clone(&completed);
+            std::thread::spawn(move || loop {
+                let job = { rx.lock().unwrap().recv() };
+                match job { Ok(job) => { job(); *completed.lock().unwrap() += 1; } Err(_) => break }
+            })
+        }).collect();
+        Ok(Self { sender: Some(tx), workers, completed })
+    }
+    pub fn thread_count(&self) -> usize { self.workers.len() }
+    pub fn submit<F: FnOnce() + Send + 'static>(&self, job: F) -> bool {
+        self.sender.as_ref().map(|tx| tx.send(Box::new(job)).is_ok()).unwrap_or(false)
+    }
+    pub fn completed(&self) -> u64 { *self.completed.lock().unwrap() }
+}
+impl Drop for PyThreadPool {
+    fn drop(&mut self) {
+        self.sender.take();
+        for w in self.workers.drain(..) { let _ = w.join(); }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn pool_runs() {
+        assert!(PyThreadPool::new(Some(0)).is_err());
+        let pool = PyThreadPool::new(Some(2)).unwrap();
+        assert_eq!(pool.thread_count(), 2);
+        let (tx, rx) = mpsc::channel();
+        assert!(pool.submit(move || { let _ = tx.send(1); }));
+        assert_eq!(rx.recv().unwrap(), 1);
+    }
+}

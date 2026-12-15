@@ -1,18 +1,52 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/bindings/python/PyDynamicMusic.h`.
+//! Declaration of the Python DynamicMusic wrapper type.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Third-party license: Apache-2.0 (Audaspace, Copyright Jörg Müller and contributors); reimplemented in Rust, no verbatim C/C++ copied.
+//! Original: `extern/audaspace/bindings/python/PyDynamicMusic.h` (33 lines).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/bindings/python/PyDynamicMusic.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 33;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Python type name registered in the `aud` module.
+pub const TYPE_NAME: &str = "aud.DynamicMusic";
+pub const METHODS: &[&str] = &["addScene", "addTransition", "pause", "resume", "stop"];
+pub const PROPERTIES: &[&str] = &["scene", "fadeTime", "volume", "position", "status"];
+/// Wraps a shared DynamicMusic reference.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DynamicMusicObject { pub reference_id: u64, pub initialized: bool }
+impl DynamicMusicObject {
+    /// `*_empty`: an object wrapping a null reference, filled in later.
+    pub fn empty() -> Self { Self { reference_id: 0, initialized: false } }
+    pub fn wrap(reference_id: u64) -> Self { Self { reference_id, initialized: reference_id != 0 } }
+    pub fn is_empty(&self) -> bool { !self.initialized }
+}
+/// `checkDynamicMusic`: succeeds only for a non-empty object of this exact type.
+pub fn check_dynamicmusic(type_name: &str, obj: &DynamicMusicObject) -> Result<u64, String> {
+    if type_name != TYPE_NAME { return Err(format!("expected {TYPE_NAME}, got {type_name}")); }
+    if obj.is_empty() { return Err("DynamicMusic object is empty".into()); }
+    Ok(obj.reference_id)
+}
+/// `initializeDynamicMusic` / `addDynamicMusicToModule` bookkeeping.
+#[derive(Debug, Default)]
+pub struct DynamicMusicTypeState { pub ready: bool, pub added_to_module: bool }
+impl DynamicMusicTypeState {
+    pub fn initialize(&mut self) -> bool { self.ready = true; true }
+    pub fn add_to_module(&mut self) -> bool {
+        if !self.ready { return false; }
+        self.added_to_module = true; true
+    }
+    pub fn has_method(&self, name: &str) -> bool { METHODS.contains(&name) }
+    pub fn has_property(&self, name: &str) -> bool { PROPERTIES.contains(&name) }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn empty_check_and_registration() {
+        assert!(DynamicMusicObject::empty().is_empty());
+        assert_eq!(check_dynamicmusic(TYPE_NAME, &DynamicMusicObject::wrap(7)), Ok(7));
+        assert!(check_dynamicmusic("aud.Other", &DynamicMusicObject::wrap(7)).is_err());
+        let mut s = DynamicMusicTypeState::default();
+        assert!(!s.add_to_module());
+        assert!(s.initialize() && s.add_to_module());
+    }
+}

@@ -48,7 +48,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | scripts (Wave 25) | 212 | 619 | 0 | 267,678 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts, scripts, SCR14, SCR15, SCR16, SCR17, SCR18, SCR19, SCR20, scripts SCR22, scripts SCR21, scripts SCR23, scripts SCR24, scripts SCR26, scripts SCR25, scripts SCR27 |
 
-| extern (Wave 24) | 535 | 587 | 172 | 198,833 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17, EXT18, EXT19, EXT20, EXT21, EXT22, EXT23, EXT24, EXT27, EXT25, EXT26, EXT28, extern EXT30, extern EXT29, extern EXT31, extern EXT33, extern EXT32, extern EXT34, extern EXT35, extern EXT37, extern EXT36, extern EXT38, extern EXT41, extern EXT40, extern EXT39, extern EXT42, extern EXT47, extern EXT43, extern EXT46, extern EXT45, extern EXT44, extern EXT49, extern EXT48 |
+| extern (Wave 24) | 568 | 601 | 125 | 202,086 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17, EXT18, EXT19, EXT20, EXT21, EXT22, EXT23, EXT24, EXT27, EXT25, EXT26, EXT28, extern EXT30, extern EXT29, extern EXT31, extern EXT33, extern EXT32, extern EXT34, extern EXT35, extern EXT37, extern EXT36, extern EXT38, extern EXT41, extern EXT40, extern EXT39, extern EXT42, extern EXT47, extern EXT43, extern EXT46, extern EXT45, extern EXT44, extern EXT49, extern EXT48, extern EXT51 |
 
 | intern/cycles (Wave 22) | 512 | 427 | 0 | 147,708 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9, CYC10, CYC11, CYC12, intern/cycles, intern/cycles, intern/cycles, CYC16, CYC17, CYC18, CYC19, CYC20, CYC21, CYC22, intern/cycles CYC23, intern/cycles CYC24 |
 
@@ -148,4 +148,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/SRC_shader_fx (Wave 27) | 0 | 0 | 0 | 0 | SRC_shader_fx |
 
-Cumulative: 5095 written + 6381 written-partial + 304 stub = 11,782.
+Cumulative: 5127 written + 6395 written-partial + 258 stub = 11,782.

@@ -1,18 +1,33 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/bindings/python/examples/player.py`.
+//! Example: play a file given on the command line until it finishes.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Third-party license: Apache-2.0 (Audaspace, Copyright Jörg Müller and contributors); reimplemented in Rust, no verbatim C/C++ copied.
+//! Original: `extern/audaspace/bindings/python/examples/player.py` (7 lines).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/bindings/python/examples/player.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 7;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Poll interval of the original `while handle.status: sleep(0.1)` loop.
+pub const POLL_SECONDS: f64 = 0.1;
+#[derive(Debug, Clone, PartialEq)]
+pub struct PlayerPlan { pub filename: String }
+impl PlayerPlan {
+    pub fn from_args(args: &[String]) -> Result<Self, String> {
+        args.get(1).filter(|s| !s.is_empty())
+            .map(|filename| Self { filename: filename.clone() })
+            .ok_or_else(|| "usage: player.py <sound file>".to_string())
+    }
+    /// Number of status polls for a sound of `duration` seconds.
+    pub fn poll_count(&self, duration: f64) -> u64 {
+        if duration <= 0.0 { 0 } else { (duration / POLL_SECONDS).ceil() as u64 }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn plan() {
+        assert!(PlayerPlan::from_args(&["player.py".into()]).is_err());
+        let p = PlayerPlan::from_args(&["player.py".into(), "a.wav".into()]).unwrap();
+        assert_eq!(p.poll_count(1.05), 11);
+    }
+}

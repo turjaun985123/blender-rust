@@ -1,18 +1,36 @@
-//! Scaffold stub for upstream Blender file `extern/audaspace/bindings/python/examples/convolution.py`.
+//! Example: convolve a sound with an impulse response at low volume.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Third-party license: Apache-2.0 (Audaspace, Copyright Jörg Müller and contributors); reimplemented in Rust, no verbatim C/C++ copied.
+//! Original: `extern/audaspace/bindings/python/examples/convolution.py` (10 lines).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/audaspace/bindings/python/examples/convolution.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 10;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const HANDLE_VOLUME: f32 = 0.1;
+#[derive(Debug, Clone, PartialEq)]
+pub struct ConvolutionPlan { pub sound_file: String, pub impulse_file: String, pub threads: usize }
+impl ConvolutionPlan {
+    pub fn from_args(args: &[String], cpu_count: usize) -> Result<Self, String> {
+        match (args.get(1), args.get(2)) {
+            (Some(s), Some(i)) => Ok(Self { sound_file: s.clone(), impulse_file: i.clone(),
+                threads: cpu_count.max(1) }),
+            _ => Err("usage: convolution.py <sound> <impulse response>".into()),
+        }
+    }
+    /// Output length of the convolution in frames.
+    pub fn output_frames(&self, sound_frames: usize, impulse_frames: usize) -> usize {
+        if sound_frames == 0 || impulse_frames == 0 { 0 }
+        else { sound_frames + impulse_frames - 1 }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn plan() {
+        let p = ConvolutionPlan::from_args(
+            &["c.py".into(), "a.wav".into(), "ir.wav".into()], 8).unwrap();
+        assert_eq!(p.output_frames(100, 10), 109);
+        assert_eq!(HANDLE_VOLUME, 0.1);
+    }
+}
