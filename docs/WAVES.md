@@ -46,7 +46,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/python (Wave 19) | 24 | 185 | 0 | 28,410 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback, PY5 bpy_app/handlers/msgbus, PY6 gpu_py/bpy_app, PY7 (28 generic/gpu_py), PY8 (18 bmesh_py), PY9 |
 
-| scripts (Wave 25) | 190 | 556 | 85 | 232,128 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts, scripts, SCR14, SCR15, SCR16, SCR17, SCR18, SCR19, SCR20, scripts SCR22 |
+| scripts (Wave 25) | 192 | 577 | 62 | 237,945 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts, scripts, SCR14, SCR15, SCR16, SCR17, SCR18, SCR19, SCR20, scripts SCR22, scripts SCR21 |
 
 | extern (Wave 24) | 158 | 286 | 850 | 93,841 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17, EXT18, EXT19, EXT20, EXT21, EXT22, EXT23, EXT24, EXT27, EXT25, EXT26, EXT28, extern EXT30 |
 
@@ -148,4 +148,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/SRC_shader_fx (Wave 27) | 0 | 0 | 0 | 0 | SRC_shader_fx |
 
-Cumulative: 4619 written + 5787 written-partial + 1374 stub = 11,782.
+Cumulative: 4621 written + 5808 written-partial + 1351 stub = 11,782.
