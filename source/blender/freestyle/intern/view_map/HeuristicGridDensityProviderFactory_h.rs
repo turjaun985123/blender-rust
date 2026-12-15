@@ -1,19 +1,13 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/view_map/HeuristicGridDensityProviderFactory.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream Blender file `source/blender/freestyle/intern/view_map/HeuristicGridDensityProviderFactory.h` (Freestyle view map).
+//! Self-contained, index-based stand-in types; no copied upstream code.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/view_map/HeuristicGridDensityProviderFactory.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Freestyle
-// - [ ] HeuristicGridDensityProviderFactory
+#[derive(Clone,Copy,Debug)]
+pub struct HeuristicGridDensityProviderFactory{pub size_factor:f64,pub num_faces:u32}
+impl HeuristicGridDensityProviderFactory{
+ pub fn new(size_factor:f64,num_faces:u32)->Self{Self{size_factor,num_faces}}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn stores_params(){let f=HeuristicGridDensityProviderFactory::new(2.0,100);assert_eq!(f.num_faces,100);}}

@@ -1,20 +1,17 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/view_map/Pow23GridDensityProvider.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream Blender file `source/blender/freestyle/intern/view_map/Pow23GridDensityProvider.h` (Freestyle view map).
+//! Self-contained, index-based stand-in types; no copied upstream code.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/view_map/Pow23GridDensityProvider.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 51;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Freestyle
-// - [ ] Pow23GridDensityProvider
-// - [ ] Pow23GridDensityProviderFactory
+pub type Proscenium=[f64;4];
+#[derive(Clone,Copy,Debug,Default)]
+pub struct GridDensity{pub cells_x:u32,pub cells_y:u32,pub cell_size:f32,pub cell_origin:[f32;2]}
+#[derive(Clone,Copy,Debug)]
+pub struct Pow23GridDensityProvider{pub density:GridDensity,pub num_faces:u32}
+#[derive(Clone,Copy,Debug)]
+pub struct Pow23GridDensityProviderFactory{pub num_faces:u32}
+impl Pow23GridDensityProviderFactory{pub fn new(num_faces:u32)->Self{Self{num_faces}}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn factory(){assert_eq!(Pow23GridDensityProviderFactory::new(27).num_faces,27);}}

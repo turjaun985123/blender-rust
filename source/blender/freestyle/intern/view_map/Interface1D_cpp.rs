@@ -1,25 +1,20 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/view_map/Interface1D.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream Blender file `source/blender/freestyle/intern/view_map/Interface1D.cpp` (Freestyle view map).
+//! Self-contained, index-based stand-in types; no copied upstream code.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/view_map/Interface1D.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 59;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Freestyle
-// - [ ] verticesBegin
-// - [ ] verticesEnd
-// - [ ] pointsBegin
-// - [ ] pointsEnd
-// - [ ] getLength2D
-// - [ ] getId
-// - [ ] getNature
+#[derive(Clone,Debug,PartialEq)]pub struct NotOverridden(pub &'static str);
+impl std::fmt::Display for NotOverridden{fn fmt(&self,f:&mut std::fmt::Formatter<'_>)->std::fmt::Result{
+ write!(f,"method {}() not properly overridden",self.0)}}
+pub const NATURE_NO_FEATURE:u32=0;
+pub fn base_vertices_begin()->Result<usize,NotOverridden>{Err(NotOverridden("verticesBegin"))}
+pub fn base_vertices_end()->Result<usize,NotOverridden>{Err(NotOverridden("verticesEnd"))}
+pub fn base_points_begin(_t:f32)->Result<usize,NotOverridden>{Err(NotOverridden("pointsBegin"))}
+pub fn base_points_end(_t:f32)->Result<usize,NotOverridden>{Err(NotOverridden("pointsEnd"))}
+pub fn base_get_length2d()->Result<f64,NotOverridden>{Err(NotOverridden("getLength2D"))}
+pub fn base_get_id()->Result<(i64,i64),NotOverridden>{Err(NotOverridden("getId"))}
+pub fn base_get_nature()->Result<u32,NotOverridden>{Err(NotOverridden("getNature"))}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn defaults_error(){assert!(base_vertices_begin().is_err());assert_eq!(NATURE_NO_FEATURE,0);}}
