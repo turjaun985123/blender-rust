@@ -56,7 +56,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/io (Wave 17) | 114 | 180 | 56 | 46,205 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common |
 
-| source/blender/draw (Wave 11) | 166 | 168 | 231 | 56,961 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders, DRW8 overlay engine/shaders, DRW9 overlay headers, DRW10 gpencil/image/overlay armature |
+| source/blender/draw (Wave 11) | 204 | 184 | 177 | 61,697 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders, DRW8 overlay engine/shaders, DRW9 overlay headers, DRW10 gpencil/image/overlay armature, DRW11 (54 eevee shaders/gpencil) |
 
 | source/blender/imbuf (Wave 18) | 61 | 95 | 0 | 22,640 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio, IMB3 colormanagement/formats/oiio/openexr, IMB4 colormanagement/cineon/types, IMB5 cmake/cache (imbuf complete) |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 384 | 84 | 58 | 33,638 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction, FRE6 python Interface0D/iterators/shaders, FRE7 python BPy core |
 
-Cumulative: 2490 written + 3365 written-partial + 5925 stub = 11,782.
+Cumulative: 2534 written + 3376 written-partial + 5870 stub = 11,782.
