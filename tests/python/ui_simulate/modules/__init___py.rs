@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `tests/python/ui_simulate/modules/__init__.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Empty package marker for ui_simulate helper modules.
 pub const ORIGINAL_PATH: &str = "tests/python/ui_simulate/modules/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 0;
+pub const STATUS: &str = "written";
+/// The original __init__.py is empty (0 lines): it only marks the
+/// directory as a package so `from modules import easy_keys` works.
+pub const PACKAGE: &str = "modules";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn package_marker() {
+        assert_eq!(PACKAGE, "modules");
+        assert_eq!(ORIGINAL_LINES, 0);
+    }
+}

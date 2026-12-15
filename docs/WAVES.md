@@ -60,8 +60,8 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/imbuf (Wave 18) | 61 | 95 | 0 | 22,640 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio, IMB3 colormanagement/formats/oiio/openexr, IMB4 colormanagement/cineon/types, IMB5 cmake/cache (imbuf complete) |
 
-| tests (Wave 26) | 83 | 84 | 223 | 103,026 | TST1 view_layer/workbench/utils, TST2 ui_simulate/view_layer |
+| tests (Wave 26) | 85 | 134 | 171 | 110,402 | TST1 view_layer/workbench/utils, TST2 ui_simulate/view_layer, TST3 python tests sculpt/physics |
 
 | source/blender/freestyle (Wave 21) | 112 | 81 | 333 | 9,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke |
 
-Cumulative: 2068 written + 2892 written-partial + 6820 stub = 11,782.
+Cumulative: 2070 written + 2942 written-partial + 6768 stub = 11,782.

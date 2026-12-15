@@ -1,18 +1,41 @@
-//! Scaffold stub for upstream Blender file `tests/python/physics_particle_system.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Particle system (object render type) regression spec.
 pub const ORIGINAL_PATH: &str = "tests/python/physics_particle_system.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 41;
+pub const STATUS: &str = "written-partial: particle simulation replaced by spec record referencing Cube";
+#[derive(Clone, Debug, PartialEq)]
+pub struct ParticleSystemSpec { pub name: &'static str,
+    pub test_object: &'static str, pub expected_object: &'static str,
+    pub modifier_name: &'static str, pub render_type: &'static str,
+    pub instance_object: &'static str, pub frame_end: i32,
+    pub threshold: f64 }
+pub const TESTS: &[ParticleSystemSpec] = &[
+    ParticleSystemSpec { name: "ParticleSystemTest",
+        test_object: "testParticleSystem", expected_object: "expParticleSystem",
+        modifier_name: "Particles", render_type: "OBJECT",
+        instance_object: "Cube", frame_end: 20, threshold: 1e-3 },
+];
+pub const MODIFIER_TYPE: &str = "PARTICLE_SYSTEM";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub fn main_mode(argv: &[String]) -> Option<(bool, Option<String>)> {
+    // (do_compare, single test name): --run-all-tests compares,
+    // --run-test <name> is visualization only.
+    let mut i = 0;
+    while i < argv.len() {
+        match argv[i].as_str() {
+            "--run-all-tests" => return Some((true, None)),
+            "--run-test" => return Some((false, argv.get(i + 1).cloned())),
+            _ => i += 1,
+        }
+    }
+    None
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn particle_system_spec() {
+        assert_eq!(TESTS[0].render_type, "OBJECT");
+        assert_eq!(TESTS[0].frame_end, 20);
+        assert_eq!(main_mode(&["--run-all-tests".into()]), Some((true, None)));
+    }
+}
