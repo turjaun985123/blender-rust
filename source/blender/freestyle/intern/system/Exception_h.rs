@@ -1,20 +1,12 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/system/Exception.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/freestyle/intern/system/Exception.h` (Freestyle stroke/system/view_map).
+//! Self-contained, index-based stand-ins for pointer graphs; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/system/Exception.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 47;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Freestyle
-// - [ ] Exception
-// - [ ] exception_type
+pub const STATUS: &str = "written";
+use std::sync::atomic::{AtomicI32,Ordering};
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum ExceptionType{NoException=0,Undefined=1}
+static STATE:AtomicI32=AtomicI32::new(0);
+pub struct Exception;
+impl Exception{pub fn get_exception()->i32{STATE.swap(0,Ordering::Relaxed)}
+ pub fn raise_exception(e:ExceptionType)->i32{STATE.store(e as i32,Ordering::Relaxed);e as i32}
+ pub fn reset(){STATE.store(0,Ordering::Relaxed);}}

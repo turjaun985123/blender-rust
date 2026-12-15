@@ -62,6 +62,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | tests (Wave 26) | 66 | 52 | 272 | 98,560 | TST1 view_layer/workbench/utils |
 
-| source/blender/freestyle (Wave 21) | 16 | 36 | 474 | 4,259 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators |
+| source/blender/freestyle (Wave 21) | 45 | 72 | 409 | 5,594 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map |
 
-Cumulative: 1705 written + 2113 written-partial + 7964 stub = 11,782.
+Cumulative: 1732 written + 2161 written-partial + 7889 stub = 11,782.

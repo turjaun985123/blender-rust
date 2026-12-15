@@ -1,18 +1,10 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/system/PythonInterpreter.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/freestyle/intern/system/PythonInterpreter.cpp` (Freestyle stroke/system/view_map).
+//! Self-contained, index-based stand-ins for pointer graphs; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/system/PythonInterpreter.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 10;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: Python execution via closure/Err";
+#[derive(Default,Debug)] pub struct PythonInterpreter{pub initialized:bool,pub last_script:String}
+impl PythonInterpreter{pub fn new()->Self{Self{initialized:true,last_script:String::new()}}
+ pub fn interpret<F:FnMut(&str)->Result<(),String>>(&mut self,script:&str,mut f:F)->Result<(),String>{self.last_script=script.into();f(script)}
+ pub fn interpret_unsupported(&mut self,_:&str)->Result<(),String>{Err("Python interpreter not embedded in Rust port".into())}
+ pub fn reset(&mut self){self.last_script.clear();}}
