@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_weightvg_util.hh` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_weightvg_util.hh` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_weightvg_util.hh";
 pub const ORIGINAL_LINES: u32 = 113;

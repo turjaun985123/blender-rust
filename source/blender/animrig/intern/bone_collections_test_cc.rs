@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `bone_collections_test.cc` scenarios.
-//! Stand-in armature: flat collection array (roots first, contiguous child
-//! blocks), bones bone1/bone2/bone3 as in the upstream fixture.
+// Rust equivalent of upstream `bone_collections_test.cc` scenarios.
+// Stand-in armature: flat collection array (roots first, contiguous child
+// blocks), bones bone1/bone2/bone3 as in the upstream fixture.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/bone_collections_test.cc";
 pub const ORIGINAL_LINES: u32 = 1631;

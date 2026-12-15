@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `bone_collections_internal.hh`: internal
-//! bone-collection array operations, exposed for unit tests.
-//! Stand-in armature: flat collection array with child_index/child_count.
+// Rust equivalent of upstream `bone_collections_internal.hh`: internal
+// bone-collection array operations, exposed for unit tests.
+// Stand-in armature: flat collection array with child_index/child_count.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/bone_collections_internal.hh";
 pub const ORIGINAL_LINES: u32 = 74;

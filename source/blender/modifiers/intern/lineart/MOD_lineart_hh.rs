@@ -1,7 +1,7 @@
-//! Shared line-art data types and 2D segment intersection helpers.
-//! Pointer fields become indices into owning arenas (`usize`, with
-//! `usize::MAX` for null) so the types are self-contained and safe.
-//! Flag values verified against MOD_lineart.hh and DNA_lineart_types.h.
+// Shared line-art data types and 2D segment intersection helpers.
+// Pointer fields become indices into owning arenas (`usize`, with
+// `usize::MAX` for null) so the types are self-contained and safe.
+// Flag values verified against MOD_lineart.hh and DNA_lineart_types.h.
 
 use std::collections::HashSet;
 

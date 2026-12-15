@@ -1,7 +1,7 @@
-//! Internal line-art declarations: pool/list helpers, projection matrices,
-//! the main pipeline stages, shadow registration and bounding-area marching.
-//! C macros become functions/iterators; the stage declarations become a
-//! trait so cpu/shadow/chain implementations share one contract.
+// Internal line-art declarations: pool/list helpers, projection matrices,
+// the main pipeline stages, shadow registration and bounding-area marching.
+// C macros become functions/iterators; the stage declarations become a
+// trait so cpu/shadow/chain implementations share one contract.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/modifiers/intern/lineart/lineart_intern.hh";

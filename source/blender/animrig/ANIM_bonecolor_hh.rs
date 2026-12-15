@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_bonecolor.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_bonecolor.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_bonecolor.hh";
 pub const ORIGINAL_LINES: u32 = 49;
 pub const STATUS: &str = "written-partial: theme lookup supplied as a table";

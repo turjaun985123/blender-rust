@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `versioning_test.cc`: `action_is_layered`
-//! cases. Stand-in action carries only the counts the predicate inspects.
+// Rust equivalent of upstream `versioning_test.cc`: `action_is_layered`
+// cases. Stand-in action carries only the counts the predicate inspects.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/versioning_test.cc";
 pub const ORIGINAL_LINES: u32 = 86;

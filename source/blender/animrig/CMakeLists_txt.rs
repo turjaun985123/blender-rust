@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/CMakeLists.txt` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/CMakeLists.txt` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 98;
 pub const STATUS: &str = "written";

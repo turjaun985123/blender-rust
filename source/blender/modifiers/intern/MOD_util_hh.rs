@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_util.hh` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_util.hh` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_util.hh";
 pub const ORIGINAL_LINES: u32 = 48;
@@ -34,7 +34,7 @@ pub const FLAG_SUPPORTS_EDITMODE:u32=1<<3; pub const FLAG_ENABLE_IN_EDITMODE:u32
 pub const FLAG_ACCEPTS_VERTEX_COS_ONLY:u32=1<<10;
 #[derive(Clone,Copy,Debug)] pub struct ModifierTypeInfo{pub idname:&'static str,pub name:&'static str,pub struct_name:&'static str,pub type_id:i32,pub kind:ModifierKind,pub flags:u32,pub properties:&'static[&'static str],pub depends_on_time:bool}
 
-//! Shared modifier utility declarations.
+// Shared modifier utility declarations.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum TexMapping{Local=0,Global=1,Object=2,Uv=3}
 #[derive(Clone,Debug,Default)] pub struct MappingInfo{pub texture:Option<String>,pub map_object:Option<String>,
  pub map_bone:String,pub uvlayer_name:String,pub texmapping:TexMapping}

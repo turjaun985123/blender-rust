@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `keyframing_auto.cc`: auto-keyframing.
-//! Stand-ins: scene/tool settings are plain data; key insertion and keying
-//! set application are caller closures recording what would be keyed.
+// Rust equivalent of upstream `keyframing_auto.cc`: auto-keyframing.
+// Stand-ins: scene/tool settings are plain data; key insertion and keying
+// set application are caller closures recording what would be keyed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/keyframing_auto.cc";
 pub const ORIGINAL_LINES: u32 = 354;

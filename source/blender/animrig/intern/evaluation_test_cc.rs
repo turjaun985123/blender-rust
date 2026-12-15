@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `evaluation_test.cc`: layer evaluation,
-//! strip boundaries, and result-map hashing. Stand-ins: cube/mesh property
-//! maps, linear keyframe interpolation.
+// Rust equivalent of upstream `evaluation_test.cc`: layer evaluation,
+// strip boundaries, and result-map hashing. Stand-ins: cube/mesh property
+// maps, linear keyframe interpolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/evaluation_test.cc";
 pub const ORIGINAL_LINES: u32 = 370;

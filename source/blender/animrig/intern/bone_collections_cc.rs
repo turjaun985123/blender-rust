@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream `bone_collections.cc`.
-//! Layout preserved: roots occupy `[0, root_count)`, each parent's children
-//! form one contiguous block (`child_index`/`child_count`, 0/0 = leaf).
-//! Stand-ins: collections/bones/edit-bones are owned values keyed by stable
-//! ids and names; ID properties are opaque strings; notifier/path-fix side
-//! effects are returned to the caller instead of performed.
+// Rust equivalent of upstream `bone_collections.cc`.
+// Layout preserved: roots occupy `[0, root_count)`, each parent's children
+// form one contiguous block (`child_index`/`child_count`, 0/0 = leaf).
+// Stand-ins: collections/bones/edit-bones are owned values keyed by stable
+// ids and names; ID properties are opaque strings; notifier/path-fix side
+// effects are returned to the caller instead of performed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/bone_collections.cc";
 pub const ORIGINAL_LINES: u32 = 1635;

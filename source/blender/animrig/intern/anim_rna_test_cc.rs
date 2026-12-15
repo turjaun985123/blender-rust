@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/anim_rna_test.cc` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/anim_rna_test.cc` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/anim_rna_test.cc";
 pub const ORIGINAL_LINES: u32 = 54;
 pub const STATUS: &str = "written-partial: gtest fixtures replaced by direct path checks";

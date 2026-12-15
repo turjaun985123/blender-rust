@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `nla_test.cc`: slotted-action assignment to
-//! NLA strips. Stand-ins: action/strip/ID are owned values with user counts
-//! and slot runtime-user tracking.
+// Rust equivalent of upstream `nla_test.cc`: slotted-action assignment to
+// NLA strips. Stand-ins: action/strip/ID are owned values with user counts
+// and slot runtime-user tracking.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/nla_test.cc";
 pub const ORIGINAL_LINES: u32 = 160;

@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_bone_collections.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_bone_collections.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_bone_collections.hh";
 pub const ORIGINAL_LINES: u32 = 476;
 pub const STATUS: &str = "written-partial: runtime refresh/id-user counting recorded as events; membership stored by name";

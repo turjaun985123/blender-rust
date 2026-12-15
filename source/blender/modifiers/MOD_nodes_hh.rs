@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/modifiers/MOD_nodes.hh` over
-//! local stand-in types: interface update, usage-inference cache, runtime
-//! state, and data-block / bake lifetime helpers.
-//! Self-contained; no module wiring.
+// Rust equivalent of upstream `source/blender/modifiers/MOD_nodes.hh` over
+// local stand-in types: interface update, usage-inference cache, runtime
+// state, and data-block / bake lifetime helpers.
+// Self-contained; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/MOD_nodes.hh";
 pub const ORIGINAL_LINES: u32 = 78;

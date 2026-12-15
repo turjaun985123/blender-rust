@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_keyframing.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_keyframing.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_keyframing.hh";
 pub const ORIGINAL_LINES: u32 = 314;
 pub const STATUS: &str = "written-partial: RNA/context autokey effects recorded as keying requests";

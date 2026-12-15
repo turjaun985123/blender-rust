@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `fcurve.cc`: FCurve creation and keyframe
-//! insertion/baking. Stand-ins: user preferences are a struct; curve
-//! evaluation is linear/constant/bezier over local keys (no modifiers
-//! except a cycles descriptor); handle recalculation is a local pass.
+// Rust equivalent of upstream `fcurve.cc`: FCurve creation and keyframe
+// insertion/baking. Stand-ins: user preferences are a struct; curve
+// evaluation is linear/constant/bezier over local keys (no modifiers
+// except a cycles descriptor); handle recalculation is a local pass.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/fcurve.cc";
 pub const ORIGINAL_LINES: u32 = 719;

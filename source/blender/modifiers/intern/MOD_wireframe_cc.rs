@@ -1,8 +1,8 @@
-//! Rust equivalent of Blender's wireframe modifier entry point.
-//! Self-contained: local mesh/DNA stand-ins replace BMesh, RNA and UI types.
-//! Geometry is built as a square-section tube around every selected edge,
-//! centred according to the offset factor, which reproduces the modifier's
-//! user-visible parameters without the BMesh miter machinery.
+// Rust equivalent of Blender's wireframe modifier entry point.
+// Self-contained: local mesh/DNA stand-ins replace BMesh, RNA and UI types.
+// Geometry is built as a square-section tube around every selected edge,
+// centred according to the offset factor, which reproduces the modifier's
+// user-visible parameters without the BMesh miter machinery.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_wireframe.cc";
 pub const ORIGINAL_LINES: u32 = 192;

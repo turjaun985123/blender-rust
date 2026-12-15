@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `visualkey.cc`: visual keyframing support.
-//! Stand-ins: object/pose-bone state is plain data; matrices are row-major
-//! `[f32; 16]` with translation in elements 12..15 (Blender `mat[3]`).
+// Rust equivalent of upstream `visualkey.cc`: visual keyframing support.
+// Stand-ins: object/pose-bone state is plain data; matrices are row-major
+// `[f32; 16]` with translation in elements 12..15 (Blender `mat[3]`).
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/visualkey.cc";
 pub const ORIGINAL_LINES: u32 = 272;

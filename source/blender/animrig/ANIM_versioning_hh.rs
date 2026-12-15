@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_versioning.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_versioning.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_versioning.hh";
 pub const ORIGINAL_LINES: u32 = 109;
 pub const STATUS: &str = "written-partial: blend-file read reports recorded as strings";

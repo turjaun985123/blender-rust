@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `versioning.cc`: legacy (pre-layered) action
-//! conversion and FCurve iteration over IDs.
-//! Stand-ins: actions/IDs are owned values; RNA slot assignment is modelled
-//! by identifier matching; reports are collected strings.
+// Rust equivalent of upstream `versioning.cc`: legacy (pre-layered) action
+// conversion and FCurve iteration over IDs.
+// Stand-ins: actions/IDs are owned values; RNA slot assignment is modelled
+// by identifier matching; reports are collected strings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/versioning.cc";
 pub const ORIGINAL_LINES: u32 = 406;

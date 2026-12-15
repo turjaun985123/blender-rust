@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_volume_to_mesh.cc` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_volume_to_mesh.cc` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_volume_to_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 227;

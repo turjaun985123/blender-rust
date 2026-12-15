@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_keyingsets.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_keyingsets.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_keyingsets.hh";
 pub const ORIGINAL_LINES: u32 = 194;
 pub const STATUS: &str = "written-partial: Python/context iterators represented as path generators";

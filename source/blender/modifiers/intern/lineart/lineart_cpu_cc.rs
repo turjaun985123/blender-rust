@@ -1,9 +1,9 @@
-//! CPU line-art pipeline: geometry loading and feature-edge
-//! identification, near/far culling, perspective division, tile
-//! (bounding-area) linking, triangle-triangle intersections and
-//! image-space occlusion cutting.
-//! Arena indices replace pointers; task-pool threading becomes plain
-//! sequential loops with the same partitioning helpers.
+// CPU line-art pipeline: geometry loading and feature-edge
+// identification, near/far culling, perspective division, tile
+// (bounding-area) linking, triangle-triangle intersections and
+// image-space occlusion cutting.
+// Arena indices replace pointers; task-pool threading becomes plain
+// sequential loops with the same partitioning helpers.
 
 use std::collections::HashMap;
 

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `evaluation.cc`: layered action evaluation.
-//! Stand-ins: animated ID is a property map (plus optional original map for
-//! flush-to-original); FCurves interpolate linearly between keys.
+// Rust equivalent of upstream `evaluation.cc`: layered action evaluation.
+// Stand-ins: animated ID is a property map (plus optional original map for
+// flush-to-original); FCurves interpolate linearly between keys.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/evaluation.cc";
 pub const ORIGINAL_LINES: u32 = 372;

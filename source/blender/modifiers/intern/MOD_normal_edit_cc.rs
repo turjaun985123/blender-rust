@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_normal_edit.cc` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_normal_edit.cc` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_normal_edit.cc";
 pub const ORIGINAL_LINES: u32 = 708;

@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `pose.cc`: applying pose actions to objects
-//! with blending. Stand-ins: pose channels/object transforms are plain
-//! data; FCurve paths use the `pose.bones["Name"].prop` form; rotation
-//! conversion goes through quaternions with XYZ euler order.
+// Rust equivalent of upstream `pose.cc`: applying pose actions to objects
+// with blending. Stand-ins: pose channels/object transforms are plain
+// data; FCurve paths use the `pose.bones["Name"].prop` form; rotation
+// conversion goes through quaternions with XYZ euler order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/pose.cc";
 pub const ORIGINAL_LINES: u32 = 487;

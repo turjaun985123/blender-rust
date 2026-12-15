@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/action_legacy_test.cc` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/action_legacy_test.cc` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/action_legacy_test.cc";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written-partial: gtest fixtures replaced by stand-in records";

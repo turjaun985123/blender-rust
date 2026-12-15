@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/action_test.cc` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/action_test.cc` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/action_test.cc";
 pub const ORIGINAL_LINES: u32 = 2163;
 pub const STATUS: &str = "written-partial: gtest fixtures/Main replaced by stand-in records; test names mirrored";

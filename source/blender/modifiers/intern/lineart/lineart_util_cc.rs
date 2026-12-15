@@ -1,7 +1,7 @@
-//! Line-art arena allocation, pointer lists and projection matrices.
-//! The C++ bump-pointer pool becomes a safe byte arena: allocations return
-//! `(pool, offset)` handles instead of raw pointers, preserving the
-//! "allocate many, free all at once, never free individually" contract.
+// Line-art arena allocation, pointer lists and projection matrices.
+// The C++ bump-pointer pool becomes a safe byte arena: allocations return
+// `(pool, offset)` handles instead of raw pointers, preserving the
+// "allocate many, free all at once, never free individually" contract.
 
 use std::sync::Mutex;
 

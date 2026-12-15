@@ -113,3 +113,18 @@ Wired 2026-12-15 after bmesh green. Isolated crate `crates/functions`.
 | 2026-12-15 | f2f62e8f | 49595399539 | cargo check | depsgraph 1, geometry 1, functions 7 | 0 | 1/1/4 | baselines — tiny; test-compile depsgraph 8, geometry 2, functions 18 |
 | 2026-12-15 | 15e5ecfd | 49596847527 | cargo check + test | depsgraph 0/3 fail, functions 0/4 fail, geometry 26 | 0 | 9 | failure — geometry parse layer x<- spacing; depsgraph/functions test failures |
 | 2026-12-15 | a8d5df0f | 49598379201 | cargo check + test | depsgraph GREEN 257, functions GREEN 87, geometry 0 check/13 fail | 4/8 | 0 | failure — geometry test failures only |
+| 2026-12-15 | c9acf5a5 | 49599601397 | cargo check + test | 0 | 4/8 | 0 | **success — geometry GREEN: check 0, tests 80+97=177 passed (depsgraph/functions stay green)** |
+
+## modifiers (109 files, source/blender/modifiers)
+
+Wired 2026-12-15 after geometry green. Isolated crate `crates/modifiers`.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|
+
+## animrig (53 files, source/blender/animrig)
+
+Wired 2026-12-15 after geometry green. Isolated crate `crates/animrig`.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

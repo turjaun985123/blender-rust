@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/modifiers/CMakeLists.txt`:
-//! the bf_modifiers library definition as data plus option resolution.
-//! Self-contained; no module wiring.
+// Rust equivalent of upstream `source/blender/modifiers/CMakeLists.txt`:
+// the bf_modifiers library definition as data plus option resolution.
+// Self-contained; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 207;

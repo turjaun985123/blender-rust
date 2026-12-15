@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/modifiers/MOD_modifiertypes.hh`:
-//! extern declarations of every ModifierTypeInfo plus modifier_type_init.
-//! Self-contained; no module wiring.
+// Rust equivalent of upstream `source/blender/modifiers/MOD_modifiertypes.hh`:
+// extern declarations of every ModifierTypeInfo plus modifier_type_init.
+// Self-contained; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/MOD_modifiertypes.hh";
 pub const ORIGINAL_LINES: u32 = 112;

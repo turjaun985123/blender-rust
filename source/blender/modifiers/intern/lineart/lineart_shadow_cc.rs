@@ -1,8 +1,8 @@
-//! Line-art shadow stages: matching shadow edges back to view edges,
-//! registering lit/shaded cuts, casting shadow segments onto triangles
-//! and enclosed-shape (lit region) determination.
-//! Arena indices replace pointers; light-camera scene loading is the
-//! caller's job, this file works on already-projected geometry.
+// Line-art shadow stages: matching shadow edges back to view edges,
+// registering lit/shaded cuts, casting shadow segments onto triangles
+// and enclosed-shape (lit region) determination.
+// Arena indices replace pointers; light-camera scene loading is the
+// caller's job, this file works on already-projected geometry.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/modifiers/intern/lineart/lineart_shadow.cc";

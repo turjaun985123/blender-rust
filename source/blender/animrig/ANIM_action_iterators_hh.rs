@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_action_iterators.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_action_iterators.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_action_iterators.hh";
 pub const ORIGINAL_LINES: u32 = 121;
 pub const STATUS: &str = "written-partial: RNA pointer/property callback represented as recorded use records";

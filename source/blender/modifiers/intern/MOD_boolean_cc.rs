@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_boolean.cc` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_boolean.cc` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_boolean.cc";
 pub const ORIGINAL_LINES: u32 = 730;

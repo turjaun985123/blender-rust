@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/anim_rna.cc` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/anim_rna.cc` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/anim_rna.cc";
 pub const ORIGINAL_LINES: u32 = 362;
 pub const STATUS: &str = "written-partial: RNA pointer/IDProperty traversal over property records";

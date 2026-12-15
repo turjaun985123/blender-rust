@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_animdata.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_animdata.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_animdata.hh";
 pub const ORIGINAL_LINES: u32 = 94;
 pub const STATUS: &str = "written-partial: Main/ID relationship graph supplied as explicit records";

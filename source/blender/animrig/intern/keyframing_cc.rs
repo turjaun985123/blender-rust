@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `keyframing.cc`: keyframe insertion/deletion
-//! into layered actions. Stand-ins: an ID owns a property-value map and
-//! AnimData with a layered action (one strip per layer, channelbags by
-//! slot); reports are collected strings; depsgraph tagging is a flag.
+// Rust equivalent of upstream `keyframing.cc`: keyframe insertion/deletion
+// into layered actions. Stand-ins: an ID owns a property-value map and
+// AnimData with a layered action (one strip per layer, channelbags by
+// slot); reports are collected strings; depsgraph tagging is a flag.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/keyframing.cc";
 pub const ORIGINAL_LINES: u32 = 920;

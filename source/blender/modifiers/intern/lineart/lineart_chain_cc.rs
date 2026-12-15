@@ -1,7 +1,7 @@
-//! Chaining feature-line segments into polylines, then splitting,
-//! connecting, smoothing, clipping and offsetting those chains.
-//! Arena indices replace pointers; bounding-area lookup is a linear scan
-//! over tiles instead of the quadtree walk (same result, slower).
+// Chaining feature-line segments into polylines, then splitting,
+// connecting, smoothing, clipping and offsetting those chains.
+// Arena indices replace pointers; bounding-area lookup is a linear scan
+// over tiles instead of the quadtree walk (same result, slower).
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/modifiers/intern/lineart/lineart_chain.cc";

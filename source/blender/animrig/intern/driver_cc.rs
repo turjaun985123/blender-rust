@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `driver.cc`.
-//! Stand-ins: RNA resolution and driver evaluation are caller closures.
+// Rust equivalent of upstream `driver.cc`.
+// Stand-ins: RNA resolution and driver evaluation are caller closures.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/driver.cc";
 pub const ORIGINAL_LINES: u32 = 28;

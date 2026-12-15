@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `keyingsets.cc`: keying set registry and
-//! application. Stand-ins: registry is an owned struct (upstream globals);
-//! key insertion/deletion per path is a caller closure.
+// Rust equivalent of upstream `keyingsets.cc`: keying set registry and
+// application. Stand-ins: registry is an owned struct (upstream globals);
+// key insertion/deletion per path is a caller closure.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/keyingsets.cc";
 pub const ORIGINAL_LINES: u32 = 470;

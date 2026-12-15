@@ -143,3 +143,33 @@ jobs:
       - name: cargo test functions intern+tests modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py functions-test-rest -- test --release --manifest-path crates/functions/Cargo.toml -- --nocapture intern__ tests__
+  modifiers:
+    name: modifiers check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check modifiers (error-counted)
+        run: python3 -u tools/ci_check.py modifiers-check -- check --manifest-path crates/modifiers/Cargo.toml
+      - name: cargo test modifiers root modules
+        run: timeout 8m python3 -u tools/ci_check.py modifiers-test-root -- test --release --manifest-path crates/modifiers/Cargo.toml -- --nocapture --skip intern__
+      - name: cargo test modifiers intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py modifiers-test-intern -- test --release --manifest-path crates/modifiers/Cargo.toml -- --nocapture intern__
+  animrig:
+    name: animrig check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check animrig (error-counted)
+        run: python3 -u tools/ci_check.py animrig-check -- check --manifest-path crates/animrig/Cargo.toml
+      - name: cargo test animrig root modules
+        run: timeout 8m python3 -u tools/ci_check.py animrig-test-root -- test --release --manifest-path crates/animrig/Cargo.toml -- --nocapture --skip intern__
+      - name: cargo test animrig intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py animrig-test-intern -- test --release --manifest-path crates/animrig/Cargo.toml -- --nocapture intern__

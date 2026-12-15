@@ -1,11 +1,11 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_ui_common.hh` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_ui_common.hh` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_ui_common.hh";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";
 
-//! Panel-registration declarations shared by modifier UI code.
+// Panel-registration declarations shared by modifier UI code.
 #[derive(Clone,Debug,Default)] pub struct PanelType{pub idname:String,pub label:String,pub parent:Option<String>,pub modifier_type:i32}
 #[derive(Clone,Debug,Default)] pub struct Panel{pub panel_type:PanelType,pub layout:Layout,pub modifier_name:String,pub object_name:String,pub error:Option<String>}
 #[derive(Clone,Debug,Default)] pub struct Layout{pub items:Vec<LayoutItem>,pub use_property_split:bool}

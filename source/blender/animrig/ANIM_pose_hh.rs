@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_pose.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_pose.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_pose.hh";
 pub const ORIGINAL_LINES: u32 = 73;
 pub const STATUS: &str = "written-partial: pose evaluation over plain bone transform records";

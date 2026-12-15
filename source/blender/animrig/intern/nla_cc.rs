@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `nla.cc`: NLA strip action/slot assignment
-//! and direct keyframe insertion with NLA value remapping.
-//! Stand-ins: generic action assignment is modelled locally; RNA/NLA
-//! remapping inputs are plain data.
+// Rust equivalent of upstream `nla.cc`: NLA strip action/slot assignment
+// and direct keyframe insertion with NLA value remapping.
+// Stand-ins: generic action assignment is modelled locally; RNA/NLA
+// remapping inputs are plain data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/nla.cc";
 pub const ORIGINAL_LINES: u32 = 251;

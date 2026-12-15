@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/action_iterators.cc` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/action_iterators.cc` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/action_iterators.cc";
 pub const ORIGINAL_LINES: u32 = 289;
 pub const STATUS: &str = "written-partial: RNA/constraint traversal over explicit use records";

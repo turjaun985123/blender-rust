@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_solidify_util.hh` over local stand-in types.
-//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
+// Rust equivalent of upstream `source/blender/modifiers/intern/MOD_solidify_util.hh` over local stand-in types.
+// Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_solidify_util.hh";
 pub const ORIGINAL_LINES: u32 = 29;
@@ -34,7 +34,7 @@ pub const FLAG_SUPPORTS_EDITMODE:u32=1<<3; pub const FLAG_ENABLE_IN_EDITMODE:u32
 pub const FLAG_ACCEPTS_VERTEX_COS_ONLY:u32=1<<10;
 #[derive(Clone,Copy,Debug)] pub struct ModifierTypeInfo{pub idname:&'static str,pub name:&'static str,pub struct_name:&'static str,pub type_id:i32,pub kind:ModifierKind,pub flags:u32,pub properties:&'static[&'static str],pub depends_on_time:bool}
 
-//! Declarations shared by the two solidify implementations.
+// Declarations shared by the two solidify implementations.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum SolidifyMode{Extrude=0,NonManifold=1}
 #[derive(Clone,Debug,Default)] pub struct ModifierEvalContext{pub object_to_world:Mat4,pub is_render:bool,pub time:f32}
 pub trait SolidifyBackend{fn modify_mesh(&self,ctx:&ModifierEvalContext,mesh:Mesh)->Mesh;}

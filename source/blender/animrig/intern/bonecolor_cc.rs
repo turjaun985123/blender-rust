@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `bonecolor.cc`.
-//! Stand-in: theme palette passed in instead of the global UI theme.
+// Rust equivalent of upstream `bonecolor.cc`.
+// Stand-in: theme palette passed in instead of the global UI theme.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/bonecolor.cc";
 pub const ORIGINAL_LINES: u32 = 98;

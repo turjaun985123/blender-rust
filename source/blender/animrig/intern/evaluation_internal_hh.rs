@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `evaluation_internal.hh`: declaration of
-//! per-layer animation evaluation. Stand-in types mirror `evaluation.cc`.
+// Rust equivalent of upstream `evaluation_internal.hh`: declaration of
+// per-layer animation evaluation. Stand-in types mirror `evaluation.cc`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/evaluation_internal.hh";
 pub const ORIGINAL_LINES: u32 = 35;

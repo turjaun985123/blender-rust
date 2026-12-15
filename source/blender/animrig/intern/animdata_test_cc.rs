@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `animdata_test.cc`: related-ID lookup tests.
-//! Stand-ins: IDs are indices into a `Main`; a material/world owns a node tree.
+// Rust equivalent of upstream `animdata_test.cc`: related-ID lookup tests.
+// Stand-ins: IDs are indices into a `Main`; a material/world owns a node tree.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/animdata_test.cc";
 pub const ORIGINAL_LINES: u32 = 78;

@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/ANIM_visualkey.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/ANIM_visualkey.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/ANIM_visualkey.hh";
 pub const ORIGINAL_LINES: u32 = 37;
 pub const STATUS: &str = "written-partial: evaluated matrix supplied as transform record";

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `armature.cc`: pose-bone descendant iterators.
-//! Stand-ins: bones form a name-keyed tree; pose channels are looked up by
-//! name through a hash built on demand.
+// Rust equivalent of upstream `armature.cc`: pose-bone descendant iterators.
+// Stand-ins: bones form a name-keyed tree; pose channels are looked up by
+// name through a hash built on demand.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/armature.cc";
 pub const ORIGINAL_LINES: u32 = 76;

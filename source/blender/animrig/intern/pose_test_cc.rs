@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `pose_test.cc` scenarios: best-slot choice,
-//! applying pose actions (single/multiple slots and objects), blending,
-//! selection, and differing rotation modes.
-//! Stand-in: armatures with BoneA/BoneB pose channels, linear keys.
+// Rust equivalent of upstream `pose_test.cc` scenarios: best-slot choice,
+// applying pose actions (single/multiple slots and objects), blending,
+// selection, and differing rotation modes.
+// Stand-in: armatures with BoneA/BoneB pose channels, linear keys.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/pose_test.cc";
 pub const ORIGINAL_LINES: u32 = 562;

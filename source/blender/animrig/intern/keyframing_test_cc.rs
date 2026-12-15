@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `keyframing_test.cc` scenarios: action
-//! reuse, element selection, pose-bone paths, only-available/replace/
-//! needed, optional frame/group, and NLA time remapping.
-//! Stand-in: IDs own property maps and an optional layered action.
+// Rust equivalent of upstream `keyframing_test.cc` scenarios: action
+// reuse, element selection, pose-bone paths, only-available/replace/
+// needed, optional frame/group, and NLA time remapping.
+// Stand-in: IDs own property maps and an optional layered action.
 
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/keyframing_test.cc";
 pub const ORIGINAL_LINES: u32 = 973;

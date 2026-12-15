@@ -1,4 +1,4 @@
-//! Rust port of upstream Blender file `source/blender/animrig/intern/action_runtime.hh` (self-contained stand-ins; no module wiring).
+// Rust port of upstream Blender file `source/blender/animrig/intern/action_runtime.hh` (self-contained stand-ins; no module wiring).
 pub const ORIGINAL_PATH: &str = "source/blender/animrig/intern/action_runtime.hh";
 pub const ORIGINAL_LINES: u32 = 71;
 pub const STATUS: &str = "written-partial: Main traversal supplied as ID records";
