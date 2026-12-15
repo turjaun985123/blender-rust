@@ -1,18 +1,31 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/intern/gpu_shader_info_baked.cc`.
+//! Intentionally empty translation unit that exists so the shader builder tool can link.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Backend logic over stand-in handles. Native GPU work is recorded as
+//! action values for a future backend to replay; nothing here talks to a
+//! device. Shader text, where present, is an own-word descriptor string
+//! paired with binding descriptors and a CPU mirror of the logic.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_shader_info_baked.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 9;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// This unit carries no code by design: the baked shader-info table is
+/// generated into other units, and this placeholder keeps the builder
+/// tool's link step satisfied. The constants below record that contract.
+pub const IS_INTENTIONALLY_EMPTY: bool = true;
+pub const BAKED_INFO_COUNT: usize = 0;
+/// Names a baked table would provide; empty here by design.
+pub fn baked_info_names() -> &'static [&'static str] { &[] }
+pub fn has_baked_info(_name: &str) -> bool { false }
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn empty_by_design() {
+        assert!(IS_INTENTIONALLY_EMPTY);
+        assert_eq!(BAKED_INFO_COUNT, 0);
+        assert!(baked_info_names().is_empty());
+        assert!(!has_baked_info("anything"));
+    }
+}
+
