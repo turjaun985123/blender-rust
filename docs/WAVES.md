@@ -104,4 +104,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/libc_compat (Wave 23) | 1 | 1 | 0 | 551 | intern/libc_compat |
 
-Cumulative: 3840 written + 4582 written-partial + 3358 stub = 11,782.
+| intern/dbus_dynload (Wave 23) | 2 | 4 | 0 | 1,367 | intern/dbus_dynload |
+
+Cumulative: 3842 written + 4586 written-partial + 3352 stub = 11,782.
