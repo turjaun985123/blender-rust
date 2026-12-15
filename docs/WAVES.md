@@ -40,7 +40,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
 
-| source/blender/editors (Wave 13) | 0 | 3 | 1247 | 2,312 | ED1 uvedit select/smart-stitch/unwrap |
+| source/blender/editors (Wave 13) | 2 | 22 | 1226 | 4,137 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util |
 
 | source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
 
@@ -60,4 +60,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/imbuf (Wave 18) | 29 | 40 | 87 | 5,463 | IMB1 movie/opencolorio/tests |
 
-Cumulative: 1145 written + 1422 written-partial + 9215 stub = 11,782.
+Cumulative: 1086 written + 1396 written-partial + 9300 stub = 11,782.
