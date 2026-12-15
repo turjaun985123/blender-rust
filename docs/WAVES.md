@@ -100,7 +100,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/utfconv (Wave 23) | 5 | 0 | 0 | 1,737 | intern/utfconv |
 
-| build_files (Wave 27) | 67 | 46 | 105 | 46,528 | build_files, build_files |
+| build_files (Wave 27) | 149 | 69 | 0 | 77,310 | build_files, build_files, build_files |
 
 | intern/libc_compat (Wave 23) | 1 | 1 | 0 | 551 | intern/libc_compat |
 
@@ -128,4 +128,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | release (Wave 27) | 1 | 8 | 0 | 3,935 | release |
 
-Cumulative: 4038 written + 4857 written-partial + 2885 stub = 11,782.
+Cumulative: 4119 written + 4880 written-partial + 2781 stub = 11,782.
