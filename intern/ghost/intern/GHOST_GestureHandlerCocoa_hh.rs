@@ -1,19 +1,27 @@
-//! Scaffold stub for upstream Blender file `intern/ghost/intern/GHOST_GestureHandlerCocoa.hh`.
+//! Conversion of upstream Blender file `intern/ghost/intern/GHOST_GestureHandlerCocoa.hh`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Cocoa gesture-handler interface: init binds system, window and view stand-ins.
+//! Ghost convention: logic over stand-in handles; OS/GPU calls are
+//! recorded as actions, never executed. Self-contained file.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/ghost/intern/GHOST_GestureHandlerCocoa.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 22;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] GHOST_SystemCocoa
-// - [ ] GHOST_WindowCocoa
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct GestureHandlerCocoa { pub system: u64, pub window: u64, pub view: u64, pub is_gesture_recognizer_delegate: bool }
+impl GestureHandlerCocoa {
+    pub fn init_with_system_cocoa(system: u64, window: u64, view: u64) -> Self {
+        Self { system, window, view, is_gesture_recognizer_delegate: true }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn binds() {
+        let g = GestureHandlerCocoa::init_with_system_cocoa(1, 2, 3);
+        assert_eq!((g.system, g.window, g.view), (1, 2, 3));
+        assert!(g.is_gesture_recognizer_delegate);
+    }
+}
