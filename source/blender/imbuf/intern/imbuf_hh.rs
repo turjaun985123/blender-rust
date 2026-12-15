@@ -1,18 +1,11 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/intern/imbuf.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Internal imbuf header: platform includes and default DPI.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/imbuf.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written";
+pub const IMB_DPI_DEFAULT: f64 = 72.0;
+/// `O_BINARY`: 0 on POSIX; Rust files are always binary.
+pub const O_BINARY: i32 = if cfg!(windows) { 0x8000 } else { 0 };
+pub fn default_ppm() -> f64 { IMB_DPI_DEFAULT / 0.0254 }
+#[cfg(test)] mod tests { use super::*;
+    #[test] fn dpi(){ assert_eq!(IMB_DPI_DEFAULT,72.0);
+        assert!((default_ppm()-2834.645669).abs()<1e-3); } }
