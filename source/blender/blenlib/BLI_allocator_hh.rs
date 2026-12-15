@@ -103,14 +103,19 @@ struct MemHead { offset: i32 }
 unsafe impl Allocator for RawAllocator {
     fn allocate(&self, size: usize, alignment: usize, _name: &str) -> NonNull<u8> {
         assert!(alignment.is_power_of_two());
-        let total = size + alignment + std::mem::size_of::<MemHead>();
+        // The header word before the returned pointer must itself be
+        // aligned for MemHead even when `alignment` is 1 or 2, so the
+        // effective alignment is at least align_of::<MemHead>().
+        let eff_alignment = alignment.max(std::mem::align_of::<MemHead>());
+        let total = size + eff_alignment + std::mem::size_of::<MemHead>();
         // SAFETY: total >= 1; the header is written inside the allocation.
         unsafe {
             let base = alloc(layout(total, 1));
             let base = NonNull::new(base)
                 .unwrap_or_else(|| std::alloc::handle_alloc_error(layout(total, 1)));
             let raw = base.as_ptr() as usize;
-            let used = (raw + alignment + std::mem::size_of::<MemHead>()) & !(alignment - 1);
+            let used = (raw + std::mem::size_of::<MemHead>() + eff_alignment - 1)
+                & !(eff_alignment - 1);
             let offset = (used - raw) as i32;
             debug_assert!(offset as usize >= std::mem::size_of::<MemHead>());
             (used as *mut MemHead).sub(1).write(MemHead { offset });
@@ -123,7 +128,8 @@ unsafe impl Allocator for RawAllocator {
             let head = (ptr.as_ptr() as *mut MemHead).sub(1);
             let offset = (*head).offset as usize;
             let base = ptr.as_ptr().sub(offset);
-            let total = size + alignment + std::mem::size_of::<MemHead>();
+            let eff_alignment = alignment.max(std::mem::align_of::<MemHead>());
+            let total = size + eff_alignment + std::mem::size_of::<MemHead>();
             dealloc(base, layout(total, 1));
         }
     }

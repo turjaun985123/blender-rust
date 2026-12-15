@@ -34,4 +34,5 @@ duplicate types do not collide during measurement and fixing.
 | 2026-12-15 | b83f49a3 | 49562044184 | cargo check | **3** | 28 | 1 | failure — 124->3; all in BLI_any_hh (CloneAny trait-object receivers) |
 | 2026-12-15 | 0919f6f2 | 49562319910 | cargo check | **0** | 32 | 0 | **SUCCESS — blenlib check green** (1024 baseline -> 0) |
 | 2026-12-15 | 7f19cb66 | 49562563355 | cargo test | **417 (test baseline)** | 67 | 20 | failure — check step green in same run; test-compile errors (E0015 const ×234 in mesh_intersect_test, E0423 type-alias constructors ×90, $crate macro paths, …) |
-| 2026-12-15 | (fix 7) | (pending) | cargo test | ? | | | 6 fixer batches over the 20 files |
+| 2026-12-15 | 87db65e2 | 49563329899 | cargo test | 0 compile errors; **test binary SIGABRT** | 72 | 0 | failure — 2,523 tests compiled; misaligned MemHead write in RawAllocator (alignment=1) aborted the binary, masking all other results |
+| 2026-12-15 | (fix 8) | (pending) | cargo test | ? | | | RawAllocator effective alignment >= align_of::<MemHead>() |
