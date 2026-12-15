@@ -1,19 +1,46 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_bake_attribute_field.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_attribute_field.hh` (commit 7d892b4e).
+//! Bake attribute field input whose type is resolved later.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_attribute_field.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written-partial: fn::FieldInput base reduced to name + dummy-typed value production; full field system is FN_field.hh";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Parameters for producing field input values (mask size upstream).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct GetValuesParams { pub min_array_size: usize }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] DeferredTypeAttributeFieldInput
+/// Field input interface (duplicated minimal form).
+pub trait FieldInput {
+    type Dummy;
+    fn get_values_for_context(&self, params: &GetValuesParams) -> Vec<Self::Dummy>;
+}
+
+/// When reading an attribute field from a bake, the type may not be
+/// known immediately because it used to not be stored. It is derived
+/// later when all actually existing attributes are known; until then
+/// the field produces dummy `f32` values.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DeferredTypeAttributeFieldInput {
+    pub attribute_name: String,
+}
+impl DeferredTypeAttributeFieldInput {
+    pub fn new(attribute_name: impl Into<String>) -> Self {
+        Self { attribute_name: attribute_name.into() }
+    }
+}
+impl FieldInput for DeferredTypeAttributeFieldInput {
+    type Dummy = f32;
+    fn get_values_for_context(&self, params: &GetValuesParams) -> Vec<f32> {
+        vec![0.0; params.min_array_size]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn dummy_values() {
+        let input = DeferredTypeAttributeFieldInput::new("density");
+        assert_eq!(input.attribute_name, "density");
+        assert_eq!(input.get_values_for_context(&GetValuesParams { min_array_size: 3 }), vec![0.0; 3]);
+    }
+}

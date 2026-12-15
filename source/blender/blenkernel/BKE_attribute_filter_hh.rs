@@ -1,20 +1,36 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_attribute_filter.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_filter.hh` (commit 7d892b4e).
+//! Attribute filter interface: process or allow skipping by name.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_filter.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 61;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] AttributeFilter
-// - [ ] Result
+/// Whether an attribute should be processed by an algorithm.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AttributeFilterResult {
+    /// The algorithm is allowed to skip processing the attribute.
+    AllowSkip,
+    /// The attribute should be processed/propagated if at all possible.
+    Process,
+}
+/// Filter deciding per attribute name. Default: process everything.
+pub trait AttributeFilter {
+    fn filter(&self, _name: &str) -> AttributeFilterResult { AttributeFilterResult::Process }
+    /// Utility simplifying the skip check.
+    fn allow_skip(&self, name: &str) -> bool {
+        self.filter(name) == AttributeFilterResult::AllowSkip
+    }
+}
+/// The default filter: processes all attributes.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct DefaultAttributeFilter;
+impl AttributeFilter for DefaultAttributeFilter {}
+pub fn default_filter() -> DefaultAttributeFilter { DefaultAttributeFilter }
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn default_processes_all() {
+        assert_eq!(default_filter().filter("anything"), AttributeFilterResult::Process);
+        assert!(!default_filter().allow_skip(".a_x"));
+    }
+}
