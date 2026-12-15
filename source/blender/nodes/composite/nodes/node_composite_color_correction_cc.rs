@@ -144,34 +144,57 @@ impl Default for Params{fn default()->Self{Self{mask:1.0,
  master:RangeParams::default(),shadows:RangeParams::default(),
  midtones:RangeParams::default(),highlights:RangeParams::default(),
  midtones_start:0.2,midtones_end:0.7,channels:[true;3]}}}
-/// Tonal weights (shadows, midtones, highlights) for a luminance.
-pub fn tonal_weights(lum:f32,start:f32,end:f32)->[f32;3]{
- let s=start.clamp(0.0,1.0);let e=end.clamp(s+1e-6,1.0);
- let mid=if lum<=s||lum>=e{0.0}
-  else{let t=(lum-s)/(e-s);(t*(1.0-t)*4.0).clamp(0.0,1.0)};
- let shadow=clamp01(1.0-lum/e.max(1e-6));
- let highlight=clamp01((lum-s)/(1.0-s).max(1e-6));
- let total=(shadow+mid+highlight).max(1e-6);
- [shadow/total,mid/total,highlight/total]}
-fn apply_range(c:Color,r:&RangeParams,weight:f32,channels:[bool;3])->Color{
- if weight<=0.0{return c;}
- let lum=luminance(c);
+/// Tonal weights (shadows, midtones, highlights) for a level, following
+/// upstream: a 0.10 margin around Midtones Start/End linearly cross-fades
+/// between adjacent ranges; outside the margins exactly one range is 1.
+pub fn tonal_weights(level:f32,start:f32,end:f32)->[f32;3]{
+ let margin=0.10f32;let margin_divider=0.5/margin;
+ let (mut shadows,mut midtones,mut highlights)=(0.0f32,0.0f32,0.0f32);
+ if level<start-margin{shadows=1.0;}
+ else if level<start+margin{
+  midtones=((level-start)*margin_divider)+0.5;shadows=1.0-midtones;}
+ else if level<end-margin{midtones=1.0;}
+ else if level<end+margin{
+  highlights=((level-end)*margin_divider)+0.5;midtones=1.0-highlights;}
+ else{highlights=1.0;}
+ [shadows,midtones,highlights]}
+pub fn correct_pixel(c:Color,p:&Params)->Color{
+ // Upstream combines the ranges first: each parameter is the tonal-
+ // weighted sum of Shadows/Midtones/Highlights, scaled by Master
+ // (Offset instead adds Master), then applied once in the order
+ // saturation, contrast, gain/offset, negative clamp, gamma, mask.
+ let level=(c[0]+c[1]+c[2])/3.0;
+ let w=tonal_weights(level,p.midtones_start,p.midtones_end);
+ let combine=|get:fn(&RangeParams)->f32|
+  w[0]*get(&p.shadows)+w[1]*get(&p.midtones)+w[2]*get(&p.highlights);
+ let saturation=combine(|r|r.saturation)*p.master.saturation;
+ let contrast=combine(|r|r.contrast)*p.master.contrast;
+ let gamma=combine(|r|r.gamma)*p.master.gamma;
+ let gain=combine(|r|r.gain)*p.master.gain;
+ let offset=combine(|r|r.offset)+p.master.offset;
+ // Neutral combined parameters are mathematically the identity
+ // (including the negative clamp and pow(c,1)); return the input
+ // exactly instead of accumulating 1-ulp lerp rounding.
+ if saturation==1.0&&contrast==1.0&&gamma==1.0&&gain==1.0&&offset==0.0{
+  return c;}
+ let luma=luminance(c);
+ let mut corrected=[0.0;3];
+ for i in 0..3{
+  let mut v=luma+saturation*(c[i]-luma);
+  v=0.5+(v-0.5)*contrast;
+  v=v*gain+offset;
+  // Don't allow colors to go negative (or more negative than before).
+  v=c[i].min(0.0).max(v);
+  // Upstream fallback_pow: negative base (or 0 with non-positive
+  // exponent) keeps the pre-gamma value.
+  let inverse_gamma=1.0/gamma;
+  v=if v<0.0||(v==0.0&&inverse_gamma<=0.0){v}else{v.powf(inverse_gamma)};
+  corrected[i]=v;}
+ let mask=p.mask.min(1.0);
  let mut out=c;
  for i in 0..3{
-  if !channels[i]{continue;}
-  let mut v=lerp(lum,c[i],r.saturation);
-  v=(v-0.5)*r.contrast+0.5;
-  v=if v<=0.0{v}else{v.powf(1.0/r.gamma.max(1e-6))};
-  v=v*r.gain+r.offset;
-  out[i]=lerp(c[i],v,weight);}
+  if p.channels[i]{out[i]=lerp(c[i],corrected[i],mask);}}
  out}
-pub fn correct_pixel(c:Color,p:&Params)->Color{
- let mut out=apply_range(c,&p.master,1.0,p.channels);
- let w=tonal_weights(luminance(c),p.midtones_start,p.midtones_end);
- out=apply_range(out,&p.shadows,w[0],p.channels);
- out=apply_range(out,&p.midtones,w[1],p.channels);
- out=apply_range(out,&p.highlights,w[2],p.channels);
- lerp_color(c,[out[0],out[1],out[2],c[3]],clamp01(p.mask))}
 pub fn execute(image:&Image,params:Params)->Image{
  image.map_pixels(|c|correct_pixel(c,&params))}
 #[cfg(test)]

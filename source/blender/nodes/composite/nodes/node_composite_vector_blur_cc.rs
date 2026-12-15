@@ -194,6 +194,12 @@ pub fn vector_blur(image:&Image,speed:&[Vec3],depth:&[f32],p:&VectorBlurParams)-
   let mag=(vx*vx+vy*vy).sqrt();
   if p.speed_max>0.0&&mag>p.speed_max{let s=p.speed_max/mag;vx*=s;vy*=s;}
   if mag<p.speed_min{vx=0.0;vy=0.0;}
+  // Upstream gather_blur returns early for sub-half-pixel motion; with
+  // exactly zero velocity the result is the centre pixel itself. Taking
+  // it directly avoids f32 accumulation error from averaging `samples`
+  // copies of the same colour (32 copies of 0.2 sum/divide to
+  // 0.19999994, not 0.2), so zero speed is an exact identity.
+  if vx==0.0&&vy==0.0{out.pixels[idx]=image.get(x as i32,y as i32);continue;}
   let centre_depth=depth.get(idx).copied().unwrap_or(0.0);
   let mut acc=[0.0f32;4];let mut wsum=0.0f32;
   for i in 0..samples{

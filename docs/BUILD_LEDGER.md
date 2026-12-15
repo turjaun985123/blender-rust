@@ -140,3 +140,4 @@ Wired 2026-12-15 after animrig green (modifiers borrow fix in same push). Isolat
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | fb49edc9 | 49604401297 | cargo check + test | modifiers GREEN 8+261=269, animrig stays green; nodes baseline check 87 errors/83 files, test-compile 176/84 | 1 | 83 | failure — nodes baseline: 61x SocketDecl Eq template, 9x stray-v fragments, ~17 singles |
 | 2026-12-15 | 6b2c93e6 | 49605318670 | cargo check + test | nodes check 0 (87->0); test-compile 1 error/1 file (test borrow gizmos) | 3 | 1 | failure — test-compile only |
+| 2026-12-15 | abbddf60 | 49606357857 | cargo check + test | nodes check 0; tests 1525 pass/12 fail (composite 6, root 4, geometry 1, shader 1; function+texture green) | 4 | 0 | failure — nodes test failures only |

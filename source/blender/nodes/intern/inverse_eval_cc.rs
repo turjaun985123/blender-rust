@@ -134,6 +134,13 @@ pub fn convert_single_socket_value(
     if !old_has_base_type || !new_has_base_type {
         return None;
     }
+    // Upstream: `old_value.get_if(*old_cpp_type)` — a value whose variant
+    // does not match the old socket type yields nullopt, even if that
+    // variant would itself be convertible to the new type (e.g. a Float
+    // value claimed to come from a Geometry socket).
+    if old_value.socket_type() != old_type {
+        return None;
+    }
     convert_value(old_value, new_type)
 }
 

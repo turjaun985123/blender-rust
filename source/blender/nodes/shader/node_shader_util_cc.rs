@@ -394,8 +394,12 @@ mod tests {
         assert!(sh_node_poll_default("ShaderNodeTree").is_ok());
         assert!(sh_node_poll_default("GeometryNodeTree").is_err());
         assert!(common_poll_default("CompositorNodeTree").is_ok());
+        // Upstream vector->float is `(x + y + z) / 3.0f`; use exactly
+        // representable components so the exact average (0.5) can be
+        // asserted without f32 rounding (0.3/0.6/0.9 average to
+        // 0.59999996f32, not 0.6f32).
         assert_eq!(nodestack_get_vec(SOCK_FLOAT, SOCK_VECTOR,
-            [0.3, 0.6, 0.9, 0.0], 0.0)[0], 0.6);
+            [0.25, 0.5, 0.75, 0.0], 0.0)[0], 0.5);
         assert_eq!(nodestack_get_vec(SOCK_RGBA, SOCK_FLOAT,
             [0.5, 0.0, 0.0, 0.0], 0.0), [0.5, 0.5, 0.5, 1.0]);
         let gpu = node_gpu_stack_from_data(SOCK_BOOLEAN, 3,

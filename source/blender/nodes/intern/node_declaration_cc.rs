@@ -354,6 +354,29 @@ impl NodeDeclarationBuilder {
         }
     }
     pub fn finalize(mut self) -> NodeDeclaration {
+        // Upstream root_items/inputs/outputs alias the same
+        // SocketDeclaration objects, so builder mutations (e.g.
+        // `hide_value = true` on the returned declaration) are visible
+        // through every view. This port clones into root_items, so copy
+        // the authoritative flat declarations back before validating.
+        fn sync(items: &mut [ItemDeclaration],
+                inputs: &[SocketDeclaration], outputs: &[SocketDeclaration]) {
+            for item in items {
+                match item {
+                    ItemDeclaration::Socket(s) => {
+                        let flat = if s.in_out == sock::IN { inputs } else { outputs };
+                        if let Some(current) = flat.get(s.index) {
+                            *s = current.clone();
+                        }
+                    }
+                    ItemDeclaration::Panel(p) => sync(&mut p.items, inputs, outputs),
+                    _ => {}
+                }
+            }
+        }
+        let inputs = self.declaration.inputs.clone();
+        let outputs = self.declaration.outputs.clone();
+        sync(&mut self.declaration.root_items, &inputs, &outputs);
         self.build_remaining_anonymous_attribute_relations();
         debug_assert!(self.declaration.assert_valid());
         self.declaration

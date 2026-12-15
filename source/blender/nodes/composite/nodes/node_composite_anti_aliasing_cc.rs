@@ -104,33 +104,42 @@ pub fn hsv_to_rgb(hsv:[f32;3],alpha:f32)->Color{
  let rgb=match i as i32%6{0=>[v,t,p],1=>[q,v,p],2=>[p,v,t],3=>[p,q,v],4=>[t,p,v],_=>[v,p,q]};
  [rgb[0],rgb[1],rgb[2],alpha]}
 
-/// Defaults: Threshold 0.1, Contrast Limit 2.8, Corner Rounding 25.
+/// Upstream defaults/ranges: Threshold 0.2 in [0,1], Contrast Limit 2.0
+/// with minimum 0, Corner Rounding 0.25 in [0,1].
 #[derive(Clone,Copy,Debug,PartialEq)]
 pub struct Params{pub threshold:f32,pub contrast_limit:f32,pub corner_rounding:f32}
-impl Default for Params{fn default()->Self{Self{threshold:0.1,contrast_limit:2.8,corner_rounding:25.0}}}
+impl Default for Params{fn default()->Self{Self{threshold:0.2,contrast_limit:2.0,corner_rounding:0.25}}}
 impl Params{pub fn sanitized(self)->Self{Self{
  threshold:self.threshold.clamp(0.0,1.0),
- contrast_limit:self.contrast_limit.clamp(1.0,10.0),
- corner_rounding:self.corner_rounding.clamp(0.0,100.0)}}}
+ contrast_limit:self.contrast_limit.max(0.0),
+ corner_rounding:self.corner_rounding.clamp(0.0,1.0)}}}
 fn color_distance(a:Color,b:Color)->f32{
  ((a[0]-b[0]).powi(2)+(a[1]-b[1]).powi(2)+(a[2]-b[2]).powi(2)+(a[3]-b[3]).powi(2)).sqrt()}
-/// Edge-aware smoothing standing in for the SMAA passes: a pixel whose
-/// contrast against a neighbour exceeds the threshold (but not the
-/// contrast limit, which marks a real feature edge) is blended toward
-/// that neighbour; corner rounding widens the blend at corners.
+/// Edge-aware smoothing standing in for the SMAA passes. Upstream encodes
+/// the threshold in [0,1] while SMAA expects [0,0.5], hence the halving.
+/// The contrast limit is SMAA local contrast adaptation, not an absolute
+/// cap: an edge is discarded only when a *neighbouring* edge has more
+/// than `contrast_limit` times its contrast (eliminating spurious
+/// crossing edges); a strong isolated edge is still smoothed. Corner
+/// rounding widens the blend at corners.
 pub fn execute(image:&Image,params:Params)->Image{
  let p=params.sanitized();
+ let threshold=p.threshold/2.0;
  let mut out=image.clone();
  for y in 0..image.height as i32{for x in 0..image.width as i32{
   let c=image.get(x,y);
+  let neighbours:[(Color,f32);4]=[(1,0),(-1,0),(0,1),(0,-1)]
+   .map(|(dx,dy)|{let n=image.get_extend(x+dx,y+dy);(n,color_distance(c,n))});
   let mut acc=c;let mut weight=1.0f32;let mut edges=0;
-  for (dx,dy) in [(1,0),(-1,0),(0,1),(0,-1)]{
-   let n=image.get_extend(x+dx,y+dy);let d=color_distance(c,n);
-   if d>p.threshold&&d<p.threshold*p.contrast_limit{
-    edges+=1;let w=0.5*(1.0-p.threshold/d.max(1e-6));
-    for i in 0..4{acc[i]+=n[i]*w;}weight+=w;}}
+  for (i,(n,d)) in neighbours.iter().enumerate(){
+   if *d<=threshold{continue;}
+   let max_neighbour_contrast=neighbours.iter().enumerate()
+    .filter(|(j,_)|*j!=i).map(|(_,(_,od))|*od).fold(0.0f32,f32::max);
+   if max_neighbour_contrast>d*p.contrast_limit{continue;}
+   edges+=1;let w=0.5*(1.0-threshold/d.max(1e-6));
+   for ch in 0..4{acc[ch]+=n[ch]*w;}weight+=w;}
   if edges>=2{
-   let w=p.corner_rounding/100.0*0.5;
+   let w=p.corner_rounding*0.5;
    let diag=image.get_extend(x+1,y+1);
    for i in 0..4{acc[i]+=diag[i]*w;}weight+=w;}
   let mut px=[0.0;4];for i in 0..4{px[i]=acc[i]/weight;}
@@ -147,6 +156,8 @@ mod tests{use super::*;
   let out=execute(&img,Params::default());
   assert!(out.get(1,0)[0]>0.0&&out.get(1,0)[0]<0.4);}
  #[test]fn params_clamped(){
-  let p=Params{threshold:5.0,contrast_limit:0.0,corner_rounding:200.0}.sanitized();
-  assert_eq!((p.threshold,p.contrast_limit,p.corner_rounding),(1.0,1.0,100.0));}
+  // Upstream ranges: Threshold/Corner Rounding clamp to [0,1];
+  // Contrast Limit only floors at 0.
+  let p=Params{threshold:5.0,contrast_limit:-1.0,corner_rounding:200.0}.sanitized();
+  assert_eq!((p.threshold,p.contrast_limit,p.corner_rounding),(1.0,0.0,1.0));}
 }

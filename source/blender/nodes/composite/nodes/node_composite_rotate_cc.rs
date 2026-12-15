@@ -127,8 +127,12 @@ pub fn execute(image:&Image,s:&RotateSettings)->Image{
 /// Rotated bounding-box size if the domain were realized.
 pub fn rotated_size(width:usize,height:usize,angle:f32)->(usize,usize){
  let (s,c)=(angle.sin().abs(),angle.cos().abs());
- let w=(width as f32*c+height as f32*s).ceil() as usize;
- let h=(width as f32*s+height as f32*c).ceil() as usize;
+ // Snap near-integers before ceil: cos(FRAC_PI_2) in f32 is about
+ // -4.4e-8, not 0, so a plain ceil would inflate an exact 50x100
+ // quarter-turn result to 51x101.
+ let snap=|v:f32|{let r=v.round();if (v-r).abs()<1e-3{r}else{v.ceil()}};
+ let w=snap(width as f32*c+height as f32*s) as usize;
+ let h=snap(width as f32*s+height as f32*c) as usize;
  (w.max(1),h.max(1))}
 #[cfg(test)]
 mod tests{use super::*;

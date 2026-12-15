@@ -24,4 +24,6 @@ pub fn conditional_definitions(freestyle:bool, opensubdiv:bool)->Vec<&'static st
  let mut v=vec![]; if freestyle{v.push("WITH_FREESTYLE");} if opensubdiv{v.push("WITH_OPENSUBDIV");} v }
 #[cfg(test)] mod tests{ use super::*;
  #[test] fn discovery(){ let d=NodeDiscovery{lib_name:"x".into(),sources:vec!["a.cc".into()],output_file:"o.cc".into(),output_function:"reg".into()};
-  assert_eq!(d.command("py","src","Ninja").len(),6); assert_eq!(d.extra_args("Unix Makefiles").len(),1); assert_eq!(SOURCES_CC.len(),46); assert_eq!(HEADERS.len(),71); } }
+  assert_eq!(d.command("py","src","Ninja").len(),6); assert_eq!(d.extra_args("Unix Makefiles").len(),1);
+  // Upstream CMakeLists.txt SRC list: 47 .cc sources + 74 headers (121 entries).
+  assert_eq!(SOURCES_CC.len(),47); assert_eq!(HEADERS.len(),74); } }

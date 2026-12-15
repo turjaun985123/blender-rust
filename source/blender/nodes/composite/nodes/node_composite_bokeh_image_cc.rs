@@ -105,25 +105,33 @@ pub fn hsv_to_rgb(hsv:[f32;3],alpha:f32)->Color{
  let rgb=match i as i32%6{0=>[v,t,p],1=>[q,v,p],2=>[p,v,t],3=>[p,q,v],4=>[t,p,v],_=>[v,p,q]};
  [rgb[0],rgb[1],rgb[2],alpha]}
 
-/// Defaults: Flaps 6, Angle 0, Roundness 1, Catadioptric Size 0,
-/// Color Shift 0. Output is a square bokeh kernel image.
+/// Upstream defaults/ranges: Flaps 5 in [3,24], Angle 0, Roundness 0,
+/// Catadioptric Size 0, Color Shift 0 in [-1,1] (positive shifts toward
+/// blue, negative toward red); domain is 512x512. Output is a square
+/// bokeh kernel image.
 #[derive(Clone,Copy,Debug,PartialEq)]
 pub struct Params{pub flaps:i32,pub angle:f32,pub roundness:f32,
  pub catadioptric_size:f32,pub color_shift:f32,pub image_size:usize}
-impl Default for Params{fn default()->Self{Self{flaps:6,angle:0.0,roundness:1.0,
- catadioptric_size:0.0,color_shift:0.0,image_size:128}}}
+impl Default for Params{fn default()->Self{Self{flaps:5,angle:0.0,roundness:0.0,
+ catadioptric_size:0.0,color_shift:0.0,image_size:512}}}
 impl Params{pub fn sanitized(self)->Self{Self{
- flaps:self.flaps.clamp(3,100),angle:self.angle,
+ flaps:self.flaps.clamp(3,24),angle:self.angle,
  roundness:clamp01(self.roundness),
  catadioptric_size:clamp01(self.catadioptric_size),
- color_shift:self.color_shift.clamp(0.0,10.0),
+ color_shift:self.color_shift.clamp(-1.0,1.0),
  image_size:self.image_size.clamp(1,4096)}}}
 /// Radius of the aperture boundary at angle `theta` (unit disc = 1):
 /// blends the polygon (flaps) radius with the circle by roundness.
+/// Upstream orients the polygon so the second vertex lies on the
+/// positive y axis (rotation offset pi/2 - exterior_angle), putting
+/// flat-edge midpoints at pi/2 - sector/2 + k*sector; for 6 flaps a
+/// flat midpoint lies on the +x axis, so the radius at theta=0 is the
+/// apothem cos(pi/6), not the circumradius.
 pub fn aperture_radius(theta:f32,flaps:i32,roundness:f32)->f32{
  let n=flaps.max(3) as f32;
  let sector=std::f32::consts::TAU/n;
- let local=(theta.rem_euclid(sector))-sector*0.5;
+ let flat_midpoint=std::f32::consts::FRAC_PI_2-sector*0.5;
+ let local=(theta-flat_midpoint+sector*0.5).rem_euclid(sector)-sector*0.5;
  let polygon=(sector*0.5).cos()/local.cos().max(1e-6);
  lerp(polygon,1.0,clamp01(roundness))}
 pub fn execute(params:Params)->Image{
@@ -134,11 +142,13 @@ pub fn execute(params:Params)->Image{
  for y in 0..size{for x in 0..size{
   let u=(x as f32+0.5-half)/half;let v=(y as f32+0.5-half)/half;
   let r=(u*u+v*v).sqrt();
-  let theta=v.atan2(u)-p.angle;
+  // Upstream vertex angles decrease with Angle, so sample at theta+angle.
+  let theta=v.atan2(u)+p.angle;
   let boundary=aperture_radius(theta,p.flaps,p.roundness);
   let inner=p.catadioptric_size*boundary;
   let value=if r<=boundary&&r>=inner{1.0}else{0.0};
-  let shift=p.color_shift*0.1*r;
+  // Positive Color Shift moves toward blue (red shrinks), negative to red.
+  let shift=-p.color_shift*0.1*r;
   out.set(x,y,[clamp01(value+shift),value,clamp01(value-shift),value]);}}
  out}
 #[cfg(test)]

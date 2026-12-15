@@ -710,7 +710,7 @@ pub fn find_origin_index_menu_switch(trees: &Trees, start: SocketKey)
 mod tests {
     use super::*;
     #[test] fn bundle_path_tracing() {
-        // Combine(a) -> Separate, trace target of combine input a.
+        // Combine -> Separate -> Consumer, trace target of combine input b.
         let mut combine = NodeRecord::new("NodeCombineBundle");
         combine.items = vec!["a".into(), "b".into()];
         combine.inputs = vec![SocketRecord::new("a", SOCK_FLOAT),
@@ -723,14 +723,24 @@ mod tests {
         let mut bundle_in = SocketRecord::new("Bundle", SOCK_BUNDLE);
         bundle_in.links = vec![LinkRecord { from_node: 0, from_output: 0, is_used: true }];
         separate.inputs = vec![bundle_in];
-        separate.outputs = vec![SocketRecord::new("a", SOCK_FLOAT),
-                                SocketRecord::new("b", SOCK_FLOAT)];
+        let mut separate_a = SocketRecord::new("a", SOCK_FLOAT);
+        separate_a.targets = vec![(2, 0, true)];
+        let mut separate_b = SocketRecord::new("b", SOCK_FLOAT);
+        separate_b.targets = vec![(2, 1, true)];
+        separate.outputs = vec![separate_a, separate_b];
+        // Downstream consumer: upstream `find_target_sockets` only invokes
+        // the target handler for input sockets, never for outputs, so the
+        // bundle-path selection is observed at the consumer inputs that
+        // the Separate Bundle outputs feed.
+        let mut consumer = NodeRecord::new("Consumer");
+        consumer.inputs = vec![SocketRecord::new("a", SOCK_FLOAT),
+                               SocketRecord::new("b", SOCK_FLOAT)];
         let mut trees = Trees::new();
-        trees.insert(1, TreeRecord { nodes: vec![combine, separate],
+        trees.insert(1, TreeRecord { nodes: vec![combine, separate, consumer],
             invalid_link_types: vec![] });
         let targets = find_target_sockets(&trees, SocketKey::top(1, 0, 1, true),
-            &|_, k| !k.is_input, true);
-        assert!(targets.contains(&SocketKey::top(1, 1, 1, false)));
-        assert!(!targets.contains(&SocketKey::top(1, 1, 0, false)));
+            &|_, k| k.is_input && k.node == 2, true);
+        assert!(targets.contains(&SocketKey::top(1, 2, 1, true)));
+        assert!(!targets.contains(&SocketKey::top(1, 2, 0, true)));
     }
 }

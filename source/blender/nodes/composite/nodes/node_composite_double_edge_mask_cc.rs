@@ -95,6 +95,11 @@ impl Default for DoubleEdgeParams{fn default()->Self{
  Self{image_edges:false,only_inside_outer:false}}}
 /// Distance (BFS, pixels) from every pixel to the nearest edge pixel of
 /// the thresholded mask. Image borders count as edges when requested.
+/// With no edge pixels at all (e.g. a full outer mask with image edges
+/// off, which upstream treats as open-ended), upstream jump flooding
+/// leaves every pixel at the non-flooded sentinel texel (-1, -1), so the
+/// distance is the Euclidean distance to that sentinel; this keeps the
+/// gradient finite instead of infinity/infinity = NaN.
 pub fn edge_distance(mask:&Mask,image_edges:bool)->Vec<f32>{
  let (w,h)=(mask.width,mask.height);
  let inside=|x:i32,y:i32|mask.get(x,y)>=0.5;
@@ -107,6 +112,11 @@ pub fn edge_distance(mask:&Mask,image_edges:bool)->Vec<f32>{
    if nx<0||ny<0||nx>=w as i32||ny>=h as i32{image_edges}else{!inside(nx,ny)}});
   if image_edges&&(x==0||y==0||x==w as i32-1||y==h as i32-1){edge=true;}
   if edge{dist[y as usize*w+x as usize]=0.0;queue.push_back((x,y));}}}
+ if queue.is_empty(){
+  for y in 0..h as i32{for x in 0..w as i32{
+   let (dx,dy)=((x+1) as f32,(y+1) as f32);
+   dist[y as usize*w+x as usize]=(dx*dx+dy*dy).sqrt();}}
+  return dist;}
  while let Some((x,y))=queue.pop_front(){
   let d=dist[y as usize*w+x as usize];
   for (dx,dy) in [(1,0),(-1,0),(0,1),(0,-1)]{
@@ -129,10 +139,13 @@ pub fn execute(outer:&Mask,inner:&Mask,params:DoubleEdgeParams)->Mask{
   out.data[idx]=if in_inner&&(!params.only_inside_outer||in_outer){1.0}
    else if !in_outer{0.0}
    else{
+    // Upstream gradient: distance_to_outer / (distance_to_outer +
+    // distance_to_inner). Both distances are finite (seedless
+    // boundaries use the (-1, -1) sentinel, see edge_distance), and
+    // b >= 1 here since the nearest inner-boundary pixel is inside
+    // the inner mask while this pixel is not.
     let a=d_outer[idx];let b=d_inner[idx];
-    if !a.is_finite()&&!b.is_finite(){0.0}
-    else if !b.is_finite(){0.0}
-    else{clamp01(a/(a+b+1.0))}};}}
+    if a+b>0.0{clamp01(a/(a+b))}else{0.0}};}}
  out
 }
 #[cfg(test)]

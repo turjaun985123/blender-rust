@@ -50,23 +50,33 @@ pub const OUTPUTS: &[SocketDef] = &[
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct DensityGrid { pub dims: [usize; 3], pub origin: [f32; 3], pub voxel_size: f32,
                          pub values: Vec<f32> }
-/// Ray-parity point-in-mesh test along +X against triangles.
+/// Point-in-mesh test via the generalized winding number: the summed
+/// signed solid angles of all triangles as seen from `p`, divided by
+/// 4*pi, is +/-1 inside a closed mesh (sign follows triangle
+/// orientation) and 0 outside. This replaces a +X ray-parity test,
+/// which double-counted crossings where the ray passed exactly through
+/// the diagonal shared by two triangles of a quad face (inclusive
+/// barycentric tests on both triangles), flipping parity and leaving
+/// e.g. the y == z voxel centres of a unit cube classified outside.
+/// Upstream fills the interior via OpenVDB meshToVolume/sdfToFogVolume,
+/// so every interior voxel centre must classify as inside.
 pub fn point_inside(p: [f32;3], tris: &[[[f32;3];3]]) -> bool {
-    let mut crossings = 0;
+    let sub = |a: [f32;3]| -> [f64;3] {
+        [a[0] as f64 - p[0] as f64, a[1] as f64 - p[1] as f64, a[2] as f64 - p[2] as f64]
+    };
+    let dot = |a: [f64;3], b: [f64;3]| a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    let mut solid_angle = 0.0f64;
     for t in tris {
-        let (a, b, c) = (t[0], t[1], t[2]);
-        // Barycentric test in the YZ projection, then compare X.
-        let den = (b[1]-c[1])*(a[2]-c[2]) + (c[2]-b[2])*(a[1]-c[1]);
-        if den.abs() < 1e-12 { continue; }
-        let u = ((b[1]-c[1])*(p[2]-c[2]) + (c[2]-b[2])*(p[1]-c[1])) / den;
-        let v = ((c[1]-a[1])*(p[2]-c[2]) + (a[2]-c[2])*(p[1]-c[1])) / den;
-        let w = 1.0 - u - v;
-        if u >= 0.0 && v >= 0.0 && w >= 0.0 {
-            let x = u*a[0] + v*b[0] + w*c[0];
-            if x > p[0] { crossings += 1; }
-        }
+        let (a, b, c) = (sub(t[0]), sub(t[1]), sub(t[2]));
+        let (la, lb, lc) = (dot(a, a).sqrt(), dot(b, b).sqrt(), dot(c, c).sqrt());
+        if la == 0.0 || lb == 0.0 || lc == 0.0 { continue; }
+        // Van Oosterom & Strackee signed solid angle of triangle abc.
+        let cross_bc = [b[1]*c[2] - b[2]*c[1], b[2]*c[0] - b[0]*c[2], b[0]*c[1] - b[1]*c[0]];
+        let num = dot(a, cross_bc);
+        let den = la*lb*lc + dot(a, b)*lc + dot(b, c)*la + dot(c, a)*lb;
+        solid_angle += 2.0 * num.atan2(den);
     }
-    crossings % 2 == 1
+    (solid_angle / (4.0 * std::f64::consts::PI)).abs() > 0.5
 }
 /// Voxels whose centres are inside get `density`, with a linear ramp of
 /// `gradient_width` (world units) measured by distance-to-inside steps
