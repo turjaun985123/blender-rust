@@ -1,20 +1,34 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_script/script_intern.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Internal declarations for the script space operators and registration.
+//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_script/script_intern.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Operator property definition (stand-in for an RNA operator property).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PropertyDef { pub identifier: &'static str, pub kind: &'static str, pub label: &'static str }
+pub const fn prop(identifier: &'static str, kind: &'static str, label: &'static str) -> PropertyDef {
+    PropertyDef { identifier, kind, label }
+}
+/// Operator type definition table entry.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OperatorDef {
+    pub idname: &'static str, pub name: &'static str, pub description: &'static str,
+    pub flags: &'static [&'static str], pub properties: &'static [PropertyDef],
+}
+pub fn find_operator(idname: &str) -> Option<&'static OperatorDef> {
+    OPERATORS.iter().find(|op| op.idname == idname)
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] wmKeyConfig
-// - [ ] wmOperatorType
+pub const OPERATORS: &[OperatorDef] = &[
+    OperatorDef{idname:"SCRIPT_OT_python_file_run",name:"Run Python File",description:"Run Python file",
+        flags:&["OPTYPE_REGISTER","OPTYPE_UNDO","OPTYPE_INTERNAL"],
+        properties:&[prop("filepath","filepath","File Path")]},
+    OperatorDef{idname:"SCRIPT_OT_reload",name:"Reload Scripts",description:"Reload scripts",flags:&[],properties:&[]},
+];
+/// Registration entry points declared here, defined in script_ops / script_edit.
+pub const REGISTRATION_FUNCTIONS: &[&str] = &["script_operatortypes", "script_keymap"];
+#[cfg(test)] mod tests { use super::*;
+ #[test] fn two_operators_declared(){ assert_eq!(OPERATORS.len(),2); }
+}

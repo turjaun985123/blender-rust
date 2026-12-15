@@ -1,18 +1,20 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_project/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Build definition for bf_editor_space_project: include dirs, sources and libraries.
+//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 39;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// CMake library target defined by this file.
+pub const TARGET: &str = "bf_editor_space_project";
+pub const INCLUDE_DIRS: &[&str] = &["../include", "../../makesrna", "../asset", "${CMAKE_BINARY_DIR}/source/blender/makesrna"];
+pub const INCLUDE_SYSTEM_DIRS: &[&str] = &[];
+pub const SOURCES: &[&str] = &["project_ops.cc", "project_splash_ops.cc", "space_project.cc", "project_intern.hh"];
+pub const LIBRARIES: &[&str] = &["bf::blenkernel", "bf::blenlib", "bf::blenloader", "bf::blentranslation", "bf::dna", "bf::imbuf", "bf::intern::guardedalloc", "bf::windowmanager"];
+/// Dependency on the generated RNA prototypes, where declared.
+pub const DEPENDS_ON_RNA: bool = True;
+pub const RNA_DEPENDENCY: &str = "bf_rna";
+#[cfg(test)] mod tests { use super::*;
+ #[test] fn target_and_sources(){ assert!(!TARGET.is_empty()); assert!(!SOURCES.is_empty());
+   assert!(SOURCES.iter().all(|s| s.ends_with(".cc") || s.ends_with(".hh"))); }
+}
