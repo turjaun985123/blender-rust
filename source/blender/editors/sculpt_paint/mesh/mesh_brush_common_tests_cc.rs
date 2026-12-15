@@ -1,5 +1,5 @@
-//! Tests for calc_vert_neighbors_interior: cube and 1D strip.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Tests for calc_vert_neighbors_interior: cube and 1D strip.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/mesh_brush_common_tests.cc";
 pub const ORIGINAL_LINES: u32 = 114;
 pub const STATUS: &str = "written";

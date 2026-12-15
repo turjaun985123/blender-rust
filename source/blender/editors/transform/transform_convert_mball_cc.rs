@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mball.cc`.
-//! Write-only; local stand-ins replace DNA/context/depsgraph types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mball.cc`.
+// Write-only; local stand-ins replace DNA/context/depsgraph types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_mball.cc";
 pub const ORIGINAL_LINES: u32 = 147;
 pub const STATUS: &str = "written-partial: depsgraph tagging and snap projection are stand-in effects";

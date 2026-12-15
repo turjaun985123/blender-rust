@@ -1,7 +1,7 @@
-//! Element preselection preview (`EditMesh_PreSelElem`), mirroring
-//! `editmesh_preselect_elem.cc`: hovered vert/edge/face becomes preview
-//! lines/points, plus Poly Build preview triangles/lines whose colour
-//! follows the preview action (transform / create / delete).
+// Element preselection preview (`EditMesh_PreSelElem`), mirroring
+// `editmesh_preselect_elem.cc`: hovered vert/edge/face becomes preview
+// lines/points, plus Poly Build preview triangles/lines whose colour
+// follows the preview action (transform / create / delete).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_preselect_elem.cc";
 pub const ORIGINAL_LINES: u32 = 422;

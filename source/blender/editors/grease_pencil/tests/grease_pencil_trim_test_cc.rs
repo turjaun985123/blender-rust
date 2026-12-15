@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_trim_test.cc` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_trim_test.cc` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/tests/grease_pencil_trim_test.cc";
 pub const ORIGINAL_LINES: u32 = 411;
 pub const STATUS: &str = "written-partial: trim implementation duplicated as test stand-in (production trim in grease_pencil_trim_cc); upstream fixture coordinates approximated by equivalent topology cases";

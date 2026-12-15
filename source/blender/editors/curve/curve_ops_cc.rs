@@ -1,7 +1,7 @@
-//! Operator/macro/keymap registration for the curve & font editors
-//! (`ED_operatortypes_curve`, `ED_operatormacros_curve`,
-//! `ED_keymap_curve`). Registration order preserved exactly; the
-//! window manager consumes these tables as actions.
+// Operator/macro/keymap registration for the curve & font editors
+// (`ED_operatortypes_curve`, `ED_operatormacros_curve`,
+// `ED_keymap_curve`). Registration order preserved exactly; the
+// window manager consumes these tables as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/curve_ops.cc";
 pub const ORIGINAL_LINES: u32 = 161;

@@ -1,8 +1,8 @@
-//! Clip graph operators: select/box-select/delete/view/disable.
-//! Original: `source/blender/editors/space_clip/clip_graph_ops.cc` (783 lines).
-//! STATUS: written-partial — omitted: wmOperator/event plumbing, View2D
-//! mutation, undo push. Operator table + exec logic over stand-ins.
-#![allow(dead_code)]
+// Clip graph operators: select/box-select/delete/view/disable.
+// Original: `source/blender/editors/space_clip/clip_graph_ops.cc` (783 lines).
+// STATUS: written-partial — omitted: wmOperator/event plumbing, View2D
+// mutation, undo push. Operator table + exec logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_graph_ops.cc";
 pub const ORIGINAL_LINES: u32 = 783;
 pub const STATUS: &str = "written-partial";

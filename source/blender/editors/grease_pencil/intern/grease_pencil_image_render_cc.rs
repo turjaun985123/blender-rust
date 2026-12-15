@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_image_render.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_image_render.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_image_render.cc";
 pub const ORIGINAL_LINES: u32 = 661;
 pub const STATUS: &str = "written-partial: GPU immediate-mode drawing replaced by recorded draw commands; material shader/texture sampling omitted";

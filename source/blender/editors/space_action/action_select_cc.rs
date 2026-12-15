@@ -1,9 +1,9 @@
-//! Keyframe selection operators for the Action editor.
-//! Original: `source/blender/editors/space_action/action_select.cc` (2481 lines).
-//! STATUS: written-partial — operator table + selection logic over keyframe
-//! stand-ins; omitted: live animfilter channels, gesture/modal handling,
-//! Grease-Pencil/mask channel specifics, notifier dispatch.
-#![allow(dead_code)]
+// Keyframe selection operators for the Action editor.
+// Original: `source/blender/editors/space_action/action_select.cc` (2481 lines).
+// STATUS: written-partial — operator table + selection logic over keyframe
+// stand-ins; omitted: live animfilter channels, gesture/modal handling,
+// Grease-Pencil/mask channel specifics, notifier dispatch.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_select.cc";
 pub const ORIGINAL_LINES: u32 = 2481;
 pub const STATUS: &str = "written-partial";

@@ -1,5 +1,5 @@
-//! Project space type: regions, operators and lifecycle callbacks.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Project space type: regions, operators and lifecycle callbacks.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/space_project.cc";
 pub const ORIGINAL_LINES: u32 = 263;

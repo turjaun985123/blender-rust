@@ -1,6 +1,6 @@
-//! Edit-mesh undo: snapshot encode/decode of mesh elements and custom
-//! data layers, with run-length encoding for uniform layers and
-//! chunked storage sizing, over stand-in element arrays.
+// Edit-mesh undo: snapshot encode/decode of mesh elements and custom
+// data layers, with run-length encoding for uniform layers and
+// chunked storage sizing, over stand-in element arrays.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_undo.cc";
 pub const ORIGINAL_LINES: u32 = 1344;
 pub const STATUS: &str = "written-partial: BMesh/DNA element layout, arraystore integration, depsgraph/object lookup and undo-system registration omitted; snapshot, RLE, chunking and restore logic implemented over stand-ins";

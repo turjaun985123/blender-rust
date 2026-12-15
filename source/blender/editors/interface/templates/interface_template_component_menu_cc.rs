@@ -1,5 +1,5 @@
-//! Component menu template: block-menu args (propname truncated to
-//! 64 bytes) and menu/block geometry over stand-in types.
+// Component menu template: block-menu args (propname truncated to
+// 64 bytes) and menu/block geometry over stand-in types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_component_menu.cc";
 pub const ORIGINAL_LINES: u32 = 73;

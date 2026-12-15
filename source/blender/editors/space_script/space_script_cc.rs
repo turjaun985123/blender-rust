@@ -1,5 +1,5 @@
-//! Script space type: header/window regions and lifecycle callbacks.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Script space type: header/window regions and lifecycle callbacks.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_script/space_script.cc";
 pub const ORIGINAL_LINES: u32 = 221;

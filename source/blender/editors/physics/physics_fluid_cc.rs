@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/physics/physics_fluid.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/physics_fluid.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/physics_fluid.cc";
 pub const ORIGINAL_LINES: u32 = 866;
 pub const STATUS: &str = "written-partial: Mantaflow solver/threaded job and cache file IO over stand-ins";

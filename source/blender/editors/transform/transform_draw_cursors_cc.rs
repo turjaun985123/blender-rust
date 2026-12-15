@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_draw_cursors.cc`: help-line and
-//! arrow cursor drawing during modal transform, expressed as segment/arrow
-//! geometry with foreground/background passes (GPU submission is caller's).
+// Rust equivalent of Blender `transform_draw_cursors.cc`: help-line and
+// arrow cursor drawing during modal transform, expressed as segment/arrow
+// geometry with foreground/background passes (GPU submission is caller's).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_draw_cursors.cc";
 pub const ORIGINAL_LINES: u32 = 267;

@@ -1,5 +1,5 @@
-//! Rust equivalent of the region drawing declarations; GPU objects
-//! are local stand-ins recording the requested operations.
+// Rust equivalent of the region drawing declarations; GPU objects
+// are local stand-ins recording the requested operations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_draw.hh";
 pub const ORIGINAL_LINES: u32 = 39;

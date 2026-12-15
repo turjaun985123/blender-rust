@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_gizmo_3d_cage.cc`: 3D cage gizmo
-//! group (VIEW3D_GGT_xform_cage) — one cage gizmo whose 27 parts invoke
-//! TRANSFORM_OT_resize with per-part constraint axes and center overrides.
+// Rust equivalent of Blender `transform_gizmo_3d_cage.cc`: 3D cage gizmo
+// group (VIEW3D_GGT_xform_cage) — one cage gizmo whose 27 parts invoke
+// TRANSFORM_OT_resize with per-part constraint axes and center overrides.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo_3d_cage.cc";
 pub const ORIGINAL_LINES: u32 = 232;

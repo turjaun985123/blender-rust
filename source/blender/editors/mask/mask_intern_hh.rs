@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_intern.hh";
 pub const ORIGINAL_LINES: u32 = 151;
 pub const STATUS: &str = "written";

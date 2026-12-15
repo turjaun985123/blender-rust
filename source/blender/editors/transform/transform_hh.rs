@@ -1,9 +1,9 @@
-//! Rust equivalent of Blender `transform.hh`: core transform types —
-//! context/flag/modifier/snap/constraint/state enums with upstream bit
-//! values, modal keymap items, TransData family, TransSnap, TransCon,
-//! MouseInput, custom-data containers, TransDataContainer, TransInfo, and
-//! the mode/convert callback tables. Pointer fields become owned stand-ins
-//! or indices; callback slots are function-pointer types.
+// Rust equivalent of Blender `transform.hh`: core transform types —
+// context/flag/modifier/snap/constraint/state enums with upstream bit
+// values, modal keymap items, TransData family, TransSnap, TransCon,
+// MouseInput, custom-data containers, TransDataContainer, TransInfo, and
+// the mode/convert callback tables. Pointer fields become owned stand-ins
+// or indices; callback slots are function-pointer types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform.hh";
 pub const ORIGINAL_LINES: u32 = 1186;

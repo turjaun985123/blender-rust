@@ -1,11 +1,11 @@
-//! Depth eyedropper (`UI_OT_eyedropper_depth`): sample distance from
-//! the view point to the surface under the cursor in the 3D View
-//! into a float property (by button or `prop_data_path`), with drag
-//! accumulation averaging, unit-formatted cursor label, autokeyframe
-//! on set, and cancel-restore.
-//!
-//! Depth-buffer/autodist query is a stand-in input; distance,
-//! accumulation, formatting and modal logic are real.
+// Depth eyedropper (`UI_OT_eyedropper_depth`): sample distance from
+// the view point to the surface under the cursor in the 3D View
+// into a float property (by button or `prop_data_path`), with drag
+// accumulation averaging, unit-formatted cursor label, autokeyframe
+// on set, and cancel-restore.
+//
+// Depth-buffer/autodist query is a stand-in input; distance,
+// accumulation, formatting and modal logic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_depth.cc";
 pub const ORIGINAL_LINES: u32 = 503;

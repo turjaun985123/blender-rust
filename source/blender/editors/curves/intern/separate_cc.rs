@@ -1,4 +1,4 @@
-//! CURVES_OT_separate: move selected curves/points to a new object.
+// CURVES_OT_separate: move selected curves/points to a new object.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/separate.cc";
 pub const ORIGINAL_LINES: u32 = 139;
 pub const STATUS: &str = "written";

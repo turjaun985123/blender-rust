@@ -1,10 +1,10 @@
-//! Internal declarations for the keyframe copy/paste buffer:
-//! `KeyframeCopyBuffer`, bone-name flipping, and the four paste-buffer
-//! RNA-path matching predicates (strictest to loosest).
-//!
-//! Stand-ins: F-Curves are (rna_path, array_index, key frames); the
-//! animated-ID pointer per slot is an ID name string, since its only
-//! use upstream is resolving RNA paths for property names.
+// Internal declarations for the keyframe copy/paste buffer:
+// `KeyframeCopyBuffer`, bone-name flipping, and the four paste-buffer
+// RNA-path matching predicates (strictest to loosest).
+//
+// Stand-ins: F-Curves are (rna_path, array_index, key frames); the
+// animated-ID pointer per slot is an ID name string, since its only
+// use upstream is resolving RNA paths for property names.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/keyframes_general_intern.hh";

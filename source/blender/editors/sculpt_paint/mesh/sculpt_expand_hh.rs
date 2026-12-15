@@ -1,7 +1,7 @@
-//! Sculpt Expand operator cache (header): falloff/target/recursion kinds and
-//! the modal cache holding per-vertex and per-face falloff values.
-//! Stand-in: brush/paint/scene pointers become plain settings fields; the
-//! snap face-set set is a Vec; node mask is a Vec of node indices.
+// Sculpt Expand operator cache (header): falloff/target/recursion kinds and
+// the modal cache holding per-vertex and per-face falloff values.
+// Stand-in: brush/paint/scene pointers become plain settings fields; the
+// snap face-set set is a Vec; node mask is a Vec of node indices.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_expand.hh";
 pub const ORIGINAL_LINES: u32 = 176;
 pub const STATUS: &str = "written-partial: Brush/Paint/Scene pointers and IndexMask as plain fields, Cache layout and enums faithful";

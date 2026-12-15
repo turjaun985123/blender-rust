@@ -1,11 +1,11 @@
-//! Animation channel list editing: selection, settings flushing,
-//! reordering, grouping, deletion, baking and the `ANIM_OT_channels_*`
-//! operators.
-//!
-//! Original: `source/blender/editors/animation/anim_channels_edit.cc`.
-//! Logic runs over stand-in [`Channel`] rows (parent links encode the
-//! expander hierarchy); RNA property edits, depsgraph tagging, notifiers
-//! and the new-animfilter arena are recorded as [`EditAction`]s.
+// Animation channel list editing: selection, settings flushing,
+// reordering, grouping, deletion, baking and the `ANIM_OT_channels_*`
+// operators.
+//
+// Original: `source/blender/editors/animation/anim_channels_edit.cc`.
+// Logic runs over stand-in [`Channel`] rows (parent links encode the
+// expander hierarchy); RNA property edits, depsgraph tagging, notifiers
+// and the new-animfilter arena are recorded as [`EditAction`]s.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_channels_edit.cc";
 pub const ORIGINAL_LINES: u32 = 6497;

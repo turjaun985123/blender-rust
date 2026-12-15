@@ -1,13 +1,13 @@
-//! Animation channel type definitions (`bAnimChannelType` table).
-//!
-//! Original: `source/blender/editors/animation/anim_channels_defines.cc`.
-//! Upstream defines one callback table per channel type (summary, scene,
-//! object, group, F-curve, NLA, every data-expander, shape key, grease
-//! pencil, mask, ...) plus generic setting get/set and channel-row
-//! drawing/widget layout. Here each table entry is a [`ChannelTypeDef`]
-//! row and callbacks become decision logic over stand-in elements; GPU
-//! backdrop drawing, RNA name properties and theme lookup are recorded
-//! as [`DrawAction`]s.
+// Animation channel type definitions (`bAnimChannelType` table).
+//
+// Original: `source/blender/editors/animation/anim_channels_defines.cc`.
+// Upstream defines one callback table per channel type (summary, scene,
+// object, group, F-curve, NLA, every data-expander, shape key, grease
+// pencil, mask, ...) plus generic setting get/set and channel-row
+// drawing/widget layout. Here each table entry is a [`ChannelTypeDef`]
+// row and callbacks become decision logic over stand-in elements; GPU
+// backdrop drawing, RNA name properties and theme lookup are recorded
+// as [`DrawAction`]s.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_channels_defines.cc";
 pub const ORIGINAL_LINES: u32 = 6606;

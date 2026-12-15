@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender `transform_mode_bend.cc`: bend elements around
-//! a pivot axis defined by warp start/end, tangent and normal. Angle and
-//! radius come from mouse/numeric input with grid snapping; per-element
-//! falloff (`factor`, grease-pencil extra) scales the angle.
+// Rust equivalent of Blender `transform_mode_bend.cc`: bend elements around
+// a pivot axis defined by warp start/end, tangent and normal. Angle and
+// radius come from mouse/numeric input with grid snapping; per-element
+// falloff (`factor`, grease-pencil extra) scales the angle.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_bend.cc";
 pub const ORIGINAL_LINES: u32 = 349;

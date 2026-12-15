@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_util.cc`.
-//! Stand-in types model Main/objects/spaces; mode-entry side effects are
-//! recorded as decisions instead of calling the real editors.
+// Rust equivalent of upstream `source/blender/editors/util/ed_util.cc`.
+// Stand-in types model Main/objects/spaces; mode-entry side effects are
+// recorded as decisions instead of calling the real editors.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_util.cc";
 pub const ORIGINAL_LINES: u32 = 471;

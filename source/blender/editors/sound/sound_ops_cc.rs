@@ -1,5 +1,5 @@
-//! Sound operators: open (mono), animation-flag update/bake, mixdown job
-//! planning with container/codec/format rules, pack/unpack.
+// Sound operators: open (mono), animation-flag update/bake, mixdown job
+// planning with container/codec/format rules, pack/unpack.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sound/sound_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1046;
 pub const STATUS: &str = "written-partial: Audaspace decode/mixdown, DNA bSound/Scene access, file selector, WM jobs, packfile IO";

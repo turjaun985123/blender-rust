@@ -1,5 +1,5 @@
-//! Sequencer timeline drawing: strip layout decisions, overlays, cache,
-//! grid/markers and the blade (split) gizmo, as recorded draw commands.
+// Sequencer timeline drawing: strip layout decisions, overlays, cache,
+// grid/markers and the blade (split) gizmo, as recorded draw commands.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_timeline_draw.cc";
 pub const ORIGINAL_LINES: u32 = 2511;
 pub const STATUS: &str = "written-partial: GPU/text/icon/waveform-job rendering recorded as draw commands; layout, visibility, text and blade-split logic implemented over stand-ins";

@@ -1,4 +1,4 @@
-//! Screenshot operators (whole window and single editor area).
+// Screenshot operators (whole window and single editor area).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screendump.cc";
 pub const ORIGINAL_LINES: u32 = 286;
 pub const STATUS: &str = "written-partial: GPU window pixel readback, file-selector UI and ImBuf writing omitted";

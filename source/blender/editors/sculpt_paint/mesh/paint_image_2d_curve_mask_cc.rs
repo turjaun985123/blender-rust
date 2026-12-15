@@ -1,5 +1,5 @@
-//! 2D paint curve mask cache: AA sampling of brush falloff curve.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// 2D paint curve mask cache: AA sampling of brush falloff curve.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_image_2d_curve_mask.cc";
 pub const ORIGINAL_LINES: u32 = 193;
 pub const STATUS: &str = "written";

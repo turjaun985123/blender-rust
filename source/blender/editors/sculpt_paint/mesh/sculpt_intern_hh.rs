@@ -1,4 +1,4 @@
-//! Internal sculpt declarations: stroke cache, polls, symmetry, orig data.
+// Internal sculpt declarations: stroke cache, polls, symmetry, orig data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_intern.hh";
 pub const ORIGINAL_LINES: u32 = 1015;
 pub const STATUS: &str = "written-partial: BVH raycast, PBVH node queries, BMesh/SubdivCCG neighbor gathering, texture sampling and undo-node storage replaced by stand-in data and plans";

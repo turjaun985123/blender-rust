@@ -1,16 +1,16 @@
-//! Color-space selection menu (`UI_MT_color_space_select` upstream).
-//!
-//! The menu lists the color spaces of the color-management config,
-//! grouped by their slash-separated *family* path: families below the
-//! current level become sub-menus (the same menu type, re-invoked with
-//! a deeper parent path in the context), spaces at the current level
-//! become buttons that set the target RNA enum property to the space's
-//! index and update it. At the root level a trailing "Working Space"
-//! entry selects the `scene_linear` space.
-//!
-//! The grouping/sorting algorithm is implemented in full over
-//! stand-in color spaces; the RNA property write and the live
-//! menu/block construction are recorded as actions.
+// Color-space selection menu (`UI_MT_color_space_select` upstream).
+//
+// The menu lists the color spaces of the color-management config,
+// grouped by their slash-separated *family* path: families below the
+// current level become sub-menus (the same menu type, re-invoked with
+// a deeper parent path in the context), spaces at the current level
+// become buttons that set the target RNA enum property to the space's
+// index and update it. At the root level a trailing "Working Space"
+// entry selects the `scene_linear` space.
+//
+// The grouping/sorting algorithm is implemented in full over
+// stand-in color spaces; the RNA property write and the live
+// menu/block construction are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_ops_color.cc";
 pub const ORIGINAL_LINES: u32 = 214;

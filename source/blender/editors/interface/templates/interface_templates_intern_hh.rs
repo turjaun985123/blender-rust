@@ -1,10 +1,10 @@
-//! Interface template: `interface_templates_intern.hh` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_templates_intern.hh` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_templates_intern.hh";
 pub const ORIGINAL_LINES: u32 = 112;
 pub const STATUS: &str = "written";
 
-//! Shared declarations between interface/templates files.
+// Shared declarations between interface/templates files.
 pub const CURVE_ZOOM_MAX: f32 = 1.0 / 25.0;
 pub const ERROR_LIBDATA_MESSAGE: &str = "Cannot edit external library data";
 pub const UI_UNIT_X: f32 = 20.0;

@@ -1,8 +1,8 @@
-//! Rust conversion of Blender `node_shader_preview.cc`: shader node previews.
-//! Non-shader sockets preview through AOV passes in one render; shader
-//! sockets get their own view layers. Job/render state modelled over
-//! stand-ins; actual rendering, material duplication and ImBuf handling
-//! omitted.
+// Rust conversion of Blender `node_shader_preview.cc`: shader node previews.
+// Non-shader sockets preview through AOV passes in one render; shader
+// sockets get their own view layers. Job/render state modelled over
+// stand-ins; actual rendering, material duplication and ImBuf handling
+// omitted.
 use std::collections::HashMap;
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_shader_preview.cc";
 pub const ORIGINAL_LINES: u32 = 853;

@@ -1,11 +1,11 @@
-//! Rust equivalent of upstream `wm_files.cc`: blend-file read/write,
-//! homefile/factory/userpref handling, recent-file history, autosave,
-//! open/save/recover operators and the close/overwrite/autorun/
-//! modified-images dialogs over stand-in Main/WM/operator records.
-//! BLO file IO, thumbnail rendering, UI popup construction and Python
-//! callbacks are recorded actions; validation, sequencing, history and
-//! autosave naming, incremental-save numbering, trust resolution and
-//! operator tables are real logic.
+// Rust equivalent of upstream `wm_files.cc`: blend-file read/write,
+// homefile/factory/userpref handling, recent-file history, autosave,
+// open/save/recover operators and the close/overwrite/autorun/
+// modified-images dialogs over stand-in Main/WM/operator records.
+// BLO file IO, thumbnail rendering, UI popup construction and Python
+// callbacks are recorded actions; validation, sequencing, history and
+// autosave naming, incremental-save numbering, trust resolution and
+// operator tables are real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_files.cc";
 pub const ORIGINAL_LINES: u32 = 5345;

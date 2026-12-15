@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/anim_markers.cc`.
-//! Time-marker model, selection, drawing geometry (as draw commands)
-//! and the MARKER_OT_* operator table/logic over stand-ins. Context,
-//! region and GPU/text rendering execution are recorded as actions.
+// Rust port of `source/blender/editors/animation/anim_markers.cc`.
+// Time-marker model, selection, drawing geometry (as draw commands)
+// and the MARKER_OT_* operator table/logic over stand-ins. Context,
+// region and GPU/text rendering execution are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_markers.cc";
 pub const ORIGINAL_LINES: u32 = 2181;

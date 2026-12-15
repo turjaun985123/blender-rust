@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/include/BIF_glutil.hh` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/include/BIF_glutil.hh` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/BIF_glutil.hh";
 pub const ORIGINAL_LINES: u32 = 106;
 pub const STATUS: &str = "written-partial: GPU shader/texture execution recorded as draw actions; quad geometry and border-corner layout computed over stand-ins";

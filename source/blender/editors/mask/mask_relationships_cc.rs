@@ -1,6 +1,6 @@
-//! Mask parent set/clear operators.
-//! Original: `source/blender/editors/mask/mask_relationships.cc` (175 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Mask parent set/clear operators.
+// Original: `source/blender/editors/mask/mask_relationships.cc` (175 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_relationships.cc";
 pub const ORIGINAL_LINES: u32 = 175;
 pub const STATUS: &str = "written-partial: tracking-object/track lookup, evaluated parent transform and RNA operator registration";

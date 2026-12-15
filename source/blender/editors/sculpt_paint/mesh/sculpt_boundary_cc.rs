@@ -1,8 +1,8 @@
-//! Boundary brush: find the boundary loop under the cursor, propagate
-//! topology steps into the mesh, and deform (bend/expand/inflate/grab/
-//! twist/smooth) with distance falloff. Stand-ins: mesh/grids/BMesh share
-//! one adjacency+positions core; PBVH nodes -> vert slices; GPU preview ->
-//! preview geometry. Enum values verified in DNA_brush_enums.h.
+// Boundary brush: find the boundary loop under the cursor, propagate
+// topology steps into the mesh, and deform (bend/expand/inflate/grab/
+// twist/smooth) with distance falloff. Stand-ins: mesh/grids/BMesh share
+// one adjacency+positions core; PBVH nodes -> vert slices; GPU preview ->
+// preview geometry. Enum values verified in DNA_brush_enums.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_boundary.cc";
 pub const ORIGINAL_LINES: u32 = 3659;
 pub const STATUS: &str = "written-partial: grids/BMesh/PBVH/GPU stand-ins, boundary search/propagation/deform/falloff faithful";

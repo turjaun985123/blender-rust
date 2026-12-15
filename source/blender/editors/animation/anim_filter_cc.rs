@@ -1,18 +1,18 @@
-//! Rust port of `source/blender/editors/animation/anim_filter.cc`.
-//!
-//! The legacy animation filtering system: resolving the animation
-//! context from the active editor space, then building the filtered
-//! `bAnimListElem` channel list for action/shape-key/grease-pencil/
-//! mask/cache-file/dope-sheet/graph/NLA/timeline modes — F-Curve
-//! visibility/selection/name/error filtering, action slots and
-//! groups, NLA tracks/strips, shape keys, grease pencil layers,
-//! masks, and the dope-sheet object/scene traversal — plus the new
-//! `ChannelArena` ownership/hash/active-channel machinery and space
-//! synchronisation helpers at the end of the file.
-//!
-//! DNA/RNA/context access is stand-in data; filter predicates,
-//! traversal order, summary handling and list cleanup are the
-//! original logic. UI/depsgraph effects are recorded as actions.
+// Rust port of `source/blender/editors/animation/anim_filter.cc`.
+//
+// The legacy animation filtering system: resolving the animation
+// context from the active editor space, then building the filtered
+// `bAnimListElem` channel list for action/shape-key/grease-pencil/
+// mask/cache-file/dope-sheet/graph/NLA/timeline modes — F-Curve
+// visibility/selection/name/error filtering, action slots and
+// groups, NLA tracks/strips, shape keys, grease pencil layers,
+// masks, and the dope-sheet object/scene traversal — plus the new
+// `ChannelArena` ownership/hash/active-channel machinery and space
+// synchronisation helpers at the end of the file.
+//
+// DNA/RNA/context access is stand-in data; filter predicates,
+// traversal order, summary handling and list cleanup are the
+// original logic. UI/depsgraph effects are recorded as actions.
 
 use std::collections::HashSet;
 

@@ -1,10 +1,10 @@
-//! Cloth brush + cloth filter: simulation-area falloff, length/softbody/pin/
-//! deformation constraint building, force calculation per deform type, the
-//! iterative constraint solver, collision response stand-in, and the modal
-//! cloth filter (gravity/inflate/expand/pinch/scale).
-//! Stand-in: mesh/grids/BMesh unified as indexed verts + neighbor lists;
-//! PBVH nodes are index ranges; BVH collision is a sphere-collider list;
-//! automasking/texture factors arrive precomputed; GPU cursor draw omitted.
+// Cloth brush + cloth filter: simulation-area falloff, length/softbody/pin/
+// deformation constraint building, force calculation per deform type, the
+// iterative constraint solver, collision response stand-in, and the modal
+// cloth filter (gravity/inflate/expand/pinch/scale).
+// Stand-in: mesh/grids/BMesh unified as indexed verts + neighbor lists;
+// PBVH nodes are index ranges; BVH collision is a sphere-collider list;
+// automasking/texture factors arrive precomputed; GPU cursor draw omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_cloth.cc";
 pub const ORIGINAL_LINES: u32 = 2574;
 pub const STATUS: &str = "written-partial: PBVH/SubdivCCG/BMesh unified to indexed verts, BVH collision as sphere colliders, automask/texture precomputed, GPU draw omitted; solver/constants faithful";

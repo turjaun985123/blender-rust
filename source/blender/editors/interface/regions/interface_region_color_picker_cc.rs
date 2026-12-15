@@ -1,9 +1,9 @@
-//! Color-picker popup region: RGB/HSV(HSL) conversion with hue-preserving
-//! compat variants, linear/perceptual slider state without numerical
-//! drift while editing, hex field, hide/reveal of slider sets, tooltips
-//! and block layout plan over stand-ins. RNA/color-management execution
-//! is recorded as actions; perceptual space uses the sRGB transfer curve
-//! as the stand-in for the color-picking role.
+// Color-picker popup region: RGB/HSV(HSL) conversion with hue-preserving
+// compat variants, linear/perceptual slider state without numerical
+// drift while editing, hex field, hide/reveal of slider sets, tooltips
+// and block layout plan over stand-ins. RNA/color-management execution
+// is recorded as actions; perceptual space uses the sRGB transfer curve
+// as the stand-in for the color-picking role.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_color_picker.cc";
 pub const ORIGINAL_LINES: u32 = 1227;

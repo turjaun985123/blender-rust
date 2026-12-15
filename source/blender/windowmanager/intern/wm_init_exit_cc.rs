@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream `wm_init_exit.cc`: startup/shutdown
-//! sequencing over stand-in global/context records. GHOST, GPU, Python,
-//! sound, editors and every subsystem init/free are recorded actions in
-//! upstream order; the branching (background vs interactive, splash and
-//! last-project checks, exit-action gating, delayed exit) is real logic.
+// Rust equivalent of upstream `wm_init_exit.cc`: startup/shutdown
+// sequencing over stand-in global/context records. GHOST, GPU, Python,
+// sound, editors and every subsystem init/free are recorded actions in
+// upstream order; the branching (background vs interactive, splash and
+// last-project checks, exit-action gating, delayed exit) is real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_init_exit.cc";
 pub const ORIGINAL_LINES: u32 = 791;

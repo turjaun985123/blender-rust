@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm.cc";
 pub const ORIGINAL_LINES: u32 = 658;
 pub const STATUS: &str = "written-partial: blend read/write, XR session, Python callbacks, GHOST main loop";
 
-//! Window-manager core: operator stack (cap 32 registered), keyconfig init,
-//! WM_check sequencing, default WM creation, close/free, main-loop steps.
+// Window-manager core: operator stack (cap 32 registered), keyconfig init,
+// WM_check sequencing, default WM creation, close/free, main-loop steps.
 pub const MAX_OP_REGISTERED: usize = 32;
 pub const WM_INIT_FLAG_WINDOW: u32 = 1 << 0;
 pub const WM_INIT_FLAG_KEYCONFIG: u32 = 1 << 1;

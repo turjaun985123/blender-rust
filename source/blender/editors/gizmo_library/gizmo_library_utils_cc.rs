@@ -1,5 +1,5 @@
-//! Common gizmo interaction math: value<->offset, color, projection.
-//! Window/region access is recorded as data; matrix math is real.
+// Common gizmo interaction math: value<->offset, color, projection.
+// Window/region access is recorded as data; matrix math is real.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/gizmo_library_utils.cc";
 pub const ORIGINAL_LINES: u32 = 295;
 pub const STATUS: &str = "written";

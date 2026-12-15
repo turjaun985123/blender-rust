@@ -1,7 +1,7 @@
-//! Wayland window-icon generation plan (stand-in port).
-//! The embedded SVG rasterisation itself is modelled: buffer clearing and
-//! the fit/centre geometry are real; the actual SVG paint is a named
-//! omission supplied by the caller's rasterizer closure.
+// Wayland window-icon generation plan (stand-in port).
+// The embedded SVG rasterisation itself is modelled: buffer clearing and
+// the fit/centre geometry are real; the actual SVG paint is a named
+// omission supplied by the caller's rasterizer closure.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_icon.cc";
 pub const ORIGINAL_LINES: u32 = 61;
 pub const STATUS: &str = "written-partial: embedded SVG bytes and SVG rasterizer modelled as caller closure";

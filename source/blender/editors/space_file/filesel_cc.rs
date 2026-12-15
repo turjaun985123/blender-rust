@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `filesel.cc`: file/asset browser parameters,
-//! layout geometry (list/thumbnail tiles, attribute columns), selection
-//! helpers, autocomplete matching and rename state.
+// Rust equivalent of Blender `filesel.cc`: file/asset browser parameters,
+// layout geometry (list/thumbnail tiles, attribute columns), selection
+// helpers, autocomplete matching and rename state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/filesel.cc";
 pub const ORIGINAL_LINES: u32 = 1542;

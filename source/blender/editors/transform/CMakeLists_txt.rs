@@ -1,9 +1,9 @@
-//! Rust transcription of the transform editor's build definition.
-//!
-//! The upstream file declares one static library, its sources, include
-//! directories, link dependencies and an ordering dependency on the RNA
-//! target. Those declarations are reproduced here as typed data with
-//! small query helpers, so other converted modules can consume them.
+// Rust transcription of the transform editor's build definition.
+//
+// The upstream file declares one static library, its sources, include
+// directories, link dependencies and an ordering dependency on the RNA
+// target. Those declarations are reproduced here as typed data with
+// small query helpers, so other converted modules can consume them.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 133;

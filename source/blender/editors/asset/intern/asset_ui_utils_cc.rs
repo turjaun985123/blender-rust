@@ -1,8 +1,8 @@
-//! Asset tooltip fields, preview icon choice, operator library lookup, save-library choice, catalog search.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_ui_utils.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Asset tooltip fields, preview icon choice, operator library lookup, save-library choice, catalog search.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_ui_utils.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_ui_utils.cc";

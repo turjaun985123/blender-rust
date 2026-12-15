@@ -1,4 +1,4 @@
-//! Internal metaball-editor declarations.
+// Internal metaball-editor declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/mball_intern.hh";
 pub const ORIGINAL_LINES: u32 = 25;
 pub const STATUS: &str = "written";

@@ -1,5 +1,5 @@
-//! Panel registration for the preferences space: currently the single
-//! asset-libraries panel in the main region.
+// Panel registration for the preferences space: currently the single
+// asset-libraries panel in the main region.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/userpref_panels.cc";
 pub const ORIGINAL_LINES: u32 = 36;

@@ -1,5 +1,5 @@
-//! Paint-curve undo: snapshot encode/decode of curve points and the
-//! undo-system type registration data.
+// Paint-curve undo: snapshot encode/decode of curve points and the
+// undo-system type registration data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_curve_undo.cc";
 pub const ORIGINAL_LINES: u32 = 182;
 pub const STATUS: &str = "written-partial: global UndoType/UndoStep registration, ID reference remapping";

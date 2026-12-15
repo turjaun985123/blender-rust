@@ -1,8 +1,8 @@
-//! Pose sliding: push / relax / breakdown / blend-to-neighbour /
-//! blend-with-rest slider operators over keyframed bone channels, plus
-//! pose propagation to other keyframes. F-Curves are stand-in keyframe
-//! lists evaluated linearly; slider UI, RNA, auto-keying and notifiers
-//! are recorded as actions.
+// Pose sliding: push / relax / breakdown / blend-to-neighbour /
+// blend-with-rest slider operators over keyframed bone channels, plus
+// pose propagation to other keyframes. F-Curves are stand-in keyframe
+// lists evaluated linearly; slider UI, RNA, auto-keying and notifiers
+// are recorded as actions.
 
 use std::collections::HashMap;
 

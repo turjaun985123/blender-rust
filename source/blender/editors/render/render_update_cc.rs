@@ -1,9 +1,9 @@
-//! Render update flushing: change classification, viewport engine registry, pause handling.
-//!
-//! Original: `source/blender/editors/render/render_update.cc` (462 lines, upstream commit 7d892b4e).
-//! Self-contained Rust re-implementation over stand-in types; no upstream
-//! code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
-//! by the plain data types below so the logic is testable in isolation.
+// Render update flushing: change classification, viewport engine registry, pause handling.
+//
+// Original: `source/blender/editors/render/render_update.cc` (462 lines, upstream commit 7d892b4e).
+// Self-contained Rust re-implementation over stand-in types; no upstream
+// code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
+// by the plain data types below so the logic is testable in isolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/render/render_update.cc";
 pub const ORIGINAL_LINES: u32 = 462;

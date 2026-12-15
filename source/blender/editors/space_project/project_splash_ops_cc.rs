@@ -1,5 +1,5 @@
-//! Project splash artwork operators: create from image file, clear.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Project splash artwork operators: create from image file, clear.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/project_splash_ops.cc";
 pub const ORIGINAL_LINES: u32 = 185;

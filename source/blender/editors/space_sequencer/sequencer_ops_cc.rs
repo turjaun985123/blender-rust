@@ -1,5 +1,5 @@
-//! Operator registration order, keymap regions and operator macros for
-//! the Video Sequencer, as data tables.
+// Operator registration order, keymap regions and operator macros for
+// the Video Sequencer, as data tables.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_ops.cc";
 pub const ORIGINAL_LINES: u32 = 219;
 pub const STATUS: &str = "written-partial: WM registry/keyconfig mutation omitted; registration order, keymap regions and macro definitions are complete data";

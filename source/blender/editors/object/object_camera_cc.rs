@@ -1,7 +1,7 @@
-//! Custom-camera update operator (`OBJECT_OT_camera_custom_update`).
-//! Conversion over stand-ins for context/object/camera/engine vtable; the
-//! poll/exec decisions and operator definition are reproduced, engine
-//! creation is a caller callback.
+// Custom-camera update operator (`OBJECT_OT_camera_custom_update`).
+// Conversion over stand-ins for context/object/camera/engine vtable; the
+// poll/exec decisions and operator definition are reproduced, engine
+// creation is a caller callback.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_camera.cc";
 pub const ORIGINAL_LINES: u32 = 86;

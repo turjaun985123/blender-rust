@@ -1,7 +1,7 @@
-//! Inflate brush: displace along each vertex normal.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
-//! Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
-//! upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
+// Inflate brush: displace along each vertex normal.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
+// upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/inflate.cc";
 pub const ORIGINAL_LINES: u32 = 263;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, brush factor/automasking/texture calculation, threading, clip/lock, bounds/undo tagging";

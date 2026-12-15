@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_draw.cc`.
-//! Cursor geometry computed as data; GPU submission is the caller's job.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_draw.cc`.
+// Cursor geometry computed as data; GPU submission is the caller's job.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_draw.cc";
 pub const ORIGINAL_LINES: u32 = 97;

@@ -1,13 +1,13 @@
-//! Panel management: instanced panels, expansion state, search
-//! filtering, alignment/animation, drag-collapse, category tabs and
-//! panel event handling.
-//!
-//! Panels, panel types and regions are stand-ins carrying the fields
-//! the logic reads. Drawing (backdrop, border, title, category tabs)
-//! is reduced to draw plans; panel-type poll/draw callbacks and the
-//! window-manager handlers/timers are recorded as actions. The
-//! ordering, sizing, expansion and state-machine logic follows
-//! upstream.
+// Panel management: instanced panels, expansion state, search
+// filtering, alignment/animation, drag-collapse, category tabs and
+// panel event handling.
+//
+// Panels, panel types and regions are stand-ins carrying the fields
+// the logic reads. Drawing (backdrop, border, title, category tabs)
+// is reduced to draw plans; panel-type poll/draw callbacks and the
+// window-manager handlers/timers are recorded as actions. The
+// ordering, sizing, expansion and state-machine logic follows
+// upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_panel.cc";
 pub const ORIGINAL_LINES: u32 = 3035;

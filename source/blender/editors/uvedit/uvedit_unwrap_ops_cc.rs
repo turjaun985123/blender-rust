@@ -1,9 +1,9 @@
-//! Rust equivalent of Blender UV unwrap/projection operators.
-//!
-//! Stand-in mesh with 3D positions and per-loop UVs. Projections (cube,
-//! sphere, cylinder, view, reset), smart-project clustering, island
-//! packing (shelf), average island scale, minimize-stretch relaxation
-//! and option/tool-settings synchronisation are implemented locally.
+// Rust equivalent of Blender UV unwrap/projection operators.
+//
+// Stand-in mesh with 3D positions and per-loop UVs. Projections (cube,
+// sphere, cylinder, view, reset), smart-project clustering, island
+// packing (shelf), average island scale, minimize-stretch relaxation
+// and option/tool-settings synchronisation are implemented locally.
 
 use std::collections::{HashMap, HashSet, VecDeque};
 

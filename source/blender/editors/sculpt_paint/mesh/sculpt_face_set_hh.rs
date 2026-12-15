@@ -1,4 +1,4 @@
-//! Face set queries and attribute helpers (header).
+// Face set queries and attribute helpers (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_face_set.hh";
 pub const ORIGINAL_LINES: u32 = 131;
 pub const STATUS: &str = "written-partial: SubdivCCG/BMesh element access replaced by per-vert face-set lists; attribute storage held as plain Vec";

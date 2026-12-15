@@ -1,4 +1,4 @@
-//! Workspace add/duplicate/delete/change/reorder/scene-pinning operators.
+// Workspace add/duplicate/delete/change/reorder/scene-pinning operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/workspace_edit.cc";
 pub const ORIGINAL_LINES: u32 = 821;
 pub const STATUS: &str = "written-partial: blendfile append/config reading, add-menu UI drawing and live window/scene switching omitted";

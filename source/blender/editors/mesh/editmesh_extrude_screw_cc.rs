@@ -1,6 +1,6 @@
-//! Screw operator: helical extrusion of selected profile.
-//! Original: `source/blender/editors/mesh/editmesh_extrude_screw.cc` (231 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Screw operator: helical extrusion of selected profile.
+// Original: `source/blender/editors/mesh/editmesh_extrude_screw.cc` (231 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_extrude_screw.cc";
 pub const ORIGINAL_LINES: u32 = 231;
 pub const STATUS: &str = "written-partial: BMesh spin operator, view-axis invoke defaults and RNA registration";

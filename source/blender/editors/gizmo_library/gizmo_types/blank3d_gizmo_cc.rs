@@ -1,6 +1,6 @@
-//! Blank 3D gizmo: fallback gizmo type that catches events without
-//! drawing anything or ever being selectable. Mirrors `blank3d_gizmo.cc`:
-//! draw is a no-op, invoke enters modal state, test-select always misses.
+// Blank 3D gizmo: fallback gizmo type that catches events without
+// drawing anything or ever being selectable. Mirrors `blank3d_gizmo.cc`:
+// draw is a no-op, invoke enters modal state, test-select always misses.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/blank3d_gizmo.cc";

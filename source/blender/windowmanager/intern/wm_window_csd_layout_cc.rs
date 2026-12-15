@@ -1,4 +1,4 @@
-//! Client-side-decoration layout (stand-in port, geometry is real).
+// Client-side-decoration layout (stand-in port, geometry is real).
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_csd_layout.cc";
 pub const ORIGINAL_LINES: u32 = 148;
 pub const STATUS: &str = "written-partial: GHOST layout/window handles modelled as plain records";

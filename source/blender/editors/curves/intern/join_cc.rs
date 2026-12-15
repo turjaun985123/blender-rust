@@ -1,5 +1,5 @@
-//! Join selected Curves objects into the active object. Instances
-//! are realized with per-object transforms; scene edits recorded.
+// Join selected Curves objects into the active object. Instances
+// are realized with per-object transforms; scene edits recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/join.cc";
 pub const ORIGINAL_LINES: u32 = 98;
 pub const STATUS: &str = "written";

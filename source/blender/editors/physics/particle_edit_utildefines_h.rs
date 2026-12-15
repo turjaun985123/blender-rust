@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/physics/particle_edit_utildefines.h` (editors; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/particle_edit_utildefines.h` (editors; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/particle_edit_utildefines.h";
 pub const ORIGINAL_LINES: u32 = 44;
 pub const STATUS: &str = "written";
 
-//! Iteration predicates replacing the upstream LOOP_* macros.
+// Iteration predicates replacing the upstream LOOP_* macros.
 pub const PEP_HIDE: u32 = 1 << 0;
 pub const PEP_EDIT_RECALC: u32 = 1 << 1;
 pub const PEP_TAG: u32 = 1 << 2;

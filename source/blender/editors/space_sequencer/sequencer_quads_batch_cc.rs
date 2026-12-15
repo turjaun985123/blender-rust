@@ -1,5 +1,5 @@
-//! Implementation-side equivalent: index generation and buffered
-//! quad/line accumulation with automatic flush at capacity.
+// Implementation-side equivalent: index generation and buffered
+// quad/line accumulation with automatic flush at capacity.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_quads_batch.cc";
 pub const ORIGINAL_LINES: u32 = 175;
 pub const STATUS: &str = "written-partial: GPU vertex/index buffers, shader program binding and device draw calls omitted; CPU-side vertex streams and flush semantics are complete";

@@ -1,9 +1,9 @@
-//! Editor utilities: editors init/exit and edit flushing, space-data
-//! ID remapping, edutils operator registration, region overlay draws
-//! (mouse line, image metadata, render region, composition guides),
-//! the modal slider widget, keyboard-grid value snapping, and the
-//! unpack menu. Slider/guide/grid logic is real; drawing and Main
-//! mutation are recorded as actions.
+// Editor utilities: editors init/exit and edit flushing, space-data
+// ID remapping, edutils operator registration, region overlay draws
+// (mouse line, image metadata, render region, composition guides),
+// the modal slider widget, keyboard-grid value snapping, and the
+// unpack menu. Slider/guide/grid logic is real; drawing and Main
+// mutation are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_util.hh";
 pub const ORIGINAL_LINES: u32 = 169;

@@ -1,9 +1,9 @@
-//! Sculpt Expand operator: per-vertex falloff fields (geodesic, topology,
-//! normals, spherical, boundary, diagonals), loop/gradient state evaluation,
-//! and writing the result into mask / face sets / colors, with modal keys.
-//! Stand-in: mesh is indexed verts+faces+neighbors; geodesic distance is
-//! Dijkstra over edges; texture distortion sample is a per-vert input;
-//! symmetry verts are mirrored-position nearest lookups; undo/RNA recorded.
+// Sculpt Expand operator: per-vertex falloff fields (geodesic, topology,
+// normals, spherical, boundary, diagonals), loop/gradient state evaluation,
+// and writing the result into mask / face sets / colors, with modal keys.
+// Stand-in: mesh is indexed verts+faces+neighbors; geodesic distance is
+// Dijkstra over edges; texture distortion sample is a per-vert input;
+// symmetry verts are mirrored-position nearest lookups; undo/RNA recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_expand.cc";
 pub const ORIGINAL_LINES: u32 = 3218;
 pub const STATUS: &str = "written-partial: PBVH/grids/BMesh unified to indexed mesh, geodesic via Dijkstra, texture sample precomputed, modal/RNA/undo as state machine; falloff/state math faithful";

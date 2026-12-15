@@ -1,6 +1,6 @@
-//! Armature relations: separate bones into a new armature, join fix-ups
-//! for constraints/animation/collections, and make/clear parent.
-//! Main-wide reference rewriting is recorded as actions.
+// Armature relations: separate bones into a new armature, join fix-ups
+// for constraints/animation/collections, and make/clear parent.
+// Main-wide reference rewriting is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_relations.cc";
 pub const ORIGINAL_LINES: u32 = 1224;
 pub const STATUS: &str =

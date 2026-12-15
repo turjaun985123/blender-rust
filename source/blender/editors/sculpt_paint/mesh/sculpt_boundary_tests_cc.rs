@@ -1,7 +1,7 @@
-//! Boundary-info tests: a closed cube has no boundary, an open grid's rim
-//! is its boundary, and a 1D strip is all boundary. The mesh primitives and
-//! `create_boundary_info` are reproduced over plain face lists: an edge used
-//! by exactly one face is a boundary edge, its endpoints boundary verts.
+// Boundary-info tests: a closed cube has no boundary, an open grid's rim
+// is its boundary, and a 1D strip is all boundary. The mesh primitives and
+// `create_boundary_info` are reproduced over plain face lists: an edge used
+// by exactly one face is a boundary edge, its endpoints boundary verts.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_boundary_tests.cc";
 pub const ORIGINAL_LINES: u32 = 84;
 pub const STATUS: &str = "written";

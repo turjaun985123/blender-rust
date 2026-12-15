@@ -1,4 +1,4 @@
-//! Metaball edit undo: snapshot encode/decode of meta elements.
+// Metaball edit undo: snapshot encode/decode of meta elements.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/editmball_undo.cc";
 pub const ORIGINAL_LINES: u32 = 264;
 pub const STATUS: &str = "written-partial: DNA MetaBall/MetaElem layout, object/context lookup and undo-system registration omitted; snapshot encode/decode and poll logic implemented over stand-ins";

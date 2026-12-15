@@ -1,11 +1,11 @@
 
-#![allow(dead_code)]
-//! To Sphere: blends elements onto a sphere around the center.
-//!
-//! Self-contained Rust equivalent over local stand-in types: the mode's
-//! configuration, value computation and per-element application are real;
-//! Blender context, RNA, drawing and the snap/modal event machinery that
-//! feed these values in the full editor are represented by plain inputs.
+// #![allow(dead_code)]
+// To Sphere: blends elements onto a sphere around the center.
+//
+// Self-contained Rust equivalent over local stand-in types: the mode's
+// configuration, value computation and per-element application are real;
+// Blender context, RNA, drawing and the snap/modal event machinery that
+// feed these values in the full editor are represented by plain inputs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_tosphere.cc";
 pub const ORIGINAL_LINES: u32 = 236;

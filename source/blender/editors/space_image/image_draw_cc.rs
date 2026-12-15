@@ -1,6 +1,6 @@
-//! Drawing helpers of the image/UV editor: render-info text, sample-line
-//! histogram geometry, cache overlay decisions and the UV grid step /
-//! snap mathematics. GPU submission is represented as draw commands.
+// Drawing helpers of the image/UV editor: render-info text, sample-line
+// histogram geometry, cache overlay decisions and the UV grid step /
+// snap mathematics. GPU submission is represented as draw commands.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_draw.cc";
 pub const ORIGINAL_LINES: u32 = 647;

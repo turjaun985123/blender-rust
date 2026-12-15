@@ -1,6 +1,6 @@
-//! Core strip editing operators over a strip stand-in: polls, gap/snap/
-//! slip, split, ripple, meta, clipboard and transform operations.
-//! Strip type and colour-tag values verified against DNA_sequence_types.h.
+// Core strip editing operators over a strip stand-in: polls, gap/snap/
+// slip, split, ripple, meta, clipboard and transform operations.
+// Strip type and colour-tag values verified against DNA_sequence_types.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_edit.cc";
 pub const ORIGINAL_LINES: u32 = 4867;
 pub const STATUS: &str = "written-partial: DNA strip storage, depsgraph/cache invalidation, modal slip/box-blade interaction, file selectors and subtitle file writing modelled locally; operator tables, polls and strip edit logic complete";

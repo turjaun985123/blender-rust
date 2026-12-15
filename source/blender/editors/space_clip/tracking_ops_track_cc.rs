@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_ops_track.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_ops_track.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_ops_track.cc";
 pub const ORIGINAL_LINES: u32 = 488;
 pub const STATUS: &str = "written-partial: pattern-matching tracker (libmv) is external; job/direction/marker bookkeeping and refine validation ported";

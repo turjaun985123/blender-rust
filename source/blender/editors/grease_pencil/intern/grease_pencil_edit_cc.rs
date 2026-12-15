@@ -1,14 +1,14 @@
-//! Grease Pencil edit-mode operators: the full operator/property/
-//! enum definition table (43 registered types, two defined in other
-//! files) plus substantive stroke logic over stand-ins — smoothing,
-//! simplification, delete/dissolve modes, cyclical/caps/material/
-//! uniform setters, direction/start-point, reorder, clean-loose,
-//! subdivide, merge-by-distance, snap, curve-type/handle/resolution/
-//! corner/stroke-type setters, split, fill-guide removal and
-//! join/separate fills. Clipboard, separate/move-to-layer object
-//! surgery, reproject/surface sampling, outline generation, curve
-//! conversion fitting, texture-gradient modal handling and full
-//! CurvesGeometry attribute propagation are recorded as actions.
+// Grease Pencil edit-mode operators: the full operator/property/
+// enum definition table (43 registered types, two defined in other
+// files) plus substantive stroke logic over stand-ins — smoothing,
+// simplification, delete/dissolve modes, cyclical/caps/material/
+// uniform setters, direction/start-point, reorder, clean-loose,
+// subdivide, merge-by-distance, snap, curve-type/handle/resolution/
+// corner/stroke-type setters, split, fill-guide removal and
+// join/separate fills. Clipboard, separate/move-to-layer object
+// surgery, reproject/surface sampling, outline generation, curve
+// conversion fitting, texture-gradient modal handling and full
+// CurvesGeometry attribute propagation are recorded as actions.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/grease_pencil/intern/grease_pencil_edit.cc";

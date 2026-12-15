@@ -1,4 +1,4 @@
-//! Build definition for bf_editor_gizmo_library.
+// Build definition for bf_editor_gizmo_library.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 53;
 pub const STATUS: &str = "written";

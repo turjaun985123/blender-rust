@@ -1,8 +1,8 @@
-//! Text editor drawing math: wrap offsets, visible lines, draw cache, scrollbar, suggestions.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Text editor drawing math: wrap offsets, visible lines, draw cache, scrollbar, suggestions.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1897;

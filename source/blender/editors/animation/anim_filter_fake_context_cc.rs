@@ -1,16 +1,16 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_fake_context.cc`.
-//!
-//! The regular context functions (`CTX_data_selected_objects()` etc.)
-//! cannot be used by the anim-filter system: `ctx_data_get()` prevents
-//! infinite recursion by stepping through four sources of a context
-//! member (overrides on window manager, area, region, screen) and
-//! rejects any further call. Since the filter code itself constructs
-//! screen context members, it re-implements the two queries it needs
-//! directly on the active view layer.
-//!
-//! The window/scene/view-layer access is a stand-in; the base
-//! selection/visibility predicates (`BASE_SELECTED` / `BASE_VISIBLE`)
-//! and the iteration are real logic.
+// Rust port of `source/blender/editors/animation/anim_filter_fake_context.cc`.
+//
+// The regular context functions (`CTX_data_selected_objects()` etc.)
+// cannot be used by the anim-filter system: `ctx_data_get()` prevents
+// infinite recursion by stepping through four sources of a context
+// member (overrides on window manager, area, region, screen) and
+// rejects any further call. Since the filter code itself constructs
+// screen context members, it re-implements the two queries it needs
+// directly on the active view layer.
+//
+// The window/scene/view-layer access is a stand-in; the base
+// selection/visibility predicates (`BASE_SELECTED` / `BASE_VISIBLE`)
+// and the iteration are real logic.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_fake_context.cc";

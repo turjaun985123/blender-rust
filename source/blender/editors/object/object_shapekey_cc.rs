@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/object/object_shapekey.cc`:
-//! shape-key operator definitions and list/blend logic over stand-in
-//! key-block types.
+// Rust mirror of `source/blender/editors/object/object_shapekey.cc`:
+// shape-key operator definitions and list/blend logic over stand-in
+// key-block types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_shapekey.cc";
 pub const ORIGINAL_LINES: u32 = 1131;

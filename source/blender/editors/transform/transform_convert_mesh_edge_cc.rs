@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_edge.cc`.
-//! Write-only; local stand-ins replace BMesh/custom-data types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_edge.cc`.
+// Write-only; local stand-ins replace BMesh/custom-data types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_mesh_edge.cc";
 pub const ORIGINAL_LINES: u32 = 131;
 pub const STATUS: &str = "written-partial: BMesh iteration and depsgraph tagging are stand-ins";

@@ -333,3 +333,48 @@ jobs:
       - name: cargo test imbuf movie-ocio-tests modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py imbuf-test-movie-ocio-tests -- test --release --manifest-path crates/imbuf/Cargo.toml -- --nocapture movie__ opencolorio__ tests__
+  editors:
+    name: editors check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check editors (error-counted)
+        run: python3 -u tools/ci_check.py editors-check -- check --manifest-path crates/editors/Cargo.toml
+      - name: cargo test editors root-include-interface modules
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-root-include-interface -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture --skip sculpt_paint__ --skip space_outliner__ --skip space_view3d__ --skip transform__ --skip animation__ --skip mesh__ --skip asset__ --skip object__ --skip armature__ --skip curve__ --skip curves__ --skip space_action__ --skip space_api__ --skip space_buttons__ --skip space_clip__ --skip space_console__ --skip space_file__ --skip space_graph__ --skip space_image__ --skip space_info__ --skip space_nla__ --skip space_node__ --skip space_project__ --skip space_script__ --skip space_sequencer__ --skip space_spreadsheet__ --skip space_statusbar__ --skip space_text__ --skip space_topbar__ --skip space_userpref__ --skip datafiles__ --skip geometry__ --skip gizmo_library__ --skip gpencil_legacy__ --skip grease_pencil__ --skip id_management__ --skip io__ --skip lattice__ --skip mask__ --skip metaball__ --skip physics__ --skip pointcloud__ --skip render__ --skip scene__ --skip screen__ --skip sound__ --skip undo__ --skip util__ --skip uvedit__
+      - name: cargo test editors sculpt modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-sculpt -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture sculpt_paint__
+      - name: cargo test editors outliner-view3d-transform modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-outliner-view3d-transform -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture space_outliner__ space_view3d__ transform__
+      - name: cargo test editors anim-mesh-asset-object modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-anim-mesh-asset-object -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture animation__ mesh__ asset__ object__ armature__ curve__ curves__
+      - name: cargo test editors spaces modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-spaces -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture space_action__ space_api__ space_buttons__ space_clip__ space_console__ space_file__ space_graph__ space_image__ space_info__ space_nla__ space_node__ space_project__ space_script__ space_sequencer__ space_spreadsheet__ space_statusbar__ space_text__ space_topbar__ space_userpref__
+      - name: cargo test editors rest modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py editors-test-rest -- test --release --manifest-path crates/editors/Cargo.toml -- --nocapture datafiles__ geometry__ gizmo_library__ gpencil_legacy__ grease_pencil__ id_management__ io__ lattice__ mask__ metaball__ physics__ pointcloud__ render__ scene__ screen__ sound__ undo__ util__ uvedit__
+  windowmanager:
+    name: windowmanager check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check windowmanager (error-counted)
+        run: python3 -u tools/ci_check.py windowmanager-check -- check --manifest-path crates/windowmanager/Cargo.toml
+      - name: cargo test windowmanager root modules
+        run: timeout 8m python3 -u tools/ci_check.py windowmanager-test-root -- test --release --manifest-path crates/windowmanager/Cargo.toml -- --nocapture --skip intern__ --skip gizmo__ --skip message_bus__ --skip xr__
+      - name: cargo test windowmanager intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py windowmanager-test-intern -- test --release --manifest-path crates/windowmanager/Cargo.toml -- --nocapture intern__
+      - name: cargo test windowmanager gizmo-msg-xr modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py windowmanager-test-gizmo-msg-xr -- test --release --manifest-path crates/windowmanager/Cargo.toml -- --nocapture gizmo__ message_bus__ xr__

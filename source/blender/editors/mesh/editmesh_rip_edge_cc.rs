@@ -1,14 +1,14 @@
-//! Extend Vertices operator (`MESH_OT_rip_edge`).
-//! Mirrors `editmesh_rip_edge.cc`: based on mouse cursor position,
-//! split each selected vertex along its closest edge, duplicating the
-//! vertex so it can be grabbed/extended away from the mesh.
-//!
-//! Edge choice per vertex (`USE_TRICKY_EXTEND`): if exactly one
-//! incident non-hidden edge is selected, split along that one; if
-//! more than one is selected, do nothing for that vertex; if none is
-//! selected, pick the incident edge whose world-space direction makes
-//! the smallest angle with the direction from the vertex toward the
-//! mouse ray. New vertices are tagged so they are not split again.
+// Extend Vertices operator (`MESH_OT_rip_edge`).
+// Mirrors `editmesh_rip_edge.cc`: based on mouse cursor position,
+// split each selected vertex along its closest edge, duplicating the
+// vertex so it can be grabbed/extended away from the mesh.
+//
+// Edge choice per vertex (`USE_TRICKY_EXTEND`): if exactly one
+// incident non-hidden edge is selected, split along that one; if
+// more than one is selected, do nothing for that vertex; if none is
+// selected, pick the incident edge whose world-space direction makes
+// the smallest angle with the direction from the vertex toward the
+// mouse ray. New vertices are tagged so they are not split again.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_rip_edge.cc";
 pub const ORIGINAL_LINES: u32 = 256;

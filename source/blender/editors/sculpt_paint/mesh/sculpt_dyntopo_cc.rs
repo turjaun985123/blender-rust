@@ -1,7 +1,7 @@
-//! Dynamic topology toggle: triangulate, enable/disable the BMesh sculpt
-//! session (with undo variants), attribute/modifier warnings, operator def.
-//! Stand-in mesh: faces are index lists; session/undo/notifier effects are
-//! recorded as flags instead of touching Main/Depsgraph/BMesh directly.
+// Dynamic topology toggle: triangulate, enable/disable the BMesh sculpt
+// session (with undo variants), attribute/modifier warnings, operator def.
+// Stand-in mesh: faces are index lists; session/undo/notifier effects are
+// recorded as flags instead of touching Main/Depsgraph/BMesh directly.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_dyntopo.cc";
 pub const ORIGINAL_LINES: u32 = 313;
 pub const STATUS: &str = "written-partial: BMesh conversion, undo stack, particle/pointcache reset and confirm dialog as recorded state; triangulate/warning logic real";

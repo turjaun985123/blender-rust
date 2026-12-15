@@ -1,12 +1,12 @@
-//! Event/keyboard input icons: text glyphs over a key-cap background
-//! icon plus a handful of dedicated key glyphs. Upstream the icon id is
-//! an integer in the `ICON_EVENT_*` range and the platform is a
-//! compile-time choice; here the event icon is a typed enum (ranges
-//! such as A..Z and F1..F24 become payload variants) and the platform
-//! is a parameter. BLF SVG/text drawing and theme colors are recorded
-//! as [`DrawAction`]s; rect widening, label/key-cap choice, inverted
-//! mapping and text fitting/centering are computed for real. Font
-//! measurement is injected via [`TextMeasure`] (real metrics are BLF's).
+// Event/keyboard input icons: text glyphs over a key-cap background
+// icon plus a handful of dedicated key glyphs. Upstream the icon id is
+// an integer in the `ICON_EVENT_*` range and the platform is a
+// compile-time choice; here the event icon is a typed enum (ranges
+// such as A..Z and F1..F24 become payload variants) and the platform
+// is a parameter. BLF SVG/text drawing and theme colors are recorded
+// as [`DrawAction`]s; rect widening, label/key-cap choice, inverted
+// mapping and text fitting/centering are computed for real. Font
+// measurement is injected via [`TextMeasure`] (real metrics are BLF's).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_icons_event.cc";
 pub const ORIGINAL_LINES: u32 = 575;

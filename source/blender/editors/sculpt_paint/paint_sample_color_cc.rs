@@ -1,5 +1,5 @@
-//! Sample-color operator: pick from texture paint, mesh attribute or
-//! viewport, average over a radius, apply to brush (or palette).
+// Sample-color operator: pick from texture paint, mesh attribute or
+// viewport, average over a radius, apply to brush (or palette).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_sample_color.cc";
 pub const ORIGINAL_LINES: u32 = 610;
 pub const STATUS: &str = "written-partial: depsgraph raycast, image/attribute sampling, color management, header drawing";

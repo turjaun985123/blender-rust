@@ -1,7 +1,7 @@
-//! Shared eyedropper declarations: cursor text drawing, property
-//! button under mouse, window/area lookup, color sampling entry
-//! point, and the modal keymap value enums for normal and
-//! colorband-point sampling.
+// Shared eyedropper declarations: cursor text drawing, property
+// button under mouse, window/area lookup, color sampling entry
+// point, and the modal keymap value enums for normal and
+// colorband-point sampling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_intern.hh";
 pub const ORIGINAL_LINES: u32 = 77;

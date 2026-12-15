@@ -1,10 +1,10 @@
-//! Clip operators: open/reload, view pan/zoom/all/selected, change frame,
-//! proxy rebuild, mode set, NDOF, prefetch, scene frames, cursor, lock.
-//! Original: `source/blender/editors/space_clip/clip_ops.cc` (1891 lines).
-//! STATUS: written-partial — omitted: wmOperator/event/modal plumbing,
-//! file selector, threaded proxy/prefetch jobs, NDOF device input.
-//! Operator/macro tables + exec logic over stand-ins.
-#![allow(dead_code)]
+// Clip operators: open/reload, view pan/zoom/all/selected, change frame,
+// proxy rebuild, mode set, NDOF, prefetch, scene frames, cursor, lock.
+// Original: `source/blender/editors/space_clip/clip_ops.cc` (1891 lines).
+// STATUS: written-partial — omitted: wmOperator/event/modal plumbing,
+// file selector, threaded proxy/prefetch jobs, NDOF device input.
+// Operator/macro tables + exec logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1891;
 pub const STATUS: &str = "written-partial";

@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_draw_intern.hh`.
-//!
-//! Internal declaration shared between the channel drawing code and the
-//! tree view: the backdrop colour for a channel, derived from the RNA
-//! type of its source pointer. Theme lookup itself is recorded as a
-//! theme-colour action; resolving it to RGBA belongs to the UI layer.
+// Rust port of `source/blender/editors/animation/anim_filter_draw_intern.hh`.
+//
+// Internal declaration shared between the channel drawing code and the
+// tree view: the backdrop colour for a channel, derived from the RNA
+// type of its source pointer. Theme lookup itself is recorded as a
+// theme-colour action; resolving it to RGBA belongs to the UI layer.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_draw_intern.hh";

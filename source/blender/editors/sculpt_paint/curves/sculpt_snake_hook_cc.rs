@@ -1,5 +1,5 @@
-//! Snake hook brush: grab points in radius and drag them with the stroke.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Snake hook brush: grab points in radius and drag them with the stroke.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_snake_hook.cc";
 pub const ORIGINAL_LINES:u32=312;
 pub const STATUS:&str="written-partial: screen-space grab falloff, constraint solver wiring, threading omitted";

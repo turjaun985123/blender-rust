@@ -1,9 +1,9 @@
-//! Rust equivalent of 3D viewport selection: click picking, box,
-//! lasso and circle gestures, and object/bone selection menus, over
-//! local stand-in scene data. GPU selection-buffer rendering,
-//! depsgraph evaluation and per-data-type editors (BMesh, curves,
-//! grease pencil, paint, armature internals) are outside this file;
-//! the shared geometric and selection-operation logic lives here.
+// Rust equivalent of 3D viewport selection: click picking, box,
+// lasso and circle gestures, and object/bone selection menus, over
+// local stand-in scene data. GPU selection-buffer rendering,
+// depsgraph evaluation and per-data-type editors (BMesh, curves,
+// grease pencil, paint, armature internals) are outside this file;
+// the shared geometric and selection-operation logic lives here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_select.cc";
 pub const ORIGINAL_LINES: u32 = 5741;

@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `fsmenu_system_macos.mm`: macOS system
-//! places for the file-browser menu (home folders, Fonts/Applications,
-//! mounted volumes with local/removable/network icons).
+// Rust equivalent of Blender `fsmenu_system_macos.mm`: macOS system
+// places for the file-browser menu (home folders, Fonts/Applications,
+// mounted volumes with local/removable/network icons).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/fsmenu_system_macos.mm";
 pub const ORIGINAL_LINES: u32 = 163;

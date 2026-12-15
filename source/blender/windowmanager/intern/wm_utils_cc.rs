@@ -1,7 +1,7 @@
-//! Generic callback / user-data helpers (stand-in port).
-//! Ownership replaces manual allocation: freeing drops the record after
-//! running its cleanup hook; stealing moves the payload out and leaves a
-//! no-op behind, mirroring the original semantics.
+// Generic callback / user-data helpers (stand-in port).
+// Ownership replaces manual allocation: freeing drops the record after
+// running its cleanup hook; stealing moves the payload out and leaves a
+// no-op behind, mirroring the original semantics.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_utils.cc";
 pub const ORIGINAL_LINES: u32 = 56;
 pub const STATUS: &str = "written";

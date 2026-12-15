@@ -1,8 +1,8 @@
-//! Properties editor (buttons) tabs, search string and outliner synchronisation.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Properties editor (buttons) tabs, search string and outliner synchronisation.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_buttons.hh";
 pub const ORIGINAL_LINES: u32 = 49;

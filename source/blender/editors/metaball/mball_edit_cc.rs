@@ -1,5 +1,5 @@
-//! Metaball editing: primitive creation, select all/similar/random,
-//! duplicate, delete, hide/reveal and picking over stand-in elements.
+// Metaball editing: primitive creation, select all/similar/random,
+// duplicate, delete, hide/reveal and picking over stand-in elements.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/mball_edit.cc";
 pub const ORIGINAL_LINES: u32 = 955;
 pub const STATUS: &str = "written-partial: DNA MetaBall storage, RNA operator plumbing, view3d picking internals and depsgraph tagging omitted; element editing and selection logic implemented over stand-ins";

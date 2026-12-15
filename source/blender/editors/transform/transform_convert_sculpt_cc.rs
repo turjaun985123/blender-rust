@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_sculpt.cc`.
-//! Write-only; sculpt session calls are stand-in effects.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_sculpt.cc`.
+// Write-only; sculpt session calls are stand-in effects.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_sculpt.cc";
 pub const ORIGINAL_LINES: u32 = 143;
 pub const STATUS: &str =

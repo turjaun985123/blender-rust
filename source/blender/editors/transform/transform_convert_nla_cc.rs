@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_nla.cc`.
-//! Write-only; local stand-ins replace DNA NLA/RNA types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_nla.cc`.
+// Write-only; local stand-ins replace DNA NLA/RNA types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_nla.cc";
 pub const ORIGINAL_LINES: u32 = 1002;
 pub const STATUS: &str =

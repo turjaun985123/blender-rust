@@ -1,5 +1,5 @@
-//! Edit-mode undo for text (font) objects, with array-store style
-//! de-duplication of the text and per-character info buffers.
+// Edit-mode undo for text (font) objects, with array-store style
+// de-duplication of the text and per-character info buffers.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editfont_undo.cc";
 pub const ORIGINAL_LINES: u32 = 425;
 pub const STATUS: &str = "written-partial: array-store chunk sharing modeled as whole-buffer dedup; memfile/ID plumbing recorded as actions";

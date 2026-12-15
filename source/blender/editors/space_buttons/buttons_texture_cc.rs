@@ -1,9 +1,9 @@
-//! Texture-user templates for the Properties editor.
-//! Original: `source/blender/editors/space_buttons/buttons_texture.cc` (707 lines).
-//! STATUS: written-partial — omitted: live RNA/node-tree traversal, ID
-//! remapping, actual uiLayout widget creation, notifier dispatch.
-//! Modelled as user-collection logic + layout plans over stand-ins.
-#![allow(dead_code)]
+// Texture-user templates for the Properties editor.
+// Original: `source/blender/editors/space_buttons/buttons_texture.cc` (707 lines).
+// STATUS: written-partial — omitted: live RNA/node-tree traversal, ID
+// remapping, actual uiLayout widget creation, notifier dispatch.
+// Modelled as user-collection logic + layout plans over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/buttons_texture.cc";
 pub const ORIGINAL_LINES: u32 = 707;
 pub const STATUS: &str = "written-partial";

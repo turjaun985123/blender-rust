@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_merge_test.cc` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_merge_test.cc` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/tests/grease_pencil_merge_test.cc";
 pub const ORIGINAL_LINES: u32 = 276;
 pub const STATUS: &str = "written-partial: Main/ID allocation replaced by owned stand-in; merge semantics (frame union, group placement, attribute merge) implemented and upstream cases reproduced";

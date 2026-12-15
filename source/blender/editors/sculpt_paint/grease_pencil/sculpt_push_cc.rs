@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/sculpt_push.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/sculpt_push.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/sculpt_push.cc";
 pub const ORIGINAL_LINES: u32 = 108;
 pub const STATUS: &str = "written";

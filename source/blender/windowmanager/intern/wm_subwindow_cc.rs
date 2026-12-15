@@ -1,5 +1,5 @@
-//! 2D viewport / ortho setup plans (stand-in port).
-//! GPU viewport, scissor and matrix calls are returned as a plan record.
+// 2D viewport / ortho setup plans (stand-in port).
+// GPU viewport, scissor and matrix calls are returned as a plan record.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_subwindow.cc";
 pub const ORIGINAL_LINES: u32 = 150;
 pub const STATUS: &str = "written-partial: GPU viewport/scissor/matrix calls modelled as plan records";

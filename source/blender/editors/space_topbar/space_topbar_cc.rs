@@ -1,6 +1,6 @@
-//! Top-bar space: region layout, redraw listeners, and the recent
-//! files / undo history menus. Drawing itself is expressed as menu
-//! item models the UI layer renders.
+// Top-bar space: region layout, redraw listeners, and the recent
+// files / undo history menus. Drawing itself is expressed as menu
+// item models the UI layer renders.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_topbar/space_topbar.cc";
 pub const ORIGINAL_LINES: u32 = 385;

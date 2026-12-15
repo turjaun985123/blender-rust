@@ -1,4 +1,4 @@
-//! Curve editor build definition (mirrors `CMakeLists.txt`).
+// Curve editor build definition (mirrors `CMakeLists.txt`).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 51;
 pub const STATUS: &str = "written";

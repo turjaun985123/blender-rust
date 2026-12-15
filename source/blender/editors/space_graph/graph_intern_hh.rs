@@ -1,4 +1,4 @@
-//! Rust equivalent of Blender's graph editor internal declarations.
+// Rust equivalent of Blender's graph editor internal declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_intern.hh";
 pub const ORIGINAL_LINES: u32 = 267;
 pub const STATUS: &str = "written";

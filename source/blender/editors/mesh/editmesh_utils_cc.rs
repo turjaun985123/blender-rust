@@ -1,6 +1,6 @@
-//! Edit-mesh utilities: redo state, BMesh-operator call recording,
-//! selection flushing/growing, flag helpers, UV checks, mirror cache,
-//! hide/reveal, stats and smoothing over stand-in edit meshes.
+// Edit-mesh utilities: redo state, BMesh-operator call recording,
+// selection flushing/growing, flag helpers, UV checks, mirror cache,
+// hide/reveal, stats and smoothing over stand-in edit meshes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_utils.cc";
 pub const ORIGINAL_LINES: u32 = 2179;
 pub const STATUS: &str = "written-partial: BMesh internals, BMOperator slot system, depsgraph tagging, view3d/BVH picking and custom-data layer plumbing omitted; selection, flag, stats, mirror-cache and redo-state logic implemented over stand-ins";

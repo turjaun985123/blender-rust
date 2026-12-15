@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_usd.cc";
 pub const ORIGINAL_LINES: u32 = 1253;
 pub const STATUS: &str = "written-partial: actual USD stage import-export execution, material/texture conversion and file-select UI drawing";

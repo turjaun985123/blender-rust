@@ -1,5 +1,5 @@
-//! UV sculpt tools (grab/relax/pinch): adjacency, strength falloff,
-//! laplacian/HC relaxation iterations and the operator table.
+// UV sculpt tools (grab/relax/pinch): adjacency, strength falloff,
+// laplacian/HC relaxation iterations and the operator table.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/sculpt_uv.cc";
 pub const ORIGINAL_LINES: u32 = 1003;
 pub const STATUS: &str = "written-partial: DNA mesh/UV layer access, UvElementMap construction, RNA properties, region redraw";

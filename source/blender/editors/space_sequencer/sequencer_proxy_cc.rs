@@ -1,5 +1,5 @@
-//! Proxy rebuild / enable operators over strip stand-ins.
-//! Proxy size and build-flag values verified against DNA_sequence_types.h.
+// Proxy rebuild / enable operators over strip stand-ins.
+// Proxy size and build-flag values verified against DNA_sequence_types.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_proxy.cc";
 pub const ORIGINAL_LINES: u32 = 251;
 pub const STATUS: &str = "written-partial: background proxy build job, file IO and invoke dialogs omitted; size selection and strip flag logic complete";

@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `filelist_readjob_asset_library_remote.cc`:
-//! remote (online) asset-library read job: request, index download state,
-//! loading flags and timer-driven completion.
+// Rust equivalent of Blender `filelist_readjob_asset_library_remote.cc`:
+// remote (online) asset-library read job: request, index download state,
+// loading flags and timer-driven completion.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob_asset_library_remote.cc";

@@ -1,8 +1,8 @@
-//! Spreadsheet table lifecycle: ids, matching, garbage collection of tables/columns.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Spreadsheet table lifecycle: ids, matching, garbage collection of tables/columns.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_table.cc";
 pub const ORIGINAL_LINES: u32 = 407;

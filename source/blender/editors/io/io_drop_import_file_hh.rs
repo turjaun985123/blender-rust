@@ -1,5 +1,5 @@
-//! Drop-import operator declarations.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Drop-import operator declarations.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_drop_import_file.hh";
 pub const ORIGINAL_LINES: u32 = 18;
 pub const STATUS: &str = "written";

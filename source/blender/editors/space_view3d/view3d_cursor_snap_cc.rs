@@ -1,8 +1,8 @@
-//! Rust equivalent of the snap-cursor overlay state: a stack of snap
-//! states over a default, snap-element resolution from tool settings,
-//! surface-normal orientation frames, plane/box/point draw geometry,
-//! and the update gate (event change, snap toggle inversion). Actual
-//! scene raycasting/snap queries and GPU drawing are inputs/outputs.
+// Rust equivalent of the snap-cursor overlay state: a stack of snap
+// states over a default, snap-element resolution from tool settings,
+// surface-normal orientation frames, plane/box/point draw geometry,
+// and the update gate (event change, snap toggle inversion). Actual
+// scene raycasting/snap queries and GPU drawing are inputs/outputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_view3d/view3d_cursor_snap.cc";

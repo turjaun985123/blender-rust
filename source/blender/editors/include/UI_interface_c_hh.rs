@@ -1,10 +1,10 @@
-//! UI interface core (C API side): constants and direction/emboss/
-//! button-type/flag enums, button and block models with hit testing
-//! and state, layout cursor math, popup menus / popovers / pie
-//! menus, panels and categories, tooltips, search items, UI lists,
-//! styles/fonts, button sections, and block bounds calculation.
-//! Geometry/state logic is real over stand-in records; GPU drawing,
-//! RNA binding and operator execution are recorded as actions.
+// UI interface core (C API side): constants and direction/emboss/
+// button-type/flag enums, button and block models with hit testing
+// and state, layout cursor math, popup menus / popovers / pie
+// menus, panels and categories, tooltips, search items, UI lists,
+// styles/fonts, button sections, and block bounds calculation.
+// Geometry/state logic is real over stand-in records; GPU drawing,
+// RNA binding and operator execution are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_interface_c.hh";
 pub const ORIGINAL_LINES: u32 = 3428;

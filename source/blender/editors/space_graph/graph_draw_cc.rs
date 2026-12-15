@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender `graph_draw.cc`: Graph Editor curve drawing
-//! math — visibility/alpha, keyframe ranges, bezier sampling resolution,
-//! extrapolation, handle/keyframe vertex selection and ghost curves.
-//! GPU submission is represented as vertex lists.
+// Rust equivalent of Blender `graph_draw.cc`: Graph Editor curve drawing
+// math — visibility/alpha, keyframe ranges, bezier sampling resolution,
+// extrapolation, handle/keyframe vertex selection and ghost curves.
+// GPU submission is represented as vertex lists.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1708;

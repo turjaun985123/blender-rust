@@ -1,11 +1,11 @@
-//! Tree-view API: containers owning child items, the abstract tree
-//! view (row metrics, scrolling, sorting, filtering, persistent
-//! state), abstract items (collapse/rename/activate/drop), the basic
-//! label+icon item, drop targets and the builder.
-//!
-//! Row button creation/drawing is recorded as [`TreeAction`]s; tree
-//! structure, iteration, sorting, filtering, collapse state and
-//! navigation are computed for real.
+// Tree-view API: containers owning child items, the abstract tree
+// view (row metrics, scrolling, sorting, filtering, persistent
+// state), abstract items (collapse/rename/activate/drop), the basic
+// label+icon item, drop targets and the builder.
+//
+// Row button creation/drawing is recorded as [`TreeAction`]s; tree
+// structure, iteration, sorting, filtering, collapse state and
+// navigation are computed for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_tree_view.hh";
 pub const ORIGINAL_LINES: u32 = 538;

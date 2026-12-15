@@ -1,5 +1,5 @@
-//! Common mesh paint/sculpt utilities API.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Common mesh paint/sculpt utilities API.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/mesh_paint.hh";
 pub const ORIGINAL_LINES: u32 = 84;
 pub const STATUS: &str = "written";

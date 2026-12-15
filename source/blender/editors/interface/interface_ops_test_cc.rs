@@ -1,23 +1,23 @@
-//! Tests for copying drivers to selected objects
-//! (`CopyDriversToSelected` gtest fixture upstream).
-//!
-//! The fixture builds two objects ("Cube" and "Suzanne", both empties)
-//! with drivers on `rotation_quaternion` channels and on
-//! `rotation_mode`, plus one animated (keyframed) quaternion channel
-//! on Cube. Two behaviors are exercised:
-//!
-//! - `get_property_drivers`: collecting the drivers of a property,
-//!   either for the whole array or for one element. Array properties
-//!   always yield a full-length vector with holes; asking for a single
-//!   element that has no driver (or a scalar with no driver) yields an
-//!   empty vector, signalling "nothing found".
-//! - `paste_property_drivers`: pasting collected drivers onto another
-//!   object. Channels with a source driver are overwritten/created,
-//!   channels without one keep their existing driver, and a channel
-//!   that already has animation cannot receive a driver.
-//!
-//! The Blender test harness (Main, RNA, animrig) is replaced by
-//! stand-ins carrying the same data; the assertions mirror upstream.
+// Tests for copying drivers to selected objects
+// (`CopyDriversToSelected` gtest fixture upstream).
+//
+// The fixture builds two objects ("Cube" and "Suzanne", both empties)
+// with drivers on `rotation_quaternion` channels and on
+// `rotation_mode`, plus one animated (keyframed) quaternion channel
+// on Cube. Two behaviors are exercised:
+//
+// - `get_property_drivers`: collecting the drivers of a property,
+//   either for the whole array or for one element. Array properties
+//   always yield a full-length vector with holes; asking for a single
+//   element that has no driver (or a scalar with no driver) yields an
+//   empty vector, signalling "nothing found".
+// - `paste_property_drivers`: pasting collected drivers onto another
+//   object. Channels with a source driver are overwritten/created,
+//   channels without one keep their existing driver, and a channel
+//   that already has animation cannot receive a driver.
+//
+// The Blender test harness (Main, RNA, animrig) is replaced by
+// stand-ins carrying the same data; the assertions mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_ops_test.cc";
 pub const ORIGINAL_LINES: u32 = 276;

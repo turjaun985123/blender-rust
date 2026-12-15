@@ -1,6 +1,6 @@
-//! Internal declarations shared inside the text editor space: layout
-//! metrics, move/delete type codes, operator registration names and
-//! the runtime state of a text space.
+// Internal declarations shared inside the text editor space: layout
+// metrics, move/delete type codes, operator registration names and
+// the runtime state of a text space.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_intern.hh";
 pub const ORIGINAL_LINES: u32 = 236;

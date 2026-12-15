@@ -1,6 +1,6 @@
-//! Rust equivalent of the IME composition preview drawing.
-//! Geometry is computed exactly; rasterisation is recorded as a list
-//! of rectangles/text runs for a GPU backend to replay.
+// Rust equivalent of the IME composition preview drawing.
+// Geometry is computed exactly; rasterisation is recorded as a list
+// of rectangles/text runs for a GPU backend to replay.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_ime_draw.cc";
 pub const ORIGINAL_LINES: u32 = 141;

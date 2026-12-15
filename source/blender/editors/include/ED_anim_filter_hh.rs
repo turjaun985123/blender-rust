@@ -1,8 +1,8 @@
-//! Animation channel filtering: channel tags, settings, keypoint summaries and the summary/data channel tree used by Dope Sheet and Graph Editor.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Animation channel filtering: channel tags, settings, keypoint summaries and the summary/data channel tree used by Dope Sheet and Graph Editor.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_anim_filter.hh";
 pub const ORIGINAL_LINES: u32 = 1377;

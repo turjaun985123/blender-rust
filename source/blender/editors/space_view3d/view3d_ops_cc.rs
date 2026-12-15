@@ -1,9 +1,9 @@
-//! 3D-view operator registration and copy/paste buffer operators.
-//!
-//! Self-contained Rust equivalent over local stand-in types: operator
-//! definition tables mirror the upstream registration, and the navigation
-//! math is implemented directly. Window-manager, depsgraph and GPU
-//! integration are represented by the stand-ins named in `STATUS`.
+// 3D-view operator registration and copy/paste buffer operators.
+//
+// Self-contained Rust equivalent over local stand-in types: operator
+// definition tables mirror the upstream registration, and the navigation
+// math is implemented directly. Window-manager, depsgraph and GPU
+// integration are represented by the stand-ins named in `STATUS`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_ops.cc";
 pub const ORIGINAL_LINES: u32 = 314;

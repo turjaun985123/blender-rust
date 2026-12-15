@@ -1,9 +1,9 @@
-//! Rust conversion of `transform_convert.cc`.
-//!
-//! Backend dispatch and shared conversion services: pivot fallback, sorting
-//! by proportional distance, proportional distance computation, auto-IK
-//! chain adjustment, UV clipping, frame-side helpers, mirror-modifier
-//! clipping, animation-record state and the create/recalc entry points.
+// Rust conversion of `transform_convert.cc`.
+//
+// Backend dispatch and shared conversion services: pivot fallback, sorting
+// by proportional distance, proportional distance computation, auto-IK
+// chain adjustment, UV clipping, frame-side helpers, mirror-modifier
+// clipping, animation-record state and the create/recalc entry points.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert.cc";
 pub const ORIGINAL_LINES: u32 = 1323;

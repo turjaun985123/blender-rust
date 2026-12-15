@@ -1,5 +1,5 @@
-//! Rust equivalent of XR location scouting: capture lookup,
-//! viewfinder geometry/smoothing, labels, overlays and draw commands.
+// Rust equivalent of XR location scouting: capture lookup,
+// viewfinder geometry/smoothing, labels, overlays and draw commands.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_location_scouting.cc";

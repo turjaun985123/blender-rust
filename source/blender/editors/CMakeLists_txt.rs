@@ -1,8 +1,8 @@
-//! Editors top-level build definition (mirrors `CMakeLists.txt`).
-//!
-//! The original declares no library of its own: under `WITH_BLENDER` it
-//! optionally defines `WITH_INPUT_NDOF` and recurses into every editor
-//! subdirectory; `datafiles` is added unconditionally, outside that guard.
+// Editors top-level build definition (mirrors `CMakeLists.txt`).
+//
+// The original declares no library of its own: under `WITH_BLENDER` it
+// optionally defines `WITH_INPUT_NDOF` and recurses into every editor
+// subdirectory; `datafiles` is added unconditionally, outside that guard.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 61;
 pub const STATUS: &str = "written";

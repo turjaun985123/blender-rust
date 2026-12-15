@@ -1,8 +1,8 @@
-//! UI icon interface: icon sizes and defaults, alert icons, icon
-//! init/free lifecycle, theme-colour lookup, preview rendering size
-//! mapping, icon drawing (recorded), and icon resolution from RNA
-//! pointers, ID codes, library state, object mode/type, and
-//! collections, plus text-overlay counts and deferred loading.
+// UI icon interface: icon sizes and defaults, alert icons, icon
+// init/free lifecycle, theme-colour lookup, preview rendering size
+// mapping, icon drawing (recorded), and icon resolution from RNA
+// pointers, ID codes, library state, object mode/type, and
+// collections, plus text-overlay counts and deferred loading.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_interface_icons.hh";
 pub const ORIGINAL_LINES: u32 = 127;

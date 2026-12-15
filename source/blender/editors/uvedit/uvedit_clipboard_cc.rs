@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_clipboard.cc`.
-//! Islands modeled by their unique-UV graph; isomorphism search local.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_clipboard.cc`.
+// Islands modeled by their unique-UV graph; isomorphism search local.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_clipboard.cc";
 pub const ORIGINAL_LINES: u32 = 404;

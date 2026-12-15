@@ -1,5 +1,5 @@
-//! Abstract view item: activation, selection, renaming, filtering.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Abstract view item: activation, selection, renaming, filtering.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/views/abstract_view_item.cc";
 pub const ORIGINAL_LINES: u32 = 472;
 pub const STATUS: &str = "written-partial: uiBut construction, drag controllers, context-menu layout";

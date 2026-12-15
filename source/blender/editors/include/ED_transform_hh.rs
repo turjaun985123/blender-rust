@@ -1,9 +1,9 @@
-//! Transform editor interface: transform modes, operator/keymap and
-//! gizmo-group registration tables, transform-orientation management,
-//! operator property flags, orientation/pivot calculation, gizmo
-//! bounds statistics, incremental snap constants, and sequencer
-//! drag-drop snapping. Matrix/pivot/bounds math is real; operator and
-//! gizmo execution are recorded as actions.
+// Transform editor interface: transform modes, operator/keymap and
+// gizmo-group registration tables, transform-orientation management,
+// operator property flags, orientation/pivot calculation, gizmo
+// bounds statistics, incremental snap constants, and sequencer
+// drag-drop snapping. Matrix/pivot/bounds math is real; operator and
+// gizmo execution are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_transform.hh";
 pub const ORIGINAL_LINES: u32 = 235;

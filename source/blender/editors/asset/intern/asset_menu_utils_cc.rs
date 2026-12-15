@@ -1,8 +1,8 @@
-//! Operator asset-reference properties, weak-ref resolution and catalog/asset menu drawing as layout actions.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_menu_utils.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Operator asset-reference properties, weak-ref resolution and catalog/asset menu drawing as layout actions.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_menu_utils.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_menu_utils.cc";

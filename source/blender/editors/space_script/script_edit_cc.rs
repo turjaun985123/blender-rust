@@ -1,5 +1,5 @@
-//! Script operators: run a Python file, reload scripts.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Script operators: run a Python file, reload scripts.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_script/script_edit.cc";
 pub const ORIGINAL_LINES: u32 = 152;

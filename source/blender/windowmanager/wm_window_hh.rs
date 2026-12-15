@@ -1,5 +1,5 @@
-//! Rust equivalent of the internal window declarations. GHOST
-//! windows are stand-ins recording lifecycle and drawable state.
+// Rust equivalent of the internal window declarations. GHOST
+// windows are stand-ins recording lifecycle and drawable state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_window.hh";
 pub const ORIGINAL_LINES: u32 = 158;

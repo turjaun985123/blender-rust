@@ -1,8 +1,8 @@
-//! Drawing the file list: path button, tooltips, tile backgrounds,
-//! previews/special images/indicator icons, rename field, details
-//! columns, column header, empty-list message, banner strip, and the
-//! invalid-library / internet-access hint boxes. GPU/UI calls become a
-//! draw plan (ordered primitives with geometry and theme roles).
+// Drawing the file list: path button, tooltips, tile backgrounds,
+// previews/special images/indicator icons, rename field, details
+// columns, column header, empty-list message, banner strip, and the
+// invalid-library / internet-access hint boxes. GPU/UI calls become a
+// draw plan (ordered primitives with geometry and theme roles).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_draw.cc";
 pub const ORIGINAL_LINES: u32 = 2260;

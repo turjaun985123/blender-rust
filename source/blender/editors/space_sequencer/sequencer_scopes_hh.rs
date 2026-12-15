@@ -1,5 +1,5 @@
-//! Rust equivalent of the sequencer scopes declarations: histogram storage
-//! plus the cached image/frame identity used to avoid recomputation.
+// Rust equivalent of the sequencer scopes declarations: histogram storage
+// plus the cached image/frame identity used to avoid recomputation.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_scopes.hh";
 pub const ORIGINAL_LINES: u32 = 60;
 pub const STATUS: &str = "written";

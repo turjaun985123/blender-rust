@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/space_console/console_intern.hh` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_console/console_intern.hh` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_console/console_intern.hh";
 pub const ORIGINAL_LINES: u32 = 88;
 pub const STATUS: &str = "written";
 
-//! Internal declarations shared by console draw/ops/space files.
+// Internal declarations shared by console draw/ops/space files.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct SpaceConsoleRuntime { pub char_width_px: i32, pub line_height_px: i32 }
 /// Move types, in upstream enum order.

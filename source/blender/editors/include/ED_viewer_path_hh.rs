@@ -1,8 +1,8 @@
-//! Viewer-path handling for Geometry Nodes viewers: activating a
-//! viewer node, parsing a viewer path (object-only or full geometry
-//! nodes viewer), finding/existence checks, updating the active
-//! viewer, and compute-context <-> path-element conversion. Path
-//! elements are stand-in records; parsing/matching is real.
+// Viewer-path handling for Geometry Nodes viewers: activating a
+// viewer node, parsing a viewer path (object-only or full geometry
+// nodes viewer), finding/existence checks, updating the active
+// viewer, and compute-context <-> path-element conversion. Path
+// elements are stand-in records; parsing/matching is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_viewer_path.hh";
 pub const ORIGINAL_LINES: u32 = 112;

@@ -1,13 +1,13 @@
-//! Freehand curve drawing (`CURVE_OT_draw`).
-//!
-//! Stroke sampling, projection decisions, exec precalculation
-//! (fit defaults, cyclic detection, radius taper) and spline
-//! construction are implemented over stand-in values. Viewport depth
-//! reads and GPU drawing are inputs/actions: the caller supplies a
-//! [`ProjectionSample`] per mouse position (ray + optional depth hit),
-//! and [`curve_draw_stroke_3d`] returns draw actions. The external
-//! `curve_fit_nd` cubic fitter is replaced by a local corner-detecting
-//! simplification (see STATUS).
+// Freehand curve drawing (`CURVE_OT_draw`).
+//
+// Stroke sampling, projection decisions, exec precalculation
+// (fit defaults, cyclic detection, radius taper) and spline
+// construction are implemented over stand-in values. Viewport depth
+// reads and GPU drawing are inputs/actions: the caller supplies a
+// [`ProjectionSample`] per mouse position (ray + optional depth hit),
+// and [`curve_draw_stroke_3d`] returns draw actions. The external
+// `curve_fit_nd` cubic fitter is replaced by a local corner-detecting
+// simplification (see STATUS).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_paint.cc";
 pub const ORIGINAL_LINES: u32 = 1267;

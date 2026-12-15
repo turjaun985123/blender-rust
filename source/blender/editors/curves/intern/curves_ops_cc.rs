@@ -1,7 +1,7 @@
-//! Curves edit operators: polls, selection ops, delete/duplicate/
-//! split, tilt/cyclic/type/direction, subdivide, primitives, handle
-//! type, surface set/snap, particle conversion. Operator table,
-//! macros and keymap included; depsgraph/UI effects are actions.
+// Curves edit operators: polls, selection ops, delete/duplicate/
+// split, tilt/cyclic/type/direction, subdivide, primitives, handle
+// type, surface set/snap, particle conversion. Operator table,
+// macros and keymap included; depsgraph/UI effects are actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1901;
 pub const STATUS: &str =

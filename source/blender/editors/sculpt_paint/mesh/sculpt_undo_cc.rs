@@ -1,5 +1,5 @@
-//! Sculpt undo: per-PBVH-node swap storage, geometry steps, dyntopo log,
-//! background position compression, ED undo-system integration.
+// Sculpt undo: per-PBVH-node swap storage, geometry steps, dyntopo log,
+// background position compression, ED undo-system integration.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_undo.cc";
 pub const ORIGINAL_LINES: u32 = 2610;
 pub const STATUS: &str = "written-partial: PBVH/BMesh log internals, CustomData/attribute storage, ZSTD codec, threading/task pool";

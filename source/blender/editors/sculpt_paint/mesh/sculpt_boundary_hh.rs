@@ -1,8 +1,8 @@
-//! Boundary brush data (header): the active boundary loop, distances along
-//! it, topology propagation info and per-deform (bend/slide/twist) data.
-//! Stand-ins: Map -> Vec of pairs, SubdivCCG/BMVert -> vertex indices,
-//! GPU preview draw -> preview geometry extraction. Deform/falloff enum
-//! values verified in DNA_brush_enums.h.
+// Boundary brush data (header): the active boundary loop, distances along
+// it, topology propagation info and per-deform (bend/slide/twist) data.
+// Stand-ins: Map -> Vec of pairs, SubdivCCG/BMVert -> vertex indices,
+// GPU preview draw -> preview geometry extraction. Deform/falloff enum
+// values verified in DNA_brush_enums.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_boundary.hh";
 pub const ORIGINAL_LINES: u32 = 167;
 pub const STATUS: &str = "written-partial: grids/BMesh/GPU-draw stand-ins, SculptBoundary layout and enums faithful";

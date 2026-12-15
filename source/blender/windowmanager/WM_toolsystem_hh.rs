@@ -1,7 +1,7 @@
-//! Tool-system API over stand-in records: each workspace holds one
-//! active tool reference per (space type, mode) key, with runtime
-//! state, per-tool properties and a last-used-brush memory. Paint,
-//! brush and RNA effects are recorded actions.
+// Tool-system API over stand-in records: each workspace holds one
+// active tool reference per (space type, mode) key, with runtime
+// state, per-tool properties and a last-used-brush memory. Paint,
+// brush and RNA effects are recorded actions.
 
 use std::collections::BTreeMap;
 

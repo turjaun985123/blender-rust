@@ -1,5 +1,5 @@
-//! Tree view: hierarchy, sorting, navigation, persistent state.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Tree view: hierarchy, sorting, navigation, persistent state.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/views/tree_view.cc";
 pub const ORIGINAL_LINES: u32 = 1418;
 pub const STATUS: &str = "written-partial: uiBlock row/chevron buttons, drag-and-drop, hierarchy-line GPU drawing";

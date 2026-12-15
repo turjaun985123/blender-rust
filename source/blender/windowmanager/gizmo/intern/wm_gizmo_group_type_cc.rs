@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_group_type.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_group_type.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_group_type.cc";
 pub const ORIGINAL_LINES: u32 = 179;
 pub const STATUS: &str = "written-partial: RNA struct registration, Python rna_ext ownership";
 
-//! Gizmo-group-type registry; append installs the default generic keymap
-//! (select variant when WM_GIZMOGROUPTYPE_SELECT) and tags keymap-init.
+// Gizmo-group-type registry; append installs the default generic keymap
+// (select variant when WM_GIZMOGROUPTYPE_SELECT) and tags keymap-init.
 use std::collections::BTreeMap;
 pub const GIZMO_GROUP_TYPE_RESERVE: usize = 128;
 pub const WM_GIZMOGROUPTYPE_3D: u32 = 1 << 0;

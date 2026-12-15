@@ -1,5 +1,5 @@
-//! Strip modifier stack operators. Modifier type/flag values verified
-//! against DNA_sequence_types.h (eStripModifierType / eStripModifierFlag).
+// Strip modifier stack operators. Modifier type/flag values verified
+// against DNA_sequence_types.h (eStripModifierType / eStripModifierFlag).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_modifier.cc";
 pub const ORIGINAL_LINES: u32 = 683;
 pub const STATUS: &str = "written-partial: RNA enum item callbacks, hover invoke and equalizer curve data omitted; stack add/remove/move/copy/duplicate/redefine logic complete";

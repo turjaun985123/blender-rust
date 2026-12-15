@@ -1,10 +1,10 @@
-//! Rust conversion of `transform.cc`: the transform session core.
-//!
-//! View matrices/aspect, mouse-vector conversion per editor space,
-//! projection to screen, the modal keymap and event handling state machine,
-//! center calculation, overlay visibility, save/init/apply/end lifecycle
-//! and public utilities. Operator property tables for the modal items use
-//! the saved-in-keymap values from `transform.hh` (do not renumber).
+// Rust conversion of `transform.cc`: the transform session core.
+//
+// View matrices/aspect, mouse-vector conversion per editor space,
+// projection to screen, the modal keymap and event handling state machine,
+// center calculation, overlay visibility, save/init/apply/end lifecycle
+// and public utilities. Operator property tables for the modal items use
+// the saved-in-keymap values from `transform.hh` (do not renumber).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform.cc";
 pub const ORIGINAL_LINES: u32 = 2464;

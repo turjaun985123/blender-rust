@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/object/object_vgroup.cc`:
-//! vertex-group operator definitions and weight logic over stand-in
-//! deform-vertex types.
+// Rust mirror of `source/blender/editors/object/object_vgroup.cc`:
+// vertex-group operator definitions and weight logic over stand-in
+// deform-vertex types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_vgroup.cc";
 pub const ORIGINAL_LINES: u32 = 4442;

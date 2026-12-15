@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `wm_jobs.cc`: threaded job manager state
-//! machine over stand-in records. Worker threads, task pools, timers,
-//! ticket mutex, QoS and progress bars are recorded actions, not executed;
-//! the caller drives start/finish/timer transitions explicitly.
+// Rust equivalent of upstream `wm_jobs.cc`: threaded job manager state
+// machine over stand-in records. Worker threads, task pools, timers,
+// ticket mutex, QoS and progress bars are recorded actions, not executed;
+// the caller drives start/finish/timer transitions explicitly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_jobs.cc";
 pub const ORIGINAL_LINES: u32 = 867;

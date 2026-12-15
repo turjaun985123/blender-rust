@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_action.cc` (Action / Dope Sheet).
-//!
-//! Time-domain transform data for F-curve keys, grease-pencil frames and
-//! mask shape frames, filtered by mouse side of the current frame, with
-//! proportional editing in time and post-transform cleanup/sorting.
+// Rust conversion of `transform_convert_action.cc` (Action / Dope Sheet).
+//
+// Time-domain transform data for F-curve keys, grease-pencil frames and
+// mask shape frames, filtered by mouse side of the current frame, with
+// proportional editing in time and post-transform cleanup/sorting.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_action.cc";
 pub const ORIGINAL_LINES: u32 = 1419;

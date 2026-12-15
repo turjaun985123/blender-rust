@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/lattice/lattice_intern.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";

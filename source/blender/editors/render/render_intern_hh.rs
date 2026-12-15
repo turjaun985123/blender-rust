@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/render/render_intern.hh` (editors; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/render/render_intern.hh` (editors; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/render/render_intern.hh";
 pub const ORIGINAL_LINES: u32 = 110;
 pub const STATUS: &str = "written";
 
-//! Internal declarations for the render editor module.
+// Internal declarations for the render editor module.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct SceneId(pub u64);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct ReportListId(pub u64);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct ScrAreaId(pub u64);

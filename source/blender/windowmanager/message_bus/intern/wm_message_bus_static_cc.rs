@@ -1,4 +1,4 @@
-//! Rust equivalent of the static-event message type.
+// Rust equivalent of the static-event message type.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/message_bus/intern/wm_message_bus_static.cc";

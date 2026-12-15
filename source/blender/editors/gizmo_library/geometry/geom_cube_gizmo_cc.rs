@@ -1,4 +1,4 @@
-//! Unit-cube preset mesh for gizmos (8 corners, 12 triangles).
+// Unit-cube preset mesh for gizmos (8 corners, 12 triangles).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/geometry/geom_cube_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 48;
 pub const STATUS: &str = "written";

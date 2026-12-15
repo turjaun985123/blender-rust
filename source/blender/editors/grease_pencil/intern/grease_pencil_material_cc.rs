@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_material.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_material.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_material.cc";
 pub const ORIGINAL_LINES: u32 = 520;
 pub const STATUS: &str = "written-partial: RNA operator registration and depsgraph tagging recorded as actions; material slot logic implemented";

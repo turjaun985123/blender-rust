@@ -1,5 +1,5 @@
-//! Action editor buttons region: upstream registration body is disabled
-//! (`#if 0`); the two planned panel types are kept as layout data.
+// Action editor buttons region: upstream registration body is disabled
+// (`#if 0`); the two planned panel types are kept as layout data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 55;
 pub const STATUS: &str = "written";

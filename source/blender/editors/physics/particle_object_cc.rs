@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/physics/particle_object.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/particle_object.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/particle_object.cc";
 pub const ORIGINAL_LINES: u32 = 1462;
 pub const STATUS: &str = "written-partial: DNA/RNA/depsgraph, hair emitter remapping and mesh interpolation over stand-ins";

@@ -1,6 +1,6 @@
-//! Copying node sets between trees: interface building from sockets and
-//! declarations, group-interface mapping, proxy nodes for type conversion,
-//! external reconnection and nested node reference remapping.
+// Copying node sets between trees: interface building from sockets and
+// declarations, group-interface mapping, proxy nodes for type conversion,
+// external reconnection and nested node reference remapping.
 
 use std::collections::{HashMap, HashSet};
 

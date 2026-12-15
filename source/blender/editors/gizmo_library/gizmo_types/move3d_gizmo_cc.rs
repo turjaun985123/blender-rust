@@ -1,7 +1,7 @@
-//! Move 3D gizmo: ring/cross handle dragging a vec3 `offset` target
-//! property in the view plane, with optional object snapping. Mirrors
-//! `move3d_gizmo.cc`; view projection and snap-object queries are
-//! recorded as actions / supplied inputs.
+// Move 3D gizmo: ring/cross handle dragging a vec3 `offset` target
+// property in the view plane, with optional object snapping. Mirrors
+// `move3d_gizmo.cc`; view projection and snap-object queries are
+// recorded as actions / supplied inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/move3d_gizmo.cc";

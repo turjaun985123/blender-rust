@@ -1,9 +1,9 @@
-//! Rust equivalent of the outliner's two read-only queries.
-//!
-//! Upstream answers: (1) is the interaction-mode column shown, which needs
-//! both a tree display that supports it and the user-facing flag, and
-//! (2) does any element in the whole tree (collapsed subtrees included)
-//! carry a warning string. Both are pure queries over local stand-ins.
+// Rust equivalent of the outliner's two read-only queries.
+//
+// Upstream answers: (1) is the interaction-mode column shown, which needs
+// both a tree display that supports it and the user-facing flag, and
+// (2) does any element in the whole tree (collapsed subtrees included)
+// carry a warning string. Both are pure queries over local stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_query.cc";
 pub const ORIGINAL_LINES: u32 = 48;

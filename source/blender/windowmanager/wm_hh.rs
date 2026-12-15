@@ -1,6 +1,6 @@
-//! Rust equivalent of the internal window-manager declarations:
-//! lifecycle, operator registration, drags, gestures, jobs, autosave,
-//! splash and stereo helpers. State is held in a local stand-in WM.
+// Rust equivalent of the internal window-manager declarations:
+// lifecycle, operator registration, drags, gestures, jobs, autosave,
+// splash and stereo helpers. State is held in a local stand-in WM.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm.hh";
 pub const ORIGINAL_LINES: u32 = 139;

@@ -1,9 +1,9 @@
-//! Cage 2D gizmo: rectangular transform cage (translate / rotate /
-//! scale handles) bound to a 4x4 `matrix` target property. Mirrors
-//! `cage2d_gizmo.cc`: view scale/margin, box/box-transform/circle draw
-//! styles as commands, part pick test, pivot/constrain tables, modal
-//! translate/rotate/scale math, RNA table. GPU submission and window
-//! projection recorded as commands/inputs.
+// Cage 2D gizmo: rectangular transform cage (translate / rotate /
+// scale handles) bound to a 4x4 `matrix` target property. Mirrors
+// `cage2d_gizmo.cc`: view scale/margin, box/box-transform/circle draw
+// styles as commands, part pick test, pivot/constrain tables, modal
+// translate/rotate/scale math, RNA table. GPU submission and window
+// projection recorded as commands/inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/cage2d_gizmo.cc";

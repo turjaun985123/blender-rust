@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/weight_paint.hh`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/weight_paint.hh`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/weight_paint.hh";
 pub const ORIGINAL_LINES: u32 = 360;
 pub const STATUS: &str = "written-partial: context/object/vertex-group lookup, projection and KD-tree are stand-ins";

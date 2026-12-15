@@ -1,9 +1,9 @@
-//! Shortest-path selection operators, mirroring `editmesh_path.cc`:
-//! `MESH_OT_shortest_path_pick` (click a target, path from active) and
-//! `MESH_OT_shortest_path_select` (between two selected elems), over
-//! verts/edges/faces with topology or spatial distance, face stepping,
-//! fill region, checker interval and edge-tag modes. Dijkstra here is
-//! the stand-in for the BMesh shortest-path kernel.
+// Shortest-path selection operators, mirroring `editmesh_path.cc`:
+// `MESH_OT_shortest_path_pick` (click a target, path from active) and
+// `MESH_OT_shortest_path_select` (between two selected elems), over
+// verts/edges/faces with topology or spatial distance, face stepping,
+// fill region, checker interval and edge-tag modes. Dijkstra here is
+// the stand-in for the BMesh shortest-path kernel.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_path.cc";
 pub const ORIGINAL_LINES: u32 = 987;

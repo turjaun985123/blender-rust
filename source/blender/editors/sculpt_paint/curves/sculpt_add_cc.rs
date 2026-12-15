@@ -1,7 +1,7 @@
-//! Curves sculpt "add" brush: sampling strategies + add-curves inputs.
-//! Geometry/BVH work is modelled over stand-ins with the same decisions:
-//! validation order, add_amount==1 centre sampling, projected vs spherical
-//! sampling, symmetry, interpolation flags and fallbacks, iteration caps.
+// Curves sculpt "add" brush: sampling strategies + add-curves inputs.
+// Geometry/BVH work is modelled over stand-ins with the same decisions:
+// validation order, add_amount==1 centre sampling, projected vs spherical
+// sampling, symmetry, interpolation flags and fallbacks, iteration caps.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/curves/sculpt_add.cc";
 pub const ORIGINAL_LINES: u32 = 506;
 pub const STATUS: &str = "written-partial: BVH raycast/range query, mesh surface sampling and GEO_add_curves_on_mesh geometry construction omitted";

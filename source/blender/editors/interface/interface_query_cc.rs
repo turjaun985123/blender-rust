@@ -1,12 +1,12 @@
-//! Interface inspection queries: button/block/region state and
-//! spatial hit-testing (`button_is_*`, `*_find_mouse_over`, ...).
-//!
-//! Buttons, blocks and regions are stand-ins carrying the fields the
-//! queries read. Coordinate conversion between window, region and
-//! block space is represented by per-block offsets and a region
-//! window rect plus View2D mask/scroller state, so the hit-testing
-//! order (blocks front to back, buttons in reverse) and the pie-menu
-//! segment math match upstream.
+// Interface inspection queries: button/block/region state and
+// spatial hit-testing (`button_is_*`, `*_find_mouse_over`, ...).
+//
+// Buttons, blocks and regions are stand-ins carrying the fields the
+// queries read. Coordinate conversion between window, region and
+// block space is represented by per-block offsets and a region
+// window rect plus View2D mask/scroller state, so the hit-testing
+// order (blocks front to back, buttons in reverse) and the pie-menu
+// segment math match upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_query.cc";
 pub const ORIGINAL_LINES: u32 = 925;

@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_group.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_group.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_group.cc";
 pub const ORIGINAL_LINES: u32 = 1298;
 pub const STATUS: &str = "written-partial: live keymap/operator registration, Python instance, screen/area traversal, undo push";
 
-//! Gizmo group instance, select/tweak operators, modal keymap, generic
-//! keymap templates and group-type add/ensure/remove/reinit bookkeeping.
+// Gizmo group instance, select/tweak operators, modal keymap, generic
+// keymap templates and group-type add/ensure/remove/reinit bookkeeping.
 use std::cmp::Ordering;
 pub const WM_GIZMOGROUPTYPE_3D: u32 = 1 << 0;
 pub const WM_GIZMOGROUPTYPE_SELECT: u32 = 1 << 3;

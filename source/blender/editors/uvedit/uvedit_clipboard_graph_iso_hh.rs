@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream
-//! `source/blender/editors/uvedit/uvedit_clipboard_graph_iso.hh`.
+// Rust equivalent of upstream
+// `source/blender/editors/uvedit/uvedit_clipboard_graph_iso.hh`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_clipboard_graph_iso.hh";
 pub const ORIGINAL_LINES: u32 = 45;

@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/lattice/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 33;
 pub const STATUS: &str = "written";

@@ -1,4 +1,4 @@
-//! Registration of all geometry operators (operatortypes_geometry).
+// Registration of all geometry operators (operatortypes_geometry).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/geometry_ops.cc";
 pub const ORIGINAL_LINES: u32 = 32;
 pub const STATUS: &str = "written";

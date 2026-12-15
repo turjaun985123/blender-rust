@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_layers.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_layers.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_layers.cc";
 pub const ORIGINAL_LINES: u32 = 1252;
 pub const STATUS: &str = "written-partial: RNA/UI list, bone-parent matrix evaluation and depsgraph tagging recorded as actions; layer tree operations implemented over stand-ins";

@@ -1,5 +1,5 @@
-//! Sequencer strip selection: picking, handles, box/lasso/circle,
-//! grouped/by-type selection and all selection operators.
+// Sequencer strip selection: picking, handles, box/lasso/circle,
+// grouped/by-type selection and all selection operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_select.cc";
 pub const ORIGINAL_LINES: u32 = 2862;
 pub const STATUS: &str = "written-partial: preview image-transform picking, gesture modal handling and notifier/outliner sync are stand-ins; selection logic and operator definitions complete";

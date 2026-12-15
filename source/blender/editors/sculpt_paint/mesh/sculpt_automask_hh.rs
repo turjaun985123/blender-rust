@@ -1,7 +1,7 @@
-//! Auto-masking settings/cache (header): influences gating a stroke
-//! (topology, face sets, boundary, cavity, normals, occlusion) + caches.
-//! Stand-ins: CurveMapping -> sampled curve; depsgraph/PBVH -> slices.
-//! Flag values verified in DNA_brush_enums.h; PAINT_SYMM_AREAS=8.
+// Auto-masking settings/cache (header): influences gating a stroke
+// (topology, face sets, boundary, cavity, normals, occlusion) + caches.
+// Stand-ins: CurveMapping -> sampled curve; depsgraph/PBVH -> slices.
+// Flag values verified in DNA_brush_enums.h; PAINT_SYMM_AREAS=8.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_automask.hh";
 pub const ORIGINAL_LINES: u32 = 199;
 pub const STATUS: &str = "written-partial: CurveMapping/PBVH/depsgraph stand-ins, Settings/Cache layout and flags faithful";

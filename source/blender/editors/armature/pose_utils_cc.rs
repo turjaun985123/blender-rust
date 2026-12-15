@@ -1,8 +1,8 @@
-//! Pose-slide subjects: snapshot/restore of bone/object transforms for breakdown-style sliding.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/armature/pose_utils.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Pose-slide subjects: snapshot/restore of bone/object transforms for breakdown-style sliding.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/armature/pose_utils.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/pose_utils.cc";

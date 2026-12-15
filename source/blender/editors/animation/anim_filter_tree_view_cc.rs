@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_tree_view.cc`.
-//!
-//! The channel tree view: one item per animation channel with
-//! collapse/selection/active state, editable name, F-Curve and group
-//! colour rects, property sliders, and per-channel setting toggle
-//! buttons. Layout construction is recorded as row elements; the
-//! decisions (which elements, icons, colours, sliders) are real
-//! logic over stand-in channels.
+// Rust port of `source/blender/editors/animation/anim_filter_tree_view.cc`.
+//
+// The channel tree view: one item per animation channel with
+// collapse/selection/active state, editable name, F-Curve and group
+// colour rects, property sliders, and per-channel setting toggle
+// buttons. Layout construction is recorded as row elements; the
+// decisions (which elements, icons, colours, sliders) are real
+// logic over stand-in channels.
 
 use std::collections::HashSet;
 

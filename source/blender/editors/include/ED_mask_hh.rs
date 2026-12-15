@@ -1,8 +1,8 @@
-//! Mask editor: splines, points, shapes, autokey and mask operators.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Mask editor: splines, points, shapes, autokey and mask operators.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_mask.hh";
 pub const ORIGINAL_LINES: u32 = 217;

@@ -1,5 +1,5 @@
-//! Alembic operator declarations.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Alembic operator declarations.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_alembic.hh";
 pub const ORIGINAL_LINES: u32 = 22;
 pub const STATUS: &str = "written";

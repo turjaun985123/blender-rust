@@ -1,17 +1,17 @@
-//! Curve boolean for Grease Pencil fills (Intersect / Union /
-//! Difference), as used by the carver and trim tools. Upstream
-//! breaks subject and clipping fills into segments at their
-//! intersections, drops non-contributing segments using left/right
-//! winding states, then follows segments into loops.
-//!
-//! This port implements the geometric core over stand-ins: triangle
-//! and polygon winding, the sparse `WindingState` with odd-even fill
-//! and per-operation contribution, segment intersection search
-//! (O(N^2), as upstream), left/right probe states, unchanged-curve
-//! calculation, plane transformation and the top-level pipeline
-//! decisions. Segment-loop following, attribute interpolation onto
-//! the rebuilt curves, cap cutting and fill-island separation are
-//! recorded as pipeline steps, not executed.
+// Curve boolean for Grease Pencil fills (Intersect / Union /
+// Difference), as used by the carver and trim tools. Upstream
+// breaks subject and clipping fills into segments at their
+// intersections, drops non-contributing segments using left/right
+// winding states, then follows segments into loops.
+//
+// This port implements the geometric core over stand-ins: triangle
+// and polygon winding, the sparse `WindingState` with odd-even fill
+// and per-operation contribution, segment intersection search
+// (O(N^2), as upstream), left/right probe states, unchanged-curve
+// calculation, plane transformation and the top-level pipeline
+// decisions. Segment-loop following, attribute interpolation onto
+// the rebuilt curves, cap cutting and fill-island separation are
+// recorded as pipeline steps, not executed.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/grease_pencil/intern/grease_pencil_boolean.cc";

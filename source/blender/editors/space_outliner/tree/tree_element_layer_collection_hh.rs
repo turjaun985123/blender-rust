@@ -1,5 +1,5 @@
-//! Outliner tree element(s): TreeElementLayerCollection.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Outliner tree element(s): TreeElementLayerCollection.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_element_layer_collection.hh";
 pub const ORIGINAL_LINES: u32 = 35;

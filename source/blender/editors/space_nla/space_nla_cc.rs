@@ -1,5 +1,5 @@
-//! NLA editor space type: creation/layout of regions, listener routing,
-//! message subscriptions, ID remapping/iteration and blend-file IO shape.
+// NLA editor space type: creation/layout of regions, listener routing,
+// message subscriptions, ID remapping/iteration and blend-file IO shape.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_nla/space_nla.cc";
 pub const ORIGINAL_LINES: u32 = 748;

@@ -1,8 +1,8 @@
-//! Video Sequencer editor interface: strip selection and handle
-//! picking, mask-edit / preview polls, special-preview state, scene
-//! strip time/range synchronisation, clamped view bounds, ripple
-//! operator properties, and macro registration. Strip data is a
-//! stand-in table; selection/picking/sync math is real.
+// Video Sequencer editor interface: strip selection and handle
+// picking, mask-edit / preview polls, special-preview state, scene
+// strip time/range synchronisation, clamped view bounds, ripple
+// operator properties, and macro registration. Strip data is a
+// stand-in table; selection/picking/sync math is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_sequencer.hh";
 pub const ORIGINAL_LINES: u32 = 123;

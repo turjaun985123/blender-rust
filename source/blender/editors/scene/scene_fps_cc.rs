@@ -1,9 +1,9 @@
-//! Scene FPS averaging over a ring buffer of frame timestamps.
-//!
-//! Original: `source/blender/editors/scene/scene_fps.cc` (128 lines, upstream commit 7d892b4e).
-//! Self-contained Rust re-implementation over stand-in types; no upstream
-//! code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
-//! by the plain data types below so the logic is testable in isolation.
+// Scene FPS averaging over a ring buffer of frame timestamps.
+//
+// Original: `source/blender/editors/scene/scene_fps.cc` (128 lines, upstream commit 7d892b4e).
+// Self-contained Rust re-implementation over stand-in types; no upstream
+// code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
+// by the plain data types below so the logic is testable in isolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/scene/scene_fps.cc";
 pub const ORIGINAL_LINES: u32 = 128;

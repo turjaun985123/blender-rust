@@ -1,5 +1,5 @@
-//! Project operators: new/open/close, config save, asset libraries and variables.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Project operators: new/open/close, config save, asset libraries and variables.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/project_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1092;

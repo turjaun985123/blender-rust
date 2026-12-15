@@ -1,9 +1,9 @@
-//! Inset Faces operator (`MESH_OT_inset`), mirroring `editmesh_inset.cc`:
-//! modal thickness/depth from mouse distance to the selection centre,
-//! Ctrl switches to depth, Shift is precision, O/B/I toggle
-//! outset/boundary/individual, numeric input edits (thickness, depth).
-//! Each modal recalc restores the per-object backup, then dispatches
-//! `inset_region`/`inset_individual` to the BMesh layer (stand-in here).
+// Inset Faces operator (`MESH_OT_inset`), mirroring `editmesh_inset.cc`:
+// modal thickness/depth from mouse distance to the selection centre,
+// Ctrl switches to depth, Shift is precision, O/B/I toggle
+// outset/boundary/individual, numeric input edits (thickness, depth).
+// Each modal recalc restores the per-object backup, then dispatches
+// `inset_region`/`inset_individual` to the BMesh layer (stand-in here).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_inset.cc";
 pub const ORIGINAL_LINES: u32 = 643;

@@ -1,11 +1,11 @@
-//! Interface utilities: automatic RNA buttons, collection search,
-//! report icons, float precision, online-manual ids, ensuring a
-//! button is in view, and the modal button store (`ButStore`).
-//!
-//! RNA properties and buttons are stand-ins; button creation and
-//! search-callback invocation are recorded as plans/actions, while
-//! the selection, filtering, sorting and geometry logic is
-//! implemented in full.
+// Interface utilities: automatic RNA buttons, collection search,
+// report icons, float precision, online-manual ids, ensuring a
+// button is in view, and the modal button store (`ButStore`).
+//
+// RNA properties and buttons are stand-ins; button creation and
+// search-callback invocation are recorded as plans/actions, while
+// the selection, filtering, sorting and geometry logic is
+// implemented in full.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_utils.cc";
 pub const ORIGINAL_LINES: u32 = 1048;

@@ -1,5 +1,5 @@
-//! Attribute search items: domain/type labelling, dummy create/clear
-//! entries, procedural-access filtering and fuzzy ordering.
+// Attribute search items: domain/type labelling, dummy create/clear
+// entries, procedural-access filtering and fuzzy ordering.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_attribute_search.cc";
 pub const ORIGINAL_LINES: u32 = 112;

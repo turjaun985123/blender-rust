@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/sculpt_grab.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/sculpt_grab.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/sculpt_grab.cc";
 pub const ORIGINAL_LINES: u32 = 293;
 pub const STATUS: &str = "written-partial: drawing retrieval/projection/crazyspace are stand-ins; cached-weight grab logic implemented";

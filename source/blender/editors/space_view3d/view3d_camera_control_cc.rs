@@ -1,9 +1,9 @@
-//! Rust equivalent of view camera control: acquiring a control lets
-//! navigation edit region offset/quaternion (distance forced to zero so
-//! the offset is the viewpoint) while the camera object, its root
-//! parent, protect-locks, ortho-camera workaround and restore-on-cancel
-//! are handled here. Depsgraph tagging and autokey insertion are
-//! reported as effects for the caller instead of performed directly.
+// Rust equivalent of view camera control: acquiring a control lets
+// navigation edit region offset/quaternion (distance forced to zero so
+// the offset is the viewpoint) while the camera object, its root
+// parent, protect-locks, ortho-camera workaround and restore-on-cancel
+// are handled here. Depsgraph tagging and autokey insertion are
+// reported as effects for the caller instead of performed directly.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_view3d/view3d_camera_control.cc";

@@ -1,6 +1,6 @@
-//! Mesh operator registration: the full ED_operatortypes_mesh table
-//! in registration order (with build-condition markers), the macro
-//! operators of ED_operatormacros_mesh, and the Mesh keymap.
+// Mesh operator registration: the full ED_operatortypes_mesh table
+// in registration order (with build-condition markers), the macro
+// operators of ED_operatormacros_mesh, and the Mesh keymap.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/mesh_ops.cc";
 pub const ORIGINAL_LINES: u32 = 381;
 pub const STATUS: &str = "written";

@@ -1,13 +1,13 @@
-//! Markdown label layouter: parses markdown (headings, paragraphs,
-//! ordered/unordered/nested lists, quotes, fenced code, rules, and
-//! emphasis/strong/code/link spans) into positioned draw items with
-//! md4c-style block/span semantics, word wrapping, margins from the
-//! `md_style` tables, layout caching with generation invalidation,
-//! invisible link buttons, themed drawing (recorded) and the dev
-//! config panel tables.
-//!
-//! md4c parsing and BLF/GPU drawing are stand-ins/recorded; the
-//! layout arithmetic, wrapping, spacing and cache logic are real.
+// Markdown label layouter: parses markdown (headings, paragraphs,
+// ordered/unordered/nested lists, quotes, fenced code, rules, and
+// emphasis/strong/code/link spans) into positioned draw items with
+// md4c-style block/span semantics, word wrapping, margins from the
+// `md_style` tables, layout caching with generation invalidation,
+// invisible link buttons, themed drawing (recorded) and the dev
+// config panel tables.
+//
+// md4c parsing and BLF/GPU drawing are stand-ins/recorded; the
+// layout arithmetic, wrapping, spacing and cache logic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_label_markdown.cc";
 pub const ORIGINAL_LINES: u32 = 2057;

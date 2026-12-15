@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `space_file.cc`: File/Asset Browser space
-//! type registration — regions, operator types, keymap groups, drop boxes,
-//! subtype (Files/Assets) handling and lifecycle callbacks.
+// Rust equivalent of Blender `space_file.cc`: File/Asset Browser space
+// type registration — regions, operator types, keymap groups, drop boxes,
+// subtype (Files/Assets) handling and lifecycle callbacks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/space_file.cc";
 pub const ORIGINAL_LINES: u32 = 1183;

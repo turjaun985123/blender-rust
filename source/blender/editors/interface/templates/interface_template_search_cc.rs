@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_search.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_search.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_search.cc";
 pub const ORIGINAL_LINES: u32 = 329;
 pub const STATUS: &str = "written-partial: search-menu block/button construction omitted; template setup validation, button composition and exec logic implemented over stand-ins";
 
-//! Generic search template (`template_search`, preview variant).
+// Generic search template (`template_search`, preview variant).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SearchButtonKind { SearchMenu, Name, Operator }
 #[derive(Clone, Debug, PartialEq, Eq)]

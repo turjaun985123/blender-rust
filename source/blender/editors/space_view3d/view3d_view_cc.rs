@@ -1,8 +1,8 @@
-//! Rust equivalent of viewport view operators and view-matrix setup:
-//! align camera to view, frame selected in camera, set active object
-//! as camera, local view, local collections and XR mirror state.
-//! Draw-engine GPU selection and smooth-view animation are modelled
-//! only at their data level.
+// Rust equivalent of viewport view operators and view-matrix setup:
+// align camera to view, frame selected in camera, set active object
+// as camera, local view, local collections and XR mirror state.
+// Draw-engine GPU selection and smooth-view animation are modelled
+// only at their data level.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_view.cc";
 pub const ORIGINAL_LINES: u32 = 1505;

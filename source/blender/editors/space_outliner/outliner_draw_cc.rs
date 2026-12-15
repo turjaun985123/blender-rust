@@ -1,13 +1,13 @@
-//! Rust equivalent of outliner drawing.
-//!
-//! Upstream this unit lays out and paints the tree: row coordinates,
-//! hierarchy lines, selection/highlight backgrounds, icons (including
-//! merged icon-rows for closed parents), name buttons, restrict
-//! columns with recursive/isolate toggling, mode and warning columns,
-//! user-count buttons, RNA buttons in Data API mode, library-override
-//! columns, and the top-level draw entry that rebuilds/syncs first.
-//! Here painting becomes a draw plan: the same layout math and state
-//! decisions produce typed draw items a UI backend could execute.
+// Rust equivalent of outliner drawing.
+//
+// Upstream this unit lays out and paints the tree: row coordinates,
+// hierarchy lines, selection/highlight backgrounds, icons (including
+// merged icon-rows for closed parents), name buttons, restrict
+// columns with recursive/isolate toggling, mode and warning columns,
+// user-count buttons, RNA buttons in Data API mode, library-override
+// columns, and the top-level draw entry that rebuilds/syncs first.
+// Here painting becomes a draw plan: the same layout math and state
+// decisions produce typed draw items a UI backend could execute.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_draw.cc";
 pub const ORIGINAL_LINES: u32 = 4021;

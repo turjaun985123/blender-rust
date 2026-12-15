@@ -1,5 +1,5 @@
-//! General interface region code: temporary (popup) region add/remove
-//! over stand-in screen/context types.
+// General interface region code: temporary (popup) region add/remove
+// over stand-in screen/context types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/regions/interface_regions.cc";
 pub const ORIGINAL_LINES: u32 = 59;
 pub const STATUS: &str = "written";

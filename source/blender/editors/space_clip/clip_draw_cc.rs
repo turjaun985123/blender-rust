@@ -1,9 +1,9 @@
-//! Clip main-view drawing: footage, markers, paths, plane tracks,
-//! bundles, distortion grid, cache/notes, grease pencil overlay.
-//! Original: `source/blender/editors/space_clip/clip_draw.cc` (2046 lines).
-//! STATUS: written-partial — omitted: GPU texture/imm drawing, font
-//! rendering, ImBuf display transforms. Draw-plan computed from stand-ins.
-#![allow(dead_code)]
+// Clip main-view drawing: footage, markers, paths, plane tracks,
+// bundles, distortion grid, cache/notes, grease pencil overlay.
+// Original: `source/blender/editors/space_clip/clip_draw.cc` (2046 lines).
+// STATUS: written-partial — omitted: GPU texture/imm drawing, font
+// rendering, ImBuf display transforms. Draw-plan computed from stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_draw.cc";
 pub const ORIGINAL_LINES: u32 = 2046;
 pub const STATUS: &str = "written-partial";

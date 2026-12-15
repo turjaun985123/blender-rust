@@ -1,6 +1,6 @@
-//! Graph Editor space type: creation/duplication, region layout and
-//! registration, view2d setup, listeners/refresh decisions, subtype
-//! (Animation/Drivers) handling and blend read/write state.
+// Graph Editor space type: creation/duplication, region layout and
+// registration, view2d setup, listeners/refresh decisions, subtype
+// (Animation/Drivers) handling and blend read/write state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/space_graph.cc";
 pub const ORIGINAL_LINES: u32 = 1189;

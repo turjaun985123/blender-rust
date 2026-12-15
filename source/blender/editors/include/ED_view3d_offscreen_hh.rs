@@ -1,7 +1,7 @@
-//! Offscreen 3D viewport drawing: render a view3d into an offscreen
-//! buffer (full and simple variants) with nested-call detection.
-//! GPU drawing is recorded as actions; parameter resolution (size,
-//! shading, camera/view matrix choice) and nesting state are real.
+// Offscreen 3D viewport drawing: render a view3d into an offscreen
+// buffer (full and simple variants) with nested-call detection.
+// GPU drawing is recorded as actions; parameter resolution (size,
+// shading, camera/view matrix choice) and nesting state are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_view3d_offscreen.hh";
 pub const ORIGINAL_LINES: u32 = 134;

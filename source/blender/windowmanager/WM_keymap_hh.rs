@@ -1,7 +1,7 @@
-//! Key-configuration and keymap API over stand-in records: keyconfigs
-//! own keymaps, keymaps own items, items bind an operator idname (or a
-//! modal value) to an event pattern. Update suppression/postponement
-//! are counters; reload/init effects are recorded actions.
+// Key-configuration and keymap API over stand-in records: keyconfigs
+// own keymaps, keymaps own items, items bind an operator idname (or a
+// modal value) to an event pattern. Update suppression/postponement
+// are counters; reload/init effects are recorded actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/WM_keymap.hh";
 pub const ORIGINAL_LINES: u32 = 248;

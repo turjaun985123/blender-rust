@@ -1,6 +1,6 @@
-//! Fit Edge Loops to Annotation operator.
-//! Original: `source/blender/editors/mesh/editmesh_fit_edge_loops_to_annotation.cc` (206 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Fit Edge Loops to Annotation operator.
+// Original: `source/blender/editors/mesh/editmesh_fit_edge_loops_to_annotation.cc` (206 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_fit_edge_loops_to_annotation.cc";
 pub const ORIGINAL_LINES: u32 = 206;
 pub const STATUS: &str = "written-partial: annotation stroke retrieval, BMesh loop walking and RNA registration";

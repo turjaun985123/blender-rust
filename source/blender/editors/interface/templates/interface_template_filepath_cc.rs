@@ -1,5 +1,5 @@
-//! Filepath template: split directory/name editing (trailing-slash
-//! and drive-root preservation), browser-button layout decisions.
+// Filepath template: split directory/name editing (trailing-slash
+// and drive-root preservation), browser-button layout decisions.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_filepath.cc";
 pub const ORIGINAL_LINES: u32 = 347;

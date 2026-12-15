@@ -1,12 +1,12 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_iter.cc`.
-//!
-//! Channel-tree iteration: expanded-row traversal with row indices
-//! (for drawing and hit-testing), unconditional traversal, and
-//! rule-filtered traversal (`ChannelVisitRule`).
-//!
-//! The channel tree is a stand-in owned tree; the traversal semantics
-//! — collapse handling, row numbering, rule evaluation and the
-//! ignore-children-of-visited short-circuit — are the original logic.
+// Rust port of `source/blender/editors/animation/anim_filter_iter.cc`.
+//
+// Channel-tree iteration: expanded-row traversal with row indices
+// (for drawing and hit-testing), unconditional traversal, and
+// rule-filtered traversal (`ChannelVisitRule`).
+//
+// The channel tree is a stand-in owned tree; the traversal semantics
+// — collapse handling, row numbering, rule evaluation and the
+// ignore-children-of-visited short-circuit — are the original logic.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_iter.cc";

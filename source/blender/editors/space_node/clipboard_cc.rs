@@ -1,6 +1,6 @@
-//! Node clipboard: local node-set copying (selection, parent remapping,
-//! internal links), copy-buffer file naming, paste offset maths and the
-//! scene-filtering rule used when merging a pasted file.
+// Node clipboard: local node-set copying (selection, parent remapping,
+// internal links), copy-buffer file naming, paste offset maths and the
+// scene-filtering rule used when merging a pasted file.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/clipboard.cc";
 pub const ORIGINAL_LINES: u32 = 411;

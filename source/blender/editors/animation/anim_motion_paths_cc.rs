@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/anim_motion_paths.cc`.
-//! Motion-path range computation, bake scheduling over evaluated
-//! stand-in points, key marking and preview locations. Depsgraph
-//! evaluation itself is a caller callback / recorded action.
+// Rust port of `source/blender/editors/animation/anim_motion_paths.cc`.
+// Motion-path range computation, bake scheduling over evaluated
+// stand-in points, key marking and preview locations. Depsgraph
+// evaluation itself is a caller callback / recorded action.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_motion_paths.cc";
 pub const ORIGINAL_LINES: u32 = 530;

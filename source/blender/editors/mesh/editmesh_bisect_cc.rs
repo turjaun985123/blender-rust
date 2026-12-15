@@ -1,6 +1,6 @@
-//! Bisect operator: plane cut logic over stand-in mesh, gizmo property math.
-//! Original: `source/blender/editors/mesh/editmesh_bisect.cc` (769 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Bisect operator: plane cut logic over stand-in mesh, gizmo property math.
+// Original: `source/blender/editors/mesh/editmesh_bisect.cc` (769 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_bisect.cc";
 pub const ORIGINAL_LINES: u32 = 769;
 pub const STATUS: &str = "written-partial: BMesh bisect/fill operators, straight-line gesture modal, gizmo drawing and RNA registration";

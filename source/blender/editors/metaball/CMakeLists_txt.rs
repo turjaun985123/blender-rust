@@ -1,4 +1,4 @@
-//! Build definition of the metaball editor library (bf_editor_metaball).
+// Build definition of the metaball editor library (bf_editor_metaball).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 34;
 pub const STATUS: &str = "written";

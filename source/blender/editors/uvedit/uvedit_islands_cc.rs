@@ -1,4 +1,4 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_islands.cc`.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_islands.cc`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_islands.cc";
 pub const ORIGINAL_LINES: u32 = 168;

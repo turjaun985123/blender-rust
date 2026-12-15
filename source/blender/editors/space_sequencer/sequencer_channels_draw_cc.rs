@@ -1,5 +1,5 @@
-//! Sequencer channel header layout: displayed range and row geometry.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Sequencer channel header layout: displayed range and row geometry.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_channels_draw.cc";
 pub const ORIGINAL_LINES: u32 = 348;

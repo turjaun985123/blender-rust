@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/object/object_volume.cc`:
-//! add/import volume operator definitions and import planning logic
-//! (sequence detection, naming) over stand-in types.
+// Rust mirror of `source/blender/editors/object/object_volume.cc`:
+// add/import volume operator definitions and import planning logic
+// (sequence detection, naming) over stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_volume.cc";
 pub const ORIGINAL_LINES: u32 = 184;

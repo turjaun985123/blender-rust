@@ -1,9 +1,9 @@
-//! Context-path breadcrumbs: building a path of RNA items and
-//! rendering it as a row of buttons/labels separated by arrows.
-//!
-//! RNA name/icon lookup and layout execution are stand-ins: the
-//! caller supplies the resolved name, type icon and user count, and
-//! the template records layout actions instead of drawing.
+// Context-path breadcrumbs: building a path of RNA items and
+// rendering it as a row of buttons/labels separated by arrows.
+//
+// RNA name/icon lookup and layout execution are stand-ins: the
+// caller supplies the resolved name, type icon and user count, and
+// the template records layout actions instead of drawing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_context_path.cc";
 pub const ORIGINAL_LINES: u32 = 94;

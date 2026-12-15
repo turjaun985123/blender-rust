@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_test.cc`.
-//!
-//! Tests for the legacy action filter (slot expansion/selection,
-//! active F-Curves in layered actions) and for new-system channel
-//! grouping. The gtest fixture (`BlenderGTestBase`, Main, layered
-//! Action construction, keyframe insertion) is a stand-in model;
-//! the scenarios, filter flags and expected entry counts/order are
-//! the original's.
+// Rust port of `source/blender/editors/animation/anim_filter_test.cc`.
+//
+// Tests for the legacy action filter (slot expansion/selection,
+// active F-Curves in layered actions) and for new-system channel
+// grouping. The gtest fixture (`BlenderGTestBase`, Main, layered
+// Action construction, keyframe insertion) is a stand-in model;
+// the scenarios, filter flags and expected entry counts/order are
+// the original's.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_test.cc";

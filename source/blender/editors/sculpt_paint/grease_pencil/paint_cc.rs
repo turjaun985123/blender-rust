@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/paint.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/paint.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/paint.cc";
 pub const ORIGINAL_LINES: u32 = 1839;
 pub const STATUS: &str = "written-partial: drawing placement/projection, attribute system and curve fitting internals are stand-ins; stroke building and post-processing logic implemented";

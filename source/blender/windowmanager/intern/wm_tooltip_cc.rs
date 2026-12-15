@@ -1,6 +1,6 @@
-//! Per-window tooltip state machine (stand-in port).
-//! Timers, region creation/freeing and the clock are modelled as state;
-//! the init callback is a closure returning the next pass description.
+// Per-window tooltip state machine (stand-in port).
+// Timers, region creation/freeing and the clock are modelled as state;
+// the init callback is a closure returning the next pass description.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_tooltip.cc";
 pub const ORIGINAL_LINES: u32 = 148;
 pub const STATUS: &str = "written-partial: timer service, tooltip region UI and clock modelled as state/inputs";

@@ -1,4 +1,4 @@
-//! Sculpt undo step types and push/restore entry points (header).
+// Sculpt undo step types and push/restore entry points (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_undo.hh";
 pub const ORIGINAL_LINES: u32 = 109;
 pub const STATUS: &str = "written";

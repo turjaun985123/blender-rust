@@ -1,4 +1,4 @@
-//! Rust equivalent of the internal message-bus declarations.
+// Rust equivalent of the internal message-bus declarations.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/message_bus/intern/wm_message_bus_intern.hh";

@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_draw.cc`.
-//!
-//! Drawing the channel tree and the dopesheet key area: backdrop
-//! colours per channel, keyframe shapes culled to the view, motion /
-//! interpolation decoration lines between keys, and picking the
-//! channel/key under the cursor.
-//!
-//! GPU immediate-mode and UI block execution are recorded as draw
-//! actions; culling, geometry, colour selection and picking are real
-//! logic over stand-in channels and view.
+// Rust port of `source/blender/editors/animation/anim_filter_draw.cc`.
+//
+// Drawing the channel tree and the dopesheet key area: backdrop
+// colours per channel, keyframe shapes culled to the view, motion /
+// interpolation decoration lines between keys, and picking the
+// channel/key under the cursor.
+//
+// GPU immediate-mode and UI block execution are recorded as draw
+// actions; culling, geometry, colour selection and picking are real
+// logic over stand-in channels and view.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_draw.cc";

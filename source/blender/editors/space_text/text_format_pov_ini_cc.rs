@@ -1,4 +1,4 @@
-//! POV-Ray INI syntax highlighting: option tables and per-line formatting with string continuation.
+// POV-Ray INI syntax highlighting: option tables and per-line formatting with string continuation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_format_pov_ini.cc";
 pub const ORIGINAL_LINES: u32 = 545;

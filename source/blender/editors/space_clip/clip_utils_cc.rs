@@ -1,9 +1,9 @@
-//! Clip utilities: graph value iteration, deletion, view centring,
-//! selection bounding boxes.
-//! Original: `source/blender/editors/space_clip/clip_utils.cc` (602 lines).
-//! STATUS: written-partial — omitted: RNA/ID deletion side-effects,
-//! notifier dispatch, mask spline internals. Logic over stand-ins.
-#![allow(dead_code)]
+// Clip utilities: graph value iteration, deletion, view centring,
+// selection bounding boxes.
+// Original: `source/blender/editors/space_clip/clip_utils.cc` (602 lines).
+// STATUS: written-partial — omitted: RNA/ID deletion side-effects,
+// notifier dispatch, mask spline internals. Logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_utils.cc";
 pub const ORIGINAL_LINES: u32 = 602;
 pub const STATUS: &str = "written-partial";

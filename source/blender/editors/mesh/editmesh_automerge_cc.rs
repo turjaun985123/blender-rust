@@ -1,6 +1,6 @@
-//! Auto-merge: weld verts within threshold, connected and split variants.
-//! Original: `source/blender/editors/mesh/editmesh_automerge.cc` (159 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Auto-merge: weld verts within threshold, connected and split variants.
+// Original: `source/blender/editors/mesh/editmesh_automerge.cc` (159 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_automerge.cc";
 pub const ORIGINAL_LINES: u32 = 159;
 pub const STATUS: &str = "written-partial: BMesh weld/split operators (BMO), mirror handling and edit-mesh update tagging";

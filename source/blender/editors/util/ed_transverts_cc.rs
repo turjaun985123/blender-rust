@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_transverts.cc`.
-//! Self-contained: local stand-in types replace Object/BMesh/curve/armature DNA.
+// Rust equivalent of upstream `source/blender/editors/util/ed_transverts.cc`.
+// Self-contained: local stand-in types replace Object/BMesh/curve/armature DNA.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_transverts.cc";
 pub const ORIGINAL_LINES: u32 = 589;

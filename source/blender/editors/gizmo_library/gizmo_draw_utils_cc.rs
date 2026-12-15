@@ -1,6 +1,6 @@
-//! Gizmo draw helpers: geometry-info batches and immediate-mode
-//! vertex streams. GPU submission is recorded as draw commands;
-//! primitive expansion (line-loop / tri-fan fallbacks) is real.
+// Gizmo draw helpers: geometry-info batches and immediate-mode
+// vertex streams. GPU submission is recorded as draw commands;
+// primitive expansion (line-loop / tri-fan fallbacks) is real.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/gizmo_draw_utils.cc";
 pub const ORIGINAL_LINES: u32 = 103;
 pub const STATUS: &str = "written";

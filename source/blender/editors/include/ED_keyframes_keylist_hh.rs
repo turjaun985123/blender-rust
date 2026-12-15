@@ -1,8 +1,8 @@
-//! Sorted keyframe list (Keylist) built from channels for editing operations.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Sorted keyframe list (Keylist) built from channels for editing operations.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_keyframes_keylist.hh";
 pub const ORIGINAL_LINES: u32 = 292;

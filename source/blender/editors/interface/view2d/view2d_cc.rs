@@ -1,5 +1,5 @@
-//! View2D core: rect validation, masks, mapping, zoom/pan limits.
-//! Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
+// View2D core: rect validation, masks, mapping, zoom/pan limits.
+// Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d.cc";
 pub const ORIGINAL_LINES: u32 = 2181;
 pub const STATUS: &str = "written-partial: GPU grid/scroller drawing, WM sync/notifiers, region/context integration";

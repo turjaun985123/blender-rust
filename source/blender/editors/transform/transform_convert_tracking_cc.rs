@@ -1,8 +1,8 @@
-//! Rust equivalent of Blender `transform_convert_tracking.cc`: convert
-//! selected movie-clip tracking markers / pattern & search corners / plane
-//! track corners into transform data, flush results back (including the
-//! alt-transform offset mode that moves all markers of a track), and cancel
-//! by restoring marker flags. DNA structs are local stand-ins.
+// Rust equivalent of Blender `transform_convert_tracking.cc`: convert
+// selected movie-clip tracking markers / pattern & search corners / plane
+// track corners into transform data, flush results back (including the
+// alt-transform offset mode that moves all markers of a track), and cancel
+// by restoring marker flags. DNA structs are local stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_tracking.cc";
 pub const ORIGINAL_LINES: u32 = 629;

@@ -1,6 +1,6 @@
-//! Rust conversion of Blender `node_tree_interface_ui.cc`: "Group Sockets"
-//! panel. Layout drawing modelled as ordered layout items; RNA pointers and
-//! the tree-interface template widget omitted.
+// Rust conversion of Blender `node_tree_interface_ui.cc`: "Group Sockets"
+// panel. Layout drawing modelled as ordered layout items; RNA pointers and
+// the tree-interface template widget omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_tree_interface_ui.cc";
 pub const ORIGINAL_LINES: u32 = 141;
 pub const STATUS: &str = "written-partial: RNA layout drawing and template_tree_interface widget omitted; poll, registration and layout sequence modelled";

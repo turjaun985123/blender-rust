@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_search_menu.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_search_menu.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_search_menu.cc";
 pub const ORIGINAL_LINES: u32 = 1178;
 pub const STATUS: &str = "written-partial: menu-tree walking, keymap scanning and tooltip region creation omitted; menu item collection model, sorting, space-menu table and exec logic implemented over stand-ins";
 
-//! Menu-search template: searchable flattening of menus and operators.
+// Menu-search template: searchable flattening of menus and operators.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MenuSearchItem {
     pub draw_name: String, pub full_path: String, pub operator_idname: Option<String>,

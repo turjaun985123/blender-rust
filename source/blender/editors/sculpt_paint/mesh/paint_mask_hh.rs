@@ -1,5 +1,5 @@
-//! Sculpt mask API declarations (paint_mask.hh): trait surface over stand-ins,
-//! with the pure slice operations implemented here.
+// Sculpt mask API declarations (paint_mask.hh): trait surface over stand-ins,
+// with the pure slice operations implemented here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_mask.hh";
 pub const ORIGINAL_LINES: u32 = 76;

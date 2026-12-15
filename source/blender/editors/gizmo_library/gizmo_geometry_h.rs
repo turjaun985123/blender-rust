@@ -1,4 +1,4 @@
-//! Gizmo geometry descriptor (arrow/cube/dial preset meshes).
+// Gizmo geometry descriptor (arrow/cube/dial preset meshes).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/gizmo_geometry.h";
 pub const ORIGINAL_LINES: u32 = 38;
 pub const STATUS: &str = "written";

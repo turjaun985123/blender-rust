@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/id_management/ed_id_management.cc` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/id_management/ed_id_management.cc` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/id_management/ed_id_management.cc";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial: BKE_id_rename collision resolution and WM notifier/report recorded as actions over stand-in ID registry";

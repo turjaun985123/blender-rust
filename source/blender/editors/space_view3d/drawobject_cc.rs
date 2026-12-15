@@ -1,6 +1,6 @@
-//! Placeholder translation unit. The original only declares two
-//! globals behind the (never enabled in-tree) camera-border hack
-//! preprocessor guard; with the guard off it contributes nothing.
+// Placeholder translation unit. The original only declares two
+// globals behind the (never enabled in-tree) camera-border hack
+// preprocessor guard; with the guard off it contributes nothing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/drawobject.cc";
 pub const ORIGINAL_LINES: u32 = 18;

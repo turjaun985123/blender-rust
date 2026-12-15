@@ -1,7 +1,7 @@
-//! Rust conversion of `source/blender/editors/object/object_collection.cc`
-//! (upstream commit 7d892b4e): collection membership operators plus the
-//! collection importer/exporter operator families.
-//! Operator definitions are data tables; exec logic runs over stand-ins.
+// Rust conversion of `source/blender/editors/object/object_collection.cc`
+// (upstream commit 7d892b4e): collection membership operators plus the
+// collection importer/exporter operator families.
+// Operator definitions are data tables; exec logic runs over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_collection.cc";
 pub const ORIGINAL_LINES: u32 = 1801;

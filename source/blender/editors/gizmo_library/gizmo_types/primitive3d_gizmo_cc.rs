@@ -1,8 +1,8 @@
-//! Primitive 3D gizmo: plane / circle / annulus shape drawn in gizmo
-//! space, driven by an operator. Mirrors `primitive3d_gizmo.cc`: RNA
-//! accessors over the instance fields, geometry generation for the inner
-//! fill and outline (GPU submission recorded as draw commands), setup
-//! defaults, invoke capturing the initial matrix, and registration.
+// Primitive 3D gizmo: plane / circle / annulus shape drawn in gizmo
+// space, driven by an operator. Mirrors `primitive3d_gizmo.cc`: RNA
+// accessors over the instance fields, geometry generation for the inner
+// fill and outline (GPU submission recorded as draw commands), setup
+// defaults, invoke capturing the initial matrix, and registration.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/primitive3d_gizmo.cc";

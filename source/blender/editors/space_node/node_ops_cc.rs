@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `node_ops.cc`: registration tables for the
-//! node editor operators, its keymaps, and the operator macros.
-//! Self-contained: registration is modelled over local stand-in types.
+// Rust equivalent of upstream `node_ops.cc`: registration tables for the
+// node editor operators, its keymaps, and the operator macros.
+// Self-contained: registration is modelled over local stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_ops.cc";
 pub const ORIGINAL_LINES: u32 = 255;

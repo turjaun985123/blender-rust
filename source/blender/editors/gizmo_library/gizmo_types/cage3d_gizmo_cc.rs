@@ -1,8 +1,8 @@
-//! Cage 3D gizmo: box/circle transform cage in 3D bound to a 4x4
-//! `matrix` target property, with 27 scale parts (min/mid/max per axis).
-//! Mirrors `cage3d_gizmo.cc`: view scale/margin, pivot/constrain decode
-//! from part index, draw commands, modal translate/scale math (rotate
-//! part is a no-op upstream), RNA table. GPU/projection as commands.
+// Cage 3D gizmo: box/circle transform cage in 3D bound to a 4x4
+// `matrix` target property, with 27 scale parts (min/mid/max per axis).
+// Mirrors `cage3d_gizmo.cc`: view scale/margin, pivot/constrain decode
+// from part index, draw commands, modal translate/scale math (rotate
+// part is a no-op upstream), RNA table. GPU/projection as commands.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/cage3d_gizmo.cc";

@@ -1,4 +1,4 @@
-//! Sequencer space type: creation, regions, listeners, gizmos, clamping.
+// Sequencer space type: creation, regions, listeners, gizmos, clamping.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/space_sequencer.cc";
 pub const ORIGINAL_LINES: u32 = 1406;
 pub const STATUS: &str = "written-partial: area/region/gizmo registration, preview drawing, IME and message-bus subscription recorded as data/commands; space state and view clamping implemented";

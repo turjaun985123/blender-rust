@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_collect_intern.hh`.
-//!
-//! Internal declarations shared by the channel-collection translation
-//! units: the sourcing context threaded through every collector, the
-//! object collector entry point, the settings-button callback, and the
-//! "fake context" object queries (see `anim_filter_fake_context.cc` for
-//! why the regular context system cannot be used here).
-//!
-//! RNA pointers, IDs and the window-manager context are stand-ins;
-//! collecting and callback dispatch are real logic over them.
+// Rust port of `source/blender/editors/animation/anim_filter_collect_intern.hh`.
+//
+// Internal declarations shared by the channel-collection translation
+// units: the sourcing context threaded through every collector, the
+// object collector entry point, the settings-button callback, and the
+// "fake context" object queries (see `anim_filter_fake_context.cc` for
+// why the regular context system cannot be used here).
+//
+// RNA pointers, IDs and the window-manager context are stand-ins;
+// collecting and callback dispatch are real logic over them.
 
 use std::collections::HashSet;
 

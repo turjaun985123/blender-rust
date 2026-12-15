@@ -1,5 +1,5 @@
-//! Color-picker templates: picker widget selection by user pref,
-//! palette grid + sort menu, crypto eyedropper button.
+// Color-picker templates: picker widget selection by user pref,
+// palette grid + sort menu, crypto eyedropper button.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_color_picker.cc";
 pub const ORIGINAL_LINES: u32 = 367;

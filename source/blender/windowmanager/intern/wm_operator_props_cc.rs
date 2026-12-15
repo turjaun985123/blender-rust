@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `wm_operator_props.cc`: shared operator
-//! property-definition tables over a stand-in property list, plus the
-//! border / checker-interval / id-lookup accessors.
+// Rust equivalent of upstream `wm_operator_props.cc`: shared operator
+// property-definition tables over a stand-in property list, plus the
+// border / checker-interval / id-lookup accessors.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_operator_props.cc";
 pub const ORIGINAL_LINES: u32 = 698;

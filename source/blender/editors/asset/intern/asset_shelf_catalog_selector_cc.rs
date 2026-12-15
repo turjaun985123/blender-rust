@@ -1,8 +1,8 @@
-//! Catalog selector tree: enabled-catalog toggles, subtree state, library selector and panel.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_shelf_catalog_selector.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Catalog selector tree: enabled-catalog toggles, subtree state, library selector and panel.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_shelf_catalog_selector.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_shelf_catalog_selector.cc";

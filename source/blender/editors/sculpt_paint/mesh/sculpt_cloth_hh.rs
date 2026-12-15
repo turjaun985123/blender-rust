@@ -1,7 +1,7 @@
-//! Cloth brush simulation types (header): node states, length constraints,
-//! and the simulation data block shared by brush and filter.
-//! Stand-in: PBVH node identity is an index, collider cache is a count,
-//! element positions are indices into the simulation arrays (no raw pointers).
+// Cloth brush simulation types (header): node states, length constraints,
+// and the simulation data block shared by brush and filter.
+// Stand-in: PBVH node identity is an index, collider cache is a count,
+// element positions are indices into the simulation arrays (no raw pointers).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_cloth.hh";
 pub const ORIGINAL_LINES: u32 = 168;
 pub const STATUS: &str = "written-partial: PBVH node pointers as indices, ColliderCache/BVH collision omitted, GPU cursor drawing declared only";

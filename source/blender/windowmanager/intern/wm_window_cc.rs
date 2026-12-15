@@ -1,8 +1,8 @@
-//! Window management core (stand-in port).
-//! GHOST system/windows, GPU contexts, clipboard, IME and event dispatch
-//! are modelled as owned records, inputs and recorded actions; window
-//! lifecycle, title/DPI arithmetic, timers, capability mapping, modifier
-//! reconciliation and clipboard text transforms are real.
+// Window management core (stand-in port).
+// GHOST system/windows, GPU contexts, clipboard, IME and event dispatch
+// are modelled as owned records, inputs and recorded actions; window
+// lifecycle, title/DPI arithmetic, timers, capability mapping, modifier
+// reconciliation and clipboard text transforms are real.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window.cc";
 pub const ORIGINAL_LINES: u32 = 3765;
 pub const STATUS: &str = "written-partial: GHOST system/window FFI, GPU context lifecycle, OS clipboard/IME, screen/workspace datablock graph and handler dispatch modelled as records/inputs/recorded actions";

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_console/space_console.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_console/space_console.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_console/space_console.cc";
 pub const ORIGINAL_LINES: u32 = 454;
 pub const STATUS: &str = "written-partial: header drawing and IME handling external; space lifecycle, regions, dropboxes, keymap and listener ported";

@@ -1,8 +1,8 @@
-//! Depsgraph tagging and data<->channel selection synchronisation.
-//!
-//! Original: `source/blender/editors/animation/anim_deps.cc`.
-//! Depsgraph/RNA calls are recorded as [`DepsAction`]s; the sync and
-//! update-flag logic runs over stand-in channel elements.
+// Depsgraph tagging and data<->channel selection synchronisation.
+//
+// Original: `source/blender/editors/animation/anim_deps.cc`.
+// Depsgraph/RNA calls are recorded as [`DepsAction`]s; the sync and
+// update-flag logic runs over stand-in channel elements.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_deps.cc";
 pub const ORIGINAL_LINES: u32 = 714;

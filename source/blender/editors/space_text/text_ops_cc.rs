@@ -1,9 +1,9 @@
-//! Text editor operators: buffer editing (insert, delete, move,
-//! select, indent, comment, find/replace), file operators, scrolling
-//! and cursor placement, plus the full operator definition table.
-//! Positions are character offsets within a line. Modal event
-//! handling, clipboard/file/Python execution and word-wrap geometry
-//! are modeled as state machines and decisions over local types.
+// Text editor operators: buffer editing (insert, delete, move,
+// select, indent, comment, find/replace), file operators, scrolling
+// and cursor placement, plus the full operator definition table.
+// Positions are character offsets within a line. Modal event
+// handling, clipboard/file/Python execution and word-wrap geometry
+// are modeled as state machines and decisions over local types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_ops.cc";
 pub const ORIGINAL_LINES: u32 = 4498;

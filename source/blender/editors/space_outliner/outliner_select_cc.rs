@@ -1,13 +1,13 @@
-//! Rust equivalent of outliner selection and activation.
-//!
-//! Covers interaction-mode toggling from the mode column, per-kind
-//! element activation (objects, materials, camera, world, bones, pose
-//! channels, modifiers, constraints, strips, collections, ...), active
-//! draw-state queries, properties-editor tab sync, item selection with
-//! extend/range/recursive variants, and the item-activate, box-select
-//! and walk-select operators. Tree navigation uses index paths into the
-//! owned tree, which preserves the visible-row ordering upstream gets
-//! from intrusive sibling/parent links.
+// Rust equivalent of outliner selection and activation.
+//
+// Covers interaction-mode toggling from the mode column, per-kind
+// element activation (objects, materials, camera, world, bones, pose
+// channels, modifiers, constraints, strips, collections, ...), active
+// draw-state queries, properties-editor tab sync, item selection with
+// extend/range/recursive variants, and the item-activate, box-select
+// and walk-select operators. Tree navigation uses index paths into the
+// owned tree, which preserves the visible-row ordering upstream gets
+// from intrusive sibling/parent links.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_select.cc";
 pub const ORIGINAL_LINES: u32 = 2380;

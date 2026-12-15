@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_util_ops.cc`.
-//! Operator definition table verified against upstream; ID stand-ins.
+// Rust equivalent of upstream `source/blender/editors/util/ed_util_ops.cc`.
+// Operator definition table verified against upstream; ID stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_util_ops.cc";
 pub const ORIGINAL_LINES: u32 = 605;

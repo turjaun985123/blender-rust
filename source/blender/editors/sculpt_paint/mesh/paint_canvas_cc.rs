@@ -1,5 +1,5 @@
-//! Paint canvas: sticky shading color and canvas shading override.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Paint canvas: sticky shading color and canvas shading override.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_canvas.cc";
 pub const ORIGINAL_LINES: u32 = 170;
 pub const STATUS: &str = "written-partial: context/tool-system/material lookups as stand-in inputs";

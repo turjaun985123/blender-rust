@@ -1,4 +1,4 @@
-//! Platform-support check declaration (stand-in port).
+// Platform-support check declaration (stand-in port).
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_platform_support.hh";
 pub const ORIGINAL_LINES: u32 = 14;
 pub const STATUS: &str = "written";

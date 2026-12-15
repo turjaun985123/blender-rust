@@ -1,5 +1,5 @@
-//! View2D operators: pan, scroll, zoom, border zoom, scroller, reset.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// View2D operators: pan, scroll, zoom, border zoom, scroller, reset.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d_ops.cc";
 pub const ORIGINAL_LINES: u32 = 2377;
 pub const STATUS: &str = "written-partial: WM modal/event/cursor/timer integration, NDOF device, gesture handling";

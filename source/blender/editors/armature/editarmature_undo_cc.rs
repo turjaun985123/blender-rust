@@ -1,8 +1,8 @@
-//! Edit-armature undo: snapshot/restore of edit bones plus bone
-//! collections for every armature in edit mode in the view layer.
-//! Membership is stored by collection name so restore remaps onto the
-//! freshly copied collections; the `expanded` UI flag is preserved from
-//! the live armature. Scene validation/depsgraph recorded as actions.
+// Edit-armature undo: snapshot/restore of edit bones plus bone
+// collections for every armature in edit mode in the view layer.
+// Membership is stored by collection name so restore remaps onto the
+// freshly copied collections; the `expanded` UI flag is preserved from
+// the live armature. Scene validation/depsgraph recorded as actions.
 
 use std::collections::HashMap;
 

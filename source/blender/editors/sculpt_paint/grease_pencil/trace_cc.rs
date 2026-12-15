@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/trace.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/trace.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/trace.cc";
 pub const ORIGINAL_LINES: u32 = 547;
 pub const STATUS: &str = "written-partial: job/object/material/image-sequence handling and potrace are stand-ins; operator properties and transform implemented";

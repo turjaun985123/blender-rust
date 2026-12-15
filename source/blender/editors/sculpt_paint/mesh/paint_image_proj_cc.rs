@@ -1,7 +1,7 @@
-//! Projection painting (3D texture paint): buckets, face/UV pixel init,
-//! seam handling, occlusion, brush application (draw/clone/smear/soften/
-//! mask, byte+float), stroke driving and paint-slot operators, over
-//! stand-ins. Constants verified against the original.
+// Projection painting (3D texture paint): buckets, face/UV pixel init,
+// seam handling, occlusion, brush application (draw/clone/smear/soften/
+// mask, byte+float), stroke driving and paint-slot operators, over
+// stand-ins. Constants verified against the original.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/sculpt_paint/mesh/paint_image_proj.cc";

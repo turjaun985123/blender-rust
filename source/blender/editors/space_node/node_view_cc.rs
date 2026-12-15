@@ -1,6 +1,6 @@
-//! Rust conversion of Blender `node_view.cc`: framing nodes (view all /
-//! selected), compositor backdrop move/zoom/fit and backdrop color sampling.
-//! View2D transforms modelled over stand-ins; draw callbacks omitted.
+// Rust conversion of Blender `node_view.cc`: framing nodes (view all /
+// selected), compositor backdrop move/zoom/fit and backdrop color sampling.
+// View2D transforms modelled over stand-ins; draw callbacks omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_view.cc";
 pub const ORIGINAL_LINES: u32 = 798;
 pub const STATUS: &str = "written-partial: region draw callbacks, modal event loop and ImBuf pixel access omitted; operator tables, framing, backdrop transform and sampling math modelled";

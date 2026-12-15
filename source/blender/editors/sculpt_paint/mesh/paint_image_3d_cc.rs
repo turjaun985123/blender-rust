@@ -1,5 +1,5 @@
-//! 3D texture paint: brush bounds, pixel blending, paint/mask/smear brushes.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// 3D texture paint: brush bounds, pixel blending, paint/mask/smear brushes.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_image_3d.cc";
 pub const ORIGINAL_LINES: u32 = 2353;
 pub const STATUS: &str = "written-partial: PBVH pixel nodes, KD-tree seam search, OCIO processors and threading as stand-in buffers";

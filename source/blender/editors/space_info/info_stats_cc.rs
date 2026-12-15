@@ -1,4 +1,4 @@
-//! Rust equivalent of `source/blender/editors/space_info/info_stats.cc` (write-only conversion).
+// Rust equivalent of `source/blender/editors/space_info/info_stats.cc` (write-only conversion).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_info/info_stats.cc";
 

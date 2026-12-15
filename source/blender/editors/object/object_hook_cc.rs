@@ -1,7 +1,7 @@
-//! Rust conversion of `source/blender/editors/object/object_hook.cc`
-//! (upstream commit 7d892b4e): Hook modifier operators — add to selected /
-//! new object, remove, reset, recenter, assign, select.
-//! Operator definitions are data tables; logic runs over stand-ins.
+// Rust conversion of `source/blender/editors/object/object_hook.cc`
+// (upstream commit 7d892b4e): Hook modifier operators — add to selected /
+// new object, remove, reset, recenter, assign, select.
+// Operator definitions are data tables; logic runs over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_hook.cc";
 pub const ORIGINAL_LINES: u32 = 985;

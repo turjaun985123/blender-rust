@@ -1,5 +1,5 @@
-//! Add strip modifier from a node-group asset.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Add strip modifier from a node-group asset.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_add_modifier_assets.cc";
 pub const ORIGINAL_LINES: u32 = 355;

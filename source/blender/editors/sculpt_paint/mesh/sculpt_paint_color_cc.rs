@@ -1,4 +1,4 @@
-//! Sculpt color paint / smear / blur brushes over the active color attribute.
+// Sculpt color paint / smear / blur brushes over the active color attribute.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_paint_color.cc";
 pub const ORIGINAL_LINES: u32 = 1023;
 pub const STATUS: &str = "written-partial: PBVH node iteration, brush factor/texture/automask evaluation, OCIO color management, gradient/jitter";

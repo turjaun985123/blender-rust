@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/editors/space_view3d/view3d_intern.hh` (write-only conversion).
-//! Self-contained: local stand-in types model the operator/gizmo logic;
-//! live context, RNA and GPU integration are named in STATUS omissions.
+// Rust equivalent of upstream `source/blender/editors/space_view3d/view3d_intern.hh` (write-only conversion).
+// Self-contained: local stand-in types model the operator/gizmo logic;
+// live context, RNA and GPU integration are named in STATUS omissions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_intern.hh";
 pub const ORIGINAL_LINES: u32 = 249;
@@ -39,9 +39,9 @@ impl Gizmo {
 }
 pub fn clamp(v: f32, lo: f32, hi: f32) -> f32 { v.max(lo).min(hi) }
 
-//! Internal export table for the space_view3d module: every declaration in
-//! the upstream header, grouped by defining file, as data plus typed
-//! stand-in signatures for the non-operator functions.
+// Internal export table for the space_view3d module: every declaration in
+// the upstream header, grouped by defining file, as data plus typed
+// stand-in signatures for the non-operator functions.
 pub const VIEW3D_CAMERA_BORDER_HACK: bool = true;
 pub static mut VIEW3D_CAMERA_BORDER_HACK_COL: [u8;3] = [0,0,0];
 pub static mut VIEW3D_CAMERA_BORDER_HACK_TEST: bool = false;

@@ -1,9 +1,9 @@
-//! Sculpt detail operators: detail flood fill (dyntopo), sample detail size
-//! (dyntopo edge length / voxel size), and the modal detail-size edit gizmo
-//! logic, plus the detail-size conversion formulas.
-//! Stand-in: PBVH raycast and BMesh topology update are edge-length inputs;
-//! GPU gizmo drawing is reduced to its line geometry; RNA/undo/notifiers
-//! are recorded flags.
+// Sculpt detail operators: detail flood fill (dyntopo), sample detail size
+// (dyntopo edge length / voxel size), and the modal detail-size edit gizmo
+// logic, plus the detail-size conversion formulas.
+// Stand-in: PBVH raycast and BMesh topology update are edge-length inputs;
+// GPU gizmo drawing is reduced to its line geometry; RNA/undo/notifiers
+// are recorded flags.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_detail.cc";
 pub const ORIGINAL_LINES: u32 = 969;
 pub const STATUS: &str = "written-partial: PBVH raycast/BMesh flood-fill iteration and GPU gizmo draw as inputs/geometry, polls/modal math/conversions real";

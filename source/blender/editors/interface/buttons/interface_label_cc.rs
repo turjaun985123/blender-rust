@@ -1,10 +1,10 @@
-//! Multiline label wrapping with cross-redraw cache reuse: trim the
-//! text, compute wrap width from rect minus icon padding over aspect,
-//! reuse a matching cache (own or inherited from the old block),
-//! otherwise wrap hard-limit style and register the new cache.
-//!
-//! BLF font measurement is a stand-in average-char-width model; cache
-//! keying/reuse/invalidation logic mirrors upstream exactly.
+// Multiline label wrapping with cross-redraw cache reuse: trim the
+// text, compute wrap width from rect minus icon padding over aspect,
+// reuse a matching cache (own or inherited from the old block),
+// otherwise wrap hard-limit style and register the new cache.
+//
+// BLF font measurement is a stand-in average-char-width model; cache
+// keying/reuse/invalidation logic mirrors upstream exactly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_label.cc";
 pub const ORIGINAL_LINES: u32 = 71;

@@ -1,6 +1,6 @@
-//! Bone-collection tree view: hierarchy build, row state (active /
-//! selected / visibility / solo), rename/delete gating and
-//! drag-and-drop validation + reordering over a stand-in armature.
+// Bone-collection tree view: hierarchy build, row state (active /
+// selected / visibility / solo), rename/delete gating and
+// drag-and-drop validation + reordering over a stand-in armature.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_bone_collection_tree.cc";
 pub const ORIGINAL_LINES: u32 = 507;

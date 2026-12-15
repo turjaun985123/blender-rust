@@ -1,7 +1,7 @@
-//! Registration entry points for the legacy Grease Pencil / annotation
-//! operators: one keymap is ensured and the seven annotation operator
-//! types are appended, in upstream order. Window-manager execution is
-//! recorded as actions over stand-ins.
+// Registration entry points for the legacy Grease Pencil / annotation
+// operators: one keymap is ensured and the seven annotation operator
+// types are appended, in upstream order. Window-manager execution is
+// recorded as actions over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/gpencil_ops.cc";
 pub const ORIGINAL_LINES: u32 = 42;

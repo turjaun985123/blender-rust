@@ -1,6 +1,6 @@
-//! Panel registration and draw plans for the file browser regions:
-//! operator properties, the execute/cancel button strip, and the asset
-//! catalog panel. Drawing is expressed as layout data.
+// Panel registration and draw plans for the file browser regions:
+// operator properties, the execute/cancel button strip, and the asset
+// catalog panel. Drawing is expressed as layout data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_panels.cc";
 pub const ORIGINAL_LINES: u32 = 285;

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_sequencer_retiming.cc`.
-//! Write-only; local stand-ins replace DNA sequencer types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_sequencer_retiming.cc`.
+// Write-only; local stand-ins replace DNA sequencer types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_sequencer_retiming.cc";
 pub const ORIGINAL_LINES: u32 = 273;

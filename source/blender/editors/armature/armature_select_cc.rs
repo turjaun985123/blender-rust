@@ -1,7 +1,7 @@
-//! Edit-mode bone selection: select-buffer picking, linked/all/deform,
-//! more/less, similar, hierarchy, mirror and shortest-path selection.
-//! GPU selection itself is an input (hit results); the choice logic and
-//! all selection algebra are implemented here.
+// Edit-mode bone selection: select-buffer picking, linked/all/deform,
+// more/less, similar, hierarchy, mirror and shortest-path selection.
+// GPU selection itself is an input (hit results); the choice logic and
+// all selection algebra are implemented here.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_select.cc";
 pub const ORIGINAL_LINES: u32 = 2512;
 pub const STATUS: &str =

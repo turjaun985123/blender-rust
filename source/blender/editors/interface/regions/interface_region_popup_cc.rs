@@ -1,8 +1,8 @@
-//! Popup block region: positioning relative to the invoking button
-//! (direction flipping, safety rects), window clipping, scrolling,
-//! refresh/create/free lifecycle, persistent layout-panel states and
-//! alert dialogs over stand-ins. Live region/block execution is recorded
-//! as actions; geometry is computed for real.
+// Popup block region: positioning relative to the invoking button
+// (direction flipping, safety rects), window clipping, scrolling,
+// refresh/create/free lifecycle, persistent layout-panel states and
+// alert dialogs over stand-ins. Live region/block execution is recorded
+// as actions; geometry is computed for real.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_popup.cc";
 pub const ORIGINAL_LINES: u32 = 1203;

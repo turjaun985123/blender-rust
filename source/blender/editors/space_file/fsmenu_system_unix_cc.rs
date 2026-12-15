@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `fsmenu_system_unix.cc`: Unix system places
-//! from XDG user dirs, mount points and GVfs network locations.
+// Rust equivalent of Blender `fsmenu_system_unix.cc`: Unix system places
+// from XDG user dirs, mount points and GVfs network locations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/fsmenu_system_unix.cc";
 pub const ORIGINAL_LINES: u32 = 279;

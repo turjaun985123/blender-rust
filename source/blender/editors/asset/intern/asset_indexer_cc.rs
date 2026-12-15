@@ -1,8 +1,8 @@
-//! Per-file asset index: versioned entries, cache paths, stale/broken index cleanup, indexer callbacks.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_indexer.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Per-file asset index: versioned entries, cache paths, stale/broken index cleanup, indexer callbacks.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_indexer.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_indexer.cc";

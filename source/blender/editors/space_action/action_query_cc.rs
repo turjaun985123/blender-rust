@@ -1,9 +1,9 @@
-//! Channel queries for the Dope Sheet / Action editor.
-//! Original: `source/blender/editors/space_action/action_query.cc` (163 lines).
-//! STATUS: written-partial — collection dispatch, tag ordering and summary-tree
-//! caching logic modelled over stand-ins; omitted: live animfilter arena,
-//! depsgraph/context access, profiling scopes.
-#![allow(dead_code)]
+// Channel queries for the Dope Sheet / Action editor.
+// Original: `source/blender/editors/space_action/action_query.cc` (163 lines).
+// STATUS: written-partial — collection dispatch, tag ordering and summary-tree
+// caching logic modelled over stand-ins; omitted: live animfilter arena,
+// depsgraph/context access, profiling scopes.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_query.cc";
 pub const ORIGINAL_LINES: u32 = 163;
 pub const STATUS: &str = "written-partial";

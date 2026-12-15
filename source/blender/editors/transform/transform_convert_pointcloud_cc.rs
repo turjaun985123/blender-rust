@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_pointcloud.cc`.
-//! Write-only; local stand-ins replace attribute/index-mask machinery.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_pointcloud.cc`.
+// Write-only; local stand-ins replace attribute/index-mask machinery.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_pointcloud.cc";
 pub const ORIGINAL_LINES: u32 = 164;

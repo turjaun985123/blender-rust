@@ -1,5 +1,5 @@
-//! Smooth brush: Laplacian smoothing of curve points.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Smooth brush: Laplacian smoothing of curve points.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_smooth.cc";
 pub const ORIGINAL_LINES:u32=269;
 pub const STATUS:&str="written-partial: screen-space falloff, constraint solver wiring, threading omitted";

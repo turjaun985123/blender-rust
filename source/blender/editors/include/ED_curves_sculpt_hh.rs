@@ -1,8 +1,8 @@
-//! Curves sculpt operator registration entry point.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Curves sculpt operator registration entry point.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_curves_sculpt.hh";
 pub const ORIGINAL_LINES: u32 = 15;

@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_display_data.cc`.
-//!
-//! Tree display: RNA data-API tree: one struct element for the blend data root.
-//! Self-contained: local stand-in types replace DNA/RNA/UI handles; the
-//! element types, names, icons and expansion rules mirror the original.
+// Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_display_data.cc`.
+//
+// Tree display: RNA data-API tree: one struct element for the blend data root.
+// Self-contained: local stand-in types replace DNA/RNA/UI handles; the
+// element types, names, icons and expansion rules mirror the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_display_data.cc";
 pub const ORIGINAL_LINES: u32 = 49;

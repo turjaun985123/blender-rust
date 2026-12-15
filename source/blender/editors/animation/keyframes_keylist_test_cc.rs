@@ -1,7 +1,7 @@
-//! Tests for `AnimKeylist` lookup (find_next / find_prev / find_exact
-//! / find_closest) and summary keylists (plain and bone-selection).
-//! The keylist under test is re-implemented over stand-in columns so
-//! the cases run without Scene/Action DNA.
+// Tests for `AnimKeylist` lookup (find_next / find_prev / find_exact
+// / find_closest) and summary keylists (plain and bone-selection).
+// The keylist under test is re-implemented over stand-in columns so
+// the cases run without Scene/Action DNA.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/keyframes_keylist_test.cc";

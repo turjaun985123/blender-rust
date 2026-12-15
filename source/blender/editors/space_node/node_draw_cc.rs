@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `node_draw.cc`: node draw order, layout
-//! geometry, flat item lists and margins, header colour selection and
-//! cursor logic. Actual GPU/UI drawing is modelled as draw commands
-//! over stand-in nodes.
+// Rust equivalent of upstream `node_draw.cc`: node draw order, layout
+// geometry, flat item lists and margins, header colour selection and
+// cursor logic. Actual GPU/UI drawing is modelled as draw commands
+// over stand-in nodes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_draw.cc";
 pub const ORIGINAL_LINES: u32 = 5132;

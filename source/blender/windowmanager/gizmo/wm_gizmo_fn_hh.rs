@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/wm_gizmo_fn.hh` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/wm_gizmo_fn.hh` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/wm_gizmo_fn.hh";
 pub const ORIGINAL_LINES: u32 = 97;
 pub const STATUS: &str = "written";
 
-//! Gizmo callback signatures. Upstream function pointers become named
-//! callback slots; invoking one records an action instead of calling C++.
+// Gizmo callback signatures. Upstream function pointers become named
+// callback slots; invoking one records an action instead of calling C++.
 pub const OPERATOR_PASS_THROUGH: u32 = 1 << 0;
 pub const OPERATOR_FINISHED: u32 = 1 << 1;
 pub const OPERATOR_CANCELLED: u32 = 1 << 2;

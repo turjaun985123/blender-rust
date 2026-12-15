@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_node_tree_interface.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_node_tree_interface.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_node_tree_interface.cc";
 pub const ORIGINAL_LINES: u32 = 627;
 pub const STATUS: &str = "written-partial: tree-view rendering and drag ghost drawing omitted; interface item tree, drag/drop validation, move and rename logic implemented over stand-ins";
 
-//! Node-tree interface (group inputs/outputs/panels) tree template.
+// Node-tree interface (group inputs/outputs/panels) tree template.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum InterfaceKind { Socket, Panel }
 #[derive(Clone, Debug, PartialEq, Eq)]

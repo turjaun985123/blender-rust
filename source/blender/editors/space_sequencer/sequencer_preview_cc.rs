@@ -1,5 +1,5 @@
-//! Sound-waveform preview job: a queue of sounds drained by worker tasks,
-//! with progress, stop handling and requeue-on-not-running behaviour.
+// Sound-waveform preview job: a queue of sounds drained by worker tasks,
+// with progress, stop handling and requeue-on-not-running behaviour.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_preview.cc";
 pub const ORIGINAL_LINES: u32 = 214;
 pub const STATUS: &str = "written-partial: WM job system, task pool threading and BKE waveform decoding omitted; queue/progress/stop state machine complete over callbacks";

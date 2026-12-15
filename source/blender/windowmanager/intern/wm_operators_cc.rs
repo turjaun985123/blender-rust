@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream `wm_operators.cc`: operator API helpers
-//! (idnames, pystrings, context paths, properties, last-properties),
-//! generic invoke/modal helpers, popups/dialogs, the WM operator
-//! definitions and registration/keymap tables, radial control, redraw
-//! timer, previews, and RNA ID enum item functions — over stand-in
-//! records. UI/GPU/GHOST/RNA/Python effects are recorded actions.
+// Rust equivalent of upstream `wm_operators.cc`: operator API helpers
+// (idnames, pystrings, context paths, properties, last-properties),
+// generic invoke/modal helpers, popups/dialogs, the WM operator
+// definitions and registration/keymap tables, radial control, redraw
+// timer, previews, and RNA ID enum item functions — over stand-in
+// records. UI/GPU/GHOST/RNA/Python effects are recorded actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_operators.cc";
 pub const ORIGINAL_LINES: u32 = 4835;

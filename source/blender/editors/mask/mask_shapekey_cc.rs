@@ -1,6 +1,6 @@
-//! Mask shape-key insert/clear/feather-reset/rekey and auto-key.
-//! Original: `source/blender/editors/mask/mask_shapekey.cc` (465 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Mask shape-key insert/clear/feather-reset/rekey and auto-key.
+// Original: `source/blender/editors/mask/mask_shapekey.cc` (465 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_shapekey.cc";
 pub const ORIGINAL_LINES: u32 = 465;
 pub const STATUS: &str = "written-partial: dopesheet frame selection, animation-data evaluation and RNA registration";

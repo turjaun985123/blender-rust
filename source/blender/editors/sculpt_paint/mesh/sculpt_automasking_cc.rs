@@ -1,8 +1,8 @@
-//! Auto-masking implementation: effective-bit resolution (brush cavity
-//! settings win over paint), normal/cavity factor math, per-vertex factor
-//! composition for mesh/grids/BMesh (one shared core), boundary propagation
-//! masking and cache init. Stand-ins: PBVH/islands/face-sets/occlusion ray
-//! -> per-vertex input fields; cavity blur -> neighbor averaging.
+// Auto-masking implementation: effective-bit resolution (brush cavity
+// settings win over paint), normal/cavity factor math, per-vertex factor
+// composition for mesh/grids/BMesh (one shared core), boundary propagation
+// masking and cache init. Stand-ins: PBVH/islands/face-sets/occlusion ray
+// -> per-vertex input fields; cavity blur -> neighbor averaging.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_automasking.cc";
 pub const ORIGINAL_LINES: u32 = 1747;
 pub const STATUS: &str = "written-partial: PBVH/islands/occlusion-ray stand-ins, factor composition and settings resolution faithful";

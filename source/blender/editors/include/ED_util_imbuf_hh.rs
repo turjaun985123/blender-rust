@@ -1,7 +1,7 @@
-//! Image-buffer sampling operator helpers: draw callback for the
-//! sample readout, exit/cancel cleanup, and the poll that requires
-//! an image editor with an image. Sample colour math is real; the
-//! region draw is recorded as an action.
+// Image-buffer sampling operator helpers: draw callback for the
+// sample readout, exit/cancel cleanup, and the poll that requires
+// an image editor with an image. Sample colour math is real; the
+// region draw is recorded as an action.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_util_imbuf.hh";
 pub const ORIGINAL_LINES: u32 = 27;

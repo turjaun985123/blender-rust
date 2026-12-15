@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_gizmo_extrude_3d.cc`: extrude gizmo
-//! group (VIEW3D_GGT_xform_extrude) — XYZ/normal invoke buttons, view dial,
-//! and adjust arrow/dial that redo the last extrude with stored settings.
+// Rust equivalent of Blender `transform_gizmo_extrude_3d.cc`: extrude gizmo
+// group (VIEW3D_GGT_xform_extrude) — XYZ/normal invoke buttons, view dial,
+// and adjust arrow/dial that redo the last extrude with stored settings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo_extrude_3d.cc";
 pub const ORIGINAL_LINES: u32 = 521;

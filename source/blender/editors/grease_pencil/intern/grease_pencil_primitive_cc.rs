@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_primitive.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_primitive.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_primitive.cc";
 pub const ORIGINAL_LINES: u32 = 1756;
 pub const STATUS: &str = "written-partial: RNA/modal keymap, viewport drawing and undo-stack integration recorded as actions; primitive generation, snapping and modal transform logic implemented";

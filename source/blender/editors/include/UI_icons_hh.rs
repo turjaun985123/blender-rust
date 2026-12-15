@@ -1,8 +1,8 @@
-//! Icon ID table: every DEF_ICON entry of the original header, in
-//! original order (IDs are stable and sequential from ICON_NONE = 0),
-//! grouped by the DEF_ICON_* category macros. Name/id/category lookup
-//! and toggle-pair queries are real; icon drawing lives in
-//! UI_interface_icons.
+// Icon ID table: every DEF_ICON entry of the original header, in
+// original order (IDs are stable and sequential from ICON_NONE = 0),
+// grouped by the DEF_ICON_* category macros. Name/id/category lookup
+// and toggle-pair queries are real; icon drawing lives in
+// UI_interface_icons.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_icons.hh";
 pub const ORIGINAL_LINES: u32 = 1211;

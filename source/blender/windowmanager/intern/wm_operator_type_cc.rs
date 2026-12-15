@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `wm_operator_type.cc`: operator-type
-//! registry, advanced-property tagging, and macro operator execution over
-//! stand-in records. RNA/Python/keyconfig effects are recorded actions.
+// Rust equivalent of upstream `wm_operator_type.cc`: operator-type
+// registry, advanced-property tagging, and macro operator execution over
+// stand-in records. RNA/Python/keyconfig effects are recorded actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_operator_type.cc";
 pub const ORIGINAL_LINES: u32 = 660;

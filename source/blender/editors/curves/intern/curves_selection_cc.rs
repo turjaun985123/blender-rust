@@ -1,7 +1,7 @@
-//! Curves selection: attribute names/writers, retrieve/fill/invert,
-//! select-all/linked/alternate/adjacent, screen-space picking and
-//! box/lasso/circle selection over stand-in geometry.
-//! View/projection/deformation inputs arrive precomputed.
+// Curves selection: attribute names/writers, retrieve/fill/invert,
+// select-all/linked/alternate/adjacent, screen-space picking and
+// box/lasso/circle selection over stand-in geometry.
+// View/projection/deformation inputs arrive precomputed.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_selection.cc";
 pub const ORIGINAL_LINES: u32 = 1481;
 pub const STATUS: &str =

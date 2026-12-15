@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_rip.cc`.
-//! Rip deselects the cursor side of a selected UV edge/vertex fan, leaving
-//! the far side selected so a following transform tears the UVs apart.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_rip.cc`.
+// Rip deselects the cursor side of a selected UV edge/vertex fan, leaving
+// the far side selected so a following transform tears the UVs apart.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_rip.cc";
 pub const ORIGINAL_LINES: u32 = 1027;

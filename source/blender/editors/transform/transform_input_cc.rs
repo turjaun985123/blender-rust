@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender `transform_input.cc`: mouse-input modes that
-//! turn cursor motion into transform values (vector, spring, angle,
-//! trackball, horizontal/vertical ratio/absolute, custom ratio), precision
-//! scaling, virtual mouse accumulation and help-line selection.
+// Rust equivalent of Blender `transform_input.cc`: mouse-input modes that
+// turn cursor motion into transform values (vector, spring, angle,
+// trackball, horizontal/vertical ratio/absolute, custom ratio), precision
+// scaling, virtual mouse accumulation and help-line selection.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_input.cc";
 pub const ORIGINAL_LINES: u32 = 553;

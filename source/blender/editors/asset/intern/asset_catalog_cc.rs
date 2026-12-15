@@ -1,8 +1,8 @@
-//! Catalog add/remove/rename/move/save with undo-push, unsaved tagging and notifiers as actions.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_catalog.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Catalog add/remove/rename/move/save with undo-push, unsaved tagging and notifiers as actions.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_catalog.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_catalog.cc";

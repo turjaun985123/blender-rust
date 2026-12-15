@@ -1,7 +1,7 @@
-//! Internal declarations shared by the file-browser translation units:
-//! operator registration names, layout predicates, runtime state, and
-//! the catalog-filter interface. Declarations only upstream, so this
-//! port is the declaration table plus the small pure predicates.
+// Internal declarations shared by the file-browser translation units:
+// operator registration names, layout predicates, runtime state, and
+// the catalog-filter interface. Declarations only upstream, so this
+// port is the declaration table plus the small pure predicates.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_intern.hh";
 pub const ORIGINAL_LINES: u32 = 288;

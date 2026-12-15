@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender's 3D-view context callback and queries.
-//! `bContext`, view-layer sync and RNA pointers become stand-in types so
-//! the decision logic (visibility/mode gating, region fallback,
-//! rotation-lock rejection) is complete and testable standalone.
+// Rust equivalent of Blender's 3D-view context callback and queries.
+// `bContext`, view-layer sync and RNA pointers become stand-in types so
+// the decision logic (visibility/mode gating, region fallback,
+// rotation-lock rejection) is complete and testable standalone.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_context.cc";
 pub const ORIGINAL_LINES: u32 = 143;

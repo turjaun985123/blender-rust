@@ -1,8 +1,8 @@
-//! Snap-object context: ray / view3D projection snapping against
-//! scene geometry. Candidate hits are a stand-in table (the BVH /
-//! depsgraph walk is recorded); hit selection, occlusion, backface
-//! culling, nearest-face stepping, depth sorting, and snap-mode
-//! resolution are real.
+// Snap-object context: ray / view3D projection snapping against
+// scene geometry. Candidate hits are a stand-in table (the BVH /
+// depsgraph walk is recorded); hit selection, occlusion, backface
+// culling, nearest-face stepping, depth sorting, and snap-mode
+// resolution are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_transform_snap_object_context.hh";
 pub const ORIGINAL_LINES: u32 = 232;

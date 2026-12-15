@@ -1,9 +1,9 @@
-//! Rust equivalent of the 3D viewport sidebar panels: Transform
-//! (median/dimensions editing over mesh, curve, lattice, curves and
-//! grease-pencil selections), Vertex Weights, and Curve Data, plus the
-//! object-mode pie/toggle operator. UI layout calls become panel/row
-//! descriptors; the median, bounds, dimension-scaling and selection
-//! status arithmetic is implemented over stand-in element data.
+// Rust equivalent of the 3D viewport sidebar panels: Transform
+// (median/dimensions editing over mesh, curve, lattice, curves and
+// grease-pencil selections), Vertex Weights, and Curve Data, plus the
+// object-mode pie/toggle operator. UI layout calls become panel/row
+// descriptors; the median, bounds, dimension-scaling and selection
+// status arithmetic is implemented over stand-in element data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 3621;

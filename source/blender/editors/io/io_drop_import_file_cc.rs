@@ -1,5 +1,5 @@
-//! Drop-to-import: file-handler matching and operator dispatch.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Drop-to-import: file-handler matching and operator dispatch.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_drop_import_file.cc";
 pub const ORIGINAL_LINES: u32 = 235;
 pub const STATUS: &str = "written-partial: WM drag/drop-box registration, RNA property writing, menu popup";

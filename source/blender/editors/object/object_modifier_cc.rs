@@ -1,11 +1,11 @@
-//! Modifier stack operators.
-//! Mirrors `object_modifier.cc`: add/remove/clear/move (with PinLast and
-//! RequiresOriginalData move rules), apply / apply-as-shape-key /
-//! convert particles, copy / copy-to-selected / set-active, skin
-//! root/loose/radii/armature, bind operators (corrective smooth, mesh
-//! deform, laplacian, surface deform), explode refresh, ocean bake
-//! job state, geometry-nodes attribute toggle / tree copy-assign, and
-//! Grease Pencil dash/time modifier segment editing.
+// Modifier stack operators.
+// Mirrors `object_modifier.cc`: add/remove/clear/move (with PinLast and
+// RequiresOriginalData move rules), apply / apply-as-shape-key /
+// convert particles, copy / copy-to-selected / set-active, skin
+// root/loose/radii/armature, bind operators (corrective smooth, mesh
+// deform, laplacian, surface deform), explode refresh, ocean bake
+// job state, geometry-nodes attribute toggle / tree copy-assign, and
+// Grease Pencil dash/time modifier segment editing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_modifier.cc";
 pub const ORIGINAL_LINES: u32 = 4119;

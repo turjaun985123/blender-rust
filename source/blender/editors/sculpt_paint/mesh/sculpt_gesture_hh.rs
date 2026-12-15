@@ -1,4 +1,4 @@
-//! Sculpt gesture (box/lasso/line) data declarations (header).
+// Sculpt gesture (box/lasso/line) data declarations (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_gesture.hh";
 pub const ORIGINAL_LINES: u32 = 160;
 pub const STATUS: &str = "written-partial: ViewContext, Paint/Brush and PBVH node mask held as stand-in fields";

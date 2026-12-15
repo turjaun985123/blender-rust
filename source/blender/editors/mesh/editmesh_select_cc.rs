@@ -1,14 +1,14 @@
-//! Mesh selection operators and helpers (`editmesh_select.cc`).
-//! The largest editor file: select mode handling, loop/ring/boundary
-//! walking, linked/more/less, checker deselect, sharp/flat/non-
-//! manifold/loose/mirror/random/axis/region selection, interior
-//! faces, select-by-attribute, and the `EDBM_*` selection utilities
-//! other editors call.
-//!
-//! Stand-ins model a mesh as indexed verts/edges/faces with explicit
-//! selection flags; adjacency is derived from face vertex lists and
-//! edge endpoints. View3D picking (z-buffer, raycast, mouse loop
-//! picking) is reduced to nearest-element queries over positions.
+// Mesh selection operators and helpers (`editmesh_select.cc`).
+// The largest editor file: select mode handling, loop/ring/boundary
+// walking, linked/more/less, checker deselect, sharp/flat/non-
+// manifold/loose/mirror/random/axis/region selection, interior
+// faces, select-by-attribute, and the `EDBM_*` selection utilities
+// other editors call.
+//
+// Stand-ins model a mesh as indexed verts/edges/faces with explicit
+// selection flags; adjacency is derived from face vertex lists and
+// edge endpoints. View3D picking (z-buffer, raycast, mouse loop
+// picking) is reduced to nearest-element queries over positions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_select.cc";
 pub const ORIGINAL_LINES: u32 = 6868;

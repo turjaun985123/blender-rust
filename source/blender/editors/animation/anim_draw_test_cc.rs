@@ -1,12 +1,12 @@
-//! Tests for `ANIM_unit_mapping_get` (non-normalizing path).
-//!
-//! Original: `source/blender/editors/animation/anim_draw_test.cc`.
-//! The upstream gtest builds a Main/Object with custom properties whose
-//! RNA subtypes are time/mass, then checks rotation, length, mass and
-//! time unit scalars (forward and restore). Here the fixture is a
-//! stand-in and the unit-mapping logic under test is implemented
-//! locally with the same tables, so every upstream case runs as a
-//! Rust test (written, not run, per program rules).
+// Tests for `ANIM_unit_mapping_get` (non-normalizing path).
+//
+// Original: `source/blender/editors/animation/anim_draw_test.cc`.
+// The upstream gtest builds a Main/Object with custom properties whose
+// RNA subtypes are time/mass, then checks rotation, length, mass and
+// time unit scalars (forward and restore). Here the fixture is a
+// stand-in and the unit-mapping logic under test is implemented
+// locally with the same tables, so every upstream case runs as a
+// Rust test (written, not run, per program rules).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_draw_test.cc";
 pub const ORIGINAL_LINES: u32 = 192;

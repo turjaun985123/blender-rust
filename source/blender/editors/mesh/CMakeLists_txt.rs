@@ -1,6 +1,6 @@
-//! Build definition for bf_editor_mesh: sources, includes, libraries, options.
-//! Original: `source/blender/editors/mesh/CMakeLists.txt` (94 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Build definition for bf_editor_mesh: sources, includes, libraries, options.
+// Original: `source/blender/editors/mesh/CMakeLists.txt` (94 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 94;
 pub const STATUS: &str = "written";

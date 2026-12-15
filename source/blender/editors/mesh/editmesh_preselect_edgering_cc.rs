@@ -1,7 +1,7 @@
-//! Edge-ring preselection preview (`EditMesh_PreSelEdgeRing`), mirroring
-//! `editmesh_preselect_edgering.cc`: from a hovered edge, walk the edge
-//! ring (opposite edges of quads) collecting preview segments and, for a
-//! loop-cut factor, preview verts along the ring edges.
+// Edge-ring preselection preview (`EditMesh_PreSelEdgeRing`), mirroring
+// `editmesh_preselect_edgering.cc`: from a hovered edge, walk the edge
+// ring (opposite edges of quads) collecting preview segments and, for a
+// loop-cut factor, preview verts along the ring edges.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_preselect_edgering.cc";
 pub const ORIGINAL_LINES: u32 = 371;

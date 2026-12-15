@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_ops_intern.hh` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_ops_intern.hh` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_ops_intern.hh";
 pub const ORIGINAL_LINES: u32 = 162;
 pub const STATUS: &str = "written";
 
-//! Shared picking declarations for clip tracking operators.
+// Shared picking declarations for clip tracking operators.
 pub const SC_SHOW_MARKER_PATTERN: i32 = 1 << 0;
 pub const SC_SHOW_MARKER_SEARCH: i32 = 1 << 1;
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]

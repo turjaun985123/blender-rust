@@ -1,5 +1,5 @@
-//! Palette operators: HSV-order sorting, add/delete/move/join colors and
-//! extracting a palette from image pixels.
+// Palette operators: HSV-order sorting, add/delete/move/join colors and
+// extracting a palette from image pixels.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/palette.cc";
 pub const ORIGINAL_LINES: u32 = 623;
 pub const STATUS: &str = "written-partial: DNA Palette ID storage, image buffer/color-management access, RNA properties";

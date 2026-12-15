@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `graph_buttons.cc`: Graph Editor sidebar
-//! panels — cursor, active F-Curve, active keyframe, driver (variables,
-//! expression validation) and F-Modifier panels, as data + logic.
+// Rust equivalent of Blender `graph_buttons.cc`: Graph Editor sidebar
+// panels — cursor, active F-Curve, active keyframe, driver (variables,
+// expression validation) and F-Modifier panels, as data + logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 1509;

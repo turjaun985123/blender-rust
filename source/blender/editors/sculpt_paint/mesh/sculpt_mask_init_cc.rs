@@ -1,4 +1,4 @@
-//! Mask initialization operator (random per vert / face set / loose part).
+// Mask initialization operator (random per vert / face set / loose part).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_mask_init.cc";
 pub const ORIGINAL_LINES: u32 = 305;
 pub const STATUS: &str = "written-partial: PBVH node iteration, SubdivCCG/BMesh mask storage and undo push replaced by stand-in mask arrays";

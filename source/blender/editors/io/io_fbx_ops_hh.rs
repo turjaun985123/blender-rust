@@ -1,5 +1,5 @@
-//! FBX operator declarations.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// FBX operator declarations.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_fbx_ops.hh";
 pub const ORIGINAL_LINES: u32 = 21;
 pub const STATUS: &str = "written";

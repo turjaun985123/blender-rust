@@ -1,8 +1,8 @@
-//! File indexer entries used to build searchable datablock indexes for the file browser.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// File indexer entries used to build searchable datablock indexes for the file browser.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_file_indexer.hh";
 pub const ORIGINAL_LINES: u32 = 140;

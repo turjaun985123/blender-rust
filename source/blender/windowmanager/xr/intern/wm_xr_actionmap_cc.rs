@@ -1,6 +1,6 @@
-//! Rust equivalent of the XR action-map API: named maps of items,
-//! each with named bindings, unique-name handling and selection
-//! index maintenance on removal.
+// Rust equivalent of the XR action-map API: named maps of items,
+// each with named bindings, unique-name handling and selection
+// index maintenance on removal.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_actionmap.cc";

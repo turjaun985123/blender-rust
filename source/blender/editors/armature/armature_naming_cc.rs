@@ -1,6 +1,6 @@
-//! Bone naming: unique-name generation, rename with reference fix-up
-//! (pose channels, animation paths, constraint subtargets, drivers —
-//! recorded as actions), flip-names and auto-side-names operators.
+// Bone naming: unique-name generation, rename with reference fix-up
+// (pose channels, animation paths, constraint subtargets, drivers —
+// recorded as actions), flip-names and auto-side-names operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_naming.cc";
 pub const ORIGINAL_LINES: u32 = 647;
 pub const STATUS: &str =

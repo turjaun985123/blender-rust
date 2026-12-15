@@ -1,7 +1,7 @@
-//! Rust conversion of `source/blender/editors/object/object_light_linking_ops.cc`
-//! (upstream commit 7d892b4e): light-linking receiver/blocker collection
-//! operators for emitter objects.
-//! Operator definitions are data tables; logic runs over stand-ins.
+// Rust conversion of `source/blender/editors/object/object_light_linking_ops.cc`
+// (upstream commit 7d892b4e): light-linking receiver/blocker collection
+// operators for emitter objects.
+// Operator definitions are data tables; logic runs over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_light_linking_ops.cc";
 pub const ORIGINAL_LINES: u32 = 299;

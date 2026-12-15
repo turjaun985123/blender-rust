@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/editors/screen/screen_context.cc`.
-//! The screen context: member directory table and dispatch over a
-//! stand-in context (scene objects, bones, actions, f-curves, strips,
-//! markers). Each member resolves to a single value, a list, or
-//! not-found, mirroring `eContextResult`.
+// Rust port of `source/blender/editors/screen/screen_context.cc`.
+// The screen context: member directory table and dispatch over a
+// stand-in context (scene objects, bones, actions, f-curves, strips,
+// markers). Each member resolves to a single value, a list, or
+// not-found, mirroring `eContextResult`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_context.cc";
 pub const ORIGINAL_LINES: u32 = 1411;

@@ -1,6 +1,6 @@
-//! Image/texture paint core: partial redraw, blur kernel, brush colour,
-//! polls, grab-clone and texture-paint mode enter/exit, over stand-ins.
-//! Original logic re-expressed; no verbatim upstream code.
+// Image/texture paint core: partial redraw, blur kernel, brush colour,
+// polls, grab-clone and texture-paint mode enter/exit, over stand-ins.
+// Original logic re-expressed; no verbatim upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_image.cc";
 pub const ORIGINAL_LINES: u32 = 905;

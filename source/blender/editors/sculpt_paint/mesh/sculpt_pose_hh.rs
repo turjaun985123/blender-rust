@@ -1,4 +1,4 @@
-//! Pose brush IK chain types and entry points (header).
+// Pose brush IK chain types and entry points (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_pose.hh";
 pub const ORIGINAL_LINES: u32 = 73;
 pub const STATUS: &str = "written";

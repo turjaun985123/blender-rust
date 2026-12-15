@@ -1,6 +1,6 @@
-//! Asset-library list for the preferences panel: built-in entries,
-//! user libraries, and extension libraries grouped under repository
-//! rows, plus the row/panel presentation decisions.
+// Asset-library list for the preferences panel: built-in entries,
+// user libraries, and extension libraries grouped under repository
+// rows, plus the row/panel presentation decisions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/userpref_asset_libraries_list.cc";
 pub const ORIGINAL_LINES: u32 = 332;

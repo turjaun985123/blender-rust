@@ -1,4 +1,4 @@
-//! Hidden-geometry visibility queries (header).
+// Hidden-geometry visibility queries (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_hide.hh";
 pub const ORIGINAL_LINES: u32 = 49;
 pub const STATUS: &str = "written";

@@ -1,15 +1,15 @@
-//! Legacy curve/surface edit-mode operators (`editcurve.cc`).
-//!
-//! The editing operations are implemented over stand-in
-//! `Nurb`/`BezTriple`/`BPoint` values in an [`EditCurve`]: selection
-//! state, hide/reveal, smoothing, subdivide, duplicate/separate/split,
-//! delete/dissolve/decimate, extrude, vertex-add, cyclic toggle,
-//! make-segment merging, spin, direction switch, spline/handle type
-//! conversion, key-index (shape-key) tracking and texture-space
-//! matching. Multi-object iteration, depsgraph tagging, notifiers and
-//! object creation are returned as [`EditAction`]s; BKE helpers
-//! (handles, knots, type conversion, decimation) are approximated
-//! locally as noted in STATUS.
+// Legacy curve/surface edit-mode operators (`editcurve.cc`).
+//
+// The editing operations are implemented over stand-in
+// `Nurb`/`BezTriple`/`BPoint` values in an [`EditCurve`]: selection
+// state, hide/reveal, smoothing, subdivide, duplicate/separate/split,
+// delete/dissolve/decimate, extrude, vertex-add, cyclic toggle,
+// make-segment merging, spin, direction switch, spline/handle type
+// conversion, key-index (shape-key) tracking and texture-space
+// matching. Multi-object iteration, depsgraph tagging, notifiers and
+// object creation are returned as [`EditAction`]s; BKE helpers
+// (handles, knots, type conversion, decimation) are approximated
+// locally as noted in STATUS.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve.cc";
 pub const ORIGINAL_LINES: u32 = 7264;

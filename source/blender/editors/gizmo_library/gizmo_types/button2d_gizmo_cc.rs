@@ -1,8 +1,8 @@
-//! Button 2D gizmo: circular backdrop with an icon or encoded shape,
-//! used for on-screen tool buttons. Mirrors `button2d_gizmo.cc`: group
-//! background plate, backdrop tessellation, lazy icon/shape init, draw
-//! decision tree, pick test, screen bounds, RNA table. GPU/icon drawing
-//! recorded as commands.
+// Button 2D gizmo: circular backdrop with an icon or encoded shape,
+// used for on-screen tool buttons. Mirrors `button2d_gizmo.cc`: group
+// background plate, backdrop tessellation, lazy icon/shape init, draw
+// decision tree, pick test, screen bounds, RNA table. GPU/icon drawing
+// recorded as commands.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/button2d_gizmo.cc";

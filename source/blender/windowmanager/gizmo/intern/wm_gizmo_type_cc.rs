@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_type.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_type.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_type.cc";
 pub const ORIGINAL_LINES: u32 = 190;
 pub const STATUS: &str = "written-partial: RNA struct registration, Python rna_ext ownership, live screen/area/region unlink traversal";
 
-//! Gizmo-type registry keyed by idname (upstream CustomIDVectorSet, reserve 128).
+// Gizmo-type registry keyed by idname (upstream CustomIDVectorSet, reserve 128).
 use std::collections::BTreeMap;
 pub const GIZMO_TYPE_RESERVE: usize = 128;
 #[derive(Clone, Debug, Default, PartialEq)]

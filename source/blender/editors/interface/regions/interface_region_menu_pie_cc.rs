@@ -1,6 +1,6 @@
-//! Pie-menu region: radial menu construction, click/hold style locking,
-//! title sizing, level (overflow) menus and invoke planning over stand-ins.
-//! Actual block/layout creation and modal handling are recorded as actions.
+// Pie-menu region: radial menu construction, click/hold style locking,
+// title sizing, level (overflow) menus and invoke planning over stand-ins.
+// Actual block/layout creation and modal handling are recorded as actions.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_menu_pie.cc";
 pub const ORIGINAL_LINES: u32 = 308;

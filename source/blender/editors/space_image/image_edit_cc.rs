@@ -1,6 +1,6 @@
-//! Space-image state accessors and polls: assigning/syncing the shown
-//! image, buffer size/aspect/zoom queries, display-channel mask, slot
-//! cycling and the mode polls (paint/mask/UV/cursor).
+// Space-image state accessors and polls: assigning/syncing the shown
+// image, buffer size/aspect/zoom queries, display-channel mask, slot
+// cycling and the mode polls (paint/mask/UV/cursor).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_edit.cc";
 pub const ORIGINAL_LINES: u32 = 612;

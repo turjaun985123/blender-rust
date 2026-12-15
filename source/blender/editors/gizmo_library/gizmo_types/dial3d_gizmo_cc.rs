@@ -1,8 +1,8 @@
-//! Dial 3D gizmo: rotation ring around local Z bound to a float `offset`
-//! angle property, with ghost-arc feedback while dragging. Mirrors
-//! `dial3d_gizmo.cc`: angle unwrapping across the +/-PI seam, snap and
-//! precision tweaks, click value, clip-plane and fill draw options.
-//! GPU submission and plane projection recorded as commands/inputs.
+// Dial 3D gizmo: rotation ring around local Z bound to a float `offset`
+// angle property, with ghost-arc feedback while dragging. Mirrors
+// `dial3d_gizmo.cc`: angle unwrapping across the +/-PI seam, snap and
+// precision tweaks, click value, clip-plane and fill draw options.
+// GPU submission and plane projection recorded as commands/inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/dial3d_gizmo.cc";

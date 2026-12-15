@@ -1,9 +1,9 @@
-//! Rust equivalent of 3D viewport utility helpers: clip/dist ranges,
-//! clipping planes, bound-box clipping, camera lock bookkeeping,
-//! quad-view sync, auto-distance, radius-to-distance conversion and
-//! axis-view quaternions. GPU depth-buffer reads, depsgraph camera
-//! evaluation and theme lookups are outside this standalone file;
-//! their inputs arrive as plain values.
+// Rust equivalent of 3D viewport utility helpers: clip/dist ranges,
+// clipping planes, bound-box clipping, camera lock bookkeeping,
+// quad-view sync, auto-distance, radius-to-distance conversion and
+// axis-view quaternions. GPU depth-buffer reads, depsgraph camera
+// evaluation and theme lookups are outside this standalone file;
+// their inputs arrive as plain values.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_utils.cc";
 pub const ORIGINAL_LINES: u32 = 1970;

@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_join_selection.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_join_selection.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_join_selection.cc";
 pub const ORIGINAL_LINES: u32 = 629;
 pub const STATUS: &str = "written-partial: RNA enum/operator registration and depsgraph tagging recorded as actions; full attribute-domain copying reduced to point/handle/color stand-ins";

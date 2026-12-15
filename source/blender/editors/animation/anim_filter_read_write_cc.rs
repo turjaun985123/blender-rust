@@ -1,14 +1,14 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_read_write.cc`.
-//!
-//! Blend-file persistence of anim-filter space runtime data: trimming
-//! the channel UI-state map, converting channel identifiers to/from
-//! their DNA form (owner/parent ID pointers + RNA path string), and
-//! the lib-link fixups on read, including `last_used` renormalisation
-//! and duplicate detection.
-//!
-//! `BlendWriter`/`BlendDataReader` and ID session-UID resolution are
-//! stand-ins (maps); conversion, stale-entry skipping, weak-link
-//! visiting and renormalisation are real logic.
+// Rust port of `source/blender/editors/animation/anim_filter_read_write.cc`.
+//
+// Blend-file persistence of anim-filter space runtime data: trimming
+// the channel UI-state map, converting channel identifiers to/from
+// their DNA form (owner/parent ID pointers + RNA path string), and
+// the lib-link fixups on read, including `last_used` renormalisation
+// and duplicate detection.
+//
+// `BlendWriter`/`BlendDataReader` and ID session-UID resolution are
+// stand-ins (maps); conversion, stale-entry skipping, weak-link
+// visiting and renormalisation are real logic.
 
 use std::collections::HashMap;
 

@@ -1,4 +1,4 @@
-//! Icon templates: single icon button and enum icon-view popup grid.
+// Icon templates: single icon button and enum icon-view popup grid.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_icon.cc";
 pub const ORIGINAL_LINES: u32 = 168;

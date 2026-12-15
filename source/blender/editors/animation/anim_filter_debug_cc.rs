@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_debug.cc`.
-//!
-//! Stream-output (`operator<<`) helpers for the anim-filter channel
-//! system: enum names, tags, tag sets/stacks, RNA paths, collection
-//! filters, grouping parameters, channel identifiers and the coloured
-//! hierarchy dump. `std::fmt::Display` is the Rust counterpart; the
-//! exact spellings and ANSI colouring match the original.
+// Rust port of `source/blender/editors/animation/anim_filter_debug.cc`.
+//
+// Stream-output (`operator<<`) helpers for the anim-filter channel
+// system: enum names, tags, tag sets/stacks, RNA paths, collection
+// filters, grouping parameters, channel identifiers and the coloured
+// hierarchy dump. `std::fmt::Display` is the Rust counterpart; the
+// exact spellings and ANSI colouring match the original.
 
 use std::fmt;
 

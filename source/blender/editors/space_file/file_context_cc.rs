@@ -1,5 +1,5 @@
-//! Context members exposed by the file/asset browser: the active and
-//! selected files, assets and IDs, plus the asset library reference.
+// Context members exposed by the file/asset browser: the active and
+// selected files, assets and IDs, plus the asset library reference.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_context.cc";
 pub const ORIGINAL_LINES: u32 = 146;

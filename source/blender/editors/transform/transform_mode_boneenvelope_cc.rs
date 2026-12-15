@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_mode_boneenvelope.cc`: scale bone
-//! envelope distance by one ratio (spring mouse / numeric input, increment
-//! snapping).
+// Rust equivalent of Blender `transform_mode_boneenvelope.cc`: scale bone
+// envelope distance by one ratio (spring mouse / numeric input, increment
+// snapping).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_boneenvelope.cc";
 pub const ORIGINAL_LINES: u32 = 111;

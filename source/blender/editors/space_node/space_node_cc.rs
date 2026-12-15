@@ -1,7 +1,7 @@
-//! Rust conversion of Blender `space_node.cc`: node editor space type —
-//! tree-path navigation, compute contexts, dropboxes, region/space
-//! registration, ID remap/foreach. Drawing, listeners and blend-file IO
-//! modelled as data; actual region draw omitted.
+// Rust conversion of Blender `space_node.cc`: node editor space type —
+// tree-path navigation, compute contexts, dropboxes, region/space
+// registration, ID remap/foreach. Drawing, listeners and blend-file IO
+// modelled as data; actual region draw omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/space_node.cc";
 pub const ORIGINAL_LINES: u32 = 1914;
 pub const STATUS: &str = "written-partial: region drawing, notifier listeners, keymaps and blend read/write omitted; tree-path, compute-context, dropbox and space-type registration modelled";

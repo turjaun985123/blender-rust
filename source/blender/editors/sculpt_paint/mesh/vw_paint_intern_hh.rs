@@ -1,4 +1,4 @@
-//! Vertex/weight paint internal declarations (header).
+// Vertex/weight paint internal declarations (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/vw_paint_intern.hh";
 pub const ORIGINAL_LINES: u32 = 59;
 pub const STATUS: &str = "written";

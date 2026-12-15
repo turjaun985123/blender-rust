@@ -1,4 +1,4 @@
-//! Paint cursor overlay context (editor stand-ins, no GPU drawing).
+// Paint cursor overlay context (editor stand-ins, no GPU drawing).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_cursor.hh";
 pub const ORIGINAL_LINES: u32 = 95;
 pub const STATUS: &str = "written";

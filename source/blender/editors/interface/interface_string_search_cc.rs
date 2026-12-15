@@ -1,17 +1,17 @@
-//! Recent-search cache persistence for UI string search
-//! (`blender::ui::string_search` upstream).
-//!
-//! A logical clock stamps every chosen search string; the cache maps
-//! string -> logical time so search results can boost recently chosen
-//! items. The cache is persisted as one string per line, oldest first,
-//! in the user config directory, and reloaded on startup (rebuilding
-//! the clock from line order). A user preference can disable the whole
-//! mechanism: reads/writes become no-ops and no cache is handed out.
-//!
-//! Upstream the storage is a process-global singleton and the file
-//! path comes from the app-dir service; here the storage is an owned
-//! value and the config directory is passed in, with the same file
-//! format and ordering rules.
+// Recent-search cache persistence for UI string search
+// (`blender::ui::string_search` upstream).
+//
+// A logical clock stamps every chosen search string; the cache maps
+// string -> logical time so search results can boost recently chosen
+// items. The cache is persisted as one string per line, oldest first,
+// in the user config directory, and reloaded on startup (rebuilding
+// the clock from line order). A user preference can disable the whole
+// mechanism: reads/writes become no-ops and no cache is handed out.
+//
+// Upstream the storage is a process-global singleton and the file
+// path comes from the app-dir service; here the storage is an owned
+// value and the config directory is passed in, with the same file
+// format and ordering rules.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_string_search.cc";
 pub const ORIGINAL_LINES: u32 = 120;

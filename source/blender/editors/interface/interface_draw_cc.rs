@@ -1,11 +1,11 @@
-//! Special button drawing: round-box widget parameters, tab
-//! outlines, image/safe-area drawing, and the scope/curve widgets
-//! (histogram, waveform, vectorscope, color band, unit vector,
-//! curve map/profile, track preview) plus drop shadows.
-//!
-//! GPU submission is recorded as primitive batches (vertices,
-//! colors, blend/shader tags) instead of executed; all geometry,
-//! scaling, clamping and color math is computed here.
+// Special button drawing: round-box widget parameters, tab
+// outlines, image/safe-area drawing, and the scope/curve widgets
+// (histogram, waveform, vectorscope, color band, unit vector,
+// curve map/profile, track preview) plus drop shadows.
+//
+// GPU submission is recorded as primitive batches (vertices,
+// colors, blend/shader tags) instead of executed; all geometry,
+// scaling, clamping and color math is computed here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_draw.cc";
 pub const ORIGINAL_LINES: u32 = 2730;

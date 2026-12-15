@@ -1,6 +1,6 @@
-//! Dynamic topology interface (header): warning flags, enable/disable entry
-//! points, and detail-size conversions between constant/brush/relative modes.
-//! Stand-in: object scale is passed as a scalar instead of a 4x4 matrix.
+// Dynamic topology interface (header): warning flags, enable/disable entry
+// points, and detail-size conversions between constant/brush/relative modes.
+// Stand-in: object scale is passed as a scalar instead of a 4x4 matrix.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_dyntopo.hh";
 pub const ORIGINAL_LINES: u32 = 101;
 pub const STATUS: &str = "written-partial: BMesh/Main/Depsgraph session mutation declared as state transitions, detail-size math exact";

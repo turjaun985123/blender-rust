@@ -1,8 +1,8 @@
-//! Import method resolution (incl. no-packing fallback) and link/append flag assembly.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_import.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Import method resolution (incl. no-packing fallback) and link/append flag assembly.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_import.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_import.cc";

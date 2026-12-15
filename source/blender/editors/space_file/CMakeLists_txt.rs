@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_file/CMakeLists.txt` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_file/CMakeLists.txt` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 118;
 pub const STATUS: &str = "written";

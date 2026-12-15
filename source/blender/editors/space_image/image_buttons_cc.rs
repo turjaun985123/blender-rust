@@ -1,6 +1,6 @@
-//! Image buttons/templates: render-slot, layer, pass and view menus with
-//! their stepping behaviour, the image/settings/stereo/views/layers/info
-//! UI templates as layout data, and the metadata panel registration.
+// Image buttons/templates: render-slot, layer, pass and view menus with
+// their stepping behaviour, the image/settings/stereo/views/layers/info
+// UI templates as layout data, and the metadata panel registration.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 1310;

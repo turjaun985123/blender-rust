@@ -1,7 +1,7 @@
-//! Popup-menu region: menu-memory (cursor over last chosen item), popup /
-//! pulldown / slide-out block construction, reports menu, menu-type invoke,
-//! confirm/cancel template and close helpers over stand-ins. Live block,
-//! RNA and handler execution are recorded as actions.
+// Popup-menu region: menu-memory (cursor over last chosen item), popup /
+// pulldown / slide-out block construction, reports menu, menu-type invoke,
+// confirm/cancel template and close helpers over stand-ins. Live block,
+// RNA and handler execution are recorded as actions.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_menu_popup.cc";
 pub const ORIGINAL_LINES: u32 = 940;

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/screen/glutil.cc`.
-//! Pixel-bitmap drawing plan (texture format/mipmap/quad decisions),
-//! ImBuf draw dispatch, and border-corner line geometry. GPU calls are
-//! represented as the computed plan a backend would execute.
+// Rust port of `source/blender/editors/screen/glutil.cc`.
+// Pixel-bitmap drawing plan (texture format/mipmap/quad decisions),
+// ImBuf draw dispatch, and border-corner line geometry. GPU calls are
+// represented as the computed plan a backend would execute.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/glutil.cc";
 pub const ORIGINAL_LINES: u32 = 228;

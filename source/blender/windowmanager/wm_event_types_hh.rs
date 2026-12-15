@@ -1,5 +1,5 @@
-//! Rust equivalent of the event-type constants and classification
-//! helpers. Values are saved in keymap files and must not change.
+// Rust equivalent of the event-type constants and classification
+// helpers. Values are saved in keymap files and must not change.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_event_types.hh";
 pub const ORIGINAL_LINES: u32 = 554;

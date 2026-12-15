@@ -1,8 +1,8 @@
-//! Geometry data sources: default columns, selection filtering, bundle/list/closure/single-value sources.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Geometry data sources: default columns, selection filtering, bundle/list/closure/single-value sources.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_data_source_geometry.cc";
 pub const ORIGINAL_LINES: u32 = 1341;

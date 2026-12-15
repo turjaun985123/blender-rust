@@ -1,5 +1,5 @@
-//! Cache file operators: open, reload, layer add/remove/move.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Cache file operators: open, reload, layer add/remove/move.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_cache.cc";
 pub const ORIGINAL_LINES: u32 = 322;
 pub const STATUS: &str = "written-partial: CacheFile DNA/archive reload, file-select UI, notifiers";

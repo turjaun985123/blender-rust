@@ -1,13 +1,13 @@
-//! Add-primitive operators for legacy curves and surfaces.
-//!
-//! Primitive geometry (`ED_curve_add_nurbs_primitive`) is built over
-//! stand-in `Nurb`/`BezTriple`/`BPoint` values, including the tube
-//! (extruded circle) and sphere/torus (spun profile) constructions.
-//! Object creation, depsgraph tagging and notifiers from
-//! `curvesurf_prim_add` are returned as actions. Handle recalculation
-//! and knot vectors (BKE) are approximated locally: auto handles use
-//! the standard Catmull-Rom-style rule and knots use the uniform /
-//! endpoint / bezier patterns.
+// Add-primitive operators for legacy curves and surfaces.
+//
+// Primitive geometry (`ED_curve_add_nurbs_primitive`) is built over
+// stand-in `Nurb`/`BezTriple`/`BPoint` values, including the tube
+// (extruded circle) and sphere/torus (spun profile) constructions.
+// Object creation, depsgraph tagging and notifiers from
+// `curvesurf_prim_add` are returned as actions. Handle recalculation
+// and knot vectors (BKE) are approximated locally: auto handles use
+// the standard Catmull-Rom-style rule and knots use the uniform /
+// endpoint / bezier patterns.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_add.cc";
 pub const ORIGINAL_LINES: u32 = 832;

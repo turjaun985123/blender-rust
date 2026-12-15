@@ -1,4 +1,4 @@
-//! Spreadsheet column identity, runtime geometry and lifecycle declarations.
+// Spreadsheet column identity, runtime geometry and lifecycle declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_column.hh";
 pub const ORIGINAL_LINES: u32 = 49;
 pub const STATUS: &str = "written";

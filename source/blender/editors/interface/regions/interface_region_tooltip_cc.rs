@@ -1,5 +1,5 @@
-//! Tooltip region: field model, text/color/python field builders,
-//! sizing/wrapping geometry and placement over stand-in types.
+// Tooltip region: field model, text/color/python field builders,
+// sizing/wrapping geometry and placement over stand-in types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_tooltip.cc";
 pub const ORIGINAL_LINES: u32 = 2075;

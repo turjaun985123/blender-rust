@@ -1,5 +1,5 @@
-//! Default no-op indexer plus helpers moving datablock infos into
-//! indexer entries (ownership of asset data transfers to the entry).
+// Default no-op indexer plus helpers moving datablock infos into
+// indexer entries (ownership of asset data transfers to the entry).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_indexer.cc";
 pub const ORIGINAL_LINES: u32 = 82;

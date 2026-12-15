@@ -1,5 +1,5 @@
-//! Paint curve operators: point selection/add/delete/slide/draw/cursor over
-//! a Bezier-point stand-in, with the upstream operator table.
+// Paint curve operators: point selection/add/delete/slide/draw/cursor over
+// a Bezier-point stand-in, with the upstream operator table.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_curve.cc";
 pub const ORIGINAL_LINES: u32 = 766;
 pub const STATUS: &str = "written-partial: DNA PaintCurve/Brush storage, RNA properties, undo push, region redraw";

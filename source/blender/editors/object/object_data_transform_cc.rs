@@ -1,11 +1,11 @@
-//! Rust conversion of `source/blender/editors/object/object_data_transform.cc`
-//! (upstream commit 7d892b4e).
-//!
-//! Small API to store & apply transformations to object data: original
-//! coordinates are snapshotted once, then a matrix can be applied on top
-//! repeatedly without accumulating precision loss. Used to transform
-//! object origins only. Snapshot/apply logic is implemented over stand-in
-//! element arrays for each supported data type.
+// Rust conversion of `source/blender/editors/object/object_data_transform.cc`
+// (upstream commit 7d892b4e).
+//
+// Small API to store & apply transformations to object data: original
+// coordinates are snapshotted once, then a matrix can be applied on top
+// repeatedly without accumulating precision loss. Used to transform
+// object origins only. Snapshot/apply logic is implemented over stand-in
+// element arrays for each supported data type.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_data_transform.cc";
 pub const ORIGINAL_LINES: u32 = 845;

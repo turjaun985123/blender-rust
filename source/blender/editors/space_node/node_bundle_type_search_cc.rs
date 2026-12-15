@@ -1,5 +1,5 @@
-//! Bundle-type string search for the Combine Bundle node: suggestion list
-//! construction and the guarded exec that syncs the node after a pick.
+// Bundle-type string search for the Combine Bundle node: suggestion list
+// construction and the guarded exec that syncs the node after a pick.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_bundle_type_search.cc";
 pub const ORIGINAL_LINES: u32 = 159;

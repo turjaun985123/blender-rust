@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_boolean_test.cc` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/grease_pencil/tests/grease_pencil_boolean_test.cc` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/tests/grease_pencil_boolean_test.cc";
 pub const ORIGINAL_LINES: u32 = 997;
 pub const STATUS: &str = "written-partial: SVG debug drawing recorded as text generation; boolean via Greiner-Hormann over simple polygons, holes as extra contours, exact upstream fixture coordinates not all reproduced";

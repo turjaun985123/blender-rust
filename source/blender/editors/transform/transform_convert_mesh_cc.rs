@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh.cc`.
-//! Write-only; local stand-ins replace BMesh/depsgraph/modifier machinery.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh.cc`.
+// Write-only; local stand-ins replace BMesh/depsgraph/modifier machinery.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 2780;
 pub const STATUS: &str = "written-partial: custom-data correction interpolation, crazy-space \

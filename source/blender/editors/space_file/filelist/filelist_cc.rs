@@ -1,8 +1,8 @@
-//! The file list itself: library/indexer/filter configuration, entry
-//! cache (block + misc FIFO), preview queue bookkeeping, icon choice,
-//! extension typing, selection state, and lifecycle (clear/free).
-//! Thread-pool and thumbnail rendering are modelled as queue state;
-//! icons are names rather than numeric IDs.
+// The file list itself: library/indexer/filter configuration, entry
+// cache (block + misc FIFO), preview queue bookkeeping, icon choice,
+// extension typing, selection state, and lifecycle (clear/free).
+// Thread-pool and thumbnail rendering are modelled as queue state;
+// icons are names rather than numeric IDs.
 
 use std::collections::HashMap;
 

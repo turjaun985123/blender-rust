@@ -1,6 +1,6 @@
-//! Spin init/redo gizmo groups: axis dials, property get/set math.
-//! Original: `source/blender/editors/mesh/editmesh_extrude_spin_gizmo.cc` (1080 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Spin init/redo gizmo groups: axis dials, property get/set math.
+// Original: `source/blender/editors/mesh/editmesh_extrude_spin_gizmo.cc` (1080 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_extrude_spin_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 1080;
 pub const STATUS: &str = "written-partial: gizmo drawing/interaction, message-bus subscription, tool-system integration and RNA registration";

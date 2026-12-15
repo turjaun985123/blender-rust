@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 740;
 pub const STATUS: &str = "written-partial: RNA/IDProperty property storage, Python instance, operator invocation, view3d pixel-size";
 
-//! Single gizmo instance: creation defaults, operator slots, basis/offset
-//! matrices (column-major, translation in column 3), selection/highlight/
-//! modal state, scale, visibility and final-matrix composition.
+// Single gizmo instance: creation defaults, operator slots, basis/offset
+// matrices (column-major, translation in column 3), selection/highlight/
+// modal state, scale, visibility and final-matrix composition.
 pub const WM_GIZMO_STATE_HIGHLIGHT: u32 = 1 << 0;
 pub const WM_GIZMO_STATE_MODAL: u32 = 1 << 1;
 pub const WM_GIZMO_STATE_SELECT: u32 = 1 << 2;

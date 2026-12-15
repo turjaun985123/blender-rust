@@ -1,4 +1,4 @@
-//! Timeline strip thumbnails: placement, cropping and draw batching.
+// Timeline strip thumbnails: placement, cropping and draw batching.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_thumbnails.cc";
 pub const ORIGINAL_LINES: u32 = 593;
 pub const STATUS: &str = "written-partial: thumbnail cache/image buffers and GPU texture batch are stand-in ids/records; placement and cropping logic complete";

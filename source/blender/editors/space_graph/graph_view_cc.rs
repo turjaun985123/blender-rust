@@ -1,4 +1,4 @@
-//! Graph editor view framing, ghost curves and local view.
+// Graph editor view framing, ghost curves and local view.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_view.cc";
 pub const ORIGINAL_LINES: u32 = 829;
 pub const STATUS: &str = "written-partial: View2D, NLA remap, unit mapping and ghost-curve DNA storage omitted; local stand-ins used";

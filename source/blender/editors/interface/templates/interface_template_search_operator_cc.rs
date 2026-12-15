@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_search_operator.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_search_operator.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_search_operator.cc";
 pub const ORIGINAL_LINES: u32 = 117;
 pub const STATUS: &str = "written";
 
-//! Operator-search template: poll-filtered operator list with shortcuts.
+// Operator-search template: poll-filtered operator list with shortcuts.
 pub const SEARCH_BUFFER_LEN: usize = 256;
 pub const SEARCH_WIDTH_UNITS: f32 = 6.0;
 #[derive(Clone, Debug, PartialEq, Eq)]

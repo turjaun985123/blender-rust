@@ -1,7 +1,7 @@
-//! Curves pen tool: closest-element picking (point/handle/edge with
-//! priority factors), extrude/insert/add/close, handle dragging with
-//! modal modifiers, operator + modal keymap definitions.
-//! Screen projection inputs arrive precomputed per point/handle.
+// Curves pen tool: closest-element picking (point/handle/edge with
+// priority factors), extrude/insert/add/close, handle dragging with
+// modal modifiers, operator + modal keymap definitions.
+// Screen projection inputs arrive precomputed per point/handle.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_pen.cc";
 pub const ORIGINAL_LINES: u32 = 1556;
 pub const STATUS: &str =

@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_mode_bbone_resize.cc` (ScaleB):
-//! scale B-bone segment size on X/Z while preserving the Y (length) size,
-//! through element matrices and the optional constraint size callback.
+// Rust equivalent of Blender `transform_mode_bbone_resize.cc` (ScaleB):
+// scale B-bone segment size on X/Z while preserving the Y (length) size,
+// through element matrices and the optional constraint size callback.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_bbone_resize.cc";
 pub const ORIGINAL_LINES: u32 = 189;

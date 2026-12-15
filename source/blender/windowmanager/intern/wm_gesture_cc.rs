@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream `wm_gesture.cc`: gesture records,
-//! creation/teardown and draw-command generation over stand-in
-//! window/region/event records. GPU immediate-mode drawing is returned
-//! as recorded draw commands with the exact upstream colours, dash
-//! widths and segment counts, not executed.
+// Rust equivalent of upstream `wm_gesture.cc`: gesture records,
+// creation/teardown and draw-command generation over stand-in
+// window/region/event records. GPU immediate-mode drawing is returned
+// as recorded draw commands with the exact upstream colours, dash
+// widths and segment counts, not executed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_gesture.cc";
 pub const ORIGINAL_LINES: u32 = 599;

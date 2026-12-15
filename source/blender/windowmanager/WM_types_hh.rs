@@ -1,9 +1,9 @@
-//! Core window-manager value types: operator-type flags and records,
-//! events, gestures, timers, notifiers, drag-and-drop payloads,
-//! tooltips and recent files. Pointer identity in the original is
-//! represented here by opaque `u64` ids (0 = none); owned payloads are
-//! plain values. The header also re-exports the gizmo types/API, cursor
-//! and event-type headers.
+// Core window-manager value types: operator-type flags and records,
+// events, gestures, timers, notifiers, drag-and-drop payloads,
+// tooltips and recent files. Pointer identity in the original is
+// represented here by opaque `u64` ids (0 = none); owned payloads are
+// plain values. The header also re-exports the gizmo types/API, cursor
+// and event-type headers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/WM_types.hh";
 pub const ORIGINAL_LINES: u32 = 1579;

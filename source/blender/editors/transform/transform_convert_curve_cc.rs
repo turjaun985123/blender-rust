@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_curve.cc` (legacy Curve datablock).
-//!
-//! Bezier triples contribute up to three transform entries (handle, knot,
-//! handle); B-spline/NURBS points one each. Auto/aligned handles follow a
-//! moving knot. Recalc converts selected auto handles to aligned.
+// Rust conversion of `transform_convert_curve.cc` (legacy Curve datablock).
+//
+// Bezier triples contribute up to three transform entries (handle, knot,
+// handle); B-spline/NURBS points one each. Auto/aligned handles follow a
+// moving knot. Recalc converts selected auto handles to aligned.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_curve.cc";
 pub const ORIGINAL_LINES: u32 = 459;

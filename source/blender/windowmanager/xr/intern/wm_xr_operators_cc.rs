@@ -1,6 +1,6 @@
-//! Rust equivalent of the XR operators: session toggle, navigation
-//! grab / fly / teleport / reset / swap-hands. Navigation maths is
-//! implemented; scene raycasting and GPU drawing are recorded.
+// Rust equivalent of the XR operators: session toggle, navigation
+// grab / fly / teleport / reset / swap-hands. Navigation maths is
+// implemented; scene raycasting and GPU drawing are recorded.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_operators.cc";

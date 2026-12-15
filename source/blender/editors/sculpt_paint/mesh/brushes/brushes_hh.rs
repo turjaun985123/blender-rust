@@ -1,7 +1,7 @@
-//! Brush entry-point declarations (header): CursorSampleResult plus every do_* brush.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
-//! Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
-//! upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
+// Brush entry-point declarations (header): CursorSampleResult plus every do_* brush.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
+// upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/brushes.hh";
 pub const ORIGINAL_LINES: u32 = 229;
 pub const STATUS: &str = "written";

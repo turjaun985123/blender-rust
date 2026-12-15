@@ -1,4 +1,4 @@
-//! Internal declarations: geometry operator registration functions.
+// Internal declarations: geometry operator registration functions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/geometry_intern.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";

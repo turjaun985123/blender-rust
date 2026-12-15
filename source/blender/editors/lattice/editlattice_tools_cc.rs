@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/lattice/editlattice_tools.cc";
 pub const ORIGINAL_LINES: u32 = 368;
 pub const STATUS: &str = "written-partial: multi-object edit-mode iteration, shape-key handling and depsgraph tagging";

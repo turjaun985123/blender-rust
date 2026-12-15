@@ -1,4 +1,4 @@
-//! Graph editor utilities: drivers setup, active curve, polls.
+// Graph editor utilities: drivers setup, active curve, polls.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_utils.cc";
 pub const ORIGINAL_LINES: u32 = 309;
 pub const STATUS: &str = "written-partial: ANIM context/filter and region system omitted; local stand-in context used";

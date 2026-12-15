@@ -1,5 +1,5 @@
-//! NLA track-list operators: channel click selection, action push-down and
-//! unlink, track add/delete and including selected objects.
+// NLA track-list operators: channel click selection, action push-down and
+// unlink, track add/delete and including selected objects.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_nla/nla_tracks.cc";
 pub const ORIGINAL_LINES: u32 = 830;

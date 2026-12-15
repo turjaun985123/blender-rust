@@ -1,8 +1,8 @@
-//! Text editor space type: creation, regions, listeners, drop boxes, registration.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Text editor space type: creation, regions, listeners, drop boxes, registration.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/space_text.cc";
 pub const ORIGINAL_LINES: u32 = 580;

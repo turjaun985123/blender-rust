@@ -1,10 +1,10 @@
-//! Rust equivalent of outliner selection synchronisation.
-//!
-//! Two directions: outliner -> scene (objects, edit bones, pose bones,
-//! sequencer strips) when the user selects in the outliner, and scene ->
-//! outliner when selection changes elsewhere, gated by dirty flags so
-//! stale kinds are not lost when the display mode cannot show them.
-//! Stand-in types carry exactly the selection/active state synced.
+// Rust equivalent of outliner selection synchronisation.
+//
+// Two directions: outliner -> scene (objects, edit bones, pose bones,
+// sequencer strips) when the user selects in the outliner, and scene ->
+// outliner when selection changes elsewhere, gated by dirty flags so
+// stale kinds are not lost when the display mode cannot show them.
+// Stand-in types carry exactly the selection/active state synced.
 
 use std::collections::HashSet;
 

@@ -1,4 +1,4 @@
-//! Build definition of the object editor library (bf_editor_object).
+// Build definition of the object editor library (bf_editor_object).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 92;
 pub const STATUS: &str = "written";

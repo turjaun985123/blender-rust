@@ -1,4 +1,4 @@
-//! Animation editor build definition (mirrors `CMakeLists.txt`).
+// Animation editor build definition (mirrors `CMakeLists.txt`).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 96;
 pub const STATUS: &str = "written";

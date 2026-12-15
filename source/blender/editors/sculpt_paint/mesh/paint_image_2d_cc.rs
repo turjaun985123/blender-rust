@@ -1,5 +1,5 @@
-//! 2D image paint: brush painter cache, stroke, bucket and gradient fill.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// 2D image paint: brush painter cache, stroke, bucket and gradient fill.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_image_2d.cc";
 pub const ORIGINAL_LINES: u32 = 2206;
 pub const STATUS: &str = "written-partial: ImBuf/OCIO/texture sampling, undo tiles and threading as stand-in buffers";

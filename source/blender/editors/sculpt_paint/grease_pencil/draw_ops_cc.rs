@@ -1,5 +1,5 @@
-//! Grease pencil draw/sculpt/weight/vertex/fill/erase-region operators and stroke dispatch.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Grease pencil draw/sculpt/weight/vertex/fill/erase-region operators and stroke dispatch.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/grease_pencil/draw_ops.cc";
 pub const ORIGINAL_LINES:u32=2475;
 pub const STATUS:&str="written-partial: RNA/modal event handling, fill flood-fill, lasso/box gesture geometry, undo, depsgraph/notifiers, brush asset lookup omitted";

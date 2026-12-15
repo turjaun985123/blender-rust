@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_intern.hh`.
-//! Internal declarations as stand-in types plus nearest-element helpers.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_intern.hh`.
+// Internal declarations as stand-in types plus nearest-element helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_intern.hh";
 pub const ORIGINAL_LINES: u32 = 215;

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `wm_operator_utils.cc`: pass-through-on-press
-//! flag helper and the generic modal value interaction for object edit-mode
-//! coordinates, over stand-in event/operator records.
+// Rust equivalent of upstream `wm_operator_utils.cc`: pass-through-on-press
+// flag helper and the generic modal value interaction for object edit-mode
+// coordinates, over stand-in event/operator records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_operator_utils.cc";
 pub const ORIGINAL_LINES: u32 = 342;

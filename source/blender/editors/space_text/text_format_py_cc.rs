@@ -1,4 +1,4 @@
-//! Python syntax highlighting for the text editor: keyword tables, numeral scanning and per-line formatting with multi-line string continuation.
+// Python syntax highlighting for the text editor: keyword tables, numeral scanning and per-line formatting with multi-line string continuation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_format_py.cc";
 pub const ORIGINAL_LINES: u32 = 583;

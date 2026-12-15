@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/include/ED_anim_filter_debug.hh` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/include/ED_anim_filter_debug.hh` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_anim_filter_debug.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written-partial: debug stream formatting over stand-in tag/channel types (full animfilter types in ED_anim_filter.hh conversion)";

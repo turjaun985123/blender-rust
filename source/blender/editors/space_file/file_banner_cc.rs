@@ -1,6 +1,6 @@
-//! Banner visibility bookkeeping: recompute whether any banner shows,
-//! dirty the layout on change, and hand the first visible banner to a
-//! caller (the draw code).
+// Banner visibility bookkeeping: recompute whether any banner shows,
+// dirty the layout on change, and hand the first visible banner to a
+// caller (the draw code).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_banner.cc";
 pub const ORIGINAL_LINES: u32 = 52;

@@ -1,5 +1,5 @@
-//! View2D navigate gizmo group definition and layout.
-//! Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
+// View2D navigate gizmo group definition and layout.
+// Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d_gizmo_navigate.cc";
 pub const ORIGINAL_LINES: u32 = 261;
 pub const STATUS: &str = "written-partial: WM gizmo/button drawing and operator invocation";

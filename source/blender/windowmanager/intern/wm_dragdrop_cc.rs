@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_dragdrop.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_dragdrop.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_dragdrop.cc";
 pub const ORIGINAL_LINES: u32 = 1439;
 pub const STATUS: &str = "written-partial: asset-system import, RNA operator props, UI draw of icon/tooltip";
 
-//! Drag & drop: drop-box maps per (space, region), drag payloads by type,
-//! active-dropbox polling (region, then area, then window handlers),
-//! path/asset/string accessors and draw-item naming.
+// Drag & drop: drop-box maps per (space, region), drag payloads by type,
+// active-dropbox polling (region, then area, then window handlers),
+// path/asset/string accessors and draw-item naming.
 pub const WM_DRAG_ID: i8 = 0; pub const WM_DRAG_ASSET: i8 = 1; pub const WM_DRAG_ASSET_LIST: i8 = 2;
 pub const WM_DRAG_RNA: i8 = 3; pub const WM_DRAG_PATH: i8 = 4; pub const WM_DRAG_NAME: i8 = 5;
 pub const WM_DRAG_STRING: i8 = 6; pub const WM_DRAG_COLOR: i8 = 7; pub const WM_DRAG_DATASTACK: i8 = 8;

@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/common.cc`.
-//!
-//! Shared helpers: object parent hierarchy, animation-data test, ID-type plural names.
-//! Self-contained: local stand-in types replace DNA/RNA/UI handles; the
-//! element types, names, icons and expansion rules mirror the original.
+// Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/common.cc`.
+//
+// Shared helpers: object parent hierarchy, animation-data test, ID-type plural names.
+// Self-contained: local stand-in types replace DNA/RNA/UI handles; the
+// element types, names, icons and expansion rules mirror the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/common.cc";
 pub const ORIGINAL_LINES: u32 = 70;

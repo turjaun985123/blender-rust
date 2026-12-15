@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/fill.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/fill.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/fill.cc";
 pub const ORIGINAL_LINES: u32 = 1919;
 pub const STATUS: &str = "written-partial: GPU stroke rendering, view fitting and CDT triangulation are stand-ins; pixel fill and triangle-weight logic implemented";

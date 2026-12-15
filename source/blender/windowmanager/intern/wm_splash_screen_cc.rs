@@ -1,6 +1,6 @@
-//! Splash / about popup construction plans (stand-in port).
-//! Image decoding/scaling and UI block building are modelled; sizing,
-//! source selection, corner rounding and layout arithmetic are real.
+// Splash / about popup construction plans (stand-in port).
+// Image decoding/scaling and UI block building are modelled; sizing,
+// source selection, corner rounding and layout arithmetic are real.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_splash_screen.cc";
 pub const ORIGINAL_LINES: u32 = 643;
 pub const STATUS: &str = "written-partial: image decode/scale, SVG logo composite, UI block/menu drawing and Rosetta sysctl modelled as inputs/plans";

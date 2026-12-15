@@ -1,10 +1,10 @@
-//! Render-engine bake operator (`OBJECT_OT_bake`) API layer.
-//! Conversion over stand-ins: settings init from operator properties
-//! (including upstream quirks), object/pass-filter validation, target
-//! selection, pixel post-processing (tangent-normal bias, colour
-//! conversion, accumulation), job/modal flow and the full property table
-//! are reproduced. The render engine, depsgraph evaluation, image file
-//! IO and margin dilation are caller callbacks.
+// Render-engine bake operator (`OBJECT_OT_bake`) API layer.
+// Conversion over stand-ins: settings init from operator properties
+// (including upstream quirks), object/pass-filter validation, target
+// selection, pixel post-processing (tangent-normal bias, colour
+// conversion, accumulation), job/modal flow and the full property table
+// are reproduced. The render engine, depsgraph evaluation, image file
+// IO and margin dilation are caller callbacks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_bake_api.cc";
 pub const ORIGINAL_LINES: u32 = 2350;

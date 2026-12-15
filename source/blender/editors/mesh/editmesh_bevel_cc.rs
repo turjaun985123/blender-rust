@@ -1,6 +1,6 @@
-//! Bevel operator: properties, modal value kinds, offset conversion, profile sampling.
-//! Original: `source/blender/editors/mesh/editmesh_bevel.cc` (1238 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Bevel operator: properties, modal value kinds, offset conversion, profile sampling.
+// Original: `source/blender/editors/mesh/editmesh_bevel.cc` (1238 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_bevel.cc";
 pub const ORIGINAL_LINES: u32 = 1238;
 pub const STATUS: &str = "written-partial: BMesh bevel operator execution, modal/numinput handling, custom profile widget and RNA registration";

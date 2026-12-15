@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_stl_ops.cc";
 pub const ORIGINAL_LINES: u32 = 363;
 pub const STATUS: &str = "written-partial: actual STL import-export execution, batch export and file-select UI drawing";

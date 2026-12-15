@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/drivers.cc`.
-//! Driver FCurve creation/removal, copy/paste buffers, mapping
-//! types and button operators over stand-ins. RNA/button context
-//! and depsgraph tagging are recorded as actions.
+// Rust port of `source/blender/editors/animation/drivers.cc`.
+// Driver FCurve creation/removal, copy/paste buffers, mapping
+// types and button operators over stand-ins. RNA/button context
+// and depsgraph tagging are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/drivers.cc";
 pub const ORIGINAL_LINES: u32 = 1224;

@@ -1,8 +1,8 @@
-//! Data-set panel draw declaration.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Data-set panel draw declaration.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_dataset_draw.hh";
 pub const ORIGINAL_LINES: u32 = 17;

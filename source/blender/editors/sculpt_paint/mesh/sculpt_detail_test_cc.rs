@@ -1,7 +1,7 @@
-//! Detail-size conversion tests: constant detail must round-trip through
-//! brush-percent and relative detail back to the same detail size.
-//! The conversion formulas are reproduced locally (identity object matrix,
-//! so object scale is 1) exactly as in the dyntopo detail-size helpers.
+// Detail-size conversion tests: constant detail must round-trip through
+// brush-percent and relative detail back to the same detail size.
+// The conversion formulas are reproduced locally (identity object matrix,
+// so object scale is 1) exactly as in the dyntopo detail-size helpers.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_detail_test.cc";
 pub const ORIGINAL_LINES: u32 = 56;
 pub const STATUS: &str = "written";

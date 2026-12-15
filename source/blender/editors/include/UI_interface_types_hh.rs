@@ -1,6 +1,6 @@
-//! Shared interface type aliases, size limits and callback signatures.
-//! Callback execution (menus, tooltips) is recorded as actions; the
-//! limits, alignment enum and truncation logic are computed for real.
+// Shared interface type aliases, size limits and callback signatures.
+// Callback execution (menus, tooltips) is recorded as actions; the
+// limits, alignment enum and truncation logic are computed for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_interface_types.hh";
 pub const ORIGINAL_LINES: u32 = 73;

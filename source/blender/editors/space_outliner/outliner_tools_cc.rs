@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/outliner_tools.cc`.
-//!
-//! Outliner context-menu operators: definition table, enum items, poll rules and operation dispatch over selected elements.
-//! Self-contained: local stand-in types replace DNA/RNA/UI handles; the
-//! element types, names, icons and expansion rules mirror the original.
+// Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/outliner_tools.cc`.
+//
+// Outliner context-menu operators: definition table, enum items, poll rules and operation dispatch over selected elements.
+// Self-contained: local stand-in types replace DNA/RNA/UI handles; the
+// element types, names, icons and expansion rules mirror the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_tools.cc";
 pub const ORIGINAL_LINES: u32 = 4109;

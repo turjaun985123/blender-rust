@@ -1,15 +1,15 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_collect.cc`.
-//!
-//! Channel collection: walking actions/slots/layers/strips/
-//! channelbags, drivers, animated IDs, grease pencil layer trees,
-//! materials, worlds, objects, scenes and global data, tagging each
-//! data channel with its provenance; plus dope-sheet filter
-//! translation (`get_filters`), selection-sync policy, the
-//! arena-ownership wrapper and per-space summary-tree dispatch.
-//!
-//! DNA/RNA/context access is stand-in data; filtering, tag-stack
-//! discipline, visited-ID deduplication and traversal order are the
-//! original logic.
+// Rust port of `source/blender/editors/animation/anim_filter_collect.cc`.
+//
+// Channel collection: walking actions/slots/layers/strips/
+// channelbags, drivers, animated IDs, grease pencil layer trees,
+// materials, worlds, objects, scenes and global data, tagging each
+// data channel with its provenance; plus dope-sheet filter
+// translation (`get_filters`), selection-sync policy, the
+// arena-ownership wrapper and per-space summary-tree dispatch.
+//
+// DNA/RNA/context access is stand-in data; filtering, tag-stack
+// discipline, visited-ID deduplication and traversal order are the
+// original logic.
 
 use std::collections::{HashMap, HashSet};
 

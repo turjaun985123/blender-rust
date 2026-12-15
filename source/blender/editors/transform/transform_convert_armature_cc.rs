@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_armature.cc`.
-//!
-//! Edit-mode bone vertices and pose-mode bone transform data: temporary
-//! targetless-IK for grab-with-IK, mirror pose bookkeeping, transflag
-//! updates, autokey RNA paths and motion-path update decisions.
+// Rust conversion of `transform_convert_armature.cc`.
+//
+// Edit-mode bone vertices and pose-mode bone transform data: temporary
+// targetless-IK for grab-with-IK, mirror pose bookkeeping, transflag
+// updates, autokey RNA paths and motion-path update decisions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_armature.cc";
 pub const ORIGINAL_LINES: u32 = 1804;

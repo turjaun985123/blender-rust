@@ -1,4 +1,4 @@
-//! Pose brush: IK chain construction (topology / face sets / FK) and deform.
+// Pose brush: IK chain construction (topology / face sets / FK) and deform.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_pose.cc";
 pub const ORIGINAL_LINES: u32 = 2259;
 pub const STATUS: &str = "written-partial: PBVH/grids/BMesh flood fill, symmetry areas, automasking, cloth-sim target";

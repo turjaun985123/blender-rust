@@ -1,8 +1,8 @@
-//! `AnimTransformable`: unified loc/rot/scale access for objects and
-//! pose bones, with rotation-mode conversion (euler orders,
-//! quaternion, axis-angle), blending (lerp/slerp), mirroring and
-//! per-axis mutability. RNA pointer binding is replaced by owned
-//! value arrays; RNA paths are still constructed as strings.
+// `AnimTransformable`: unified loc/rot/scale access for objects and
+// pose bones, with rotation-mode conversion (euler orders,
+// quaternion, axis-angle), blending (lerp/slerp), mirroring and
+// per-axis mutability. RNA pointer binding is replaced by owned
+// value arrays; RNA paths are still constructed as strings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/transformable.cc";
 pub const ORIGINAL_LINES: u32 = 679;

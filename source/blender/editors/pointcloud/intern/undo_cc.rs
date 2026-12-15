@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/pointcloud/intern/undo.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/pointcloud/intern/undo.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/intern/undo.cc";
 pub const ORIGINAL_LINES: u32 = 179;
 pub const STATUS: &str = "written";

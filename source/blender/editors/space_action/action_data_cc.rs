@@ -1,5 +1,5 @@
-//! Action data operators: new/push-down/stash/stash-and-create/unlink over
-//! an AnimData + NLA-strip stand-in.
+// Action data operators: new/push-down/stash/stash-and-create/unlink over
+// an AnimData + NLA-strip stand-in.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_data.cc";
 pub const ORIGINAL_LINES: u32 = 652;
 pub const STATUS: &str = "written-partial: DNA bAction/AnimData/NLA storage, slotted-action assignment, RNA properties, notifiers";

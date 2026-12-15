@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_vert_cdata.cc`.
-//! Write-only; local stand-ins replace BMesh/island machinery.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_vert_cdata.cc`.
+// Write-only; local stand-ins replace BMesh/island machinery.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_mesh_vert_cdata.cc";
 pub const ORIGINAL_LINES: u32 = 234;

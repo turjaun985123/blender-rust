@@ -1,5 +1,5 @@
-//! Internal declarations shared inside the preferences space:
-//! panel/operator registration hooks and the runtime search state.
+// Internal declarations shared inside the preferences space:
+// panel/operator registration hooks and the runtime search state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/userpref_intern.hh";
 pub const ORIGINAL_LINES: u32 = 58;

@@ -1,6 +1,6 @@
-//! Node drawing support: button-callback assignment per legacy node type,
-//! standard socket colours and widget choice, resize hit-testing, link
-//! bezier geometry, link draw configuration and GPU batch bookkeeping.
+// Node drawing support: button-callback assignment per legacy node type,
+// standard socket colours and widget choice, resize hit-testing, link
+// bezier geometry, link draw configuration and GPU batch bookkeeping.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/drawnode.cc";
 pub const ORIGINAL_LINES: u32 = 2623;

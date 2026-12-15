@@ -1,4 +1,4 @@
-//! Geodesic distances over the mesh surface (Dijkstra-like propagation).
+// Geodesic distances over the mesh surface (Dijkstra-like propagation).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_geodesic.cc";
 pub const ORIGINAL_LINES: u32 = 193;
 pub const STATUS: &str = "written-partial: upstream triangle-unfolding distance update approximated by edge-length Dijkstra over stand-in topology";

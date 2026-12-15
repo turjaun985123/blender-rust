@@ -1,9 +1,9 @@
-//! Scene compositor effects: stack editing, node-group assignment, asset effects.
-//!
-//! Original: `source/blender/editors/scene/scene_compositor.cc` (825 lines, upstream commit 7d892b4e).
-//! Self-contained Rust re-implementation over stand-in types; no upstream
-//! code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
-//! by the plain data types below so the logic is testable in isolation.
+// Scene compositor effects: stack editing, node-group assignment, asset effects.
+//
+// Original: `source/blender/editors/scene/scene_compositor.cc` (825 lines, upstream commit 7d892b4e).
+// Self-contained Rust re-implementation over stand-in types; no upstream
+// code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
+// by the plain data types below so the logic is testable in isolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/scene/scene_compositor.cc";
 pub const ORIGINAL_LINES: u32 = 825;

@@ -1,5 +1,5 @@
-//! Text (font) edit-mode operators: cursor, selection, insertion,
-//! deletion, style/case, clipboard, text boxes and font data actions.
+// Text (font) edit-mode operators: cursor, selection, insertion,
+// deletion, style/case, clipboard, text boxes and font data actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editfont.cc";
 pub const ORIGINAL_LINES: u32 = 2695;
 pub const STATUS: &str = "written-partial: clipboard/file/IME/UI popup and depsgraph recorded as actions; accent table covers common Latin-1";

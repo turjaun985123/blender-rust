@@ -1,9 +1,9 @@
-//! Widget drawing model: theme-color state resolution (select/hover/
-//! disabled/animation-blend/red-alert), roundbox geometry and shape
-//! presets, text clipping, HSV circle/cube mapping, slider/scroll/
-//! progress/swatch geometry, and the ButtonType -> WidgetStyle dispatch
-//! table over stand-ins. GPU batches, icon/font rendering are recorded
-//! as draw actions; geometry and color logic are computed for real.
+// Widget drawing model: theme-color state resolution (select/hover/
+// disabled/animation-blend/red-alert), roundbox geometry and shape
+// presets, text clipping, HSV circle/cube mapping, slider/scroll/
+// progress/swatch geometry, and the ButtonType -> WidgetStyle dispatch
+// table over stand-ins. GPU batches, icon/font rendering are recorded
+// as draw actions; geometry and color logic are computed for real.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_widgets.cc";
 pub const ORIGINAL_LINES: u32 = 6692;
 pub const STATUS: &str = "written-partial: GPU batch/shader drawing, BLF text rendering, icon atlas, theme lookup, curve/histogram/waveform/vectorscope/image widgets";

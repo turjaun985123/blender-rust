@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/render/render_internal.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/render/render_internal.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/render/render_internal.cc";
 pub const ORIGINAL_LINES: u32 = 1167;
 pub const STATUS: &str = "written-partial: threaded render job, image/sequencer/viewport integration over stand-ins";

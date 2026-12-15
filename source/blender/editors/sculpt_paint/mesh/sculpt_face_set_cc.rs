@@ -1,4 +1,4 @@
-//! Face set create/init/visibility/edit/gesture operators.
+// Face set create/init/visibility/edit/gesture operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_face_set.cc";
 pub const ORIGINAL_LINES: u32 = 2182;
 pub const STATUS: &str = "written-partial: PBVH node tasks, SubdivCCG/BMesh storage, fairing solver, geometry deletion, cursor raycast and undo replaced by stand-in face arrays and plans";

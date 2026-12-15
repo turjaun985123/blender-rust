@@ -1,5 +1,5 @@
-//! Rust equivalent of the event-system declarations: handler kinds,
-//! per-window event queues, tablet pressure, drag-and-drop boxes.
+// Rust equivalent of the event-system declarations: handler kinds,
+// per-window event queues, tablet pressure, drag-and-drop boxes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_event_system.hh";
 pub const ORIGINAL_LINES: u32 = 222;

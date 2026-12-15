@@ -1,14 +1,14 @@
-//! UI layout engine: the `Layout` tree (rows, columns, flows, grid
-//! flow, boxes, splits, overlap, radial/pie, panels), item creation
-//! for properties/operators/menus/labels, and the estimate/resolve
-//! passes that assign every button its rectangle.
-//!
-//! Buttons are stand-ins recording what would be created in a block;
-//! RNA property access, operator lookup and menu/panel type drawing
-//! are recorded as actions. The sizing arithmetic — `item_fit`,
-//! text/icon width estimation, row/column/flow/grid/split/radial
-//! resolution, property-split and decorator insertion, enum
-//! expansion, search filtering and introspection — follows upstream.
+// UI layout engine: the `Layout` tree (rows, columns, flows, grid
+// flow, boxes, splits, overlap, radial/pie, panels), item creation
+// for properties/operators/menus/labels, and the estimate/resolve
+// passes that assign every button its rectangle.
+//
+// Buttons are stand-ins recording what would be created in a block;
+// RNA property access, operator lookup and menu/panel type drawing
+// are recorded as actions. The sizing arithmetic — `item_fit`,
+// text/icon width estimation, row/column/flow/grid/split/radial
+// resolution, property-split and decorator insertion, enum
+// expansion, search filtering and introspection — follows upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_layout.cc";
 pub const ORIGINAL_LINES: u32 = 6696;

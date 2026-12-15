@@ -1,4 +1,4 @@
-//! Spreadsheet column type mapping, lifecycle and blend serialization.
+// Spreadsheet column type mapping, lifecycle and blend serialization.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_column.cc";
 pub const ORIGINAL_LINES: u32 = 171;
 pub const STATUS: &str = "written-partial: blend file IO represented as in-memory records, not the DNA blend writer/reader";

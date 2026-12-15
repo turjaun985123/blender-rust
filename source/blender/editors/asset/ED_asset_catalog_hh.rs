@@ -1,8 +1,8 @@
-//! Editor-level catalog API declarations over catalog-tree stand-ins.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_catalog.hh` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Editor-level catalog API declarations over catalog-tree stand-ins.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_catalog.hh` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/ED_asset_catalog.hh";

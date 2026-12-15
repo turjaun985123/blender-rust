@@ -1,13 +1,13 @@
-//! Button/menu/pie event handling: the active-button state machine,
-//! apply/revert dispatch per button type, text and number editing,
-//! multi-button drag, drag-toggle, select-context (alt) editing,
-//! clipboard copy/paste, menu scrolling/keyboard navigation, pie
-//! segment math, tooltips and the after-function queue.
-//!
-//! This is the largest interface file upstream; RNA/depsgraph/WM
-//! execution is recorded as [`Action`]s over stand-in buttons, while
-//! state transitions, value/text transformations, snap/drag math,
-//! gesture detection and menu geometry are computed for real.
+// Button/menu/pie event handling: the active-button state machine,
+// apply/revert dispatch per button type, text and number editing,
+// multi-button drag, drag-toggle, select-context (alt) editing,
+// clipboard copy/paste, menu scrolling/keyboard navigation, pie
+// segment math, tooltips and the after-function queue.
+//
+// This is the largest interface file upstream; RNA/depsgraph/WM
+// execution is recorded as [`Action`]s over stand-in buttons, while
+// state transitions, value/text transformations, snap/drag math,
+// gesture detection and menu geometry are computed for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_handlers.cc";
 pub const ORIGINAL_LINES: u32 = 14044;

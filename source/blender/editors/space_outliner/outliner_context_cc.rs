@@ -1,6 +1,6 @@
-//! Rust conversion of Blender `outliner_context.cc`: Outliner main-region
-//! context members (`id`, `selected_ids`). DNA flag/type values verified
-//! against `DNA_outliner_types.h`.
+// Rust conversion of Blender `outliner_context.cc`: Outliner main-region
+// context members (`id`, `selected_ids`). DNA flag/type values verified
+// against `DNA_outliner_types.h`.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_context.cc";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";

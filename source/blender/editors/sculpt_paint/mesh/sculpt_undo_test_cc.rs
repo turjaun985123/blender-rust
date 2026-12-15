@@ -1,4 +1,4 @@
-//! Sculpt undo compression round-trip test (upstream gtest fixture).
+// Sculpt undo compression round-trip test (upstream gtest fixture).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_undo_test.cc";
 pub const ORIGINAL_LINES: u32 = 57;
 pub const STATUS: &str = "written-partial: cuboid mesh fixture replaced by generated grid data, ZSTD frame replaced by filter+RLE stand-in";

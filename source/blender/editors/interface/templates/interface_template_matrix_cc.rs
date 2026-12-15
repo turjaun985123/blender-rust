@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_matrix.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_matrix.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_matrix.cc";
 pub const ORIGINAL_LINES: u32 = 229;
 pub const STATUS: &str = "written";
 
-//! 4x4 matrix template: decomposition display mirroring Object Transform UI.
+// 4x4 matrix template: decomposition display mirroring Object Transform UI.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RotationMode { Quat, AxisAngle, EulerXyz, EulerXzy, EulerYxz, EulerYzx, EulerZxy, EulerZyx }
 pub const ROTATION_MODES: &[(RotationMode, &str, &str)] = &[

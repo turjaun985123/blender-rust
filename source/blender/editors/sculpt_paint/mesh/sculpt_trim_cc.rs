@@ -1,4 +1,4 @@
-//! Trim gestures: extrude the gesture shape and boolean it with the mesh.
+// Trim gestures: extrude the gesture shape and boolean it with the mesh.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_trim.cc";
 pub const ORIGINAL_LINES: u32 = 1013;
 pub const STATUS: &str = "written-partial: boolean solver, view projection, gesture framework, face-set assignment";

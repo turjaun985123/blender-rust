@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_target_props.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_target_props.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_target_props.cc";
 pub const ORIGINAL_LINES: u32 = 342;
 pub const STATUS: &str = "written-partial: RNA property access, msg-bus subscription, animation autokeyframing";
 
-//! Gizmo target properties: RNA-bound or custom-function float/array values.
+// Gizmo target properties: RNA-bound or custom-function float/array values.
 #[derive(Clone, Debug, PartialEq)]
 pub struct WmGizmoPropertyType { pub idname: String, pub data_type: i32, pub array_length: i32, pub index_in_type: usize }
 #[derive(Clone, Debug, Default, PartialEq)]

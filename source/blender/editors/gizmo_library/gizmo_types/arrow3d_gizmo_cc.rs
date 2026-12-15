@@ -1,8 +1,8 @@
-//! Arrow 3D gizmo: draggable arrow along local +Z bound to a float
-//! `offset` target property. Mirrors `arrow3d_gizmo.cc`: per-style
-//! geometry generation, 2D-view pick test, ray/plane modal dragging with
-//! precision/snap tweaks, property sync, exit/cancel handling, RNA table.
-//! GPU submission and view ray casting are recorded as actions/inputs.
+// Arrow 3D gizmo: draggable arrow along local +Z bound to a float
+// `offset` target property. Mirrors `arrow3d_gizmo.cc`: per-style
+// geometry generation, 2D-view pick test, ray/plane modal dragging with
+// precision/snap tweaks, property sync, exit/cancel handling, RNA table.
+// GPU submission and view ray casting are recorded as actions/inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/arrow3d_gizmo.cc";

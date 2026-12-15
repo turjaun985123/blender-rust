@@ -1,7 +1,7 @@
-//! Drop-target dispatch: accept check, drop location, applying
-//! the drop, including the before/after flip for inverted
-//! tree-view sorting. Views/drags are stand-ins; the target is a
-//! trait mirroring `DropTargetInterface`.
+// Drop-target dispatch: accept check, drop location, applying
+// the drop, including the before/after flip for inverted
+// tree-view sorting. Views/drags are stand-ins; the target is a
+// trait mirroring `DropTargetInterface`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_drop.cc";
 pub const ORIGINAL_LINES: u32 = 102;

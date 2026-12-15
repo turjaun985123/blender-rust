@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/object/object_transform.cc`:
-//! clear/apply/origin/axis-target operator definitions and transform
-//! mathematics over stand-in object types.
+// Rust mirror of `source/blender/editors/object/object_transform.cc`:
+// clear/apply/origin/axis-target operator definitions and transform
+// mathematics over stand-in object types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_transform.cc";
 pub const ORIGINAL_LINES: u32 = 2469;

@@ -1,4 +1,4 @@
-//! Vertex island cache declarations (header).
+// Vertex island cache declarations (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_islands.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";

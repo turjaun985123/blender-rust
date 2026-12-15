@@ -1,6 +1,6 @@
-//! Set Attribute operator over selected BMesh elements.
-//! Original: `source/blender/editors/mesh/editmesh_attribute.cc` (288 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Set Attribute operator over selected BMesh elements.
+// Original: `source/blender/editors/mesh/editmesh_attribute.cc` (288 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_attribute.cc";
 pub const ORIGINAL_LINES: u32 = 288;
 pub const STATUS: &str = "written-partial: BMesh custom-data layers, attribute RNA property registration and invoke popup";

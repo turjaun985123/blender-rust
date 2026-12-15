@@ -1,10 +1,10 @@
-//! Rust equivalent of upstream `wm_gesture_ops.cc`: default modal
-//! operator callbacks for box/circle/lasso/lines/polyline/straight-line
-//! gestures over stand-in gesture/operator/event records. The wrapped
-//! operator's exec, modal-handler registration, cursor modal set/restore,
-//! edge-pan view updates and area redraws are recorded actions; all
-//! modal state transitions, geometry updates and property writes are
-//! real logic.
+// Rust equivalent of upstream `wm_gesture_ops.cc`: default modal
+// operator callbacks for box/circle/lasso/lines/polyline/straight-line
+// gestures over stand-in gesture/operator/event records. The wrapped
+// operator's exec, modal-handler registration, cursor modal set/restore,
+// edge-pan view updates and area redraws are recorded actions; all
+// modal state transitions, geometry updates and property writes are
+// real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_gesture_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1287;

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/keyframes_draw.cc`.
-//! Keyframe shape/colour decisions, key-column block geometry and
-//! channel draw-list construction as draw commands. GPU shader
-//! submission and theme lookup are recorded / caller-supplied.
+// Rust port of `source/blender/editors/animation/keyframes_draw.cc`.
+// Keyframe shape/colour decisions, key-column block geometry and
+// channel draw-list construction as draw commands. GPU shader
+// submission and theme lookup are recorded / caller-supplied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyframes_draw.cc";
 pub const ORIGINAL_LINES: u32 = 928;

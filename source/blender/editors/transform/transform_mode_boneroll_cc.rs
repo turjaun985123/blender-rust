@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_mode_boneroll.cc`: adjust edit-bone
-//! roll by an angle (angle mouse / numeric input, angle increment snapping).
-//! Stored roll is `ival - final`, as upstream.
+// Rust equivalent of Blender `transform_mode_boneroll.cc`: adjust edit-bone
+// roll by an angle (angle mouse / numeric input, angle increment snapping).
+// Stored roll is `ival - final`, as upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_boneroll.cc";
 pub const ORIGINAL_LINES: u32 = 108;

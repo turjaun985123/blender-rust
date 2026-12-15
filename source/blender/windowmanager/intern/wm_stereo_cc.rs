@@ -1,5 +1,5 @@
-//! Stereo-3D display modes and the set-stereo operator (stand-in port).
-//! Quad drawing, RNA properties and window recreation are modelled plans.
+// Stereo-3D display modes and the set-stereo operator (stand-in port).
+// Quad drawing, RNA properties and window recreation are modelled plans.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_stereo.cc";
 pub const ORIGINAL_LINES: u32 = 408;
 pub const STATUS: &str = "written-partial: GPU quad drawing, RNA property access and window recreation modelled as plans";

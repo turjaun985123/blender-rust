@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `wm_panel_type.cc`: panel-type registry.
-//! Unlike menus, this registry does not own the panel types (popups/popovers
-//! only); removal/clear drop the registration, not the record's payload.
+// Rust equivalent of upstream `wm_panel_type.cc`: panel-type registry.
+// Unlike menus, this registry does not own the panel types (popups/popovers
+// only); removal/clear drop the registration, not the record's payload.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_panel_type.cc";
 pub const ORIGINAL_LINES: u32 = 94;

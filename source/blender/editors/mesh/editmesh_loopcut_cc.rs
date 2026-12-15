@@ -1,8 +1,8 @@
-//! Loop Cut operator (`MESH_OT_loopcut`), mirroring `editmesh_loopcut.cc`:
-//! hover picks an edge ring (preselect preview), wheel/pan/keys set the
-//! number of cuts and Alt-wheel the smoothness, confirm subdivides the
-//! ring then hands off to edge slide. Exec path (redo) uses stored
-//! object/edge indices.
+// Loop Cut operator (`MESH_OT_loopcut`), mirroring `editmesh_loopcut.cc`:
+// hover picks an edge ring (preselect preview), wheel/pan/keys set the
+// number of cuts and Alt-wheel the smoothness, confirm subdivides the
+// ring then hands off to edge slide. Exec path (redo) uses stored
+// object/edge indices.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_loopcut.cc";
 pub const ORIGINAL_LINES: u32 = 791;

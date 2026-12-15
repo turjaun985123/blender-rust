@@ -1,10 +1,10 @@
-//! Grease Pencil stroke carver: a lasso gesture whose smoothed path
-//! becomes a cyclic clipping curve; a Difference curve-boolean cuts
-//! every editable drawing (active layer only, or all editable
-//! layers, per brush settings). Gesture/brush/depsgraph execution is
-//! recorded as actions; lasso smoothing, clipping-curve assembly,
-//! poly-conversion selection, boolean parameters and layer routing
-//! are real over stand-ins.
+// Grease Pencil stroke carver: a lasso gesture whose smoothed path
+// becomes a cyclic clipping curve; a Difference curve-boolean cuts
+// every editable drawing (active layer only, or all editable
+// layers, per brush settings). Gesture/brush/depsgraph execution is
+// recorded as actions; lasso smoothing, clipping-curve assembly,
+// poly-conversion selection, boolean parameters and layer routing
+// are real over stand-ins.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/grease_pencil/intern/grease_pencil_carver.cc";

@@ -1,5 +1,5 @@
-//! Mesh paint cursor: radius projection, overlays, symmetry/tiling previews.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Mesh paint cursor: radius projection, overlays, symmetry/tiling previews.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_cursor.cc";
 pub const ORIGINAL_LINES: u32 = 863;
 pub const STATUS: &str = "written-partial: GPU immediate-mode drawing emitted as draw-command stand-ins; view projection/raycast as inputs";

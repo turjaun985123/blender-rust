@@ -1,8 +1,8 @@
-//! Build definition for `bf_editor_space_api`.
-//! Original: `source/blender/editors/space_api/CMakeLists.txt` (50 lines).
-//! STATUS: written — include/source/library lists modelled as data with
-//! lookup helpers; omitted: actual CMake execution.
-#![allow(dead_code)]
+// Build definition for `bf_editor_space_api`.
+// Original: `source/blender/editors/space_api/CMakeLists.txt` (50 lines).
+// STATUS: written — include/source/library lists modelled as data with
+// lookup helpers; omitted: actual CMake execution.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_api/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 50;
 pub const STATUS: &str = "written";

@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist_readjob_asset_library_on_disk.cc`:
-//! on-disk asset-library read job, including the current-file library.
+// Rust equivalent of Blender `filelist_readjob_asset_library_on_disk.cc`:
+// on-disk asset-library read job, including the current-file library.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob_asset_library_on_disk.cc";

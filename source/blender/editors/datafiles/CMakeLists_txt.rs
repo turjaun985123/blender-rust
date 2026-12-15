@@ -1,8 +1,8 @@
-//! Build definition for bf_editor_datafiles: embedded font, SVG
-//! icons/cursors (data_to_c), preview/startup blend files, splash.
-//! Name tables are the maintained lists from the original; the
-//! generation logic (datatoc symbols, configure_file contents,
-//! WITH_BLENDER / WITH_HEADLESS gating) is implemented as functions.
+// Build definition for bf_editor_datafiles: embedded font, SVG
+// icons/cursors (data_to_c), preview/startup blend files, splash.
+// Name tables are the maintained lists from the original; the
+// generation logic (datatoc symbols, configure_file contents,
+// WITH_BLENDER / WITH_HEADLESS gating) is implemented as functions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/datafiles/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 1103;
 pub const STATUS: &str = "written";

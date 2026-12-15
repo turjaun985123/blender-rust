@@ -1,9 +1,9 @@
-//! Rust conversion of `transform_constraints.cc`.
-//!
-//! Axis/plane constraints for transform: projection matrices, numeric-input
-//! remapping, view-aware axis projection, snapping an axis to edges/faces,
-//! applying constraints to vectors/sizes/rotations, constraint setup
-//! (global/local/user/axis-matrix), nearest-axis picking and draw geometry.
+// Rust conversion of `transform_constraints.cc`.
+//
+// Axis/plane constraints for transform: projection matrices, numeric-input
+// remapping, view-aware axis projection, snapping an axis to edges/faces,
+// applying constraints to vectors/sizes/rotations, constraint setup
+// (global/local/user/axis-matrix), nearest-axis picking and draw geometry.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_constraints.cc";
 pub const ORIGINAL_LINES: u32 = 1271;

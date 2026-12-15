@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/physics/rigidbody_constraint.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/rigidbody_constraint.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/rigidbody_constraint.cc";
 pub const ORIGINAL_LINES: u32 = 219;
 pub const STATUS: &str = "written";

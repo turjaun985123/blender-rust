@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/wm_gizmo_wmapi.hh` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/wm_gizmo_wmapi.hh` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/wm_gizmo_wmapi.hh";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written";
 
-//! Window-manager-facing gizmo API declarations, as an action surface over
-//! stand-in map/group/gizmo identities.
+// Window-manager-facing gizmo API declarations, as an action surface over
+// stand-in map/group/gizmo identities.
 pub type GizmoId = u64;
 #[derive(Clone, Debug, PartialEq)]
 pub enum WmApiAction {

@@ -1,5 +1,5 @@
-//! Abstract view base: items, filtering, state, scrolling.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Abstract view base: items, filtering, state, scrolling.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/views/abstract_view.cc";
 pub const ORIGINAL_LINES: u32 = 273;
 pub const STATUS: &str = "written-partial: uiBlock/button construction, drag-and-drop controllers, notifiers";

@@ -1,5 +1,5 @@
-//! Preset gizmo shapes (box/arrow/circle) drawn from any gizmo type.
-//! Matrix orientation math is real; GPU draw is a recorded command.
+// Preset gizmo shapes (box/arrow/circle) drawn from any gizmo type.
+// Matrix orientation math is real; GPU draw is a recorded command.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/gizmo_library_presets.cc";
 pub const ORIGINAL_LINES: u32 = 97;
 pub const STATUS: &str = "written";

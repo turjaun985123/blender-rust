@@ -1,12 +1,12 @@
-//! Interface template: `interface_template_keymap.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_keymap.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_keymap.cc";
 pub const ORIGINAL_LINES: u32 = 110;
 pub const STATUS: &str = "written";
 
-//! Keymap-item operator-properties template.
-//! Recursion into nested OperatorProperties, unset buttons for set props,
-//! and the modified-callback / delayed-update tagging of created buttons.
+// Keymap-item operator-properties template.
+// Recursion into nested OperatorProperties, unset buttons for set props,
+// and the modified-callback / delayed-update tagging of created buttons.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PropKind { Boolean, Int, Float, String, Enum, Pointer, Collection }
 #[derive(Clone, Debug, PartialEq)]

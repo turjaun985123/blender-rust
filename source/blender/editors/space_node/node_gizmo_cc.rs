@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `node_gizmo.cc`: gizmo group type
-//! definitions for backdrop/compositor widgets in the node editor.
-//! Callback slots are modelled by name over a local stand-in type.
+// Rust equivalent of upstream `node_gizmo.cc`: gizmo group type
+// definitions for backdrop/compositor widgets in the node editor.
+// Callback slots are modelled by name over a local stand-in type.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 241;

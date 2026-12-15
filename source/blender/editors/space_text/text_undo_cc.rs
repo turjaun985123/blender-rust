@@ -1,6 +1,6 @@
-//! Text undo steps: snapshots of the whole buffer plus cursor and
-//! selection, stored in a shared deduplicating chunk store. A step
-//! holds an optional initial state and the state after the edit.
+// Text undo steps: snapshots of the whole buffer plus cursor and
+// selection, stored in a shared deduplicating chunk store. A step
+// holds an optional initial state and the state after the edit.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_undo.cc";
 pub const ORIGINAL_LINES: u32 = 265;

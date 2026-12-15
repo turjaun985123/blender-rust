@@ -1,6 +1,6 @@
-//! Mask nearest-point, bounds, pivot and 2D-view query logic.
-//! Original: `source/blender/editors/mask/mask_query.cc` (884 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Mask nearest-point, bounds, pivot and 2D-view query logic.
+// Original: `source/blender/editors/mask/mask_query.cc` (884 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_query.cc";
 pub const ORIGINAL_LINES: u32 = 884;
 pub const STATUS: &str = "written-partial: evaluated-mask/depsgraph lookup, space-clip/image/sequencer queries, feather UW interpolation and deform/project evaluation";

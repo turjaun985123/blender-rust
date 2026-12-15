@@ -1,9 +1,9 @@
-//! Rust equivalent of Blender UV-editor selection operators.
-//!
-//! Self-contained stand-in model: loops carry UV coordinates and selection,
-//! faces reference loop indices, edges carry seam/sharp flags. Operator
-//! metadata mirrors the upstream registration tables; geometry/selection
-//! algorithms operate on the local types below.
+// Rust equivalent of Blender UV-editor selection operators.
+//
+// Self-contained stand-in model: loops carry UV coordinates and selection,
+// faces reference loop indices, edges carry seam/sharp flags. Operator
+// metadata mirrors the upstream registration tables; geometry/selection
+// algorithms operate on the local types below.
 
 use std::collections::{HashMap, HashSet, VecDeque};
 

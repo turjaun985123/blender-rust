@@ -1,5 +1,5 @@
-//! Curve-profile template: presets, zoom/clip, reverse path,
-//! point selection/edit decisions over a stand-in CurveProfile.
+// Curve-profile template: presets, zoom/clip, reverse path,
+// point selection/edit decisions over a stand-in CurveProfile.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_curve_profile.cc";
 pub const ORIGINAL_LINES: u32 = 543;

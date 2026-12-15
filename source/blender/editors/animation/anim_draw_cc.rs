@@ -1,9 +1,9 @@
-//! Animation editor drawing helpers: current-frame line, frame-range
-//! overlays, NLA time mapping, F-curve normalization and unit mapping.
-//!
-//! Original: `source/blender/editors/animation/anim_draw.cc`.
-//! GPU immediate-mode drawing is recorded as [`DrawPrim`]s; all range,
-//! mapping and scaling decisions are computed here.
+// Animation editor drawing helpers: current-frame line, frame-range
+// overlays, NLA time mapping, F-curve normalization and unit mapping.
+//
+// Original: `source/blender/editors/animation/anim_draw.cc`.
+// GPU immediate-mode drawing is recorded as [`DrawPrim`]s; all range,
+// mapping and scaling decisions are computed here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_draw.cc";
 pub const ORIGINAL_LINES: u32 = 890;

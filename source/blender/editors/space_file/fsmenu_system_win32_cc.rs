@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `fsmenu_system_win32.cc`: Windows system
-//! places from known folders, drive letters and Quick Access.
+// Rust equivalent of Blender `fsmenu_system_win32.cc`: Windows system
+// places from known folders, drive letters and Quick Access.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/fsmenu_system_win32.cc";
 pub const ORIGINAL_LINES: u32 = 336;

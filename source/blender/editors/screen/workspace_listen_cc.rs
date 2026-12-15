@@ -1,5 +1,5 @@
-//! Workspace listener: validates the stored viewer path on notifiers.
-//! Original logic re-expressed over stand-ins; no upstream code copied.
+// Workspace listener: validates the stored viewer path on notifiers.
+// Original logic re-expressed over stand-ins; no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/workspace_listen.cc";
 pub const ORIGINAL_LINES: u32 = 55;
 pub const STATUS: &str = "written-partial: live bContext/Geometry Nodes viewer update and WM notifier dispatch omitted";

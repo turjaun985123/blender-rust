@@ -1,9 +1,9 @@
-//! Weight paint: blend with flip modes + 0.0001 zero threshold, monotonic
-//! clamp, lock-relative undo, auto-normalize (plain/locked/try-active),
-//! multipaint proportional change, single/multi vertex painting, blur/
-//! smear/draw/average brushes, mode toggle + stroke operator. Stand-ins:
-//! deform verts -> (group, weight) lists; PBVH -> vert slices; session ->
-//! settings. Constants verified: lock epsilon 1e-6, threshold 0.0001.
+// Weight paint: blend with flip modes + 0.0001 zero threshold, monotonic
+// clamp, lock-relative undo, auto-normalize (plain/locked/try-active),
+// multipaint proportional change, single/multi vertex painting, blur/
+// smear/draw/average brushes, mode toggle + stroke operator. Stand-ins:
+// deform verts -> (group, weight) lists; PBVH -> vert slices; session ->
+// settings. Constants verified: lock epsilon 1e-6, threshold 0.0001.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_weight.cc";
 pub const ORIGINAL_LINES: u32 = 1964;
 pub const STATUS: &str = "written-partial: PBVH/session/armature stand-ins, blend/normalize/multipaint/brush logic faithful";

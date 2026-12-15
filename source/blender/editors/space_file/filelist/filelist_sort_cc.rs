@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist_sort.cc`: ordering of file-list
-//! entries by name/date/size/extension/asset-catalog, directories first.
+// Rust equivalent of Blender `filelist_sort.cc`: ordering of file-list
+// entries by name/date/size/extension/asset-catalog, directories first.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_sort.cc";

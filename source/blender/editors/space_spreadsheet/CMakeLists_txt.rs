@@ -1,4 +1,4 @@
-//! Rust mirror of the spreadsheet editor build description.
+// Rust mirror of the spreadsheet editor build description.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 62;
 pub const STATUS: &str = "written";

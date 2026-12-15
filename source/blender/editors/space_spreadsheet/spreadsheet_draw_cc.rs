@@ -1,8 +1,8 @@
-//! Spreadsheet region drawing: chrome, visible rows, reorder overlay geometry.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Spreadsheet region drawing: chrome, visible rows, reorder overlay geometry.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_draw.cc";
 pub const ORIGINAL_LINES: u32 = 391;

@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_ply_ops.cc";
 pub const ORIGINAL_LINES: u32 = 392;
 pub const STATUS: &str = "written-partial: actual PLY import-export execution, file-select UI drawing and outliner sync";

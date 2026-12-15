@@ -1,9 +1,9 @@
-//! UV editor interface: operator/macro/keymap registration, UV
-//! selection state and sync-select rules (face/edge/UV tests, sticky
-//! modes, flush), foreach/minmax/center over UVs, active image
-//! assignment, nearest UV, islands, aspect, live unwrap, UDIM tests,
-//! and simple-UV creation. Mesh/loop data is a stand-in table;
-//! selection, island and geometry logic is real.
+// UV editor interface: operator/macro/keymap registration, UV
+// selection state and sync-select rules (face/edge/UV tests, sticky
+// modes, flush), foreach/minmax/center over UVs, active image
+// assignment, nearest UV, islands, aspect, live unwrap, UDIM tests,
+// and simple-UV creation. Mesh/loop data is a stand-in table;
+// selection, island and geometry logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_uvedit.hh";
 pub const ORIGINAL_LINES: u32 = 433;

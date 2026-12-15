@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `node_relationships.cc`: link dragging,
-//! autoconnect, viewer linking, cut/mute/detach, frame parenting and
-//! insert-offset operators. Gesture/modal event handling and live
-//! context are modelled over stand-in trees and link geometry.
+// Rust equivalent of upstream `node_relationships.cc`: link dragging,
+// autoconnect, viewer linking, cut/mute/detach, frame parenting and
+// insert-offset operators. Gesture/modal event handling and live
+// context are modelled over stand-in trees and link geometry.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_node/node_relationships.cc";

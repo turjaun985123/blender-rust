@@ -1,6 +1,6 @@
-//! Rust mirror of upstream `source/blender/editors/physics/CMakeLists.txt`.
-//! Build-definition data only: include dirs, sources, libraries and the
-//! conditional fluid/bullet additions, expressed as typed constants.
+// Rust mirror of upstream `source/blender/editors/physics/CMakeLists.txt`.
+// Build-definition data only: include dirs, sources, libraries and the
+// conditional fluid/bullet additions, expressed as typed constants.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 63;

@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/object/object_data_transfer.cc`
-//! (upstream commit 7d892b4e): Transfer Mesh Data / Layout operators.
-//! Layer bookkeeping over stand-ins; BKE mapping/interpolation omitted.
+// Rust conversion of `source/blender/editors/object/object_data_transfer.cc`
+// (upstream commit 7d892b4e): Transfer Mesh Data / Layout operators.
+// Layer bookkeeping over stand-ins; BKE mapping/interpolation omitted.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_data_transfer.cc";
 pub const ORIGINAL_LINES: u32 = 914;

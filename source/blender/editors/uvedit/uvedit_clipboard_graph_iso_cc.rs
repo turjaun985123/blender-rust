@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream
-//! `source/blender/editors/uvedit/uvedit_clipboard_graph_iso.cc`.
-//! Maximum common (induced) subgraph via branch-and-bound over bidomains,
-//! following the same contract: success means the smaller graph embeds.
+// Rust equivalent of upstream
+// `source/blender/editors/uvedit/uvedit_clipboard_graph_iso.cc`.
+// Maximum common (induced) subgraph via branch-and-bound over bidomains,
+// following the same contract: success means the smaller graph embeds.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_clipboard_graph_iso.cc";
 pub const ORIGINAL_LINES: u32 = 448;

@@ -1,8 +1,8 @@
-//! Properties editor operators: filter, pin, context menu, file browse.
-//! Original: `source/blender/editors/space_buttons/buttons_ops.cc` (541 lines).
-//! STATUS: written-partial — operator table + exec/poll/invoke logic over
-//! stand-ins; omitted: live file-selector UI, RNA property writing, menus.
-#![allow(dead_code)]
+// Properties editor operators: filter, pin, context menu, file browse.
+// Original: `source/blender/editors/space_buttons/buttons_ops.cc` (541 lines).
+// STATUS: written-partial — operator table + exec/poll/invoke logic over
+// stand-ins; omitted: live file-selector UI, RNA property writing, menus.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/buttons_ops.cc";
 pub const ORIGINAL_LINES: u32 = 541;
 pub const STATUS: &str = "written-partial";

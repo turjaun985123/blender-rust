@@ -1,6 +1,6 @@
-//! Rust equivalent of the XR action API: action sets, actions,
-//! bindings, controller pose actions, state queries and haptics.
-//! The GHOST/OpenXR registry is modelled as owned collections.
+// Rust equivalent of the XR action API: action sets, actions,
+// bindings, controller pose actions, state queries and haptics.
+// The GHOST/OpenXR registry is modelled as owned collections.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_action.cc";

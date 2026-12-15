@@ -1,18 +1,18 @@
-//! Rip operator (`MESH_OT_rip`): disconnect vertices or edges from
-//! connected geometry, splitting along the side facing the cursor.
-//! Mirrors `editmesh_rip.cc`.
-//!
-//! How rip selection works (upstream design): rip is basically edge
-//! split with side-selection. Rip-able edges are tagged, contiguous
-//! tagged chains are built and their loops given ordered uids, the
-//! split runs, then each chain is walked on both sides measuring
-//! which side faces the mouse; the far side is deselected. This
-//! works poorly with intersecting edge islands (verts with more than
-//! 2 tagged edges) — a known upstream limitation.
-//!
-//! Stand-ins model verts/edges/loops with indices; the actual BMesh
-//! split (`BM_mesh_edgesplit`, vert split-off) is represented by
-//! recording the split plan and its selection outcome.
+// Rip operator (`MESH_OT_rip`): disconnect vertices or edges from
+// connected geometry, splitting along the side facing the cursor.
+// Mirrors `editmesh_rip.cc`.
+//
+// How rip selection works (upstream design): rip is basically edge
+// split with side-selection. Rip-able edges are tagged, contiguous
+// tagged chains are built and their loops given ordered uids, the
+// split runs, then each chain is walked on both sides measuring
+// which side faces the mouse; the far side is deselected. This
+// works poorly with intersecting edge islands (verts with more than
+// 2 tagged edges) — a known upstream limitation.
+//
+// Stand-ins model verts/edges/loops with indices; the actual BMesh
+// split (`BM_mesh_edgesplit`, vert split-off) is represented by
+// recording the split plan and its selection outcome.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_rip.cc";
 pub const ORIGINAL_LINES: u32 = 1187;

@@ -1,7 +1,7 @@
-//! Recent-search aware string search wrapper: remembers chosen strings
-//! so they rank higher, persists them to a file, and (per user prefs)
-//! may disable the recent cache entirely. File IO is recorded as
-//! actions; cache ranking logic is computed for real.
+// Recent-search aware string search wrapper: remembers chosen strings
+// so they rank higher, persists them to a file, and (per user prefs)
+// may disable the recent cache entirely. File IO is recorded as
+// actions; cache ranking logic is computed for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_string_search.hh";
 pub const ORIGINAL_LINES: u32 = 42;

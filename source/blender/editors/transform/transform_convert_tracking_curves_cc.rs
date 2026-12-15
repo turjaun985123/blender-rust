@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_convert_tracking_curves.cc`:
-//! transform tracking markers in the clip curves editor, where the Y value
-//! is marker speed (position delta over frame delta, scaled by clip size).
+// Rust equivalent of Blender `transform_convert_tracking_curves.cc`:
+// transform tracking markers in the clip curves editor, where the Y value
+// is marker speed (position delta over frame delta, scaled by clip size).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_tracking_curves.cc";
 pub const ORIGINAL_LINES: u32 = 310;

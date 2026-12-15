@@ -1,14 +1,14 @@
-//! Object add/delete/duplicate/convert/join operators (28 operators).
-//! Conversion over a stand-in scene/object model: drop-coordinate and
-//! generic add-option resolution (location/rotation alignment/scale,
-//! edit-mode and local-view bits), primitive creation dispatch with
-//! default names, lattice-to-selected, collection/data instancing,
-//! delete, make-instances-real, conversion planning/execution,
-//! duplication, add-named, transform-to-mouse, join and shape-key join
-//! dispatch, plus the full operator/property definition tables, are
-//! reproduced. Real geometry construction (mesh/curve/grease-pencil
-//! primitives, evaluated conversion, join merging) is represented by
-//! object records and caller-visible result data, not actual datablocks.
+// Object add/delete/duplicate/convert/join operators (28 operators).
+// Conversion over a stand-in scene/object model: drop-coordinate and
+// generic add-option resolution (location/rotation alignment/scale,
+// edit-mode and local-view bits), primitive creation dispatch with
+// default names, lattice-to-selected, collection/data instancing,
+// delete, make-instances-real, conversion planning/execution,
+// duplication, add-named, transform-to-mouse, join and shape-key join
+// dispatch, plus the full operator/property definition tables, are
+// reproduced. Real geometry construction (mesh/curve/grease-pencil
+// primitives, evaluated conversion, join merging) is represented by
+// object records and caller-visible result data, not actual datablocks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_add.cc";
 pub const ORIGINAL_LINES: u32 = 5641;

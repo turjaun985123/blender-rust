@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_select.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_select.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_select.cc";
 pub const ORIGINAL_LINES: u32 = 1250;
 pub const STATUS: &str = "written-partial: gesture/modal window handling external; picking geometry and all selection operators ported over stand-ins";

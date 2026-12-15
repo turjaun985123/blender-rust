@@ -1,5 +1,5 @@
-//! Ensure a float .selection attribute, converting bool selection.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Ensure a float .selection attribute, converting bool selection.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_selection.cc";
 pub const ORIGINAL_LINES:u32=44;
 pub const STATUS:&str="written";

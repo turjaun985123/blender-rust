@@ -1,7 +1,7 @@
-//! Rust equivalent of the 3D viewport snap operators: selection to
-//! grid/cursor/active, and cursor to grid/selected/active/origin.
-//! Logic runs over local stand-in objects; depsgraph, edit-mode
-//! transverts, pose bones and notifiers are outside this file.
+// Rust equivalent of the 3D viewport snap operators: selection to
+// grid/cursor/active, and cursor to grid/selected/active/origin.
+// Logic runs over local stand-in objects; depsgraph, edit-mode
+// transverts, pose bones and notifiers are outside this file.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_snap.cc";
 pub const ORIGINAL_LINES: u32 = 1275;

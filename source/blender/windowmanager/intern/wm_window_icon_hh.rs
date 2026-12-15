@@ -1,4 +1,4 @@
-//! Window-icon generator declaration (stand-in port).
+// Window-icon generator declaration (stand-in port).
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_icon.hh";
 pub const ORIGINAL_LINES: u32 = 13;
 pub const STATUS: &str = "written";

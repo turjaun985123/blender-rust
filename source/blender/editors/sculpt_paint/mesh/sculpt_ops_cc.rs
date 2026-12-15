@@ -1,5 +1,5 @@
-//! Sculpt operators: persistent base, BVH rebuild, symmetrize, mode toggle,
-//! mask-by-color / cavity / boundary, operator registry.
+// Sculpt operators: persistent base, BVH rebuild, symmetrize, mode toggle,
+// mask-by-color / cavity / boundary, operator registry.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1465;
 pub const STATUS: &str = "written-partial: PBVH/BMesh/multires storage, automasking cache, depsgraph/notifier/undo plumbing";

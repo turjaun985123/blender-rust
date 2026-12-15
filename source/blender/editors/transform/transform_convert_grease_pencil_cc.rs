@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_grease_pencil.cc`.
-//!
-//! Creates transform data for editable grease-pencil drawings across layers,
-//! with multi-frame falloff, autokey duplicate-frame handling, bezier handle
-//! inclusion, and cancel-time removal of duplicated keyframes.
+// Rust conversion of `transform_convert_grease_pencil.cc`.
+//
+// Creates transform data for editable grease-pencil drawings across layers,
+// with multi-frame falloff, autokey duplicate-frame handling, bezier handle
+// inclusion, and cancel-time removal of duplicated keyframes.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_grease_pencil.cc";

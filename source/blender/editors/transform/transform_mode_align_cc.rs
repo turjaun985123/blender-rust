@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_mode_align.cc`: align selected
-//! elements' rotation to the transform space matrix, over stand-in types
-//! with real matrix math.
+// Rust equivalent of Blender `transform_mode_align.cc`: align selected
+// elements' rotation to the transform space matrix, over stand-in types
+// with real matrix math.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_align.cc";
 pub const ORIGINAL_LINES: u32 = 90;

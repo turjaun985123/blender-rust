@@ -1,5 +1,5 @@
-//! Sculpt mask operations: mix/clamp/invert, gather/scatter for mesh, grids
-//! and BMesh, flood-fill and gesture mask operators, over stand-ins.
+// Sculpt mask operations: mix/clamp/invert, gather/scatter for mesh, grids
+// and BMesh, flood-fill and gesture mask operators, over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_mask.cc";
 pub const ORIGINAL_LINES: u32 = 1090;

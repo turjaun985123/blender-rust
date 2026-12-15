@@ -1,8 +1,8 @@
-//! Mark/clear/copy/pre-save/preview implementation over ID stand-ins.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_mark_clear.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Mark/clear/copy/pre-save/preview implementation over ID stand-ins.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_mark_clear.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_mark_clear.cc";

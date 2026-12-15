@@ -1,5 +1,5 @@
-//! Grease-pencil layer search items: dummy create/clear entries and
-//! fuzzy-ordered layer names.
+// Grease-pencil layer search items: dummy create/clear entries and
+// fuzzy-ordered layer names.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_grease_pencil_layer_search.cc";
 pub const ORIGINAL_LINES: u32 = 75;

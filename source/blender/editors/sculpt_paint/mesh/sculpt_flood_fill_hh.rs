@@ -1,4 +1,4 @@
-//! Flood-fill traversal data declarations (header).
+// Flood-fill traversal data declarations (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_flood_fill.hh";
 pub const ORIGINAL_LINES: u32 = 89;
 pub const STATUS: &str = "written";

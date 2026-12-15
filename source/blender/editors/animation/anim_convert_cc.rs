@@ -1,10 +1,10 @@
-//! Converting animated rotation between quaternion, Euler and
-//! axis-angle representations.
-//!
-//! Original: `source/blender/editors/animation/anim_convert.cc`.
-//! F-curves are stand-ins with linear evaluation (upstream evaluates the
-//! full Bezier curve); depsgraph tagging / notifiers from
-//! `convert_to_rotation_mode` are recorded as [`ConvertAction`]s.
+// Converting animated rotation between quaternion, Euler and
+// axis-angle representations.
+//
+// Original: `source/blender/editors/animation/anim_convert.cc`.
+// F-curves are stand-ins with linear evaluation (upstream evaluates the
+// full Bezier curve); depsgraph tagging / notifiers from
+// `convert_to_rotation_mode` are recorded as [`ConvertAction`]s.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_convert.cc";
 pub const ORIGINAL_LINES: u32 = 532;

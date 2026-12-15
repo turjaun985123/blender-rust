@@ -1,8 +1,8 @@
-//! Time-scrub UI strip shared by animation editors: current-frame
-//! playhead drawing, scrub bar geometry, scroller-mask clamping,
-//! event-in-region polling, channel-search placement, region rect,
-//! and frame/second label formatting. Drawing is recorded as
-//! actions; geometry and formatting are real.
+// Time-scrub UI strip shared by animation editors: current-frame
+// playhead drawing, scrub bar geometry, scroller-mask clamping,
+// event-in-region polling, channel-search placement, region rect,
+// and frame/second label formatting. Drawing is recorded as
+// actions; geometry and formatting are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_time_scrub_ui.hh";
 pub const ORIGINAL_LINES: u32 = 63;

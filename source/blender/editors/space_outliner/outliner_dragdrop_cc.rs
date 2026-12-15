@@ -1,8 +1,8 @@
-//! Rust conversion of Blender `outliner_dragdrop.cc`: Outliner drag & drop —
-//! parent set/clear, scene/material drops, data-stack (modifier/constraint)
-//! reorder/copy/link, collection move, and the item drag operator.
-//! Tree/object graph modelled over stand-ins; WM drag events and undo
-//! omitted.
+// Rust conversion of Blender `outliner_dragdrop.cc`: Outliner drag & drop —
+// parent set/clear, scene/material drops, data-stack (modifier/constraint)
+// reorder/copy/link, collection move, and the item drag operator.
+// Tree/object graph modelled over stand-ins; WM drag events and undo
+// omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_dragdrop.cc";
 pub const ORIGINAL_LINES: u32 = 1941;
 pub const STATUS: &str = "written-partial: WM drag/drop event handling, transform-keeping parent math and undo omitted; operator/dropbox tables, drop polls and graph mutations modelled";

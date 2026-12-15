@@ -1,5 +1,5 @@
-//! Color-management templates: colorspace selector and view-settings
-//! layout decisions (curves / white-balance conditional sections).
+// Color-management templates: colorspace selector and view-settings
+// layout decisions (curves / white-balance conditional sections).
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_color_management.cc";
 pub const ORIGINAL_LINES: u32 = 94;

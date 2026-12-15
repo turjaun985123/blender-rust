@@ -1,5 +1,5 @@
-//! Rust equivalent of the XR runtime lifecycle: lazy context
-//! creation, error handling, event pumping and runtime teardown.
+// Rust equivalent of the XR runtime lifecycle: lazy context
+// creation, error handling, event pumping and runtime teardown.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/xr/intern/wm_xr.cc";
 pub const ORIGINAL_LINES: u32 = 228;

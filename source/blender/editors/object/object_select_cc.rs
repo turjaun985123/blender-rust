@@ -1,8 +1,8 @@
-//! Object selection: base select/activate API and select operators.
-//! Mirrors `object_select.cc`: `base_select` modes, deselect-all with
-//! toggle/invert and viewport type exclusion, jump-to-object priority,
-//! and the by-type / linked / grouped / all / same-collection / mirror /
-//! more / less / random operators over a stand-in view layer.
+// Object selection: base select/activate API and select operators.
+// Mirrors `object_select.cc`: `base_select` modes, deselect-all with
+// toggle/invert and viewport type exclusion, jump-to-object priority,
+// and the by-type / linked / grouped / all / same-collection / mirror /
+// more / less / random operators over a stand-in view layer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_select.cc";
 pub const ORIGINAL_LINES: u32 = 1476;

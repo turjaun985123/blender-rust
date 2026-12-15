@@ -1,5 +1,5 @@
-//! PAINT_OT_image_paint operator: 2D image stroke, 3D projection stroke and
-//! experimental stroke dispatch, gradient line, preconditions, over stand-ins.
+// PAINT_OT_image_paint operator: 2D image stroke, 3D projection stroke and
+// experimental stroke dispatch, gradient line, preconditions, over stand-ins.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/sculpt_paint/mesh/paint_image_ops_paint.cc";

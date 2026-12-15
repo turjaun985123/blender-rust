@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_console/console_ops.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_console/console_ops.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_console/console_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1557;
 pub const STATUS: &str = "written-partial: clipboard/IME/autocomplete callbacks external; all 16 operator logics and history/scrollback management ported";

@@ -1,6 +1,6 @@
-//! Shared declarations between interface_region_*.cc files:
-//! forward-declared stand-in types and the popup-menu hash plus
-//! temporary-region function signatures.
+// Shared declarations between interface_region_*.cc files:
+// forward-declared stand-in types and the popup-menu hash plus
+// temporary-region function signatures.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_regions_intern.hh";
 pub const ORIGINAL_LINES: u32 = 33;

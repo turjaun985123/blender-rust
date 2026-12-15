@@ -1,6 +1,6 @@
-//! Paint-face/paint-vertex selection: hide/reveal, linked, loop, more/less, minmax.
-//! Original: `source/blender/editors/mesh/editface.cc` (1316 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Paint-face/paint-vertex selection: hide/reveal, linked, loop, more/less, minmax.
+// Original: `source/blender/editors/mesh/editface.cc` (1316 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editface.cc";
 pub const ORIGINAL_LINES: u32 = 1316;
 pub const STATUS: &str = "written-partial: depsgraph/tagging, mouse picking/raycast, UV and sculpt face-set flushing, RNA registration";

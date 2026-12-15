@@ -1,9 +1,9 @@
-//! Randomize-vertices operator (`TRANSFORM_OT_vertex_random`).
-//! Mirrors `object_random.cc`: displace edit-mode transverts by a seeded
-//! random unit vector scaled by `offset * t`, `t` blending random vs
-//! constant magnitude via `uniform`, optionally slerping toward normals.
-//! Extra objects in multi-object edit mode are seeded by name hash so the
-//! result does not depend on object order.
+// Randomize-vertices operator (`TRANSFORM_OT_vertex_random`).
+// Mirrors `object_random.cc`: displace edit-mode transverts by a seeded
+// random unit vector scaled by `offset * t`, `t` blending random vs
+// constant magnitude via `uniform`, optionally slerping toward normals.
+// Extra objects in multi-object edit mode are seeded by name hash so the
+// result does not depend on object order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_random.cc";
 pub const ORIGINAL_LINES: u32 = 180;

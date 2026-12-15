@@ -1,10 +1,10 @@
-//! Abstract view framework: the item/view base behaviour shared by
-//! tree and grid views — activation, selection (incl. multiselect),
-//! filtering/search highlight, renaming, hover/interaction flags,
-//! drag controllers, drop targets, persistent state, navigation and
-//! scrolling contracts, and reconstruction from the previous view.
-//! Items are stand-in records; state logic is real, drawing and
-//! operator execution are recorded as actions.
+// Abstract view framework: the item/view base behaviour shared by
+// tree and grid views — activation, selection (incl. multiselect),
+// filtering/search highlight, renaming, hover/interaction flags,
+// drag controllers, drop targets, persistent state, navigation and
+// scrolling contracts, and reconstruction from the previous view.
+// Items are stand-in records; state logic is real, drawing and
+// operator execution are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_abstract_view.hh";
 pub const ORIGINAL_LINES: u32 = 495;

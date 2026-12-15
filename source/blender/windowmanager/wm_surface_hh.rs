@@ -1,5 +1,5 @@
-//! Rust equivalent of the off-screen surface declarations. The
-//! registry replaces the upstream intrusive list and global drawable.
+// Rust equivalent of the off-screen surface declarations. The
+// registry replaces the upstream intrusive list and global drawable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_surface.hh";
 pub const ORIGINAL_LINES: u32 = 64;

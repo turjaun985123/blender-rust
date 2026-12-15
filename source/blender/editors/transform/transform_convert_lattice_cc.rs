@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_lattice.cc`.
-//!
-//! Builds transform data from lattice control points, honoring
-//! hidden/selected flags and proportional editing, and flushes results back
-//! (including the "outside" recompute for `LT_OUTSIDE` lattices).
+// Rust conversion of `transform_convert_lattice.cc`.
+//
+// Builds transform data from lattice control points, honoring
+// hidden/selected flags and proportional editing, and flushes results back
+// (including the "outside" recompute for `LT_OUTSIDE` lattices).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_lattice.cc";
 pub const ORIGINAL_LINES: u32 = 135;

@@ -1,5 +1,5 @@
-//! Rust equivalent of the window-manager cursor declarations.
-//! Cursor kinds keep their upstream numeric order (starting at 1).
+// Rust equivalent of the window-manager cursor declarations.
+// Cursor kinds keep their upstream numeric order (starting at 1).
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_cursors.hh";
 pub const ORIGINAL_LINES: u32 = 78;

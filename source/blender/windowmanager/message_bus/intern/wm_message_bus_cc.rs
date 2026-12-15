@@ -1,4 +1,4 @@
-//! Rust equivalent of the core message-bus implementation.
+// Rust equivalent of the core message-bus implementation.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/message_bus/intern/wm_message_bus.cc";

@@ -1,6 +1,6 @@
-//! Header-region support for the text editor: ensuring the
-//! properties (UI) region exists, and the find operator that opens
-//! it with the current selection as the search query.
+// Header-region support for the text editor: ensuring the
+// properties (UI) region exists, and the find operator that opens
+// it with the current selection as the search query.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_header.cc";
 pub const ORIGINAL_LINES: u32 = 111;

@@ -1,7 +1,7 @@
-//! User-preferences editor interface: operator registration, tab list
-//! and per-tab search-result queries, the search string, and asset
-//! library creation/removal/active selection. Preference data is a
-//! stand-in table; search matching and library bookkeeping are real.
+// User-preferences editor interface: operator registration, tab list
+// and per-tab search-result queries, the search string, and asset
+// library creation/removal/active selection. Preference data is a
+// stand-in table; search matching and library bookkeeping are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_userpref.hh";
 pub const ORIGINAL_LINES: u32 = 54;

@@ -1,7 +1,7 @@
-//! Action editor space runtime: channel-sync flag plus the
-//! animfilter runtime cache, and accessors for the data channels /
-//! summary tree shown by the editor. Channel data is a stand-in
-//! arena; sync-flag invalidation logic is real.
+// Action editor space runtime: channel-sync flag plus the
+// animfilter runtime cache, and accessors for the data channels /
+// summary tree shown by the editor. Channel data is a stand-in
+// arena; sync-flag invalidation logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_space_action.hh";
 pub const ORIGINAL_LINES: u32 = 51;

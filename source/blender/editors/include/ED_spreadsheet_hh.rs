@@ -1,6 +1,6 @@
-//! Spreadsheet editor space accessors: the ID currently shown and
-//! its active table, resolved through the space's data-source state.
-//! ID/table storage is a stand-in registry; resolution is real.
+// Spreadsheet editor space accessors: the ID currently shown and
+// its active table, resolved through the space's data-source state.
+// ID/table storage is a stand-in registry; resolution is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_spreadsheet.hh";
 pub const ORIGINAL_LINES: u32 = 25;

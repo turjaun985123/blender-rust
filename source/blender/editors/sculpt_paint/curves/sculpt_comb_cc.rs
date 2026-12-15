@@ -1,5 +1,5 @@
-//! Comb brush: drag curve points along the stroke, tube or sphere falloff.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Comb brush: drag curve points along the stroke, tube or sphere falloff.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_comb.cc";
 pub const ORIGINAL_LINES:u32=419;
 pub const STATUS:&str="written-partial: view3d tube projection, depsgraph, constraint-solver surface BVH, threading omitted";

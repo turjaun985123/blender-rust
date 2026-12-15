@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_project_asset_libraries_tree.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_project_asset_libraries_tree.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_project_asset_libraries_tree.cc";
 pub const ORIGINAL_LINES: u32 = 154;
 pub const STATUS: &str = "written";
 
-//! Project asset-libraries list template.
+// Project asset-libraries list template.
 pub mod library_flags { pub const PROJECT_DEFINED: u32 = 1 << 0;
     pub const USE_REMOTE_URL: u32 = 1 << 1; pub const DISABLED: u32 = 1 << 2; }
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `wm_platform.cc`: platform file-association
-//! registration dispatch. OS/Python effects are recorded actions, never run.
+// Rust equivalent of upstream `wm_platform.cc`: platform file-association
+// registration dispatch. OS/Python effects are recorded actions, never run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_platform.cc";
 pub const ORIGINAL_LINES: u32 = 100;

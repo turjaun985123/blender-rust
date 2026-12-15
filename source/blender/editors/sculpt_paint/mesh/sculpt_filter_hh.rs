@@ -1,4 +1,4 @@
-//! Shared sculpt filter cache and orientation helpers (header).
+// Shared sculpt filter cache and orientation helpers (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_filter.hh";
 pub const ORIGINAL_LINES: u32 = 117;
 pub const STATUS: &str = "written-partial: cloth simulation, automasking cache, ViewContext and IndexMask node gathering held as opaque stand-ins";

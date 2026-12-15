@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/paint_common.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/paint_common.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/paint_common.cc";
 pub const ORIGINAL_LINES: u32 = 877;
 pub const STATUS: &str = "written-partial: context/drawing retrieval, view projection, crazyspace deformation and auto-masking are stand-ins";

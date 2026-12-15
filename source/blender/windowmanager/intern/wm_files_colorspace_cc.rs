@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream `wm_files_colorspace.cc`: the
-//! "Set Blend File Working Color Space" operator over stand-in records.
-//! OCIO/IMB color management, render/cache freeing, image/clip cache
-//! invalidation, depsgraph tagging and the confirm popup are recorded
-//! actions, not executed; safety checks, no-op detection, property
-//! defaults and the notifier set are real logic.
+// Rust equivalent of upstream `wm_files_colorspace.cc`: the
+// "Set Blend File Working Color Space" operator over stand-in records.
+// OCIO/IMB color management, render/cache freeing, image/clip cache
+// invalidation, depsgraph tagging and the confirm popup are recorded
+// actions, not executed; safety checks, no-op detection, property
+// defaults and the notifier set are real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_files_colorspace.cc";
 pub const ORIGINAL_LINES: u32 = 212;

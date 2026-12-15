@@ -1,7 +1,7 @@
-//! Weight-paint operators: from-bones, sample weight/group, set weight,
-//! linear/radial weight gradient. Stand-ins: deform verts -> per-vert
-//! (group, weight) lists; picking -> supplied vertex/face index; gesture ->
-//! start/end screen coords. Operator metadata verified from the original.
+// Weight-paint operators: from-bones, sample weight/group, set weight,
+// linear/radial weight gradient. Stand-ins: deform verts -> per-vert
+// (group, weight) lists; picking -> supplied vertex/face index; gesture ->
+// start/end screen coords. Operator metadata verified from the original.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_vertex_weight_ops.cc";
 pub const ORIGINAL_LINES: u32 = 943;
 pub const STATUS: &str = "written-partial: picking/armature/gesture stand-ins, operator and gradient logic faithful";

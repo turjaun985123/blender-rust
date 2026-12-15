@@ -1,4 +1,4 @@
-//! Graph editor keyframe selection operators.
+// Graph editor keyframe selection operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_select.cc";
 pub const ORIGINAL_LINES: u32 = 2187;
 pub const STATUS: &str = "written-partial: modal box/lasso/circle gizmos, exact bezier-curve intersection and channel flushing omitted; sampled curve test used";

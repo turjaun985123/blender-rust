@@ -1,5 +1,5 @@
-//! Delete brush: remove curves touched by the brush.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Delete brush: remove curves touched by the brush.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_delete.cc";
 pub const ORIGINAL_LINES:u32=284;
 pub const STATUS:&str="written-partial: screen-space tube distance, evaluated curves, threading omitted";

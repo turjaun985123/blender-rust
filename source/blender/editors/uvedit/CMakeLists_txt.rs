@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/CMakeLists.txt`:
-//! the bf_editor_uvedit library manifest as data.
+// Rust equivalent of upstream `source/blender/editors/uvedit/CMakeLists.txt`:
+// the bf_editor_uvedit library manifest as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 59;

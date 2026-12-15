@@ -1,8 +1,8 @@
-//! Pose-mode editing: enter/exit pose mode, motion-path calculate /
-//! update / clear / range operators, flip & auto-side bone naming,
-//! rotation-mode setting, hide/reveal, and quaternion flipping.
-//! Depsgraph motion-path baking, RNA and notifiers are actions; path
-//! points are baked from a caller-supplied per-frame sampler.
+// Pose-mode editing: enter/exit pose mode, motion-path calculate /
+// update / clear / range operators, flip & auto-side bone naming,
+// rotation-mode setting, hide/reveal, and quaternion flipping.
+// Depsgraph motion-path baking, RNA and notifiers are actions; path
+// points are baked from a caller-supplied per-frame sampler.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/pose_edit.cc";
 pub const ORIGINAL_LINES: u32 = 836;

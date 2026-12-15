@@ -1,4 +1,4 @@
-//! Mask / face-set extraction and mask slice operators.
+// Mask / face-set extraction and mask slice operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_mask_extract.cc";
 pub const ORIGINAL_LINES: u32 = 555;
 pub const STATUS: &str = "written-partial: BMesh conversion, object duplication, modifier stack (shrinkwrap/solidify/smooth) and notifiers replaced by extracted-face plans";

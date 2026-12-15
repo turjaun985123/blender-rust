@@ -1,12 +1,12 @@
-//! 3D Viewport editor interface: view context, depth cache, cursor
-//! orientation/snap state, projection and unprojection, window-to-ray
-//! / window-to-3D conversion, pixel size and depth factor, clipping
-//! planes and segment clipping, screen-space element iteration,
-//! navigation, GPU selection stand-ins, autodist, quad view, axis
-//! views, camera lock/zoom/pan, grid scale, shading/xray/retopology
-//! queries, local view, and XR mirror state. Vector/matrix/quaternion
-//! math is real; GPU drawing/selection and depsgraph walks are
-//! recorded as actions over stand-in tables.
+// 3D Viewport editor interface: view context, depth cache, cursor
+// orientation/snap state, projection and unprojection, window-to-ray
+// / window-to-3D conversion, pixel size and depth factor, clipping
+// planes and segment clipping, screen-space element iteration,
+// navigation, GPU selection stand-ins, autodist, quad view, axis
+// views, camera lock/zoom/pan, grid scale, shading/xray/retopology
+// queries, local view, and XR mirror state. Vector/matrix/quaternion
+// math is real; GPU drawing/selection and depsgraph walks are
+// recorded as actions over stand-in tables.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_view3d.hh";
 pub const ORIGINAL_LINES: u32 = 1519;

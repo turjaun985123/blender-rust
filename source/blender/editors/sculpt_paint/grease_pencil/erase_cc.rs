@@ -1,5 +1,5 @@
-//! Grease pencil eraser: soft/hard/stroke modes, segment-circle intersection, opacity cleanup.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Grease pencil eraser: soft/hard/stroke modes, segment-circle intersection, opacity cleanup.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/grease_pencil/erase.cc";
 pub const ORIGINAL_LINES:u32=1190;
 pub const STATUS:&str="written-partial: view3d screen projection, curve-mapping falloff evaluation, brush asset lookup, undo/depsgraph omitted";

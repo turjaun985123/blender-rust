@@ -1,8 +1,8 @@
-//! Geometry nodes editor helpers: attribute RNA properties and node-group operators.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Geometry nodes editor helpers: attribute RNA properties and node-group operators.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_geometry.hh";
 pub const ORIGINAL_LINES: u32 = 102;

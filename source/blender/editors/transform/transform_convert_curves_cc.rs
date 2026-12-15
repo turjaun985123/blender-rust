@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_curves.cc` (new Curves geometry).
-//!
-//! Handles aligned-handle masks, connected proportional distances along
-//! curves, handle-type updates for transform modes, and population of
-//! transform data for points plus bezier handles. Shared with grease pencil.
+// Rust conversion of `transform_convert_curves.cc` (new Curves geometry).
+//
+// Handles aligned-handle masks, connected proportional distances along
+// curves, handle-type updates for transform modes, and population of
+// transform data for points plus bezier handles. Shared with grease pencil.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_curves.cc";
 pub const ORIGINAL_LINES: u32 = 788;

@@ -1,6 +1,6 @@
-//! Rust equivalent of the XR session: lifecycle, base pose, draw
-//! data, state queries, vignette, action interpretation/dispatch,
-//! controller data and the session surface.
+// Rust equivalent of the XR session: lifecycle, base pose, draw
+// data, state queries, vignette, action interpretation/dispatch,
+// controller data and the session surface.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_session.cc";

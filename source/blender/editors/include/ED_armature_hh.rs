@@ -1,8 +1,8 @@
-//! Armature edit/pose editor API: edit bones, selection, mirroring, pose mode entry/exit and operators.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Armature edit/pose editor API: edit bones, selection, mirroring, pose mode entry/exit and operators.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_armature.hh";
 pub const ORIGINAL_LINES: u32 = 352;

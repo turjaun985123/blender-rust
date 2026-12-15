@@ -1,6 +1,6 @@
-//! Automatic skinning: create vertex groups from an armature by name,
-//! by bone envelopes, or by heat weighting (`ED_object_vgroup_calc_from_armature`).
-//! Heat diffusion itself lives in meshlaplacian.cc and is recorded here.
+// Automatic skinning: create vertex groups from an armature by name,
+// by bone envelopes, or by heat weighting (`ED_object_vgroup_calc_from_armature`).
+// Heat diffusion itself lives in meshlaplacian.cc and is recorded here.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_skinning.cc";
 pub const ORIGINAL_LINES: u32 = 512;
 pub const STATUS: &str =

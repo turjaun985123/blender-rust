@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/editors/object/object_utils.cc`:
-//! active-element center calculation, transform skip-child / data
-//! containers and array transform application over stand-in objects.
-//! This file defines no operators upstream.
+// Rust mirror of `source/blender/editors/object/object_utils.cc`:
+// active-element center calculation, transform skip-child / data
+// containers and array transform application over stand-in objects.
+// This file defines no operators upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_utils.cc";
 pub const ORIGINAL_LINES: u32 = 480;

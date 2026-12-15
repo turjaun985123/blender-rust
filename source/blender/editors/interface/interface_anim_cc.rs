@@ -1,10 +1,10 @@
-//! Button animation state: animated/driven/keyframed flagging from
-//! F-Curves (with NLA tweak remapping and changed-value detection),
-//! decorator button icon/pushed state, driver expression
-//! get/set/create, autokeyframing and copy/paste driver operators.
-//!
-//! F-Curve/RNA/depsgraph access via stand-in inputs and recorded
-//! actions; flag/decorator/expression logic is real.
+// Button animation state: animated/driven/keyframed flagging from
+// F-Curves (with NLA tweak remapping and changed-value detection),
+// decorator button icon/pushed state, driver expression
+// get/set/create, autokeyframing and copy/paste driver operators.
+//
+// F-Curve/RNA/depsgraph access via stand-in inputs and recorded
+// actions; flag/decorator/expression logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_anim.cc";
 pub const ORIGINAL_LINES: u32 = 386;

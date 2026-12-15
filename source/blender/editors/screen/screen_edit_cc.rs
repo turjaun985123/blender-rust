@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/editors/screen/screen_edit.cc`.
-//! Screen/area lifecycle over index-addressed stand-ins: add, split,
-//! join (orientation/offsets/alignment), close, region polling,
-//! active-region tracking, global areas, screen state transitions
-//! (normal/maximized/fullscreen/temp), and animation-timer logic.
+// Rust port of `source/blender/editors/screen/screen_edit.cc`.
+// Screen/area lifecycle over index-addressed stand-ins: add, split,
+// join (orientation/offsets/alignment), close, region polling,
+// active-region tracking, global areas, screen state transitions
+// (normal/maximized/fullscreen/temp), and animation-timer logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_edit.cc";
 pub const ORIGINAL_LINES: u32 = 2204;

@@ -1,5 +1,5 @@
-//! Internal declarations for the project space operators.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Internal declarations for the project space operators.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/project_intern.hh";
 pub const ORIGINAL_LINES: u32 = 38;

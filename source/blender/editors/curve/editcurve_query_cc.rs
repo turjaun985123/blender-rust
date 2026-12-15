@@ -1,7 +1,7 @@
-//! Cursor picking and selection queries for legacy curve edit mode.
-//! Screen projection itself is supplied by the caller as projected
-//! vertices (the `nurbs_foreachScreenVert` walk); the distance scoring,
-//! tie-breaking and selection rules are implemented here.
+// Cursor picking and selection queries for legacy curve edit mode.
+// Screen projection itself is supplied by the caller as projected
+// vertices (the `nurbs_foreachScreenVert` walk); the distance scoring,
+// tie-breaking and selection rules are implemented here.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_query.cc";
 pub const ORIGINAL_LINES: u32 = 240;
 pub const STATUS: &str = "written";

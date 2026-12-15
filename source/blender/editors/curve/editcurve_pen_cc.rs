@@ -1,7 +1,7 @@
-//! `CURVE_OT_pen`: construct and edit legacy splines with the pen tool.
-//! Projection is caller-supplied (screen coordinates / world locations);
-//! picking, cutting, extruding, handle cycling and the modal decision
-//! logic are implemented over stand-in spline data.
+// `CURVE_OT_pen`: construct and edit legacy splines with the pen tool.
+// Projection is caller-supplied (screen coordinates / world locations);
+// picking, cutting, extruding, handle cycling and the modal decision
+// logic are implemented over stand-in spline data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_pen.cc";
 pub const ORIGINAL_LINES: u32 = 1888;
 pub const STATUS: &str = "written-partial: view projection, depsgraph tagging and RNA/modal host recorded as actions";

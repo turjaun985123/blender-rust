@@ -1,5 +1,5 @@
-//! Rust equivalent of the internal XR declarations: session state,
-//! viewfinder state, controllers, actions and draw data.
+// Rust equivalent of the internal XR declarations: session state,
+// viewfinder state, controllers, actions and draw data.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_intern.hh";

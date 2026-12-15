@@ -1,11 +1,11 @@
-//! Interface template: `interface_template_scopes.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_scopes.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_scopes.cc";
 pub const ORIGINAL_LINES: u32 = 179;
 pub const STATUS: &str = "written";
 
-//! Histogram / waveform / vectorscope templates: shared height clamping
-//! and grip, differing only in button type and backing data.
+// Histogram / waveform / vectorscope templates: shared height clamping
+// and grip, differing only in button type and backing data.
 pub const WIDTH_UNITS: f32 = 10.0;
 pub const MIN_HEIGHT_UNITS: f32 = 1.0;
 pub const MAX_HEIGHT_UNITS: f32 = 20.0;

@@ -1,9 +1,9 @@
-//! Properties space: tabs, search, regions, listeners, registration.
-//! Original: `source/blender/editors/space_buttons/space_buttons.cc` (1196 lines).
-//! STATUS: written-partial — omitted: live RNA panel drawing, View2D,
-//! message-bus subscriptions, blend read/write of real DNA, keymap binding.
-//! Modelled as tab/search logic + region/layout plans over stand-ins.
-#![allow(dead_code)]
+// Properties space: tabs, search, regions, listeners, registration.
+// Original: `source/blender/editors/space_buttons/space_buttons.cc` (1196 lines).
+// STATUS: written-partial — omitted: live RNA panel drawing, View2D,
+// message-bus subscriptions, blend read/write of real DNA, keymap binding.
+// Modelled as tab/search logic + region/layout plans over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/space_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 1196;
 pub const STATUS: &str = "written-partial";

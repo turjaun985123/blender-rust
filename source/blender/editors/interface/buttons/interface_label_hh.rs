@@ -1,7 +1,7 @@
-//! Multiline label button API: type check + wrap-lines entry point.
-//! The wrap cache model lives here so both header consumers and the
-//! implementation share it; BLF text measurement is a stand-in
-//! char-width model in the implementation file.
+// Multiline label button API: type check + wrap-lines entry point.
+// The wrap cache model lives here so both header consumers and the
+// implementation share it; BLF text measurement is a stand-in
+// char-width model in the implementation file.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_label.hh";
 pub const ORIGINAL_LINES: u32 = 23;

@@ -1,10 +1,10 @@
-//! Annotation data-block and layer operators (legacy Grease Pencil):
-//! add / unlink data, add / remove / move layer. The data-block is a
-//! stand-in layer list with user count and flags; depsgraph tags,
-//! notifiers, ruler-gizmo removal and ID deletion are recorded as
-//! actions. Poll/exec logic follows upstream, including its quirks:
-//! removing the last layer frees the whole data-block, and the move
-//! direction is negated before the list move.
+// Annotation data-block and layer operators (legacy Grease Pencil):
+// add / unlink data, add / remove / move layer. The data-block is a
+// stand-in layer list with user count and flags; depsgraph tags,
+// notifiers, ruler-gizmo removal and ID deletion are recorded as
+// actions. Poll/exec logic follows upstream, including its quirks:
+// removing the last layer frees the whole data-block, and the move
+// direction is negated before the list move.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/gpencil_data.cc";
 pub const ORIGINAL_LINES: u32 = 353;

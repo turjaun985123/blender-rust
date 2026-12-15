@@ -1,5 +1,5 @@
-//! Mode toggling, stroke symmetry/tiling/feathering, stroke cache init, BVH gather.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Mode toggling, stroke symmetry/tiling/feathering, stroke cache init, BVH gather.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/mesh_paint.cc";
 pub const ORIGINAL_LINES: u32 = 515;
 pub const STATUS: &str = "written-partial: DNA/BKE session, cursor and depsgraph side effects as stand-in state; PBVH search as bounds test";

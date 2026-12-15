@@ -1,8 +1,8 @@
-//! Pose-library asset application: apply a pose Action outright or
-//! blend it interactively (slider modal, Ctrl toggles flipped, Tab
-//! toggles original/blended, release-confirm for drag invocation).
-//! Asset temp-loading, slider UI, RNA and depsgraph are actions; the
-//! blend math over bone transforms is implemented directly.
+// Pose-library asset application: apply a pose Action outright or
+// blend it interactively (slider modal, Ctrl toggles flipped, Tab
+// toggles original/blended, release-confirm for drag invocation).
+// Asset temp-loading, slider UI, RNA and depsgraph are actions; the
+// blend math over bone transforms is implemented directly.
 
 use std::collections::HashMap;
 

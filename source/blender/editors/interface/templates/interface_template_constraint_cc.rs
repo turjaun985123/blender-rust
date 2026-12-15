@@ -1,5 +1,5 @@
-//! Constraint template: header row, extra ops menu, instanced panel
-//! list management (match/rebuild/update), reorder and expand flags.
+// Constraint template: header row, extra ops menu, instanced panel
+// list management (match/rebuild/update), reorder and expand flags.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_constraint.cc";
 pub const ORIGINAL_LINES: u32 = 352;

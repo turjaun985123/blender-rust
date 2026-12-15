@@ -1,5 +1,5 @@
-//! Build description for the node editor as data: include paths, sources,
-//! link libraries and conditional definitions, with configuration helpers.
+// Build description for the node editor as data: include paths, sources,
+// link libraries and conditional definitions, with configuration helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 91;

@@ -1,10 +1,10 @@
-//! Shared eyedropper infrastructure: modal keymaps (normal +
-//! colorband point sampling) with operator assignments, cursor text
-//! region drawing with tooltip theme colors, property button under
-//! mouse, and window/area lookup across windows.
-//!
-//! Keymap registration and text drawing are recorded as actions;
-//! tables and lookup logic are real.
+// Shared eyedropper infrastructure: modal keymaps (normal +
+// colorband point sampling) with operator assignments, cursor text
+// region drawing with tooltip theme colors, property button under
+// mouse, and window/area lookup across windows.
+//
+// Keymap registration and text drawing are recorded as actions;
+// tables and lookup logic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/interface_eyedropper.cc";
 pub const ORIGINAL_LINES: u32 = 147;

@@ -1,9 +1,9 @@
-//! Multi-line text-box button API: scrolling, cursor placement and
-//! line jumping, wrapping (incl. placeholder), grip/padding metrics
-//! and per-region persistent textbox state.
-//!
-//! State/scroll/line-index logic is real here; wrapping and cursor
-//! pixel math live in the implementation mirror.
+// Multi-line text-box button API: scrolling, cursor placement and
+// line jumping, wrapping (incl. placeholder), grip/padding metrics
+// and per-region persistent textbox state.
+//
+// State/scroll/line-index logic is real here; wrapping and cursor
+// pixel math live in the implementation mirror.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_textbox.hh";
 pub const ORIGINAL_LINES: u32 = 66;

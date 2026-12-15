@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/space_clip.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/space_clip.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/space_clip.cc";
 pub const ORIGINAL_LINES: u32 = 1342;
 pub const STATUS: &str = "written-partial: GPU drawing, gizmo and scopes rendering external; space lifecycle, regions, listener, drop, keymap/operator registration and draw-plans ported";

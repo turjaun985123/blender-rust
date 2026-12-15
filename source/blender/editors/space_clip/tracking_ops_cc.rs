@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_ops.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_ops.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_ops.cc";
 pub const ORIGINAL_LINES: u32 = 2236;
 pub const STATUS: &str = "written-partial: modal mouse slide, clipboard serialisation and image creation from plane markers are external; all 24 operator logics ported over stand-ins";

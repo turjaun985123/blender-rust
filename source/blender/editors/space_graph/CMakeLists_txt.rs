@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `space_graph/CMakeLists.txt`: build
-//! description of the Graph Editor library, as data.
+// Rust equivalent of Blender `space_graph/CMakeLists.txt`: build
+// description of the Graph Editor library, as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 49;

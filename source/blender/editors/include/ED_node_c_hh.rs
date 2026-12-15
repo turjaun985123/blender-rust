@@ -1,8 +1,8 @@
-//! Node editor C API: tree path stack, node/socket type registration and grid constants.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Node editor C API: tree path stack, node/socket type registration and grid constants.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_node_c.hh";
 pub const ORIGINAL_LINES: u32 = 116;

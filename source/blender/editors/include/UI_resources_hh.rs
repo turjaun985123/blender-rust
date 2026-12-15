@@ -1,11 +1,11 @@
-//! Theme color ids (`ThemeColorID`), static icon ids and the theme
-//! color access API: get/blend/shade colors in float and byte form,
-//! per-space-type variants, icon colors, axis colors, theme state
-//! store/restore and frame-buffer clear.
-//!
-//! The actual `bTheme` storage lives elsewhere; colors are supplied
-//! through a [`ThemePalette`] stand-in and frame-buffer/theme swaps
-//! are recorded as actions. All blend/shade arithmetic is real.
+// Theme color ids (`ThemeColorID`), static icon ids and the theme
+// color access API: get/blend/shade colors in float and byte form,
+// per-space-type variants, icon colors, axis colors, theme state
+// store/restore and frame-buffer clear.
+//
+// The actual `bTheme` storage lives elsewhere; colors are supplied
+// through a [`ThemePalette`] stand-in and frame-buffer/theme swaps
+// are recorded as actions. All blend/shade arithmetic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_resources.hh";
 pub const ORIGINAL_LINES: u32 = 525;

@@ -1,5 +1,5 @@
-//! Internal interface: stroke extension, operation trait, brush sampling and solver declarations.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Internal interface: stroke extension, operation trait, brush sampling and solver declarations.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_intern.hh";
 pub const ORIGINAL_LINES:u32=202;
 pub const STATUS:&str="written";

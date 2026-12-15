@@ -1,5 +1,5 @@
-//! View registry inside blocks/regions, persistent state restore.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// View registry inside blocks/regions, persistent state restore.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/views/interface_view.cc";
 pub const ORIGINAL_LINES: u32 = 511;
 pub const STATUS: &str = "written-partial: uiBlock/region integration, button lookup, drop handling";

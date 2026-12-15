@@ -1,5 +1,5 @@
-//! Dynamic-override tree: rule/property hierarchy build (RNA path
-//! grouping), mute/remove ops, drag-reorder of rules.
+// Dynamic-override tree: rule/property hierarchy build (RNA path
+// grouping), mute/remove ops, drag-reorder of rules.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_dynamic_override_tree.cc";
 pub const ORIGINAL_LINES: u32 = 725;

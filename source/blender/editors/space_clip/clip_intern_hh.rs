@@ -1,9 +1,9 @@
-//! Internal declarations shared by clip-editor translation units.
-//! Original: `source/blender/editors/space_clip/clip_intern.hh` (288 lines).
-//! STATUS: written-partial — omitted: C++ forward declarations / callback
-//! signatures as FFI; modelled as operator/panel tables, channel geometry
-//! constants (verified formulas) and visibility logic over stand-ins.
-#![allow(dead_code)]
+// Internal declarations shared by clip-editor translation units.
+// Original: `source/blender/editors/space_clip/clip_intern.hh` (288 lines).
+// STATUS: written-partial — omitted: C++ forward declarations / callback
+// signatures as FFI; modelled as operator/panel tables, channel geometry
+// constants (verified formulas) and visibility logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_intern.hh";
 pub const ORIGINAL_LINES: u32 = 288;
 pub const STATUS: &str = "written-partial";

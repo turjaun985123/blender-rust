@@ -1,6 +1,6 @@
-//! Rust conversion of `source/blender/editors/include/ED_anim_filter_draw.hh` (upstream commit 7d892b4e).
-//! Editor convention: definition tables plus substantive logic over
-//! stand-ins; UI/RNA/depsgraph execution is recorded as actions.
+// Rust conversion of `source/blender/editors/include/ED_anim_filter_draw.hh` (upstream commit 7d892b4e).
+// Editor convention: definition tables plus substantive logic over
+// stand-ins; UI/RNA/depsgraph execution is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_anim_filter_draw.hh";
 pub const ORIGINAL_LINES: u32 = 60;
 pub const STATUS: &str = "written-partial: legacy UI tree/key drawing recorded as draw actions; closest-key search and layout math over stand-in channels";

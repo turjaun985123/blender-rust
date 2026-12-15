@@ -1,8 +1,8 @@
-//! Legacy annotation utilities: which data-block slot an editor space
-//! owns, whether a stroke may be used in a space, stroke-point to
-//! screen conversion, brush-circle segment test, and the chunked
-//! session stroke buffer. Editor/RNA/view objects are stand-ins; the
-//! routing and arithmetic are real.
+// Legacy annotation utilities: which data-block slot an editor space
+// owns, whether a stroke may be used in a space, stroke-point to
+// screen conversion, brush-circle segment test, and the chunked
+// session stroke buffer. Editor/RNA/view objects are stand-ins; the
+// routing and arithmetic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/gpencil_utils.cc";
 pub const ORIGINAL_LINES: u32 = 301;

@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_otio_ops.cc";
 pub const ORIGINAL_LINES: u32 = 240;
 pub const STATUS: &str = "written-partial: actual OTIO timeline import-export execution and sequencer integration";

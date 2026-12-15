@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_console/console_draw.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_console/console_draw.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_console/console_draw.cc";
 pub const ORIGINAL_LINES: u32 = 345;
 pub const STATUS: &str = "written-partial: font/GPU text rendering external; wrapping, textview iteration, draw-plan, cursor and picking geometry ported";

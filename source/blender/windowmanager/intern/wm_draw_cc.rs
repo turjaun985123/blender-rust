@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_draw.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_draw.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1902;
 pub const STATUS: &str = "written-partial: GPU framebuffer/offscreen/blit, GHOST swap, stereo shaders, CSD titlebar";
 
-//! Window drawing orchestration: software cursor, cursor overlays, region
-//! offscreen buffers, stereo view sequencing, pixel readback choice and
-//! the wm_draw_update test/clear cycle. GPU work is recorded as actions.
+// Window drawing orchestration: software cursor, cursor overlays, region
+// offscreen buffers, stereo view sequencing, pixel readback choice and
+// the wm_draw_update test/clear cycle. GPU work is recorded as actions.
 pub const WM_CAPABILITY_CURSOR_WARP: u32 = 1 << 0;
 pub const WM_CAPABILITY_CURSOR_RGBA: u32 = 1 << 10;
 pub const WM_CAPABILITY_GPU_FRONT_BUFFER_READ: u32 = 1 << 3;

@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `node_edit.cc`: node-editor state
-//! helpers, resize modal logic and the edit operators (duplicate,
-//! delete, toggles, viewer activation, cryptomatte, ...).
-//! Live context/preview/render jobs are modelled over stand-in types.
+// Rust equivalent of upstream `node_edit.cc`: node-editor state
+// helpers, resize modal logic and the edit operators (duplicate,
+// delete, toggles, viewer activation, cryptomatte, ...).
+// Live context/preview/render jobs are modelled over stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_edit.cc";
 pub const ORIGINAL_LINES: u32 = 2199;

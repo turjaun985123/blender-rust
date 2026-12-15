@@ -1,5 +1,5 @@
-//! Batched strip-widget drawing: strip data is encoded for a dedicated
-//! shader in pixel space to avoid precision loss at large frame numbers.
+// Batched strip-widget drawing: strip data is encoded for a dedicated
+// shader in pixel space to avoid precision loss at large frame numbers.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_strips_batch.hh";
 pub const ORIGINAL_LINES: u32 = 91;
 pub const STATUS: &str = "written-partial: GPU shader/uniform-buffer/batch handles are opaque ids, no GPU submission";

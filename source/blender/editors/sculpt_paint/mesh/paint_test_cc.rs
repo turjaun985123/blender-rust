@@ -1,6 +1,6 @@
-//! Paint BVH tests (paint_test.cc): cuboid fixture, subdiv/CCG settings and
-//! from_mesh / from_grids / from_bmesh node-count assertions, over stand-ins
-//! that build a real (simple) BVH so the assertions are meaningful.
+// Paint BVH tests (paint_test.cc): cuboid fixture, subdiv/CCG settings and
+// from_mesh / from_grids / from_bmesh node-count assertions, over stand-ins
+// that build a real (simple) BVH so the assertions are meaningful.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_test.cc";
 pub const ORIGINAL_LINES: u32 = 127;

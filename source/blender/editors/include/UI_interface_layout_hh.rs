@@ -1,12 +1,12 @@
-//! Declarative UI layout tree: `Layout` nodes (row/column/box/split/
-//! grid/flow/panel/...) containing items (labels, props, operators,
-//! menus, separators), with inherited state (active/enabled/emboss/
-//! scale/context), estimate+resolve sizing, property-split handling
-//! and search-filter application.
-//!
-//! RNA/operator/menu/panel execution is recorded as [`LayoutAction`]s;
-//! the tree, state inheritance, sizing arithmetic and introspection
-//! are computed for real over stand-in items.
+// Declarative UI layout tree: `Layout` nodes (row/column/box/split/
+// grid/flow/panel/...) containing items (labels, props, operators,
+// menus, separators), with inherited state (active/enabled/emboss/
+// scale/context), estimate+resolve sizing, property-split handling
+// and search-filter application.
+//
+// RNA/operator/menu/panel execution is recorded as [`LayoutAction`]s;
+// the tree, state inheritance, sizing arithmetic and introspection
+// are computed for real over stand-in items.
 
 use std::collections::BTreeMap;
 

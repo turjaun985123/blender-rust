@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_display.hh`.
-//!
-//! Abstract tree display interface, source data, add parameters and the eight display-mode declarations.
-//! Self-contained: local stand-in types replace DNA/RNA/UI handles; the
-//! element types, names, icons and expansion rules mirror the original.
+// Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_display.hh`.
+//
+// Abstract tree display interface, source data, add parameters and the eight display-mode declarations.
+// Self-contained: local stand-in types replace DNA/RNA/UI handles; the
+// element types, names, icons and expansion rules mirror the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_display.hh";
 pub const ORIGINAL_LINES: u32 = 440;

@@ -1,4 +1,4 @@
-//! A named, typed column of values shown in the spreadsheet.
+// A named, typed column of values shown in the spreadsheet.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_column_values.hh";
 pub const ORIGINAL_LINES: u32 = 94;
 pub const STATUS: &str = "written-partial: generic virtual-array storage and font-measured width fitting replaced by owned formatted cells and character-width estimate";

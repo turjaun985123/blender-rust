@@ -1,8 +1,8 @@
-//! Embedded datafile symbols (startup blend, splash, fonts, brush icons) linked into the binary.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Embedded datafile symbols (startup blend, splash, fonts, brush icons) linked into the binary.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_datafiles.h";
 pub const ORIGINAL_LINES: u32 = 307;

@@ -1,7 +1,7 @@
-//! Rust conversion of Blender `node_templates.cc`: node link template
-//! (uiTemplateNodeLink / uiTemplateNodeView) — linking a socket to a new or
-//! existing node from the properties editor, plus recursive node drawing
-//! modelled as layout items.
+// Rust conversion of Blender `node_templates.cc`: node link template
+// (uiTemplateNodeLink / uiTemplateNodeView) — linking a socket to a new or
+// existing node from the properties editor, plus recursive node drawing
+// modelled as layout items.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_templates.cc";
 pub const ORIGINAL_LINES: u32 = 1033;
 pub const STATUS: &str = "written-partial: RNA button/layout drawing and node-type registry omitted; link item lifecycle, recursive removal, compatibility, menu columns and draw-item sequence modelled";

@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_running_jobs.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_running_jobs.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_running_jobs.cc";
 pub const ORIGINAL_LINES: u32 = 385;
 pub const STATUS: &str = "written-partial: WM job registry access and progress-bar drawing omitted; job-type/icon/cancel table, progress and remaining-time logic implemented over stand-ins";
 
-//! Running-jobs (progress) template for headers/status bar.
+// Running-jobs (progress) template for headers/status bar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum JobType { Any, SeqBuildProxy, SeqBuildPreview, SeqDrawThumbnail, ClipBuildProxy,
     ClipPrefetch, ClipTrackMarkers, ClipSolveCamera, Render, Composite, ObjectBakeTexture,

@@ -1,8 +1,8 @@
-//! Clip graph drawing: motion/error curves, frame lines.
-//! Original: `source/blender/editors/space_clip/clip_graph_draw.cc` (292 lines).
-//! STATUS: written-partial — omitted: GPU batch drawing, theme lookup.
-//! Draw-plan (polylines/points) computed from curve stand-ins.
-#![allow(dead_code)]
+// Clip graph drawing: motion/error curves, frame lines.
+// Original: `source/blender/editors/space_clip/clip_graph_draw.cc` (292 lines).
+// STATUS: written-partial — omitted: GPU batch drawing, theme lookup.
+// Draw-plan (polylines/points) computed from curve stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_graph_draw.cc";
 pub const ORIGINAL_LINES: u32 = 292;
 pub const STATUS: &str = "written-partial";

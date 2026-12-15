@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `node_geometry_volume_grid_search.cc`:
-//! volume grid-name search for geometry node string sockets, driven by
-//! evaluation-log volume info. Live context/UI are stand-ins.
+// Rust equivalent of upstream `node_geometry_volume_grid_search.cc`:
+// volume grid-name search for geometry node string sockets, driven by
+// evaluation-log volume info. Live context/UI are stand-ins.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_node/node_geometry_volume_grid_search.cc";

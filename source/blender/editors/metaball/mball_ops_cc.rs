@@ -1,4 +1,4 @@
-//! Metaball operator registration, macro and keymap.
+// Metaball operator registration, macro and keymap.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/mball_ops.cc";
 pub const ORIGINAL_LINES: u32 = 54;
 pub const STATUS: &str = "written";

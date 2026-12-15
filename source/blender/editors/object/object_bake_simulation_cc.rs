@@ -1,9 +1,9 @@
-//! Geometry-nodes simulation/bake cache operators.
-//! Conversion over stand-ins: simulate-to-frame job, bake request
-//! gathering (all simulations, single node), path validation/conflict
-//! and overwrite confirmation decisions, delete/pack/unpack dispatch and
-//! the seven operator definitions are reproduced. Depsgraph evaluation,
-//! bake blob IO and packed-file storage are caller callbacks/data.
+// Geometry-nodes simulation/bake cache operators.
+// Conversion over stand-ins: simulate-to-frame job, bake request
+// gathering (all simulations, single node), path validation/conflict
+// and overwrite confirmation decisions, delete/pack/unpack dispatch and
+// the seven operator definitions are reproduced. Depsgraph evaluation,
+// bake blob IO and packed-file storage are caller callbacks/data.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/object/object_bake_simulation.cc";

@@ -1,6 +1,6 @@
-//! To Circle operator: circle fitting and circularization.
-//! Original: `source/blender/editors/mesh/editmesh_circularize.cc` (213 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// To Circle operator: circle fitting and circularization.
+// Original: `source/blender/editors/mesh/editmesh_circularize.cc` (213 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_circularize.cc";
 pub const ORIGINAL_LINES: u32 = 213;
 pub const STATUS: &str = "written-partial: BMesh loop detection/inner-loop falloff and RNA registration";

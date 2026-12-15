@@ -1,12 +1,12 @@
-//! Rust equivalent of the outliner editing operators.
-//!
-//! Covers highlight tracking, open/close, rename targeting, ID delete /
-//! remap / copy / paste / relocate, library relocate/reload, expand and
-//! selection toggles, search filter, scrolling to the active element,
-//! one-level and hierarchy expansion, driver/keying-set editing of
-//! selected RNA rows, and orphan purging. Operator definitions (idname,
-//! name, poll, flags, RNA properties) are tabled exactly as registered
-//! upstream; execution runs over local stand-in tree/ID types.
+// Rust equivalent of the outliner editing operators.
+//
+// Covers highlight tracking, open/close, rename targeting, ID delete /
+// remap / copy / paste / relocate, library relocate/reload, expand and
+// selection toggles, search filter, scrolling to the active element,
+// one-level and hierarchy expansion, driver/keying-set editing of
+// selected RNA rows, and orphan purging. Operator definitions (idname,
+// name, poll, flags, RNA properties) are tabled exactly as registered
+// upstream; execution runs over local stand-in tree/ID types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_edit.cc";
 pub const ORIGINAL_LINES: u32 = 2820;

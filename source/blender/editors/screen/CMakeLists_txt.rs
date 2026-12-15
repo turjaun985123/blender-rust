@@ -1,9 +1,9 @@
-//! Build manifest for the screen editor library.
-//!
-//! Original: `source/blender/editors/screen/CMakeLists.txt` (68 lines, upstream commit 7d892b4e).
-//! Self-contained Rust re-implementation over stand-in types; no upstream
-//! code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
-//! by the plain data types below so the logic is testable in isolation.
+// Build manifest for the screen editor library.
+//
+// Original: `source/blender/editors/screen/CMakeLists.txt` (68 lines, upstream commit 7d892b4e).
+// Self-contained Rust re-implementation over stand-in types; no upstream
+// code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
+// by the plain data types below so the logic is testable in isolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 68;

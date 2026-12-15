@@ -1,4 +1,4 @@
-//! Neighbor averaging, HC surface smooth, relax translations, data blur.
+// Neighbor averaging, HC surface smooth, relax translations, data blur.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_smooth.cc";
 pub const ORIGINAL_LINES: u32 = 863;
 pub const STATUS: &str = "written-partial: SubdivCCG grid topology, BMesh iteration, PBVH node dispatch";

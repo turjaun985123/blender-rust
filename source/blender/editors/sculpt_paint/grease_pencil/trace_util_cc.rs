@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/trace_util.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/trace_util.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/trace_util.cc";
 pub const ORIGINAL_LINES: u32 = 263;
 pub const STATUS: &str = "written-partial: potrace tracing itself is a stand-in (boundary extraction); bitmap/curve conversion implemented";

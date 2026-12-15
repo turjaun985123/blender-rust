@@ -1,4 +1,4 @@
-//! Sculpt gesture initialization, affected tests and apply dispatch.
+// Sculpt gesture initialization, affected tests and apply dispatch.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_gesture.cc";
 pub const ORIGINAL_LINES: u32 = 473;
 pub const STATUS: &str = "written-partial: ViewContext projection, WM gesture modal handling, symmetry passes and PBVH node gathering replaced by stand-in transforms and node lists";

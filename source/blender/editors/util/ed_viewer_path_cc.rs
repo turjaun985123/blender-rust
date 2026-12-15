@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_viewer_path.cc`.
-//! Viewer-path elements modeled as data; node-tree lookup over stand-ins.
+// Rust equivalent of upstream `source/blender/editors/util/ed_viewer_path.cc`.
+// Viewer-path elements modeled as data; node-tree lookup over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_viewer_path.cc";
 pub const ORIGINAL_LINES: u32 = 585;

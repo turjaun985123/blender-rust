@@ -1,4 +1,4 @@
-//! Transform-vertex plumbing and point normals for curves edit mode.
+// Transform-vertex plumbing and point normals for curves edit mode.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_data.cc";
 pub const ORIGINAL_LINES: u32 = 140;
 pub const STATUS: &str = "written-partial: point-normal computation delegated to caller-supplied normals; attribute storage stand-ins";

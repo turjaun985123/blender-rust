@@ -1,5 +1,5 @@
-//! Selection paint brush: paint float selection toward 1 or 0.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Selection paint brush: paint float selection toward 1 or 0.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_selection_paint.cc";
 pub const ORIGINAL_LINES:u32=405;
 pub const STATUS:&str="written-partial: screen-space falloff, selection domain attribute plumbing, threading omitted";

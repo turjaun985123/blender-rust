@@ -1,4 +1,4 @@
-//! In-preview text-strip editing: cursor, selection, clipboard, operators.
+// In-preview text-strip editing: cursor, selection, clipboard, operators.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_text_edit.cc";
 pub const ORIGINAL_LINES: u32 = 1039;
 pub const STATUS: &str = "written-partial: preview hit-testing, IME/modal cursor-set and system clipboard are stand-ins; text model and operator definitions complete";

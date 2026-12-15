@@ -1,9 +1,9 @@
-//! Clip dopesheet drawing: channels, keyframe strips, coverage.
-//! Original: `source/blender/editors/space_clip/clip_dopesheet_draw.cc` (418 lines).
-//! STATUS: written-partial — omitted: GPU immediate-mode drawing, theme
-//! colour lookup, font rendering. Modelled as a draw-plan (quads/points/
-//! text) computed from track/marker stand-ins.
-#![allow(dead_code)]
+// Clip dopesheet drawing: channels, keyframe strips, coverage.
+// Original: `source/blender/editors/space_clip/clip_dopesheet_draw.cc` (418 lines).
+// STATUS: written-partial — omitted: GPU immediate-mode drawing, theme
+// colour lookup, font rendering. Modelled as a draw-plan (quads/points/
+// text) computed from track/marker stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_dopesheet_draw.cc";
 pub const ORIGINAL_LINES: u32 = 418;
 pub const STATUS: &str = "written-partial";

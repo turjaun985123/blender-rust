@@ -1,5 +1,5 @@
-//! Link-drag search: gathering compatible node/group/asset operations for
-//! a dragged socket, filtering them, and placing the created node.
+// Link-drag search: gathering compatible node/group/asset operations for
+// a dragged socket, filtering them, and placing the created node.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/link_drag_search.cc";
 pub const ORIGINAL_LINES: u32 = 599;

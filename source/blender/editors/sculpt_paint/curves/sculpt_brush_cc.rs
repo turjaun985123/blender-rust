@@ -1,5 +1,5 @@
-//! Curves sculpt brush placement: candidate ranking, symmetry, resampling, constraints, surface reports.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Curves sculpt brush placement: candidate ranking, symmetry, resampling, constraints, surface reports.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_brush.cc";
 pub const ORIGINAL_LINES:u32=478;
 pub const STATUS:&str="written-partial: view3d projection/ray clipping, depsgraph evaluated surface, BVH raycast, parallel reduce omitted";

@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_draw_cursors.hh`: paint-cursor
-//! callback declarations for transform help-lines. Stand-ins replace
-//! `bContext`; geometry production lives here, GPU submission in the caller.
+// Rust equivalent of Blender `transform_draw_cursors.hh`: paint-cursor
+// callback declarations for transform help-lines. Stand-ins replace
+// `bContext`; geometry production lives here, GPU submission in the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_draw_cursors.hh";
 pub const ORIGINAL_LINES: u32 = 33;

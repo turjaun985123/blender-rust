@@ -1,8 +1,8 @@
-//! Ensure catalogs in path, user-library reference conversion, library refresh.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_library_utils.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Ensure catalogs in path, user-library reference conversion, library refresh.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_library_utils.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_library_utils.cc";

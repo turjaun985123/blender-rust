@@ -1,8 +1,8 @@
-//! Keyframe channel draw-list construction for animation editors.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Keyframe channel draw-list construction for animation editors.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_keyframes_draw.hh";
 pub const ORIGINAL_LINES: u32 = 163;

@@ -1,4 +1,4 @@
-//! Graph editor keyframe editing operators over stand-in curves.
+// Graph editor keyframe editing operators over stand-in curves.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_edit.cc";
 pub const ORIGINAL_LINES: u32 = 3427;
 pub const STATUS: &str = "written-partial: RNA/DNA, global clipboard, audio FFT bake, driver RNA paths and transform modal omitted; logic over stand-ins";

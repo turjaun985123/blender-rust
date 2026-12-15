@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_cursors.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_cursors.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_cursors.cc";
 pub const ORIGINAL_LINES: u32 = 1034;
 pub const STATUS: &str = "written-partial: SVG rasterization, GHOST cursor calls, BLF text rendering, digit bitmaps";
 
-//! Cursor shapes: wmCursorType table with SVG hotspot/invert data, GHOST
-//! standard-cursor conversion, modal/wait/grab state, bitmap helpers
-//! (flip-Y, RGBA->XBM), text/number/progress cursor formatting.
+// Cursor shapes: wmCursorType table with SVG hotspot/invert data, GHOST
+// standard-cursor conversion, modal/wait/grab state, bitmap helpers
+// (flip-Y, RGBA->XBM), text/number/progress cursor formatting.
 pub const CURSOR_TEXT_BUFFER_SIZE: usize = 24;
 pub const CURSOR_HARDWARE_SIZE_MAX: i32 = 255;
 pub const WM_CAPABILITY_CURSOR_RGBA: u32 = 1 << 10;

@@ -1,6 +1,6 @@
-//! Rust conversion of Blender `space_outliner/CMakeLists.txt`: build
-//! manifest for the `bf_editor_space_outliner` library (include dirs,
-//! sources, link libraries, RNA dependency). Data only; no build logic.
+// Rust conversion of Blender `space_outliner/CMakeLists.txt`: build
+// manifest for the `bf_editor_space_outliner` library (include dirs,
+// sources, link libraries, RNA dependency). Data only; no build logic.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 157;
 pub const STATUS: &str = "written";

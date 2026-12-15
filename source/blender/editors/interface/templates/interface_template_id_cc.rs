@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_id.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_id.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_id.cc";
 pub const ORIGINAL_LINES: u32 = 2037;
 pub const STATUS: &str = "written-partial: RNA pointer/button construction, preview rendering, liboverride operator execution and menu drawing omitted; search, filtering, hierarchy and action-decision logic implemented over stand-ins";
 
-//! ID browse/search template (`template_ID`, tabs, preview, any-ID variants).
+// ID browse/search template (`template_ID`, tabs, preview, any-ID variants).
 use std::collections::BTreeSet;
 
 /// Flags controlling which IDs a search may offer (mirrors template flags).

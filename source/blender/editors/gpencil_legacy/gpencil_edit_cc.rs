@@ -1,7 +1,7 @@
-//! Delete-active-frame operator for legacy annotations. Poll requires
-//! an active layer with an active frame; exec resolves the frame at
-//! (or before) the scene's current frame, deletes it, and records the
-//! depsgraph tag + notifier as actions over stand-ins.
+// Delete-active-frame operator for legacy annotations. Poll requires
+// an active layer with an active frame; exec resolves the frame at
+// (or before) the scene's current frame, deletes it, and records the
+// depsgraph tag + notifier as actions over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/gpencil_edit.cc";
 pub const ORIGINAL_LINES: u32 = 110;

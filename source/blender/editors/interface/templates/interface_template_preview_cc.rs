@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_preview.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_preview.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_preview.cc";
 pub const ORIGINAL_LINES: u32 = 268;
 pub const STATUS: &str = "written-partial: preview render job and button drawing omitted; preview-id derivation, region preview registry, dirty tagging and height clamping implemented over stand-ins";
 
-//! ID preview template (material/texture/light/world/line-style).
+// ID preview template (material/texture/light/world/line-style).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PreviewIdKind { Material, Texture, Light, World, LineStyle, Other }
 impl PreviewIdKind {

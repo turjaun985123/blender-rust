@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream `wm_files_link.cc`: link/append,
-//! linked-ID relocate and library relocate/reload operators over
-//! stand-in context/operator/library records. Blendfile link/append
-//! context execution, ID remapping and file-select are recorded
-//! actions; poll/flag composition, path validation, item filtering and
-//! operator tables are real logic.
+// Rust equivalent of upstream `wm_files_link.cc`: link/append,
+// linked-ID relocate and library relocate/reload operators over
+// stand-in context/operator/library records. Blendfile link/append
+// context execution, ID remapping and file-select are recorded
+// actions; poll/flag composition, path validation, item filtering and
+// operator tables are real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_files_link.cc";
 pub const ORIGINAL_LINES: u32 = 1102;

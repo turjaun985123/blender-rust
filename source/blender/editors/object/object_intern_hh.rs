@@ -1,9 +1,9 @@
-//! Rust conversion of `source/blender/editors/object/object_intern.hh`
-//! (upstream commit 7d892b4e): internal declarations for the object editor
-//! — every operator registration function, grouped by defining file, plus
-//! the hook-add-mode enum and modifier-edit helper declarations.
-//! This is a declaration header upstream, so the conversion is the full
-//! declaration table with lookup helpers; definitions live in their files.
+// Rust conversion of `source/blender/editors/object/object_intern.hh`
+// (upstream commit 7d892b4e): internal declarations for the object editor
+// — every operator registration function, grouped by defining file, plus
+// the hook-add-mode enum and modifier-edit helper declarations.
+// This is a declaration header upstream, so the conversion is the full
+// declaration table with lookup helpers; definitions live in their files.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_intern.hh";
 pub const ORIGINAL_LINES: u32 = 395;

@@ -1,5 +1,5 @@
-//! Topology Slide brush: drag/pinch/expand along topology.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Topology Slide brush: drag/pinch/expand along topology.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/topology_slide.cc";
 pub const ORIGINAL_LINES: u32 = 414;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, orig-data factor calculation, threading, bounds/undo tagging";

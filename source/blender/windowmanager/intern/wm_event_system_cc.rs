@@ -1,11 +1,11 @@
-//! Rust equivalent of upstream `wm_event_system.cc`: event queues,
-//! notifiers, operator call/poll/repeat, handler dispatch (UI, modal
-//! operator, file-select, keymap, gizmo, drop-box), keymap matching,
-//! GHOST->wm event translation, click/double-click state, tablet/NDOF
-//! data, locked-interface gating and modal keymap status, over
-//! stand-in window/event/context/operator records. GHOST, UI drawing,
-//! Python operator calls, depsgraph evaluation and gizmo painting are
-//! recorded actions; queueing, matching and dispatch logic is real.
+// Rust equivalent of upstream `wm_event_system.cc`: event queues,
+// notifiers, operator call/poll/repeat, handler dispatch (UI, modal
+// operator, file-select, keymap, gizmo, drop-box), keymap matching,
+// GHOST->wm event translation, click/double-click state, tablet/NDOF
+// data, locked-interface gating and modal keymap status, over
+// stand-in window/event/context/operator records. GHOST, UI drawing,
+// Python operator calls, depsgraph evaluation and gizmo painting are
+// recorded actions; queueing, matching and dispatch logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_event_system.cc";
 pub const ORIGINAL_LINES: u32 = 7094;

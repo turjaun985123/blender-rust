@@ -1,6 +1,6 @@
-//! Shape-key tree view template: flat item list with active/selected
-//! state, rename/delete rules, and drag-and-drop reordering that
-//! protects the basis key, over stand-in key blocks.
+// Shape-key tree view template: flat item list with active/selected
+// state, rename/delete rules, and drag-and-drop reordering that
+// protects the basis key, over stand-in key blocks.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/interface_template_shape_key_tree.cc";
 pub const ORIGINAL_LINES: u32 = 388;
 pub const STATUS: &str = "written-partial: UI tree-view/layout drawing, RNA property widgets, drag-event plumbing and undo pushing omitted; item state, editability, rename/delete and drop-reorder logic implemented over stand-ins";

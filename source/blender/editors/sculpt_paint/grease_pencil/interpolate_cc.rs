@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/interpolate.cc`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/interpolate.cc`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/interpolate.cc";
 pub const ORIGINAL_LINES: u32 = 1512;
 pub const STATUS: &str = "written-partial: modal operator, drawing/layer access and curve resampling internals are stand-ins; pairing, flip, easing and factor logic implemented";

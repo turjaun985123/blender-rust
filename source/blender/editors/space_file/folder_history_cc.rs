@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `folder_history.cc`: back/forward folder
-//! navigation history, kept separately per browse mode (files/assets).
+// Rust equivalent of Blender `folder_history.cc`: back/forward folder
+// navigation history, kept separately per browse mode (files/assets).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/folder_history.cc";
 pub const ORIGINAL_LINES: u32 = 203;

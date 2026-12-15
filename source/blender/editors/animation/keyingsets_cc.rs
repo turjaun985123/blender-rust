@@ -1,8 +1,8 @@
-//! Keying-set operators: add/remove keying sets and their paths,
-//! add/remove the UI-active property (button operators), set-active
-//! enum, and keying-set search visiting. RNA property resolution for
-//! the button operators is recorded as [`KeyingSetAction`]s; the
-//! scene keying-set list logic is substantive.
+// Keying-set operators: add/remove keying sets and their paths,
+// add/remove the UI-active property (button operators), set-active
+// enum, and keying-set search visiting. RNA property resolution for
+// the button operators is recorded as [`KeyingSetAction`]s; the
+// scene keying-set list logic is substantive.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyingsets.cc";
 pub const ORIGINAL_LINES: u32 = 741;

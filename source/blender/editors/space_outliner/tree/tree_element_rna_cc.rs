@@ -1,5 +1,5 @@
-//! RNA outliner elements: struct, property and array-element expansion.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// RNA outliner elements: struct, property and array-element expansion.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_element_rna.cc";
 pub const ORIGINAL_LINES: u32 = 278;

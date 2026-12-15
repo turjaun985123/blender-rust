@@ -1,11 +1,11 @@
-//! Interface template: `interface_templates.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_templates.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_templates.cc";
 pub const ORIGINAL_LINES: u32 = 326;
 pub const STATUS: &str = "written-partial: block/button construction and file-selector path button omitted; search-button sizing, header, path-builder, node-socket and common search-menu logic implemented over stand-ins";
 
-//! Shared template helpers: search-button sizing, header, path builder,
-//! node socket dot, file-select path, common search menu geometry.
+// Shared template helpers: search-button sizing, header, path builder,
+// node socket dot, file-select path, common search menu geometry.
 pub const UI_UNIT_X: f32 = 20.0;
 pub const UI_UNIT_Y: f32 = 20.0;
 pub const SEARCH_TEXTBUT_MIN_WIDTH: f32 = UI_UNIT_X * 4.0;

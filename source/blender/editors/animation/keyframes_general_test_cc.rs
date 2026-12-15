@@ -1,15 +1,15 @@
-//! Tests for keyframe paste matching: `flip_names`,
-//! `pastebuf_match_path_full`, `pastebuf_match_path_property`
-//! (+ component-length variant) and `pastebuf_match_index_only`.
-//!
-//! The matching predicates are re-implemented over stand-in F-Curves
-//! with the upstream single/many semantics:
-//! - `from_single`: copied from one channel, array index ignored.
-//! - `to_single`: pasting onto one channel, only array index matters.
-//! - both single: nothing matters, always a match.
-//! - flipping only applies to curves registered as bone curves.
-//! The armature/RNA fixture of the original is replaced by explicit
-//! property-name extraction from the RNA path.
+// Tests for keyframe paste matching: `flip_names`,
+// `pastebuf_match_path_full`, `pastebuf_match_path_property`
+// (+ component-length variant) and `pastebuf_match_index_only`.
+//
+// The matching predicates are re-implemented over stand-in F-Curves
+// with the upstream single/many semantics:
+// - `from_single`: copied from one channel, array index ignored.
+// - `to_single`: pasting onto one channel, only array index matters.
+// - both single: nothing matters, always a match.
+// - flipping only applies to curves registered as bone curves.
+// The armature/RNA fixture of the original is replaced by explicit
+// property-name extraction from the RNA path.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/keyframes_general_test.cc";

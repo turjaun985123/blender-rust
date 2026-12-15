@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_space_runtime.cc`.
-//!
-//! Per-space runtime state for the anim-filter channel tree: the
-//! persisted per-channel UI state map, the active-channel identifier,
-//! and the cached `ChannelArena` with its rebuild/reuse protocol.
-//!
-//! The arena and context are stand-ins; the copy, LRU-stamping and
-//! cache-migration logic follow the original exactly.
+// Rust port of `source/blender/editors/animation/anim_filter_space_runtime.cc`.
+//
+// Per-space runtime state for the anim-filter channel tree: the
+// persisted per-channel UI state map, the active-channel identifier,
+// and the cached `ChannelArena` with its rebuild/reuse protocol.
+//
+// The arena and context are stand-ins; the copy, LRU-stamping and
+// cache-migration logic follow the original exactly.
 
 use std::collections::HashMap;
 

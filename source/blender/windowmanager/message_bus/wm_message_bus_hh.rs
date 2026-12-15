@@ -1,6 +1,6 @@
-//! Rust equivalent of the message-bus public declarations.
-//! Subscribers register under a key (RNA / static / remote-IO);
-//! publishing tags subscribers, handling runs their callbacks once.
+// Rust equivalent of the message-bus public declarations.
+// Subscribers register under a key (RNA / static / remote-IO);
+// publishing tags subscribers, handling runs their callbacks once.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/message_bus/wm_message_bus.hh";
 pub const ORIGINAL_LINES: u32 = 301;

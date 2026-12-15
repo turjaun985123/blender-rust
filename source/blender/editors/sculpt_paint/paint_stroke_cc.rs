@@ -1,5 +1,5 @@
-//! Shared paint-stroke engine: spacing/jitter/dash, sample smoothing,
-//! line/curve strokes, modal/exec state machine and brush-tool polls.
+// Shared paint-stroke engine: spacing/jitter/dash, sample smoothing,
+// line/curve strokes, modal/exec state machine and brush-tool polls.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_stroke.cc";
 pub const ORIGINAL_LINES: u32 = 1769;
 pub const STATUS: &str = "written-partial: mode-data stroke callbacks (sculpt/GP/curves), raycast location, cursor GPU drawing, timers";

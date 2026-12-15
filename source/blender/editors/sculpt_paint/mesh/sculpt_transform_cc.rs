@@ -1,4 +1,4 @@
-//! Sculpt transform (all-vertices + radius elastic) and set-pivot operator.
+// Sculpt transform (all-vertices + radius elastic) and set-pivot operator.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_transform.cc";
 pub const ORIGINAL_LINES: u32 = 1059;
 pub const STATUS: &str = "written-partial: PBVH node iteration, kelvinlet solver, symmetry flip helpers, depsgraph/notifiers";

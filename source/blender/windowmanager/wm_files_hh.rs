@@ -1,5 +1,5 @@
-//! Rust equivalent of the file-operation declarations: home-file
-//! reading, unsaved-changes dialogs, and the WM_OT_* file operators.
+// Rust equivalent of the file-operation declarations: home-file
+// reading, unsaved-changes dialogs, and the WM_OT_* file operators.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/wm_files.hh";
 pub const ORIGINAL_LINES: u32 = 143;

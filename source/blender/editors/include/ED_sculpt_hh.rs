@@ -1,9 +1,9 @@
-//! Sculpt-mode editor interface: mode enter/exit, active-element
-//! picking result, shape-key guard, operator/keymap registration
-//! tables, modal transform lifecycle, sculpt undo geometry snapshots,
-//! face-set id allocation, and active-color initialisation.
-//! Depsgraph/mesh mutation is recorded as actions; id allocation,
-//! guards and lifecycle state transitions are real.
+// Sculpt-mode editor interface: mode enter/exit, active-element
+// picking result, shape-key guard, operator/keymap registration
+// tables, modal transform lifecycle, sculpt undo geometry snapshots,
+// face-set id allocation, and active-color initialisation.
+// Depsgraph/mesh mutation is recorded as actions; id allocation,
+// guards and lifecycle state transitions are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_sculpt.hh";
 pub const ORIGINAL_LINES: u32 = 130;

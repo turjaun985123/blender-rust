@@ -1,4 +1,4 @@
-//! Mesh filter operator (smooth/scale/inflate/sphere/random/relax/...).
+// Mesh filter operator (smooth/scale/inflate/sphere/random/relax/...).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_filter_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 2714;
 pub const STATUS: &str = "written-partial: PBVH node tasks, limit-surface/multires positions, cloth and automasking caches, modal event history and undo replaced by adjacency-list kernels over stand-in positions";

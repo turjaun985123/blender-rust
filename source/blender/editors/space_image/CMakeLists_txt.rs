@@ -1,5 +1,5 @@
-//! Build description of the image/UV editor module as queryable data:
-//! include paths, sources, link libraries and optional-format defines.
+// Build description of the image/UV editor module as queryable data:
+// include paths, sources, link libraries and optional-format defines.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 66;

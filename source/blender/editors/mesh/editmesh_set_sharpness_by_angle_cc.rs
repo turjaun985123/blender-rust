@@ -1,11 +1,11 @@
-//! Set Sharpness by Angle operator (`MESH_OT_set_sharpness_by_angle`).
-//! Mirrors `editmesh_set_sharpness_by_angle.cc` (namespace
-//! `blender::ed::mesh`): for each selected edge with exactly two
-//! incident faces, mark it sharp when the angle between the face
-//! normals is at least the limit angle, smooth otherwise. With
-//! `extend`, already-sharp edges are left alone. Objects whose edges
-//! actually changed get a loop-normal-space update, a depsgraph
-//! geometry tag and a geometry notifier. Always finishes.
+// Set Sharpness by Angle operator (`MESH_OT_set_sharpness_by_angle`).
+// Mirrors `editmesh_set_sharpness_by_angle.cc` (namespace
+// `blender::ed::mesh`): for each selected edge with exactly two
+// incident faces, mark it sharp when the angle between the face
+// normals is at least the limit angle, smooth otherwise. With
+// `extend`, already-sharp edges are left alone. Objects whose edges
+// actually changed get a loop-normal-space update, a depsgraph
+// geometry tag and a geometry notifier. Always finishes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_set_sharpness_by_angle.cc";
 pub const ORIGINAL_LINES: u32 = 100;

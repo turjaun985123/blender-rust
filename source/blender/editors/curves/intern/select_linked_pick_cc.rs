@@ -1,5 +1,5 @@
-//! CURVES_OT_select_linked_pick: select the whole curve under the
-//! cursor across all edit-mode curves objects.
+// CURVES_OT_select_linked_pick: select the whole curve under the
+// cursor across all edit-mode curves objects.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/select_linked_pick.cc";
 pub const ORIGINAL_LINES: u32 = 149;
 pub const STATUS: &str = "written";

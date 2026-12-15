@@ -1,9 +1,9 @@
-//! Drawing for the Action editor: channel names, keyframe strips, backdrops
-//! and the Timeline cache display.
-//! Original: `source/blender/editors/space_action/action_draw.cc` (963 lines).
-//! STATUS: written-partial — draw-plan/layout data + cache segment logic;
-//! omitted: GPU immediate-mode drawing, theme lookup, text rendering.
-#![allow(dead_code)]
+// Drawing for the Action editor: channel names, keyframe strips, backdrops
+// and the Timeline cache display.
+// Original: `source/blender/editors/space_action/action_draw.cc` (963 lines).
+// STATUS: written-partial — draw-plan/layout data + cache segment logic;
+// omitted: GPU immediate-mode drawing, theme lookup, text rendering.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_draw.cc";
 pub const ORIGINAL_LINES: u32 = 963;
 pub const STATUS: &str = "written-partial";

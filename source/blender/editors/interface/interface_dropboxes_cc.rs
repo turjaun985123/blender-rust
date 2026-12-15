@@ -1,8 +1,8 @@
-//! UI drop boxes: view drops, name drops onto text buttons, and
-//! material drops onto material slots, registered on the
-//! "User Interface" drop-box map. Context/RNA/drag are stand-ins;
-//! polls are predicates over a snapshot, copies record RNA writes,
-//! registration returns the drop-box definition table.
+// UI drop boxes: view drops, name drops onto text buttons, and
+// material drops onto material slots, registered on the
+// "User Interface" drop-box map. Context/RNA/drag are stand-ins;
+// polls are predicates over a snapshot, copies record RNA writes,
+// registration returns the drop-box definition table.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_dropboxes.cc";
 pub const ORIGINAL_LINES: u32 = 189;

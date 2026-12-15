@@ -1,7 +1,7 @@
-//! Edit-mesh tools: operator definition table plus substantive mesh
-//! operations over stand-in geometry (verts / edges / faces with flags).
-//! BMesh operator machinery, modal handling and RNA property plumbing
-//! of the original are represented as data + pure functions here.
+// Edit-mesh tools: operator definition table plus substantive mesh
+// operations over stand-in geometry (verts / edges / faces with flags).
+// BMesh operator machinery, modal handling and RNA property plumbing
+// of the original are represented as data + pure functions here.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_tools.cc";
 pub const ORIGINAL_LINES: u32 = 10039;
 pub const STATUS: &str = "written-partial: BMesh operator execution, modal/invoke handling, RNA property definitions, decimate/convex-hull/bridge/wireframe/solidify/beautify kernels and custom-normal layer internals omitted; operator table and core selection/geometry tools implemented over stand-ins";

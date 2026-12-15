@@ -1,9 +1,9 @@
-//! Keyframe editing operators for the Action editor.
-//! Original: `source/blender/editors/space_action/action_edit.cc` (2426 lines).
-//! STATUS: written-partial — operator table + exec/poll logic over keyframe
-//! stand-ins; omitted: live F-Curve/Grease-Pencil/mask data, NLA time remap,
-//! clipboard serialisation, notifier/undo integration.
-#![allow(dead_code)]
+// Keyframe editing operators for the Action editor.
+// Original: `source/blender/editors/space_action/action_edit.cc` (2426 lines).
+// STATUS: written-partial — operator table + exec/poll logic over keyframe
+// stand-ins; omitted: live F-Curve/Grease-Pencil/mask data, NLA time remap,
+// clipboard serialisation, notifier/undo integration.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_edit.cc";
 pub const ORIGINAL_LINES: u32 = 2426;
 pub const STATUS: &str = "written-partial";

@@ -1,5 +1,5 @@
-//! Node editor breadcrumb (context path) construction for shader,
-//! compositor and geometry trees, including group navigation menus.
+// Node editor breadcrumb (context path) construction for shader,
+// compositor and geometry trees, including group navigation menus.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_context_path.cc";
 pub const ORIGINAL_LINES: u32 = 362;

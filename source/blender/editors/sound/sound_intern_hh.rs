@@ -1,4 +1,4 @@
-//! Internal sound-editor header: upstream declares no symbols (pragma once only).
+// Internal sound-editor header: upstream declares no symbols (pragma once only).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sound/sound_intern.hh";
 pub const ORIGINAL_LINES: u32 = 9;
 pub const STATUS: &str = "written";

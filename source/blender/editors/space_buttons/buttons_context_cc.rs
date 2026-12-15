@@ -1,9 +1,9 @@
-//! Properties editor context: path computation, context callback, pinning,
-//! outliner sync and the context panel.
-//! Original: `source/blender/editors/space_buttons/buttons_context.cc` (1449 lines).
-//! STATUS: written-partial — context table/path logic + panel plan over
-//! stand-ins; omitted: live RNA traversal, ID/object data access, uiLayout.
-#![allow(dead_code)]
+// Properties editor context: path computation, context callback, pinning,
+// outliner sync and the context panel.
+// Original: `source/blender/editors/space_buttons/buttons_context.cc` (1449 lines).
+// STATUS: written-partial — context table/path logic + panel plan over
+// stand-ins; omitted: live RNA traversal, ID/object data access, uiLayout.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/buttons_context.cc";
 pub const ORIGINAL_LINES: u32 = 1449;
 pub const STATUS: &str = "written-partial";

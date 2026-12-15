@@ -1,9 +1,9 @@
-//! World-space animation copy/paste: bake selected objects/bones'
-//! world transforms over a frame range into clipboard F-Curves, then
-//! paste onto (possibly different) elements by converting back
-//! through their parent space. Depsgraph evaluation and constraint
-//! handling are inputs/actions; matrix decomposition, baking,
-//! cleaning and paste-offset logic are substantive.
+// World-space animation copy/paste: bake selected objects/bones'
+// world transforms over a frame range into clipboard F-Curves, then
+// paste onto (possibly different) elements by converting back
+// through their parent space. Depsgraph evaluation and constraint
+// handling are inputs/actions; matrix decomposition, baking,
+// cleaning and paste-offset logic are substantive.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/world_space_copy.cc";

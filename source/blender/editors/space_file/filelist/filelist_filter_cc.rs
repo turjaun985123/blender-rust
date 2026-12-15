@@ -1,7 +1,7 @@
-//! Filtering of file-list entries: hidden/dot rules, type and ID-type
-//! filters, glob search text, asset catalog/online visibility, the
-//! fuzzy asset search pass, and filter-option change detection.
-//! "Filtered" here means *kept*: predicates return true for visible.
+// Filtering of file-list entries: hidden/dot rules, type and ID-type
+// filters, glob search text, asset catalog/online visibility, the
+// fuzzy asset search pass, and filter-option change detection.
+// "Filtered" here means *kept*: predicates return true for visible.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_filter.cc";

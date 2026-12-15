@@ -1,4 +1,4 @@
-//! Rust equivalent of the public XR window-manager declarations.
+// Rust equivalent of the public XR window-manager declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/xr/wm_xr.hh";
 pub const ORIGINAL_LINES: u32 = 48;

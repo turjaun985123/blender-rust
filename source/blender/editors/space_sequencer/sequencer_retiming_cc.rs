@@ -1,5 +1,5 @@
-//! Retiming key operators and key selection/mouse-over logic over a
-//! strip stand-in. Key flags verified against DNA_sequence_types.h.
+// Retiming key operators and key selection/mouse-over logic over a
+// strip stand-in. Key flags verified against DNA_sequence_types.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_retiming.cc";
 pub const ORIGINAL_LINES: u32 = 1093;
 pub const STATUS: &str = "written-partial: seq retiming internals (key storage in DNA, strip length recomputation, fake-key realization in transform) modelled locally; operator tables and key/segment logic complete";

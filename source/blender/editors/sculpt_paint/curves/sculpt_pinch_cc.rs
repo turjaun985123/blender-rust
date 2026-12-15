@@ -1,5 +1,5 @@
-//! Pinch brush: pull points toward (or push from) the brush centre.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Pinch brush: pull points toward (or push from) the brush centre.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_pinch.cc";
 pub const ORIGINAL_LINES:u32=307;
 pub const STATUS:&str="written-partial: screen-space falloff, constraint solver wiring, threading omitted";

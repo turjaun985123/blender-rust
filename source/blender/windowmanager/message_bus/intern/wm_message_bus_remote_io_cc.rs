@@ -1,4 +1,4 @@
-//! Rust equivalent of the remote-IO (URL keyed) message type.
+// Rust equivalent of the remote-IO (URL keyed) message type.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/message_bus/intern/wm_message_bus_remote_io.cc";

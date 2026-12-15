@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist_readjob.hh`: shared declarations
-//! for the file-list background read jobs.
+// Rust equivalent of Blender `filelist_readjob.hh`: shared declarations
+// for the file-list background read jobs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob.hh";

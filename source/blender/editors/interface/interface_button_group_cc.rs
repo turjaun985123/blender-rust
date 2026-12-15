@@ -1,6 +1,6 @@
-//! Button groups: a block's ordered list of button groups, with a
-//! lock flag preventing new groups, lazy first-group creation on
-//! add, and pointer replacement across all groups.
+// Button groups: a block's ordered list of button groups, with a
+// lock flag preventing new groups, lazy first-group creation on
+// add, and pointer replacement across all groups.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_button_group.cc";
 pub const ORIGINAL_LINES: u32 = 54;

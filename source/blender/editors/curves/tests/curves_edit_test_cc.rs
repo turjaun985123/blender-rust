@@ -1,7 +1,7 @@
-//! Curves editor tests: duplicate_points / split_points semantics.
-//! Helpers create_curves/validate_positions mirror the gtest fixture;
-//! the algorithms under test are implemented over a stand-in geometry
-//! (selected runs, cyclic wrap merging, extended remainder arcs).
+// Curves editor tests: duplicate_points / split_points semantics.
+// Helpers create_curves/validate_positions mirror the gtest fixture;
+// the algorithms under test are implemented over a stand-in geometry
+// (selected runs, cyclic wrap merging, extended remainder arcs).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/tests/curves_edit_test.cc";
 pub const ORIGINAL_LINES: u32 = 355;
 pub const STATUS: &str = "written";

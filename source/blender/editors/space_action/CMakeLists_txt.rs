@@ -1,4 +1,4 @@
-//! Build manifest for the action editor library `bf_editor_space_action`.
+// Build manifest for the action editor library `bf_editor_space_action`.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 50;
 pub const STATUS: &str = "written";

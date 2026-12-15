@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/editors/physics/particle_boids.cc`:
-//! boid rule/state list operators over stand-in particle-system types.
+// Rust mirror of `source/blender/editors/physics/particle_boids.cc`:
+// boid rule/state list operators over stand-in particle-system types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/particle_boids.cc";
 pub const ORIGINAL_LINES: u32 = 361;

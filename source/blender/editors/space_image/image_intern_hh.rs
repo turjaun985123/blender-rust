@@ -1,5 +1,5 @@
-//! Internal interface shared between the image editor translation units:
-//! draw helpers, operator polls and operator registration entry points.
+// Internal interface shared between the image editor translation units:
+// draw helpers, operator polls and operator registration entry points.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_intern.hh";
 pub const ORIGINAL_LINES: u32 = 103;

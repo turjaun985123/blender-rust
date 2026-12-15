@@ -1,7 +1,7 @@
-//! HUD (operator redo) floating region: region lookup by type+index hint,
-//! redo poll, panel registration, layout sizing/clamping, ensure/clear
-//! lifecycle over stand-in area/region types. Panel/operator execution and
-//! drawing are recorded as actions.
+// HUD (operator redo) floating region: region lookup by type+index hint,
+// redo poll, panel registration, layout sizing/clamping, ensure/clear
+// lifecycle over stand-in area/region types. Panel/operator execution and
+// drawing are recorded as actions.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_hud.cc";
 pub const ORIGINAL_LINES: u32 = 489;

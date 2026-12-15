@@ -1,8 +1,8 @@
-//! Internal declarations for the Properties (buttons) editor.
-//! Original: `source/blender/editors/space_buttons/buttons_intern.hh` (104 lines).
-//! STATUS: written — runtime/context structs and declaration table modelled;
-//! omitted: live RNA pointer types (stand-ins used).
-#![allow(dead_code)]
+// Internal declarations for the Properties (buttons) editor.
+// Original: `source/blender/editors/space_buttons/buttons_intern.hh` (104 lines).
+// STATUS: written — runtime/context structs and declaration table modelled;
+// omitted: live RNA pointer types (stand-ins used).
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/buttons_intern.hh";
 pub const ORIGINAL_LINES: u32 = 104;
 pub const STATUS: &str = "written";

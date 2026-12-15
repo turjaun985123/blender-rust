@@ -1,13 +1,13 @@
-//! Knife Topology Tool (`MESH_OT_knife_tool`), mirroring
-//! `editmesh_knife.cc` (the largest editor file): click points snap to
-//! verts/edges/faces, segments between them become cut edges, angle
-//! snapping (screen/relative) and measurements guide placement, Enter
-//! finalises the cuts into the mesh. Implemented here: the knife
-//! vert/edge graph, snapping math, angle snapping, measurement,
-//! undo frames, modal state machine, ray-triangle hit, and the
-//! point-in-polygon utility used by knife-project. Omitted (named in
-//! STATUS): BVH raycast over looptris, viewport drawing, and the
-//! final BMesh cut application.
+// Knife Topology Tool (`MESH_OT_knife_tool`), mirroring
+// `editmesh_knife.cc` (the largest editor file): click points snap to
+// verts/edges/faces, segments between them become cut edges, angle
+// snapping (screen/relative) and measurements guide placement, Enter
+// finalises the cuts into the mesh. Implemented here: the knife
+// vert/edge graph, snapping math, angle snapping, measurement,
+// undo frames, modal state machine, ray-triangle hit, and the
+// point-in-polygon utility used by knife-project. Omitted (named in
+// STATUS): BVH raycast over looptris, viewport drawing, and the
+// final BMesh cut application.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_knife.cc";
 pub const ORIGINAL_LINES: u32 = 4927;

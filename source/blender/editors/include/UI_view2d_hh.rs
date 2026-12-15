@@ -1,10 +1,10 @@
-//! View2D: 2D viewport state (cur/tot rects, scroll bars, zoom/pan
-//! limits), region<->view coordinate conversion, grid resolution,
-//! scroller geometry, text cache entries, operator/keymap/gizmo
-//! registration tables and edge-pan data + logic.
-//!
-//! GPU drawing (grid, scrollers, text) and operator execution are
-//! recorded as actions; all coordinate/scroll/edge-pan math is real.
+// View2D: 2D viewport state (cur/tot rects, scroll bars, zoom/pan
+// limits), region<->view coordinate conversion, grid resolution,
+// scroller geometry, text cache entries, operator/keymap/gizmo
+// registration tables and edge-pan data + logic.
+//
+// GPU drawing (grid, scrollers, text) and operator execution are
+// recorded as actions; all coordinate/scroll/edge-pan math is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_view2d.hh";
 pub const ORIGINAL_LINES: u32 = 621;

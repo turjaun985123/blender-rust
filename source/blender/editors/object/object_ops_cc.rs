@@ -1,10 +1,10 @@
-//! Object operator registration, macros and keymaps.
-//! Mirrors `object_ops.cc`: `operatortypes_object` registers every
-//! object/collection/constraint/vertex-group/shape-key/hook/bake/
-//! light-linking operator (in upstream order), `operatormacros_object`
-//! defines the duplicate-move macros, and `keymap_object` ensures the
-//! "Object Non-modal" and "Object Mode" keymaps (the latter polled on
-//! object mode) plus the transform-axis-target modal keymap.
+// Object operator registration, macros and keymaps.
+// Mirrors `object_ops.cc`: `operatortypes_object` registers every
+// object/collection/constraint/vertex-group/shape-key/hook/bake/
+// light-linking operator (in upstream order), `operatormacros_object`
+// defines the duplicate-move macros, and `keymap_object` ensures the
+// "Object Non-modal" and "Object Mode" keymaps (the latter polled on
+// object mode) plus the transform-axis-target modal keymap.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_ops.cc";
 pub const ORIGINAL_LINES: u32 = 353;

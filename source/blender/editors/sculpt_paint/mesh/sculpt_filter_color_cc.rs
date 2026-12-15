@@ -1,4 +1,4 @@
-//! Color filter operator (fill/HSV/brightness/contrast/channels/smooth).
+// Color filter operator (fill/HSV/brightness/contrast/channels/smooth).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_filter_color.cc";
 pub const ORIGINAL_LINES: u32 = 699;
 pub const STATUS: &str = "written-partial: PBVH node tasks, color attribute domains, paint settings, modal drag handling and undo replaced by stand-in color arrays";

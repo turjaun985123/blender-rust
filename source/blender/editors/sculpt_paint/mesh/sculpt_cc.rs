@@ -1,13 +1,13 @@
-//! Sculpt core: session queries (face sets, boundary, islands), stroke cache
-//! and symmetry, brush plane/strength/texture factor pipeline, node gathering
-//! predicates, raycast/active-element stand-ins, brush dispatch table, fake
-//! neighbors, and the gather/scatter + translation helper families used by
-//! every sculpt brush.
-//! Stand-in: mesh/grids/BMesh unified as indexed verts; PBVH nodes are
-//! bounds+vert lists; undo restore is slice copy; texture sampling, GPU
-//! overlays, depsgraph evaluation and modal stroke handling are inputs or
-//! recorded flags. This is the largest editors file upstream (8,379 lines);
-//! per-brush kernels live in brushes/* and are dispatched, not duplicated.
+// Sculpt core: session queries (face sets, boundary, islands), stroke cache
+// and symmetry, brush plane/strength/texture factor pipeline, node gathering
+// predicates, raycast/active-element stand-ins, brush dispatch table, fake
+// neighbors, and the gather/scatter + translation helper families used by
+// every sculpt brush.
+// Stand-in: mesh/grids/BMesh unified as indexed verts; PBVH nodes are
+// bounds+vert lists; undo restore is slice copy; texture sampling, GPU
+// overlays, depsgraph evaluation and modal stroke handling are inputs or
+// recorded flags. This is the largest editors file upstream (8,379 lines);
+// per-brush kernels live in brushes/* and are dispatched, not duplicated.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt.cc";
 pub const ORIGINAL_LINES: u32 = 8379;
 pub const STATUS: &str = "written-partial: PBVH/SubdivCCG/BMesh unified to indexed mesh, raycast/texture/undo/depsgraph/modal stroke as inputs+recorded state, per-brush kernels dispatched not duplicated; factor/translation/symmetry math faithful";

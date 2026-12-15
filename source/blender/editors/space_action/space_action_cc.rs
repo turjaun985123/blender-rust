@@ -1,9 +1,9 @@
-//! Action / Dope Sheet / Timeline space type: creation, regions, listeners,
-//! subtype switching, ID remap/foreach, blend I/O hooks.
-//! Original: `source/blender/editors/space_action/space_action.cc` (1255 lines).
-//! STATUS: written-partial — space/region tables + lifecycle/listener logic
-//! over stand-ins; omitted: live View2D, GPU drawing, message bus, blend files.
-#![allow(dead_code)]
+// Action / Dope Sheet / Timeline space type: creation, regions, listeners,
+// subtype switching, ID remap/foreach, blend I/O hooks.
+// Original: `source/blender/editors/space_action/space_action.cc` (1255 lines).
+// STATUS: written-partial — space/region tables + lifecycle/listener logic
+// over stand-ins; omitted: live View2D, GPU drawing, message bus, blend files.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/space_action.cc";
 pub const ORIGINAL_LINES: u32 = 1255;
 pub const STATUS: &str = "written-partial";

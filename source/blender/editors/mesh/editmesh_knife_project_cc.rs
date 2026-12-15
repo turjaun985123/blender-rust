@@ -1,8 +1,8 @@
-//! Knife Project operator (`MESH_OT_knife_project`), mirroring
-//! `editmesh_knife_project.cc`: wire/boundary outlines of other selected
-//! (non-edit) objects are projected to screen-space polygons and used as
-//! knife cuts on the edit objects; afterwards only tagged faces stay
-//! selected, in face select mode.
+// Knife Project operator (`MESH_OT_knife_project`), mirroring
+// `editmesh_knife_project.cc`: wire/boundary outlines of other selected
+// (non-edit) objects are projected to screen-space polygons and used as
+// knife cuts on the edit objects; afterwards only tagged faces stay
+// selected, in face select mode.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_knife_project.cc";
 pub const ORIGINAL_LINES: u32 = 171;

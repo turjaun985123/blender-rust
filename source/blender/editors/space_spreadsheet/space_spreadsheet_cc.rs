@@ -1,4 +1,4 @@
-//! Spreadsheet space type: creation, tables/columns, regions, listeners.
+// Spreadsheet space type: creation, tables/columns, regions, listeners.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/space_spreadsheet.cc";
 pub const ORIGINAL_LINES: u32 = 884;
 pub const STATUS: &str = "written-partial: geometry data-source evaluation, table drawing and message-bus subscription are stand-ins; space/table/column state logic implemented";

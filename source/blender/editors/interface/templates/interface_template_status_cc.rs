@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_status.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_status.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_status.cc";
 pub const ORIGINAL_LINES: u32 = 626;
 pub const STATUS: &str = "written-partial: theme colours, font measuring and region drawing omitted; report banner, input-status priority and status-info logic implemented over stand-ins";
 
-//! Status-bar templates: reports banner, input status, status info.
+// Status-bar templates: reports banner, input status, status info.
 pub const REPORT_BANNER_MAX_WIDTH: f32 = 800.0; // times UI scale factor
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ReportType { Debug, Info, Operator, Warning, Error }

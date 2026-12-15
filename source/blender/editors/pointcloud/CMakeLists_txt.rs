@@ -1,4 +1,4 @@
-//! Build description as data: sources, includes, link libraries, conditionals.
+// Build description as data: sources, includes, link libraries, conditionals.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 40;
 pub const STATUS: &str = "written";

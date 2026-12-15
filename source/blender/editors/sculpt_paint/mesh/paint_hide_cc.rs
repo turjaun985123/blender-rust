@@ -1,5 +1,5 @@
-//! Hide/show visibility: masked/all/invert/grow-shrink/gesture operators.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Hide/show visibility: masked/all/invert/grow-shrink/gesture operators.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_hide.cc";
 pub const ORIGINAL_LINES: u32 = 1534;
 pub const STATUS: &str = "written-partial: PBVH/grids/BMesh storage, undo push, gesture raycast and RNA registration as stand-in state/descriptors";

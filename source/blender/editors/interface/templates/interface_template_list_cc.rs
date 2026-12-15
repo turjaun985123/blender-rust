@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_list.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_list.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_list.cc";
 pub const ORIGINAL_LINES: u32 = 1116;
 pub const STATUS: &str = "written-partial: RNA collection retrieval, button drawing and resize operators omitted; filter/sort, visibility, active-item and layout-size logic implemented over stand-ins";
 
-//! UIList template: filtering, sorting, visibility and sizing.
+// UIList template: filtering, sorting, visibility and sizing.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ListItem { pub name: String, pub index: usize, pub selected: bool,
     pub filter_flag: i32, pub icon: &'static str }

@@ -1,7 +1,7 @@
-//! Internal declarations shared by the curve/font editor files
-//! (`curve_intern.hh`): editfont enums, visibility/endpoint/element
-//! types, selection helpers, operator definition tables grouped by
-//! defining file, and the cross-file helper signatures as descriptors.
+// Internal declarations shared by the curve/font editor files
+// (`curve_intern.hh`): editfont enums, visibility/endpoint/element
+// types, selection helpers, operator definition tables grouped by
+// defining file, and the cross-file helper signatures as descriptors.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/curve_intern.hh";
 pub const ORIGINAL_LINES: u32 = 254;

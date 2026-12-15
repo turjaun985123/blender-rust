@@ -1,11 +1,11 @@
-//! Space Edge Loops Evenly operator (`MESH_OT_space_edge_loops_evenly`).
-//! Mirrors `editmesh_space_edge_loops_evenly.cc`: per edit-mode object,
-//! require no selected faces, at least two selected edges, and at
-//! least one pair of connected selected edges (a chain), then delegate
-//! to the BMesh `space_edge_loops_evenly` operator with factor,
-//! interpolation and per-axis locks. Warns like the relax operator
-//! when nothing changed. Includes the custom redo-panel layout that
-//! draws the axis locks as an X/Y/Z toggle row.
+// Space Edge Loops Evenly operator (`MESH_OT_space_edge_loops_evenly`).
+// Mirrors `editmesh_space_edge_loops_evenly.cc`: per edit-mode object,
+// require no selected faces, at least two selected edges, and at
+// least one pair of connected selected edges (a chain), then delegate
+// to the BMesh `space_edge_loops_evenly` operator with factor,
+// interpolation and per-axis locks. Warns like the relax operator
+// when nothing changed. Includes the custom redo-panel layout that
+// draws the axis locks as an X/Y/Z toggle row.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_space_edge_loops_evenly.cc";
 pub const ORIGINAL_LINES: u32 = 180;

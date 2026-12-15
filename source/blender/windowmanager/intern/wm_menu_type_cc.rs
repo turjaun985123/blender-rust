@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `wm_menu_type.cc`: menu-type registry.
-//! This registry owns its menu types; freeing runs each `rna_ext.free`.
+// Rust equivalent of upstream `wm_menu_type.cc`: menu-type registry.
+// This registry owns its menu types; freeing runs each `rna_ext.free`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_menu_type.cc";
 pub const ORIGINAL_LINES: u32 = 125;

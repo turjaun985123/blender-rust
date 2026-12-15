@@ -1,8 +1,8 @@
-//! Public interface of the mesh-Laplacian algorithms: the Laplacian
-//! linear system, heat-diffusion bone weighting, and (behind the
-//! disabled `RIGID_DEFORM` feature) as-rigid-as-possible deformation.
-//! Harmonic-coordinate mesh-deform binding is declared with the
-//! armature editor API upstream and only referenced here.
+// Public interface of the mesh-Laplacian algorithms: the Laplacian
+// linear system, heat-diffusion bone weighting, and (behind the
+// disabled `RIGID_DEFORM` feature) as-rigid-as-possible deformation.
+// Harmonic-coordinate mesh-deform binding is declared with the
+// armature editor API upstream and only referenced here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/meshlaplacian.h";
 pub const ORIGINAL_LINES: u32 = 62;

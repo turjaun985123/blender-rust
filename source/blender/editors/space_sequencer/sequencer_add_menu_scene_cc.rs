@@ -1,5 +1,5 @@
-//! Add-scene-strip menu built from asset catalogs.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Add-scene-strip menu built from asset catalogs.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_add_menu_scene.cc";
 pub const ORIGINAL_LINES: u32 = 249;

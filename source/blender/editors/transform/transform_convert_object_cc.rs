@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_object.cc`.
-//! Write-only; local stand-ins replace DNA object/depsgraph/RNA types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_object.cc`.
+// Write-only; local stand-ins replace DNA object/depsgraph/RNA types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_object.cc";
 pub const ORIGINAL_LINES: u32 = 1006;
 pub const STATUS: &str =

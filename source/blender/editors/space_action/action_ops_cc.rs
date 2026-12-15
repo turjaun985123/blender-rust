@@ -1,8 +1,8 @@
-//! Operator-type and keymap registration for the Action editor.
-//! Original: `source/blender/editors/space_action/action_ops.cc` (112 lines).
-//! STATUS: written — registration order, duplicate-move macro and keymaps
-//! modelled as data; omitted: live WM registry mutation.
-#![allow(dead_code)]
+// Operator-type and keymap registration for the Action editor.
+// Original: `source/blender/editors/space_action/action_ops.cc` (112 lines).
+// STATUS: written — registration order, duplicate-move macro and keymaps
+// modelled as data; omitted: live WM registry mutation.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_ops.cc";
 pub const ORIGINAL_LINES: u32 = 112;
 pub const STATUS: &str = "written";

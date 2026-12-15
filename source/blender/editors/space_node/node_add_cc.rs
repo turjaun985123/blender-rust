@@ -1,6 +1,6 @@
-//! Node creation operators: reroute cutting, group/asset/object/collection/
-//! image/mask/material/import/group-input/colour insertion, and new-tree
-//! creation including compositor sequencer groups.
+// Node creation operators: reroute cutting, group/asset/object/collection/
+// image/mask/material/import/group-input/colour insertion, and new-tree
+// creation including compositor sequencer groups.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_add.cc";
 pub const ORIGINAL_LINES: u32 = 1985;

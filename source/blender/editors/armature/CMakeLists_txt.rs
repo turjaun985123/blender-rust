@@ -1,6 +1,6 @@
-//! Build definition for `bf_editor_armature`: include directories,
-//! source list, link libraries and the RNA dependency, mirroring the
-//! upstream CMakeLists.txt as data plus validation/rendering helpers.
+// Build definition for `bf_editor_armature`: include directories,
+// source list, link libraries and the RNA dependency, mirroring the
+// upstream CMakeLists.txt as data plus validation/rendering helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 59;

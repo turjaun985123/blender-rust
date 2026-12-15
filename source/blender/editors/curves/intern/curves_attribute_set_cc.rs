@@ -1,4 +1,4 @@
-//! `CURVES_OT_attribute_set`: set the active attribute on selected elements.
+// `CURVES_OT_attribute_set`: set the active attribute on selected elements.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_attribute_set.cc";
 pub const ORIGINAL_LINES: u32 = 230;
 pub const STATUS: &str = "written-partial: RNA property registration/popup UI recorded as actions; generic attribute types modeled as an enum";

@@ -1,6 +1,6 @@
-//! Mask selection checks, set/flush, pick/box/lasso/circle/linked/more/less.
-//! Original: `source/blender/editors/mask/mask_select.cc` (998 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Mask selection checks, set/flush, pick/box/lasso/circle/linked/more/less.
+// Original: `source/blender/editors/mask/mask_select.cc` (998 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_select.cc";
 pub const ORIGINAL_LINES: u32 = 998;
 pub const STATUS: &str = "written-partial: gesture/modal handling, evaluated-mask picking, view transforms and RNA registration";

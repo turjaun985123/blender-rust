@@ -1,8 +1,8 @@
-//! Image editor space: buffers, zoom/aspect, colour sampling and UV aspect.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Image editor space: buffers, zoom/aspect, colour sampling and UV aspect.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_image.hh";
 pub const ORIGINAL_LINES: u32 = 251;

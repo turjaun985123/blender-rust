@@ -1,10 +1,10 @@
-//! Rust conversion of `transform_constraints.hh`: the constraint API surface.
-//!
-//! The header declares the functions implemented in
-//! `transform_constraints.cc`. Here the declarations become a trait plus the
-//! small value types the signatures need, so callers can depend on the
-//! interface without the implementation. Flag values match `eTConstraint`
-//! in `transform.hh`.
+// Rust conversion of `transform_constraints.hh`: the constraint API surface.
+//
+// The header declares the functions implemented in
+// `transform_constraints.cc`. Here the declarations become a trait plus the
+// small value types the signatures need, so callers can depend on the
+// interface without the implementation. Flag values match `eTConstraint`
+// in `transform.hh`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_constraints.hh";
 pub const ORIGINAL_LINES: u32 = 76;

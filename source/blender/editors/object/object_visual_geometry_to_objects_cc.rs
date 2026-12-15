@@ -1,7 +1,7 @@
-//! Rust mirror of
-//! `source/blender/editors/object/object_visual_geometry_to_objects.cc`:
-//! converting evaluated geometry/instances into editable objects and
-//! collections, over stand-in geometry-component types.
+// Rust mirror of
+// `source/blender/editors/object/object_visual_geometry_to_objects.cc`:
+// converting evaluated geometry/instances into editable objects and
+// collections, over stand-in geometry-component types.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/object/object_visual_geometry_to_objects.cc";

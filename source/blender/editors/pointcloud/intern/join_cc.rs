@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/pointcloud/intern/join.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/pointcloud/intern/join.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/intern/join.cc";
 pub const ORIGINAL_LINES: u32 = 102;
 pub const STATUS: &str = "written-partial: instance realization/attribute merging and object unlinking over stand-ins";

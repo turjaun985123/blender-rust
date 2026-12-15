@@ -1,7 +1,7 @@
-//! Build manifest for the clip editor library.
-//! Original: `source/blender/editors/space_clip/CMakeLists.txt` (59 lines).
-//! STATUS: written — manifest as data; no build is performed.
-#![allow(dead_code)]
+// Build manifest for the clip editor library.
+// Original: `source/blender/editors/space_clip/CMakeLists.txt` (59 lines).
+// STATUS: written — manifest as data; no build is performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 59;
 pub const STATUS: &str = "written";

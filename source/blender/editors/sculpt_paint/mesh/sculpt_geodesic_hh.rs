@@ -1,4 +1,4 @@
-//! Geodesic distance declaration (header).
+// Geodesic distance declaration (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_geodesic.hh";
 pub const ORIGINAL_LINES: u32 = 32;
 pub const STATUS: &str = "written";

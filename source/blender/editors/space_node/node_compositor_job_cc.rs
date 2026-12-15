@@ -1,6 +1,6 @@
-//! Interactive compositor job: scheduling decision, side-effect output
-//! needs, GPU feasibility, job flags and the init/start/complete/cancel
-//! lifecycle as an explicit state machine over stand-in types.
+// Interactive compositor job: scheduling decision, side-effect output
+// needs, GPU feasibility, job flags and the init/start/complete/cancel
+// lifecycle as an explicit state machine over stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_compositor_job.cc";
 pub const ORIGINAL_LINES: u32 = 318;

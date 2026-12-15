@@ -1,15 +1,15 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_channel.cc`.
-//!
-//! The animation-channel model behind the new anim-filter system:
-//! per-type channel APIs (selection/active state on the underlying
-//! data), channel identifiers, keypoint/setting merging, tags and
-//! tag sets/stacks, summary channels (datapoint gathering, collapse,
-//! sorting, sentinel removal), and the F-Curve / driver / grease
-//! pencil data channels.
-//!
-//! RNA pointers and DNA structs are stand-ins with the same flags;
-//! notifier/depsgraph effects are recorded as actions. Merging,
-//! gathering, sorting and selection logic are the original's.
+// Rust port of `source/blender/editors/animation/anim_filter_channel.cc`.
+//
+// The animation-channel model behind the new anim-filter system:
+// per-type channel APIs (selection/active state on the underlying
+// data), channel identifiers, keypoint/setting merging, tags and
+// tag sets/stacks, summary channels (datapoint gathering, collapse,
+// sorting, sentinel removal), and the F-Curve / driver / grease
+// pencil data channels.
+//
+// RNA pointers and DNA structs are stand-ins with the same flags;
+// notifier/depsgraph effects are recorded as actions. Merging,
+// gathering, sorting and selection logic are the original's.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};

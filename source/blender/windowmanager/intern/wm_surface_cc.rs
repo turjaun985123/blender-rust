@@ -1,5 +1,5 @@
-//! Off-window drawing surfaces registry (stand-in port).
-//! GPU context binding is modelled as recorded actions on each surface.
+// Off-window drawing surfaces registry (stand-in port).
+// GPU context binding is modelled as recorded actions on each surface.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_surface.cc";
 pub const ORIGINAL_LINES: u32 = 145;
 pub const STATUS: &str = "written-partial: GPU/system context activation modelled as recorded actions";

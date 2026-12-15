@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_ops_solve.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_ops_solve.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_ops_solve.cc";
 pub const ORIGINAL_LINES: u32 = 330;
 pub const STATUS: &str = "written-partial: libmv bundle-adjustment solver is external; job lifecycle, keyframe validation and solution clearing ported";

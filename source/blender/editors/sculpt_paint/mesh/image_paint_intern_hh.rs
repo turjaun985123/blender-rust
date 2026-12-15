@@ -1,5 +1,5 @@
-//! Internal 3D texture-paint data: scratch/stroke tiles, image data.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Internal 3D texture-paint data: scratch/stroke tiles, image data.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/image_paint_intern.hh";
 pub const ORIGINAL_LINES: u32 = 170;
 pub const STATUS: &str = "written";

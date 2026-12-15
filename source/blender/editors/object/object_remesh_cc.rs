@@ -1,9 +1,9 @@
-//! Voxel and QuadriFlow remesh operators.
-//! Mirrors `object_remesh.cc`: the shared remesh poll with its refusal
-//! messages, voxel remesh exec (isovalue, fix-poles, reproject flags),
-//! the interactive voxel-size modal operator (grid-line caps, slow
-//! shift-drag, confirm/cancel), manifold-consistency checking, and the
-//! QuadriFlow job (target-face derivation, symmetry halving, status).
+// Voxel and QuadriFlow remesh operators.
+// Mirrors `object_remesh.cc`: the shared remesh poll with its refusal
+// messages, voxel remesh exec (isovalue, fix-poles, reproject flags),
+// the interactive voxel-size modal operator (grid-line caps, slow
+// shift-drag, confirm/cancel), manifold-consistency checking, and the
+// QuadriFlow job (target-face derivation, symmetry halving, status).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_remesh.cc";
 pub const ORIGINAL_LINES: u32 = 1221;

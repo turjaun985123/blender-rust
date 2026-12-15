@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_ops.cc";
 pub const ORIGINAL_LINES: u32 = 2375;
 pub const STATUS: &str = "written-partial: modal slide-point/curvature interaction, menu invocation, parent/shape-key auto-key and notifier plumbing";

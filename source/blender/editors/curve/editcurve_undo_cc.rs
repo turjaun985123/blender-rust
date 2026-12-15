@@ -1,5 +1,5 @@
-//! Edit-mode undo for legacy curves/surfaces: snapshot/restore of the
-//! edit NURBS list, key-index map, drivers, active indices and shape key.
+// Edit-mode undo for legacy curves/surfaces: snapshot/restore of the
+// edit NURBS list, key-index map, drivers, active indices and shape key.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_undo.cc";
 pub const ORIGINAL_LINES: u32 = 323;
 pub const STATUS: &str = "written";

@@ -1,9 +1,9 @@
-//! Rust equivalent of the 3D viewport space type: creation/duplication
-//! of the space and its regions, per-region view matrices, shade/render
-//! preview bookkeeping, sidebar panel contexts per object mode, listener
-//! redraw classification, ID remap/foreach descriptors, and the space
-//! type registration table. Window-manager, gizmo, IME, message-bus and
-//! blend-file machinery are represented as descriptors/effects.
+// Rust equivalent of the 3D viewport space type: creation/duplication
+// of the space and its regions, per-region view matrices, shade/render
+// preview bookkeeping, sidebar panel contexts per object mode, listener
+// redraw classification, ID remap/foreach descriptors, and the space
+// type registration table. Window-manager, gizmo, IME, message-bus and
+// blend-file machinery are represented as descriptors/effects.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/space_view3d.cc";
 pub const ORIGINAL_LINES: u32 = 1821;

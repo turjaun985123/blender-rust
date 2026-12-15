@@ -1,5 +1,5 @@
-//! Asset-shelf popover template: sizing/context logic and invoke
-//! gating over stand-in layout/registry types.
+// Asset-shelf popover template: sizing/context logic and invoke
+// gating over stand-in layout/registry types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_asset_shelf_popover.cc";
 pub const ORIGINAL_LINES: u32 = 102;

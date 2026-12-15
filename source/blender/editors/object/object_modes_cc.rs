@@ -1,7 +1,7 @@
-//! Rust conversion of `source/blender/editors/object/object_modes.cc`
-//! (upstream commit 7d892b4e): object mode compatibility, generic mode
-//! enter/exit, pose-mode-for-weight-paint, and Transfer Mode operator.
-//! Mode logic follows the upstream tables; context/depsgraph are stand-ins.
+// Rust conversion of `source/blender/editors/object/object_modes.cc`
+// (upstream commit 7d892b4e): object mode compatibility, generic mode
+// enter/exit, pose-mode-for-weight-paint, and Transfer Mode operator.
+// Mode logic follows the upstream tables; context/depsgraph are stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_modes.cc";
 pub const ORIGINAL_LINES: u32 = 639;

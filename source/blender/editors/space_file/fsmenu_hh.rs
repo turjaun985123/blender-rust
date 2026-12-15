@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `fsmenu.hh`: declarations for the file-browser
-//! side-panel menu (system places, bookmarks, recent files).
+// Rust equivalent of Blender `fsmenu.hh`: declarations for the file-browser
+// side-panel menu (system places, bookmarks, recent files).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/fsmenu.hh";
 pub const ORIGINAL_LINES: u32 = 66;

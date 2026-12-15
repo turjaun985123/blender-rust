@@ -1,6 +1,6 @@
-//! Graph editor space runtime: ghost F-Curves plus the animfilter
-//! runtime cache, editable F-Curve filtering, and the summary tree
-//! accessor. Curve data is a stand-in table; filtering is real.
+// Graph editor space runtime: ghost F-Curves plus the animfilter
+// runtime cache, editable F-Curve filtering, and the summary tree
+// accessor. Curve data is a stand-in table; filtering is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_space_graph.hh";
 pub const ORIGINAL_LINES: u32 = 41;

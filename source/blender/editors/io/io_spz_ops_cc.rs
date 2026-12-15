@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_spz_ops.cc";
 pub const ORIGINAL_LINES: u32 = 104;
 pub const STATUS: &str = "written-partial: actual SPZ gaussian-splat import execution and outliner sync";

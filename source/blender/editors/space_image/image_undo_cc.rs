@@ -1,6 +1,6 @@
-//! Image paint undo: 64x64 tiles shared between undo states, paint-tile
-//! cache used while stroking, and undo steps that store only changed
-//! tiles (full copy only for the first state of an image).
+// Image paint undo: 64x64 tiles shared between undo states, paint-tile
+// cache used while stroking, and undo steps that store only changed
+// tiles (full copy only for the first state of an image).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_undo.cc";
 pub const ORIGINAL_LINES: u32 = 1220;

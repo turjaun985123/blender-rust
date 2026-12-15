@@ -1,10 +1,10 @@
-//! Rust equivalent of Blender's outliner operator registration.
-//!
-//! The upstream unit only registers operator types defined in sibling
-//! outliner modules and ensures the "Outliner" keymap exists. This
-//! self-contained version models that registry explicitly: registration
-//! order is preserved, duplicate registration is rejected, and the keymap
-//! identity (space type / region type) is recorded as data.
+// Rust equivalent of Blender's outliner operator registration.
+//
+// The upstream unit only registers operator types defined in sibling
+// outliner modules and ensures the "Outliner" keymap exists. This
+// self-contained version models that registry explicitly: registration
+// order is preserved, duplicate registration is rejected, and the keymap
+// identity (space type / region type) is recorded as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_ops.cc";
 pub const ORIGINAL_LINES: u32 = 115;

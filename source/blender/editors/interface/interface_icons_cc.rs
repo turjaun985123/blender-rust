@@ -1,15 +1,15 @@
-//! Icon registry and drawing dispatch: internal SVG/vector/event
-//! icons, preview (ID) icons, buffer/studiolight icons, SVG theme
-//! recoloring, and the icon-from-{event,keymap,ID,object,library,RNA}
-//! lookup tables.
-//!
-//! Icon ids are symbolic names here (`"ICON_..."`) because the numeric
-//! ids are generated from `UI_icons.hh` in another file; the category
-//! table that upstream builds from that header is represented by
-//! [`IconCategory`] classification inputs. GPU/BLF drawing, preview
-//! rendering jobs and theme lookup are recorded as actions; registry,
-//! cropping, geometry, alpha/outline computation, SVG string surgery
-//! and all lookup logic are computed for real.
+// Icon registry and drawing dispatch: internal SVG/vector/event
+// icons, preview (ID) icons, buffer/studiolight icons, SVG theme
+// recoloring, and the icon-from-{event,keymap,ID,object,library,RNA}
+// lookup tables.
+//
+// Icon ids are symbolic names here (`"ICON_..."`) because the numeric
+// ids are generated from `UI_icons.hh` in another file; the category
+// table that upstream builds from that header is represented by
+// [`IconCategory`] classification inputs. GPU/BLF drawing, preview
+// rendering jobs and theme lookup are recorded as actions; registry,
+// cropping, geometry, alpha/outline computation, SVG string surgery
+// and all lookup logic are computed for real.
 
 use std::collections::BTreeMap;
 

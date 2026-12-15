@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/editors/animation/anim_intern.hh`.
-//! Internal operator-registration declarations; wmOperatorType
-//! construction belongs to the window-manager layer, recorded here.
+// Rust port of `source/blender/editors/animation/anim_intern.hh`.
+// Internal operator-registration declarations; wmOperatorType
+// construction belongs to the window-manager layer, recorded here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_intern.hh";
 pub const ORIGINAL_LINES: u32 = 135;

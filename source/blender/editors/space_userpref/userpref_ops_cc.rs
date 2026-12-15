@@ -1,9 +1,9 @@
-//! Preferences operators: theme reset, auto-execution paths, asset
-//! libraries, extension repositories, extension URL drop handling,
-//! file association, and the search-filter operators. Operator
-//! definitions carry their RNA properties; execution runs over a
-//! local preferences model, with UI/file-system effects returned as
-//! decisions for the caller.
+// Preferences operators: theme reset, auto-execution paths, asset
+// libraries, extension repositories, extension URL drop handling,
+// file association, and the search-filter operators. Operator
+// definitions carry their RNA properties; execution runs over a
+// local preferences model, with UI/file-system effects returned as
+// decisions for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/userpref_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1275;

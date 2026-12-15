@@ -1,10 +1,10 @@
-//! Bone eyedropper (`UI_OT_eyedropper_bone`): sample a bone from the
-//! 3D View (pose/edit/object modes) or the Outliner into a search
-//! property, with wrong-area/wrong-armature reporting, cursor name
-//! label, modal confirm/cancel and poll messages.
-//!
-//! Scene/armature/RNA access is via stand-in sample inputs and
-//! recorded actions; sampling decisions and modal flow are real.
+// Bone eyedropper (`UI_OT_eyedropper_bone`): sample a bone from the
+// 3D View (pose/edit/object modes) or the Outliner into a search
+// property, with wrong-area/wrong-armature reporting, cursor name
+// label, modal confirm/cancel and poll messages.
+//
+// Scene/armature/RNA access is via stand-in sample inputs and
+// recorded actions; sampling decisions and modal flow are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_bone.cc";
 pub const ORIGINAL_LINES: u32 = 577;

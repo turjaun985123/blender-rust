@@ -1,5 +1,5 @@
-//! Client-side-decoration titlebar/corner drawing plans (stand-in port).
-//! Geometry, colours and icon choice are real; GPU/BLF calls are plans.
+// Client-side-decoration titlebar/corner drawing plans (stand-in port).
+// Geometry, colours and icon choice are real; GPU/BLF calls are plans.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_csd_draw.cc";
 pub const ORIGINAL_LINES: u32 = 377;
 pub const STATUS: &str = "written-partial: GPU immediate-mode and BLF text/icon drawing modelled as plans";

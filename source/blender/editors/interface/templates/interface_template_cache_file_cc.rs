@@ -1,5 +1,5 @@
-//! Cache-file template: velocity/time settings, layer list and the
-//! main template layout decisions over stand-in RNA/layout types.
+// Cache-file template: velocity/time settings, layer list and the
+// main template layout decisions over stand-in RNA/layout types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_cache_file.cc";
 pub const ORIGINAL_LINES: u32 = 209;

@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/editors/screen/area_utils.cc`.
-//! Generic tool-system / panel region callbacks: message subscription
-//! descriptor and snap-size logic over stand-in region geometry.
+// Rust port of `source/blender/editors/screen/area_utils.cc`.
+// Generic tool-system / panel region callbacks: message subscription
+// descriptor and snap-size logic over stand-in region geometry.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/area_utils.cc";
 pub const ORIGINAL_LINES: u32 = 90;

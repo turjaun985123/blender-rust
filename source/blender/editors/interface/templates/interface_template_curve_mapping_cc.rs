@@ -1,6 +1,6 @@
-//! Curve-mapping template: zoom/clip geometry, channel selection,
-//! tools/preset menus, handle-type and point-edit decisions over a
-//! stand-in CurveMapping.
+// Curve-mapping template: zoom/clip geometry, channel selection,
+// tools/preset menus, handle-type and point-edit decisions over a
+// stand-in CurveMapping.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_curve_mapping.cc";
 pub const ORIGINAL_LINES: u32 = 956;

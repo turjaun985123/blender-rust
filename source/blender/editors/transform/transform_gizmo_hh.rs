@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_gizmo.hh`: shared declarations for
-//! the 3D transform gizmo (matrix preparation, message subscription, modal
-//! model-from-constraint/mode hooks) over stand-in types.
+// Rust equivalent of Blender `transform_gizmo.hh`: shared declarations for
+// the 3D transform gizmo (matrix preparation, message subscription, modal
+// model-from-constraint/mode hooks) over stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo.hh";
 pub const ORIGINAL_LINES: u32 = 74;

@@ -1,4 +1,4 @@
-//! Implementation of the batched strip-widget draw data producer.
+// Implementation of the batched strip-widget draw data producer.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_strips_batch.cc";
 pub const ORIGINAL_LINES: u32 = 129;
 pub const STATUS: &str = "written-partial: GPU shader/uniform-buffer creation and instanced draw replaced by recorded flush commands";

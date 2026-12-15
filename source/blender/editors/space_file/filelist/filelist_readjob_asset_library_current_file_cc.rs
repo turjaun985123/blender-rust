@@ -1,5 +1,5 @@
-//! Read job for the "Current File" asset library: every local,
- //! non-linked datablock carrying asset metadata becomes an entry.
+// Read job for the "Current File" asset library: every local,
+ // non-linked datablock carrying asset metadata becomes an entry.
 
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/filelist/filelist_readjob_asset_library_current_file.cc";

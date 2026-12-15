@@ -1,9 +1,9 @@
-//! View projection / unprojection helpers (`ED_view3d_project_*`, `ED_view3d_win_to_*`).
-//!
-//! Self-contained Rust equivalent over local stand-in types: operator
-//! definition tables mirror the upstream registration, and the navigation
-//! math is implemented directly. Window-manager, depsgraph and GPU
-//! integration are represented by the stand-ins named in `STATUS`.
+// View projection / unprojection helpers (`ED_view3d_project_*`, `ED_view3d_win_to_*`).
+//
+// Self-contained Rust equivalent over local stand-in types: operator
+// definition tables mirror the upstream registration, and the navigation
+// math is implemented directly. Window-manager, depsgraph and GPU
+// integration are represented by the stand-ins named in `STATUS`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_project.cc";
 pub const ORIGINAL_LINES: u32 = 783;

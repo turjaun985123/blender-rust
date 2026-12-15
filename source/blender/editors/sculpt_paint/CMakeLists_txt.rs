@@ -1,4 +1,4 @@
-//! Build definition for bf_editor_sculpt_paint (CMakeLists.txt mirror).
+// Build definition for bf_editor_sculpt_paint (CMakeLists.txt mirror).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 236;
 pub const STATUS: &str = "written";

@@ -1,11 +1,11 @@
-//! Screen/area/region editor interface: region lifecycle and redraw
-//! tagging, panels/headers, region visibility and overlap blending,
-//! area management (new/prev/swap space, headers, shared borders),
-//! screen refresh/change/animation timer, workspace change/delete/
-//! layout cycling, scrubbing, operator/keymap registration, and the
-//! ED_operator_* poll family. Layout/visibility/poll logic is real
-//! over stand-in area/region tables; drawing and RNA execution are
-//! recorded as actions.
+// Screen/area/region editor interface: region lifecycle and redraw
+// tagging, panels/headers, region visibility and overlap blending,
+// area management (new/prev/swap space, headers, shared borders),
+// screen refresh/change/animation timer, workspace change/delete/
+// layout cycling, scrubbing, operator/keymap registration, and the
+// ED_operator_* poll family. Layout/visibility/poll logic is real
+// over stand-in area/region tables; drawing and RNA execution are
+// recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_screen.hh";
 pub const ORIGINAL_LINES: u32 = 869;

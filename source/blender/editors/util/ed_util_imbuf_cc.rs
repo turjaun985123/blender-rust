@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_util_imbuf.cc`.
-//! Pixel sampling over stand-in image buffers; draw/modal plumbing modeled.
+// Rust equivalent of upstream `source/blender/editors/util/ed_util_imbuf.cc`.
+// Pixel sampling over stand-in image buffers; draw/modal plumbing modeled.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_util_imbuf.cc";
 pub const ORIGINAL_LINES: u32 = 570;

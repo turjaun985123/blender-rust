@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `node_geometry_layer_search.cc`:
-//! grease-pencil layer-name search for geometry node string sockets,
-//! driven by evaluation-log layer info. Live context/UI are stand-ins.
+// Rust equivalent of upstream `node_geometry_layer_search.cc`:
+// grease-pencil layer-name search for geometry node string sockets,
+// driven by evaluation-log layer info. Live context/UI are stand-ins.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_node/node_geometry_layer_search.cc";

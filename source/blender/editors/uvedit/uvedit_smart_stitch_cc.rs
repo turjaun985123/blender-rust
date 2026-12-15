@@ -1,8 +1,8 @@
-//! Rust equivalent of Blender's UV smart-stitch operator.
-//!
-//! Stand-in model: loops with UVs/island ids, edges with seam flags.
-//! Stitchability, averaging, island snapping (translation + rotation),
-//! preview generation and the operator table are implemented locally.
+// Rust equivalent of Blender's UV smart-stitch operator.
+//
+// Stand-in model: loops with UVs/island ids, edges with seam flags.
+// Stitchability, averaging, island snapping (translation + rotation),
+// preview generation and the operator table are implemented locally.
 
 use std::collections::{HashMap, HashSet};
 

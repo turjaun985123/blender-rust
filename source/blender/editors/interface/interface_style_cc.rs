@@ -1,14 +1,14 @@
-//! UI style definitions and font-style text layout
-//! (`uiStyle` / `uiFontStyle` handling upstream).
-//!
-//! A style bundles four font styles (panel title, group label, widget,
-//! tooltip) with spacing constants. Drawing text through a font style
-//! resolves to BLF parameters: font id/size/weight/flags from the font
-//! style, shadow settings from the theme, and a position computed from
-//! the target rectangle and alignment. This port implements the style
-//! defaults, the DPI-scaled copy, and all of the position/clipping
-//! arithmetic over a stand-in text measurer; the actual BLF font
-//! loading and glyph drawing are recorded as draw plans/actions.
+// UI style definitions and font-style text layout
+// (`uiStyle` / `uiFontStyle` handling upstream).
+//
+// A style bundles four font styles (panel title, group label, widget,
+// tooltip) with spacing constants. Drawing text through a font style
+// resolves to BLF parameters: font id/size/weight/flags from the font
+// style, shadow settings from the theme, and a position computed from
+// the target rectangle and alignment. This port implements the style
+// defaults, the DPI-scaled copy, and all of the position/clipping
+// arithmetic over a stand-in text measurer; the actual BLF font
+// loading and glyph drawing are recorded as draw plans/actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_style.cc";
 pub const ORIGINAL_LINES: u32 = 530;

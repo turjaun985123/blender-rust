@@ -1,5 +1,5 @@
-//! Edit-mode undo for Curves: snapshots geometry per edit object.
-//! Scene/object identity is by id; depsgraph tagging is recorded.
+// Edit-mode undo for Curves: snapshots geometry per edit object.
+// Scene/object identity is by id; depsgraph tagging is recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_undo.cc";
 pub const ORIGINAL_LINES: u32 = 153;
 pub const STATUS: &str = "written";

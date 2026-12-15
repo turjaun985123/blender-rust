@@ -1,7 +1,7 @@
-//! Keyframe insert/delete/clear operators: the `ANIM_OT_keyframe_*`
-//! definition table plus insert/delete/clear logic over stand-in
-//! F-Curves and keying sets. RNA path construction from context,
-//! menus and notifiers are recorded as [`KeyframingAction`]s.
+// Keyframe insert/delete/clear operators: the `ANIM_OT_keyframe_*`
+// definition table plus insert/delete/clear logic over stand-in
+// F-Curves and keying sets. RNA path construction from context,
+// menus and notifiers are recorded as [`KeyframingAction`]s.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyframing.cc";
 pub const ORIGINAL_LINES: u32 = 1732;

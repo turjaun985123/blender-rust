@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/editors/util/numinput.cc`.
-//! Numeric-input state machine with a small expression evaluator standing
-//! in for the Python/unit-aware upstream evaluator.
+// Rust equivalent of upstream `source/blender/editors/util/numinput.cc`.
+// Numeric-input state machine with a small expression evaluator standing
+// in for the Python/unit-aware upstream evaluator.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/numinput.cc";
 pub const ORIGINAL_LINES: u32 = 676;

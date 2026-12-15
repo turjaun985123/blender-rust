@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/screen/screen_intern.hh`.
-//! Internal screen-editor declarations: directions, axes, dock targets,
-//! interaction tolerances, animation timings, and the table of internal
-//! entry points grouped by owning translation unit.
+// Rust port of `source/blender/editors/screen/screen_intern.hh`.
+// Internal screen-editor declarations: directions, axes, dock targets,
+// interaction tolerances, animation timings, and the table of internal
+// entry points grouped by owning translation unit.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_intern.hh";
 pub const ORIGINAL_LINES: u32 = 276;

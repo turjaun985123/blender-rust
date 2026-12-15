@@ -1,5 +1,5 @@
-//! Paint operators: brush size scaling, stencil control, operator/macro
-//! registration tables and paint keymaps.
+// Paint operators: brush size scaling, stencil control, operator/macro
+// registration tables and paint keymaps.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_ops.cc";
 pub const ORIGINAL_LINES: u32 = 744;
 pub const STATUS: &str = "written-partial: DNA Brush/MTex access, RNA property registration, WM keymap/operator registry";

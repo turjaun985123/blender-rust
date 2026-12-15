@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_edit.cc";
 pub const ORIGINAL_LINES: u32 = 241;
 pub const STATUS: &str = "written-partial: space-clip/image/sequencer poll internals and depsgraph evaluation on view-lock restore";

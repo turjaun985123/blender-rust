@@ -1,7 +1,7 @@
-//! Sound editor operator registration: the single entry point that
-//! registers the sound operators (scrub / play / stop style actions)
-//! with the window manager. Registration is a definition table;
-//! execution is recorded as an action by callers.
+// Sound editor operator registration: the single entry point that
+// registers the sound operators (scrub / play / stop style actions)
+// with the window manager. Registration is a definition table;
+// execution is recorded as an action by callers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_sound.hh";
 pub const ORIGINAL_LINES: u32 = 15;

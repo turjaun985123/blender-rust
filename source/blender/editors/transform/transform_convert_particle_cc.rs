@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_particle.cc`.
-//! Write-only; local stand-ins replace particle-cache/DNA types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_particle.cc`.
+// Write-only; local stand-ins replace particle-cache/DNA types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_particle.cc";
 pub const ORIGINAL_LINES: u32 = 226;
 pub const STATUS: &str =

@@ -1,6 +1,6 @@
-//! GPU platform-support gate (stand-in port).
-//! File IO, GPU queries and the message box are modelled as inputs and a
-//! returned plan; approval-file contents and dialog text logic are real.
+// GPU platform-support gate (stand-in port).
+// File IO, GPU queries and the message box are modelled as inputs and a
+// returned plan; approval-file contents and dialog text logic are real.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_platform_support.cc";
 pub const ORIGINAL_LINES: u32 = 258;
 pub const STATUS: &str = "written-partial: GPU query, approval-file IO and GHOST message box modelled as inputs/plan";

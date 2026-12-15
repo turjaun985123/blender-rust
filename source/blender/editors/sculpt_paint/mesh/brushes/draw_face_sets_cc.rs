@@ -1,7 +1,7 @@
-//! Draw face sets: paint a face-set id where the brush factor passes the fade threshold.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
-//! Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
-//! upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
+// Draw face sets: paint a face-set id where the brush factor passes the fade threshold.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
+// upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/draw_face_sets.cc";
 pub const ORIGINAL_LINES: u32 = 367;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, brush factor/automasking/texture calculation, threading, clip/lock, bounds/undo tagging";

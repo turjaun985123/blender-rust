@@ -1,5 +1,5 @@
-//! Grow/shrink brush: shrink, extrapolate and scale curve effects.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Grow/shrink brush: shrink, extrapolate and scale curve effects.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_grow_shrink.cc";
 pub const ORIGINAL_LINES:u32=534;
 pub const STATUS:&str="written-partial: surface collision/constraint solver wiring, screen falloff, threading omitted";

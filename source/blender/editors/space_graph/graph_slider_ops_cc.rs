@@ -1,4 +1,4 @@
-//! Graph editor slider (modal factor) operators over stand-in curves.
+// Graph editor slider (modal factor) operators over stand-in curves.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_slider_ops.cc";
 pub const ORIGINAL_LINES: u32 = 2534;
 pub const STATUS: &str = "written-partial: modal slider UI/header, depsgraph tagging and exact Butterworth/ease segment internals omitted; factor logic over stand-ins";

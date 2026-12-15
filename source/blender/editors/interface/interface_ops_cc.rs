@@ -1,13 +1,13 @@
-//! UI operators: copy data path / driver / Python command, reset and
-//! assign defaults, library overrides, copy to selected, jump to
-//! target, edit source, drops, and list/view item operators.
-//!
-//! The operator definition table mirrors upstream registration
-//! (name, idname, description, flags, poll/exec/invoke). Execution
-//! logic runs over stand-in context state — active button property,
-//! selected targets, clipboard, overrides, view items — with RNA,
-//! depsgraph, clipboard and window-manager effects recorded as
-//! actions.
+// UI operators: copy data path / driver / Python command, reset and
+// assign defaults, library overrides, copy to selected, jump to
+// target, edit source, drops, and list/view item operators.
+//
+// The operator definition table mirrors upstream registration
+// (name, idname, description, flags, poll/exec/invoke). Execution
+// logic runs over stand-in context state — active button property,
+// selected targets, clipboard, overrides, view items — with RNA,
+// depsgraph, clipboard and window-manager effects recorded as
+// actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_ops.cc";
 pub const ORIGINAL_LINES: u32 = 3670;

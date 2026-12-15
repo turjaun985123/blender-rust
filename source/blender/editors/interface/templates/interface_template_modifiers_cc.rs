@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_modifiers.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_modifiers.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_modifiers.cc";
 pub const ORIGINAL_LINES: u32 = 85;
 pub const STATUS: &str = "written";
 
-//! Instanced-panel template for Modifier stack. Active object's modifier stack; modifiers without panel_register are skipped.
+// Instanced-panel template for Modifier stack. Active object's modifier stack; modifiers without panel_register are skipped.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Modifier { pub name: String, pub type_id: u32, pub has_panel: bool }
 impl Modifier {

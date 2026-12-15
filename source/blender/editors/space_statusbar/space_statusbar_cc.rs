@@ -1,8 +1,8 @@
-//! Status bar space type: creation, header region, notifier handling.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Status bar space type: creation, header region, notifier handling.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_statusbar/space_statusbar.cc";
 pub const ORIGINAL_LINES: u32 = 166;

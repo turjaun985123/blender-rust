@@ -1,9 +1,9 @@
-//! Custom asset-library list item and active-library settings layout.
-//!
-//! The original builds `ui::Layout` rows directly and reads/writes RNA
-//! properties. Here the library definition is a stand-in value, the
-//! layout is returned as ordered [`LayoutAction`]s (with active /
-//! enabled / red-alert state), and renaming is an RNA write action.
+// Custom asset-library list item and active-library settings layout.
+//
+// The original builds `ui::Layout` rows directly and reads/writes RNA
+// properties. Here the library definition is a stand-in value, the
+// layout is returned as ordered [`LayoutAction`]s (with active /
+// enabled / red-alert state), and renaming is an RNA write action.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/asset/intern/custom_asset_library_list_ui.cc";

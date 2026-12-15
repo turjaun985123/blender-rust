@@ -1,10 +1,10 @@
-//! Bake Object Transform to Grease Pencil operator: walk a frame
-//! range (stepped, optionally restricted to selected keyframes),
-//! copy every bake target's layer drawings into a new Grease Pencil
-//! object under `<object>_<layer>` names, remap materials, transform
-//! points into the target's space and optionally reproject.
-//! Depsgraph evaluation, object creation and notifiers are recorded
-//! as actions; frame/target/material logic is real over stand-ins.
+// Bake Object Transform to Grease Pencil operator: walk a frame
+// range (stepped, optionally restricted to selected keyframes),
+// copy every bake target's layer drawings into a new Grease Pencil
+// object under `<object>_<layer>` names, remap materials, transform
+// points into the target's space and optionally reproject.
+// Depsgraph evaluation, object creation and notifiers are recorded
+// as actions; frame/target/material logic is real over stand-ins.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/grease_pencil/intern/grease_pencil_bake_animation.cc";

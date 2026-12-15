@@ -1,5 +1,5 @@
-//! Cut brush: shorten curves where they cross the brush.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Cut brush: shorten curves where they cross the brush.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_cut.cc";
 pub const ORIGINAL_LINES:u32=516;
 pub const STATUS:&str="written-partial: screen-space brush projection, attribute interpolation beyond radius/selection, threading omitted";

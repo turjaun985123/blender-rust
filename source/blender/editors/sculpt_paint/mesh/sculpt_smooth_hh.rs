@@ -1,4 +1,4 @@
-//! Neighbor averaging / surface smooth / relax declarations (header).
+// Neighbor averaging / surface smooth / relax declarations (header).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_smooth.hh";
 pub const ORIGINAL_LINES: u32 = 135;
 pub const STATUS: &str = "written";

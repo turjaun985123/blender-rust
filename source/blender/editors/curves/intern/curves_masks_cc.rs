@@ -1,4 +1,4 @@
-//! End-point masks for curves geometry.
+// End-point masks for curves geometry.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_masks.cc";
 pub const ORIGINAL_LINES: u32 = 48;
 pub const STATUS: &str = "written";

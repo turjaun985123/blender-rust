@@ -1,8 +1,8 @@
-//! General keyframe / F-Curve segment editing: duplicate, clean, blend,
-//! smooth (Gaussian + Butterworth), ease, shear, push/pull, breakdown,
-//! decimate, and the multi-slot copy/paste buffer with RNA-path matching.
-//! RNA slot resolution, depsgraph tagging and notifiers are recorded
-//! as [`AnimAction`]s instead of executed.
+// General keyframe / F-Curve segment editing: duplicate, clean, blend,
+// smooth (Gaussian + Butterworth), ease, shear, push/pull, breakdown,
+// decimate, and the multi-slot copy/paste buffer with RNA-path matching.
+// RNA slot resolution, depsgraph tagging and notifiers are recorded
+// as [`AnimAction`]s instead of executed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyframes_general.cc";
 pub const ORIGINAL_LINES: u32 = 2269;

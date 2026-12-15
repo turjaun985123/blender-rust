@@ -1,8 +1,8 @@
-//! Rust equivalent of 3D viewport drop boxes: poll logic for dragged
-//! IDs/assets/paths, snap-cursor preview setup on enter, drop matrix
-//! from snap data, copy descriptors feeding operator properties
-//! (`session_uid`, name, type), and the registration table. Drag/drop
-//! window-manager types and asset import are stand-ins/effects.
+// Rust equivalent of 3D viewport drop boxes: poll logic for dragged
+// IDs/assets/paths, snap-cursor preview setup on enter, drop matrix
+// from snap data, copy descriptors feeding operator properties
+// (`session_uid`, name, type), and the registration table. Drag/drop
+// window-manager types and asset import are stand-ins/effects.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_view3d/view3d_dropboxes.cc";

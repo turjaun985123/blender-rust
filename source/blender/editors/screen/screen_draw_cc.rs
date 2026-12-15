@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/screen/screen_draw.cc`.
-//! Screen-edge drawing geometry and the join/dock/split/move highlight
-//! previews, as computed draw plans over stand-in rects and colours.
-//! GPU batch/shader submission is represented by the plan data.
+// Rust port of `source/blender/editors/screen/screen_draw.cc`.
+// Screen-edge drawing geometry and the join/dock/split/move highlight
+// previews, as computed draw plans over stand-in rects and colours.
+// GPU batch/shader submission is represented by the plan data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_draw.cc";
 pub const ORIGINAL_LINES: u32 = 753;

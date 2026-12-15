@@ -1,8 +1,8 @@
-//! Space-type registration API: the table of editor space types
-//! initialised at startup, macro registration, file-editor init/exit,
-//! and region draw-callback management (activate / draw by phase /
-//! remove by handle or by function). Callbacks are named stand-ins;
-//! registry lifetime logic is real.
+// Space-type registration API: the table of editor space types
+// initialised at startup, macro registration, file-editor init/exit,
+// and region draw-callback management (activate / draw by phase /
+// remove by handle or by function). Callbacks are named stand-ins;
+// registry lifetime logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_space_api.hh";
 pub const ORIGINAL_LINES: u32 = 82;

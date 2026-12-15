@@ -1,8 +1,8 @@
-//! Image editor operators: the full IMAGE_OT_* definition table
-//! (idnames, names, descriptions, flags, RNA properties) plus the
-//! operator logic over stand-in image/view types: view pan/zoom, flip,
-//! orthogonal rotate, invert, resize, render slots, UDIM tiles,
-//! sampling, frame change and save/pack decisions.
+// Image editor operators: the full IMAGE_OT_* definition table
+// (idnames, names, descriptions, flags, RNA properties) plus the
+// operator logic over stand-in image/view types: view pan/zoom, flip,
+// orthogonal rotate, invert, resize, render slots, UDIM tiles,
+// sampling, frame change and save/pack decisions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_ops.cc";
 pub const ORIGINAL_LINES: u32 = 4711;

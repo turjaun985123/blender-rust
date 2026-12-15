@@ -1,4 +1,4 @@
-//! Graph editor cursor / hide / reveal operators and registration.
+// Graph editor cursor / hide / reveal operators and registration.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_ops.cc";
 pub const ORIGINAL_LINES: u32 = 567;
 pub const STATUS: &str = "written-partial: notifiers, scrubbing state, channel-setting flush and keymap system omitted; local stand-ins used";

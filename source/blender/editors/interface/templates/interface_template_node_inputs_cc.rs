@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_node_inputs.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_node_inputs.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_node_inputs.cc";
 pub const ORIGINAL_LINES: u32 = 248;
 pub const STATUS: &str = "written-partial: socket button drawing and RNA node pointers omitted; input/panel traversal, used-input detection and closure handling implemented over stand-ins";
 
-//! Node-inputs template: draws a node's input sockets grouped by panels.
+// Node-inputs template: draws a node's input sockets grouped by panels.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SocketKind { Float, Int, Bool, Vector, Color, String, Shader, Geometry, Closure, Menu }
 impl SocketKind { pub fn is_value(self) -> bool { matches!(self,

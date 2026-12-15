@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `filelist_readjob.cc`: lifecycle of the
-//! background job that fills a file list (init/start/update/timer/end/free),
-//! plus blocking-run and stop/running queries.
+// Rust equivalent of Blender `filelist_readjob.cc`: lifecycle of the
+// background job that fills a file list (init/start/update/timer/end/free),
+// plus blocking-run and stop/running queries.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob.cc";

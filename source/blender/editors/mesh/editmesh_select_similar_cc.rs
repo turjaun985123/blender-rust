@@ -1,15 +1,15 @@
-//! Select Similar operator (`MESH_OT_select_similar`).
-//! Mirrors `editmesh_select_similar.cc`: extend the selection to
-//! vertices/edges/faces whose property (normal, counts, length,
-//! area, material, crease, ...) matches the already-selected elements
-//! under an Equal/Greater/Less comparison with a threshold. The type
-//! value ranges dispatch: <100 vertex, <200 edge, otherwise face.
-//! Reference values are gathered from selected elements across all
-//! edit-mode objects first, then every object is scanned.
-//!
-//! Stand-ins carry precomputed element properties (world-space where
-//! upstream transforms them); KD-trees are replaced by linear nearest
-//! searches with identical comparison semantics.
+// Select Similar operator (`MESH_OT_select_similar`).
+// Mirrors `editmesh_select_similar.cc`: extend the selection to
+// vertices/edges/faces whose property (normal, counts, length,
+// area, material, crease, ...) matches the already-selected elements
+// under an Equal/Greater/Less comparison with a threshold. The type
+// value ranges dispatch: <100 vertex, <200 edge, otherwise face.
+// Reference values are gathered from selected elements across all
+// edit-mode objects first, then every object is scanned.
+//
+// Stand-ins carry precomputed element properties (world-space where
+// upstream transforms them); KD-trees are replaced by linear nearest
+// searches with identical comparison semantics.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_select_similar.cc";
 pub const ORIGINAL_LINES: u32 = 1394;

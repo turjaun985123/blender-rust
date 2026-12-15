@@ -1,6 +1,6 @@
-//! Add-modifier asset menus: catalog tree filtering (geometry-node
-//! modifier assets), unassigned/local asset handling, root catalog
-//! menu composition per object type, and the add-node-group operator.
+// Add-modifier asset menus: catalog tree filtering (geometry-node
+// modifier assets), unassigned/local asset handling, root catalog
+// menu composition per object type, and the add-node-group operator.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/add_modifier_assets.cc";
 pub const ORIGINAL_LINES: u32 = 447;
 pub const STATUS: &str = "written-partial: asset-system library loading, UI menu drawing, RNA operator plumbing and modifier creation internals omitted; catalog filtering/tree, menu composition and operator resolution logic implemented over stand-ins";

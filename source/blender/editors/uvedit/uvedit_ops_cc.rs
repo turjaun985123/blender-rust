@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_ops.cc`.
-//! Operator definitions verified against upstream; logic over stand-in loops.
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_ops.cc`.
+// Operator definitions verified against upstream; logic over stand-in loops.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_ops.cc";
 pub const ORIGINAL_LINES: u32 = 2972;

@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `transform_gizmo_3d_shear.cc`: shear gizmo
-//! group (VIEW3D_GGT_xform_shear) — 3x2 axis arrows plus 4 view-aligned
-//! arrows, all invoking TRANSFORM_OT_shear with orientation properties.
+// Rust equivalent of Blender `transform_gizmo_3d_shear.cc`: shear gizmo
+// group (VIEW3D_GGT_xform_shear) — 3x2 axis arrows plus 4 view-aligned
+// arrows, all invoking TRANSFORM_OT_shear with orientation properties.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo_3d_shear.cc";
 pub const ORIGINAL_LINES: u32 = 271;

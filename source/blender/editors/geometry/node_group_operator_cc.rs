@@ -1,7 +1,7 @@
-//! Node-group operators ("node tools"): register geometry node
-//! groups/assets as operators, catalog menu tree, run execution.
-//! Registration/idname/hash/tree logic is real; node evaluation,
-//! depsgraph building and RNA struct generation are recorded.
+// Node-group operators ("node tools"): register geometry node
+// groups/assets as operators, catalog menu tree, run execution.
+// Registration/idname/hash/tree logic is real; node evaluation,
+// depsgraph building and RNA struct generation are recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/node_group_operator.cc";
 pub const ORIGINAL_LINES: u32 = 2181;
 pub const STATUS: &str =

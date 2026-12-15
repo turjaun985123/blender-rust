@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_project_splash.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_project_splash.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_project_splash.cc";
 pub const ORIGINAL_LINES: u32 = 98;
 pub const STATUS: &str = "written";
 
-//! Project splash-image template.
+// Project splash-image template.
 pub const CREATE_OPERATOR: &str = "PROJECT_OT_splash_image_create";
 pub const CLEAR_OPERATOR: &str = "PROJECT_OT_splash_image_clear";
 pub const PREVIEW_MAX_WIDTH: u32 = 1000;

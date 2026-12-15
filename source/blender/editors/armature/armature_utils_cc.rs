@@ -1,7 +1,7 @@
-//! Armature edit-mode utilities: edit-bone list surgery, selection flag
-//! handling, mirrored-bone lookup, bone matrix conversion, and the
-//! edit<->rest pose conversion (`make_boneList`, `ED_armature_from_edit`,
-//! `ED_armature_to_edit`). Depsgraph/RNA tagging is recorded as actions.
+// Armature edit-mode utilities: edit-bone list surgery, selection flag
+// handling, mirrored-bone lookup, bone matrix conversion, and the
+// edit<->rest pose conversion (`make_boneList`, `ED_armature_from_edit`,
+// `ED_armature_to_edit`). Depsgraph/RNA tagging is recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_utils.cc";
 pub const ORIGINAL_LINES: u32 = 1008;
 pub const STATUS: &str =

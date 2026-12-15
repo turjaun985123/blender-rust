@@ -1,5 +1,5 @@
-//! Rust equivalent of the private window declarations: message box,
-//! GPU-backend context choice, and client-side decoration (CSD) layout.
+// Rust equivalent of the private window declarations: message box,
+// GPU-backend context choice, and client-side decoration (CSD) layout.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_window_private.hh";
 pub const ORIGINAL_LINES: u32 = 157;

@@ -1,7 +1,7 @@
-//! Toolbar tool-system (stand-in port).
-//! Workspace/tool/brush/screen records are owned plain data; Python tool
-//! definitions, RNA, gizmo groups and asset system are modelled as
-//! lookup inputs and recorded actions. Key/mode/brush binding logic is real.
+// Toolbar tool-system (stand-in port).
+// Workspace/tool/brush/screen records are owned plain data; Python tool
+// definitions, RNA, gizmo groups and asset system are modelled as
+// lookup inputs and recorded actions. Key/mode/brush binding logic is real.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_toolsystem.cc";
 pub const ORIGINAL_LINES: u32 = 1358;
 pub const STATUS: &str = "written-partial: Python ToolDef lookup, RNA, gizmo-group registry, asset/brush datablocks and message bus modelled as inputs/recorded actions";

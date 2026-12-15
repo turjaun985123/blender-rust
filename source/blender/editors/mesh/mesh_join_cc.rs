@@ -1,6 +1,6 @@
-//! Mesh join: merge several objects' geometry into one — positions,
-//! normals, vertex groups, shape keys, generic attributes, materials
-//! and face sets — over stand-in per-object mesh data.
+// Mesh join: merge several objects' geometry into one — positions,
+// normals, vertex groups, shape keys, generic attributes, materials
+// and face sets — over stand-in per-object mesh data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/mesh_join.cc";
 pub const ORIGINAL_LINES: u32 = 809;
 pub const STATUS: &str = "written-partial: DNA/Main object handling, depsgraph evaluated meshes, modifier/shape-key RNA plumbing and attribute domain conversion omitted; join logic for geometry, groups, materials, shape keys and attributes implemented over stand-ins";

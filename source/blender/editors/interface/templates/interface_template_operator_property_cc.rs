@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_operator_property.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_operator_property.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_operator_property.cc";
 pub const ORIGINAL_LINES: u32 = 598;
 pub const STATUS: &str = "written-partial: RNA operator property buttons and file-selector drawing omitted; property polling, recursive layout plan, redo/import/export control logic implemented over stand-ins";
 
-//! Operator-properties template (redo panel, collection import/export).
+// Operator-properties template (redo panel, collection import/export).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PropKind { Bool, Int, Float, String, Enum, Pointer, Collection }
 #[derive(Clone, Debug, PartialEq, Eq)]

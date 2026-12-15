@@ -1,8 +1,8 @@
-//! Multires bake operator (`OBJECT_OT_bake_image`) and its job plumbing.
-//! Conversion over stand-ins: validation (`multiresbake_check`), image
-//! clearing, job snapshot/start/free, modal ESC handling and dispatch are
-//! reproduced; the actual `RE_multires_bake_images` rasterizer and real
-//! image buffers are caller callbacks / pixel vectors.
+// Multires bake operator (`OBJECT_OT_bake_image`) and its job plumbing.
+// Conversion over stand-ins: validation (`multiresbake_check`), image
+// clearing, job snapshot/start/free, modal ESC handling and dispatch are
+// reproduced; the actual `RE_multires_bake_images` rasterizer and real
+// image buffers are caller callbacks / pixel vectors.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_bake.cc";
 pub const ORIGINAL_LINES: u32 = 569;

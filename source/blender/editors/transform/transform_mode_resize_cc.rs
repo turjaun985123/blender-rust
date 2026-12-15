@@ -1,11 +1,11 @@
 
-#![allow(dead_code)]
-//! Resize (scale): scales elements about the center, per-axis or uniform.
-//!
-//! Self-contained Rust equivalent over local stand-in types: the mode's
-//! configuration, value computation and per-element application are real;
-//! Blender context, RNA, drawing and the snap/modal event machinery that
-//! feed these values in the full editor are represented by plain inputs.
+// #![allow(dead_code)]
+// Resize (scale): scales elements about the center, per-axis or uniform.
+//
+// Self-contained Rust equivalent over local stand-in types: the mode's
+// configuration, value computation and per-element application are real;
+// Blender context, RNA, drawing and the snap/modal event machinery that
+// feed these values in the full editor are represented by plain inputs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_resize.cc";
 pub const ORIGINAL_LINES: u32 = 356;

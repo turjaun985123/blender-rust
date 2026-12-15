@@ -1,5 +1,5 @@
-//! Histogram computation over float or byte RGBA pixels, with an optional
-//! per-pixel scope-space transform supplied by colour management.
+// Histogram computation over float or byte RGBA pixels, with an optional
+// per-pixel scope-space transform supplied by colour management.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_scopes.cc";
 pub const ORIGINAL_LINES: u32 = 142;
 pub const STATUS: &str = "written-partial: OCIO display processor construction and parallel reduction omitted; transform is a caller-supplied closure, accumulation is chunked serially";

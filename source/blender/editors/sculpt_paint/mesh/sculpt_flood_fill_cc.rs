@@ -1,4 +1,4 @@
-//! Flood-fill traversal over mesh, grids and BMesh stand-ins.
+// Flood-fill traversal over mesh, grids and BMesh stand-ins.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_flood_fill.cc";
 pub const ORIGINAL_LINES: u32 = 204;
 pub const STATUS: &str = "written-partial: SubdivCCG coord adjacency, BMesh edge loops and PBVH fake-neighbor generation replaced by adjacency lists";

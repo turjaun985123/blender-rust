@@ -1,6 +1,6 @@
-//! Mesh data layers: UV maps, color attributes, skin / face-set /
-//! mask / custom-split-normal layers, geometry element add/remove
-//! bookkeeping and face splitting, over stand-in layer storage.
+// Mesh data layers: UV maps, color attributes, skin / face-set /
+// mask / custom-split-normal layers, geometry element add/remove
+// bookkeeping and face splitting, over stand-in layer storage.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/mesh_data.cc";
 pub const ORIGINAL_LINES: u32 = 1123;
 pub const STATUS: &str = "written-partial: DNA CustomData internals, BKE attribute API, RNA/UI integration and depsgraph tagging omitted; layer lifecycle, UV reset/pin, element add/remove and split logic implemented over stand-ins";

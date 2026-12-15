@@ -1,8 +1,8 @@
-//! Object editor API: add/duplicate/delete, mode switching, constraints and operators.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Object editor API: add/duplicate/delete, mode switching, constraints and operators.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_object.hh";
 pub const ORIGINAL_LINES: u32 = 635;

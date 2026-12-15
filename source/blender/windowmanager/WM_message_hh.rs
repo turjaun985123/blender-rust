@@ -1,8 +1,8 @@
-//! Umbrella header: the original file only re-exports the message-bus
-//! header (`message_bus/wm_message_bus.hh`) so includers of
-//! `WM_message.hh` see the full message-bus API. This module records
-//! that re-export and the symbols it brings into scope; the message-bus
-//! types themselves live with their own mirrored file.
+// Umbrella header: the original file only re-exports the message-bus
+// header (`message_bus/wm_message_bus.hh`) so includers of
+// `WM_message.hh` see the full message-bus API. This module records
+// that re-export and the symbols it brings into scope; the message-bus
+// types themselves live with their own mirrored file.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/WM_message.hh";
 pub const ORIGINAL_LINES: u32 = 11;

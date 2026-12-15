@@ -1,5 +1,5 @@
-//! Build description mirror: include paths, sources and link libraries
-//! for the `bf_editor_space_userpref` editor library, including conditional additions.
+// Build description mirror: include paths, sources and link libraries
+// for the `bf_editor_space_userpref` editor library, including conditional additions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 40;

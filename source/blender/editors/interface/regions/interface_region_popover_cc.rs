@@ -1,6 +1,6 @@
-//! Popover region: panel popovers attached to a button (or free-floating),
-//! direction/bounds resolution, keymap handling and begin/end API over
-//! stand-ins. Live block creation/handlers are recorded as actions.
+// Popover region: panel popovers attached to a button (or free-floating),
+// direction/bounds resolution, keymap handling and begin/end API over
+// stand-ins. Live block creation/handlers are recorded as actions.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_popover.cc";
 pub const ORIGINAL_LINES: u32 = 469;

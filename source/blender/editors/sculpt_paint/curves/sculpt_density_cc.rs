@@ -1,5 +1,5 @@
-//! Density brush: add curves at a minimum distance, or subtract nearby curves.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Density brush: add curves at a minimum distance, or subtract nearby curves.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_density.cc";
 pub const ORIGINAL_LINES:u32=889;
 pub const STATUS:&str="written-partial: surface BVH/UV interpolation of new roots, evaluated mesh, threading, attribute copying omitted";

@@ -1,5 +1,5 @@
-//! Slide brush: move curve roots along the surface, shape preserved.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Slide brush: move curve roots along the surface, shape preserved.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_slide.cc";
 pub const ORIGINAL_LINES:u32=510;
 pub const STATUS:&str="written-partial: surface BVH root re-attachment/UV update, screen falloff, threading omitted";

@@ -1,10 +1,10 @@
-//! Data-block eyedropper (`UI_OT_eyedropper_id`): sample an ID from
-//! the 3D View (object or its data, matching the expected ID code)
-//! or Outliner into a pointer property, with incompatible-type
-//! cursor messaging, cancel-restore and poll checks.
-//!
-//! Scene/RNA access via stand-in hits and recorded actions; the
-//! compatibility and modal logic is real.
+// Data-block eyedropper (`UI_OT_eyedropper_id`): sample an ID from
+// the 3D View (object or its data, matching the expected ID code)
+// or Outliner into a pointer property, with incompatible-type
+// cursor messaging, cancel-restore and poll checks.
+//
+// Scene/RNA access via stand-in hits and recorded actions; the
+// compatibility and modal logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_datablock.cc";
 pub const ORIGINAL_LINES: u32 = 373;

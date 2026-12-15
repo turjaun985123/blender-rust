@@ -1,11 +1,11 @@
-//! Color-band eyedroppers (`UI_OT_eyedropper_colorramp` drag-sample
-//! and `UI_OT_eyedropper_colorramp_point` point-sample): collect
-//! colors along a drag segment (Bresenham) or per click, build a
-//! filtered color ramp from the samples, restore the initial band
-//! on cancel, remove-last-point support.
-//!
-//! Pixel sampling is a supplied callback stand-in; segment walking,
-//! ramp building/filtering and modal flow are real.
+// Color-band eyedroppers (`UI_OT_eyedropper_colorramp` drag-sample
+// and `UI_OT_eyedropper_colorramp_point` point-sample): collect
+// colors along a drag segment (Bresenham) or per click, build a
+// filtered color ramp from the samples, restore the initial band
+// on cancel, remove-last-point support.
+//
+// Pixel sampling is a supplied callback stand-in; segment walking,
+// ramp building/filtering and modal flow are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_colorband.cc";
 pub const ORIGINAL_LINES: u32 = 362;

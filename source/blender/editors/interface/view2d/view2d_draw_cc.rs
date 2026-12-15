@@ -1,5 +1,5 @@
-//! View2D grid/scale drawing calculations.
-//! Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
+// View2D grid/scale drawing calculations.
+// Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d_draw.cc";
 pub const ORIGINAL_LINES: u32 = 628;
 pub const STATUS: &str = "written-partial: GPU line/text drawing, theme colours, font measurement";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/anim_ipo_utils.cc`.
-//! FCurve display names and rainbow channel colour. Live RNA
-//! resolution is caller-supplied resolved data; naming/colour logic
-//! is implemented here.
+// Rust port of `source/blender/editors/animation/anim_ipo_utils.cc`.
+// FCurve display names and rainbow channel colour. Live RNA
+// resolution is caller-supplied resolved data; naming/colour logic
+// is implemented here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_ipo_utils.cc";
 pub const ORIGINAL_LINES: u32 = 343;

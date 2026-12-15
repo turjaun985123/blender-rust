@@ -1,5 +1,5 @@
-//! Grease-pencil layer tree: layer/group hierarchy, row toggle
-//! states with parent-gating, rename/delete, drag-and-drop moves.
+// Grease-pencil layer tree: layer/group hierarchy, row toggle
+// states with parent-gating, rename/delete, drag-and-drop moves.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_grease_pencil_layer_tree.cc";
 pub const ORIGINAL_LINES: u32 = 590;

@@ -1,11 +1,11 @@
-//! Button/panel context menus: shortcut assignment, Quick
-//! Favorites (user menu), and the big conditional menu built for
-//! a hovered button (keyframes, drivers, overrides, reset/copy,
-//! path/asset/link extras, docs, region tools).
-//!
-//! RNA/keymap/layout execution are stand-ins: the caller supplies
-//! a resolved button snapshot, and builders return ordered menu
-//! items (operator idname, label, icon, `all` flag) plus actions.
+// Button/panel context menus: shortcut assignment, Quick
+// Favorites (user menu), and the big conditional menu built for
+// a hovered button (keyframes, drivers, overrides, reset/copy,
+// path/asset/link extras, docs, region tools).
+//
+// RNA/keymap/layout execution are stand-ins: the caller supplies
+// a resolved button snapshot, and builders return ordered menu
+// items (operator idname, label, icon, `all` flag) plus actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_context_menu.cc";
 pub const ORIGINAL_LINES: u32 = 1524;

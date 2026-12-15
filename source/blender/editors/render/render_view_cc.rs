@@ -1,9 +1,9 @@
-//! Render view show/cancel: area selection decision logic.
-//!
-//! Original: `source/blender/editors/render/render_view.cc` (418 lines, upstream commit 7d892b4e).
-//! Self-contained Rust re-implementation over stand-in types; no upstream
-//! code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
-//! by the plain data types below so the logic is testable in isolation.
+// Render view show/cancel: area selection decision logic.
+//
+// Original: `source/blender/editors/render/render_view.cc` (418 lines, upstream commit 7d892b4e).
+// Self-contained Rust re-implementation over stand-in types; no upstream
+// code copied. Host integration (DNA/RNA/window-manager/GPU) is modelled
+// by the plain data types below so the logic is testable in isolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/render/render_view.cc";
 pub const ORIGINAL_LINES: u32 = 418;

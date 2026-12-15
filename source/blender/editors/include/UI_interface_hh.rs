@@ -1,9 +1,9 @@
-//! UI interface (C++ side): button callbacks, context-path
-//! breadcrumbs, attribute / grease-pencil layer search items, asset
-//! shelf popover, drag-and-drop targets and behaviour, UI list
-//! filtering/sorting, and alert dialogs. Search/filter/drop logic is
-//! real; layout construction and operator execution are recorded as
-//! actions.
+// UI interface (C++ side): button callbacks, context-path
+// breadcrumbs, attribute / grease-pencil layer search items, asset
+// shelf popover, drag-and-drop targets and behaviour, UI list
+// filtering/sorting, and alert dialogs. Search/filter/drop logic is
+// real; layout construction and operator execution are recorded as
+// actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_interface.hh";
 pub const ORIGINAL_LINES: u32 = 282;

@@ -1,11 +1,11 @@
-//! Mesh Laplacian algorithms: cotangent-weighted Laplacian system,
-//! heat-diffusion bone weighting, and harmonic-coordinate mesh-deform
-//! cage binding.
-//!
-//! The sparse Eigen solver upstream is replaced by a dense Gaussian
-//! elimination over the same assembled matrix (adequate for the
-//! stand-in scale; recorded in STATUS). BVH ray casts are brute-force
-//! triangle intersections with the same visibility semantics.
+// Mesh Laplacian algorithms: cotangent-weighted Laplacian system,
+// heat-diffusion bone weighting, and harmonic-coordinate mesh-deform
+// cage binding.
+//
+// The sparse Eigen solver upstream is replaced by a dense Gaussian
+// elimination over the same assembled matrix (adequate for the
+// stand-in scale; recorded in STATUS). BVH ray casts are brute-force
+// triangle intersections with the same visibility semantics.
 
 use std::collections::HashMap;
 

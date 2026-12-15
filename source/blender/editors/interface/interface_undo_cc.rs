@@ -1,12 +1,12 @@
-//! Text-field undo stack for UI widgets that manage their own editing
-//! state (`UndoStack_Text` upstream).
-//!
-//! Upstream this is a doubly linked list of states, each holding a
-//! cursor index and an owned copy of the text, with a `current` pointer
-//! that undo/redo move along the list. Pushing first deletes every
-//! state after `current` (the redo tail). This port keeps exactly those
-//! semantics over a `Vec` plus a current index: states after the
-//! current index are the redo tail, and a push truncates them first.
+// Text-field undo stack for UI widgets that manage their own editing
+// state (`UndoStack_Text` upstream).
+//
+// Upstream this is a doubly linked list of states, each holding a
+// cursor index and an owned copy of the text, with a `current` pointer
+// that undo/redo move along the list. Pushing first deletes every
+// state after `current` (the redo tail). This port keeps exactly those
+// semantics over a `Vec` plus a current index: states after the
+// current index are the redo tail, and a push truncates them first.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_undo.cc";
 pub const ORIGINAL_LINES: u32 = 118;

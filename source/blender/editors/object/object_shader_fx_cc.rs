@@ -1,9 +1,9 @@
-//! Grease Pencil shader-effect stack operators.
-//! Mirrors `object_shader_fx.cc`: add/remove/clear/move/copy/link of
-//! `ShaderFxData` on a Grease Pencil object, the generic edit poll
-//! (context pointer or active object, library-override gate), and the
-//! six `OBJECT_OT_shaderfx_*` operator definitions. Depsgraph tagging
-//! and notifiers are modelled as flags on the stand-in object.
+// Grease Pencil shader-effect stack operators.
+// Mirrors `object_shader_fx.cc`: add/remove/clear/move/copy/link of
+// `ShaderFxData` on a Grease Pencil object, the generic edit poll
+// (context pointer or active object, library-override gate), and the
+// six `OBJECT_OT_shaderfx_*` operator definitions. Depsgraph tagging
+// and notifiers are modelled as flags on the stand-in object.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_shader_fx.cc";
 pub const ORIGINAL_LINES: u32 = 735;

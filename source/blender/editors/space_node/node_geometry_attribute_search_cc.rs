@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `node_geometry_attribute_search.cc`:
-//! attribute-name search for geometry node string sockets, driven by
-//! evaluation-log attribute info. UI button creation and the live eval
-//! log are modelled with local stand-in types.
+// Rust equivalent of upstream `node_geometry_attribute_search.cc`:
+// attribute-name search for geometry node string sockets, driven by
+// evaluation-log attribute info. UI button creation and the live eval
+// log are modelled with local stand-in types.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_node/node_geometry_attribute_search.cc";

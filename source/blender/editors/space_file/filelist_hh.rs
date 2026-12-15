@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist.hh`: public file-list interface —
-//! entry/selection types and the operations the file/asset browsers use.
+// Rust equivalent of Blender `filelist.hh`: public file-list interface —
+// entry/selection types and the operations the file/asset browsers use.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/filelist.hh";
 pub const ORIGINAL_LINES: u32 = 260;

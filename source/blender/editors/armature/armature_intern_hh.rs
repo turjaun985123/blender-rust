@@ -1,7 +1,7 @@
-//! Internal declarations shared by the armature editor translation units:
-//! operator registration entry points, pose-sliding subject records, and
-//! cross-file helper signatures. Declarations only upstream, so this port
-//! is the declaration table plus the small value types it defines.
+// Internal declarations shared by the armature editor translation units:
+// operator registration entry points, pose-sliding subject records, and
+// cross-file helper signatures. Declarations only upstream, so this port
+// is the declaration table plus the small value types it defines.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_intern.hh";
 pub const ORIGINAL_LINES: u32 = 332;
 pub const STATUS: &str = "written";

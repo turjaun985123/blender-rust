@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream `wm_keymap.cc`: key-config/keymap/item
-//! storage, diff & patch of user keymaps, modal keymaps, event-string
-//! formatting, operator shortcut lookup, and final-configuration update,
-//! over stand-in records. RNA/IDProperty/font/i18n effects are modelled as
-//! property bags and recorded actions.
+// Rust equivalent of upstream `wm_keymap.cc`: key-config/keymap/item
+// storage, diff & patch of user keymaps, modal keymaps, event-string
+// formatting, operator shortcut lookup, and final-configuration update,
+// over stand-in records. RNA/IDProperty/font/i18n effects are modelled as
+// property bags and recorded actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_keymap.cc";
 pub const ORIGINAL_LINES: u32 = 2321;

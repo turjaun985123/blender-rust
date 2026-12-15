@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/util/ed_draw.cc` (write-only conversion).
-//! Self-contained: local stand-in types replace DNA/RNA/context types.
+// Rust equivalent of upstream `source/blender/editors/util/ed_draw.cc` (write-only conversion).
+// Self-contained: local stand-in types replace DNA/RNA/context types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/ed_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1244;

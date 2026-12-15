@@ -1,4 +1,4 @@
-//! POV-Ray scene syntax highlighting: keyword tables and per-line formatting with C-style comment and string continuation.
+// POV-Ray scene syntax highlighting: keyword tables and per-line formatting with C-style comment and string continuation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_text/text_format_pov.cc";
 pub const ORIGINAL_LINES: u32 = 961;

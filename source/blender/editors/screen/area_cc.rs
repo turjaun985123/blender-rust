@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/screen/area.cc`.
-//! Area/region core logic over stand-ins: redraw tagging, action
-//! zones, region overlap rules, region-rect layout (recursive
-//! remainder carving), header/global sizes, workspace status items,
-//! space swapping, search filters, panel categories, visible rect,
-//! grid lines, metadata fields and snap-size application.
+// Rust port of `source/blender/editors/screen/area.cc`.
+// Area/region core logic over stand-ins: redraw tagging, action
+// zones, region overlap rules, region-rect layout (recursive
+// remainder carving), header/global sizes, workspace status items,
+// space swapping, search filters, panel categories, visible rect,
+// grid lines, metadata fields and snap-size application.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/area.cc";
 pub const ORIGINAL_LINES: u32 = 4929;

@@ -1,5 +1,5 @@
-//! Edge-pan state, speed ramp and operator properties.
-//! Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
+// Edge-pan state, speed ramp and operator properties.
+// Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d_edge_pan.cc";
 pub const ORIGINAL_LINES: u32 = 387;
 pub const STATUS: &str = "written-partial: WM timer/event integration, region lookup";

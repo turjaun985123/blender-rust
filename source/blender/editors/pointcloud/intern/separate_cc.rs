@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/pointcloud/intern/separate.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/pointcloud/intern/separate.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/intern/separate.cc";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written";

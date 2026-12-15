@@ -1,10 +1,10 @@
-//! Rust conversion of `transform_convert.hh`.
-//!
-//! Declares the conversion-backend interface (`TransConvertTypeInfo`), the
-//! auxiliary structs shared between backends (edge/vert slide, curves,
-//! islands, mirror, crazy-space, sequencer) and the registry of backend
-//! names. Function-pointer slots become named callback descriptors so the
-//! table stays data, matching how the C++ table is used for dispatch.
+// Rust conversion of `transform_convert.hh`.
+//
+// Declares the conversion-backend interface (`TransConvertTypeInfo`), the
+// auxiliary structs shared between backends (edge/vert slide, curves,
+// islands, mirror, crazy-space, sequencer) and the registry of backend
+// names. Function-pointer slots become named callback descriptors so the
+// table stays data, matching how the C++ table is used for dispatch.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert.hh";
 pub const ORIGINAL_LINES: u32 = 482;

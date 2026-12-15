@@ -1,5 +1,5 @@
-//! Arrow preset mesh: octagonal shaft plus conical head along +Z.
-//! Dimensions are load-bearing: arrow3d selection code uses them.
+// Arrow preset mesh: octagonal shaft plus conical head along +Z.
+// Dimensions are load-bearing: arrow3d selection code uses them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/geometry/geom_arrow_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 64;
 pub const STATUS: &str = "written";

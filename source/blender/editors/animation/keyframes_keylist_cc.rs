@@ -1,11 +1,11 @@
-//! `AnimKeylist`: columns of keys sharing a frame, plus key-blocks
-//! (held ranges), built from F-Curves / summaries / grease-pencil cels
-//! / mask shapes / sequencer strips, with exact/next/prev/closest
-//! lookup for dope-sheet drawing and navigation.
-//!
-//! Source traversal over Scene/Object/Action/GPencil/Mask/Sequencer
-//! DNA is modelled by feeding already-collected [`KeySource`] entries;
-//! the column/block computation and lookup logic is substantive.
+// `AnimKeylist`: columns of keys sharing a frame, plus key-blocks
+// (held ranges), built from F-Curves / summaries / grease-pencil cels
+// / mask shapes / sequencer strips, with exact/next/prev/closest
+// lookup for dope-sheet drawing and navigation.
+//
+// Source traversal over Scene/Object/Action/GPencil/Mask/Sequencer
+// DNA is modelled by feeding already-collected [`KeySource`] entries;
+// the column/block computation and lookup logic is substantive.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyframes_keylist.cc";
 pub const ORIGINAL_LINES: u32 = 1504;

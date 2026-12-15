@@ -1,5 +1,5 @@
-//! Search-box region: item collection, selection/scroll state, sizing,
-//! event handling and layout geometry over stand-in button/region types.
+// Search-box region: item collection, selection/scroll state, sizing,
+// event handling and layout geometry over stand-in button/region types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/regions/interface_region_search.cc";
 pub const ORIGINAL_LINES: u32 = 1269;

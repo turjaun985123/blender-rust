@@ -1,9 +1,9 @@
-//! The public window-manager API surface. Typed stand-in state covers
-//! init state, capabilities, cursor, clipboard, progress, jobs and
-//! operator/menu/panel/ui-list registries; every declared function is
-//! in `API_FUNCTIONS` and can be dispatched through `WmApi::call`,
-//! which validates the name and records the action instead of
-//! performing GHOST/platform/GPU/UI effects.
+// The public window-manager API surface. Typed stand-in state covers
+// init state, capabilities, cursor, clipboard, progress, jobs and
+// operator/menu/panel/ui-list registries; every declared function is
+// in `API_FUNCTIONS` and can be dispatched through `WmApi::call`,
+// which validates the name and records the action instead of
+// performing GHOST/platform/GPU/UI effects.
 
 use std::collections::BTreeMap;
 

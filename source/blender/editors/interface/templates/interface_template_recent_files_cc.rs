@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_recent_files.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_recent_files.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_recent_files.cc";
 pub const ORIGINAL_LINES: u32 = 332;
 pub const STATUS: &str = "written-partial: tooltip image loading and button drawing omitted; recent-file/project selection, grouping, icons and tooltip text implemented over stand-ins";
 
-//! Recent files / recent projects splash template.
+// Recent files / recent projects splash template.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RecentFile { pub filepath: String, pub exists: bool }
 #[derive(Clone, Debug, PartialEq, Eq)]

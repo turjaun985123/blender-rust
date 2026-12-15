@@ -1,8 +1,8 @@
-//! Mark/clear/copy asset-metadata declarations over ID stand-ins.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_mark_clear.hh` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Mark/clear/copy asset-metadata declarations over ID stand-ins.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_mark_clear.hh` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/ED_asset_mark_clear.hh";

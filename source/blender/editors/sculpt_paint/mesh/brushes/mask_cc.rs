@@ -1,7 +1,7 @@
-//! Mask brush: paint sculpt mask values instead of moving vertices.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
-//! Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
-//! upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
+// Mask brush: paint sculpt mask values instead of moving vertices.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
+// upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/mask.cc";
 pub const ORIGINAL_LINES: u32 = 279;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, brush factor/automasking/texture calculation, threading, clip/lock, bounds/undo tagging";

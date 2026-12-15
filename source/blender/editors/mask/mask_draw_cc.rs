@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_draw.cc";
 pub const ORIGINAL_LINES: u32 = 832;
 pub const STATUS: &str = "written-partial: GPU immediate-mode drawing, rasterised overlay texture and theme colour lookup";

@@ -1,8 +1,8 @@
-//! Physics editor API: particle edit mode and rigid-body add/remove.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Physics editor API: particle edit mode and rigid-body add/remove.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_physics.hh";
 pub const ORIGINAL_LINES: u32 = 53;

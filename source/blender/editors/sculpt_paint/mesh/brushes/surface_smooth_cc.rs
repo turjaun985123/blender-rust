@@ -1,5 +1,5 @@
-//! Surface Smooth brush: two-step Laplacian smoothing per iteration.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Surface Smooth brush: two-step Laplacian smoothing per iteration.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/surface_smooth.cc";
 pub const ORIGINAL_LINES: u32 = 469;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, factor/texture/automask calculation, threading, bounds/undo tagging";

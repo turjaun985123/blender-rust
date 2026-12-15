@@ -1,6 +1,6 @@
-//! Screen operators: area/region manipulation, frame/animation, cycling,
-//! repeat history, and the ED_operator_* poll family. Operator definition
-//! table mirrors upstream registrations; logic over stand-in types.
+// Screen operators: area/region manipulation, frame/animation, cycling,
+// repeat history, and the ED_operator_* poll family. Operator definition
+// table mirrors upstream registrations; logic over stand-in types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_ops.cc";
 pub const ORIGINAL_LINES: u32 = 8253;
 pub const STATUS: &str = "written-partial: modal event loops, GPU region drawing/blending, gesture handling and live WM/BKE screen/area mutation omitted";

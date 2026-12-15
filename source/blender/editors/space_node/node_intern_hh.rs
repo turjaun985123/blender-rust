@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `node_intern.hh`: shared internal types,
-//! layout constants and the declaration inventory of the node editor.
-//! Implementations live in their own modules; this file carries the
-//! data definitions and small inline logic from the header.
+// Rust equivalent of upstream `node_intern.hh`: shared internal types,
+// layout constants and the declaration inventory of the node editor.
+// Implementations live in their own modules; this file carries the
+// data definitions and small inline logic from the header.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_intern.hh";
 pub const ORIGINAL_LINES: u32 = 847;

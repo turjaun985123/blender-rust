@@ -1,6 +1,6 @@
-//! Theme resources: color-id -> theme-field table (275 entries),
-//! theme state, and the shade/blend/value accessors over a stand-in
-//! theme whose fields are addressed by their upstream path strings.
+// Theme resources: color-id -> theme-field table (275 entries),
+// theme state, and the shade/blend/value accessors over a stand-in
+// theme whose fields are addressed by their upstream path strings.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/resources.cc";
 pub const ORIGINAL_LINES: u32 = 1580;
 pub const STATUS: &str =

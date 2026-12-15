@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_light_linking.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_light_linking.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_light_linking.cc";
 pub const ORIGINAL_LINES: u32 = 472;
 pub const STATUS: &str = "written-partial: tree-view widget/drop-target rendering and RNA collection operators omitted; collection tree, drag/drop validation, reorder and link-state logic implemented over stand-ins";
 
-//! Light-linking collection tree template.
+// Light-linking collection tree template.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LinkState { Include, Exclude, Mixed }
 impl LinkState {

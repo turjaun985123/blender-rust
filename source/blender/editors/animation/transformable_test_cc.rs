@@ -1,6 +1,6 @@
-//! Tests for `AnimTransformable`: get/set values, rotation modes,
-//! blending toward targets, and axis constraints. The transformable
-//! is re-implemented over owned arrays (no Object/PoseChannel DNA).
+// Tests for `AnimTransformable`: get/set values, rotation modes,
+// blending toward targets, and axis constraints. The transformable
+// is re-implemented over owned arrays (no Object/PoseChannel DNA).
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/transformable_test.cc";

@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender `transform_gizmo_2d.cc`: 2D transform gizmo
-//! groups (xform with cage, xform without cage, resize, rotate) for image/
-//! clip/sequencer/node editors — bounds/pivot/rotation calculation, operator
-//! bindings with constraint axes, modal drag handling and callback tables.
+// Rust equivalent of Blender `transform_gizmo_2d.cc`: 2D transform gizmo
+// groups (xform with cage, xform without cage, resize, rotate) for image/
+// clip/sequencer/node editors — bounds/pivot/rotation calculation, operator
+// bindings with constraint axes, modal drag handling and callback tables.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo_2d.cc";
 pub const ORIGINAL_LINES: u32 = 1066;

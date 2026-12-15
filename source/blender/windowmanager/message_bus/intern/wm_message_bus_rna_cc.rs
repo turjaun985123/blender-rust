@@ -1,5 +1,5 @@
-//! Rust equivalent of the RNA message type, including anonymous
-//! (type/property-wide) subscribers and ID update/remove handling.
+// Rust equivalent of the RNA message type, including anonymous
+// (type/property-wide) subscribers and ID update/remove handling.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/message_bus/intern/wm_message_bus_rna.cc";

@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/physics/physics_intern.hh` (editors; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/physics_intern.hh` (editors; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/physics_intern.hh";
 pub const ORIGINAL_LINES: u32 = 162;
 pub const STATUS: &str = "written";
 
-//! Internal declarations: forward types + operator registration entry points.
+// Internal declarations: forward types + operator registration entry points.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct DepsgraphId(pub u64);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct ObjectId(pub u64);
 #[derive(Clone, Copy, Debug, PartialEq, Eq)] pub struct SceneId(pub u64);

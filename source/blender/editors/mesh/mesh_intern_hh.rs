@@ -1,6 +1,6 @@
-//! Internal mesh-editor declarations: every operator/gizmo/utility
-//! declared by the original header, grouped, plus the shared stand-in
-//! types those declarations operate on.
+// Internal mesh-editor declarations: every operator/gizmo/utility
+// declared by the original header, grouped, plus the shared stand-in
+// types those declarations operate on.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/mesh_intern.hh";
 pub const ORIGINAL_LINES: u32 = 361;
 pub const STATUS: &str = "written";

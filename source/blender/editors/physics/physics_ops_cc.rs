@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/editors/physics/physics_ops.cc` (editors; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/physics/physics_ops.cc` (editors; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/physics_ops.cc";
 pub const ORIGINAL_LINES: u32 = 194;
 pub const STATUS: &str = "written";
 
-//! Registration of physics operator types and the Particle keymap.
+// Registration of physics operator types and the Particle keymap.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct KeymapDef { pub name: &'static str, pub space: &'static str, pub region: &'static str, pub poll: &'static str }
 pub const PARTICLE_KEYMAP: KeymapDef = KeymapDef { name: "Particle", space: "SPACE_EMPTY",

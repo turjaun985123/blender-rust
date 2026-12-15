@@ -1,4 +1,4 @@
-//! Build manifest for the sound editor library `bf_editor_sound`.
+// Build manifest for the sound editor library `bf_editor_sound`.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sound/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 43;
 pub const STATUS: &str = "written";

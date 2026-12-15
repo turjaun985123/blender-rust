@@ -1,4 +1,4 @@
-//! Graph editor channel queries over local stand-in channels.
+// Graph editor channel queries over local stand-in channels.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/graph_query.cc";
 pub const ORIGINAL_LINES: u32 = 104;
 pub const STATUS: &str = "written-partial: real animfilter collection/grouping and UI-state arena omitted; local channel stand-ins used";

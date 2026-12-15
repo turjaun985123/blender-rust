@@ -1,8 +1,8 @@
-//! Build definition for `bf_editor_space_buttons`.
-//! Original: `source/blender/editors/space_buttons/CMakeLists.txt` (51 lines).
-//! STATUS: written — include/source/library lists modelled as data with
-//! lookup helpers; omitted: actual CMake execution.
-#![allow(dead_code)]
+// Build definition for `bf_editor_space_buttons`.
+// Original: `source/blender/editors/space_buttons/CMakeLists.txt` (51 lines).
+// STATUS: written — include/source/library lists modelled as data with
+// lookup helpers; omitted: actual CMake execution.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_buttons/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 51;
 pub const STATUS: &str = "written";

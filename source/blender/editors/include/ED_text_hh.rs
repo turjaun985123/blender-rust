@@ -1,8 +1,8 @@
-//! Text editor space interface: activating a text in a screen,
-//! visible-line / scroll-to-cursor geometry, cursor-to-pixel mapping,
-//! text undo type registration, and comment-prefix / syntax-highlight
-//! support queries. Geometry and language tables are real; screen and
-//! undo execution are recorded as actions.
+// Text editor space interface: activating a text in a screen,
+// visible-line / scroll-to-cursor geometry, cursor-to-pixel mapping,
+// text undo type registration, and comment-prefix / syntax-highlight
+// support queries. Geometry and language tables are real; screen and
+// undo execution are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_text.hh";
 pub const ORIGINAL_LINES: u32 = 51;

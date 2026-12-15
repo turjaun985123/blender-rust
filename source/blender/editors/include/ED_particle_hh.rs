@@ -1,8 +1,8 @@
-//! Particle/hair editing: particle edit mode, selection and operators.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// Particle/hair editing: particle edit mode, selection and operators.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_particle.hh";
 pub const ORIGINAL_LINES: u32 = 62;

@@ -1,11 +1,11 @@
-//! Bone-collection operators: add/remove/move collections, assign and
-//! unassign selected bones, select/deselect by collection, and the
-//! move/assign-to-collection menu operators.
-//!
-//! Collections form a tree stored as a flat array: roots come first in
-//! `root_count`, every entry knows its parent index and its child number
-//! among siblings. Membership is a set of collection indices per bone.
-//! UI menus, RNA and depsgraph tagging are recorded as [`Action`]s.
+// Bone-collection operators: add/remove/move collections, assign and
+// unassign selected bones, select/deselect by collection, and the
+// move/assign-to-collection menu operators.
+//
+// Collections form a tree stored as a flat array: roots come first in
+// `root_count`, every entry knows its parent index and its child number
+// among siblings. Membership is a set of collection indices per bone.
+// UI menus, RNA and depsgraph tagging are recorded as [`Action`]s.
 
 use std::collections::BTreeSet;
 

@@ -1,8 +1,8 @@
-//! Pose transforms: apply pose as rest pose, apply visual transform,
-//! copy/paste pose (with flip and blend factor), and clear
-//! location/rotation/scale/transforms/user-transforms, honouring
-//! locks, mirror editing and auto-keying. Copy-buffer file IO, RNA,
-//! depsgraph and notifiers are recorded as actions.
+// Pose transforms: apply pose as rest pose, apply visual transform,
+// copy/paste pose (with flip and blend factor), and clear
+// location/rotation/scale/transforms/user-transforms, honouring
+// locks, mirror editing and auto-keying. Copy-buffer file IO, RNA,
+// depsgraph and notifiers are recorded as actions.
 
 use std::collections::HashMap;
 

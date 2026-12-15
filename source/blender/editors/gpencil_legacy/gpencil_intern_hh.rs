@@ -1,8 +1,8 @@
-//! Internal declarations shared by the legacy Grease Pencil editor
-//! files: forward-declared types, the space-conversion record, the two
-//! stroke-coordinate helpers, the annotation operator declarations and
-//! the paint-mode enum. Declarations only upstream, so this port is
-//! the type/table surface plus small pure helpers over it.
+// Internal declarations shared by the legacy Grease Pencil editor
+// files: forward-declared types, the space-conversion record, the two
+// stroke-coordinate helpers, the annotation operator declarations and
+// the paint-mode enum. Declarations only upstream, so this port is
+// the type/table surface plus small pure helpers over it.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/gpencil_intern.hh";
 pub const ORIGINAL_LINES: u32 = 120;

@@ -1,4 +1,4 @@
-//! Declaration-side equivalent of the flat-colour quad/line batcher.
+// Declaration-side equivalent of the flat-colour quad/line batcher.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_quads_batch.hh";
 pub const ORIGINAL_LINES: u32 = 99;
 pub const STATUS: &str = "written";

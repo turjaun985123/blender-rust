@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_dragdrop_test.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_dragdrop_test.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_dragdrop_test.cc";
 pub const ORIGINAL_LINES: u32 = 92;
 pub const STATUS: &str = "written";
 
-//! Port of the upstream wmDrag path-data test (TEST(wm_drag, wmDragPath)),
-//! reimplemented over a local stand-in of the drag path accessors.
+// Port of the upstream wmDrag path-data test (TEST(wm_drag, wmDragPath)),
+// reimplemented over a local stand-in of the drag path accessors.
 pub const WM_DRAG_PATH: i8 = 4;
 pub const WM_DRAG_COLOR: i8 = 7;
 pub const FILE_TYPE_BLENDER: i32 = 1 << 2;

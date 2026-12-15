@@ -1,4 +1,4 @@
-//! Rust equivalent of upstream `source/blender/editors/util/select_utils.cc`.
+// Rust equivalent of upstream `source/blender/editors/util/select_utils.cc`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/util/select_utils.cc";
 pub const ORIGINAL_LINES: u32 = 224;

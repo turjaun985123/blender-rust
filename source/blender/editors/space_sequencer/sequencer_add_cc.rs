@@ -1,5 +1,5 @@
-//! Sequencer add-strip operators and shared placement/overlap logic.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Sequencer add-strip operators and shared placement/overlap logic.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_add.cc";
 pub const ORIGINAL_LINES: u32 = 2421;

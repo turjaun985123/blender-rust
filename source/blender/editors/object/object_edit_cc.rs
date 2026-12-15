@@ -1,7 +1,7 @@
-//! Rust conversion of `source/blender/editors/object/object_edit.cc`
-//! (upstream commit 7d892b4e): hide/show, edit/pose mode toggles, motion
-//! paths, shade smooth/flat, mode-set and move/link-to-collection ops.
-//! Operator definitions are data tables; logic runs over stand-ins.
+// Rust conversion of `source/blender/editors/object/object_edit.cc`
+// (upstream commit 7d892b4e): hide/show, edit/pose mode toggles, motion
+// paths, shade smooth/flat, mode-set and move/link-to-collection ops.
+// Operator definitions are data tables; logic runs over stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_edit.cc";
 pub const ORIGINAL_LINES: u32 = 2559;

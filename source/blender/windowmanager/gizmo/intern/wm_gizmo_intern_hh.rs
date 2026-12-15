@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_intern.hh` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_intern.hh` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_intern.hh";
 pub const ORIGINAL_LINES: u32 = 162;
 pub const STATUS: &str = "written";
 
-//! Internal gizmo declarations: visibility bits, tweak modal codes and the
-//! gizmo-map / gizmo-map-type records shared inside the gizmo subsystem.
+// Internal gizmo declarations: visibility bits, tweak modal codes and the
+// gizmo-map / gizmo-map-type records shared inside the gizmo subsystem.
 pub const WM_GIZMO_IS_VISIBLE_UPDATE: i32 = 1 << 0;
 pub const WM_GIZMO_IS_VISIBLE_DRAW: i32 = 1 << 1;
 pub const TWEAK_MODAL_CANCEL: i32 = 1;

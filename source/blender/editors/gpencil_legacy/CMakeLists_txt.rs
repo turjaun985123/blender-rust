@@ -1,6 +1,6 @@
-//! Build definition of the legacy annotation (gpencil_legacy) editor
-//! library, mirroring `CMakeLists.txt` as data: include paths, sources,
-//! linked libraries and the generated-RNA dependency.
+// Build definition of the legacy annotation (gpencil_legacy) editor
+// library, mirroring `CMakeLists.txt` as data: include paths, sources,
+// linked libraries and the generated-RNA dependency.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gpencil_legacy/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 46;

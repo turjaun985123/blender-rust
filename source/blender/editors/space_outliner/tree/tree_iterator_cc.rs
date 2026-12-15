@@ -1,5 +1,5 @@
-//! Outliner tree traversal implementation: preorder over all / open elements.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Outliner tree traversal implementation: preorder over all / open elements.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_iterator.cc";
 pub const ORIGINAL_LINES: u32 = 93;

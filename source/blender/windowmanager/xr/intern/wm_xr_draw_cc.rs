@@ -1,6 +1,6 @@
-//! Rust equivalent of XR drawing: pose/matrix conversion, per-eye
-//! view/projection matrices, passthrough flag, and controller
-//! model/aim draw commands (recorded for a GPU backend).
+// Rust equivalent of XR drawing: pose/matrix conversion, per-eye
+// view/projection matrices, passthrough flag, and controller
+// model/aim draw commands (recorded for a GPU backend).
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/windowmanager/xr/intern/wm_xr_draw.cc";

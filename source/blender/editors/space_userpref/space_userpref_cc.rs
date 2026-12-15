@@ -1,6 +1,6 @@
-//! Preferences space: region layout, property-search state and tab
-//! handling, and adding/removing asset libraries. Panel layout and
-//! off-screen search drawing are modeled as data and decisions.
+// Preferences space: region layout, property-search state and tab
+// handling, and adding/removing asset libraries. Panel layout and
+// off-screen search drawing are modeled as data and decisions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_userpref/space_userpref.cc";
 pub const ORIGINAL_LINES: u32 = 609;

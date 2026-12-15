@@ -1,5 +1,5 @@
-//! Color-ramp template: stop flip/distribute/add/remove/sort logic,
-//! tools menu and layout decisions over a stand-in ColorBand.
+// Color-ramp template: stop flip/distribute/add/remove/sort logic,
+// tools menu and layout decisions over a stand-in ColorBand.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_color_ramp.cc";
 pub const ORIGINAL_LINES: u32 = 466;

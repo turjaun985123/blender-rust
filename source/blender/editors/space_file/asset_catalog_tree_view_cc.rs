@@ -1,8 +1,8 @@
-//! Asset catalog tree view: builds the All/catalogs/Unassigned tree,
- //! activation, rename/delete, drag sources and drop targets for
- //! catalogs and asset lists, plus the catalog filter settings used by
- //! the file list. UI rows/menus are expressed as layout data; catalog
- //! mutations are returned as actions for the caller to apply.
+// Asset catalog tree view: builds the All/catalogs/Unassigned tree,
+ // activation, rename/delete, drag sources and drop targets for
+ // catalogs and asset lists, plus the catalog filter settings used by
+ // the file list. UI rows/menus are expressed as layout data; catalog
+ // mutations are returned as actions for the caller to apply.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/asset_catalog_tree_view.cc";

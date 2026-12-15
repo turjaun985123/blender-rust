@@ -1,7 +1,7 @@
-//! Snap 3D gizmo: invisible gizmo that owns a view3d snap-cursor state,
-//! keeps it active while drawn, and is selectable exactly when the snap
-//! cursor currently has a target. Mirrors `snap3d_gizmo.cc`; snap-cursor
-//! internals in ED_view3d are recorded as actions / stand-in data.
+// Snap 3D gizmo: invisible gizmo that owns a view3d snap-cursor state,
+// keeps it active while drawn, and is selectable exactly when the snap
+// cursor currently has a target. Mirrors `snap3d_gizmo.cc`; snap-cursor
+// internals in ED_view3d are recorded as actions / stand-in data.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gizmo_library/gizmo_types/snap3d_gizmo.cc";

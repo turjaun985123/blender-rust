@@ -1,9 +1,9 @@
-//! Clip-editor UI templates: movie clip, track, marker, metadata panel.
-//! Original: `source/blender/editors/space_clip/clip_buttons.cc` (832 lines).
-//! STATUS: written-partial — omitted: live RNA property buttons, uiBlock
-//! handling, file-selector wiring. Layout/draw plans + marker geometry
-//! conversion logic over stand-ins.
-#![allow(dead_code)]
+// Clip-editor UI templates: movie clip, track, marker, metadata panel.
+// Original: `source/blender/editors/space_clip/clip_buttons.cc` (832 lines).
+// STATUS: written-partial — omitted: live RNA property buttons, uiBlock
+// handling, file-selector wiring. Layout/draw plans + marker geometry
+// conversion logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 832;
 pub const STATUS: &str = "written-partial";

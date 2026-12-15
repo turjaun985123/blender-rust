@@ -1,7 +1,7 @@
-//! Transform vertices: the flat vertex snapshot transform operators
-//! work on, built from an edit object (mesh/curve/lattice/armature
-//! joints), written back on update, and freed afterwards. Element
-//! data is a stand-in table; snapshot/apply logic is real.
+// Transform vertices: the flat vertex snapshot transform operators
+// work on, built from an edit object (mesh/curve/lattice/armature
+// joints), written back on update, and freed afterwards. Element
+// data is a stand-in table; snapshot/apply logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_transverts.hh";
 pub const ORIGINAL_LINES: u32 = 69;

@@ -1,6 +1,6 @@
-//! Read job for the Essentials library: bundled on-disk assets plus,
- //! when enabled, the online essentials cache (downloaded via a remote
- //! library request started on the main thread).
+// Read job for the Essentials library: bundled on-disk assets plus,
+ // when enabled, the online essentials cache (downloaded via a remote
+ // library request started on the main thread).
 
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/filelist/filelist_readjob_asset_library_essentials.cc";

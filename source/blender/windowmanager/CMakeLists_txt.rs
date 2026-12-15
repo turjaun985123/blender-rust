@@ -1,8 +1,8 @@
-//! Build description of the window-manager library as data: include
-//! directories, sources, link libraries and the conditional additions
-//! driven by build options. Mirrors the upstream CMake target
-//! `bf_windowmanager` (alias `bf::windowmanager`), which depends on the
-//! RNA target for the generated `RNA_prototypes.hh`.
+// Build description of the window-manager library as data: include
+// directories, sources, link libraries and the conditional additions
+// driven by build options. Mirrors the upstream CMake target
+// `bf_windowmanager` (alias `bf::windowmanager`), which depends on the
+// RNA target for the generated `RNA_prototypes.hh`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 222;

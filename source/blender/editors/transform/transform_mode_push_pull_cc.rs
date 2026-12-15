@@ -1,11 +1,11 @@
 
-#![allow(dead_code)]
-//! Push/Pull: moves elements toward or away from the transform center.
-//!
-//! Self-contained Rust equivalent over local stand-in types: the mode's
-//! configuration, value computation and per-element application are real;
-//! Blender context, RNA, drawing and the snap/modal event machinery that
-//! feed these values in the full editor are represented by plain inputs.
+// #![allow(dead_code)]
+// Push/Pull: moves elements toward or away from the transform center.
+//
+// Self-contained Rust equivalent over local stand-in types: the mode's
+// configuration, value computation and per-element application are real;
+// Blender context, RNA, drawing and the snap/modal event machinery that
+// feed these values in the full editor are represented by plain inputs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_mode_push_pull.cc";
 pub const ORIGINAL_LINES: u32 = 152;

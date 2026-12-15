@@ -1,9 +1,9 @@
-//! Clip editor core: polls, size/zoom/aspect, frame mapping, selection,
-//! stabilisation transforms, prefetch job planning.
-//! Original: `source/blender/editors/space_clip/clip_editor.cc` (1214 lines).
-//! STATUS: written-partial — omitted: ImBuf/movie decoding, threaded
-//! prefetch execution, depsgraph updates. Pure logic over stand-ins.
-#![allow(dead_code)]
+// Clip editor core: polls, size/zoom/aspect, frame mapping, selection,
+// stabilisation transforms, prefetch job planning.
+// Original: `source/blender/editors/space_clip/clip_editor.cc` (1214 lines).
+// STATUS: written-partial — omitted: ImBuf/movie decoding, threaded
+// prefetch execution, depsgraph updates. Pure logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_editor.cc";
 pub const ORIGINAL_LINES: u32 = 1214;
 pub const STATUS: &str = "written-partial";

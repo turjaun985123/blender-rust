@@ -1,5 +1,5 @@
-//! Grid view layout, navigation and visibility.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Grid view layout, navigation and visibility.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/views/grid_view.cc";
 pub const ORIGINAL_LINES: u32 = 721;
 pub const STATUS: &str = "written-partial: uiBlock tile buttons, preview icons, drag-and-drop";

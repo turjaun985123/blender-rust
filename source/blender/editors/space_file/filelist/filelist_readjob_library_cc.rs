@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist_readjob_library.cc`:
-//! .blend-library (datablock browsing) read-job wiring.
+// Rust equivalent of Blender `filelist_readjob_library.cc`:
+// .blend-library (datablock browsing) read-job wiring.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob_library.cc";

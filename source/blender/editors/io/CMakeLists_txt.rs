@@ -1,5 +1,5 @@
-//! bf_editor_io build definition as data tables.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// bf_editor_io build definition as data tables.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 139;
 pub const STATUS: &str = "written";

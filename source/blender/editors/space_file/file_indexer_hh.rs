@@ -1,4 +1,4 @@
-//! Declaration of the default (no-op) file indexer.
+// Declaration of the default (no-op) file indexer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_indexer.hh";
 pub const ORIGINAL_LINES: u32 = 20;

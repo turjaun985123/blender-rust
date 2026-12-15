@@ -1,7 +1,7 @@
-//! `CURVES_OT_draw`: freehand curve drawing in curves edit mode.
-//! Projection/depth sampling is caller-supplied; stroke sampling,
-//! pressure radius, cyclic detection, fitting and curve creation are
-//! implemented here.
+// `CURVES_OT_draw`: freehand curve drawing in curves edit mode.
+// Projection/depth sampling is caller-supplied; stroke sampling,
+// pressure radius, cyclic detection, fitting and curve creation are
+// implemented here.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1375;
 pub const STATUS: &str = "written-partial: depth-buffer projection and curve_fit_nd fitting modeled with Douglas-Peucker; RNA stroke collection as stand-in";

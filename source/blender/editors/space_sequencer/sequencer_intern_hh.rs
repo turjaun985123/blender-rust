@@ -1,5 +1,5 @@
-//! Internal sequencer declarations: draw-context records, poll/helper
-//! signatures as data, and the full operator declaration list.
+// Internal sequencer declarations: draw-context records, poll/helper
+// signatures as data, and the full operator declaration list.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_intern.hh";
 pub const ORIGINAL_LINES: u32 = 489;
 pub const STATUS: &str = "written-partial: C++ forward-declared DNA/WM types represented by id stand-ins; context records, helper catalogue and operator declarations complete";

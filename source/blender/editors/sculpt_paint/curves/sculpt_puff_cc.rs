@@ -1,5 +1,5 @@
-//! Puff brush: lift points away from the surface along its normal.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Puff brush: lift points away from the surface along its normal.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_puff.cc";
 pub const ORIGINAL_LINES:u32=360;
 pub const STATUS:&str="written-partial: surface BVH closest-point/normal query, constraint solver, threading omitted";

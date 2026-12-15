@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/physics/particle_edit.cc` (stand-ins).
+// Rust port of `source/blender/editors/physics/particle_edit.cc` (stand-ins).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/particle_edit.cc";
 pub const ORIGINAL_LINES: u32 = 5723;
 pub const STATUS: &str = "written-partial: view3d mouse/modal brush stroke, BVH shape tree, emitter mesh deflection/interpolation, depsgraph/object mode integration over stand-ins";

@@ -1,7 +1,7 @@
-//! Selection-operation utilities shared by pick/circle/box tools:
-//! select-op algebra (add/sub/set/and/xor), similar-value comparison,
-//! modal op downgrading, and operator-property decoding into pick
-//! parameters plus status-bar names.
+// Selection-operation utilities shared by pick/circle/box tools:
+// select-op algebra (add/sub/set/and/xor), similar-value comparison,
+// modal op downgrading, and operator-property decoding into pick
+// parameters plus status-bar names.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_select_utils.hh";
 pub const ORIGINAL_LINES: u32 = 119;

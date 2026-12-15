@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `filelist_readjob_common.cc`: shared worker
-//! logic for directory/library/asset read jobs — path checking, recursive
-//! directory walking, library group/datablock entries, font folders.
+// Rust equivalent of Blender `filelist_readjob_common.cc`: shared worker
+// logic for directory/library/asset read jobs — path checking, recursive
+// directory walking, library group/datablock entries, font folders.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob_common.cc";

@@ -1,8 +1,8 @@
-//! Row filter UI: header/value strings, layout rows, reorder and expand flags.
-//!
-//! Self-contained Rust equivalent over local stand-in types; no upstream
-//! code copied. Behaviour mirrors the original editor logic where it can
-//! be expressed without the full Blender kernel/UI/GPU stack.
+// Row filter UI: header/value strings, layout rows, reorder and expand flags.
+//
+// Self-contained Rust equivalent over local stand-in types; no upstream
+// code copied. Behaviour mirrors the original editor logic where it can
+// be expressed without the full Blender kernel/UI/GPU stack.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_row_filter_ui.cc";
 pub const ORIGINAL_LINES: u32 = 409;

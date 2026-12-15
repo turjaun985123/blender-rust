@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_object_texspace.cc`.
-//! Write-only; local stand-ins replace DNA/context/depsgraph types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_object_texspace.cc`.
+// Write-only; local stand-ins replace DNA/context/depsgraph types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_object_texspace.cc";
 pub const ORIGINAL_LINES: u32 = 123;

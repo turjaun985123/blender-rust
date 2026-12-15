@@ -1,8 +1,8 @@
-//! Pose bone selection: pick selection, (de)select all, linked /
-//! parent / hierarchy / grouped / mirror selection, and selection by
-//! constraint relation, scale, or deform flag. Viewport picking
-//! buffers, RNA and depsgraph tagging are recorded as actions; the
-//! selection logic over the bone hierarchy is implemented directly.
+// Pose bone selection: pick selection, (de)select all, linked /
+// parent / hierarchy / grouped / mirror selection, and selection by
+// constraint relation, scale, or deform flag. Viewport picking
+// buffers, RNA and depsgraph tagging are recorded as actions; the
+// selection logic over the bone hierarchy is implemented directly.
 
 use std::collections::{BTreeSet, HashSet};
 

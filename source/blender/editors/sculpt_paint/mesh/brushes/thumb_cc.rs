@@ -1,5 +1,5 @@
-//! Thumb brush: flatten grab delta onto tangent plane.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Thumb brush: flatten grab delta onto tangent plane.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/thumb.cc";
 pub const ORIGINAL_LINES: u32 = 263;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, orig-data factor calculation, threading, bounds/undo tagging";

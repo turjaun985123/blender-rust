@@ -1,7 +1,7 @@
-//! Build definition for `bf_editor_grease_pencil`: include dirs,
-//! source list, link libraries, the `bf_rna` dependency (for
-//! RNA_prototypes.hh) and the optional gtest suite. Tables plus the
-//! test-suite gating logic are real; CMake execution is out of scope.
+// Build definition for `bf_editor_grease_pencil`: include dirs,
+// source list, link libraries, the `bf_rna` dependency (for
+// RNA_prototypes.hh) and the optional gtest suite. Tables plus the
+// test-suite gating logic are real; CMake execution is out of scope.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 81;

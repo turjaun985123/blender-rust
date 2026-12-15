@@ -1,5 +1,5 @@
-//! Visibility (hide/show) operator API declarations.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Visibility (hide/show) operator API declarations.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_hide.hh";
 pub const ORIGINAL_LINES: u32 = 40;
 pub const STATUS: &str = "written";

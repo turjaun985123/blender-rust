@@ -1,9 +1,9 @@
-//! Grid view: tile layout over the abstract view — tile sizing,
-//! columns-per-row computation, 2D keyboard navigation, scrolling and
-//! page scrolling, item filtering counts, reconstruction matching,
-//! grid drop targets, the layout builder, and preview grid items.
-//! Tile geometry/navigation is real; button creation and drawing are
-//! recorded as actions.
+// Grid view: tile layout over the abstract view — tile sizing,
+// columns-per-row computation, 2D keyboard navigation, scrolling and
+// page scrolling, item filtering counts, reconstruction matching,
+// grid drop targets, the layout builder, and preview grid items.
+// Tile geometry/navigation is real; button creation and drawing are
+// recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/UI_grid_view.hh";
 pub const ORIGINAL_LINES: u32 = 271;

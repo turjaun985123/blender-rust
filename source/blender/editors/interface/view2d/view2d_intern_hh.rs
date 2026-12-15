@@ -1,5 +1,5 @@
-//! Shared View2D intern declarations.
-//! Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
+// Shared View2D intern declarations.
+// Stand-ins replace DNA/WM/GPU types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/view2d/view2d_intern.hh";
 pub const ORIGINAL_LINES: u32 = 48;
 pub const STATUS: &str = "written";

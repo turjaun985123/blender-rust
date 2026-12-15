@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_strip_modifiers.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_strip_modifiers.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_strip_modifiers.cc";
 pub const ORIGINAL_LINES: u32 = 93;
 pub const STATUS: &str = "written";
 
-//! Instanced-panel template for StripModifier stack. Active sequencer strip's modifiers; no sequencer scene means no template.
+// Instanced-panel template for StripModifier stack. Active sequencer strip's modifiers; no sequencer scene means no template.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct StripModifier { pub name: String, pub type_id: u32, pub has_panel: bool }
 impl StripModifier {

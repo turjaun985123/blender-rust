@@ -1,7 +1,7 @@
-//! Poly Build at-cursor operators, mirroring `editmesh_polybuild.cc`:
-//! transform / delete / face / split / dissolve act on the preselected
-//! (or active) element under the cursor, then mostly hand off to
-//! transform with the new/remaining vertex selected.
+// Poly Build at-cursor operators, mirroring `editmesh_polybuild.cc`:
+// transform / delete / face / split / dissolve act on the preselected
+// (or active) element under the cursor, then mostly hand off to
+// transform with the new/remaining vertex selected.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_polybuild.cc";
 pub const ORIGINAL_LINES: u32 = 638;

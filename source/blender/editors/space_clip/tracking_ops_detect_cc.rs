@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/space_clip/tracking_ops_detect.cc` (write-only program; stand-in types, no copied C++).
+// Rust port of `source/blender/editors/space_clip/tracking_ops_detect.cc` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/tracking_ops_detect.cc";
 pub const ORIGINAL_LINES: u32 = 157;
 pub const STATUS: &str = "written-partial: Harris detector itself (BKE_tracking_detect_harris) and grease-pencil mask rasterisation are external; candidate filtering/placement logic ported";

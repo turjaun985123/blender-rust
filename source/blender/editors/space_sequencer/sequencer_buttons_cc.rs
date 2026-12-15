@@ -1,5 +1,5 @@
-//! Sequencer side panels: grease pencil and metadata.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Sequencer side panels: grease pencil and metadata.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_buttons.cc";
 pub const ORIGINAL_LINES: u32 = 107;

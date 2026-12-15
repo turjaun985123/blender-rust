@@ -1,4 +1,4 @@
-//! Build definition for bf_editor_geometry.
+// Build definition for bf_editor_geometry.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 44;
 pub const STATUS: &str = "written";

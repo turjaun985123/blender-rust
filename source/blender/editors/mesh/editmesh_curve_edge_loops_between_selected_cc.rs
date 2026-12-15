@@ -1,6 +1,6 @@
-//! Curve Edge Loops Between Selected operator.
-//! Original: `source/blender/editors/mesh/editmesh_curve_edge_loops_between_selected.cc` (167 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Curve Edge Loops Between Selected operator.
+// Original: `source/blender/editors/mesh/editmesh_curve_edge_loops_between_selected.cc` (167 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_curve_edge_loops_between_selected.cc";
 pub const ORIGINAL_LINES: u32 = 167;
 pub const STATUS: &str = "written-partial: BMesh edge-loop walking and RNA registration";

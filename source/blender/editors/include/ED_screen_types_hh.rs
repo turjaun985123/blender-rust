@@ -1,7 +1,7 @@
-//! Screen animation-playback and action-zone types: playback state
-//! stored on the screen animation timer, direction/sync modes,
-//! pre-scrubbing capture, and action-zone kinds. Frame stepping and
-//! lag/frame-drop accounting are real logic over stand-in ids.
+// Screen animation-playback and action-zone types: playback state
+// stored on the screen animation timer, direction/sync modes,
+// pre-scrubbing capture, and action-zone kinds. Frame stepping and
+// lag/frame-drop accounting are real logic over stand-in ids.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_screen_types.hh";
 pub const ORIGINAL_LINES: u32 = 118;

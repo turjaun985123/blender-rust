@@ -1,11 +1,11 @@
-//! Button alignment stitching: buttons in the same align group that
-//! are near each other share borders — proximity detection finds
-//! neighbors per side, corner stitching propagates alignment along
-//! rows/columns, borders are moved to meet halfway, and BUT_ALIGN_*
-//! draw flags are assigned. Tabs align to the region border.
-//!
-//! Pure geometry over stand-in buttons; no drawing here upstream
-//! either, so this is a faithful index-based port of the algorithm.
+// Button alignment stitching: buttons in the same align group that
+// are near each other share borders — proximity detection finds
+// neighbors per side, corner stitching propagates alignment along
+// rows/columns, borders are moved to meet halfway, and BUT_ALIGN_*
+// draw flags are assigned. Tabs align to the region border.
+//
+// Pure geometry over stand-in buttons; no drawing here upstream
+// either, so this is a faithful index-based port of the algorithm.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_align.cc";
 pub const ORIGINAL_LINES: u32 = 511;

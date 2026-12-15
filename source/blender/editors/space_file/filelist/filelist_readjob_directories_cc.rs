@@ -1,5 +1,5 @@
-//! Rust equivalent of Blender `filelist_readjob_directories.cc`:
-//! plain-directory read-job wiring for the file browser.
+// Rust equivalent of Blender `filelist_readjob_directories.cc`:
+// plain-directory read-job wiring for the file browser.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/filelist/filelist_readjob_directories.cc";

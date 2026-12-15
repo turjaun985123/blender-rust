@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/editors/animation/keyframes_edit.cc`.
-//! Keyframe validation/selection/snap/mirror/handle/interpolation/
-//! key-type/easing edit callbacks over BezTriple stand-ins, and the
-//! channel loops that apply them. AnimData/action traversal in DNA
-//! is modelled as nested stand-in channel lists.
+// Rust port of `source/blender/editors/animation/keyframes_edit.cc`.
+// Keyframe validation/selection/snap/mirror/handle/interpolation/
+// key-type/easing edit callbacks over BezTriple stand-ins, and the
+// channel loops that apply them. AnimData/action traversal in DNA
+// is modelled as nested stand-in channel lists.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/keyframes_edit.cc";
 pub const ORIGINAL_LINES: u32 = 1729;

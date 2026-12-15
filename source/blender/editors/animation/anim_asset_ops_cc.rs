@@ -1,12 +1,12 @@
-//! Pose-asset operators: create, modify and delete (mirrors
-//! `anim_asset_ops.cc`, namespace `blender::ed::animrig`).
-//!
-//! A pose asset is an Action with one layer, one keyframe strip and one
-//! slot per pose object, keyed on frame 1 from the selected bones. The
-//! extraction, channel-selection and modify-mode logic runs here over
-//! stand-ins; RNA resolution, preview generation, catalog persistence,
-//! `.asset.blend` file IO, dialogs and notifiers are recorded as
-//! [`Action`]s for the host to perform.
+// Pose-asset operators: create, modify and delete (mirrors
+// `anim_asset_ops.cc`, namespace `blender::ed::animrig`).
+//
+// A pose asset is an Action with one layer, one keyframe strip and one
+// slot per pose object, keyed on frame 1 from the selected bones. The
+// extraction, channel-selection and modify-mode logic runs here over
+// stand-ins; RNA resolution, preview generation, catalog persistence,
+// `.asset.blend` file IO, dialogs and notifiers are recorded as
+// [`Action`]s for the host to perform.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_asset_ops.cc";
 pub const ORIGINAL_LINES: u32 = 878;
 pub const STATUS: &str = "written-partial: RNA path resolution/value reads, asset preview \

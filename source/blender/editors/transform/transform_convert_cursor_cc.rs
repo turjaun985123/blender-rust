@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_cursor.cc`.
-//!
-//! Transform backends for the three cursors: image editor, sequencer preview
-//! and the 3D view cursor (euler / axis-angle / quaternion rotation modes,
-//! values from DNA `ROT_MODE_*`).
+// Rust conversion of `transform_convert_cursor.cc`.
+//
+// Transform backends for the three cursors: image editor, sequencer preview
+// and the 3D view cursor (euler / axis-angle / quaternion rotation modes,
+// values from DNA `ROT_MODE_*`).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_cursor.cc";
 pub const ORIGINAL_LINES: u32 = 211;

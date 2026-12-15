@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_orientations.hh` (write-only conversion).
-//! Self-contained: local stand-in types replace DNA/RNA/context types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_orientations.hh` (write-only conversion).
+// Self-contained: local stand-in types replace DNA/RNA/context types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_orientations.hh";
 pub const ORIGINAL_LINES: u32 = 97;

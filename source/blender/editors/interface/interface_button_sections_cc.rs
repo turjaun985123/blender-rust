@@ -1,11 +1,11 @@
-//! Button sections: bounding boxes for groups of buttons separated
-//! by separator-spacer buttons (header backgrounds), merging close
-//! sections, extending to region edges, padding/clamping, rounded
-//! corner selection, alignment separator + inverted corners, and
-//! inside-x hit testing.
-//!
-//! GPU roundbox drawing is recorded as actions; bounds computation
-//! and corner logic are real.
+// Button sections: bounding boxes for groups of buttons separated
+// by separator-spacer buttons (header backgrounds), merging close
+// sections, extending to region edges, padding/clamping, rounded
+// corner selection, alignment separator + inverted corners, and
+// inside-x hit testing.
+//
+// GPU roundbox drawing is recorded as actions; bounds computation
+// and corner logic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_button_sections.cc";
 pub const ORIGINAL_LINES: u32 = 255;

@@ -1,10 +1,10 @@
-//! Multi-line textbox implementation: wrap-cache invalidation,
-//! scrolling to cursor, mouse cursor placement, line jumping with
-//! selection, text/placeholder wrapping with IME composition splice,
-//! scroll/visible-line metrics and RNA textbox button creation.
-//!
-//! BLF measurement is a char-width stand-in; RNA button creation is
-//! recorded as an action. All cursor/scroll/wrap logic is real.
+// Multi-line textbox implementation: wrap-cache invalidation,
+// scrolling to cursor, mouse cursor placement, line jumping with
+// selection, text/placeholder wrapping with IME composition splice,
+// scroll/visible-line metrics and RNA textbox button creation.
+//
+// BLF measurement is a char-width stand-in; RNA button creation is
+// recorded as an action. All cursor/scroll/wrap logic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_textbox.cc";
 pub const ORIGINAL_LINES: u32 = 404;

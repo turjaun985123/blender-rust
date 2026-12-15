@@ -1,7 +1,7 @@
-//! Internal file-list structures: persistent entries, the entry cache,
-//! filter state, read-job callback slots, and flag/tag enums.
-//! Declarations upstream; the port is the data model plus its small
-//! pure helpers (selection-state is a map keyed by entry UID).
+// Internal file-list structures: persistent entries, the entry cache,
+// filter state, read-job callback slots, and flag/tag enums.
+// Declarations upstream; the port is the data model plus its small
+// pure helpers (selection-state is a map keyed by entry UID).
 
 use std::collections::HashMap;
 

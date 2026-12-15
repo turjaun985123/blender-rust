@@ -1,6 +1,6 @@
-//! Rust conversion of Blender `node_sync_sockets.cc`: Sync Sockets operator
-//! and per-space can-sync cache. Stand-ins model nodes/selection; actual
-//! socket synchronisation lives in the nodes module upstream.
+// Rust conversion of Blender `node_sync_sockets.cc`: Sync Sockets operator
+// and per-space can-sync cache. Stand-ins model nodes/selection; actual
+// socket synchronisation lives in the nodes module upstream.
 use std::collections::HashMap;
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_sync_sockets.cc";
 pub const ORIGINAL_LINES: u32 = 121;

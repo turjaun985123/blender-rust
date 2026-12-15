@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_map.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/gizmo/intern/wm_gizmo_map.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/intern/wm_gizmo_map.cc";
 pub const ORIGINAL_LINES: u32 = 1452;
 pub const STATUS: &str = "written-partial: GPU draw/select rendering, 3D intersect depth test, msg-bus, tooltip creation";
 
-//! Gizmo map: groups per region, drawstep refresh tagging, highlight/modal
-//! state with cursor save/restore, selection, handlers, map-type registry
-//! and deferred config update (init/remove/reinit).
+// Gizmo map: groups per region, drawstep refresh tagging, highlight/modal
+// state with cursor save/restore, selection, handlers, map-type registry
+// and deferred config update (init/remove/reinit).
 pub const WM_GIZMOMAP_DRAWSTEP_2D: i32 = 0;
 pub const WM_GIZMOMAP_DRAWSTEP_3D: i32 = 1;
 pub const WM_GIZMOMAP_DRAWSTEP_MAX: usize = 2;

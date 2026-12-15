@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_grease_pencil.cc";
 pub const ORIGINAL_LINES: u32 = 615;
 pub const STATUS: &str = "written-partial: actual SVG/PDF import-export execution, file-select UI drawing and depsgraph/object creation";

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_node.cc`.
-//! Write-only; local stand-ins replace DNA node/context types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_node.cc`.
+// Write-only; local stand-ins replace DNA node/context types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_node.cc";
 pub const ORIGINAL_LINES: u32 = 428;
 pub const STATUS: &str =

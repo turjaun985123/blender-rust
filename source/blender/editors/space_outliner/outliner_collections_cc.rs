@@ -1,8 +1,8 @@
-//! Rust conversion of Blender `outliner_collections.cc`: collection
-//! operators in the Outliner (new, delete hierarchy, duplicate, link,
-//! instance, view-layer flags, visibility, hide/unhide, color tag).
-//! Scene/collection graph modelled over stand-ins; ID creation, undo and
-//! depsgraph tagging omitted.
+// Rust conversion of Blender `outliner_collections.cc`: collection
+// operators in the Outliner (new, delete hierarchy, duplicate, link,
+// instance, view-layer flags, visibility, hide/unhide, color tag).
+// Scene/collection graph modelled over stand-ins; ID creation, undo and
+// depsgraph tagging omitted.
 use std::collections::HashSet;
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_collections.cc";
 pub const ORIGINAL_LINES: u32 = 1766;

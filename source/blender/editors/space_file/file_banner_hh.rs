@@ -1,6 +1,6 @@
-//! Banner registry declarations for the file/asset browser.
-//! A banner is a poll plus a layout builder; at most the first visible
-//! banner is drawn (see the companion implementation file).
+// Banner registry declarations for the file/asset browser.
+// A banner is a poll plus a layout builder; at most the first visible
+// banner is drawn (see the companion implementation file).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_banner.hh";
 pub const ORIGINAL_LINES: u32 = 37;

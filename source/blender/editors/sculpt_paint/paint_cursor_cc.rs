@@ -1,5 +1,5 @@
-//! Paint brush cursor overlay: texture snapshot cache, overlay choice,
-//! rake/anchored state and a draw-plan instead of GPU submission.
+// Paint brush cursor overlay: texture snapshot cache, overlay choice,
+// rake/anchored state and a draw-plan instead of GPU submission.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_cursor.cc";
 pub const ORIGINAL_LINES: u32 = 1313;
 pub const STATUS: &str = "written-partial: GPU texture upload/drawing, ViewContext raycast, DNA brush/paint access";

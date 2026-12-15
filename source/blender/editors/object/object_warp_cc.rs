@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/object/object_warp.cc`:
-//! `TRANSFORM_OT_vertex_warp` definition plus warp mathematics over
-//! stand-in transform-vertex / view-matrix types.
+// Rust mirror of `source/blender/editors/object/object_warp.cc`:
+// `TRANSFORM_OT_vertex_warp` definition plus warp mathematics over
+// stand-in transform-vertex / view-matrix types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_warp.cc";
 pub const ORIGINAL_LINES: u32 = 323;

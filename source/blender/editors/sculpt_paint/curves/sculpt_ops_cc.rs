@@ -1,5 +1,5 @@
-//! Curves sculpt operators: brush stroke dispatch, mode toggle, select random/grow, min-distance edit.
-//! Operator/brush tables and logic over local stand-ins; no copied upstream code.
+// Curves sculpt operators: brush stroke dispatch, mode toggle, select random/grow, min-distance edit.
+// Operator/brush tables and logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH:&str="source/blender/editors/sculpt_paint/curves/sculpt_ops.cc";
 pub const ORIGINAL_LINES:u32=1181;
 pub const STATUS:&str="written-partial: RNA property registration, modal event handling, undo push, depsgraph/notifiers, cursor drawing omitted";

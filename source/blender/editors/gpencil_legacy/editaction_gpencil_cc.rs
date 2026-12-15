@@ -1,7 +1,7 @@
-//! Annotation keyframe editing for the action editor: frame selection,
-//! delete/duplicate/key-type, copy-paste buffer, snap and mirror of
-//! selected frames. Mirrors `editaction_gpencil.cc`; animation-channel
-//! filtering and depsgraph tagging recorded as actions/inputs.
+// Annotation keyframe editing for the action editor: frame selection,
+// delete/duplicate/key-type, copy-paste buffer, snap and mirror of
+// selected frames. Mirrors `editaction_gpencil.cc`; animation-channel
+// filtering and depsgraph tagging recorded as actions/inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gpencil_legacy/editaction_gpencil.cc";

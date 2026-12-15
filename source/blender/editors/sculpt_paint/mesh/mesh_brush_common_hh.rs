@@ -1,5 +1,5 @@
-//! Common brush operations API: factors, translations, gather/scatter, neighbors.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Common brush operations API: factors, translations, gather/scatter, neighbors.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/mesh_brush_common.hh";
 pub const ORIGINAL_LINES: u32 = 644;
 pub const STATUS: &str = "written-partial: declarations whose definitions live in mesh_brush_common.cc (factor/texture/automask pipelines) represented as stand-in signatures";

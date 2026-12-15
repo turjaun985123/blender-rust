@@ -1,8 +1,8 @@
-//! Clip dopesheet operators: select channel, view all.
-//! Original: `source/blender/editors/space_clip/clip_dopesheet_ops.cc` (198 lines).
-//! STATUS: written-partial — omitted: wmOperator/event plumbing, View2D
-//! mutation. Operator table + exec logic over stand-ins.
-#![allow(dead_code)]
+// Clip dopesheet operators: select channel, view all.
+// Original: `source/blender/editors/space_clip/clip_dopesheet_ops.cc` (198 lines).
+// STATUS: written-partial — omitted: wmOperator/event plumbing, View2D
+// mutation. Operator table + exec logic over stand-ins.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_clip/clip_dopesheet_ops.cc";
 pub const ORIGINAL_LINES: u32 = 198;
 pub const STATUS: &str = "written-partial";

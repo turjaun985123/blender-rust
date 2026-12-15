@@ -1,13 +1,13 @@
-//! Default Grease Pencil object contents: blank, the sample stroke,
-//! and Suzanne. Material colour templates, layer/material assembly
-//! order, drawing-data construction (offsets, attributes, transform)
-//! and the sRGB-to-linear conversion are real over stand-ins.
-//!
-//! The bulk of the upstream file is baked point data (the 175-point
-//! sample stroke and Suzanne's 700 fill / 516 line points with their
-//! radii and opacities); those coordinate tables are not reproduced
-//! here, only their shapes, counts, offsets structure and the
-//! material/hide/fill-id assignment tables that index into them.
+// Default Grease Pencil object contents: blank, the sample stroke,
+// and Suzanne. Material colour templates, layer/material assembly
+// order, drawing-data construction (offsets, attributes, transform)
+// and the sRGB-to-linear conversion are real over stand-ins.
+//
+// The bulk of the upstream file is baked point data (the 175-point
+// sample stroke and Suzanne's 700 fill / 516 line points with their
+// radii and opacities); those coordinate tables are not reproduced
+// here, only their shapes, counts, offsets structure and the
+// material/hide/fill-id assignment tables that index into them.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/grease_pencil/intern/grease_pencil_add.cc";

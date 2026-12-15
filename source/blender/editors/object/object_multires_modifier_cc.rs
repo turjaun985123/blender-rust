@@ -1,10 +1,10 @@
-//! Multiresolution modifier operators.
-//! Mirrors `object_multires_modifier.cc`: delete higher levels,
-//! subdivide, reshape from another object, external displacement
-//! save/pack, apply base, unsubdivide and rebuild subdivisions.
-//! Displacement grids are modelled as per-level vertex offsets so the
-//! level bookkeeping (`lvl`/`sculptlvl`/`renderlvl`/`totlvl`) and the
-//! cross-object `totlvl` sync (`iter_other`) are real logic.
+// Multiresolution modifier operators.
+// Mirrors `object_multires_modifier.cc`: delete higher levels,
+// subdivide, reshape from another object, external displacement
+// save/pack, apply base, unsubdivide and rebuild subdivisions.
+// Displacement grids are modelled as per-level vertex offsets so the
+// level bookkeeping (`lvl`/`sculptlvl`/`renderlvl`/`totlvl`) and the
+// cross-object `totlvl` sync (`iter_other`) are real logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_multires_modifier.cc";
 pub const ORIGINAL_LINES: u32 = 569;

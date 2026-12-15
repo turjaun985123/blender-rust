@@ -1,4 +1,4 @@
-//! Adding curves: surface-deform modifier setup and random-sphere primitive.
+// Adding curves: surface-deform modifier setup and random-sphere primitive.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_add.cc";
 pub const ORIGINAL_LINES: u32 = 157;
 pub const STATUS: &str = "written-partial: node-tree/modifier creation recorded as actions; RNG is a deterministic stand-in";

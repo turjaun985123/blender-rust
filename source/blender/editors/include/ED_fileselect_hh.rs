@@ -1,8 +1,8 @@
-//! File selector: params, layout grid, menu categories and selection handling.
-//!
-//! Declaration surface is modelled as definition tables plus
-//! substantive logic over stand-in types; host UI/RNA/depsgraph
-//! execution is recorded as `HostAction`s for the caller.
+// File selector: params, layout grid, menu categories and selection handling.
+//
+// Declaration surface is modelled as definition tables plus
+// substantive logic over stand-in types; host UI/RNA/depsgraph
+// execution is recorded as `HostAction`s for the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_fileselect.hh";
 pub const ORIGINAL_LINES: u32 = 279;

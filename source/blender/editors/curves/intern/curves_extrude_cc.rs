@@ -1,6 +1,6 @@
-//! `CURVES_OT_extrude`: duplicate selected point intervals in place.
-//! The copy-interval construction, offset computation, interval
-//! compression and custom-knot span adjustment follow upstream.
+// `CURVES_OT_extrude`: duplicate selected point intervals in place.
+// The copy-interval construction, offset computation, interval
+// compression and custom-knot span adjustment follow upstream.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_extrude.cc";
 pub const ORIGINAL_LINES: u32 = 376;
 pub const STATUS: &str = "written-partial: generic attribute transfer modeled for point attributes + selection; curve-domain copy is stand-in";

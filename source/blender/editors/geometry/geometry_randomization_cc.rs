@@ -1,5 +1,5 @@
-//! GEOMETRY_OT_geometry_randomization: debug toggle that shuffles
-//! geometry element order after operations with no order guarantee.
+// GEOMETRY_OT_geometry_randomization: debug toggle that shuffles
+// geometry element order after operations with no order guarantee.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/geometry_randomization.cc";
 pub const ORIGINAL_LINES: u32 = 65;
 pub const STATUS: &str = "written";

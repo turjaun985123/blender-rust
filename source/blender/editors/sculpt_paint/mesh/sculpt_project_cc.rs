@@ -1,4 +1,4 @@
-//! Project line gesture: flatten geometry onto the gesture plane.
+// Project line gesture: flatten geometry onto the gesture plane.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_project.cc";
 pub const ORIGINAL_LINES: u32 = 275;
 pub const STATUS: &str = "written-partial: gesture framework, PBVH node iteration, symmetry passes";

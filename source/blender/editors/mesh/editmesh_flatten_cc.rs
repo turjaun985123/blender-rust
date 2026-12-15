@@ -1,6 +1,6 @@
-//! Flatten operator: best-fit/normal/view plane projection.
-//! Original: `source/blender/editors/mesh/editmesh_flatten.cc` (133 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Flatten operator: best-fit/normal/view plane projection.
+// Original: `source/blender/editors/mesh/editmesh_flatten.cc` (133 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_flatten.cc";
 pub const ORIGINAL_LINES: u32 = 133;
 pub const STATUS: &str = "written-partial: BMesh selection/view-plane retrieval and RNA registration";

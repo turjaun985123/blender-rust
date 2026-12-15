@@ -1,10 +1,10 @@
-//! Driver eyedropper (`UI_OT_eyedropper_driver`): pick a property
-//! button under the mouse and create a driver on the destination
-//! property targeting it, with mapping-type selection and depsgraph
-//! /notifier updates on success.
-//!
-//! RNA path resolution and driver creation are stand-in inputs +
-//! recorded actions; validation and modal flow are real.
+// Driver eyedropper (`UI_OT_eyedropper_driver`): pick a property
+// button under the mouse and create a driver on the destination
+// property targeting it, with mapping-type selection and depsgraph
+// /notifier updates on success.
+//
+// RNA path resolution and driver creation are stand-in inputs +
+// recorded actions; validation and modal flow are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_driver.cc";
 pub const ORIGINAL_LINES: u32 = 221;

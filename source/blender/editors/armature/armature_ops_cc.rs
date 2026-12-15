@@ -1,6 +1,6 @@
-//! Operator type, macro and keymap registration for the armature editor.
-//! Registration itself is recorded as data (the caller appends to the real
-//! operator registry); order matches upstream exactly.
+// Operator type, macro and keymap registration for the armature editor.
+// Registration itself is recorded as data (the caller appends to the real
+// operator registry); order matches upstream exactly.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_ops.cc";
 pub const ORIGINAL_LINES: u32 = 185;
 pub const STATUS: &str = "written";

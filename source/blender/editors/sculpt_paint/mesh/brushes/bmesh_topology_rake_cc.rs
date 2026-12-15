@@ -1,7 +1,7 @@
-//! BMesh topology rake: directional neighbour-average smoothing along the stroke.
-//! Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
-//! Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
-//! upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
+// BMesh topology rake: directional neighbour-average smoothing along the stroke.
+// Upstream commit: 7d892b4e. Self-contained stand-ins; no copied C++.
+// Factors arrive precomputed (hide/mask/front-face/automask/texture/falloff
+// upstream); node slices stand in for PBVH mesh/grids/BMesh nodes.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/brushes/bmesh_topology_rake.cc";
 pub const ORIGINAL_LINES: u32 = 134;
 pub const STATUS: &str = "written-partial: PBVH mesh/grids/BMesh node traversal, brush factor/automasking/texture calculation, threading, clip/lock, bounds/undo tagging";

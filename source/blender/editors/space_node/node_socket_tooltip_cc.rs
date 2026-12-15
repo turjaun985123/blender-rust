@@ -1,7 +1,7 @@
-//! Rust conversion of Blender `node_socket_tooltip.cc`: socket tooltip
-//! construction (label, description, evaluated/default value, bundle type,
-//! Python expression). Eval-log values are modelled as a value enum; the
-//! geometry/field log formatting is reduced to component summaries.
+// Rust conversion of Blender `node_socket_tooltip.cc`: socket tooltip
+// construction (label, description, evaluated/default value, bundle type,
+// Python expression). Eval-log values are modelled as a value enum; the
+// geometry/field log formatting is reduced to component summaries.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_socket_tooltip.cc";
 pub const ORIGINAL_LINES: u32 = 1111;
 pub const STATUS: &str = "written-partial: eval-log geometry/field/grid internals and UI tooltip rendering omitted; block order, label/description rules and value formatting modelled";

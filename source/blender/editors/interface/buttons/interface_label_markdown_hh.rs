@@ -1,9 +1,9 @@
-//! Markdown label layout types: laid-out items (text spans, rules,
-//! quote bars, code boxes), the layout cache key/layout/cache, and
-//! the resolve/link-buttons/draw/dev-config/invalidate API.
-//!
-//! Parsing/drawing live in the implementation file; item geometry
-//! helpers and cache-key logic are real here.
+// Markdown label layout types: laid-out items (text spans, rules,
+// quote bars, code boxes), the layout cache key/layout/cache, and
+// the resolve/link-buttons/draw/dev-config/invalidate API.
+//
+// Parsing/drawing live in the implementation file; item geometry
+// helpers and cache-key logic are real here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/buttons/interface_label_markdown.hh";
 pub const ORIGINAL_LINES: u32 = 153;

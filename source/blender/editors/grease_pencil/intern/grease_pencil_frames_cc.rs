@@ -1,5 +1,5 @@
-//! Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_frames.cc` (upstream 7d892b4e).
-//! Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
+// Grease Pencil editor logic converted from `source/blender/editors/grease_pencil/intern/grease_pencil_frames.cc` (upstream 7d892b4e).
+// Self-contained stand-ins; UI/RNA/depsgraph execution recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/grease_pencil/intern/grease_pencil_frames.cc";
 pub const ORIGINAL_LINES: u32 = 1044;
 pub const STATUS: &str = "written-partial: RNA operator registration, depsgraph/undo tagging and dope-sheet UI recorded as actions; attribute-level drawing equality reduced to content hash";

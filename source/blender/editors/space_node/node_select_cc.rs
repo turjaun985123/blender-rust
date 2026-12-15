@@ -1,7 +1,7 @@
-//! Rust conversion of Blender `node_select.cc`: node/socket selection in the
-//! node editor (pick, box, circle, lasso, grouped, linked, find). Geometry
-//! and selection state are modelled over stand-ins; gesture modal handling,
-//! search popup UI and active-texture/viewer side effects are omitted.
+// Rust conversion of Blender `node_select.cc`: node/socket selection in the
+// node editor (pick, box, circle, lasso, grouped, linked, find). Geometry
+// and selection state are modelled over stand-ins; gesture modal handling,
+// search popup UI and active-texture/viewer side effects are omitted.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_select.cc";
 pub const ORIGINAL_LINES: u32 = 1663;
 pub const STATUS: &str = "written-partial: gesture modal/search-popup UI, workbench texture-color query and active viewer/texture side effects omitted; operator tables and selection logic modelled";

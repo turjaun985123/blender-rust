@@ -1,7 +1,7 @@
-//! UI-list type registry (stand-in port).
-//! The global map becomes an owned registry; screens/areas/regions are
-//! plain records so unlinking can clear type references without freeing
-//! the stored lists themselves.
+// UI-list type registry (stand-in port).
+// The global map becomes an owned registry; screens/areas/regions are
+// plain records so unlinking can clear type references without freeing
+// the stored lists themselves.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_uilist_type.cc";
 pub const ORIGINAL_LINES: u32 = 177;
 pub const STATUS: &str = "written-partial: global registry and Main/screen graph modelled as owned records";

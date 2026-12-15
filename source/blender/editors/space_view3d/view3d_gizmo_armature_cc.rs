@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/editors/space_view3d/view3d_gizmo_armature.cc` (write-only conversion).
-//! Self-contained: local stand-in types model the operator/gizmo logic;
-//! live context, RNA and GPU integration are named in STATUS omissions.
+// Rust equivalent of upstream `source/blender/editors/space_view3d/view3d_gizmo_armature.cc` (write-only conversion).
+// Self-contained: local stand-in types model the operator/gizmo logic;
+// live context, RNA and GPU integration are named in STATUS omissions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_gizmo_armature.cc";
 pub const ORIGINAL_LINES: u32 = 233;

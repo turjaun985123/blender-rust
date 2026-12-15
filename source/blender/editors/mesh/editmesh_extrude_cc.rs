@@ -1,6 +1,6 @@
-//! Extrude region/context/individual/repeat/cursor operators over stand-in mesh.
-//! Original: `source/blender/editors/mesh/editmesh_extrude.cc` (942 lines). Stand-in types model editor data;
-//! no upstream code copied.
+// Extrude region/context/individual/repeat/cursor operators over stand-in mesh.
+// Original: `source/blender/editors/mesh/editmesh_extrude.cc` (942 lines). Stand-in types model editor data;
+// no upstream code copied.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_extrude.cc";
 pub const ORIGINAL_LINES: u32 = 942;
 pub const STATUS: &str = "written-partial: BMesh extrude operators, mirror exclusion, transform modal and RNA registration";

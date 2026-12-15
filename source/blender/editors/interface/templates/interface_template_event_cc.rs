@@ -1,5 +1,5 @@
-//! Event template: status-bar modal keymap items with triplet/pair
-//! collapsing (Axis/Plane/Proportional Size) and single-item rows.
+// Event template: status-bar modal keymap items with triplet/pair
+// collapsing (Axis/Plane/Proportional Size) and single-item rows.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/interface/templates/interface_template_event.cc";
 pub const ORIGINAL_LINES: u32 = 221;

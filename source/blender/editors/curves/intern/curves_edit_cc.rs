@@ -1,5 +1,5 @@
-//! Structural editing of curves geometry: remove/duplicate/split/
-//! separate/add/resize/reorder, built on selected-range pieces.
+// Structural editing of curves geometry: remove/duplicate/split/
+// separate/add/resize/reorder, built on selected-range pieces.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curves/intern/curves_edit.cc";
 pub const ORIGINAL_LINES: u32 = 736;
 pub const STATUS: &str = "written-partial: generic attribute gathering modeled for f32 point/curve attributes; custom-knot copying simplified";

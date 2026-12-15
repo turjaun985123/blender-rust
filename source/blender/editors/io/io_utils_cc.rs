@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_utils.cc";
 pub const ORIGINAL_LINES: u32 = 140;
 pub const STATUS: &str = "written-partial: RNA property access and WM dialog/file-select calls replaced by stand-in inputs";

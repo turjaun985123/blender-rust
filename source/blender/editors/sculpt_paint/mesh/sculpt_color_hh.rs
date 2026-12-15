@@ -1,7 +1,7 @@
-//! Sculpt color attribute access (header): gather/scatter of float4 colors
-//! on point or corner domains, plus paint/smear/blur brush entry points.
-//! Stand-in: generic attribute spans are plain `&[[f32; 4]]` slices; the
-//! active-attribute lookup returns domain + presence instead of GSpan handles.
+// Sculpt color attribute access (header): gather/scatter of float4 colors
+// on point or corner domains, plus paint/smear/blur brush entry points.
+// Stand-in: generic attribute spans are plain `&[[f32; 4]]` slices; the
+// active-attribute lookup returns domain + presence instead of GSpan handles.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_color.hh";
 pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written-partial: GSpan/GAttributeReader as plain slices, paint/smear/blur kernels in sculpt_paint_color (declared here as factor helpers)";

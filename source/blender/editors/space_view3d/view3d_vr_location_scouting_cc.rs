@@ -1,10 +1,10 @@
-//! Rust equivalent of the VR location-scouting capture-review operator.
-//!
-//! Upstream the operator body only exists with OpenXR enabled, while
-//! its modal keymap is always registered so keymap files stay stable.
-//! That split is preserved here: the keymap table is unconditional and
-//! the review state machine models the modal behaviour over stand-in
-//! capture data. XR session handling itself is outside this file.
+// Rust equivalent of the VR location-scouting capture-review operator.
+//
+// Upstream the operator body only exists with OpenXR enabled, while
+// its modal keymap is always registered so keymap files stay stable.
+// That split is preserved here: the keymap table is unconditional and
+// the review state machine models the modal behaviour over stand-in
+// capture data. XR session handling itself is outside this file.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_view3d/view3d_vr_location_scouting.cc";

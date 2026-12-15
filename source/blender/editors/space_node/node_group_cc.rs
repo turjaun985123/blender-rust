@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `node_group.cc`: node-group operators
-//! (edit, enter/exit, ungroup, separate, make, insert, default width).
-//! Tree copying/interface construction is modelled over stand-in nodes.
+// Rust equivalent of upstream `node_group.cc`: node-group operators
+// (edit, enter/exit, ungroup, separate, make, insert, default width).
+// Tree copying/interface construction is modelled over stand-in nodes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/node_group.cc";
 pub const ORIGINAL_LINES: u32 = 910;

@@ -1,4 +1,4 @@
-//! Brush asset operators: activate/save-as/edit-metadata/preview/delete/save/revert.
+// Brush asset operators: activate/save-as/edit-metadata/preview/delete/save/revert.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/brush_asset_ops.cc";
 pub const ORIGINAL_LINES: u32 = 818;
 pub const STATUS: &str = "written-partial: asset library/catalog service, blendfile save/delete and tool-system activation omitted";

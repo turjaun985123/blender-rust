@@ -1,7 +1,7 @@
-//! Preview region drawing decisions and geometry: special (hover)
-//! preview state, render-size computation, reference-frame rectangles,
-//! scope graticules and the ordered overlay draw plan.
-//! Region-type values verified against DNA_space_enums.h.
+// Preview region drawing decisions and geometry: special (hover)
+// preview state, render-size computation, reference-frame rectangles,
+// scope graticules and the ordered overlay draw plan.
+// Region-type values verified against DNA_space_enums.h.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_preview_draw.cc";
 pub const ORIGINAL_LINES: u32 = 1932;
 pub const STATUS: &str = "written-partial: GPU textures/shaders, scope compute shaders, text/mask/gpencil rendering and region draw callbacks omitted; state, geometry and draw-plan logic complete";

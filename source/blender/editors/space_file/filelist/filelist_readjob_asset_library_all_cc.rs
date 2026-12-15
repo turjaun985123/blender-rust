@@ -1,6 +1,6 @@
-//! Read job for the "All" asset library: current-file assets first,
- //! then every other loaded library (remote ones via their download
- //! request when present, otherwise from their on-disk cache).
+// Read job for the "All" asset library: current-file assets first,
+ // then every other loaded library (remote ones via their download
+ // request when present, otherwise from their on-disk cache).
 
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/filelist/filelist_readjob_asset_library_all.cc";

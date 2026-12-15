@@ -1,4 +1,4 @@
-//! Workspace layout add/duplicate/delete/cycle over stand-in types.
+// Workspace layout add/duplicate/delete/cycle over stand-in types.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/workspace_layout_edit.cc";
 pub const ORIGINAL_LINES: u32 = 219;
 pub const STATUS: &str = "written-partial: live Main/Window/screen-change side effects and fullscreen restore omitted";

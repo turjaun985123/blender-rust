@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_uv.cc`.
-//! Write-only; local stand-ins replace BMesh loop/UV-layer machinery.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_uv.cc`.
+// Write-only; local stand-ins replace BMesh loop/UV-layer machinery.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_mesh_uv.cc";
 pub const ORIGINAL_LINES: u32 = 1150;
 pub const STATUS: &str =

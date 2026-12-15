@@ -1,8 +1,8 @@
-//! Internal declarations for the Action / Dope Sheet editor.
-//! Original: `source/blender/editors/space_action/action_intern.hh` (149 lines).
-//! STATUS: written — operator declaration table + mode enums modelled;
-//! omitted: none of substance (header is declarations only).
-#![allow(dead_code)]
+// Internal declarations for the Action / Dope Sheet editor.
+// Original: `source/blender/editors/space_action/action_intern.hh` (149 lines).
+// STATUS: written — operator declaration table + mode enums modelled;
+// omitted: none of substance (header is declarations only).
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_action/action_intern.hh";
 pub const ORIGINAL_LINES: u32 = 149;
 pub const STATUS: &str = "written";

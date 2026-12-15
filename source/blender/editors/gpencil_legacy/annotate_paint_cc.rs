@@ -1,10 +1,10 @@
-//! Annotation paint operator (`GPENCIL_OT_annotate`): freehand, straight,
-//! polyline and eraser strokes into annotation data. Mirrors
-//! `annotate_paint.cc`: session setup per editor space, mouse filtering,
-//! coordinate conversion, buffer smoothing, arrow heads, stroke
-//! finalisation, eraser island splitting, modal state machine and the
-//! operator/RNA definition. View3D depth projection, cursor drawing and
-//! depsgraph updates recorded as actions/inputs.
+// Annotation paint operator (`GPENCIL_OT_annotate`): freehand, straight,
+// polyline and eraser strokes into annotation data. Mirrors
+// `annotate_paint.cc`: session setup per editor space, mouse filtering,
+// coordinate conversion, buffer smoothing, arrow heads, stroke
+// finalisation, eraser island splitting, modal state machine and the
+// operator/RNA definition. View3D depth projection, cursor drawing and
+// depsgraph updates recorded as actions/inputs.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gpencil_legacy/annotate_paint.cc";

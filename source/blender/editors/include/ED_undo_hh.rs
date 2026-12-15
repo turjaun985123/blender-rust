@@ -1,8 +1,8 @@
-//! Editor undo interface: grouped pushes, operator pushes, pop/redo,
-//! undo operators, operator repeat, validity / redo / memfile
-//! compatibility queries, edit-mode object restore helpers, and the
-//! undo-system type registry. The stack model is real; memfile
-//! encode/decode of Main is recorded as actions.
+// Editor undo interface: grouped pushes, operator pushes, pop/redo,
+// undo operators, operator repeat, validity / redo / memfile
+// compatibility queries, edit-mode object restore helpers, and the
+// undo-system type registry. The stack model is real; memfile
+// encode/decode of Main is recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_undo.hh";
 pub const ORIGINAL_LINES: u32 = 188;

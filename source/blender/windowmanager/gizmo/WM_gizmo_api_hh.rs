@@ -1,8 +1,8 @@
-//! Gizmo API over stand-in records: gizmo/group/map type registries,
-//! gizmo instances with matrix/color/scale state, target properties,
-//! keymap setup tags and map refresh/draw bookkeeping. Drawing, RNA
-//! and message-bus effects are recorded actions; every declared
-//! function is in `API_FUNCTIONS` for catalog dispatch.
+// Gizmo API over stand-in records: gizmo/group/map type registries,
+// gizmo instances with matrix/color/scale state, target properties,
+// keymap setup tags and map refresh/draw bookkeeping. Drawing, RNA
+// and message-bus effects are recorded actions; every declared
+// function is in `API_FUNCTIONS` for catalog dispatch.
 
 use std::collections::BTreeMap;
 

@@ -1,5 +1,5 @@
-//! Retiming overlay geometry: key diamonds, segment shading decisions
-//! and speed labels, as pure layout functions.
+// Retiming overlay geometry: key diamonds, segment shading decisions
+// and speed labels, as pure layout functions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_retiming_draw.cc";
 pub const ORIGINAL_LINES: u32 = 392;
 pub const STATUS: &str = "written-partial: GPU quad submission, theme colours and text rendering omitted; overlay gating, key/segment geometry and label layout complete";

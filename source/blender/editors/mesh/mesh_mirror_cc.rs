@@ -1,6 +1,6 @@
-//! Mesh mirror tables: spatial-hash lookup of X-mirrored verts and
-//! topological mirror ordering (hash/sort of vert neighborhoods),
-//! over stand-in positions and edge lists.
+// Mesh mirror tables: spatial-hash lookup of X-mirrored verts and
+// topological mirror ordering (hash/sort of vert neighborhoods),
+// over stand-in positions and edge lists.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/mesh_mirror.cc";
 pub const ORIGINAL_LINES: u32 = 366;
 pub const STATUS: &str = "written-partial: BMesh/DNA mesh access and global table lifetime management omitted; spatial and topological mirror table logic implemented over stand-ins";

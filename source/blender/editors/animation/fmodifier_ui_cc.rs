@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/editors/animation/fmodifier_ui.cc`.
-//! F-Curve modifier panel registration and layout definitions as
-//! data, plus list reorder/expand/envelope-point logic over
-//! stand-ins. uiLayout/RNA execution is recorded as layout items.
+// Rust port of `source/blender/editors/animation/fmodifier_ui.cc`.
+// F-Curve modifier panel registration and layout definitions as
+// data, plus list reorder/expand/envelope-point logic over
+// stand-ins. uiLayout/RNA execution is recorded as layout items.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/fmodifier_ui.cc";
 pub const ORIGINAL_LINES: u32 = 1056;

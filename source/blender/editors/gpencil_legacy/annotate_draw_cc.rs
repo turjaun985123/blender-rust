@@ -1,7 +1,7 @@
-//! Annotation drawing: turns stored annotation strokes (and the live
-//! paint buffer) into line/point draw commands per editor space, with
-//! onion skins. Mirrors `annotate_draw.cc`; GPU submission recorded as
-//! commands, theme colours supplied by the host.
+// Annotation drawing: turns stored annotation strokes (and the live
+// paint buffer) into line/point draw commands per editor space, with
+// onion skins. Mirrors `annotate_draw.cc`; GPU submission recorded as
+// commands, theme colours supplied by the host.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/gpencil_legacy/annotate_draw.cc";

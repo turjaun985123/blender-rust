@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/editors/screen/screen_geometry.cc`.
-//! Screen vertices/edges: area map, active-edge hit test, vertex
-//! scaling to a new window rect, split-point calculation, and
-//! connected/extended edge selection with aligned merging.
-//! Vertices/edges/areas are index-addressed stand-ins.
+// Rust port of `source/blender/editors/screen/screen_geometry.cc`.
+// Screen vertices/edges: area map, active-edge hit test, vertex
+// scaling to a new window rect, split-point calculation, and
+// connected/extended edge selection with aligned merging.
+// Vertices/edges/areas are index-addressed stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_geometry.cc";
 pub const ORIGINAL_LINES: u32 = 550;

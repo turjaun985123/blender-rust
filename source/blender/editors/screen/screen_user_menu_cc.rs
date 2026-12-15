@@ -1,4 +1,4 @@
-//! Quick-favourites (user) menus: find/ensure, item add/find/remove, draw plan.
+// Quick-favourites (user) menus: find/ensure, item add/find/remove, draw plan.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/screen_user_menu.cc";
 pub const ORIGINAL_LINES: u32 = 402;
 pub const STATUS: &str = "written-partial: live RNA path resolution, asset-library loading and uiLayout drawing omitted";

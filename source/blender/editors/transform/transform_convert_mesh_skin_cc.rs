@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_skin.cc`.
-//! Write-only; local stand-ins replace BMesh/island/mirror machinery.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_mesh_skin.cc`.
+// Write-only; local stand-ins replace BMesh/island/mirror machinery.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_mesh_skin.cc";
 pub const ORIGINAL_LINES: u32 = 365;
 pub const STATUS: &str =

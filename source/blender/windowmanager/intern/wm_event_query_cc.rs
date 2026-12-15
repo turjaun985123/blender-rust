@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_event_query.cc` (commit 7d892b4e).
-//! Window-manager logic over stand-in window/event/context records;
-//! GHOST/platform/UI/RNA effects are recorded as actions, never performed.
-#![allow(dead_code)]
+// Rust port of upstream Blender file `source/blender/windowmanager/intern/wm_event_query.cc` (commit 7d892b4e).
+// Window-manager logic over stand-in window/event/context records;
+// GHOST/platform/UI/RNA effects are recorded as actions, never performed.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_event_query.cc";
 pub const ORIGINAL_LINES: u32 = 696;
 pub const STATUS: &str = "written";
 
-//! Event classification and motion/drag/tablet/NDOF queries over a stand-in
-//! wmEvent record; user preferences are explicit parameters.
+// Event classification and motion/drag/tablet/NDOF queries over a stand-in
+// wmEvent record; user preferences are explicit parameters.
 pub const LEFTMOUSE: i32 = 0x0001; pub const MIDDLEMOUSE: i32 = 0x0002;
 pub const RIGHTMOUSE: i32 = 0x0003; pub const MOUSEMOVE: i32 = 0x0004;
 pub const BUTTON4MOUSE: i32 = 0x0007; pub const BUTTON5MOUSE: i32 = 0x0008;

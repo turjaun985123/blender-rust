@@ -1,9 +1,9 @@
-//! Vertex paint: shared vwpaint stroke helpers (front-face, accumulate,
-//! toggle settings, cache invariants/variants), color blending with
-//! non-accumulate clipping and lock-alpha, draw/blur/smear/average brushes,
-//! mode enter/exit/toggle and set-color operator. Stand-ins: Paint/Brush/
-//! SculptSession -> settings structs; PBVH nodes -> vert slices; texture
-//! sampling -> supplied rgba. Brush-type values verified in DNA enums.
+// Vertex paint: shared vwpaint stroke helpers (front-face, accumulate,
+// toggle settings, cache invariants/variants), color blending with
+// non-accumulate clipping and lock-alpha, draw/blur/smear/average brushes,
+// mode enter/exit/toggle and set-color operator. Stand-ins: Paint/Brush/
+// SculptSession -> settings structs; PBVH nodes -> vert slices; texture
+// sampling -> supplied rgba. Brush-type values verified in DNA enums.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_vertex.cc";
 pub const ORIGINAL_LINES: u32 = 2095;
 pub const STATUS: &str = "written-partial: PBVH/texture/session stand-ins, blend/brush/operator logic faithful";

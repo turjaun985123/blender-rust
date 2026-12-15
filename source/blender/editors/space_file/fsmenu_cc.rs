@@ -1,6 +1,6 @@
-//! Rust equivalent of Blender `fsmenu.cc`: the file-browser side-panel
-//! menu — categories of places/bookmarks/recent folders, bookmark file
-//! read/write, active-entry lookup and common platform directories.
+// Rust equivalent of Blender `fsmenu.cc`: the file-browser side-panel
+// menu — categories of places/bookmarks/recent folders, bookmark file
+// read/write, active-entry lookup and common platform directories.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/fsmenu.cc";
 pub const ORIGINAL_LINES: u32 = 573;

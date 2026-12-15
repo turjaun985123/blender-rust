@@ -1,5 +1,5 @@
-//! Internal paint declarations: stroke/sample state, mode capability
-//! predicates, operator declaration tables and poll stand-ins.
+// Internal paint declarations: stroke/sample state, mode capability
+// predicates, operator declaration tables and poll stand-ins.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_intern.hh";
 pub const ORIGINAL_LINES: u32 = 670;
 pub const STATUS: &str = "written-partial: DNA/RNA types, PaintModeData subclass implementations, image/projection paint internals";

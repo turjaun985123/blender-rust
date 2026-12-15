@@ -1,10 +1,10 @@
-//! Intersect operators, mirroring `editmesh_intersect.cc`:
-//! `MESH_OT_intersect` (knife: self or selected/unselected),
-//! `MESH_OT_intersect_boolean` (intersect/union/difference), and
-//! `MESH_OT_face_split_by_edges` (weld loose edges into faces, with
-//! island connection). The exact/float intersection kernel itself is
-//! external (BMesh intersect); classification, dispatch, selection
-//! fixup and the face-splitting geometry are implemented here.
+// Intersect operators, mirroring `editmesh_intersect.cc`:
+// `MESH_OT_intersect` (knife: self or selected/unselected),
+// `MESH_OT_intersect_boolean` (intersect/union/difference), and
+// `MESH_OT_face_split_by_edges` (weld loose edges into faces, with
+// island connection). The exact/float intersection kernel itself is
+// external (BMesh intersect); classification, dispatch, selection
+// fixup and the face-splitting geometry are implemented here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_intersect.cc";
 pub const ORIGINAL_LINES: u32 = 1080;

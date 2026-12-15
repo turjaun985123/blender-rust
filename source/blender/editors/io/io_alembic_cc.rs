@@ -1,5 +1,5 @@
-//! Alembic import/export operators and property tables.
-//! Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
+// Alembic import/export operators and property tables.
+// Stand-ins replace DNA/WM/RNA types; logic is substantive over them.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/io/io_alembic.cc";
 pub const ORIGINAL_LINES: u32 = 700;
 pub const STATUS: &str = "written-partial: Alembic archive IO backend, background job, file-select UI, panel layout";

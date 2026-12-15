@@ -1,9 +1,9 @@
-//! Rust equivalent of Blender `transform_gizmo_3d.cc`: 3D transform gizmo
-//! groups (VIEW3D_GGT_xform_gizmo / _context) — 19 axis gizmos for
-//! translate/rotate/scale, visibility by twtype/draw-flags/view alignment,
-//! axis colors and alpha fading, center/stats calculation, matrix setup,
-//! modal rotation handling, polls, drag-action property, and the modal
-//! model-from-constraint/mode hooks. Stand-in types throughout.
+// Rust equivalent of Blender `transform_gizmo_3d.cc`: 3D transform gizmo
+// groups (VIEW3D_GGT_xform_gizmo / _context) — 19 axis gizmos for
+// translate/rotate/scale, visibility by twtype/draw-flags/view alignment,
+// axis colors and alpha fading, center/stats calculation, matrix setup,
+// modal rotation handling, polls, drag-action property, and the modal
+// model-from-constraint/mode hooks. Stand-in types throughout.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_gizmo_3d.cc";
 pub const ORIGINAL_LINES: u32 = 2602;

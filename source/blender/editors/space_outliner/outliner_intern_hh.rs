@@ -1,13 +1,13 @@
-//! Rust equivalent of the outliner's internal shared header.
-//!
-//! Upstream this header declares the tree element types, flag sets,
-//! layout constants and every cross-module function/operator of the
-//! outliner editor. Here those become owned Rust types (intrusive lists
-//! become `Vec` children), verified DNA enum values, and a declaration
-//! table naming each cross-module entry point with its defining module.
-//! Behaviour the header itself defines (open-state test, filter/search
-//! predicates, ID-type classification, traversal) is implemented;
-//! functions defined in sibling modules are declared, not duplicated.
+// Rust equivalent of the outliner's internal shared header.
+//
+// Upstream this header declares the tree element types, flag sets,
+// layout constants and every cross-module function/operator of the
+// outliner editor. Here those become owned Rust types (intrusive lists
+// become `Vec` children), verified DNA enum values, and a declaration
+// table naming each cross-module entry point with its defining module.
+// Behaviour the header itself defines (open-state test, filter/search
+// predicates, ID-type classification, traversal) is implemented;
+// functions defined in sibling modules are declared, not duplicated.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/outliner_intern.hh";
 pub const ORIGINAL_LINES: u32 = 721;

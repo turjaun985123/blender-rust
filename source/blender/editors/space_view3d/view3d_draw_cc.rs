@@ -1,8 +1,8 @@
-//! Rust equivalent of 3D viewport drawing support: view-matrix update
-//! and pixel size, camera/render borders, grid scale and steps, view
-//! naming, frame/FPS info text, clipping tests, depth-buffer queries,
-//! offscreen-draw defaults, matrix backup/restore, and data-mask
-//! decisions. GPU/DRW rendering itself is described, not executed.
+// Rust equivalent of 3D viewport drawing support: view-matrix update
+// and pixel size, camera/render borders, grid scale and steps, view
+// naming, frame/FPS info text, clipping tests, depth-buffer queries,
+// offscreen-draw defaults, matrix backup/restore, and data-mask
+// decisions. GPU/DRW rendering itself is described, not executed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_draw.cc";
 pub const ORIGINAL_LINES: u32 = 2946;

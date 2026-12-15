@@ -1,6 +1,6 @@
-//! Adding bones: primitive add, click-extrude, extrude, duplicate (with
-//! constraint/custom-shape reference remapping), symmetrize, subdivide.
-//! RNA/depsgraph/notifier side effects are recorded as actions.
+// Adding bones: primitive add, click-extrude, extrude, duplicate (with
+// constraint/custom-shape reference remapping), symmetrize, subdivide.
+// RNA/depsgraph/notifier side effects are recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_add.cc";
 pub const ORIGINAL_LINES: u32 = 2198;
 pub const STATUS: &str =

@@ -1,16 +1,16 @@
-//! Rust port of `source/blender/editors/animation/anim_filter_grouping.cc`.
-//!
-//! Groups flat data channels into a summary-channel hierarchy by
-//! successively splitting groups on channel tags, in the order given
-//! by `GroupingParameters::tag_order`. The algorithm is the original:
-//! sort a group's channels by the nth tag of a type, find group
-//! borders, recurse for repeated tags of the same type, honour
-//! minimal grouping, then gather tag intersections, drop sentinels,
-//! sort children and finalise collapse state.
-//!
-//! Channels are stand-ins in an arena (indices instead of pointers);
-//! the splitting logic operates on index spans exactly like the
-//! original operates on `MutableSpan<DataChannel *>`.
+// Rust port of `source/blender/editors/animation/anim_filter_grouping.cc`.
+//
+// Groups flat data channels into a summary-channel hierarchy by
+// successively splitting groups on channel tags, in the order given
+// by `GroupingParameters::tag_order`. The algorithm is the original:
+// sort a group's channels by the nth tag of a type, find group
+// borders, recurse for repeated tags of the same type, honour
+// minimal grouping, then gather tag intersections, drop sentinels,
+// sort children and finalise collapse state.
+//
+// Channels are stand-ins in an arena (indices instead of pointers);
+// the splitting logic operates on index spans exactly like the
+// original operates on `MutableSpan<DataChannel *>`.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/animation/anim_filter_grouping.cc";

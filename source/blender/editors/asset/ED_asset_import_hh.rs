@@ -1,8 +1,8 @@
-//! Asset import/instantiate context and method resolution.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_import.hh` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Asset import/instantiate context and method resolution.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_import.hh` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/ED_asset_import.hh";

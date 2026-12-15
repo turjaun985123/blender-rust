@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/editors/physics/dynamicpaint_ops.cc`:
-//! surface-slot / type / output toggle operators and the bake job plan
-//! over stand-in dynamic-paint modifier types.
+// Rust mirror of `source/blender/editors/physics/dynamicpaint_ops.cc`:
+// surface-slot / type / output toggle operators and the bake job plan
+// over stand-in dynamic-paint modifier types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/physics/dynamicpaint_ops.cc";
 pub const ORIGINAL_LINES: u32 = 532;

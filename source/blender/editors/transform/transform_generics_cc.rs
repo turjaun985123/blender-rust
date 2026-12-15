@@ -1,7 +1,7 @@
-//! Rust equivalent of Blender `transform_generics.cc`: TransInfo init/reset/
-//! post lifecycle, center calculation (bounds/median/cursor/active/local),
-//! z-factor, proportional-editing falloff ratios, element restore, external
-//! rotation application and mouse-delta-to-world direction. Stand-in types.
+// Rust equivalent of Blender `transform_generics.cc`: TransInfo init/reset/
+// post lifecycle, center calculation (bounds/median/cursor/active/local),
+// z-factor, proportional-editing falloff ratios, element restore, external
+// rotation application and mouse-delta-to-world direction. Stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_generics.cc";
 pub const ORIGINAL_LINES: u32 = 1566;

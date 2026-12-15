@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/lattice/editlattice_select.cc";
 pub const ORIGINAL_LINES: u32 = 688;
 pub const STATUS: &str = "written-partial: view3d projection/pick plumbing, multi-object context iteration and depsgraph tagging";

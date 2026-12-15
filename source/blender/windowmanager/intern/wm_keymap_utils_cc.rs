@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `wm_keymap_utils.cc`: keymap-item wrappers
-//! for menus/panels/tools, context/operator keymap guessing tables, and
-//! event-modifier use queries, over stand-in records.
+// Rust equivalent of upstream `wm_keymap_utils.cc`: keymap-item wrappers
+// for menus/panels/tools, context/operator keymap guessing tables, and
+// event-modifier use queries, over stand-in records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_keymap_utils.cc";
 pub const ORIGINAL_LINES: u32 = 597;

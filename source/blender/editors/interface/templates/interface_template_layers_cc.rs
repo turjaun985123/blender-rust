@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_layers.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_layers.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_layers.cc";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written";
 
-//! Legacy layers toggle-grid template: grouping math, icons, click handling.
+// Legacy layers toggle-grid template: grouping math, icons, click handling.
 pub const COLS_PER_GROUP: usize = 5;
 pub const ROWS: usize = 2;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

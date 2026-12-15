@@ -1,4 +1,4 @@
-//! Mask filter operator (smooth/sharpen/grow/shrink/contrast).
+// Mask filter operator (smooth/sharpen/grow/shrink/contrast).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_filter_mask.cc";
 pub const ORIGINAL_LINES: u32 = 1124;
 pub const STATUS: &str = "written-partial: PBVH node tasks, SubdivCCG/BMesh neighbor gathering, automasking and undo replaced by adjacency-list kernels";

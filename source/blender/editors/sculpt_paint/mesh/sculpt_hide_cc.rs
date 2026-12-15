@@ -1,4 +1,4 @@
-//! Hidden-geometry visibility query implementations.
+// Hidden-geometry visibility query implementations.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/sculpt_hide.cc";
 pub const ORIGINAL_LINES: u32 = 136;
 pub const STATUS: &str = "written-partial: PBVH node internals, SubdivCCG adjacency and BMesh element traversal replaced by stand-in vert/face lists";

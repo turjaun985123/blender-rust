@@ -1,12 +1,12 @@
-//! Color eyedropper (`UI_OT_eyedropper_color`): sample a color from
-//! image/node/clip/3D-view editors (HDR-aware), window pixels or the
-//! desktop, accumulate by dragging, convert between scene-linear and
-//! display space depending on property subtype, restore on cancel.
-//! Also Cryptomatte picking (view3d material/object, render and
-//! image passes) for the cryptomatte node.
-//!
-//! Pixel sources and OCIO transforms are stand-ins (sRGB EOTF model);
-//! sampling dispatch, accumulation and modal flow are real.
+// Color eyedropper (`UI_OT_eyedropper_color`): sample a color from
+// image/node/clip/3D-view editors (HDR-aware), window pixels or the
+// desktop, accumulate by dragging, convert between scene-linear and
+// display space depending on property subtype, restore on cancel.
+// Also Cryptomatte picking (view3d material/object, render and
+// image passes) for the cryptomatte node.
+//
+// Pixel sources and OCIO transforms are stand-ins (sRGB EOTF model);
+// sampling dispatch, accumulation and modal flow are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_color.cc";
 pub const ORIGINAL_LINES: u32 = 725;

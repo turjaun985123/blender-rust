@@ -1,4 +1,4 @@
-//! Sequencer view operators: framing, zoom ratio, ghost border, sampling.
+// Sequencer view operators: framing, zoom ratio, ghost border, sampling.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_view.cc";
 pub const ORIGINAL_LINES: u32 = 603;
 pub const STATUS: &str = "written-partial: context/region/View2D mutation and image sampling are stand-in value operations; operator definitions complete";

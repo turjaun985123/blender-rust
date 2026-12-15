@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_path.cc`.
-//! Shortest-path selection over a stand-in element graph (Dijkstra).
+// Rust equivalent of upstream `source/blender/editors/uvedit/uvedit_path.cc`.
+// Shortest-path selection over a stand-in element graph (Dijkstra).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/uvedit/uvedit_path.cc";
 pub const ORIGINAL_LINES: u32 = 892;

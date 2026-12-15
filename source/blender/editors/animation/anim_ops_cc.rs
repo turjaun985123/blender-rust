@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/editors/animation/anim_ops.cc`.
-//! Change-frame scrubbing with playhead snapping, frame-range
-//! operators, merge/replace action and rotation-mode conversion
-//! logic over stand-ins. Context/depsgraph/UI execution is recorded
-//! as actions.
+// Rust port of `source/blender/editors/animation/anim_ops.cc`.
+// Change-frame scrubbing with playhead snapping, frame-range
+// operators, merge/replace action and rotation-mode conversion
+// logic over stand-ins. Context/depsgraph/UI execution is recorded
+// as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/anim_ops.cc";
 pub const ORIGINAL_LINES: u32 = 1911;

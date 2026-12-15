@@ -1,8 +1,8 @@
-//! Remote listing entry move semantics, meta-file reading, API-version choice and report plumbing.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_indexer_remote_listing.cc` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Remote listing entry move semantics, meta-file reading, API-version choice and report plumbing.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/intern/asset_indexer_remote_listing.cc` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/intern/asset_indexer_remote_listing.cc";

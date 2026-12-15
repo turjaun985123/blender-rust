@@ -1,4 +1,4 @@
-//! Internal gizmo-library declarations: common interaction data.
+// Internal gizmo-library declarations: common interaction data.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/gizmo_library_intern.hh";
 pub const ORIGINAL_LINES: u32 = 111;
 pub const STATUS: &str = "written";

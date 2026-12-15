@@ -1,15 +1,15 @@
-//! Internal interface types and cross-file declarations
-//! (`blender::ui`): `Button` and its derived kinds, `Block`,
-//! `PopupBlockHandle`, `ColorPicker`, `PieMenuData`, flags, radial
-//! directions, and the declaration catalog grouped by owning source
-//! file.
-//!
-//! Pointers/callbacks/RNA references become opaque ids or presence
-//! flags; declarations whose bodies live in other files are recorded
-//! as [`Decl`] entries with their owner, while the pure helpers the
-//! header itself defines (flag/bit math, radial tables, geometry and
-//! coordinate transforms over stand-ins, HSV circle/cube mapping,
-//! block button navigation) are implemented for real.
+// Internal interface types and cross-file declarations
+// (`blender::ui`): `Button` and its derived kinds, `Block`,
+// `PopupBlockHandle`, `ColorPicker`, `PieMenuData`, flags, radial
+// directions, and the declaration catalog grouped by owning source
+// file.
+//
+// Pointers/callbacks/RNA references become opaque ids or presence
+// flags; declarations whose bodies live in other files are recorded
+// as [`Decl`] entries with their owner, while the pure helpers the
+// header itself defines (flag/bit math, radial tables, geometry and
+// coordinate transforms over stand-ins, HSV circle/cube mapping,
+// block button navigation) are implemented for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_intern.hh";
 pub const ORIGINAL_LINES: u32 = 1959;

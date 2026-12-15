@@ -1,6 +1,6 @@
-//! Mesh tools: mirrored-name creation, X-mirror vert/face lookup
-//! (spatial + topological), element picking, multi-object stats and
-//! spatial vertex reordering, over stand-in geometry.
+// Mesh tools: mirrored-name creation, X-mirror vert/face lookup
+// (spatial + topological), element picking, multi-object stats and
+// spatial vertex reordering, over stand-in geometry.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/meshtools.cc";
 pub const ORIGINAL_LINES: u32 = 956;
 pub const STATUS: &str = "written-partial: DNA/BMesh object access, view3d depth-buffer picking and evaluated-mesh handling omitted; mirror lookup, face matching, stats and reorder logic implemented over stand-ins";

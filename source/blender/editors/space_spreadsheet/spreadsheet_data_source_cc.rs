@@ -1,4 +1,4 @@
-//! Spreadsheet data-source base type; original unit anchors its destructor.
+// Spreadsheet data-source base type; original unit anchors its destructor.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_data_source.cc";
 pub const ORIGINAL_LINES: u32 = 12;
 pub const STATUS: &str = "written";

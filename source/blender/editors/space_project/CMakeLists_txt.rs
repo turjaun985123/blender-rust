@@ -1,5 +1,5 @@
-//! Build definition for bf_editor_space_project: include dirs, sources and libraries.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Build definition for bf_editor_space_project: include dirs, sources and libraries.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_project/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 39;

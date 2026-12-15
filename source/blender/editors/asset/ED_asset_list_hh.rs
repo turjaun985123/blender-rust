@@ -1,8 +1,8 @@
-//! Asset-list storage API: fetch/clear/listen/size semantics over stand-ins.
-//!
-//! Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_list.hh` (editors convention:
-//! definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
-//! execution is recorded as actions where it cannot run here).
+// Asset-list storage API: fetch/clear/listen/size semantics over stand-ins.
+//
+// Rust conversion of upstream Blender file `source/blender/editors/asset/ED_asset_list.hh` (editors convention:
+// definition tables plus substantive logic over stand-ins; UI/RNA/depsgraph
+// execution is recorded as actions where it cannot run here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/asset/ED_asset_list.hh";

@@ -1,7 +1,7 @@
-//! Time scrub UI: the playhead strip at the top of animation
-//! editors — region rect, frame/time string, playhead dimensions
-//! (box, stalk, tip, ghost), and draw/event logic recorded as
-//! [`DrawAction`]s instead of immediate-mode GPU calls.
+// Time scrub UI: the playhead strip at the top of animation
+// editors — region rect, frame/time string, playhead dimensions
+// (box, stalk, tip, ghost), and draw/event logic recorded as
+// [`DrawAction`]s instead of immediate-mode GPU calls.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/animation/time_scrub_ui.cc";
 pub const ORIGINAL_LINES: u32 = 443;

@@ -1,4 +1,4 @@
-//! Selection operators and queries for legacy curve/surface edit mode.
+// Selection operators and queries for legacy curve/surface edit mode.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/curve/editcurve_select.cc";
 pub const ORIGINAL_LINES: u32 = 2115;
 pub const STATUS: &str = "written-partial: picking/viewport and RNA host recorded as actions; similar-direction uses caller-supplied normals";

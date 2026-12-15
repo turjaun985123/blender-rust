@@ -1,11 +1,11 @@
-//! Grease Pencil eyedropper (`UI_OT_eyedropper_grease_pencil_color`):
-//! sample a color (with Ctrl/Shift material-mode shortcuts and drag
-//! accumulation) and apply it as a new/existing GP material
-//! (stroke/fill/both), palette color, or brush color.
-//!
-//! Screen sampling and ID creation are stand-ins/recorded; mode
-//! resolution, similar-material/palette matching and modal flow are
-//! real.
+// Grease Pencil eyedropper (`UI_OT_eyedropper_grease_pencil_color`):
+// sample a color (with Ctrl/Shift material-mode shortcuts and drag
+// accumulation) and apply it as a new/existing GP material
+// (stroke/fill/both), palette color, or brush color.
+//
+// Screen sampling and ID creation are stand-ins/recorded; mode
+// resolution, similar-material/palette matching and modal flow are
+// real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/eyedroppers/eyedropper_grease_pencil_color.cc";
 pub const ORIGINAL_LINES: u32 = 481;

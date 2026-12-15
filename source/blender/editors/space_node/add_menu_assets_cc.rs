@@ -1,5 +1,5 @@
-//! Node-group asset entries in the Add/Swap menus: builtin menu paths per
-//! tree type, catalog-tree filtering, and the menu layout decisions.
+// Node-group asset entries in the Add/Swap menus: builtin menu paths per
+// tree type, catalog-tree filtering, and the menu layout decisions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_node/add_menu_assets.cc";
 pub const ORIGINAL_LINES: u32 = 395;

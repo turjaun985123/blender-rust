@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/editors/transform/transform_convert_paintcurve.cc`.
-//! Write-only; local stand-ins replace DNA paint-curve types.
+// Rust equivalent of upstream `source/blender/editors/transform/transform_convert_paintcurve.cc`.
+// Write-only; local stand-ins replace DNA paint-curve types.
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/transform/transform_convert_paintcurve.cc";
 pub const ORIGINAL_LINES: u32 = 222;

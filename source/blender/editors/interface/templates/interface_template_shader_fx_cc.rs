@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_shader_fx.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_shader_fx.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_shader_fx.cc";
 pub const ORIGINAL_LINES: u32 = 81;
 pub const STATUS: &str = "written";
 
-//! Instanced-panel template for ShaderFx stack. Active object's grease-pencil shader effects; note upstream rebuild adds every effect, the update path skips panel-less ones.
+// Instanced-panel template for ShaderFx stack. Active object's grease-pencil shader effects; note upstream rebuild adds every effect, the update path skips panel-less ones.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ShaderFx { pub name: String, pub type_id: u32, pub has_panel: bool }
 impl ShaderFx {

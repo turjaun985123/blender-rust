@@ -1,7 +1,7 @@
-//! Standalone animation player (stand-in port).
-//! GHOST window/events, GPU/OCIO drawing, movie decoding and Audaspace are
-//! modelled as state, inputs and plans; argument parsing, frame cache,
-//! playback stepping, scrubbing and the key/mouse handling logic are real.
+// Standalone animation player (stand-in port).
+// GHOST window/events, GPU/OCIO drawing, movie decoding and Audaspace are
+// modelled as state, inputs and plans; argument parsing, frame cache,
+// playback stepping, scrubbing and the key/mouse handling logic are real.
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/intern/wm_playanim.cc";
 pub const ORIGINAL_LINES: u32 = 2381;
 pub const STATUS: &str = "written-partial: GHOST window/event loop, GPU/OCIO drawing, movie/image decoding and Audaspace playback modelled as state/inputs/plans";

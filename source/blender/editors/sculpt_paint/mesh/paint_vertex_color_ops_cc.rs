@@ -1,7 +1,7 @@
-//! Vertex-color operators: from-weight, smooth (equalize corners to verts),
-//! brightness/contrast, HSV, invert, levels. Stand-ins: mesh color attribute
-//! -> Vec<[f32;4]> with selection/hide masks; PBVH tagging -> flags.
-//! Operator names/flags/property ranges verified from the original.
+// Vertex-color operators: from-weight, smooth (equalize corners to verts),
+// brightness/contrast, HSV, invert, levels. Stand-ins: mesh color attribute
+// -> Vec<[f32;4]> with selection/hide masks; PBVH tagging -> flags.
+// Operator names/flags/property ranges verified from the original.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_vertex_color_ops.cc";
 pub const ORIGINAL_LINES: u32 = 533;
 pub const STATUS: &str = "written-partial: attribute/PBVH/notifier stand-ins, operator logic and formulas faithful";

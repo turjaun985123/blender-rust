@@ -1,5 +1,5 @@
-//! Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/grease_pencil_intern.hh`.
-//! Operator/brush logic over local stand-ins; no copied upstream code.
+// Grease-pencil editor logic mirroring upstream `source/blender/editors/sculpt_paint/grease_pencil/grease_pencil_intern.hh`.
+// Operator/brush logic over local stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/grease_pencil/grease_pencil_intern.hh";
 pub const ORIGINAL_LINES: u32 = 259;
 pub const STATUS: &str = "written-partial: context/depsgraph/drawing types are stand-ins; declarations only in original, implementations live in paint_common";

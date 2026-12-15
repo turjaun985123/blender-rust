@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_add.cc";
 pub const ORIGINAL_LINES: u32 = 926;
 pub const STATUS: &str = "written-partial: mouse invoke/modal handling, parent tracking, shape-key auto-key and view-lock restore";

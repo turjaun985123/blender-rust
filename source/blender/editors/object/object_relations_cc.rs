@@ -1,8 +1,8 @@
-//! Object relations: parenting, tracking, linking, local/single-user.
-//! Mirrors `object_relations.cc`: vertex parenting (nearest 1/3 verts),
-//! parent set/clear with inverse-matrix handling and loop checks,
-//! track constraints, make-links scene/data, make-local, library
-//! overrides, make-single-user, drop material/geometry-nodes, unlink.
+// Object relations: parenting, tracking, linking, local/single-user.
+// Mirrors `object_relations.cc`: vertex parenting (nearest 1/3 verts),
+// parent set/clear with inverse-matrix handling and loop checks,
+// track constraints, make-links scene/data, make-local, library
+// overrides, make-single-user, drop material/geometry-nodes, unlink.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/object/object_relations.cc";
 pub const ORIGINAL_LINES: u32 = 3298;

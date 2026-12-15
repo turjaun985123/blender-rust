@@ -1,5 +1,5 @@
-//! Dial preset mesh: hexagonal-profile torus (ring) in the XY plane.
-//! Original table: 192 verts / 384 tris = 32 segments x 6 profile pts.
+// Dial preset mesh: hexagonal-profile torus (ring) in the XY plane.
+// Original table: 192 verts / 384 tris = 32 segments x 6 profile pts.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/gizmo_library/geometry/geom_dial_gizmo.cc";
 pub const ORIGINAL_LINES: u32 = 283;
 pub const STATUS: &str = "written";

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/editors/pointcloud/intern/attribute_set.cc` (stand-in types, no copied C++).
+// Rust port of `source/blender/editors/pointcloud/intern/attribute_set.cc` (stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/intern/attribute_set.cc";
 pub const ORIGINAL_LINES: u32 = 211;
 pub const STATUS: &str = "written-partial: RNA property popup/UI layout; typed conversion over stand-in values";

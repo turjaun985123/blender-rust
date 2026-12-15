@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_element.hh`.
-//!
-//! Abstract tree element interface: expansion, icon, warning and path printing.
-//! Self-contained: local stand-in types replace DNA/RNA/UI handles; the
-//! element types, names, icons and expansion rules mirror the original.
+// Rust equivalent of upstream Blender file `source/blender/editors/space_outliner/tree/tree_element.hh`.
+//
+// Abstract tree element interface: expansion, icon, warning and path printing.
+// Self-contained: local stand-in types replace DNA/RNA/UI handles; the
+// element types, names, icons and expansion rules mirror the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_element.hh";
 pub const ORIGINAL_LINES: u32 = 137;

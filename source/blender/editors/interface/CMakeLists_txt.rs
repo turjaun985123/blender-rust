@@ -1,8 +1,8 @@
-//! Build definition for `bf_editor_interface`: include dirs, source
-//! list, link libraries, compile definitions from build options, the
-//! `bf_rna` dependency (for RNA_prototypes.hh) and the optional gtest
-//! suite. Tables plus the option->definition logic are real; CMake
-//! execution itself is out of scope for a Rust mirror.
+// Build definition for `bf_editor_interface`: include dirs, source
+// list, link libraries, compile definitions from build options, the
+// `bf_rna` dependency (for RNA_prototypes.hh) and the optional gtest
+// suite. Tables plus the option->definition logic are real; CMake
+// execution itself is out of scope for a Rust mirror.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 189;

@@ -1,5 +1,5 @@
-//! Small helpers: tile bounds in view space and the path shown in the
-//! UI for a (possibly library) directory.
+// Small helpers: tile bounds in view space and the path shown in the
+// UI for a (possibly library) directory.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_utils.cc";
 pub const ORIGINAL_LINES: u32 = 44;

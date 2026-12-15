@@ -1,5 +1,5 @@
-//! Sequencer drag-and-drop: drop polls by payload kind and drop placement.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Sequencer drag-and-drop: drop polls by payload kind and drop placement.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_sequencer/sequencer_drag_drop.cc";
 pub const ORIGINAL_LINES: u32 = 1095;

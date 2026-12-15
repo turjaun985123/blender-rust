@@ -1,9 +1,9 @@
-//! Relax Edge Loops operator (`MESH_OT_relax_edge_loops`).
-//! Mirrors `editmesh_relax_edge_loops.cc`: per edit-mode object, skip
-//! objects with faces selected or fewer than two edges selected, else
-//! delegate to the BMesh `relax_edge_loops` operator over selected
-//! edges. If nothing changed, warn why. The BMesh operator itself
-//! (`bmo_relax_edge_loops.cc`) is a callback stand-in here.
+// Relax Edge Loops operator (`MESH_OT_relax_edge_loops`).
+// Mirrors `editmesh_relax_edge_loops.cc`: per edit-mode object, skip
+// objects with faces selected or fewer than two edges selected, else
+// delegate to the BMesh `relax_edge_loops` operator over selected
+// edges. If nothing changed, warn why. The BMesh operator itself
+// (`bmo_relax_edge_loops.cc`) is a callback stand-in here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mesh/editmesh_relax_edge_loops.cc";
 pub const ORIGINAL_LINES: u32 = 129;

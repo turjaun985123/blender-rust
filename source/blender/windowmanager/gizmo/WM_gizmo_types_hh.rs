@@ -1,7 +1,7 @@
-//! Gizmo value types: flag sets, gizmo/group/map-type records, target
-//! properties and operator elements. Callbacks are named, pointer
-//! identity is opaque `u64` ids, matrices are column-major 4x4 (as
-//! upstream `float[4][4]`).
+// Gizmo value types: flag sets, gizmo/group/map-type records, target
+// properties and operator elements. Callbacks are named, pointer
+// identity is opaque `u64` ids, matrices are column-major 4x4 (as
+// upstream `float[4][4]`).
 
 pub const ORIGINAL_PATH: &str = "source/blender/windowmanager/gizmo/WM_gizmo_types.hh";
 pub const ORIGINAL_LINES: u32 = 558;

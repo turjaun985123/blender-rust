@@ -1,5 +1,5 @@
-//! Paint utilities: pivot init, texture pixel lookup, stroke operator
-//! properties and face/vertex selection operators over index sets.
+// Paint utilities: pivot init, texture pixel lookup, stroke operator
+// properties and face/vertex selection operators over index sets.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/paint_utils.cc";
 pub const ORIGINAL_LINES: u32 = 708;
 pub const STATUS: &str = "written-partial: DNA mesh/curves/GP access, BMesh-style adjacency, RNA property registration";

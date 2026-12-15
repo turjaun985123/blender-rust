@@ -1,8 +1,8 @@
-//! Weight-paint utilities: sanity/ensure logic for the active vertex group
-//! (incl. mirror group) and the scalar blend modes shared by weight and
-//! vertex-color painting. Stand-ins: Object/Mesh -> plain group list state;
-//! armature bone lookup -> optional active bone name. Blend-mode values
-//! verified in IMB_imbuf.hh; formulas reproduced from the original helpers.
+// Weight-paint utilities: sanity/ensure logic for the active vertex group
+// (incl. mirror group) and the scalar blend modes shared by weight and
+// vertex-color painting. Stand-ins: Object/Mesh -> plain group list state;
+// armature bone lookup -> optional active bone name. Blend-mode values
+// verified in IMB_imbuf.hh; formulas reproduced from the original helpers.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/sculpt_paint/mesh/paint_vertex_weight_utils.cc";
 pub const ORIGINAL_LINES: u32 = 319;
 pub const STATUS: &str = "written-partial: Object/armature/notifier stand-ins, ensure logic and blend formulas faithful";

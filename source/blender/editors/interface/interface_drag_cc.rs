@@ -1,7 +1,7 @@
-//! Button drag sources: attaching payloads (ID, asset, RNA, path,
-//! name, image) to buttons and starting a drag from one. WM drag
-//! objects are stand-ins: payloads are owned values, freeing and
-//! drag-start calls are recorded as actions in upstream order.
+// Button drag sources: attaching payloads (ID, asset, RNA, path,
+// name, image) to buttons and starting a drag from one. WM drag
+// objects are stand-ins: payloads are owned values, freeing and
+// drag-start calls are recorded as actions in upstream order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface_drag.cc";
 pub const ORIGINAL_LINES: u32 = 135;

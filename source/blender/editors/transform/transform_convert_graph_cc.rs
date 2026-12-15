@@ -1,8 +1,8 @@
-//! Rust conversion of `transform_convert_graph.cc` (Graph Editor).
-//!
-//! Converts F-curve keys/handles to transform data with unit scaling, NLA
-//! time remapping hooks, tweak-handle selection rules, proportional
-//! distances in time, and flush back with duplicate-key merging.
+// Rust conversion of `transform_convert_graph.cc` (Graph Editor).
+//
+// Converts F-curve keys/handles to transform data with unit scaling, NLA
+// time remapping hooks, tweak-handle selection rules, proportional
+// distances in time, and flush back with duplicate-key merging.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/transform/transform_convert_graph.cc";
 pub const ORIGINAL_LINES: u32 = 1083;

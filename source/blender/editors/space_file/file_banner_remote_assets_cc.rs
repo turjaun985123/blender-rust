@@ -1,7 +1,7 @@
-//! The "internet access required" banner shown above remote asset
-//! libraries when online access is off and no choice was recorded yet,
-//! but only while some (offline) assets are actually listed; with an
-//! empty list a larger hint box is drawn instead.
+// The "internet access required" banner shown above remote asset
+// libraries when online access is off and no choice was recorded yet,
+// but only while some (offline) assets are actually listed; with an
+// empty list a larger hint box is drawn instead.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/editors/space_file/file_banner_remote_assets.cc";

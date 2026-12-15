@@ -1,6 +1,6 @@
-//! Edit-mode bone editing operators: recalculate/clear roll, fill between
-//! joints, switch direction, align, split, delete, dissolve, hide/reveal.
-//! Depsgraph/notifier side effects are recorded as actions.
+// Edit-mode bone editing operators: recalculate/clear roll, fill between
+// joints, switch direction, align, split, delete, dissolve, hide/reveal.
+// Depsgraph/notifier side effects are recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/armature/armature_edit.cc";
 pub const ORIGINAL_LINES: u32 = 1624;
 pub const STATUS: &str =

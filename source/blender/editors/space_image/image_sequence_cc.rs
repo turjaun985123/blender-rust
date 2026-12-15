@@ -1,6 +1,6 @@
-//! Sequence/UDIM detection for file-select image operators: group the
-//! selected files by their numeric pattern, then compute the contiguous
-//! frame range (or UDIM tile range) of each group.
+// Sequence/UDIM detection for file-select image operators: group the
+// selected files by their numeric pattern, then compute the contiguous
+// frame range (or UDIM tile range) of each group.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_image/image_sequence.cc";
 pub const ORIGINAL_LINES: u32 = 218;

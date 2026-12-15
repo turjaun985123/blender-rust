@@ -1,5 +1,5 @@
-//! Script space operator registration; the deprecated space has no keymap.
-//! Self-contained Rust equivalent over local stand-in types; no upstream code copied.
+// Script space operator registration; the deprecated space has no keymap.
+// Self-contained Rust equivalent over local stand-in types; no upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_script/script_ops.cc";
 pub const ORIGINAL_LINES: u32 = 30;

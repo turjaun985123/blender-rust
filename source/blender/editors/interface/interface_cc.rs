@@ -1,13 +1,13 @@
-//! Core interface: blocks and buttons — coordinate transforms,
-//! block bounds, old-block button matching, shortcut/extra-icon
-//! handling, value get/set and string formatting/parsing, ranges,
-//! button construction (`uiDefBut*` family), autocomplete, preview
-//! tiles, context store, labels/tooltips and init/exit.
-//!
-//! RNA, layout, font and GPU execution are stand-ins: buttons and
-//! blocks are owned values, RNA properties are resolved snapshots,
-//! and side effects (draw, callbacks, message subscription) are
-//! recorded as actions.
+// Core interface: blocks and buttons — coordinate transforms,
+// block bounds, old-block button matching, shortcut/extra-icon
+// handling, value get/set and string formatting/parsing, ranges,
+// button construction (`uiDefBut*` family), autocomplete, preview
+// tiles, context store, labels/tooltips and init/exit.
+//
+// RNA, layout, font and GPU execution are stand-ins: buttons and
+// blocks are owned values, RNA properties are resolved snapshots,
+// and side effects (draw, callbacks, message subscription) are
+// recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/interface.cc";
 pub const ORIGINAL_LINES: u32 = 7093;

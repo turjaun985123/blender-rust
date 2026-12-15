@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/editors/screen/area_query.cc`.
-//! Hit-testing for overlapping regions: View2D total-rect intersection,
-//! panel-category gutter, and visual region lookup (overlap first).
+// Rust port of `source/blender/editors/screen/area_query.cc`.
+// Hit-testing for overlapping regions: View2D total-rect intersection,
+// panel-category gutter, and visual region lookup (overlap first).
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/screen/area_query.cc";
 pub const ORIGINAL_LINES: u32 = 229;

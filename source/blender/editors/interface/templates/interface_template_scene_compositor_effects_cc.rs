@@ -1,10 +1,10 @@
-//! Interface template: `interface_template_scene_compositor_effects.cc` (upstream Blender, commit 7d892b4e).
-//! Rust conversion over self-contained stand-ins; no copied upstream code.
+// Interface template: `interface_template_scene_compositor_effects.cc` (upstream Blender, commit 7d892b4e).
+// Rust conversion over self-contained stand-ins; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/interface/templates/interface_template_scene_compositor_effects.cc";
 pub const ORIGINAL_LINES: u32 = 501;
 pub const STATUS: &str = "written-partial: panel registration/drawing and eval-log access omitted; effect stack, reorder, expand flags, socket rows and warning logic implemented over stand-ins";
 
-//! Scene compositor effects panel-stack template.
+// Scene compositor effects panel-stack template.
 pub const EFFECT_PANEL_IDNAME: &str = "SCENE_COMPOSITOR_EFFECT_PT";
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EffectSocket { pub name: String, pub kind: String, pub linked: bool, pub hide_value: bool }

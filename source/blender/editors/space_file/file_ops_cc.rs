@@ -1,10 +1,10 @@
-//! File-browser operators: selection (pick/box/walk/all), bookmarks,
-//! highlight, column sort, cancel/execute, external operations,
-//! navigation history, smooth scroll, new directory, path entry
-//! handling, hide-dot, filename increment, rename, delete, filter and
-//! directory-path editing. Operator definitions are tables; execution
-//! logic runs over stand-in state and returns effects (notifiers,
-//! reports, filesystem actions) as data.
+// File-browser operators: selection (pick/box/walk/all), bookmarks,
+// highlight, column sort, cancel/execute, external operations,
+// navigation history, smooth scroll, new directory, path entry
+// handling, hide-dot, filename increment, rename, delete, filter and
+// directory-path editing. Operator definitions are tables; execution
+// logic runs over stand-in state and returns effects (notifiers,
+// reports, filesystem actions) as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_file/file_ops.cc";
 pub const ORIGINAL_LINES: u32 = 3440;

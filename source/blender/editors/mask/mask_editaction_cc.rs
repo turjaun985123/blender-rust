@@ -1,4 +1,4 @@
-//! Editor conversion (stand-in types, no upstream code copied).
+// Editor conversion (stand-in types, no upstream code copied).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/mask/mask_editaction.cc";
 pub const ORIGINAL_LINES: u32 = 351;
 pub const STATUS: &str = "written-partial: action-editor KeyframeEditData plumbing and notifier/tagging on delete/duplicate";

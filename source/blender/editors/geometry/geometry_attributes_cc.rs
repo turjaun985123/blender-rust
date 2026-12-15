@@ -1,7 +1,7 @@
-//! Geometry attribute operators: add/remove/convert attributes and
-//! color attributes, RNA value properties per attribute type.
-//! Attribute storage/conversion is real over a stand-in owner;
-//! BMesh/edit-mode and notifier effects are recorded actions.
+// Geometry attribute operators: add/remove/convert attributes and
+// color attributes, RNA value properties per attribute type.
+// Attribute storage/conversion is real over a stand-in owner;
+// BMesh/edit-mode and notifier effects are recorded actions.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/geometry/geometry_attributes.cc";
 pub const ORIGINAL_LINES: u32 = 1180;
 pub const STATUS: &str =
