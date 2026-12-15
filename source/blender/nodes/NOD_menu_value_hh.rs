@@ -1,19 +1,16 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/NOD_menu_value.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust mirror of `source/blender/nodes/NOD_menu_value.hh` (upstream 7d892b4e).
+//! Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_menu_value.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 46;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] MenuValue
+#[derive(Clone,Copy,Debug,Default,PartialEq,Eq,PartialOrd,Ord,Hash)] pub struct MenuValue{pub value:i32}
+impl MenuValue{pub fn new(value:i32)->Self{Self{value}}
+ pub fn from_enum<T:Into<i32>>(value:T)->Self{Self{value:value.into()}}
+ pub fn hash(&self)->u64{use std::hash::{Hash,Hasher};
+  let mut h=std::collections::hash_map::DefaultHasher::new();self.value.hash(&mut h);h.finish()}
+ pub fn hash_unique(&self)->[u8;4]{self.value.to_le_bytes()}}
+impl From<i32> for MenuValue{fn from(value:i32)->Self{Self::new(value)}}
+#[cfg(test)] mod tests{use super::*;#[test]fn menu(){
+ assert_eq!(MenuValue::default().value,0);assert_eq!(MenuValue::new(3),MenuValue::from(3));
+ assert_ne!(MenuValue::new(1).hash(),MenuValue::new(2).hash());}}

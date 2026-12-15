@@ -1,27 +1,17 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/NOD_geometry_nodes_caller_ui.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust mirror of `source/blender/nodes/NOD_geometry_nodes_caller_ui.hh` (upstream 7d892b4e).
+//! Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_geometry_nodes_caller_ui.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 38;
+pub const STATUS: &str = "written-partial: UI layout drawing omitted, draw-plan kept";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] bContext
-// - [ ] PointerRNA
-// - [ ] wmOperator
-// - [ ] bNodeTree
-// - [ ] ui
-// - [ ] Layout
-// - [ ] nodes
-// - [ ] eval_log
-// - [ ] NodeTreeLog
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct InterfaceSocket{pub identifier:String,pub name:String}
+#[derive(Clone,Debug,PartialEq,Eq)] pub enum DrawCmd{Header(String),Property(String),OperatorRedo{tree:String,has_log:bool}}
+pub fn draw_geometry_nodes_modifier_ui(sockets:&[InterfaceSocket])->Vec<DrawCmd>{
+ let mut v=vec![DrawCmd::Header("Geometry Nodes".into())];
+ v.extend(sockets.iter().map(|s|DrawCmd::Property(s.identifier.clone())));v }
+pub fn draw_geometry_nodes_operator_redo_ui(tree:&str,has_tree_log:bool,sockets:&[InterfaceSocket])->Vec<DrawCmd>{
+ let mut v=vec![DrawCmd::OperatorRedo{tree:tree.into(),has_log:has_tree_log}];
+ v.extend(sockets.iter().map(|s|DrawCmd::Property(s.identifier.clone())));v }
+#[cfg(test)] mod tests{use super::*;#[test]fn plans(){
+ assert_eq!(draw_geometry_nodes_modifier_ui(&[]).len(),1);
+ assert_eq!(draw_geometry_nodes_operator_redo_ui("T",true,&[]).len(),1);}}

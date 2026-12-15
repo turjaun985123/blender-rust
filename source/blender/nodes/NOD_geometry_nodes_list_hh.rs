@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/NOD_geometry_nodes_list.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust mirror of `source/blender/nodes/NOD_geometry_nodes_list.hh` (upstream 7d892b4e).
+//! Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_geometry_nodes_list.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+use std::sync::Arc;
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct List<T>{pub values:Vec<T>}
+impl<T> List<T>{pub fn new(values:Vec<T>)->Self{Self{values}} pub fn len(&self)->usize{self.values.len()}
+ pub fn is_empty(&self)->bool{self.values.is_empty()}}
+pub type ListPtr<T>=Arc<List<T>>;
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct GList{pub type_name:String,pub size:usize}
+pub type GListPtr=Arc<GList>;
+#[cfg(test)] mod tests{use super::*;#[test]fn list(){assert_eq!(List::new(vec![1]).len(),1);}}

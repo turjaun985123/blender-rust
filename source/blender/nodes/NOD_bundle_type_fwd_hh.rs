@@ -1,21 +1,15 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/NOD_bundle_type_fwd.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust mirror of `source/blender/nodes/NOD_bundle_type_fwd.hh` (upstream 7d892b4e).
+//! Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_bundle_type_fwd.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 21;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] FlatBundleType
-// - [ ] NestedBundleType
-// - [ ] BundleType
+use std::sync::Arc;
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct FlatBundleTypeFwd{pub name:String}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct NestedBundleTypeFwd{pub name:String}
+#[derive(Clone,Debug,PartialEq,Eq)] pub enum BundleTypeFwd{Flat(FlatBundleTypePtr),Nested(NestedBundleTypePtr)}
+pub type FlatBundleTypePtr = Arc<FlatBundleTypeFwd>;
+pub type NestedBundleTypePtr = Arc<NestedBundleTypeFwd>;
+impl BundleTypeFwd{ pub fn name(&self)->&str{match self{Self::Flat(t)=>&t.name,Self::Nested(t)=>&t.name}} }
+#[cfg(test)] mod tests{use super::*;#[test]fn ptr_share(){let p:FlatBundleTypePtr=Arc::new(FlatBundleTypeFwd{name:"A".into()});
+ assert_eq!(BundleTypeFwd::Flat(p.clone()).name(),"A"); assert!(Arc::ptr_eq(&p,&p.clone()));}}
