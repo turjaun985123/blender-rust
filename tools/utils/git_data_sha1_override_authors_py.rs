@@ -1,18 +1,36 @@
-//! Scaffold stub for upstream Blender file `tools/utils/git_data_sha1_override_authors.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Per-commit author overrides: fully replace authors gathered from git commit info for these hashes.
+//! Converted from upstream Blender `tools/utils/git_data_sha1_override_authors.py` (GPL-2.0-or-later).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tools/utils/git_data_sha1_override_authors.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 38;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+use std::collections::HashMap;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] sha1_authors_map
+/// (full git hash bytes, replacement authors).
+pub static SHA1_AUTHORS: &[(&[u8], &[&str])] = &[
+    (b"ba3d49225c9ff3514fb87ae5d692baefe5edec30", &["Sergey Sharybin <sergey@blender.org>"]),
+    (b"4b6a4b5bc25bce10367dffadf7718e373f81f299", &["Antonio Vazquez <blendergit@gmail.com>"]),
+    (b"584b96018a575d56e564a239dce0de572bf26c48", &["Lukasz Czyz <lukasz.czyzz@gmail.com>"]),
+    (b"a76e69f5f75c06dda6d35113d80b6b65dcc94ea0", &["John Cox <johnedwardcox@yahoo.com>"]),
+    (b"bd86e719ab917e455c728837b6de61d480d9b1df", &["Henry Chang <34479+henry-chang@noreply.localhost>"]),
+    (b"72b3a3952891e4cb035df26b3a50eb3ddd7163f4", &["Aditya Giri <74224708+adityagiri3600@users.noreply.github.com>"]),
+];
+
+/// SHA1 to authors map.
+pub fn sha1_authors_map() -> HashMap<&'static [u8], &'static [&'static str]> {
+    SHA1_AUTHORS.iter().copied().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn map_matches_table() {
+        let map = sha1_authors_map();
+        assert_eq!(map.len(), SHA1_AUTHORS.len());
+        for (k, v) in SHA1_AUTHORS {
+            assert_eq!(map.get(k), Some(v));
+        }
+    }
+}
