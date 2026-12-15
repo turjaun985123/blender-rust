@@ -70,8 +70,8 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/mantaflow (Wave 23) | 8 | 2 | 0 | 3,087 | MAN1 |
 
-| intern/itasc (Wave 23) | 59 | 11 | 11 | 22,304 | ITA1 |
+| intern/itasc (Wave 23) | 66 | 15 | 0 | 28,990 | ITA1, ITA2 (module complete) |
 
 | intern/rigidbody (Wave 23) | 3 | 2 | 0 | 3,881 | RBD1 (module complete) |
 
-Cumulative: 3397 written + 4258 written-partial + 4125 stub = 11,782.
+Cumulative: 3414 written + 4264 written-partial + 4102 stub = 11,782.
