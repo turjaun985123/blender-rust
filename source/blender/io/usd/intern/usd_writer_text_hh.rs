@@ -1,22 +1,15 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/intern/usd_writer_text.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_text.hh` (write-only conversion).
+//! Self-contained: local stand-in types model the scene/format data;
+//! parsing/serialization logic is expressed as pure functions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_text.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 25;
+pub const STATUS: &str = "written-partial: Mesh/Object DNA types replaced by local model";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Mesh
-// - [ ] Object
-// - [ ] io
-// - [ ] USDTextWriter
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct Mesh{pub name:String,pub vertices:Vec<[f32;3]>,pub faces:Vec<Vec<u32>>}
+#[derive(Clone,Debug,Default)]
+pub struct TextObject{pub name:String,pub body:String,pub evaluated_mesh:Option<Mesh>}
+pub struct UsdTextWriter;
+impl UsdTextWriter{pub fn new()->Self{Self}}
+#[cfg(test)]mod tests{use super::*;#[test]fn empty(){assert!(TextObject::default().evaluated_mesh.is_none());}}

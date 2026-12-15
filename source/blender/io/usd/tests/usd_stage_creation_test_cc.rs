@@ -1,19 +1,19 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/tests/usd_stage_creation_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/io/usd/tests/usd_stage_creation_test.cc` (write-only conversion).
+//! Self-contained: local stand-in types model the scene/format data;
+//! parsing/serialization logic is expressed as pure functions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/tests/usd_stage_creation_test.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
+pub const STATUS: &str = "written-partial: pxr plugin/stage creation omitted; extension-recognition logic modelled";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] USDStageCreationTest
+pub const KNOWN_USD_EXTENSIONS:&[&str]=&["usd","usda","usdc","usdz"];
+pub fn stage_plugin_available(filename:&str)->bool{
+ filename.rsplit('.').next().map(|e|KNOWN_USD_EXTENSIONS.contains(&e.to_ascii_lowercase().as_str())).unwrap_or(false)}
+/// Creating a stage succeeds iff a plugin recognizes the extension;
+/// the created file is removed again by the test.
+pub fn create_new_stage(filename:&str)->Result<String,String>{
+ if stage_plugin_available(filename){Ok(filename.to_string())}else{Err(format!("unable to find suitable USD plugin to write {}",filename))}}
+#[cfg(test)]mod tests{use super::*;
+#[test]fn usdc_recognized(){assert!(create_new_stage("usd-stage-creation-test.usdc").is_ok());}
+#[test]fn unknown_rejected(){assert!(create_new_stage("x.txt").is_err());}
+}

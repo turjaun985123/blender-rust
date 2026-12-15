@@ -1,20 +1,26 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/usd_api_hook.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/io/usd/usd_api_hook.hh` (write-only conversion).
+//! Self-contained: local stand-in types model the scene/format data;
+//! parsing/serialization logic is expressed as pure functions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/usd_api_hook.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 39;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] io
-// - [ ] USDHook
+/// Registration data for a USD IO hook (Python class backed upstream).
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct UsdHook{pub idname:String,pub name:String,pub description:String}
+pub const IDNAME_MAX:usize=64; pub const NAME_MAX:usize=64; pub const DESCRIPTION_MAX:usize=1024;
+impl UsdHook{pub fn new(idname:&str,name:&str,description:&str)->Self{
+ Self{idname:idname.chars().take(IDNAME_MAX-1).collect(),name:name.chars().take(NAME_MAX-1).collect(),description:description.chars().take(DESCRIPTION_MAX-1).collect()}}}
+#[derive(Default)]
+pub struct HookRegistry{hooks:Vec<UsdHook>}
+impl HookRegistry{
+ pub fn register(&mut self,hook:UsdHook){self.unregister(&hook.idname.clone());self.hooks.push(hook);}
+ pub fn unregister(&mut self,idname:&str)->bool{let n=self.hooks.len();self.hooks.retain(|h|h.idname!=idname);self.hooks.len()!=n}
+ pub fn find(&self,idname:&str)->Option<&UsdHook>{self.hooks.iter().find(|h|h.idname==idname)}
+ pub fn len(&self)->usize{self.hooks.len()} pub fn is_empty(&self)->bool{self.hooks.is_empty()}
+}
+#[cfg(test)]mod tests{use super::*;
+#[test]fn registry(){let mut r=HookRegistry::default();r.register(UsdHook::new("MY_HOOK","My Hook","does things"));assert!(r.find("MY_HOOK").is_some());assert!(r.unregister("MY_HOOK"));assert!(r.is_empty());}
+#[test]fn truncation(){let h=UsdHook::new(&"x".repeat(100),"n","d");assert_eq!(h.idname.len(),63);}
+}

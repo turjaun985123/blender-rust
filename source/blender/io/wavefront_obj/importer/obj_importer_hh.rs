@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/wavefront_obj/importer/obj_importer.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/io/wavefront_obj/importer/obj_importer.hh` (write-only conversion).
+//! Self-contained: local stand-in types model the scene/format data;
+//! parsing/serialization logic is expressed as pure functions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/wavefront_obj/importer/obj_importer.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str = "written-partial: context/geometry-set types replaced by local model";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct ImportedGeometry{pub name:String,pub kind:String,pub vertex_count:usize,pub face_count:usize}
+pub fn collection_name_for(geometry_name:&str,separator:char)->Option<String>{
+ if separator=='\0'{return None;}
+ geometry_name.rfind(separator).map(|pos|geometry_name[..pos].to_string()).filter(|s|!s.is_empty())}
+#[cfg(test)]mod tests{use super::*;#[test]fn collection(){assert_eq!(collection_name_for("Col/Cube",'/').unwrap(),"Col");}}

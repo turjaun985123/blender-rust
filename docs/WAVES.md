@@ -54,4 +54,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/windowmanager (Wave 14) | 11 | 14 | 56 | 9,031 | WM1 ime/message-bus/headers/xr |
 
-Cumulative: 1003 written + 1261 written-partial + 9518 stub = 11,782.
+| source/blender/io (Wave 17) | 5 | 41 | 304 | 2,293 | IO1 usd-writers/wavefront-obj |
+
+Cumulative: 1008 written + 1308 written-partial + 9466 stub = 11,782.

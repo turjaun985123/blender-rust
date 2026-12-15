@@ -1,21 +1,13 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/intern/usd_writer_volume.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_volume.hh` (write-only conversion).
+//! Self-contained: local stand-in types model the scene/format data;
+//! parsing/serialization logic is expressed as pure functions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_volume.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 40;
+pub const STATUS: &str = "written-partial: Volume DNA/pxr types replaced by local model";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Volume
-// - [ ] io
-// - [ ] USDVolumeWriter
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum ModifierType{Nodes,VolumeDisplace,MeshToVolume,Other}
+#[derive(Clone,Debug,Default)]
+pub struct Volume{pub name:String,pub filepath:String,pub is_sequence:bool,pub grids:Vec<String>,pub bounds_min:[f32;3],pub bounds_max:[f32;3]}
+pub struct UsdVolumeWriter{pub usd_filepath:String,pub relative_paths:bool}
+#[cfg(test)]mod tests{use super::*;#[test]fn empty(){assert!(Volume::default().grids.is_empty());}}
