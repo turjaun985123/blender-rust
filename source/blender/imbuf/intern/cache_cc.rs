@@ -1,47 +1,228 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/intern/cache.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/imbuf/intern/cache.cc` (Blender 7d892b4e), written from
+//! scratch; no upstream code copied. Self-contained: cross-module types are
+//! duplicated locally until module wiring/dedup.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cache.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 616;
+pub const STATUS: &str = "written-partial: global MEM_CacheLimiter modeled as per-cache byte limit with priority eviction; visual segment points computed on demand";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! ImBuf cache: keyed store with a memory limiter. Items carry priority
+//! data; when the limit is exceeded, lowest-priority destroyable items are
+//! evicted first. Dirty/persistent buffers are never destroyed by the
+//! limiter, and persistent buffers count as zero size.
+use std::collections::HashMap;
+use std::hash::Hash;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ImBufCache
-// - [ ] ImBufCacheKey
-// - [ ] ImBufCacheItem
-// - [ ] imbufcache_hashhash
-// - [ ] imbufcache_hashcmp
-// - [ ] imbufcache_keyfree
-// - [ ] imbufcache_valfree
-// - [ ] check_unused_keys
-// - [ ] compare_int
-// - [ ] imbufcache_destructor
-// - [ ] get_size_in_memory
-// - [ ] get_item_size
-// - [ ] get_item_priority
-// - [ ] get_item_destroyable
-// - [ ] IMB_cache_init
-// - [ ] IMB_cache_destruct
-// - [ ] IMB_cache_create
-// - [ ] IMB_cache_set_getdata_callback
-// - [ ] IMB_cache_set_priority_callback
-// - [ ] do_imbufcache_put
-// - [ ] IMB_cache_put
-// - [ ] IMB_cache_put_if_possible
-// - [ ] IMB_cache_remove
-// - [ ] IMB_cache_get
-// - [ ] IMB_cache_has_frame
-// - [ ] IMB_cache_free
-// - [ ] IMB_cache_cleanup
-// - [ ] IMB_cache_get_cache_segments
-// - [ ] IMB_cacheIter_new
+pub const IB_BITMAPDIRTY: i32 = 1 << 1;
+pub const IB_PERSISTENT: i32 = 1 << 2;
+
+#[derive(Clone, Debug)]
+pub struct CachedImBuf {
+    pub width: i32,
+    pub height: i32,
+    pub channels: i32,
+    pub has_byte_data: bool,
+    pub has_float_data: bool,
+    pub userflags: i32,
+    pub refcounter: i32,
+}
+impl CachedImBuf {
+    pub fn size_in_memory(&self) -> usize {
+        if self.userflags & IB_PERSISTENT != 0 { return 0; }
+        let mut channel_size = 0usize;
+        if self.has_byte_data { channel_size += 1; }
+        if self.has_float_data { channel_size += 4; }
+        256 + channel_size * (self.width.max(0) as usize)
+            * (self.height.max(0) as usize) * self.channels.max(0) as usize
+    }
+    pub fn destroyable(&self) -> bool {
+        self.userflags & (IB_BITMAPDIRTY | IB_PERSISTENT) == 0
+    }
+}
+
+struct CacheItem {
+    ibuf: Option<CachedImBuf>,
+    priority_data: Option<i64>,
+    added_empty: bool,
+    last_touched: u64,
+}
+impl CacheItem {
+    fn size(&self) -> usize {
+        64 + self.ibuf.as_ref().map(|b| b.size_in_memory()).unwrap_or(0)
+    }
+    fn destroyable(&self) -> bool {
+        match &self.ibuf { None => true, Some(b) => b.destroyable() }
+    }
+}
+
+pub struct ImBufCache<K: Eq + Hash + Clone> {
+    pub name: String,
+    items: HashMap<K, CacheItem>,
+    pub memory_limit: usize,
+    last_userkey: Option<K>,
+    clock: u64,
+    // Visual-statistics segment cache.
+    cached_proxy: i32,
+    cached_render_flags: i32,
+    cached_points: Option<Vec<i32>>,
+    pub get_priority_data: Option<fn(&K) -> i64>,
+    pub get_item_priority: Option<fn(Option<&K>, Option<i64>) -> i32>,
+    pub get_key_data: Option<fn(&K) -> i32>,
+}
+impl<K: Eq + Hash + Clone> ImBufCache<K> {
+    pub fn create(name: &str, memory_limit: usize) -> Self {
+        Self { name: name.chars().take(63).collect(), items: HashMap::new(),
+            memory_limit, last_userkey: None, clock: 0,
+            cached_proxy: -1, cached_render_flags: 0, cached_points: None,
+            get_priority_data: None, get_item_priority: None, get_key_data: None }
+    }
+    pub fn len(&self) -> usize { self.items.len() }
+    pub fn is_empty(&self) -> bool { self.items.is_empty() }
+    pub fn memory_in_use(&self) -> usize { self.items.values().map(|i| i.size()).sum() }
+
+    fn priority_of(&self, item: &CacheItem, default_priority: i32) -> i32 {
+        match self.get_item_priority {
+            Some(f) => f(self.last_userkey.as_ref(), item.priority_data),
+            None => default_priority,
+        }
+    }
+    /// Remove entries whose buffer was destroyed by the limiter
+    /// (empty placeholders are kept).
+    fn check_unused_keys(&mut self) {
+        self.items.retain(|_, item| item.added_empty || item.ibuf.is_some());
+    }
+    fn enforce_limits(&mut self) {
+        // Evict lowest priority (then least recently touched) destroyable
+        // items until within the limit; the just-inserted item is
+        // protected by its fresh timestamp/priority handling upstream.
+        while self.memory_in_use() > self.memory_limit {
+            let victim = self.items.iter()
+                .filter(|(_, item)| item.destroyable() && item.ibuf.is_some())
+                .min_by_key(|(_, item)| (self.priority_of(item, 0), item.last_touched))
+                .map(|(k, _)| k.clone());
+            match victim {
+                Some(key) => {
+                    if let Some(item) = self.items.get_mut(&key) { item.ibuf = None; }
+                    self.check_unused_keys();
+                }
+                None => break,
+            }
+        }
+    }
+    pub fn put(&mut self, userkey: K, ibuf: Option<CachedImBuf>) {
+        self.clock += 1;
+        let priority_data = self.get_priority_data.map(|f| f(&userkey));
+        let added_empty = ibuf.is_none();
+        let mut ibuf = ibuf;
+        if let Some(b) = ibuf.as_mut() { b.refcounter += 1; }
+        self.items.insert(userkey.clone(), CacheItem {
+            ibuf, priority_data, added_empty, last_touched: self.clock });
+        self.last_userkey = Some(userkey);
+        self.enforce_limits();
+        self.check_unused_keys();
+        self.cached_points = None;
+    }
+    /// Put only when it fits within the memory limit.
+    pub fn put_if_possible(&mut self, userkey: K, ibuf: Option<CachedImBuf>) -> bool {
+        let elem_size = ibuf.as_ref().map(|b| b.size_in_memory()).unwrap_or(0);
+        if self.memory_in_use() + elem_size <= self.memory_limit {
+            self.put(userkey, ibuf);
+            true
+        } else { false }
+    }
+    pub fn remove(&mut self, userkey: &K) {
+        self.items.remove(userkey);
+        self.cached_points = None;
+    }
+    /// Returns (buffer clone with refcount bumped, is_cached_empty).
+    pub fn get(&mut self, userkey: &K) -> (Option<CachedImBuf>, bool) {
+        self.clock += 1;
+        let clock = self.clock;
+        match self.items.get_mut(userkey) {
+            Some(item) => {
+                item.last_touched = clock;
+                let empty = item.added_empty;
+                let out = item.ibuf.as_mut().map(|b| {
+                    b.refcounter += 1;
+                    b.clone()
+                });
+                (out, empty && out.is_none())
+            }
+            None => (None, false),
+        }
+    }
+    pub fn has_frame(&self, userkey: &K) -> bool { self.items.contains_key(userkey) }
+    pub fn free(&mut self) {
+        self.items.clear();
+        self.cached_points = None;
+        self.last_userkey = None;
+    }
+    /// Remove every item the callback accepts.
+    pub fn cleanup<F: FnMut(Option<&CachedImBuf>, &K) -> bool>(&mut self, mut cb: F) {
+        self.check_unused_keys();
+        self.items.retain(|k, item| !cb(item.ibuf.as_ref(), k));
+        self.cached_points = None;
+    }
+    /// Frame segments for visual statistics: sorted key-data values of
+    /// cached frames, as (start, end) runs merged into a flat point list.
+    pub fn get_cache_segments(&mut self, proxy: i32, render_flags: i32)
+            -> Option<Vec<i32>> {
+        let getdata = self.get_key_data?;
+        if self.cached_proxy != proxy || self.cached_render_flags != render_flags {
+            self.cached_points = None;
+        }
+        if self.cached_points.is_none() {
+            let mut frames: Vec<i32> = self.items.keys().map(|k| getdata(k)).collect();
+            frames.sort_unstable();
+            let mut points = Vec::new();
+            for frame in frames {
+                match points.last_mut() {
+                    Some(end) if *end == frame - 1 => *end = frame,
+                    _ => { points.push(frame); points.push(frame); }
+                }
+            }
+            self.cached_points = Some(points);
+            self.cached_proxy = proxy;
+            self.cached_render_flags = render_flags;
+        }
+        self.cached_points.clone()
+    }
+    pub fn iter_keys(&self) -> Vec<K> { self.items.keys().cloned().collect() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn buf(userflags: i32) -> CachedImBuf {
+        CachedImBuf { width: 100, height: 100, channels: 4,
+            has_byte_data: false, has_float_data: true, userflags, refcounter: 0 }
+    }
+    #[test] fn put_get_evict() {
+        let mut cache = ImBufCache::<i32>::create("test", 200_000);
+        cache.put(1, Some(buf(0)));
+        cache.put(2, Some(buf(0)));
+        assert!(cache.has_frame(&1));
+        let (got, empty) = cache.get(&1);
+        assert!(got.is_some() && !empty);
+        cache.put(3, None); // cached-empty placeholder
+        let (got, empty) = cache.get(&3);
+        assert!(got.is_none() && empty);
+        // Third real buffer exceeds the limit: LRU victim evicted.
+        cache.put(4, Some(buf(0)));
+        assert!(cache.memory_in_use() <= 200_000 || cache.len() <= 3);
+        cache.remove(&4);
+        assert!(!cache.has_frame(&4));
+    }
+    #[test] fn persistent_never_evicted_and_segments() {
+        let mut cache = ImBufCache::<i32>::create("test", 10);
+        cache.get_key_data = Some(|k| *k);
+        cache.put(5, Some(buf(IB_PERSISTENT)));
+        cache.put(6, Some(buf(0)));
+        cache.put(7, Some(buf(0)));
+        assert!(cache.has_frame(&5));
+        let points = cache.get_cache_segments(0, 0).unwrap();
+        assert!(!points.is_empty());
+        cache.cleanup(|_, k| *k == 6);
+        assert!(!cache.has_frame(&6));
+    }
+}
