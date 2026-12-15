@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_rna_ui.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/python/intern/bpy_rna_ui.hh`.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_rna_ui.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial";
+// Omitted: live CPython PyMethodDef storage (C-API runtime).
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MethodDef { pub name: &'static str, pub flags: &'static str }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const BPY_RNA_UILAYOUT_INTROSPECT_METHOD_DEF: MethodDef =
+    MethodDef { name: "introspect", flags: "METH_NOARGS" };
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn d() { assert_eq!(BPY_RNA_UILAYOUT_INTROSPECT_METHOD_DEF.flags, "METH_NOARGS"); } }

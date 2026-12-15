@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_rna_context.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/python/intern/bpy_rna_context.hh`.
+//! Declares `Context.temp_override` and the hook registering the
+//! context-override type into `bpy.types`.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_rna_context.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str = "written-partial";
+// Omitted: live CPython PyMethodDef/PyTypeObject storage (C-API runtime).
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MethodDef { pub name: &'static str, pub flags: &'static str }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const BPY_RNA_CONTEXT_TEMP_OVERRIDE_METHOD_DEF: MethodDef =
+    MethodDef { name: "temp_override", flags: "METH_VARARGS|METH_KEYWORDS" };
+pub const CONTEXT_TEMP_OVERRIDE_TYPE_NAME: &str = "ContextTempOverride";
+/// `bpy_rna_context_types_init`: insert the type once into `bpy.types`.
+pub fn bpy_rna_context_types_init(types: &mut Vec<&'static str>) -> &'static str {
+    if !types.contains(&CONTEXT_TEMP_OVERRIDE_TYPE_NAME) { types.push(CONTEXT_TEMP_OVERRIDE_TYPE_NAME); }
+    CONTEXT_TEMP_OVERRIDE_TYPE_NAME
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn registration_is_idempotent() {
+        let mut t = Vec::new(); bpy_rna_context_types_init(&mut t); bpy_rna_context_types_init(&mut t);
+        assert_eq!(t, vec!["ContextTempOverride"]);
+        assert_eq!(BPY_RNA_CONTEXT_TEMP_OVERRIDE_METHOD_DEF.name, "temp_override");
+    } }

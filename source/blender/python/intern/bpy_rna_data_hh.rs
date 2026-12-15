@@ -1,18 +1,21 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_rna_data.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/python/intern/bpy_rna_data.hh`.
+//! Declares `BlendData.temp_data` and its context type-ready hook.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_rna_data.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str = "written-partial";
+// Omitted: live CPython PyMethodDef/PyTypeObject storage (C-API runtime).
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MethodDef { pub name: &'static str, pub flags: &'static str }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const BPY_RNA_DATA_CONTEXT_METHOD_DEF: MethodDef =
+    MethodDef { name: "temp_data", flags: "METH_VARARGS|METH_KEYWORDS|METH_STATIC" };
+pub const DATA_CONTEXT_TYPE_NAME: &str = "bpy_rna_data_context";
+/// Stand-in for `BPY_rna_data_context_type_ready` (0 = success, idempotent).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct DataContextTypeState { pub ready: bool }
+impl DataContextTypeState { pub fn type_ready(&mut self) -> i32 { self.ready = true; 0 } }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn ready() { let mut s = DataContextTypeState::default();
+        assert_eq!(s.type_ready(), 0); assert_eq!(s.type_ready(), 0); assert!(s.ready); } }

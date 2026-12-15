@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_rna_gizmo.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/python/intern/bpy_rna_gizmo.hh`.
+//! Declares installation of the gizmo target-handler methods.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_rna_gizmo.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const STATUS: &str = "written-partial";
+// Omitted: CPython module mutation (C-API runtime).
+pub const GIZMO_MODULE_METHODS: [&str; 4] =
+    ["target_set_handler", "target_get_value", "target_set_value", "target_get_range"];
+/// `BPY_rna_gizmo_module`: false only when the module is absent.
+pub fn bpy_rna_gizmo_module(methods: Option<&mut Vec<&'static str>>) -> bool {
+    let Some(m) = methods else { return false };
+    for n in GIZMO_MODULE_METHODS { if !m.contains(&n) { m.push(n); } }
+    true
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn registers() { let mut m = Vec::new();
+        assert!(bpy_rna_gizmo_module(Some(&mut m))); assert!(bpy_rna_gizmo_module(Some(&mut m)));
+        assert_eq!(m.len(), 4); assert!(!bpy_rna_gizmo_module(None)); } }
