@@ -1065,7 +1065,14 @@ mod tests {
         assert!(ParsedRnaPath::from_string("foo[]").is_none());
         assert!(ParsedRnaPath::from_string("foo[\"bar]").is_none());
         assert!(ParsedRnaPath::from_string(".foo").is_none());
-        assert!(ParsedRnaPath::from_string("foo[01]").is_none());
+        // Upstream rejects only a zero-valued token that is not exactly
+        // "0" (`index == 0 && (token[0] != '0' || token[1] != '\0')`
+        // after `atoi`), so a leading-zero index parses as its value.
+        assert_eq!(
+            ParsedRnaPath::from_string("foo[01]").unwrap().items,
+            [PathItem::Member("foo".to_string()), PathItem::LookupIndex(1)]
+        );
+        assert!(ParsedRnaPath::from_string("foo[00]").is_none());
         assert!(path.is_subpath(&path.items[..2]));
         assert!(!path.is_subpath(&[PathItem::Member("bar".to_string())]));
     }

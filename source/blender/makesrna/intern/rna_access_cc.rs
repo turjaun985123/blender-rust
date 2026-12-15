@@ -715,14 +715,33 @@ impl Registry {
         self.struct_find(type_name).map(|s| s.translation_context.clone()).unwrap_or_default()
     }
     pub fn struct_name_property(&self, type_name: &str) -> Option<&PropertyDef> {
-        let def = self.struct_find(type_name)?;
-        let name = def.name_property.as_deref()?;
-        self.struct_type_find_property(type_name, name)
+        // Upstream copies nameproperty from the base struct at derive
+        // time (rna_define.cc add_struct: srna->nameproperty =
+        // srnafrom->nameproperty), so a derived struct reports its
+        // base's name property unless it replaced it. Walk the chain.
+        let mut current = Some(type_name);
+        while let Some(name) = current {
+            if let Some(prop_name) = self.struct_find(name)
+                .and_then(|def| def.name_property.as_deref())
+            {
+                return self.struct_type_find_property(type_name, prop_name);
+            }
+            current = self.struct_base(name);
+        }
+        None
     }
     pub fn struct_iterator_property(&self, type_name: &str) -> Option<&PropertyDef> {
-        let def = self.struct_find(type_name)?;
-        let name = def.iterator_property.as_deref()?;
-        self.struct_type_find_property(type_name, name)
+        // Same base inheritance as nameproperty (iteratorproperty).
+        let mut current = Some(type_name);
+        while let Some(name) = current {
+            if let Some(prop_name) = self.struct_find(name)
+                .and_then(|def| def.iterator_property.as_deref())
+            {
+                return self.struct_type_find_property(type_name, prop_name);
+            }
+            current = self.struct_base(name);
+        }
+        None
     }
     pub fn struct_to_string(&self, type_name: &str) -> String {
         format!("<RNA struct {type_name}>")

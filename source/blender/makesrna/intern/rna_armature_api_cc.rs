@@ -183,7 +183,9 @@ pub fn rna_editbone_align_roll(ebo: &mut EditBone, no: Vec3) {
     let z_ref = [base[0][2], base[1][2], base[2][2]];
     let x_ref = [base[0][0], base[1][0], base[2][0]];
     let target = normalize(projected);
-    ebo.roll = dot(target, x_ref).atan2(dot(target, z_ref));
+    // z(roll) = z_ref*cos(roll) - x_ref*sin(roll) in
+    // rna_bone_matrix_from_axis_roll, so the x component enters negated.
+    ebo.roll = (-dot(target, x_ref)).atan2(dot(target, z_ref));
     ebo.notifier_posted = true;
 }
 

@@ -886,7 +886,12 @@ mod tests {
         let idx = ramp.element_new(0.5).unwrap();
         assert_eq!(ramp.elements[idx].color, [0.5, 0.5, 0.5, 1.0]);
         assert!(ramp.element_remove(idx).is_ok());
-        assert!(ramp.element_remove(0).is_err()); // would leave one element
+        // Upstream BKE_colorband_element_remove only refuses when
+        // tot < 2, so removing from two elements (leaving one) succeeds;
+        // removing the last remaining element is the error case.
+        assert!(ramp.element_remove(0).is_ok());
+        assert_eq!(ramp.elements.len(), 1);
+        assert!(ramp.element_remove(0).is_err());
         assert_eq!(
             ColorRamp::path(RampOwner::Material, None, None).unwrap(),
             "grease_pencil.gradient"

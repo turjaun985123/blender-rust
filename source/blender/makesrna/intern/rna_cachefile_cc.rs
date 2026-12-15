@@ -415,6 +415,9 @@ mod tests {
         let layers = find_struct("CacheFileLayers").unwrap();
         assert!(layers.function("new").is_some());
         assert!(layers.function("remove").is_some());
-        assert_eq!(cf.property("layers").unwrap().struct_type, Some("CacheFileLayers"));
+        // Element type, not the collection wrapper: upstream
+        // rna_cachefile.cc layers collection is
+        // .struct_type("CacheFileLayer").
+        assert_eq!(cf.property("layers").unwrap().struct_type, Some("CacheFileLayer"));
     }
 }

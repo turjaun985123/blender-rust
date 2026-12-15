@@ -2770,15 +2770,19 @@ pub fn matrix_to_euler(m: [[f32; 3]; 3], mode: i32) -> [f32; 3] {
     // Sign of the permutation (a, b, c).
     let even = (a + 1) % 3 == b;
     let sign = if even { 1.0 } else { -1.0 };
-    let sin_b = (sign * m[c][a]).clamp(-1.0, 1.0);
+    // `m` is the row-major rotation matrix from `quat_to_matrix`, and
+    // `euler_to_quat` composes q = q_c * q_b * q_a, so for XYZ
+    // R = Rz*Ry*Rx and R[2][0] = -sin(y): every sign below is the
+    // negation of the column-major (Blender `mat[3][3]`) form.
+    let sin_b = (-sign * m[c][a]).clamp(-1.0, 1.0);
     let angle_b = sin_b.asin();
     let mut eul = [0.0; 3];
     eul[b] = angle_b;
     if angle_b.cos().abs() > 1e-6 {
-        eul[a] = (sign * -m[c][b]).atan2(m[c][c]);
-        eul[c] = (sign * -m[b][a]).atan2(m[a][a]);
+        eul[a] = (sign * m[c][b]).atan2(m[c][c]);
+        eul[c] = (sign * m[b][a]).atan2(m[a][a]);
     } else {
-        eul[a] = (sign * m[b][c]).atan2(m[b][b]);
+        eul[a] = (-sign * m[b][c]).atan2(m[b][b]);
         eul[c] = 0.0;
     }
     eul

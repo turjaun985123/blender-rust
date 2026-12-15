@@ -825,7 +825,9 @@ mod tests {
         assert_eq!(enum_by_identifier(RNA_COLLECTION_LINEART_USAGE, "EXCLUDE").unwrap().value, 2);
         let objects = find_struct("CollectionObjects").unwrap();
         assert!(objects.function("link").is_some());
-        assert_eq!(coll.property("objects").unwrap().struct_type, Some("CollectionObjects"));
+        // Element type, not the collection wrapper: upstream
+        // rna_collection.cc objects collection is .struct_type("Object").
+        assert_eq!(coll.property("objects").unwrap().struct_type, Some("Object"));
         let items = Collection::exporter_type_items(&[("a", "A", true), ("b", "B", false)]);
         assert_eq!(items.len(), 1);
         assert_eq!(items[0].identifier, "a");

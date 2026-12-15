@@ -787,7 +787,10 @@ mod tests {
     #[test]
     fn defs() {
         assert_eq!(STRUCTS.len(), 15);
-        assert_eq!(DOPESHEET_PROPS.len(), 43);
+        // 42, not 43: upstream rna_def_dopesheet (rna_action.cc) defines
+        // exactly the 42 identifiers in DOPESHEET_PROPS (source +
+        // filter_collection/filter_fcurve_name/filter_text + 38 bools).
+        assert_eq!(DOPESHEET_PROPS.len(), 42);
         assert_eq!(ENUM_LAYER_MIX_MODE_DISABLED[4].value, 4);
         assert_eq!(id_type_prefix(ID_OB), "OB");
         assert_eq!(id_type_prefix(0), "XX");
@@ -846,7 +849,9 @@ mod tests {
         assert_eq!(act.active_pose_marker_index(), 1);
         assert_eq!(act.active_pose_marker_index_range(), (0, 1));
         act.slot_remove(s0, &mut rep);
-        assert_eq!(act.slots.len(), 3);
+        // 2, not 3: s0 + s1 + duplicate = 3 slots, and upstream
+        // rna_Action_slots_remove actually removes the slot.
+        assert_eq!(act.slots.len(), 2);
     }
     #[test]
     fn channelbag_groups() {

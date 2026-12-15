@@ -1666,7 +1666,10 @@ mod tests {
 
         let mut name = "9 Bad-Name".to_string();
         rna_identifier_sanitize(&mut name, true);
-        assert_eq!(name, "_bad_name");
+        // Upstream RNA_identifier_sanitize rewrites in place, one
+        // character at a time ('9' and ' ' each become '_'), so the
+        // length is preserved: "__bad_name", not "_bad_name".
+        assert_eq!(name, "__bad_name");
         let mut keyword = "class".to_string();
         rna_identifier_sanitize(&mut keyword, false);
         assert_eq!(keyword, "clas_");

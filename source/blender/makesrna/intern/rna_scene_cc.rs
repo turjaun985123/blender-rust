@@ -3695,11 +3695,20 @@ mod tests {
         assert_eq!(layers, vec!["B", "C", "A"]);
         assert!(view_layer_move(&mut layers, 0, 9).is_err());
         let mut crf = 5;
+        // Depths are `eImageFormatDepth` flag bits, not bit counts:
+        // 8-bit = 1<<1, 10-bit = 1<<2, 12-bit = 1<<3. A 10-bit depth
+        // with only 8-bit valid resets to the first valid depth,
+        // matching upstream `(depth & valid_depths) == 0`.
         assert_eq!(
-            ffmpeg_codec_update(&mut crf, false, 0, 10, 8, 8),
-            Some(8)
+            ffmpeg_codec_update(&mut crf, false, 0, 1 << 2, 1 << 1, 1 << 1),
+            Some(1 << 1)
         );
         assert_eq!(crf, 0);
+        // A depth already in the valid set is left alone.
+        assert_eq!(
+            ffmpeg_codec_update(&mut crf, true, 0, 1 << 1, 1 << 1, 1 << 1),
+            None
+        );
         assert_eq!(unit_system_update(true, -1, 0, 0), (-1, -1));
     }
 

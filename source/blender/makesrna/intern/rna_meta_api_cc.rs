@@ -312,7 +312,12 @@ mod tests {
         };
         rna_meta_transform(&mut mb, &identity_flat());
         assert_eq!(mb.elems[0].co, [0.0; 3]);
-        assert_eq!(mb.elems[0].rad, 2.0);
+        // Upstream mat4_to_scale measures the transformed
+        // (M_SQRT1_3, M_SQRT1_3, M_SQRT1_3) vector in f32, which is
+        // 1 ulp below 1.0 even for the identity, so the radius lands
+        // at 1.9999999 rather than exactly 2.0; compare with the same
+        // tolerance the scale/rotation tests below use.
+        assert!((mb.elems[0].rad - 2.0).abs() < 1e-6);
         assert_eq!(mb.deg_tags, vec![0]);
     }
 

@@ -363,6 +363,17 @@ impl Instance {
             let key = prop.storage_key().to_string();
             if prop.sdna_flag_value != 0 {
                 inst.storage.entry(key).or_insert(Value::Int(0));
+            } else if prop.has_option("sdna_bitflag") {
+                // Upstream `sdna_bitflag` enums (e.g. `in_out`) share the
+                // DNA integer with the flag booleans on the same field
+                // (`flag`): seed that integer with the enum default
+                // instead of storing a separate Enum value, which would
+                // shadow the field and make flag-bool writes no-ops.
+                let seed = default_value(prop).as_int().unwrap_or(0);
+                match inst.storage.entry(key).or_insert(Value::Int(seed)) {
+                    Value::Int(mask) => *mask |= seed,
+                    slot => *slot = Value::Int(seed),
+                }
             } else if !inst.storage.contains_key(&key) {
                 inst.storage.insert(key, default_value(prop));
             }
@@ -378,12 +389,22 @@ impl Instance {
     pub fn get(&self, identifier: &str) -> Result<Value, AccessError> {
         let prop = self.def(identifier)?;
         if prop.sdna_flag_value != 0 {
-            let mask = match self.storage.get(prop.storage_key()) {
-                Some(Value::Int(v)) => *v,
-                _ => 0,
-            };
+            let mask = self
+                .storage
+                .get(prop.storage_key())
+                .and_then(|v| v.as_int())
+                .unwrap_or(0);
             let set = mask & prop.sdna_flag_value != 0;
             return Ok(Value::Bool(set ^ prop.sdna_negative));
+        }
+        if prop.has_option("sdna_bitflag") {
+            // Upstream generated getter: `data->flag & enum_bitmask`.
+            let mask = self
+                .storage
+                .get(prop.storage_key())
+                .and_then(|v| v.as_int())
+                .unwrap_or(0);
+            return Ok(Value::Enum(mask & enum_bitmask(prop)));
         }
         Ok(self
             .storage
@@ -418,13 +439,26 @@ impl Instance {
                 .storage
                 .entry(prop.storage_key().to_string())
                 .or_insert(Value::Int(0));
-            if let Value::Int(mask) = entry {
-                if want {
-                    *mask |= prop.sdna_flag_value;
-                } else {
-                    *mask &= !prop.sdna_flag_value;
-                }
+            // Normalize whatever shares the field (Int mask, or an Enum
+            // seeded by a bitflag property) to the integer mask, then
+            // flip only this property's bit.
+            let mut mask = entry.as_int().unwrap_or(0);
+            if want {
+                mask |= prop.sdna_flag_value;
+            } else {
+                mask &= !prop.sdna_flag_value;
             }
+            *entry = Value::Int(mask);
+        } else if prop.has_option("sdna_bitflag") {
+            // Upstream generated setter:
+            // `flag = (flag & ~enum_bitmask) | value`, preserving the
+            // flag booleans sharing the field.
+            let entry = self
+                .storage
+                .entry(prop.storage_key().to_string())
+                .or_insert(Value::Int(0));
+            let mask = entry.as_int().unwrap_or(0);
+            *entry = Value::Int((mask & !enum_bitmask(prop)) | checked.as_int().unwrap_or(0));
         } else {
             self.storage.insert(prop.storage_key().to_string(), checked);
         }
@@ -534,6 +568,15 @@ fn check_len(prop: &PropertyDef, got: usize) -> Result<(), AccessError> {
         });
     }
     Ok(())
+}
+
+/// Bitmask of a `sdna_bitflag` enum's item values (upstream
+/// `rna_enum_bitmask` in makesrna.cc; separator rows excluded).
+fn enum_bitmask(prop: &PropertyDef) -> i64 {
+    prop.items
+        .iter()
+        .filter(|i| !i.is_separator())
+        .fold(0, |acc, i| acc | i.value)
 }
 
 /// The value a fresh instance holds for `prop`: the declared default when

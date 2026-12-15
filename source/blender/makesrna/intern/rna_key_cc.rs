@@ -1357,7 +1357,10 @@ mod tests {
         assert_eq!(kb.curval, 1.0);
         kb.set_slider_min(-20.0);
         assert_eq!(kb.slidermin, -10.0);
-        kb.set_slider_max(0.0);
+        // Upstream slider-max range is (slidermin + TOL, 10), so only a
+        // value below slidermin + TOL clamps up to that bound; 0.0 would
+        // be inside the range and stored as-is.
+        kb.set_slider_max(-20.0);
         assert!((kb.slidermax - (-10.0 + SHAPEKEY_SLIDER_TOL)).abs() < 1e-6);
         assert!(kb.update_minmax());
         assert_eq!(kb.curval, kb.slidermax);

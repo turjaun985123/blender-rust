@@ -1198,7 +1198,20 @@ mod tests {
         assert_eq!(find_function("Window", "cursor_warp").unwrap().callback, "WM_cursor_warp");
         assert_eq!(find_function("WindowManager", "progress_begin").unwrap().parameters.len(), 2);
         assert_eq!(PROPERTY_DEFS.len(), 5);
-        assert!(PROPERTY_DEFS.iter().all(|p| p.struct_name == "(generic operator invoke)"));
+        // Four generic-invoke parameters plus `is_interface_locked`,
+        // which upstream defines on WindowManager itself
+        // (`srna.add_bool("is_interface_locked")` in RNA_api_wm).
+        assert_eq!(
+            PROPERTY_DEFS
+                .iter()
+                .filter(|p| p.struct_name == "(generic operator invoke)")
+                .count(),
+            4
+        );
+        assert_eq!(
+            find_property("WindowManager", "is_interface_locked").unwrap().kind,
+            "bool"
+        );
         let cursor = enum_item_by_identifier(ENUM_RNA_ENUM_WINDOW_CURSOR_ITEMS_DATA, "DEFAULT").unwrap();
         assert_eq!(cursor.value, Some(1));
         assert_eq!(
