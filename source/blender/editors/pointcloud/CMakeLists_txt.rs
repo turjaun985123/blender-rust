@@ -1,18 +1,39 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/pointcloud/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Build description as data: sources, includes, link libraries, conditionals.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/pointcloud/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 40;
+pub const STATUS: &str = "written";
+pub const LIBRARY: &str = "bf_editor_pointcloud";
+pub const SOURCES: &[&str] = &[
+    "intern/attribute_set.cc",
+    "intern/duplicate.cc",
+    "intern/edit.cc",
+    "intern/join.cc",
+    "intern/operators.cc",
+    "intern/selection.cc",
+    "intern/separate.cc",
+    "intern/undo.cc",
+];
+pub const INCLUDE_DIRS: &[&str] = &[
+    "../include",
+    "../../makesrna",
+    "${CMAKE_BINARY_DIR}/source/blender/makesrna",
+];
+pub const SYSTEM_INCLUDE_DIRS: &[&str] = &[];
+pub const LINK_LIBRARIES: &[&str] = &[
+    "bf::blenkernel",
+    "bf::blenlib",
+    "bf::depsgraph",
+    "bf::dna",
+    "bf::geometry",
+    "bf::functions",
+    "bf::intern::clog",
+    "bf::intern::guardedalloc",
+    "bf::windowmanager",
+];
+pub const DEPENDS_ON: &[&str] = &["bf_rna"]; // for RNA_prototypes.hh
+pub const ALL_PRIVATE: bool = true;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub fn source_count() -> usize { SOURCES.len() }
+pub fn links(lib: &str) -> bool { LINK_LIBRARIES.contains(&lib) }
+#[cfg(test)] mod tests { use super::*;
+    #[test] fn sane() { assert!(!SOURCES.is_empty()); assert!(links("bf::dna")); } }
