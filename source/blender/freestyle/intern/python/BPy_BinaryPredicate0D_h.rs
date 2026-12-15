@@ -1,18 +1,22 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/BPy_BinaryPredicate0D.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! BPy_BinaryPredicate0D.h: Python type descriptor over stand-ins, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/BPy_BinaryPredicate0D.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BPy_BinaryPredicate0D
+pub const STATUS: &str = "written";
+pub const TYPE_NAME: &str = "BinaryPredicate0D";
+pub const FIELD: &str = "bp0D";
+pub const INIT_FN: &str = "BinaryPredicate0D_Init";
+pub const CHECK_MACRO: &str = "BPy_BinaryPredicate0D_Check";
+/// Wrapper stand-in holding the wrapped object id.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BPyWrapper { pub wrapped_id: Option<u64> }
+impl BPyWrapper {
+    pub fn new(id: u64) -> Self { Self { wrapped_id: Some(id) } }
+    pub fn check(type_name: &str) -> bool { type_name == TYPE_NAME }
+    pub fn init(module_present: bool) -> i32 { if module_present { 0 } else { -1 } }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn logic() { assert!(BPyWrapper::check(TYPE_NAME));
+        assert!(!BPyWrapper::check("Other"));
+        assert_eq!(BPyWrapper::init(true), 0); assert_eq!(BPyWrapper::init(false), -1);
+        assert_eq!(BPyWrapper::new(3).wrapped_id, Some(3)); } }
