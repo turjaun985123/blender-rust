@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `extern/glog/src/windows/config.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream `extern/glog/src/windows/config.h` (Blender extern, third-party).
+//! Third-party license: BSD-3-Clause (Google Inc., glog; see extern/glog/COPYING)
+//! Original C/C++ body not copied verbatim; public surface and
+//! substantive logic re-expressed in safe Rust.
 pub const ORIGINAL_PATH: &str = "extern/glog/src/windows/config.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+// Windows build config (generated header, values only).
+pub const HAVE_LIB_GFLAGS: bool = true;
+pub const GOOGLE_NAMESPACE: &str = "google";
+pub const HAVE_SNPRINTF: bool = true; // MinGW / MSVC >= 1900
+pub const GOOGLE_GLOG_IS_A_DLL: bool = true;
+pub const GOOGLE_GLOG_DLL_DECL: &str = "__declspec(dllexport)";
+pub const GOOGLE_GLOG_DLL_DECL_FOR_UNITTESTS: &str = "__declspec(dllimport)";
+pub fn dll_decl(is_unittest: bool) -> &'static str {
+    if is_unittest { GOOGLE_GLOG_DLL_DECL_FOR_UNITTESTS } else { GOOGLE_GLOG_DLL_DECL }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn config_values() {
+        assert!(HAVE_LIB_GFLAGS && GOOGLE_GLOG_IS_A_DLL);
+        assert_eq!(dll_decl(false), "__declspec(dllexport)");
+    }
+}
