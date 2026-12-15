@@ -93,7 +93,7 @@ impl CurvesSelection{
             Some(SelectionAttribute::Bool(values))=>{
                 let floats=values.iter().map(|v|if *v{1.0}else{0.0}).collect();
                 self.attribute=Some(SelectionAttribute::Float(floats));}
-            Some(SelectionAttribute::Float(values)=>{
+            Some(SelectionAttribute::Float(values))=>{
                 self.attribute=Some(SelectionAttribute::Float(values));}
             None=>{self.attribute=Some(SelectionAttribute::Float(vec![1.0;size]));}}
         match self.attribute.as_mut().unwrap(){

@@ -138,7 +138,7 @@ pub fn ed_mask_layer_shape_auto_key_select(mask:&mut Mask,frame:i32)->bool{
 mod tests{use super::*;
  fn mask()->Mask{Mask{layers:vec![MaskLayer{splines:vec![MaskSpline{points:vec![
   MaskPoint{shape:PointShape{co:[0.0,0.0],feather_weight:1.0,..Default::default()},
-   selected:true}]}..Default::default()}],active_layer:Some(0)}}
+   selected:true}]}],..Default::default()}],active_layer:Some(0)}}
  #[test]fn insert_interp_clear(){let mut m=mask();
   assert_eq!(shape_key_insert_exec(&mut m,1),OpStatus::Finished);
   m.layers[0].splines[0].points[0].shape.co=[2.0,0.0];
