@@ -42,4 +42,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/editors (Wave 13) | 0 | 3 | 1247 | 2,312 | ED1 uvedit select/smart-stitch/unwrap |
 
-Cumulative: 869 written + 1125 written-partial + 9788 stub = 11,782.
+| source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
+
+Cumulative: 881 written + 1158 written-partial + 9743 stub = 11,782.
