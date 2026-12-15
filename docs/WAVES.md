@@ -22,7 +22,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/makesrna (Wave 5) | 17 | 125 | 0 | 210,163 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta, MR10 rna main/mask/material/mesh-api, MR9 rna image/key/lattice/light/linestyle, MR14 rna space/text/texture/tracking/ui-api, MR16 rna_scene, MR8 fcurve/fluid/grease-pencil/image-api, MR15 screen/sculpt/sequencer/shader/sound/space-api, MR13 ui/usd/userdef/vfont/volume, MR18 object/object-force/packedfile/palette/particle, MR19 nodes-geometry/shader/texture/nodetree/object-api, MR12 wm/workspace/world/xr/cleaner, MR17 path/pointcloud/pose/render/rigidbody/rna/scene-api, MR20 modifier/movieclip/nla/node-socket/interface/compositor/function |
 
-| source/blender/nodes (Wave 10) | 81 | 107 | 550 | 34,787 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent, NOD3 intern/shader-materialx/bsdf, NOD4 node_declaration/exec/socket, NOD5 geometry_nodes zones/lazy_function |
+| source/blender/nodes (Wave 10) | 84 | 120 | 534 | 40,684 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent, NOD3 intern/shader-materialx/bsdf, NOD4 node_declaration/exec/socket, NOD5 geometry_nodes zones/lazy_function, NOD6 |
 
 | source/blender/modifiers (Wave 8) | 48 | 61 | 0 | 20,769 | MOD1 wireframe + lineart, MOD2 solidify..weld, MOD3 nodes/ocean/shrinkwrap/solidify, MOD4 grease_pencil/hook/lineart/multires, MOD5 displace/grease_pencil, MOD6 armature/array/bevel/boolean (module complete) |
 
@@ -66,4 +66,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 12 | 24 | 116 | 4,195 | GH1 (36 window/XR) |
 
-Cumulative: 2573 written + 3454 written-partial + 5753 stub = 11,782.
+Cumulative: 2575 written + 3460 written-partial + 5745 stub = 11,782.
