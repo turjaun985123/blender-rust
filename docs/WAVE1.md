@@ -34,6 +34,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 13 | spatial-geometry | 1 | 1 | 0 | 11,401 | 05e1888c |
 
-| 8 | containers-memory | 45 | 42 | 3 | 10,015 | (this commit) |
+| 8 | containers-memory | 45 | 42 | 3 | 10,015 | fd3382a7 |
 
-Cumulative: 124 written + 73 written-partial of 517; 320 stub remaining.
+| 20 | misc | 16 | 10 | 6 | 1,406 | (this commit) |
+
+Cumulative: 134 written + 79 written-partial of 517; 304 stub remaining.
