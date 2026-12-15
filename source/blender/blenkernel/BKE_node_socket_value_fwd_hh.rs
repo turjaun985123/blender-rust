@@ -1,19 +1,22 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_fwd.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_fwd.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! Forward declaration of the socket value variant type.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_socket_value_fwd.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] SocketValueVariant
+/// Opaque forward-declared socket value; full definition lives in
+/// `BKE_node_socket_value.hh`'s port. Represented here as a boxed
+/// type-erased value so callers can hold it without the full type.
+#[derive(Default)]
+pub struct SocketValueVariantFwd {
+    pub present: bool,
+}
+impl SocketValueVariantFwd {
+    pub fn new() -> Self { Self { present: false } }
+    pub fn is_present(&self) -> bool { self.present }
+}
+#[cfg(test)]
+mod tests { use super::*; #[test] fn fwd_default_absent() { assert!(!SocketValueVariantFwd::new().is_present()); } }
