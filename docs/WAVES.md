@@ -48,7 +48,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | scripts (Wave 25) | 159 | 388 | 284 | 203,076 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts, scripts, SCR14, SCR15 |
 
-| extern (Wave 24) | 68 | 167 | 1059 | 62,293 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17 |
+| extern (Wave 24) | 89 | 176 | 1029 | 64,617 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17, EXT18 |
 
 | intern/cycles (Wave 22) | 393 | 294 | 252 | 98,425 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9, CYC10, CYC11, CYC12, intern/cycles, intern/cycles, intern/cycles, CYC16, CYC17 |
 
@@ -140,4 +140,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/ikplugin (Wave 27) | 6 | 2 | 0 | 2,144 | SRC_ikplugin |
 
-Cumulative: 4277 written + 5187 written-partial + 2316 stub = 11,782.
+Cumulative: 4298 written + 5196 written-partial + 2286 stub = 11,782.

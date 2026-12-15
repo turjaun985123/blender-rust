@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/cmake/version.cmake`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `extern/quadriflow/3rd/lemon-1.3.1/cmake/version.cmake` (third-party: LEMON 1.3.1, EGRES, Boost Software License 1.0).
+//! Self-contained; no verbatim upstream code.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/3rd/lemon-1.3.1/cmake/version.cmake";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 1;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const LEMON_VERSION:&str="1.3.1";
+pub fn version_parts()->(u32,u32,u32){
+ let mut it=LEMON_VERSION.split('.').map(|s|s.parse().unwrap_or(0));
+ (it.next().unwrap_or(0),it.next().unwrap_or(0),it.next().unwrap_or(0))}
+pub fn cache_entry()->String{
+ format!("SET(LEMON_VERSION \"{LEMON_VERSION}\" CACHE STRING \"LEMON version string.\")")}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn version(){assert_eq!(version_parts(),(1,3,1));
+  assert!(cache_entry().contains("1.3.1"));}
+}

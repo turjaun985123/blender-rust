@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/demo/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `extern/quadriflow/3rd/lemon-1.3.1/demo/CMakeLists.txt` (third-party: LEMON 1.3.1, EGRES, Boost Software License 1.0).
+//! Self-contained; no verbatim upstream code.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/3rd/lemon-1.3.1/demo/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const DEMOS:&[&str]=&["arg_parser_demo","graph_to_eps_demo","lgf_demo"];
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct DemoTarget{pub name:String,pub source:String,pub link_libraries:Vec<String>}
+pub fn demo_targets()->Vec<DemoTarget>{
+ DEMOS.iter().map(|d|DemoTarget{name:d.to_string(),source:format!("{d}.cc"),
+  link_libraries:vec!["lemon".into()]}).collect()}
+pub fn include_dirs(project_source:&str,project_binary:&str)->Vec<String>{
+ vec![project_source.into(),project_binary.into()]}
+pub fn link_dirs(project_binary:&str)->Vec<String>{vec![format!("{project_binary}/lemon")]}
+pub fn cmake_snippet()->String{
+ let mut out=format!("SET(DEMOS {})\n",DEMOS.join(" "));
+ for t in demo_targets(){
+  out+=&format!("ADD_EXECUTABLE({} {})\nTARGET_LINK_LIBRARIES({} {})\n",
+   t.name,t.source,t.name,t.link_libraries.join(" "));}
+ out}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn demos(){let t=demo_targets();assert_eq!(t.len(),3);
+  assert_eq!(t[0].source,"arg_parser_demo.cc");
+  assert!(cmake_snippet().contains("lgf_demo"));}
+}
