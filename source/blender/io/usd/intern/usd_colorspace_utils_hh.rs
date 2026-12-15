@@ -1,19 +1,64 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/intern/usd_colorspace_utils.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust counterpart of upstream `usd_colorspace_utils.hh`: declarations
+//! for scene-linear tagging and imported-color/texture conversion.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_colorspace_utils.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 45;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct ImageColorspace {
+    pub name: String,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Image
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct UsdPrim {
+    pub path: String,
+    pub color_space_name: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct UsdAttribute {
+    pub name: String,
+    /// Colorspace computed for this attribute (authored or inherited).
+    pub computed_color_space: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct UsdShadeShader {
+    pub prim_path: String,
+    pub source_color_space: Option<String>,
+    pub prim_color_space: Option<String>,
+}
+
+/// Interface declared by the upstream header; body in the `_cc` counterpart.
+pub trait ColorspaceUtils {
+    /// Interop ID of Blender's scene-linear space; empty when unknown.
+    fn colorspace_scene_linear_interop_id(&self) -> String;
+    fn colorspace_apply_to_prim(&self, prim: &mut UsdPrim);
+    fn colorspace_attr_to_scene_linear_rgb(&self, attr: &UsdAttribute, color: &mut [f32; 3]);
+    fn colorspace_attr_to_scene_linear_rgba(&self, attr: &UsdAttribute, color: &mut [f32; 4]);
+    fn colorspace_attr_to_scene_linear_slice(&self, attr: &UsdAttribute, colors: &mut [[f32; 4]]);
+    fn colorspace_from_image_texture(
+        &self,
+        image: Option<&ImageColorspace>,
+        shader: &mut UsdShadeShader,
+    );
+    /// `is_data` marks non-color data for the `auto` fallback.
+    fn colorspace_to_image_texture(
+        &self,
+        shader: &UsdShadeShader,
+        file_input_color_space: Option<&str>,
+        is_data: bool,
+        image: &mut ImageColorspace,
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn defaults_empty() {
+        assert!(UsdPrim::default().color_space_name.is_none());
+        assert!(ImageColorspace::default().name.is_empty());
+    }
+}
