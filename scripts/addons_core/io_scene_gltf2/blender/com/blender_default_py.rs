@@ -1,18 +1,32 @@
-//! Scaffold stub for upstream Blender file `scripts/addons_core/io_scene_gltf2/blender/com/blender_default.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `blender/com/blender_default.py`: Blender-side defaults
+//! used when a glTF file omits material/light values.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/addons_core/io_scene_gltf2/blender/com/blender_default.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const BLENDER_IOR: f64 = 1.45;
+pub const BLENDER_SPECULAR: f64 = 0.5;
+pub const BLENDER_SPECULAR_TINT: f64 = 0.0;
+pub const BLENDER_GLTF_SPECIAL_COLLECTION: &str = "glTF_not_exported";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Blender light type -> glTF `KHR_lights_punctual` type.
+pub const LIGHTS: &[(&str, &str)] = &[("POINT", "point"), ("SUN", "directional"), ("SPOT", "spot")];
+
+pub fn gltf_light_type(blender_type: &str) -> Option<&'static str> {
+    LIGHTS.iter().find(|(b, _)| *b == blender_type).map(|(_, g)| *g)
+}
+pub fn blender_light_type(gltf_type: &str) -> Option<&'static str> {
+    LIGHTS.iter().find(|(_, g)| *g == gltf_type).map(|(b, _)| *b)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn light_mapping() {
+        assert_eq!(gltf_light_type("SUN"), Some("directional"));
+        assert_eq!(blender_light_type("spot"), Some("SPOT"));
+        assert_eq!(gltf_light_type("AREA"), None);
+    }
+}
