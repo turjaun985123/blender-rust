@@ -139,6 +139,6 @@ pub fn init_keys(seed:u32)->Vec<u32>{let mut s=seed;let mut keys=vec![];
  for _ in 0..TESTCASE_SIZE/2{let k=*h.keys().next().unwrap();let v=h.remove(&k).unwrap();assert_eq!(k,v);}
  for i in 0..TESTCASE_SIZE/4{h.insert(i*4,i*4);}
  // upstream final len accounts for possible key collisions in reinsertion; assert drained below
- while let Some(k)=h.keys().next().cloned(){let v=h.remove(&k).unwrap();assert_eq!(k,v);}
+ loop{let Some(k)=h.keys().next().cloned()else{break};let v=h.remove(&k).unwrap();assert_eq!(k,v);}
  assert_eq!(h.len(),0);}
 }

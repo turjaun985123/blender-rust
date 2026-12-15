@@ -77,10 +77,10 @@ pub fn softlight(dst:[f32;4],src:[f32;4])->[f32;4]{let mut o=dst;for i in 0..3{l
  assert!((srgb_to_linearrgb(linearrgb_to_srgb(o))-o).abs()<1e-5);}}
 #[test] fn linearrgb_to_srgb_v3_v3(){for(inp,exp)in[([0.0023,0.0024,0.0025],[0.029716,0.031008,0.032300]),
  ([0.71,0.75,0.78],[0.859662,0.880790,0.896209]),([1.5,2.8,5.6],[1.1942182,1.5654286,2.1076257])]
- {near3(linearrgb_to_srgb_v3_v3(inp),exp,2e-6);}}
+ {near3(super::linearrgb_to_srgb_v3_v3(inp),exp,2e-6);}}
 #[test] fn srgb_to_linearrgb_v3_v3(){for(inp,exp)in[([0.0023,0.0024,0.0025],[0.00017801858,0.00018575852,0.00019349845]),
  ([0.71,0.72,0.73],[0.46236148,0.47699991,0.49190518]),([1.1,2.5,5.6],[1.2427703,8.354729,56.238327])]
- {near3(srgb_to_linearrgb_v3_v3(inp),exp,1e-4);}}
+ {near3(super::srgb_to_linearrgb_v3_v3(inp),exp,1e-4);}}
 #[test] fn linearrgb_to_srgb_uchar4_n(){let linear=[[0.5,0.25,0.125,1.],[1.,0.,0.,1.]];
  for size in 1..=8{for i in 0..size.min(2){let srgb:Vec<u8>=linear[i].iter().enumerate()
   .map(|(c,&x)|if c<3{(linearrgb_to_srgb(x)*255.).round()as u8}else{(x*255.)as u8}).collect();
