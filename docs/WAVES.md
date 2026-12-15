@@ -150,4 +150,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | root/misc (Wave 27) | 0 | 0 | 0 | 0 | ROOT2 (4 files) |
 
-Cumulative: 5276 written + 6484 written-partial + 20 stub = 11,782.
+| source/creator (Wave 27) | 3 | 4 | 0 | 6,611 | ROOT1 (7 files) |
+
+Cumulative: 5279 written + 6488 written-partial + 13 stub = 11,782.
