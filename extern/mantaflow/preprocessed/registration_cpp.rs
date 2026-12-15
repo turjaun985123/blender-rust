@@ -1,19 +1,237 @@
-//! Scaffold stub for upstream Blender file `extern/mantaflow/preprocessed/registration.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `extern/mantaflow/preprocessed/registration.cpp`.
+//! Third-party: MantaFlow fluid solver framework, GNU GPL. Generated file:
+//! declares every `PbRegister_*` function and `Pb::MantaEnsureRegistration`
+//! calls each once so the linker keeps all Python registrations. Ported as
+//! the ordered registration-name table plus an idempotent ensure function.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/mantaflow/preprocessed/registration.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 394;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Registration names in the exact call order of MantaEnsureRegistration
+/// (the `PbRegister_` prefix is stripped). Includes the per-file
+/// registrations `file_0` ..= `file_21` at the end.
+pub const REGISTRATIONS: &[&str] = &[
+    "mantaMsg",
+    "printBuildInfo",
+    "setDebugLevel",
+    "assertNumpy",
+    "cgSolveDiffusion",
+    "gridMaxDiff",
+    "gridMaxDiffInt",
+    "gridMaxDiffVec3",
+    "copyMacToVec3",
+    "convertMacToVec3",
+    "resampleVec3ToMac",
+    "resampleMacToVec3",
+    "copyLevelsetToReal",
+    "copyVec3ToReal",
+    "copyRealToVec3",
+    "convertLevelsetToReal",
+    "swapComponents",
+    "getUvWeight",
+    "resetUvGrid",
+    "updateUvWeight",
+    "getGridAvg",
+    "getComponent",
+    "setComponent",
+    "markIsolatedFluidCell",
+    "copyMACData",
+    "getComp4d",
+    "setComp4d",
+    "grid4dMaxDiff",
+    "grid4dMaxDiffInt",
+    "grid4dMaxDiffVec3",
+    "grid4dMaxDiffVec4",
+    "setRegion4d",
+    "setRegion4dVec4",
+    "getSliceFrom4d",
+    "getSliceFrom4dVec",
+    "interpolateGrid4d",
+    "interpolateGrid4dVec",
+    "extrapolateMACSimple",
+    "extrapolateMACFromWeight",
+    "extrapolateLsSimple",
+    "extrapolateVec3Simple",
+    "getUniFileSize",
+    "printUniFileInfoString",
+    "getNpzFileSize",
+    "quantizeGrid",
+    "quantizeGridVec3",
+    "load",
+    "save",
+    "resetPhiInObs",
+    "advectSemiLagrange",
+    "addGravity",
+    "addGravityNoScale",
+    "addBuoyancy",
+    "setOpenBound",
+    "resetOutflow",
+    "setInflowBcs",
+    "setWallBcs",
+    "setInitialVelocity",
+    "vorticityConfinement",
+    "addForceField",
+    "setForceField",
+    "dissolveSmoke",
+    "apicMapPartsToMAC",
+    "apicMapMACGridToParts",
+    "sampleFlagsWithParticles",
+    "sampleLevelsetWithParticles",
+    "sampleShapeWithParticles",
+    "markFluidCells",
+    "testInitGridWithPos",
+    "adjustNumber",
+    "debugIntToReal",
+    "gridParticleIndex",
+    "unionParticleLevelset",
+    "averagedParticleLevelset",
+    "improvedParticleLevelset",
+    "pushOutofObs",
+    "mapPartsToMAC",
+    "mapPartsToGrid",
+    "mapPartsToGridVec3",
+    "mapGridToParts",
+    "mapGridToPartsVec3",
+    "mapMACToParts",
+    "flipVelocityUpdate",
+    "combineGridVel",
+    "getLaplacian",
+    "getCurvature",
+    "processBurn",
+    "updateFlame",
+    "getSpiralVelocity",
+    "setGradientYWeight",
+    "PD_fluid_guiding",
+    "releaseBlurPrecomp",
+    "KEpsilonComputeProduction",
+    "KEpsilonSources",
+    "KEpsilonBcs",
+    "KEpsilonGradientDiffusion",
+    "densityInflow",
+    "addNoise",
+    "setNoisePdata",
+    "setNoisePdataVec3",
+    "setNoisePdataInt",
+    "obstacleGradient",
+    "obstacleLevelset",
+    "applyEmission",
+    "densityInflowMeshNoise",
+    "densityInflowMesh",
+    "resetInObstacle",
+    "checkSymmetry",
+    "checkSymmetryVec3",
+    "projectPpmFull",
+    "addTestParts",
+    "pdataMaxDiff",
+    "pdataMaxDiffInt",
+    "pdataMaxDiffVec3",
+    "calcCenterOfMass",
+    "updateFractions",
+    "setObstacleFlags",
+    "initVortexVelocity",
+    "blurMacGrid",
+    "blurRealGrid",
+    "smoothMesh",
+    "subdivideMesh",
+    "killSmallComponents",
+    "releaseMG",
+    "computePressureRhs",
+    "solvePressureSystem",
+    "correctVelocity",
+    "solvePressure",
+    "addForcePvel",
+    "updateVelocityFromDeltaPos",
+    "eulerStep",
+    "setPartType",
+    "flipComputeSecondaryParticlePotentials",
+    "flipSampleSecondaryParticles",
+    "flipUpdateSecondaryParticles",
+    "flipDeleteParticlesInObstacle",
+    "debugGridInfo",
+    "setFlagsFromLevelset",
+    "setMACFromLevelset",
+    "flipComputePotentialTrappedAir",
+    "flipComputePotentialKineticEnergy",
+    "flipComputePotentialWaveCrest",
+    "flipComputeSurfaceNormals",
+    "flipUpdateNeighborRatio",
+    "particleSurfaceTurbulence",
+    "debugCheckParts",
+    "applyViscosity",
+    "markAsFixed",
+    "texcoordInflow",
+    "meshSmokeInflow",
+    "vorticitySource",
+    "smoothVorticity",
+    "VPseedK41",
+    "VICintegration",
+    "densityFromLevelset",
+    "interpolateGrid",
+    "interpolateGridVec3",
+    "interpolateMACGrid",
+    "applySimpleNoiseVec3",
+    "applySimpleNoiseReal",
+    "applyNoiseVec3",
+    "computeEnergy",
+    "computeWaveletCoeffs",
+    "computeVorticity",
+    "computeStrainRateMag",
+    "extrapolateSimpleFlags",
+    "getCurl",
+    "calcSecDeriv2d",
+    "totalSum",
+    "normalizeSumTo",
+    "cgSolveWE",
+    "file_0",
+    "file_1",
+    "file_2",
+    "file_3",
+    "file_4",
+    "file_5",
+    "file_6",
+    "file_7",
+    "file_8",
+    "file_9",
+    "file_10",
+    "file_11",
+    "file_12",
+    "file_13",
+    "file_14",
+    "file_15",
+    "file_16",
+    "file_17",
+    "file_18",
+    "file_19",
+    "file_20",
+    "file_21",
+];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Pb
-// - [ ] MantaEnsureRegistration
+/// Whether `name` (without the `PbRegister_` prefix) is registered.
+pub fn is_registered(name: &str) -> bool {
+    REGISTRATIONS.contains(&name)
+}
+
+/// Port of `Pb::MantaEnsureRegistration`: invokes `register_fn` once per
+/// registration, in order, and returns how many were invoked. In C++ the
+/// calls only defeat dead-stripping; here the caller supplies the sink.
+pub fn manta_ensure_registration<F: FnMut(&str)>(mut register_fn: F) -> usize {
+    for name in REGISTRATIONS {
+        register_fn(name);
+    }
+    REGISTRATIONS.len()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn ensure_registers_all_in_order() {
+        let mut seen = Vec::new();
+        let n = manta_ensure_registration(|name| seen.push(name.to_owned()));
+        assert_eq!(n, REGISTRATIONS.len());
+        assert_eq!(seen.first().map(String::as_str), Some(REGISTRATIONS[0]));
+        assert!(is_registered("file_21"));
+        assert!(!is_registered("no_such_plugin"));
+    }
+}
