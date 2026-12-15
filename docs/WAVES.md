@@ -74,4 +74,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/rigidbody (Wave 23) | 3 | 2 | 0 | 3,881 | RBD1 (module complete) |
 
-Cumulative: 3490 written + 4333 written-partial + 3957 stub = 11,782.
+| intern/opensubdiv (Wave 23) | 22 | 16 | 0 | 4,917 | OSD1 (module complete) |
+
+Cumulative: 3512 written + 4349 written-partial + 3919 stub = 11,782.

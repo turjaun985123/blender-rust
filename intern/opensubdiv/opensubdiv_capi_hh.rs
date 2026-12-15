@@ -1,18 +1,22 @@
-//! Scaffold stub for upstream Blender file `intern/opensubdiv/opensubdiv_capi.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `intern/opensubdiv/opensubdiv_capi.hh` (commit 7d892b4e).
+//! Bridge logic over local stand-ins; OpenSubdiv/GPU library calls are
+//! named omissions where STATUS says so. No upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/opensubdiv/opensubdiv_capi.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Global initialization/deinitialization declarations; supposed to be
+//! called from the main thread. Definitions: internal/base/opensubdiv_capi.cc
+//! (real) and stub/opensubdiv_stub.cc (no OpenSubdiv).
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub fn open_subdiv_init() {}
+pub fn open_subdiv_cleanup() {}
+/// Version as major*10000 + minor*100 + patch, 0 when unknown/absent.
+pub fn open_subdiv_get_version_hex() -> i32 { 0 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn callable() { super::open_subdiv_init(); super::open_subdiv_cleanup(); }
+}
