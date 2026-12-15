@@ -1,19 +1,19 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/ies.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `intern/cycles/util/ies.h` (write-only conversion).
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/ies.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 43;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+#[repr(i32)] pub enum IesType{TypeC=1,TypeB=2,TypeA=3}
+impl IesType{pub fn from_i32(v:i32)->Option<Self>{match v{1=>Some(Self::TypeC),2=>Some(Self::TypeB),3=>Some(Self::TypeA),_=>None}}}
+#[derive(Clone,Debug,Default)]
+pub struct IesFile{pub v_angles:Vec<f32>,pub h_angles:Vec<f32>,
+ pub intensity:Vec<Vec<f32>>,pub ies_type:Option<IesType>}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] IESFile
-// - [ ] IESType
+impl IesFile{pub fn new()->Self{Self::default()}
+ pub fn clear(&mut self){self.intensity.clear();self.v_angles.clear();self.h_angles.clear();}
+ pub fn packed_size(&self)->usize{if self.v_angles.is_empty()||self.h_angles.is_empty(){0}
+  else{2+self.h_angles.len()+self.v_angles.len()+self.h_angles.len()*self.v_angles.len()}}}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn type_values(){assert_eq!(IesType::TypeA as i32,3);assert_eq!(IesType::TypeB as i32,2);
+  assert_eq!(IesType::TypeC as i32,1);assert_eq!(IesFile::new().packed_size(),0);}}

@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/map.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `intern/cycles/util/map.h` (write-only conversion).
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/map.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] map_free_memory
+use std::collections::{BTreeMap,HashMap};
+pub type Map<K,V>=BTreeMap<K,V>;
+pub type UnorderedMap<K,V>=HashMap<K,V>;
+pub type UnorderedMultimap<K,V>=HashMap<K,Vec<V>>;
+pub fn map_free_memory<K,V>(data:&mut BTreeMap<K,V>){*data=BTreeMap::new();}
+pub fn unordered_map_free_memory<K,V>(data:&mut HashMap<K,V>){*data=HashMap::new();}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn free_clears(){let mut m:Map<i32,i32>=[(1,2)].into_iter().collect();
+  map_free_memory(&mut m);assert!(m.is_empty());}}

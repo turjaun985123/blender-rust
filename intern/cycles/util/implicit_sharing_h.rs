@@ -1,18 +1,22 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/implicit_sharing.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `intern/cycles/util/implicit_sharing.h` (write-only conversion).
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/implicit_sharing.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+use std::sync::Mutex;
+pub type ImplicitSharingInfo=*const std::ffi::c_void;
+pub type ImplicitSharingUserAddFn=fn(ImplicitSharingInfo);
+pub type ImplicitSharingUserRemoveFn=fn(ImplicitSharingInfo);
+pub static G_IMPLICIT_SHARING_USER_ADD_FN:Mutex<Option<ImplicitSharingUserAddFn>>=Mutex::new(None);
+pub static G_IMPLICIT_SHARING_USER_REMOVE_FN:Mutex<Option<ImplicitSharingUserRemoveFn>>=Mutex::new(None);
+pub fn implicit_sharing_init(add:Option<ImplicitSharingUserAddFn>,
+ remove:Option<ImplicitSharingUserRemoveFn>){
+ *G_IMPLICIT_SHARING_USER_ADD_FN.lock().unwrap()=add;
+ *G_IMPLICIT_SHARING_USER_REMOVE_FN.lock().unwrap()=remove;}
+pub fn implicit_sharing_user_add(info:ImplicitSharingInfo){
+ if let Some(f)=*G_IMPLICIT_SHARING_USER_ADD_FN.lock().unwrap(){f(info);}}
+pub fn implicit_sharing_user_remove(info:ImplicitSharingInfo){
+ if let Some(f)=*G_IMPLICIT_SHARING_USER_REMOVE_FN.lock().unwrap(){f(info);}}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn unset_is_noop(){implicit_sharing_init(None,None);
+  implicit_sharing_user_add(std::ptr::null());}}
