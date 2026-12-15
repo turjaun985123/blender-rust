@@ -1,18 +1,36 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/mathutils/mathutils_geometry.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of `mathutils_geometry.hh`: module init declaration.
 pub const ORIGINAL_PATH: &str = "source/blender/python/mathutils/mathutils_geometry.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModuleDef {
+    pub name: &'static str,
+    pub methods: &'static [&'static str],
+}
+pub fn py_init_mathutils_geometry() -> ModuleDef {
+    ModuleDef {
+        name: "mathutils.geometry",
+        methods: &[
+            "intersect_ray_tri", "intersect_point_line", "intersect_point_line_segment",
+            "intersect_point_tri", "closest_point_on_tri", "intersect_point_tri_2d",
+            "intersect_point_quad_2d", "intersect_line_line", "intersect_line_line_2d",
+            "intersect_line_plane", "intersect_plane_plane", "intersect_line_sphere",
+            "intersect_line_sphere_2d", "distance_point_to_plane",
+            "intersect_sphere_sphere_2d", "intersect_tri_tri_2d", "area_tri",
+            "volume_tetrahedron", "normal", "barycentric_transform", "points_in_planes",
+            "interpolate_bezier", "tessellate_polygon", "convex_hull_2d",
+            "delaunay_2d_cdt", "box_fit_2d", "box_pack_2d",
+        ],
+    }
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn module_surface() {
+        let m = py_init_mathutils_geometry();
+        assert_eq!(m.methods.len(), 27);
+    }
+}

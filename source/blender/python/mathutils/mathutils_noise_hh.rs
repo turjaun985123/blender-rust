@@ -1,18 +1,31 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/mathutils/mathutils_noise.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of `mathutils_noise.hh`: module init declaration.
 pub const ORIGINAL_PATH: &str = "source/blender/python/mathutils/mathutils_noise.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModuleDef {
+    pub name: &'static str,
+    pub methods: &'static [&'static str],
+}
+pub fn py_init_mathutils_noise() -> ModuleDef {
+    ModuleDef {
+        name: "mathutils.noise",
+        methods: &[
+            "seed_set", "random", "random_unit_vector", "random_vector", "noise",
+            "noise_vector", "turbulence", "turbulence_vector", "fractal",
+            "multi_fractal", "variable_lacunarity", "hetero_terrain",
+            "hybrid_multi_fractal", "ridged_multi_fractal", "voronoi", "cell",
+            "cell_vector",
+        ],
+    }
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn module_surface() {
+        assert_eq!(py_init_mathutils_noise().methods.len(), 17);
+    }
+}

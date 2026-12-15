@@ -44,4 +44,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
 
-Cumulative: 908 written + 1173 written-partial + 9701 stub = 11,782.
+| source/blender/python (Wave 19) | 11 | 4 | 194 | 4,887 | PY1 mathutils/rna-dump |
+
+Cumulative: 919 written + 1175 written-partial + 9688 stub = 11,782.
