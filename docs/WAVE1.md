@@ -48,6 +48,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 14 | spatial-geometry | 3 | 0 | 3 | 4,767 | e631f084 |
 
-| 18 | misc | 22 | 8 | 14 | 6,707 | (this commit) |
+| 18 | misc | 22 | 8 | 14 | 6,707 | 916e85e6 |
 
-Cumulative: 178 written + 150 written-partial of 517; 189 stub remaining.
+| 11 | string-path-file | 39 | 26 | 13 | 7,388 | (this commit) |
+
+Cumulative: 204 written + 163 written-partial of 517; 150 stub remaining.

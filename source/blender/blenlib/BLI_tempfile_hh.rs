@@ -1,19 +1,61 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenlib/BLI_tempfile.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream Blender file `source/blender/blenlib/BLI_tempfile.hh` (commit 7d892b4e).
+//! Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_tempfile.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 35;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Temporary-directory lookup. The implementations live in
+//! `intern/tempfile.cc`; this header only declares them, so the Rust
+//! port provides the same two entry points (see that file's port for
+//! the shared logic notes).
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] BLI_temp_directory_path_copy_if_valid
+use std::path::PathBuf;
+
+/// `BLI_temp_directory_path_copy_if_valid`: validate `dirpath` and, if
+/// it names an existing directory, return it absolute with a trailing
+/// slash. Leading `//` runs are collapsed (Blender treats them as
+/// relative elsewhere); empty/non-directory paths are rejected.
+pub fn bli_temp_directory_path_copy_if_valid(dirpath: &str) -> Option<PathBuf> {
+    let mut p = dirpath;
+    while p.starts_with("//") {
+        p = &p[1..];
+    }
+    if p.is_empty() || !std::path::Path::new(p).is_dir() {
+        return None;
+    }
+    let abs = if std::path::Path::new(p).is_absolute() {
+        PathBuf::from(p)
+    } else {
+        std::env::current_dir().ok()?.join(p)
+    };
+    let mut s = abs.into_os_string();
+    if !s.to_string_lossy().ends_with('/') {
+        s.push("/");
+    }
+    Some(PathBuf::from(s))
+}
+
+/// `BLI_temp_directory_path_get`: `$TEMP` (Windows) / `$TMPDIR`
+/// (elsewhere) if valid, otherwise `/tmp/`.
+pub fn bli_temp_directory_path_get() -> PathBuf {
+    let var = if cfg!(windows) { "TEMP" } else { "TMPDIR" };
+    if let Ok(v) = std::env::var(var) {
+        if let Some(p) = bli_temp_directory_path_copy_if_valid(&v) {
+            return p;
+        }
+    }
+    PathBuf::from("/tmp/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn validation() {
+        assert!(bli_temp_directory_path_copy_if_valid("").is_none());
+        assert!(bli_temp_directory_path_copy_if_valid("/nonexistent-xyz").is_none());
+        let tmp = bli_temp_directory_path_copy_if_valid("//tmp").unwrap();
+        assert!(tmp.to_string_lossy().ends_with('/'));
+        assert!(!bli_temp_directory_path_get().as_os_str().is_empty());
+    }
+}

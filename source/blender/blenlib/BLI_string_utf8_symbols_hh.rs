@@ -1,18 +1,88 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenlib/BLI_string_utf8_symbols.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utf8_symbols.hh` (commit 7d892b4e).
+//! Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_utf8_symbols.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 87;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Named UTF-8 symbol strings used across the UI (degree sign,
+//! arrows, key glyphs, ...). Values are the exact upstream bytes.
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// `BLI_STR_UTF8_DEGREE_SIGN`: U+00B0.
+pub const BLI_STR_UTF8_DEGREE_SIGN: &str = "°";
+/// `BLI_STR_UTF8_SUPERSCRIPT_2`: U+00B2.
+pub const BLI_STR_UTF8_SUPERSCRIPT_2: &str = "²";
+/// `BLI_STR_UTF8_SUPERSCRIPT_3`: U+00B3.
+pub const BLI_STR_UTF8_SUPERSCRIPT_3: &str = "³";
+/// `BLI_STR_UTF8_MULTIPLICATION_SIGN`: U+00D7.
+pub const BLI_STR_UTF8_MULTIPLICATION_SIGN: &str = "×";
+/// `BLI_STR_UTF8_FIGURE_SPACE`: U+2007.
+pub const BLI_STR_UTF8_FIGURE_SPACE: &str = " ";
+/// `BLI_STR_UTF8_EM_DASH`: U+2014.
+pub const BLI_STR_UTF8_EM_DASH: &str = "—";
+/// `BLI_STR_UTF8_BULLET`: U+2022.
+pub const BLI_STR_UTF8_BULLET: &str = "•";
+/// `BLI_STR_UTF8_HORIZONTAL_ELLIPSIS`: U+2026.
+pub const BLI_STR_UTF8_HORIZONTAL_ELLIPSIS: &str = "…";
+/// `BLI_STR_UTF8_LEFTWARDS_ARROW`: U+2190.
+pub const BLI_STR_UTF8_LEFTWARDS_ARROW: &str = "←";
+/// `BLI_STR_UTF8_UPWARDS_ARROW`: U+2191.
+pub const BLI_STR_UTF8_UPWARDS_ARROW: &str = "↑";
+/// `BLI_STR_UTF8_RIGHTWARDS_ARROW`: U+2192.
+pub const BLI_STR_UTF8_RIGHTWARDS_ARROW: &str = "→";
+/// `BLI_STR_UTF8_DOWNWARDS_ARROW`: U+2193.
+pub const BLI_STR_UTF8_DOWNWARDS_ARROW: &str = "↓";
+/// `BLI_STR_UTF8_UPWARDS_WHITE_ARROW`: U+21E7.
+pub const BLI_STR_UTF8_UPWARDS_WHITE_ARROW: &str = "⇧";
+/// `BLI_STR_UTF8_UPWARDS_UP_ARROW_FROM_BAR`: U+21EA.
+pub const BLI_STR_UTF8_UPWARDS_UP_ARROW_FROM_BAR: &str = "⇪";
+/// `BLI_STR_UTF8_GREATER_THAN_OR_LESS_THAN`: U+2277.
+pub const BLI_STR_UTF8_GREATER_THAN_OR_LESS_THAN: &str = "≷";
+/// `BLI_STR_UTF8_UP_ARROWHEAD`: U+2303.
+pub const BLI_STR_UTF8_UP_ARROWHEAD: &str = "⌃";
+/// `BLI_STR_UTF8_PLACE_OF_INTEREST_SIGN`: U+2318.
+pub const BLI_STR_UTF8_PLACE_OF_INTEREST_SIGN: &str = "⌘";
+/// `BLI_STR_UTF8_OPTION_KEY`: U+2325.
+pub const BLI_STR_UTF8_OPTION_KEY: &str = "⌥";
+/// `BLI_STR_UTF8_ERASE_TO_THE_LEFT`: U+232B.
+pub const BLI_STR_UTF8_ERASE_TO_THE_LEFT: &str = "⌫";
+/// `BLI_STR_UTF8_BROKEN_CIRCLE_WITH_NORTHWEST_ARROW`: U+238B.
+pub const BLI_STR_UTF8_BROKEN_CIRCLE_WITH_NORTHWEST_ARROW: &str = "⎋";
+/// `BLI_STR_UTF8_RETURN_SYMBOL`: U+23CE.
+pub const BLI_STR_UTF8_RETURN_SYMBOL: &str = "⏎";
+/// `BLI_STR_UTF8_BLACK_RIGHT_POINTING_DOUBLE_TRIANGLE_WITH_VERTICAL_BAR`: U+23ED.
+pub const BLI_STR_UTF8_BLACK_RIGHT_POINTING_DOUBLE_TRIANGLE_WITH_VERTICAL_BAR: &str = "⏭";
+/// `BLI_STR_UTF8_BLACK_LEFT_POINTING_DOUBLE_TRIANGLE_WITH_VERTICAL_BAR`: U+23EE.
+pub const BLI_STR_UTF8_BLACK_LEFT_POINTING_DOUBLE_TRIANGLE_WITH_VERTICAL_BAR: &str = "⏮";
+/// `BLI_STR_UTF8_BLACK_RIGHT_POINTING_TRIANGLE_WITH_DOUBLE_VERTICAL_BAR`: U+23EF.
+pub const BLI_STR_UTF8_BLACK_RIGHT_POINTING_TRIANGLE_WITH_DOUBLE_VERTICAL_BAR: &str = "⏯";
+/// `BLI_STR_UTF8_BLACK_SQUARE_FOR_STOP`: U+23F9.
+pub const BLI_STR_UTF8_BLACK_SQUARE_FOR_STOP: &str = "⏹";
+/// `BLI_STR_UTF8_OPEN_BOX`: U+2423.
+pub const BLI_STR_UTF8_OPEN_BOX: &str = "␣";
+/// `BLI_STR_UTF8_SQUARE_WITH_ORTHOGONAL_CROSSHATCH`: U+25A6.
+pub const BLI_STR_UTF8_SQUARE_WITH_ORTHOGONAL_CROSSHATCH: &str = "▦";
+/// `BLI_STR_UTF8_BLACK_RIGHT_POINTING_SMALL_TRIANGLE`: U+25B8.
+pub const BLI_STR_UTF8_BLACK_RIGHT_POINTING_SMALL_TRIANGLE: &str = "▸";
+/// `BLI_STR_UTF8_HORIZONTAL_TAB_KEY`: U+2B7E.
+pub const BLI_STR_UTF8_HORIZONTAL_TAB_KEY: &str = "⭾";
+/// `BLI_STR_UTF8_LOWER_RIGHT_PENCIL`: U+270E.
+pub const BLI_STR_UTF8_LOWER_RIGHT_PENCIL: &str = "✎";
+/// `BLI_STR_UTF8_UPPER_RIGHT_PENCIL`: U+2710.
+pub const BLI_STR_UTF8_UPPER_RIGHT_PENCIL: &str = "✐";
+/// `BLI_STR_UTF8_BLACK_DIAMOND_MINUS_WHITE_X`: U+2756.
+pub const BLI_STR_UTF8_BLACK_DIAMOND_MINUS_WHITE_X: &str = "❖";
+/// `BLI_STR_UTF8_CIRCLED_WHITE_BULLET`: U+29BE.
+pub const BLI_STR_UTF8_CIRCLED_WHITE_BULLET: &str = "⦾";
+/// `BLI_STR_UTF8_BLACK_VERTICAL_ELLIPSE`: U+2B2E.
+pub const BLI_STR_UTF8_BLACK_VERTICAL_ELLIPSE: &str = "⬮";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn spot_checks() {
+        assert_eq!(BLI_STR_UTF8_DEGREE_SIGN, "\u{b0}");
+        assert_eq!(BLI_STR_UTF8_BLACK_RIGHT_POINTING_SMALL_TRIANGLE, "\u{25b8}");
+        assert_eq!(BLI_STR_UTF8_EM_DASH.len(), 3);
+    }
+}
