@@ -1,18 +1,24 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/device/oneapi/context_intersect_end.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `intern/cycles/kernel/device/oneapi/context_intersect_end.h` (Cycles kernel).
+//! Self-contained: device stand-ins model the original semantics; no copied C++.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/device/oneapi/context_intersect_end.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 10;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Restores the plain kernel signature macro and null kg after the
+/// Embree-GPU intersect section.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RestoredMacros { pub signature: &'static str, pub kg: &'static str }
+pub fn restored(with_embree_gpu: bool) -> Option<RestoredMacros> {
+    if with_embree_gpu {
+        Some(RestoredMacros { signature: "__ccl_gpu_kernel_signature", kg: "nullptr" })
+    } else { None }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn restore() {
+        assert_eq!(restored(true).unwrap().kg, "nullptr");
+        assert!(restored(false).is_none());
+    }
+}

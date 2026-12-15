@@ -1,18 +1,37 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/device/gpu/block_sizes.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `intern/cycles/kernel/device/gpu/block_sizes.h` (Cycles kernel).
+//! Self-contained: device stand-ins model the original semantics; no copied C++.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/device/gpu/block_sizes.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Default block sizes: 1024 on HIP, 512 elsewhere (original #ifdef __HIP__).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Backend { Hip, Other }
+pub const GPU_PARALLEL_SORTED_INDEX_INACTIVE_KEY: u32 = !0;
+pub const GPU_PARALLEL_SORT_BLOCK_SIZE: u32 = 1024;
+impl Backend {
+    pub fn active_index_block_size(self) -> u32 { match self { Self::Hip => 1024, Self::Other => 512 } }
+    pub fn prefix_sum_block_size(self) -> u32 { self.active_index_block_size() }
+    pub fn sorted_index_block_size(self) -> u32 { self.active_index_block_size() }
+    pub fn sort_block_size(self) -> u32 { GPU_PARALLEL_SORT_BLOCK_SIZE }
+    /// Blocks needed to cover `num_states` at this backend's block size.
+    pub fn blocks_for(self, num_states: u32) -> u32 {
+        num_states.div_ceil(self.active_index_block_size())
+    }
+    /// Shared-memory ints for the active-index warp offsets (warps + 1).
+    pub fn active_index_shared_ints(self, warp_size: u32) -> u32 {
+        self.active_index_block_size() / warp_size.max(1) + 1
+    }
+}
+pub fn is_inactive_key(key: u32) -> bool { key == GPU_PARALLEL_SORTED_INDEX_INACTIVE_KEY }
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn sizes() {
+        assert_eq!(Backend::Hip.active_index_block_size(), 1024);
+        assert_eq!(Backend::Other.prefix_sum_block_size(), 512);
+        assert_eq!(Backend::Other.blocks_for(513), 2);
+        assert!(is_inactive_key(!0));
+    }
+}

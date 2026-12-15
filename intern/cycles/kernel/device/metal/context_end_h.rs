@@ -1,18 +1,34 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/device/metal/context_end.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `intern/cycles/kernel/device/metal/context_end.h` (Cycles kernel).
+//! Self-contained: device stand-ins model the original semantics; no copied C++.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/device/metal/context_end.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 14;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// End of MetalKernelContext: kernel_data and kernel_integrator_state
+/// redirect into the context's launch params.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Redirect { KernelData, KernelIntegratorState }
+impl Redirect {
+    pub fn macro_name(self) -> &'static str {
+        match self { Self::KernelData => "kernel_data",
+                     Self::KernelIntegratorState => "kernel_integrator_state" }
+    }
+    pub fn expansion(self) -> &'static str {
+        match self { Self::KernelData => "context.launch_params_metal.data",
+                     Self::KernelIntegratorState =>
+                         "context.launch_params_metal.integrator_state" }
+    }
+    pub const ALL: [Redirect; 2] = [Self::KernelData, Self::KernelIntegratorState];
+}
+pub fn expand(macro_name: &str) -> Option<&'static str> {
+    Redirect::ALL.iter().find(|r| r.macro_name() == macro_name).map(|r| r.expansion())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn redirects() {
+        assert_eq!(expand("kernel_data"), Some("context.launch_params_metal.data"));
+        assert_eq!(expand("kernel_data_fetch"), None);
+    }
+}
