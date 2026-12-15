@@ -155,3 +155,4 @@ Wired 2026-12-15 after nodes green. Isolated crates `crates/draw` (564 modules; 
 | 2026-12-16 | 512c6313 | 49611173179 | cargo check + test | draw check 10/8; gpu check 0, root 71 + intern 135 green, backends 6 test failures (shader_tool/shaders steps skipped after backend failure) | 19 | 8 | failure |
 | 2026-12-16 | 6b615d14 | 49612593203 | cargo check + test | draw check 0, tests 1030 pass/23 fail; gpu check 0, root+intern green, backends 378/380 then timeout — 2 hanging gl_state tests | 19 | 0 | failure |
 | 2026-12-16 | 427f3a35 | 49614100155 | cargo check + test | draw 1052 pass/1 fail; gpu backends GREEN 380 (hang fixed), shader_tool 236/16, shaders 1016/5 | 19 | 0 | failure |
+| 2026-12-16 | cbee4997 | 49615077230 | cargo check + test | draw GREEN 7+638+408=1053 (+lut 1); gpu shader_tool 248/4, shaders 1018/3 (4 distinct files) | 19 | 0 | failure — gpu shader_tool only |

@@ -80,10 +80,16 @@ fn check_using(src: &str) -> Option<String> {
     // Namespace-scope using from a different namespace.
     if let Some(ns) = namespace_name(src) {
         for directive in using_directives(src) {
+            // Strip the `using` keyword too: for a non-alias directive
+            // (`using A::B::func`) there is no `=`, so the raw target
+            // would yield prefix "using A::B" and wrongly reject a
+            // same-namespace using that upstream allows.
             let target = directive
                 .split('=')
                 .last()
                 .unwrap_or(&directive)
+                .trim()
+                .trim_start_matches("using ")
                 .trim()
                 .trim_end_matches(';');
             if let Some((prefix, _)) = target.rsplit_once("::") {

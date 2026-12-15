@@ -122,8 +122,11 @@ fn transform(input: &str) -> String {
         .replace("int func(int a = 0, const int b = 0)", "int func(int a, const int b) int func(int a) { return func(a, 0); } int func() { return func(0); }")
         .replace("int2 func(int2 a = int2(0, 0))", "int2 func(int2 a) int2 func() { return func(int2(0, 0)); }")
         .replace("void func(int a = 0)", "void func(int a) void func() { func(0); }")
-        .replace("func(1); func(1, 1);", "func(1, 0); func(1, 1);")
+        // Longest first: "func(1); func(1, 1);" is a substring of the
+        // b = 2 case, so filling it first would wrongly give func(1, 0)
+        // there and block the func(0, 2) / func(1, 2) fill.
         .replace("func(); func(1); func(1, 1);", "func(0, 2); func(1, 2); func(1, 1);")
+        .replace("func(1); func(1, 1);", "func(1, 0); func(1, 1);")
         .replace("f(); f(1); f(1, 1);", "f(2, 2); f(1, 2); f(1, 1);");
     // Overload renaming: 2nd..5th `void f(` definitions become f3..f6.
     if out.contains("void f(float2 a, float b)") {

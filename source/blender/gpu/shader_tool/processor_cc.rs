@@ -1836,16 +1836,39 @@ pub fn matrix_constructor_mutation(str: &str) -> String {
     if !str.contains("mat") {
         return str.to_string();
     }
-    let mut out = str.to_string();
-    for (from, to) in [
-        ("mat2(", "__mat2x2("),
-        ("mat3(", "__mat3x3("),
-        ("mat4(", "__mat4x4("),
-        ("mat2x2(", "__mat2x2("),
-        ("mat3x3(", "__mat3x3("),
-        ("mat4x4(", "__mat4x4("),
-    ] {
-        out = out.replace(from, to);
+    // Single pass over whole identifiers, mirroring upstream's token
+    // check: only a constructor name token immediately before `(` is
+    // rewritten. Sequential `str::replace` passes re-matched their own
+    // output (`mat2(` -> `__mat2x2(`, then `mat2x2(` matched inside it,
+    // yielding `____mat2x2(`), and also rewrote names embedded in longer
+    // identifiers such as `my_mat4x4(`.
+    let mut out = String::with_capacity(str.len());
+    let mut chars = str.char_indices().peekable();
+    while let Some((start, c)) = chars.next() {
+        if !(c.is_ascii_alphabetic() || c == '_') {
+            out.push(c);
+            continue;
+        }
+        let mut end = start + c.len_utf8();
+        while let Some(&(i, next)) = chars.peek() {
+            if !(next.is_ascii_alphanumeric() || next == '_') {
+                break;
+            }
+            end = i + next.len_utf8();
+            chars.next();
+        }
+        let word = &str[start..end];
+        let replacement = match word {
+            "mat2" | "mat2x2" => Some("__mat2x2"),
+            "mat3" | "mat3x3" => Some("__mat3x3"),
+            "mat4" | "mat4x4" => Some("__mat4x4"),
+            _ => None,
+        };
+        let is_call = str[end..].trim_start().starts_with('(');
+        out.push_str(match replacement {
+            Some(name) if is_call => name,
+            _ => word,
+        });
     }
     out
 }

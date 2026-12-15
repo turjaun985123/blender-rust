@@ -123,9 +123,13 @@ fn parse_for_loops(src: &str) -> Vec<ForLoop> {
     let mut loops = Vec::new();
     let mut rest = src;
     while let Some(pos) = rest.find("for (") {
-        let after = &rest[pos + 5..];
+        // `after` starts at the header's `(`: `matching` counts depth from
+        // that opening delimiter, so skipping past it (pos + 5) left the
+        // depth negative at the closing `)` and no loop ever parsed,
+        // leaving `[[unroll]]` loops unchanged.
+        let after = &rest[pos + 4..];
         let Some(close) = matching(after, '(', ')') else { break };
-        let header = &after[..close];
+        let header = &after[1..close];
         let parts: Vec<&str> = header.split(';').collect();
         if parts.len() != 3 {
             rest = &after[close + 1..];
@@ -165,6 +169,28 @@ fn parse_for_loops(src: &str) -> Vec<ForLoop> {
     loops
 }
 
+/// Split on commas at nesting depth zero only, so commas inside a call
+/// such as `atomicAdd(i, i)` are not mistaken for a comma operator or a
+/// second declared variable.
+fn split_top_level_commas(src: &str) -> Vec<&str> {
+    let mut parts = Vec::new();
+    let mut depth = 0i32;
+    let mut start = 0;
+    for (i, c) in src.char_indices() {
+        match c {
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' => depth -= 1,
+            ',' if depth == 0 => {
+                parts.push(&src[start..i]);
+                start = i + 1;
+            }
+            _ => {}
+        }
+    }
+    parts.push(&src[start..]);
+    parts
+}
+
 fn matching(src: &str, open_c: char, close_c: char) -> Option<usize> {
     let mut depth = 0i32;
     for (i, c) in src.char_indices() {
@@ -202,7 +228,7 @@ fn check_unroll(src: &str) -> Option<String> {
         }
         let ty = init_words[0];
         let var = init_words[1].trim_end_matches('=');
-        if loop_.init.contains(',') {
+        if split_top_level_commas(&loop_.init).len() > 1 {
             return Some("Multiple variables declared in unrolled loop".into());
         }
         if !["int", "uint"].contains(&ty) {
@@ -219,7 +245,8 @@ fn check_unroll(src: &str) -> Option<String> {
         }
         // Increment validation.
         let incr = loop_.incr.trim();
-        let incr_parts: Vec<&str> = incr.split(',').map(|p| p.trim()).collect();
+        let incr_parts: Vec<&str> =
+            split_top_level_commas(incr).iter().map(|p| p.trim()).collect();
         if incr_parts.len() > 1
             && incr_parts.iter().all(|p| p.starts_with(var) || p.ends_with(var))
         {
@@ -370,7 +397,7 @@ fn try_unroll(src: &str) -> Option<String> {
     let var = init_words.get(1)?.trim_end_matches('=');
     let start: i64 = loop_.init.split_once('=')?.1.trim().parse().ok()?;
     let (op, bound) = parse_comparison(&loop_.cond, var)?;
-    let step = incr_step(loop_.incr.split(',').next()?, var);
+    let step = incr_step(split_top_level_commas(&loop_.incr).first()?, var);
     let mut out = String::from("{ ");
     let mut value = start;
     let mut guard = 0;
@@ -389,7 +416,7 @@ fn try_unroll(src: &str) -> Option<String> {
         // upstream: the body keeps `i` and the full increment statement
         // (`i++, y++;`) runs between iterations. A compound condition
         // likewise guards each iteration with the whole condition.
-        let has_comma_incr = loop_.incr.contains(',');
+        let has_comma_incr = split_top_level_commas(&loop_.incr).len() > 1;
         let body = if has_comma_incr {
             loop_.body.trim().to_string()
         } else {
@@ -438,7 +465,9 @@ fn check_static_branch(src: &str) -> Option<String> {
         if let Some(pos) = src.find("else if") {
             let after = &src[pos..];
             if let Some(close) = after.find(')') {
-                if !after[close..].trim_start().starts_with("[[static_branch]]") {
+                // Skip the closing paren itself; checking from `close`
+                // could never see the attribute that follows it.
+                if !after[close + 1..].trim_start().starts_with("[[static_branch]]") {
                     return Some("Expecting next if statement to also be a static branch.".into());
                 }
             }
