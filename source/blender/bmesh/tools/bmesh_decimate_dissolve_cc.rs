@@ -348,59 +348,113 @@ impl Mesh {
 
     /// Join the two faces sharing edge `e` into one n-gon.
     /// Returns the surviving face index.
+    ///
+    /// The faces may share more than `e`: after neighbouring joins
+    /// they can share a whole chain of edges through a common vert
+    /// (e.g. the last two hexagons of a dissolved 2x2 grid share two
+    /// edges via the centre vert). Upstream `BM_faces_join` unions
+    /// the faces, so the joined boundary is the symmetric difference
+    /// of the two rings' edges -- every shared edge is dissolved,
+    /// not just `e`. A single-edge splice would duplicate the chain
+    /// verts and wrongly reject the join.
     fn faces_join_pair(&mut self, e: usize) -> Option<usize> {
         let faces = self.edge_faces(e);
         if faces.len() != 2 {
             return None;
         }
-        let [a, b] = self.edges[e].v;
-        // Rotate each face so the shared edge is (last -> first) in
-        // one and (first -> last) in the other, then splice.
-        let rotate = |face: &Face, first: usize, second: usize| -> Option<Vec<usize>> {
+        // Directed boundary edges of both faces, with the UV of the
+        // edge's first vert when a UV layer is present on both.
+        let have_uvs = self.faces[faces[0]].loop_uvs.is_some()
+            && self.faces[faces[1]].loop_uvs.is_some();
+        let mut directed: Vec<(usize, usize, Option<[f32; 2]>)> = Vec::new();
+        for &fi in &faces {
+            let face = &self.faces[fi];
             let n = face.verts.len();
-            let pos = (0..n).find(|&i| {
-                face.verts[i] == first && face.verts[(i + 1) % n] == second
-            })?;
-            Some((0..n).map(|k| face.verts[(pos + k) % n]).collect())
-        };
-        let fa = rotate(&self.faces[faces[0]], a, b)?;
-        let fb = rotate(&self.faces[faces[1]], b, a)?;
-        // fa: a,b,...  fb: b,a,...  joined: a, fb[2..], b, fa[2..]
-        let mut verts = vec![a];
-        verts.extend_from_slice(&fb[2..]);
-        verts.push(b);
-        verts.extend_from_slice(&fa[2..]);
+            for i in 0..n {
+                let uv = if have_uvs {
+                    face.loop_uvs.as_ref().map(|uvs| uvs[i])
+                } else {
+                    None
+                };
+                directed.push((face.verts[i], face.verts[(i + 1) % n], uv));
+            }
+        }
+        // Shared edges appear in both rings (opposite directions in a
+        // consistently wound mesh); drop every occurrence of them.
+        let shared: Vec<(usize, usize)> = directed
+            .iter()
+            .map(|&(a, b, _)| (a.min(b), a.max(b)))
+            .filter(|pair| {
+                directed
+                    .iter()
+                    .filter(|&&(a, b, _)| (a.min(b), a.max(b)) == *pair)
+                    .count()
+                    > 1
+            })
+            .collect();
+        let boundary: Vec<(usize, usize, Option<[f32; 2]>)> = directed
+            .into_iter()
+            .filter(|&(a, b, _)| !shared.contains(&(a.min(b), a.max(b))))
+            .collect();
+        if boundary.len() < 3 {
+            return None; // identical/double face: nothing to join
+        }
+        // Chain the boundary edges into one cycle.
+        let mut verts: Vec<usize> = Vec::with_capacity(boundary.len());
+        let mut uvs: Vec<[f32; 2]> = Vec::with_capacity(boundary.len());
+        let mut used = vec![false; boundary.len()];
+        let mut cur = boundary[0].0;
+        loop {
+            let next = boundary
+                .iter()
+                .enumerate()
+                .find(|(i, edge)| !used[*i] && edge.0 == cur);
+            let Some((i, &(from, to, uv))) = next else {
+                return None; // boundary does not chain
+            };
+            // A second unused edge from the same vert would make the
+            // union boundary branch (non-manifold join).
+            if boundary
+                .iter()
+                .enumerate()
+                .any(|(j, edge)| j != i && !used[j] && edge.0 == cur)
+            {
+                return None;
+            }
+            used[i] = true;
+            verts.push(from);
+            if let Some(uv) = uv {
+                uvs.push(uv);
+            }
+            cur = to;
+            if cur == boundary[0].0 {
+                break;
+            }
+            if verts.len() > boundary.len() {
+                return None;
+            }
+        }
+        if !used.iter().all(|&u| u) || verts.len() < 3 {
+            return None; // more than one boundary cycle
+        }
         let mut sorted = verts.clone();
         sorted.sort_unstable();
         sorted.dedup();
-        if sorted.len() != verts.len() || verts.len() < 3 {
+        if sorted.len() != verts.len() {
             return None; // would create a degenerate/double face
         }
-        // Carry loop UVs through the same splice when present.
-        let uvs = match (&self.faces[faces[0]].loop_uvs, &self.faces[faces[1]].loop_uvs) {
-            (Some(ua), Some(ub)) => {
-                let pick = |face: &Face, uvs: &[[f32; 2]], first: usize, second: usize| {
-                    let n = face.verts.len();
-                    let pos = (0..n)
-                        .find(|&i| face.verts[i] == first && face.verts[(i + 1) % n] == second)
-                        .unwrap();
-                    (0..n).map(|k| uvs[(pos + k) % n]).collect::<Vec<_>>()
-                };
-                let ra = pick(&self.faces[faces[0]], ua, a, b);
-                let rb = pick(&self.faces[faces[1]], ub, b, a);
-                let mut out = vec![ra[0]];
-                out.extend_from_slice(&rb[2..]);
-                out.push(ra[1]);
-                out.extend_from_slice(&ra[2..]);
-                Some(out)
-            }
-            _ => None,
-        };
         let keep = faces[0];
         self.faces[keep].verts = verts;
-        self.faces[keep].loop_uvs = uvs;
+        self.faces[keep].loop_uvs = if have_uvs { Some(uvs) } else { None };
         self.faces[faces[1]].alive = false;
-        self.edges[e].alive = false;
+        // Dissolve every shared edge, not just `e`.
+        for edge in &mut self.edges {
+            if edge.alive
+                && shared.contains(&(edge.v[0].min(edge.v[1]), edge.v[0].max(edge.v[1])))
+            {
+                edge.alive = false;
+            }
+        }
         Some(keep)
     }
 

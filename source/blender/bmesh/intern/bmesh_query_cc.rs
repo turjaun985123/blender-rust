@@ -2055,7 +2055,11 @@ mod tests {
         assert!(mesh.bm_vert_in_face(2, f1));
         assert!(!mesh.bm_vert_in_face(4, f1));
         assert_eq!(mesh.bm_verts_in_face_count(&[0, 1, 4], f1), 2);
-        assert!(mesh.bm_verts_in_face(&[0, 1, 2, 3, 4], f1));
+        // Upstream `BM_verts_in_face` returns false when the vert list
+        // is longer than the face (`f->len < len`), and otherwise tests
+        // that every face vert is in the list.
+        assert!(!mesh.bm_verts_in_face(&[0, 1, 2, 3, 4], f1));
+        assert!(mesh.bm_verts_in_face(&[0, 1, 2, 3], f1));
         assert!(!mesh.bm_verts_in_face(&[0, 1, 2], f1));
         let shared = mesh.bm_edge_exists(1, 2).unwrap();
         assert!(mesh.bm_edge_in_face(shared, f2));

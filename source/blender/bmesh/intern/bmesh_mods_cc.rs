@@ -991,8 +991,12 @@ mod tests {
         assert!(bm.faces.iter().any(|f| f.len() == 4));
 
         // Rotate the shared diagonal of two triangles in a quad.
+        // The quad is a trapezoid so the current diagonal (0-2, len^2
+        // 10) is strictly longer than the rotated one (1-3, len^2 5):
+        // upstream `BM_edge_rotate_check_beauty` is a strict `>`, so
+        // equal diagonals (e.g. a rectangle) fail the beauty check.
         let mut bm = BmModsMesh::new(
-            vec![[0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [2.0, 1.0, 0.0], [0.0, 1.0, 0.0]],
+            vec![[0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [3.0, 1.0, 0.0], [0.0, 1.0, 0.0]],
             vec![vec![0, 1, 2], vec![0, 2, 3]],
         );
         let e = bm.edge_exists(0, 2).unwrap();

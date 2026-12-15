@@ -544,7 +544,11 @@ mod tests {
         assert!(ring.len() >= 2 && ring.contains(&e));
         let lp = edge_loop(&m, &o, e);
         assert!(lp.contains(&e) && lp.len() >= 2);
-        assert_eq!(face_loop(&m, &o, e).len(), 4);
+        // Face loop is the strip across opposite edges (bottom row
+        // only here), not the whole island.
+        let fl = face_loop(&m, &o, e);
+        assert_eq!(fl.len(), 2);
+        assert!(fl.contains(&FaceId(0)) && fl.contains(&FaceId(1)));
         let b = m.edge_id(VertId(0), VertId(1)).unwrap();
         assert_eq!(edge_boundary(&m, &o, b).len(), 8);
         assert_eq!(loop_shell(&m, &o, Elem::Face(FaceId(0))).len(), 16);

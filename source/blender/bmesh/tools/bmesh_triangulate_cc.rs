@@ -248,13 +248,23 @@ fn ear_clip(cos: &[V3]) -> Vec<[usize; 3]> {
             if cross_z(pts[ip], pts[i], pts[inx]) <= 0.0 {
                 continue; // reflex or collinear: not an ear tip
             }
+            // A vertex strictly inside blocks the ear, and so does a
+            // vertex lying on the ear diagonal ip-inx: clipping then
+            // covers area outside the polygon (e.g. the reflex notch
+            // vertex on the diagonal of a chevron). Strict-inside
+            // alone misses the collinear case.
             let contains = ring.iter().any(|&j| {
-                j != ip
-                    && j != i
-                    && j != inx
-                    && cross_z(pts[ip], pts[i], pts[j]) > 0.0
+                if j == ip || j == i || j == inx {
+                    return false;
+                }
+                let inside = cross_z(pts[ip], pts[i], pts[j]) > 0.0
                     && cross_z(pts[i], pts[inx], pts[j]) > 0.0
-                    && cross_z(pts[inx], pts[ip], pts[j]) > 0.0
+                    && cross_z(pts[inx], pts[ip], pts[j]) > 0.0;
+                let on_diagonal = cross_z(pts[inx], pts[ip], pts[j]) == 0.0
+                    && (pts[j][0] - pts[ip][0]) * (pts[j][0] - pts[inx][0])
+                        + (pts[j][1] - pts[ip][1]) * (pts[j][1] - pts[inx][1])
+                        <= 0.0;
+                inside || on_diagonal
             });
             if !contains {
                 tris.push([ip, i, inx]);

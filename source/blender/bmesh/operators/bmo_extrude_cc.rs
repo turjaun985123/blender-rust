@@ -237,10 +237,13 @@ impl Default for ExtrudeFaceRegionParams {
     }
 }
 
-/// Whether a boundary edge should get a side face, from surrounding face
-/// flags (`bm_extrude_region_edge_flag`): wire edges and edges whose
-/// adjacent faces are all inside the region are excluded unless the edge
-/// itself was in the input.
+/// Whether an edge should get a side face. Upstream builds sides from
+/// the duplicate operator's `boundary_map.out`, which contains every
+/// duplicated edge with fewer than two duplicated (region) face users
+/// (`bmo_dupe.cc`: `rlen < 2`): region-boundary edges (exactly one
+/// region face, regardless of non-region neighbours) and wire input
+/// edges (zero region faces). Interior edges shared by two region
+/// faces get no side, even if also listed as input edges.
 fn region_edge_flag(mesh: &Mesh, a: usize, b: usize, region: &HashSet<usize>,
                     input_edges: &HashSet<(usize, usize)>) -> bool {
     let mut adjacent = 0;
@@ -258,8 +261,7 @@ fn region_edge_flag(mesh: &Mesh, a: usize, b: usize, region: &HashSet<usize>,
         // Wire edge: only if explicitly in input.
         return input_edges.contains(&(a.min(b), a.max(b)));
     }
-    adjacent_in_region < adjacent
-        || input_edges.contains(&(a.min(b), a.max(b)))
+    adjacent_in_region < 2
 }
 
 /// `bmo_extrude_face_region_exec`; returns `geom.out` (caps + sides).

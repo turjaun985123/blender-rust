@@ -410,17 +410,19 @@ pub fn bmesh_face_swap_data(bm: &mut BMesh, f_a: FaceId, f_b: FaceId) {
 }
 
 pub fn bm_verts_from_edges(bm: &BMesh, edge_arr: &[EdgeId]) -> Option<Vec<VertId>> {
-    if edge_arr.is_empty() { return Some(Vec::new()); }
-    let mut out = Vec::with_capacity(edge_arr.len());
-    for i in 0..edge_arr.len() {
+    // Upstream `BM_verts_from_edges`: vert[i] is the vert shared by
+    // edge[i - 1] and edge[i] (so edge[i] joins vert[i] to vert[i + 1],
+    // matching `BM_edges_from_verts`). No rotation.
+    let n = edge_arr.len();
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let prev = bm.edge(edge_arr[(i + n - 1) % n])?;
         let e = bm.edge(edge_arr[i])?;
-        let next = bm.edge(edge_arr[(i + 1) % edge_arr.len()])?;
-        // vert shared between this edge and the next is the far end
-        let v = if e.v1 == next.v1 || e.v1 == next.v2 { e.v2 } else if e.v2 == next.v1 || e.v2 == next.v2 { e.v1 } else { return None };
+        let v = if prev.v1 == e.v1 || prev.v1 == e.v2 { prev.v1 }
+            else if prev.v2 == e.v1 || prev.v2 == e.v2 { prev.v2 }
+            else { return None };
         out.push(v);
     }
-    // rotate so out[i] is start vert of edge i
-    out.rotate_right(1);
     Some(out)
 }
 pub fn bm_edges_from_verts(bm: &BMesh, vert_arr: &[VertId]) -> Option<Vec<EdgeId>> {

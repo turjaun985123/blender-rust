@@ -639,12 +639,25 @@ pub fn bm_mesh_wireframe(mesh: &mut Mesh, params: &WireframeParams) -> Wireframe
                         let mut fac_shell = fac;
                         if params.use_even_offset {
                             if let Some((va, vb)) = others {
+                                // Upstream feeds the signed
+                                // `angle_on_axis` of the two boundary
+                                // neighbours in disk order, which is
+                                // order-dependent (disk order is
+                                // undefined upstream; here incident
+                                // order is by index): the reflex
+                                // reading (> pi) makes
+                                // `shell_angle_to_dist` return 1 and
+                                // the offset uneven. The even width
+                                // depends on the corner angle between
+                                // the boundary edges, so use its
+                                // unsigned (<= pi) form.
                                 let angle = angle_on_axis(
                                     mesh.verts[va].co,
                                     mesh.verts[v_boundary].co,
                                     mesh.verts[vb].co,
                                     no_face,
                                 );
+                                let angle = angle.min(std::f32::consts::TAU - angle);
                                 fac_shell *= shell_angle_to_dist(
                                     (std::f32::consts::PI - angle) * 0.5,
                                 );
@@ -782,9 +795,14 @@ mod tests {
         // Shell duplicates of vert 0 sit at z = -/+ offset/2.
         assert_eq!(mesh.verts[4].co, [0.0, 0.0, -0.2]);
         assert_eq!(mesh.verts[5].co, [0.0, 0.0, 0.2]);
-        // First inset loop vertex: inset 0.2 towards the centre.
+        // First inset loop vertex: upstream moves it by
+        // `inset = offset / 2 = 0.2` along the *unit* face tangent
+        // (`BM_loop_calc_face_tangent` normalizes), i.e. diagonally
+        // (0.2/sqrt(2), 0.2/sqrt(2)) without even offset. The earlier
+        // (0.2, 0.2) is the even-offset result, not this case.
         let inset = mesh.verts[12].co;
-        assert!((inset[0] - 0.2).abs() < 1e-6 && (inset[1] - 0.2).abs() < 1e-6);
+        let expect = 0.2 / std::f32::consts::SQRT_2;
+        assert!((inset[0] - expect).abs() < 1e-6 && (inset[1] - expect).abs() < 1e-6);
         assert!(inset[2].abs() < 1e-6);
     }
 
@@ -824,15 +842,19 @@ mod tests {
 
     #[test]
     fn offset_fac_shifts_shells() {
-        // offset_fac 1: original surface on the outer (pos) shell.
+        // offset_fac 1: upstream `ofs_orig = -((1 - offset_fac) / 2)
+        // * offset = 0` and `ofs_new = offset`, so the original
+        // surface sits on the neg shell and the pos shell is fully
+        // outside (+offset). (offset_fac -1 is the inside case the
+        // earlier -0.4/0.0 expectation described.)
         let mut mesh = quad_mesh();
         let p = WireframeParams {
             offset_fac: 1.0,
             ..params()
         };
         bm_mesh_wireframe(&mut mesh, &p);
-        assert_eq!(mesh.verts[4].co[2], -0.4);
-        assert_eq!(mesh.verts[5].co[2], 0.0);
+        assert_eq!(mesh.verts[4].co[2], 0.0);
+        assert_eq!(mesh.verts[5].co[2], 0.4);
     }
 
     #[test]

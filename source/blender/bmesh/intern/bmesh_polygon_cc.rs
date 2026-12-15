@@ -341,9 +341,13 @@ fn project2(basis: &[[f32; 3]; 2], co: V3) -> [f32; 2] {
     [dot(basis[0], co), dot(basis[1], co)]
 }
 
-/// Angle from `v1` to `v2` in `[0, 2π]` (`angle_signed_v2v2_pos`).
+/// Angle from `v1` to `v2` in `[0, 2π]` (`angle_signed_v2v2_pos`,
+/// wrapping upstream `angle_signed_v2v2`). Note the upstream perp dot
+/// is `v1.y * v2.x - v1.x * v2.y`, i.e. clockwise-positive; the
+/// opposite sign makes `bm_face_splits_check_legal` accept cuts that
+/// leave the face on the concave side.
 fn angle_signed_v2v2_pos(v1: [f32; 2], v2: [f32; 2]) -> f32 {
-    let angle = (v1[0] * v2[1] - v1[1] * v2[0]).atan2(v1[0] * v2[0] + v1[1] * v2[1]);
+    let angle = (v1[1] * v2[0] - v1[0] * v2[1]).atan2(v1[0] * v2[0] + v1[1] * v2[1]);
     if angle < 0.0 { angle + std::f32::consts::TAU } else { angle }
 }
 

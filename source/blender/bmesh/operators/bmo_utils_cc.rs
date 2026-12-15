@@ -371,14 +371,32 @@ pub fn region_extend(
                     }
                 }
             } else {
-                let boundary = (0..face.len()).any(|i| {
-                    let others: Vec<usize> = if !use_face_step {
-                        mesh.edge_faces((face[i], face[(i + 1) % face.len()]))
-                    } else {
+                // Boundary face: upstream flags f when a neighbouring
+                // face across an edge (or at a vert, face-step) is not
+                // in the original selection. That alone misses the
+                // mesh boundary itself -- a boundary edge's only face
+                // is f, which is in the selection, so contracting a
+                // selection covering the whole mesh would flag
+                // nothing. Treat an edge with no other selected face
+                // across it (likewise a vert on such an edge in
+                // face-step mode) as boundary too.
+                let boundary = if !use_face_step {
+                    (0..face.len()).any(|i| {
+                        let others = mesh
+                            .edge_faces((face[i], face[(i + 1) % face.len()]));
+                        others.iter().any(|o| !geom.contains(o))
+                            || !others.iter().any(|&o| o != fi && geom.contains(&o))
+                    })
+                } else {
+                    (0..face.len()).any(|i| {
                         mesh.vert_faces(face[i])
-                    };
-                    others.iter().any(|o| !geom.contains(o))
-                });
+                            .iter()
+                            .any(|o| !geom.contains(o))
+                            || mesh.vert_edges(face[i]).iter().any(|&e| {
+                                mesh.edge_faces(e).len() < 2
+                            })
+                    })
+                };
                 if boundary {
                     push_face(&mut result, fi);
                 }

@@ -80,11 +80,17 @@ pub struct EdgenetFillParams {
 /// material/smooth, fix normals, flood attributes from neighbours.
 pub fn edgenet_fill_exec(mesh: &mut Mesh, params: &EdgenetFillParams) -> Vec<usize> {
     if mesh.verts.is_empty() || mesh.edges.is_empty() { return Vec::new(); }
-    let tagged: HashSet<usize> = params.edges.iter().copied()
-        .filter(|&e| e < mesh.edges.len()).collect();
+    // Preserve caller order (deduplicated) so ring walking is
+    // deterministic; a HashSet iteration order is not.
+    let mut seen_tagged: HashSet<usize> = HashSet::new();
+    let tagged: Vec<usize> = params.edges.iter().copied()
+        .filter(|&e| e < mesh.edges.len() && seen_tagged.insert(e)).collect();
 
     // Directed boundary half-edges (opposite adjacent face winding;
-    // faceless edges contribute both directions).
+    // faceless edges contribute both directions). Upstream
+    // `bm_edge_step_ok` (tools/bmesh_edgenet.cc) only steps over tagged
+    // edges with zero or one adjacent face, so non-manifold edges with
+    // two or more face users contribute no half-edge at all.
     let mut directed: Vec<(usize, usize)> = Vec::new();
     for &ei in &tagged {
         let [a, b] = mesh.edges[ei];
@@ -97,8 +103,8 @@ pub fn edgenet_fill_exec(mesh: &mut Mesh, params: &EdgenetFillParams) -> Vec<usi
             }
         }
         if fwd == 0 && bwd == 0 { directed.push((a, b)); directed.push((b, a)); }
-        else if fwd > bwd { directed.push((b, a)); }
-        else if bwd > fwd { directed.push((a, b)); }
+        else if fwd == 1 && bwd == 0 { directed.push((b, a)); }
+        else if bwd == 1 && fwd == 0 { directed.push((a, b)); }
     }
     let mut by_start: HashMap<usize, Vec<usize>> = HashMap::new();
     for (i, &(a, _)) in directed.iter().enumerate() {
@@ -133,8 +139,13 @@ pub fn edgenet_fill_exec(mesh: &mut Mesh, params: &EdgenetFillParams) -> Vec<usi
                 }
                 break;
             }
+            // Never step straight back along the edge we arrived on:
+            // faceless edges contribute both directions, so without this
+            // the walk returns to the ring start after two steps and the
+            // loop is discarded as degenerate. Upstream
+            // `bm_edgenet_path_step` likewise skips `v_next == prev`.
             let Some(&next) = by_start.get(&b).and_then(|cands| {
-                cands.iter().find(|&&i| !used[i])
+                cands.iter().find(|&&i| !used[i] && directed[i].1 != a)
             }) else { break };
             cur = next;
             if ring.len() > directed.len() { break; }

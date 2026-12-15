@@ -405,17 +405,23 @@ fn normalize(a: V3) -> (f32, V3) {
     let l = dot(a, a).sqrt();
     if l == 0.0 { (0.0, a) } else { (l, scale(a, 1.0 / l)) }
 }
+/// Projection basis rows of upstream `axis_dominant_v3_to_m3`
+/// (`ortho_basis_v3v3_v3` on the normal): identity for +Z. The exact
+/// basis matters: connect-islands casts along projected +/-X and the
+/// split then starts at the face's first vert, so a rotated basis
+/// connects islands to different verts and can stall the split.
 fn axis_basis(normal: V3) -> [[f32; 3]; 2] {
     let n = normalize(normal).1;
-    let seed = if n[0].abs() <= n[1].abs() && n[0].abs() <= n[2].abs() {
-        [1.0, 0.0, 0.0]
-    } else if n[1].abs() <= n[2].abs() {
-        [0.0, 1.0, 0.0]
+    let f = n[0] * n[0] + n[1] * n[1];
+    if f > f32::EPSILON {
+        let d = 1.0 / f.sqrt();
+        let r1 = [n[1] * d, -n[0] * d, 0.0];
+        let r2 = [-n[2] * r1[1], n[2] * r1[0], n[0] * r1[1] - n[1] * r1[0]];
+        [r1, r2]
     } else {
-        [0.0, 0.0, 1.0]
-    };
-    let u = normalize(cross(seed, n)).1;
-    [u, cross(n, u)]
+        // Degenerate case: normal along +/-Z.
+        [[if n[2] < 0.0 { -1.0 } else { 1.0 }, 0.0, 0.0], [0.0, 1.0, 0.0]]
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -582,8 +588,17 @@ impl Mesh {
                     for cand in candidates.iter_mut() {
                         let a = sub(self.verts[v_prev].co, self.verts[v].co);
                         let b = sub(self.verts[cand.v].co, self.verts[v].co);
-                        cand.angle =
-                            dot(cross(a, b), face_normal).atan2(dot(a, b));
+                        // Upstream `angle_signed_on_axis_v3v3v3_v3`:
+                        // clockwise angle from `a` to `b` around the
+                        // face normal, in [0, 2pi). The CCW signed
+                        // angle picks the wrong fork at crossings.
+                        let angle =
+                            dot(cross(b, a), face_normal).atan2(dot(a, b));
+                        cand.angle = if angle < 0.0 {
+                            angle + std::f32::consts::TAU
+                        } else {
+                            angle
+                        };
                     }
                     // Best (largest) angle explored first.
                     candidates.sort_by(|x, y| x.angle.partial_cmp(&y.angle).unwrap());
@@ -592,6 +607,11 @@ impl Mesh {
                 }
                 for cand in candidates {
                     vert_stack_next.push(cand.v);
+                }
+                // Upstream swaps the stacks so the candidates just
+                // pushed are explored before older alternatives.
+                if !vert_stack_next.is_empty() {
+                    std::mem::swap(&mut vert_stack, &mut vert_stack_next);
                 }
                 break;
             }

@@ -730,12 +730,16 @@ mod tests {
     }
 
     #[test]
-    fn single_face_region_matches_others() {
+    fn single_face_region_has_no_pivot() {
+        // Upstream `bm_face_region_pivot_edge_find` finds no pivot
+        // for a single-face region: every vert is a boundary vert
+        // (queue empties with no interior pass) and there is no
+        // non-boundary fallback edge, so `BM_mesh_region_match`
+        // returns 0 ("Couldn't find 'e_src'"). The earlier
+        // expectation that every other quad matches was wrong
+        // against upstream, however reasonable it sounds.
         let mesh = two_patches();
         let matches = mesh.mesh_region_match(&[0]);
-        // Every other quad is a match, but visited tagging means
-        // each face is reported once.
-        assert!(!matches.is_empty());
-        assert!(matches.iter().all(|m| m.len() == 1));
+        assert!(matches.is_empty());
     }
 }

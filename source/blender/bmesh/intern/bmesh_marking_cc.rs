@@ -1747,8 +1747,21 @@ mod tests {
         let mut bm = two_quads();
         bm_vert_select_set(&mut bm, 0, true);
         bm_vert_select_set(&mut bm, 1, true);
+        // Upstream `BM_mesh_select_mode_set` to EDGE only re-settles
+        // already-selected edges and flushes edge->face; vert->edge
+        // flushing happens only in VERTEX mode
+        // (`BM_mesh_select_mode_flush_ex`), so edge 0 stays unselected.
+        bm_mesh_select_mode_set(&mut bm, SCE_SELECT_EDGE);
+        assert!(!bm.is_selected(BMElem::edge(0)));
+        assert_eq!(bm.selectmode, SCE_SELECT_EDGE);
+        // Switching to VERTEX flushes verts up to edge 0, and switching
+        // back to EDGE then keeps it (and its verts) selected.
+        bm_mesh_select_mode_set(&mut bm, SCE_SELECT_VERTEX);
+        assert!(bm.is_selected(BMElem::edge(0)));
         bm_mesh_select_mode_set(&mut bm, SCE_SELECT_EDGE);
         assert!(bm.is_selected(BMElem::edge(0)));
-        assert_eq!(bm.selectmode, SCE_SELECT_EDGE);
+        assert!(bm.is_selected(BMElem::vert(0)));
+        assert!(bm.is_selected(BMElem::vert(1)));
+        assert!(!bm.is_selected(BMElem::face(0)));
     }
 }

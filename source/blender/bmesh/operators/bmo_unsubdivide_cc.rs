@@ -42,10 +42,13 @@ fn dissolve_vert(mesh: &mut Mesh, v: usize) -> bool {
         ring_edges.push((face[(i + 1) % 4], face[(i + 2) % 4]));
         ring_edges.push((face[(i + 2) % 4], face[(i + 3) % 4]));
     }
-    // Chain ring edges into a loop; require one simple quad cycle using
-    // every edge (for a valence-2 midpoint the ring has repeated corners
-    // collapsed by the quad check failing, so only true centres dissolve
-    // unless the two quads share both outer corners).
+    // Chain ring edges into a loop; require one simple cycle using
+    // every edge. A subdivided quad's centre has an 8-vert outer ring
+    // (corners alternating with edge midpoints), so the ring is not
+    // required to be a quad here: straight midpoints on the ring are
+    // dissolved afterwards by `dissolve_straight_vert`, leaving the
+    // original quad. (For a valence-2 midpoint the ring edges do not
+    // form a cycle, so only true centres dissolve this way.)
     let mut ring: Vec<usize> = vec![ring_edges[0].0];
     let mut used = vec![false; ring_edges.len()];
     loop {
@@ -60,7 +63,7 @@ fn dissolve_vert(mesh: &mut Mesh, v: usize) -> bool {
                 used[ei] = true;
                 advanced = true;
                 if n == ring[0] {
-                    if used.iter().all(|&u| u) && ring.len() == 4 {
+                    if used.iter().all(|&u| u) && ring.len() >= 3 {
                         let mut keep: Vec<Vec<usize>> = mesh
                             .faces
                             .iter()
@@ -87,6 +90,46 @@ fn dissolve_vert(mesh: &mut Mesh, v: usize) -> bool {
     }
 }
 
+/// Dissolve `v` from every incident face when it lies on a straight
+/// run in all of them (an edge midpoint left on the outer ring after
+/// its centre dissolved). Corners (non-straight in some face) and
+/// verts still inside a subdivided fan (neighbours not collinear)
+/// are kept.
+fn dissolve_straight_vert(mesh: &mut Mesh, v: usize) -> bool {
+    let incident = faces_of(mesh, v);
+    if incident.is_empty() || incident.iter().any(|&fi| mesh.faces[fi].len() <= 3) {
+        return false;
+    }
+    let co = mesh.verts[v];
+    for &fi in &incident {
+        let face = &mesh.faces[fi];
+        let n = face.len();
+        let i = face.iter().position(|&x| x == v).unwrap();
+        let prev = mesh.verts[face[(i + n - 1) % n]];
+        let next = mesh.verts[face[(i + 1) % n]];
+        // Straight iff prev->v and v->next point the same way.
+        let d1 = [co[0] - prev[0], co[1] - prev[1], co[2] - prev[2]];
+        let d2 = [next[0] - co[0], next[1] - co[1], next[2] - co[2]];
+        let cross = [
+            d1[1] * d2[2] - d1[2] * d2[1],
+            d1[2] * d2[0] - d1[0] * d2[2],
+            d1[0] * d2[1] - d1[1] * d2[0],
+        ];
+        let dot = d1[0] * d2[0] + d1[1] * d2[1] + d1[2] * d2[2];
+        let scale = (d1[0] * d1[0] + d1[1] * d1[1] + d1[2] * d1[2]).sqrt()
+            * (d2[0] * d2[0] + d2[1] * d2[1] + d2[2] * d2[2]).sqrt();
+        if scale == 0.0 || dot <= 0.0
+            || cross.iter().any(|&c| c.abs() > 1e-6 * scale)
+        {
+            return false;
+        }
+    }
+    for &fi in &incident {
+        mesh.faces[fi].retain(|&x| x != v);
+    }
+    true
+}
+
 /// `bmo_unsubdivide_exec` equivalent: `iterations` clamped to at least 1
 /// (upstream `max_ii(1, ...)`); only `verts` are removal candidates.
 /// Returns how many vertices were dissolved.
@@ -99,12 +142,31 @@ pub fn unsubdivide(mesh: &mut Mesh, verts: &[usize], iterations: i32) -> usize {
     }
     let mut removed = 0;
     for _ in 0..iterations.max(1) {
+        // One iteration = one subdivision level: first dissolve the
+        // level's centres (single scan; centres are not adjacent),
+        // then the straight edge midpoints they leave on the outer
+        // rings. Midpoints are not centres, so this cannot cascade
+        // into the next level within the same iteration.
         let mut progressed = false;
         for v in 0..mesh.verts.len() {
             if tagged[v] && dissolve_vert(mesh, v) {
                 tagged[v] = false;
                 removed += 1;
                 progressed = true;
+            }
+        }
+        loop {
+            let mut straight_progressed = false;
+            for v in 0..mesh.verts.len() {
+                if tagged[v] && dissolve_straight_vert(mesh, v) {
+                    tagged[v] = false;
+                    removed += 1;
+                    progressed = true;
+                    straight_progressed = true;
+                }
+            }
+            if !straight_progressed {
+                break;
             }
         }
         if !progressed {

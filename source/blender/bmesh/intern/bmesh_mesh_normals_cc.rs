@@ -122,12 +122,16 @@ pub struct BMEditSelection {
 
 /// One loop-normal space (`MLoopNorSpace`): a tangent frame around a
 /// reference normal, shared by the loops of one smooth fan (or a single
-/// loop). `loops` are the fan's loop indices.
+/// loop). `loops` are the fan's loop indices. `ref_alpha`/`ref_beta`
+/// are the upstream reference angles the clnor encoding scales by
+/// (zero marks an invalid space).
 #[derive(Clone, Debug)]
 pub struct MLoopNorSpace {
     pub ref_normal: Float3,
     pub tangent: Float3,
     pub bitangent: Float3,
+    pub ref_alpha: f32,
+    pub ref_beta: f32,
     pub loops: Vec<usize>,
     pub is_single: bool,
 }
@@ -662,60 +666,154 @@ pub fn bm_edges_sharp_from_angle_set(bm: &mut BMesh, split_angle: f32) {
 /* ------------------------------------------------------------------ */
 /* Loop-normal spaces and clnor encoding.                             */
 
-/// Define a loop-normal space (`BKE_lnor_space_define`): tangent frame
+/// Define a loop-normal space (`BKE_lnor_space_define` /
+/// `corner_fan_space_define` with no edge-vector list): tangent frame
 /// around `lnor`, with the tangent taken from `vec_org` (first edge
-/// direction of the fan) projected orthogonal to the reference normal.
+/// direction of the fan) projected orthogonal to the reference normal,
+/// plus the reference angles clnor encoding scales by. A reference
+/// direction (near-)aligned with `lnor` makes the space invalid
+/// (`ref_alpha == ref_beta == 0`).
 fn lnor_space_define(
     lnor: Float3,
     vec_org: Float3,
-    _vec_next: Float3,
+    vec_next: Float3,
     loops: Vec<usize>,
     is_single: bool,
 ) -> MLoopNorSpace {
+    const LNOR_SPACE_TRIGO_THRESHOLD: f32 = 1.0 - 1e-4;
     let ref_normal = normalize3(lnor);
-    let mut tangent = sub3(vec_org, scale3(ref_normal, dot3(vec_org, ref_normal)));
-    if normalize3(tangent) == [0.0; 3] {
-        // Pick any axis not aligned with the reference normal.
+    let dtp_ref = dot3(vec_org, ref_normal);
+    let dtp_other = dot3(vec_next, ref_normal);
+    if dtp_ref.abs() >= LNOR_SPACE_TRIGO_THRESHOLD
+        || dtp_other.abs() >= LNOR_SPACE_TRIGO_THRESHOLD
+    {
+        // Cannot build a space; tag invalid (tangent kept finite).
         let axis = if ref_normal[0].abs() < 0.5 {
             [1.0, 0.0, 0.0]
         } else {
             [0.0, 1.0, 0.0]
         };
-        tangent = sub3(axis, scale3(ref_normal, dot3(axis, ref_normal)));
+        let tangent =
+            normalize3(sub3(axis, scale3(ref_normal, dot3(axis, ref_normal))));
+        let bitangent = normalize3(cross3(ref_normal, tangent));
+        return MLoopNorSpace {
+            ref_normal,
+            tangent,
+            bitangent,
+            ref_alpha: 0.0,
+            ref_beta: 0.0,
+            loops,
+            is_single,
+        };
     }
-    let tangent = normalize3(tangent);
+    let ref_alpha = (safe_acos(dtp_ref) + safe_acos(dtp_other)) / 2.0;
+    let tangent = normalize3(sub3(vec_org, scale3(ref_normal, dtp_ref)));
     let bitangent = normalize3(cross3(ref_normal, tangent));
+    let vec_other_proj =
+        normalize3(sub3(vec_next, scale3(ref_normal, dtp_other)));
+    let dtp = dot3(tangent, vec_other_proj);
+    let ref_beta = if dtp < LNOR_SPACE_TRIGO_THRESHOLD {
+        let beta = safe_acos(dtp);
+        if dot3(bitangent, vec_other_proj) < 0.0 {
+            std::f32::consts::TAU - beta
+        } else {
+            beta
+        }
+    } else {
+        std::f32::consts::TAU
+    };
     MLoopNorSpace {
         ref_normal,
         tangent,
         bitangent,
+        ref_alpha,
+        ref_beta,
         loops,
         is_single,
     }
 }
 
+/// `unit_float_to_short`: rounding scale to `i16`.
+fn unit_float_to_short(val: f32) -> i16 {
+    (val * 32767.0 + 0.5).floor() as i16
+}
+
 /// Encode a normal into a space (`BKE_lnor_space_custom_normal_to_data`):
-/// two tangent ratios scaled to `i16`.
+/// alpha (angle from the reference normal) and beta (angle around it
+/// from the tangent), each scaled by the space's reference angle, with
+/// negative values wrapping past the reference. `[0, 0]` is the NOP
+/// encoding for "same as the reference normal". This represents
+/// normals orthogonal to the reference (alpha = pi/2) exactly, unlike
+/// a tangent-ratio encoding.
 fn lnor_space_custom_normal_to_data(space: &MLoopNorSpace, normal: Float3) -> [i16; 2] {
-    let n = normalize3(normal);
-    let denom = dot3(n, space.ref_normal);
-    if denom.abs() < 1e-6 {
+    const LNOR_SPACE_TRIGO_THRESHOLD: f32 = 1.0 - 1e-4;
+    let pi2 = std::f32::consts::TAU;
+    if normal == [0.0; 3]
+        || space.ref_alpha == 0.0
+        || space.ref_beta == 0.0
+        || (0..3).all(|k| (space.ref_normal[k] - normal[k]).abs() <= 1e-4)
+    {
         return [0, 0];
     }
-    let x = dot3(n, space.tangent) / denom;
-    let y = dot3(n, space.bitangent) / denom;
-    let encode = |v: f32| (v.clamp(-1.0, 1.0) * 32767.0).round() as i16;
-    [encode(x), encode(y)]
+    let cos_alpha = dot3(space.ref_normal, normal);
+    let alpha = safe_acos(cos_alpha);
+    let clnor_alpha = if alpha > space.ref_alpha {
+        unit_float_to_short(-(pi2 - alpha) / (pi2 - space.ref_alpha))
+    } else {
+        unit_float_to_short(alpha / space.ref_alpha)
+    };
+    // Project the custom normal on the (tangent, bitangent) plane.
+    let vec = normalize3(add3(scale3(space.ref_normal, -cos_alpha), normal));
+    let cos_beta = dot3(space.tangent, vec);
+    let clnor_beta = if cos_beta < LNOR_SPACE_TRIGO_THRESHOLD {
+        let mut beta = safe_acos(cos_beta);
+        if dot3(space.bitangent, vec) < 0.0 {
+            beta = pi2 - beta;
+        }
+        if beta > space.ref_beta {
+            unit_float_to_short(-(pi2 - beta) / (pi2 - space.ref_beta))
+        } else {
+            unit_float_to_short(beta / space.ref_beta)
+        }
+    } else {
+        0
+    };
+    [clnor_alpha, clnor_beta]
 }
 
 /// Decode a normal from a space (`BKE_lnor_space_custom_data_to_normal`).
+/// NOP data or an invalid space yields the reference normal.
 fn lnor_space_custom_data_to_normal(space: &MLoopNorSpace, clnor: [i16; 2]) -> Float3 {
-    let x = clnor[0] as f32 / 32767.0;
-    let y = clnor[1] as f32 / 32767.0;
-    normalize3(add3(
-        add3(space.ref_normal, scale3(space.tangent, x)),
-        scale3(space.bitangent, y),
-    ))
+    if clnor[0] == 0 || space.ref_alpha == 0.0 || space.ref_beta == 0.0 {
+        return space.ref_normal;
+    }
+    let pi2 = std::f32::consts::TAU;
+    let alphafac = clnor[0] as f32 / 32767.0;
+    let alpha = if alphafac > 0.0 {
+        space.ref_alpha
+    } else {
+        pi2 - space.ref_alpha
+    } * alphafac;
+    let betafac = clnor[1] as f32 / 32767.0;
+    let mut custom = scale3(space.ref_normal, alpha.cos());
+    if betafac == 0.0 {
+        custom = add3(custom, scale3(space.tangent, alpha.sin()));
+    } else {
+        let beta = if betafac > 0.0 {
+            space.ref_beta
+        } else {
+            pi2 - space.ref_beta
+        } * betafac;
+        custom = add3(
+            custom,
+            scale3(space.tangent, alpha.sin() * beta.cos()),
+        );
+        custom = add3(
+            custom,
+            scale3(space.bitangent, alpha.sin() * beta.sin()),
+        );
+    }
+    custom
 }
 
 /* ------------------------------------------------------------------ */
@@ -2157,9 +2255,11 @@ mod tests {
         let mut bm = folded();
         bm_mesh_normals_update(&mut bm);
         assert_eq!(bm.faces[0].no, [0.0, 0.0, 1.0]);
+        // Face 1 winds (1,0,0)->(1,0,1)->(1,1,0), so its normal is -X.
+        assert_eq!(bm.faces[1].no, [-1.0, 0.0, 0.0]);
         let no = bm.verts[1].no;
         assert!((dot3(no, no) - 1.0).abs() < 1e-5);
-        assert!(no[2] > 0.0 && no[0] > 0.0, "averaged across the fold: {no:?}");
+        assert!(no[2] > 0.0 && no[0] < 0.0, "averaged across the fold: {no:?}");
     }
 
     #[test]

@@ -246,6 +246,16 @@ impl BMesh {
             if let Some(vt) = self.vert_mut(v) { vt.e = repl; } } }
         self.elem_index_dirty |= BM_EDGE; self.elem_table_dirty |= BM_EDGE;
     }
+    /// Remove only the edge slot (`bm_kill_only_edge` upstream):
+    /// faces/loops are the caller's problem, but vert `e` disk
+    /// pointers must not be left pointing at the dead edge.
+    pub fn kill_only_edge(&mut self, e: EdgeId) {
+        if e.idx() < self.edges.len() { self.edges[e.idx()] = None; }
+        for v in self.vert_ids() { if self.vert(v).unwrap().e == Some(e) {
+            let repl = self.edges_of_vert(v).into_iter().next();
+            if let Some(vt) = self.vert_mut(v) { vt.e = repl; } } }
+        self.elem_index_dirty |= BM_EDGE; self.elem_table_dirty |= BM_EDGE;
+    }
     pub fn kill_vert(&mut self, v: VertId) {
         for e in self.edges_of_vert(v) { self.kill_edge(e); }
         if v.idx() < self.verts.len() { self.verts[v.idx()] = None; }
@@ -537,7 +547,7 @@ pub fn bm_edge_splice(bm: &mut BMesh, e_dst: EdgeId, e_src: EdgeId) -> bool {
     let (Some(a), Some(b)) = (bm.edge(e_dst).cloned(), bm.edge(e_src).cloned()) else { return false };
     if !((a.v1 == b.v1 && a.v2 == b.v2) || (a.v1 == b.v2 && a.v2 == b.v1)) { return false; }
     for l in bm.loops_of_edge(e_src) { if let Some(lp) = bm.loop_mut(l) { lp.e = e_dst; } }
-    bm.edges[e_src.idx()] = None;
+    bm.kill_only_edge(e_src);
     bm.rebuild_radial();
     true
 }
@@ -662,7 +672,7 @@ pub fn bmesh_kernel_join_edge_kill_vert(bm: &mut BMesh, e_kill: EdgeId, v_kill: 
         (f, bm.face_verts(f).into_iter().filter(|&v| v != v_kill).collect())
     }).collect();
     if let Some(ed) = bm.edge_mut(e_old) { ed.v1 = v_old; ed.v2 = v_target; }
-    if bm.edge(e_kill).is_some() { bm.edges[e_kill.idx()] = None; }
+    if bm.edge(e_kill).is_some() { bm.kill_only_edge(e_kill); }
     let mut seen: Vec<Vec<VertId>> = Vec::new();
     for (f, vs) in affected {
         if vs.len() < 3 {
@@ -698,7 +708,7 @@ pub fn bmesh_kernel_join_vert_kill_edge(bm: &mut BMesh, e_kill: EdgeId, v_kill: 
             if ed2.v2 == v_kill { ed2.v2 = v_keep; }
         }
     }
-    if bm.edge(e_kill).is_some() { bm.edges[e_kill.idx()] = None; }
+    if bm.edge(e_kill).is_some() { bm.kill_only_edge(e_kill); }
     for (f, vs) in affected {
         if vs.len() < 3 { if kill_degenerate_faces || do_del { bm.kill_face(f); } continue; }
         rebuild_face(bm, f, vs);
@@ -713,7 +723,7 @@ pub fn bmesh_kernel_join_face_kill_edge(bm: &mut BMesh, f1: FaceId, f2: FaceId, 
     let faces = bm.faces_of_edge(e);
     if faces.len() != 2 || !faces.contains(&f1) || !faces.contains(&f2) { return None; }
     let (nf, _) = bm_faces_join(bm, &[f1, f2], true);
-    if nf.is_some() && bm.loops_of_edge(e).is_empty() && bm.edge(e).is_some() { bm.edges[e.idx()] = None; }
+    if nf.is_some() && bm.loops_of_edge(e).is_empty() && bm.edge(e).is_some() { bm.kill_only_edge(e); }
     nf
 }
 

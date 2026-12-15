@@ -7,9 +7,8 @@
 // by connecting the new verts flanking it, forming the offset loop.
 // `use_cap_endpoint` controls capping at chain endpoints (verts with a
 // single tagged edge); without it endpoint caps are joined away.
-// Omissions: the >4-gon walk-back split path (`bm_face_split_walk_back`)
-// is approximated by the same flank-connect split, loop custom-data
-// interpolation on splits, and slot plumbing. Self-contained index mesh;
+// Omissions: loop custom-data interpolation on splits and slot
+// plumbing. Self-contained index mesh;
 // new verts start coincident with their source (upstream OFFSET = 0).
 // Original behaviour reimplemented idiomatically; no copied upstream code.
 
@@ -124,15 +123,36 @@ pub fn offset_edgeloops_exec(mesh: &mut Mesh,
         }
     }
     let is_new = |v: usize| v >= orig_vert_count;
+    // Tagged (input) edge vert pairs; tagged edges are never rewired
+    // by the splits above, so these are still the original pairs.
+    let tagged_pairs: HashSet<(usize, usize)> = tagged.iter()
+        .map(|&ei| {
+            let [a, b] = mesh.edges[ei];
+            (a.min(b), a.max(b))
+        })
+        .collect();
+    let is_tagged_pair = |a: usize, b: usize| {
+        tagged_pairs.contains(&(a.min(b), a.max(b)))
+    };
 
-    // Split touched faces at boundary verts flanked by new verts:
-    // ring [..., prev_new, v, next_new, ...] -> cap triangle +
-    // main face with v removed (new edge prev_new-next_new).
+    // Split touched faces, mirroring upstream's two cases at a
+    // boundary vert v in a tagged face:
+    //  1. both neighbours new: split prev-next, cutting off the cap
+    //     triangle [prev, v, next] (subject to `use_cap_endpoint`).
+    //  2. face len > 4, next new, prev old, and tagged-ness changes
+    //     across v (prev-v tagged, v-next not): walk back over the
+    //     run of old verts ending at v to the preceding new vert and
+    //     split that vert to `next`, cutting off the strip face
+    //     [new, old..., v, next] along the tagged edge(s). This is
+    //     the common case for a tagged loop through a grid: each
+    //     face beside the loop gains a parallel offset edge. (The
+    //     prev-prev-new sub-case upstream is the run-length-2 form
+    //     of the same walk-back.)
+    // In both cases the split edge is an `edges.out` offset edge and
+    // only the remaining piece is considered for further splits.
     let mut edges_out = Vec::new();
     let touched: Vec<usize> = faces_touched.into_iter().collect();
     for fi in touched {
-        // A face may need several splits (two boundary verts); loop
-        // until no flanked boundary vert remains in any piece.
         let mut pieces = vec![fi];
         let mut guard = 0;
         while let Some(piece) = pieces.pop() {
@@ -141,32 +161,63 @@ pub fn offset_edgeloops_exec(mesh: &mut Mesh,
             let ring = mesh.faces[piece].verts.clone();
             let n = ring.len();
             if n < 4 { continue; }
-            let mut split_at: Option<usize> = None;
+            // (segment start idx, segment end idx, keep segment face)
+            let mut split: Option<(usize, usize, bool)> = None;
             for i in 0..n {
                 let v = ring[i];
                 if !boundary_set.contains(&v) || is_new(v) { continue; }
                 let prev = ring[(i + n - 1) % n];
                 let next = ring[(i + 1) % n];
                 if is_new(prev) && is_new(next) {
-                    split_at = Some(i);
+                    let cap = !endpoints.contains(&v)
+                        || params.use_cap_endpoint;
+                    split = Some(((i + n - 1) % n, (i + 1) % n, cap));
                     break;
                 }
+                if n > 4 && is_new(next) && !is_new(prev)
+                    && is_tagged_pair(prev, v) && !is_tagged_pair(v, next)
+                {
+                    // Walk back over old verts to the preceding new
+                    // vert (upstream `bm_face_split_walk_back`).
+                    let mut j = i;
+                    while !is_new(ring[j]) {
+                        j = (j + n - 1) % n;
+                        if j == i { break; }
+                    }
+                    if is_new(ring[j]) && j != (i + 1) % n {
+                        split = Some((j, (i + 1) % n, true));
+                        break;
+                    }
+                }
             }
-            let Some(i) = split_at else { continue };
-            let v = ring[i];
-            let prev = ring[(i + n - 1) % n];
-            let next = ring[(i + 1) % n];
-            let cap = !endpoints.contains(&v) || params.use_cap_endpoint;
-            // Main face: ring without v.
-            let main: Vec<usize> = ring.iter().enumerate()
-                .filter(|&(j, _)| j != i).map(|(_, &x)| x).collect();
-            mesh.faces[piece].verts = main;
-            if cap && n > 3 {
-                let cap_face = mesh.faces.len();
-                mesh.faces.push(Face { verts: vec![prev, v, next], alive: true });
-                let _ = cap_face;
+            let Some((a_idx, b_idx, keep_segment)) = split else { continue };
+            // Segment a..=b and rest b..=a, both wrapping.
+            let segment: Vec<usize> = {
+                let mut out = Vec::new();
+                let mut j = a_idx;
+                loop {
+                    out.push(ring[j]);
+                    if j == b_idx { break; }
+                    j = (j + 1) % n;
+                }
+                out
+            };
+            let rest: Vec<usize> = {
+                let mut out = Vec::new();
+                let mut j = b_idx;
+                loop {
+                    out.push(ring[j]);
+                    if j == a_idx { break; }
+                    j = (j + 1) % n;
+                }
+                out
+            };
+            if segment.len() < 3 || rest.len() < 3 { continue; }
+            mesh.faces[piece].verts = rest;
+            if keep_segment {
+                mesh.faces.push(Face { verts: segment, alive: true });
             }
-            let e = mesh.add_edge(prev, next);
+            let e = mesh.add_edge(ring[a_idx], ring[b_idx]);
             if !edges_out.contains(&e) { edges_out.push(e); }
             pieces.push(piece);
         }

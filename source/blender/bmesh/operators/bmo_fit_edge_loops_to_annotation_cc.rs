@@ -449,8 +449,15 @@ mod tests {
             // Drawn right-to-left; chain must reverse to match.
             strokes: vec![vec![[3.0, 2.0, 0.0], [0.0, 2.0, 0.0]]],
         });
-        assert!(mesh.verts[0][0] > 2.9);
-        assert!(mesh.verts[3][0] < 0.1);
+        // Upstream picks the chain direction with the lower alignment
+        // distance precisely so verts are NOT twisted onto the stroke
+        // (bmo_fit_edge_loops_to_annotation.cc, calculate_alignment_distance
+        // and the reversed-chain choice in the exec): the leftmost vert
+        // stays left, the rightmost stays right. The previous assertions
+        // demanded the twisted result.
+        assert!(mesh.verts[0][0] < 0.1);
+        assert!(mesh.verts[3][0] > 2.9);
+        assert!(mesh.verts.iter().all(|v| (v[1] - 2.0).abs() < 1e-6));
     }
     #[test]
     fn no_stroke_falls_back_to_straight_line_with_lock() {

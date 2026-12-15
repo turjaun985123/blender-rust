@@ -99,12 +99,15 @@ fn edge_to_quad_verts(mesh: &Mesh, f1: usize, f2: usize, a: usize, b: usize)
     };
     let (o1, o2) = (opp(f1)?, opp(f2)?);
     // Orient: in f1, edge runs either a->b or b->a; quad follows f1.
+    // The shared edge (a,b) is the diagonal being removed, so it must
+    // NOT appear in the quad ring: the outer cycle alternates shared
+    // verts with opposite verts, a-o1-b-o2 (f1: a->b->o1, f2: b->a->o2).
     let ring = &mesh.faces[f1].verts;
     let a_to_b = (0..ring.len()).any(|i| ring[i] == a && ring[(i + 1) % ring.len()] == b);
     if a_to_b {
-        Some([a, b, o2, o1])
+        Some([a, o1, b, o2])
     } else {
-        Some([b, a, o2, o1])
+        Some([b, o1, a, o2])
     }
 }
 

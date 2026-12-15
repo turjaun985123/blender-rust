@@ -242,11 +242,14 @@ mod tests {
     #[test]
     fn group_single_boundary_only() {
         let bm = grid();
-        // Mask whole left quad: only it is a boundary face; right quad
-        // has masked verts 1,4 too, so it is also boundary.
+        // Mask whole left quad: it has no unmasked vert, so it is not
+        // a boundary face; the right quad has masked verts 1,4 and
+        // unmasked 2,5, so only it is boundary (upstream requires
+        // both sides present in the face).
         let mask = [true, true, false, true, true, false, true];
         let info = bm_mesh_partial_create_from_verts_group_single(&bm, BOTH, &mask, 6);
-        assert_eq!(info.faces, vec![0, 1]);
+        assert_eq!(info.faces, vec![1]);
+        assert_eq!(info.verts, vec![1, 2, 5, 4, 6]);
         assert!(info.verts.contains(&6), "loose masked vert included");
         // Mask everything: no boundary faces.
         let all = [true; 7];

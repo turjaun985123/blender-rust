@@ -88,11 +88,12 @@ impl Mesh {
 fn corner_offset(co: Vec3, prev: Vec3, next: Vec3, normal: Vec3) -> (Vec3, f32) {
     let e_prev = normalize(sub(co, prev)); // direction into corner
     let e_next = normalize(sub(next, co)); // direction out of corner
-    // Inward edge normals (rotate edge dir by -90° around face normal
-    // for CCW winding: inward is cross(dir, normal)... check sign by
-    // testing against polygon interior via bisector below).
-    let n_prev = cross(e_prev, normal);
-    let n_next = cross(e_next, normal);
+    // Inward edge normals: for CCW winding around `normal`, the polygon
+    // interior lies to the left of each directed edge, i.e. rotating the
+    // edge direction by +90° around the normal: cross(normal, dir).
+    // (cross(dir, normal) points outward and would outset every inset.)
+    let n_prev = cross(normal, e_prev);
+    let n_next = cross(normal, e_next);
     let bisector = add(n_prev, n_next);
     let bl = length(bisector);
     if bl < 1e-8 {
