@@ -106,4 +106,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/dbus_dynload (Wave 23) | 2 | 4 | 0 | 1,367 | intern/dbus_dynload |
 
-Cumulative: 3842 written + 4586 written-partial + 3352 stub = 11,782.
+| intern/draco_bridge (Wave 23) | 5 | 2 | 0 | 1,904 | intern/draco_bridge |
+
+Cumulative: 3847 written + 4588 written-partial + 3345 stub = 11,782.
