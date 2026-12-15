@@ -54,3 +54,4 @@ Wired 2026-12-15 after blenlib green. Pre-wiring: 1,136 `//!` lines and 83 mid-f
 | 2026-12-15 | 6db740f4 | 49577510643 | cargo check | 818 | 60 | 68 | failure — derive removal cascaded into parent structs; manual Clone/PartialEq for c_void structs instead |
 | 2026-12-15 | 86464260 | 49578105712 | cargo check | 393 | 60 | 47 | failure — semantic layer: matches! patterns, const flag OR, C++ float suffix/value-init leaks, enum aliases, Clone field drops |
 | 2026-12-15 | a37f73fa | 49579731578 | cargo check | 7 | 45 | 4 | failure — last layer: conflicting PartialEq, const OR, ptr eq, vec arity; test-compile 18/6 incl. UI_SCALE_FAC macros |
+| 2026-12-15 | e3ff975a | 49580297656 | cargo check | 4 | 45 | 2 | failure — match/&& precedence in generated eq; SolidLight col/spec arity |

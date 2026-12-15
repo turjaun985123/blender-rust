@@ -999,8 +999,8 @@ impl SolidLight {
     pub const DEFAULT_CONST: Self = Self {
         flag: 0,
         smooth: 0.0,
-        col: [0.8f32, 0.8f32, 0.8f32],
-        spec: [0.8f32, 0.8f32, 0.8f32],
+        col: [0.8f32, 0.8f32, 0.8f32, 0.0f32],
+        spec: [0.8f32, 0.8f32, 0.8f32, 0.0f32],
         vec: [0.0f32, 0.0f32, 1.0f32, 0.0f32],
     };
 }

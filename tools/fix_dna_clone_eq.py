@@ -97,8 +97,8 @@ def fix_file(path):
             for fname, ftype in fields:
                 if "c_void" in ftype and "Box" in ftype:
                     cmps.append(
-                        f"match (&self.{fname}, &other.{fname}) "
-                        f"{{ (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }}"
+                        f"(match (&self.{fname}, &other.{fname}) "
+                        f"{{ (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }})"
                     )
                 else:
                     cmps.append(f"self.{fname} == other.{fname}")
