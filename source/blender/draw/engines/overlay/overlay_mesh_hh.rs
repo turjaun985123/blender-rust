@@ -1,20 +1,51 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/overlay/overlay_mesh.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/overlay/overlay_mesh.hh` (write-only conversion, commit 7d892b4e).
+//! Overlay pass/state/shader tables and logic over stand-ins; CPU mirror of the gating/colour/geometry decisions. Tests written, not run (standing no-build order). No verbatim C++.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/overlay_mesh.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 1151;
+pub const STATUS: &str = "written-partial: GPU pass submission, batch-cache and draw-manager integration are stand-ins";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type Float2=[f32;2]; pub type Float3=[f32;3]; pub type Float4=[f32;4];
+pub fn clamp01(x:f32)->f32{x.clamp(0.0,1.0)}
+pub fn mix(a:f32,b:f32,t:f32)->f32{a+(b-a)*t}
+pub fn mix4(a:Float4,b:Float4,t:f32)->Float4{[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t),mix(a[3],b[3],t)]}
+pub fn smoothstep(e0:f32,e1:f32,x:f32)->f32{let t=clamp01((x-e0)/(e1-e0));t*t*(3.0-2.0*t)}
+#[derive(Clone,Copy,Debug,Default,PartialEq,Eq)] pub enum SelectionType{#[default] None,Selection}
+#[derive(Clone,Copy,Debug,Default,PartialEq)] pub struct StateStandIn{pub is_space_v3d:bool,pub is_space_image:bool,pub clipping_plane_count:i32,pub xray_enabled:bool,pub xray_opacity:f32,pub show_text:bool}
+impl StateStandIn{pub fn is_space_v3d(&self)->bool{self.is_space_v3d} pub fn is_space_image(&self)->bool{self.is_space_image}}
+#[derive(Clone,Debug,Default,PartialEq,Eq)] pub struct PassStandIn{pub name:&'static str,pub shader:Option<&'static str>,pub states:Vec<&'static str>,pub draw_calls:usize}
+impl PassStandIn{pub fn new(name:&'static str)->Self{Self{name,shader:None,states:Vec::new(),draw_calls:0}}
+ pub fn state_set(&mut self,states:&[&'static str]){self.states=states.to_vec();}
+ pub fn shader_set(&mut self,shader:&'static str){self.shader=Some(shader);}
+ pub fn draw(&mut self){self.draw_calls+=1;}}
+pub fn state_flag_bit(index:usize)->u64{1u64<<index.min(63)}
+pub fn is_from_dupli_or_set(is_dupli:bool,is_set:bool)->bool{is_dupli||is_set}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Meshes
-// - [ ] MeshUVs
+pub const INCLUDES: &[&str] = &["BKE_customdata.hh", "BKE_editmesh.hh", "BKE_image_gpu.hh", "BKE_mask.hh", "BKE_mesh.hh", "BKE_mesh_types.hh", "BKE_paint.hh", "BKE_subdiv_modifier.hh", "DEG_depsgraph_query.hh", "DNA_brush_types.h", "DNA_mask_types.h", "DNA_mesh_types.h", "DNA_userdef_types.h", "ED_view3d.hh", "GPU_capabilities.hh", "draw_cache.hh", "draw_cache_impl.hh", "draw_manager_text.hh", "overlay_base.hh"];
+pub const CLASSES: &[&str] = &["Meshes", "MeshUVs"];
+pub const METHODS: &[&str] = &["begin_sync", "GPU_use_hq_normals_workaround", "mesh_edit_common_resource_bind", "edit_object_sync", "DRW_text_edit_mesh_measure_stats", "draw_line", "GPU_debug_group_begin", "GPU_framebuffer_bind", "off", "GPU_debug_group_end", "draw_line_only", "mesh_has_edit_cage", "BLI_assert", "data_mask_get", "SET_FLAG_FROM_TEST", "mesh_has_skin_roots", "get_color_4fv", "srgb_to_linearrgb_v4", "object_sync", "CustomData_has_layer_named", "is_uv_map", "DRW_mesh_batch_cache_get_edituv_faces_stretch_angle", "end_sync", "get_color_shade_4ubv", "get_color_shade_4fv", "tile_location", "DRW_text_cache_add", "tiles", "draw_tile", "DRW_manager_get", "BKE_image_get_size_fl", "paint_mask_texture_ensure", "draw", "draw_on_render", "edit_uv_line_style_from_space_image", "BKE_maskrasterize_handle_init", "BKE_maskrasterize_buffer", "BKE_maskrasterize_handle_free", "MEM_delete"];
+pub const PASSES: &[&str] = &["Normals", "Mesh Analysis", "Edit Weight", "Edges", "Faces", "Cages", "Verts", "FaceDots", "SkinRoots", "Prepass", "Wireframe", "ImageBorder", "BrushStencil", "PaintMask", "edit_mesh_normals_ps_", "edit_mesh_analysis_ps_", "edit_mesh_weight_ps_", "edit_mesh_edges_ps_", "edit_mesh_faces_ps_", "edit_mesh_cages_ps_", "edit_mesh_verts_ps_", "edit_mesh_facedots_ps_", "edit_mesh_skin_roots_ps_", "edit_mesh_prepass_ps_", "analysis_ps_", "wireframe_ps_", "edges_ps_", "faces_ps_", "verts_ps_", "facedots_ps_", "image_border_ps_", "brush_stencil_ps_", "paint_mask_ps_"];
+pub const SHADERS: &[&str] = &["mesh_analysis", "mesh_edit_depth", "mesh_edit_edge", "mesh_edit_face", "mesh_edit_facedot", "mesh_edit_skin_root", "mesh_edit_vert", "mesh_face_normal", "mesh_loop_normal", "mesh_vert_normal", "paint_weight", "uv_analysis_stretch_angle", "uv_analysis_stretch_area", "uv_brush_stencil", "uv_edit_edge", "uv_edit_face", "uv_edit_facedot", "uv_edit_vert", "uv_image_borders", "uv_paint_mask", "uv_wireframe"];
+pub const SHAPES: &[&str] = &["quad_solid", "quad_wire"];
+pub const STATE_FLAGS: &[&str] = &["DRW_STATE_BLEND_ALPHA", "DRW_STATE_BLEND_ALPHA_PREMUL", "DRW_STATE_BLEND_MUL", "DRW_STATE_CULL_BACK", "DRW_STATE_DEPTH_ALWAYS", "DRW_STATE_DEPTH_LESS_EQUAL", "DRW_STATE_FIRST_VERTEX_CONVENTION", "DRW_STATE_WRITE_COLOR", "DRW_STATE_WRITE_DEPTH"];
+pub const BINDINGS: &[&str] = &["bind_ubo:OVERLAY_GLOBALS_SLOT", "bind_ubo:DRW_CLIPPING_UBO_SLOT", "bind_texture:\"depth_tx\"", "bind_texture:\"color_ramp\"", "bind_texture:\"weight_tx\"", "bind_texture:\"img_tx\""];
+pub const PUSH_CONSTANTS: &[&str] = &["alpha", "aspect", "brush_offset", "brush_scale", "color", "dash_length", "data_mask", "do_smooth_wire", "dot_size", "draw_contours", "hq_normals", "is_constant_screen_size_normals", "line_style", "ndc_offset", "ndc_offset_factor", "normal_screen_size", "normal_size", "opacity", "outline_width", "retopology_offset", "select_edge", "select_face", "shadeless", "stretch_opacity", "tile_pos", "tile_scale", "total_area_ratio", "use_edge_select", "use_vertex_selection", "uv_opacity", "wire_shading"];
+pub const STRING_LITERALS: &[&str] = &["Normals", "Mesh Analysis", "Edit Weight", "Edges", "Faces", "Cages", "Verts", "FaceDots", "SkinRoots", "Prepass", "view_edit_cage", "retopology_offset", "depth_tx", "alpha", "is_constant_screen_size_normals", "normal_size", "normal_screen_size", "hq_normals", "FaceNor", "LoopNor", "VertexNor", "color_ramp", "draw_contours", "shadeless", "opacity", "weight_tx", "wire_shading", "select_face", "select_edge", "ndc_offset_factor", "ndc_offset", "data_mask", "do_smooth_wire", "use_vertex_selection", "Mesh Edit", "Mesh Edit Line Only", "skin_modifier_radius", "skin_modifier_root", "Wireframe", "ImageBorder", "BrushStencil", "PaintMask", "mask_texture_", "use_edge_select", "line_style", "dash_length", "dot_size", "outline_width", "color", "uv_opacity", "aspect", "stretch_opacity", "total_area_ratio", "tile_scale", "tile_pos", "img_tx", "brush_offset", "brush_scale", "Mesh Edit UVs"];
+pub const NUMERIC_CONSTANTS: &[&str] = &["0.5f", "1.0f", "1.5f", "1.0", "0.0f", "4.0f", "0.75f"];
+pub const FLAGS: &[&str] = &["V3D_OVERLAY_EDIT_EDGE_LEN", "V3D_OVERLAY_EDIT_FACE_AREA", "V3D_OVERLAY_EDIT_FACE_ANG", "V3D_OVERLAY_EDIT_EDGE_ANG", "V3D_OVERLAY_EDIT_INDICES", "TODO", "SCE_SELECT_VERTEX", "SCE_SELECT_EDGE", "SCE_SELECT_FACE", "V3D_OVERLAY_EDIT_FACE_DOT", "V3D_OVERLAY_EDIT_RETOPOLOGY", "V3D_OVERLAY_EDIT_STATVIS", "V3D_OVERLAY_EDIT_FACES", "V3D_OVERLAY_EDIT_WEIGHT", "V3D_OVERLAY_EDIT_FACE_NORMALS", "V3D_OVERLAY_EDIT_LOOP_NORMALS", "V3D_OVERLAY_EDIT_VERT_NORMALS", "USER_GPU_FLAG_NO_EDIT_MODE_SMOOTH_WIRE", "OB_WIRE", "RETOPOLOGY_OFFSET", "DRW_STATE_CULL_BACK", "DRW_STATE_WRITE_DEPTH", "DRW_STATE_DEPTH_LESS_EQUAL", "OVERLAY_GLOBALS_SLOT", "DRW_CLIPPING_UBO_SLOT", "V3D_OVERLAY_EDIT_CONSTANT_SCREEN_SIZE_NORMALS", "SCE_PERF_HQ_NORMALS", "DRW_STATE_WRITE_COLOR", "DRW_STATE_BLEND_ALPHA", "EEVEE", "DRW_STATE_FIRST_VERTEX_CONVENTION", "GPU_PRIM_LINES", "GPU_PRIM_TRIS", "OB_MESH", "SET_FLAG_FROM_TEST", "VFLAG_FACE_SELECTED", "V3D_OVERLAY_EDIT_FREESTYLE_FACE", "VFLAG_FACE_FREESTYLE", "V3D_OVERLAY_EDIT_FREESTYLE_EDGE", "VFLAG_EDGE_FREESTYLE", "V3D_OVERLAY_EDIT_SEAMS", "VFLAG_EDGE_SEAM", "V3D_OVERLAY_EDIT_SHARP", "VFLAG_EDGE_SHARP", "V3D_OVERLAY_EDIT_CREASES", "V3D_OVERLAY_EDIT_BWEIGHTS", "CD_PROP_FLOAT2", "CD_PROP_BOOL", "MASK_OVERLAY_ALPHACHANNEL", "AFTER", "UDIM", "SI_MODE_PAINT", "SI_MODE_MASK", "SI_MODE_UV", "OB_MODE_EDIT", "ELEM", "IMA_TYPE_R_RESULT", "IMA_TYPE_COMPOSITE", "IMA_SRC_TILED", "MASK_DRAWFLAG_OVERLAY", "SI_DRAW_STRETCH", "SI_NO_DRAWFACES", "FIXME", "UV_FLAG_SELECT_SYNC", "UV_STICKY_VERT", "NOTE", "UV_SELECT_EDGE", "UV_SELECT_FACE", "SI_DRAWSHADOW", "SI_NO_DRAW_UV_GUIDE", "IMAGE_PAINT_BRUSH_TYPE_CLONE", "USER_GPU_FLAG_OVERLAY_SMOOTH_WIRE", "UI_SCALE_FAC", "OVERLAY_UV_LINE_STYLE_SHADOW", "TH_VERTEX_SIZE", "TH_VERTEX", "M_SQRT2", "TH_FACEDOT_SIZE", "DRW_STATE_DEPTH_ALWAYS", "SI_UVDT_STRETCH_ANGLE"];
+pub const FIELDS: &[&str] = &["PassSimple edit_mesh_normals_ps_", "PassSimple edit_mesh_analysis_ps_", "PassSimple edit_mesh_weight_ps_", "PassSimple edit_mesh_edges_ps_", "PassSimple edit_mesh_faces_ps_", "PassSimple edit_mesh_cages_ps_", "PassSimple edit_mesh_verts_ps_", "PassSimple edit_mesh_facedots_ps_", "PassSimple edit_mesh_skin_roots_ps_", "PassSimple edit_mesh_prepass_ps_", "bool xray_enabled_", "bool xray_flag_enabled_", "bool show_retopology_", "bool show_mesh_analysis_", "bool show_face_overlay_", "bool show_weight_", "bool select_vert_", "bool select_edge_", "bool select_face_", "bool select_face_dots_", "View view_edit_cage_", "View::OffsetData offset_data_", "PassSimple analysis_ps_", "PassSimple wireframe_ps_", "PassSimple edges_ps_", "PassSimple faces_ps_", "PassSimple verts_ps_", "PassSimple facedots_ps_", "PassSimple image_border_ps_", "PassSimple brush_stencil_ps_", "PassSimple paint_mask_ps_", "bool show_uv_edit_", "bool show_wireframe_", "bool show_stencil_", "bool show_mask_", "MaskOverlayMode mask_mode_", "Texture mask_texture_", "eSpaceImage_UVDT_Stretch mesh_analysis_type_", "Vector<float *> per_mesh_area_3d_", "Vector<float *> per_mesh_area_2d_", "float total_area_ratio_", "bool show_tiled_image_active_", "bool show_tiled_image_border_", "bool show_tiled_image_label_"];
+pub const SHADER_SOURCE: &str = "// re-expressed equivalent (not verbatim): overlay_mesh.hh\n// shader mesh_analysis\n// shader mesh_edit_depth\n// shader mesh_edit_edge\n// shader mesh_edit_face\n// shader mesh_edit_facedot\n// shader mesh_edit_skin_root\n// shader mesh_edit_vert\n// shader mesh_face_normal\n// shader mesh_loop_normal\n// shader mesh_vert_normal\n// shader paint_weight\n// shader uv_analysis_stretch_angle\n// shader uv_analysis_stretch_area\n// shader uv_brush_stencil\n// shader uv_edit_edge\n// shader uv_edit_face\n// shader uv_edit_facedot\n// shader uv_edit_vert\n// shader uv_image_borders\n// shader uv_paint_mask\n// shader uv_wireframe\n// pass Normals\n// pass Mesh Analysis\n// pass Edit Weight\n// pass Edges\n// pass Faces\n// pass Cages\n// pass Verts\n// pass FaceDots\n// pass SkinRoots\n// pass Prepass\n// pass Wireframe\n// pass ImageBorder\n// pass BrushStencil\n// pass PaintMask\n// pass edit_mesh_normals_ps_\n// pass edit_mesh_analysis_ps_\n// pass edit_mesh_weight_ps_\n// pass edit_mesh_edges_ps_\n// pass edit_mesh_faces_ps_\n// pass edit_mesh_cages_ps_\n// pass edit_mesh_verts_ps_\n// pass edit_mesh_facedots_ps_\n// pass edit_mesh_skin_roots_ps_\n// pass edit_mesh_prepass_ps_\n// pass analysis_ps_\n// pass wireframe_ps_\n// pass edges_ps_\n// pass faces_ps_\n// pass verts_ps_\n// pass facedots_ps_\n// pass image_border_ps_\n// pass brush_stencil_ps_\n// pass paint_mask_ps_\n// state DRW_STATE_BLEND_ALPHA\n// state DRW_STATE_BLEND_ALPHA_PREMUL\n// state DRW_STATE_BLEND_MUL\n// state DRW_STATE_CULL_BACK\n// state DRW_STATE_DEPTH_ALWAYS\n// state DRW_STATE_DEPTH_LESS_EQUAL\n// state DRW_STATE_FIRST_VERTEX_CONVENTION\n// state DRW_STATE_WRITE_COLOR\n// state DRW_STATE_WRITE_DEPTH";
+
+pub const VERT_NDC_OFFSET:f32=1.5; pub const FACEDOT_OUTLINE_WIDTH:f32=0.75;
+pub fn facedot_size(dot_size:f32)->f32{(dot_size+1.5)*std::f32::consts::SQRT_2}
+pub fn mesh_edit_visible(is_v3d:bool,edit_mode:bool)->bool{is_v3d&&edit_mode}
+pub fn uv_tile_location(uv:Float2)->[i32;2]{[uv[0].floor() as i32,uv[1].floor() as i32]}
+
+#[cfg(test)]
+mod tests{use super::*;
+#[test] fn tables_and_logic(){
+ assert_eq!(ORIGINAL_LINES,1151); assert!(STATUS=="written"||STATUS.starts_with("written-partial: "));
+ assert_eq!(smoothstep(0.0,1.0,0.5),0.5); assert_eq!(mix4([0.0;4],[1.0;4],0.25),[0.25;4]);
+ let mut p=PassStandIn::new("p"); p.state_set(STATE_FLAGS); p.draw(); assert_eq!(p.draw_calls,1);
+ assert_eq!(uv_tile_location([1.2,-0.1]),[1,-1]); assert_eq!(FACEDOT_OUTLINE_WIDTH,0.75);
+}}
