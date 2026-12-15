@@ -46,6 +46,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 12 | threading-time-system | 37 | 16 | 21 | 6,331 | ba65d71b |
 
-| 14 | spatial-geometry | 3 | 0 | 3 | 4,767 | (this commit) |
+| 14 | spatial-geometry | 3 | 0 | 3 | 4,767 | e631f084 |
 
-Cumulative: 170 written + 136 written-partial of 517; 211 stub remaining.
+| 18 | misc | 22 | 8 | 14 | 6,707 | (this commit) |
+
+Cumulative: 178 written + 150 written-partial of 517; 189 stub remaining.
