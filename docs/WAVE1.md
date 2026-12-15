@@ -62,6 +62,7 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 21 | tests | 4 | 4 | 0 | 11,924 | e5ad1f14 |
 
-| 22 | tests | 10 | 6 | 4 | 10,564 | (this commit) |
+| 22 | tests | 10 | 6 | 4 | 10,564 | f5e5a674 |
 
 Cumulative: 303 written + 214 written-partial of 517; 0 stub remaining.
+Wave 1 writing complete 2026-12-15: all 517 blenlib files written (303 written + 214 written-partial, 0 stub), 139,045 Rust lines in `source/blender/blenlib/**/*.rs` (including 11,401 lines of SMAA texture data). Written, unverified — no build, no CI, per standing order. Partials carry named omissions in-file (exact-arithmetic fallbacks, allocator/layout internals, TBB/parallel semantics, platform FFI, zstd/gzip codecs, GMP-bounded rationals, noise hash-table identity).
