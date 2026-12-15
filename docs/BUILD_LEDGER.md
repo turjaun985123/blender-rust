@@ -28,4 +28,5 @@ duplicate types do not collide during measurement and fixing.
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | 19febe80 | 49560328522 | cargo check | **1024 (baseline)** | 0 | 237 | failure — 1021× E0753 (`//!` inner doc comments mid-file), 3 other |
 | 2026-12-15 | d3dc18c5 | 49560528799 | cargo check | **3** | 0 | 3 | failure — mechanical `//!`->`//` in 517 files cleared 1021; 3 syntax errors remain (all in tests/) |
-| 2026-12-15 | (fix 2) | (pending) | cargo check | ? | | | fix 3 syntax errors: uncommented note line, extra `}`, `'0'as` spacing |
+| 2026-12-15 | 1f42ebe2 | 49560735364 | cargo check | **4** | 0 | 4 | failure — parse errors were masking more: 3 uncommented prose lines + unclosed delimiter |
+| 2026-12-15 | (fix 3) | (pending) | cargo check | ? | | | comment 3 prose lines (header scan: no more), un-comment 10 closing braces in map performance test |

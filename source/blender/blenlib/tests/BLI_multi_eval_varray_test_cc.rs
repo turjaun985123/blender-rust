@@ -3,7 +3,7 @@
 // gtest cases ported to Rust #[test] with same inputs/assertions.
 // Subject is a self-contained minimal local implementation (marked
 // `local subject`) where the real subject is not yet wired across files.
-Execution presets only select a materialization strategy upstream; represented by an enum with identical observable results. GVArray/GMutableSpan inputs use a local type-erased wrapper.
+// Execution presets only select a materialization strategy upstream; represented by an enum with identical observable results. GVArray/GMutableSpan inputs use a local type-erased wrapper.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_multi_eval_varray_test.cc";
 pub const ORIGINAL_LINES: u32 = 686;
 pub const STATUS: &str = "written";

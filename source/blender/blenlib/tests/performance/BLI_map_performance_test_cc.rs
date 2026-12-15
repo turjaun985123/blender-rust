@@ -351,61 +351,61 @@ mod tests {
     fn ghash_int_ghash_12000() { int_ghash_tests::<DEFAULT>("IntGHash - GHash - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_ghash_100000000() { int_ghash_tests::<DEFAULT>("IntGHash - GHash - 100000000", 100_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_ghash_100000000() { int_ghash_tests::<DEFAULT>("IntGHash - GHash - 100000000", 100_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_murmur2a_12000() { int_ghash_tests::<MURMUR>("IntGHash - Murmur - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_murmur2a_100000000() { int_ghash_tests::<MURMUR>("IntGHash - Murmur - 100000000", 100_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_murmur2a_100000000() { int_ghash_tests::<MURMUR>("IntGHash - Murmur - 100000000", 100_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_map_12000() { int_map_tests::<DEFAULT>("IntMap - DefaultHash - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_map_100000000() { int_map_tests::<DEFAULT>("IntMap - DefaultHash - 100000000", 100_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_map_100000000() { int_map_tests::<DEFAULT>("IntMap - DefaultHash - 100000000", 100_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_rand_ghash_12000() { randint_ghash_tests::<DEFAULT>("RandIntGHash - GHash - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_rand_ghash_50000000() { randint_ghash_tests::<DEFAULT>("RandIntGHash - GHash - 50000000", 50_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_rand_ghash_50000000() { randint_ghash_tests::<DEFAULT>("RandIntGHash - GHash - 50000000", 50_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_rand_murmur2a_12000() { randint_ghash_tests::<MURMUR>("RandIntGHash - Murmur - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_rand_murmur2a_50000000() { randint_ghash_tests::<MURMUR>("RandIntGHash - Murmur - 50000000", 50_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_rand_murmur2a_50000000() { randint_ghash_tests::<MURMUR>("RandIntGHash - Murmur - 50000000", 50_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_rand_map_12000() { randint_map_tests::<DEFAULT>("RandIntMap - DefaultHash - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_rand_map_50000000() { randint_map_tests::<DEFAULT>("RandIntMap - DefaultHash - 50000000", 50_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_rand_map_50000000() { randint_map_tests::<DEFAULT>("RandIntMap - DefaultHash - 50000000", 50_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int_rand_no_hash_12000() { randint_ghash_tests::<NOHASH>("RandIntGHash - No Hash - 12000", 12000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int_rand_no_hash_50000000() { randint_ghash_tests::<NOHASH>("RandIntGHash - No Hash - 50000000", 50_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int_rand_no_hash_50000000() { randint_ghash_tests::<NOHASH>("RandIntGHash - No Hash - 50000000", 50_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int4_ghash_2000() { int4_ghash_tests::<DEFAULT>("Int4GHash - GHash - 2000", 2000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int4_ghash_20000000() { int4_ghash_tests::<DEFAULT>("Int4GHash - GHash - 20000000", 20_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int4_ghash_20000000() { int4_ghash_tests::<DEFAULT>("Int4GHash - GHash - 20000000", 20_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int4_murmur2a_2000() { int4_ghash_tests::<MURMUR>("Int4GHash - Murmur - 2000", 2000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int4_murmur2a_20000000() { int4_ghash_tests::<MURMUR>("Int4GHash - Murmur - 20000000", 20_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int4_murmur2a_20000000() { int4_ghash_tests::<MURMUR>("Int4GHash - Murmur - 20000000", 20_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_int4_map_2000() { int4_map_tests::<DEFAULT>("Int4Map - DefaultHash - 2000", 2000); }
     #[test]
     #[ignore = "benchmark"]
-    fn ghash_int4_map_20000000() { int4_map_tests::<DEFAULT>("Int4Map - DefaultHash - 20000000", 20_000_000); // USE_BIG_TESTS upstream }
+    fn ghash_int4_map_20000000() { int4_map_tests::<DEFAULT>("Int4Map - DefaultHash - 20000000", 20_000_000 ); } // USE_BIG_TESTS upstream
     #[test]
     #[ignore = "benchmark"]
     fn ghash_multi_rand_int_ghash_2000() { multi_small_ghash_tests::<DEFAULT>("MultiSmall RandIntGHash - GHash - 2000", 2000); }
