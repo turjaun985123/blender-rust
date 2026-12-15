@@ -1,19 +1,23 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_subdiv_topology.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_topology.hh`.
+//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//! Topology queries on a Subdiv. Omissions: OpenSubdiv refiner; the
+//! face-varying layer count is modelled on stored topology info.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_topology.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Subdiv
+#[derive(Clone, Debug, Default)]
+pub struct SubdivTopology { pub fvar_layers: i32, pub faces_num: i32, pub verts_num: i32 }
+pub fn topology_num_fvar_layers_get(topology: Option<&SubdivTopology>) -> i32 {
+    topology.map(|t| t.fvar_layers).unwrap_or(0)
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn fvar_count() {
+        assert_eq!(topology_num_fvar_layers_get(None), 0);
+        assert_eq!(topology_num_fvar_layers_get(Some(&SubdivTopology {
+            fvar_layers: 2, ..Default::default() })), 2);
+    }
+}

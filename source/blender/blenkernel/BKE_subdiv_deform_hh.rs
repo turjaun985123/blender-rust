@@ -1,21 +1,33 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_subdiv_deform.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_deform.hh`.
+//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//! Push coarse vertices to the subdivision limit surface.
+//! Omissions: OpenSubdiv limit evaluation; the deform operation is
+//! modelled with a caller-supplied limit-position evaluator.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_deform.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written-partial";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Mesh
-// - [ ] bke
-// - [ ] Subdiv
+pub type Vec3 = [f32; 3];
+/// deform_coarse_vertices: replace each coarse position with its limit
+/// position. `limit` stands in for the OpenSubdiv evaluator.
+pub fn deform_coarse_vertices<F: Fn(usize, Vec3) -> Vec3>(vert_positions: &mut [Vec3], limit: F) {
+    for (i, p) in vert_positions.iter_mut().enumerate() { *p = limit(i, *p); }
+}
+/// Blend factor variant used when only partially applying the deform.
+pub fn deform_coarse_vertices_blended<F: Fn(usize, Vec3) -> Vec3>(
+    vert_positions: &mut [Vec3], factor: f32, limit: F) {
+    for (i, p) in vert_positions.iter_mut().enumerate() {
+        let l = limit(i, *p);
+        for a in 0..3 { p[a] += (l[a] - p[a]) * factor; }
+    }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn deform_applies_limit() {
+        let mut v = vec![[0.0; 3], [1.0, 0.0, 0.0]];
+        deform_coarse_vertices(&mut v, |_, p| [p[0], p[1] + 1.0, p[2]]);
+        assert_eq!(v[1], [1.0, 1.0, 0.0]);
+    }
+}
