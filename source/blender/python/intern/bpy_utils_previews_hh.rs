@@ -1,18 +1,33 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_utils_previews.hh`.
+//! Rust port of `source/blender/python/intern/bpy_utils_previews.hh`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Declares the factory for the low-level `bpy._utils_previews` module
+//! object (custom preview/icon cache access), later wrapped by the
+//! higher-level Python `bpy.utils.previews` API.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_utils_previews.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Name under which the module object is created.
+pub const MODULE_NAME: &str = "bpy._utils_previews";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Stand-in for the CPython module object returned by the factory: just
+/// its name and the method names it exposes (no CPython FFI in this port).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UtilsPreviewsModule {
+    pub name: &'static str,
+    pub methods: &'static [&'static str],
+}
+
+/// Signature of the ported factory (implemented in the `.cc` port).
+pub type BpyUtilsPreviewsModuleFn = fn() -> UtilsPreviewsModule;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn module_name_is_the_internal_one() {
+        assert_eq!(MODULE_NAME, "bpy._utils_previews");
+    }
+}
