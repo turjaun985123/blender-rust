@@ -1,19 +1,30 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.hh` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 41;
+pub const STATUS: &str = "written-partial: OCIO processor handle replaced by request record";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] LibOCIOConfig
+#[derive(Clone, Debug, PartialEq)]
+pub struct ProcessorRequest {
+    pub from_config_id: u64, pub from_colorspace: String,
+    pub to_config_id: u64, pub to_colorspace: String, pub silent: bool,
+}
+impl ProcessorRequest {
+    pub fn within_config(config_id: u64, from: &str, to: &str, silent: bool) -> Self {
+        Self { from_config_id: config_id, from_colorspace: from.into(),
+               to_config_id: config_id, to_colorspace: to.into(), silent } }
+    pub fn between_configs(from_config: u64, from: &str,
+                           to_config: u64, to: &str) -> Self {
+        Self { from_config_id: from_config, from_colorspace: from.into(),
+               to_config_id: to_config, to_colorspace: to.into(), silent: true } }
+    pub fn is_identity(&self) -> bool {
+        self.from_config_id == self.to_config_id
+            && self.from_colorspace == self.to_colorspace }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn requests() {
+        assert!(ProcessorRequest::within_config(1, "sRGB", "sRGB", false).is_identity());
+        assert!(!ProcessorRequest::between_configs(1, "sRGB", 2, "sRGB").is_identity());
+    }
+}

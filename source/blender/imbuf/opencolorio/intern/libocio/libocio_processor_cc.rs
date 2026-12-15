@@ -1,21 +1,50 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.cc` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_processor.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 59;
+pub const STATUS: &str = "written-partial: OCIO processor creation replaced by validation callback";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] create_ocio_processor
-// - [ ] create_ocio_processor_silent
-// - [ ] create_ocio_processor_between_configs
+/// Create a processor, reporting errors through `report` unless silent.
+/// Returns None when creation fails (mirrors the OCIO exception path).
+pub fn create_processor<T>(
+    create: impl FnOnce() -> Result<T, String>,
+    silent: bool,
+    report: &mut dyn FnMut(&str),
+) -> Option<T> {
+    match create() {
+        Ok(processor) => Some(processor),
+        Err(message) => {
+            if !silent { report(&message); }
+            None
+        }
+    }
+}
+pub fn create_ocio_processor<T>(create: impl FnOnce() -> Result<T, String>,
+                                report: &mut dyn FnMut(&str)) -> Option<T> {
+    create_processor(create, false, report)
+}
+pub fn create_ocio_processor_silent<T>(create: impl FnOnce() -> Result<T, String>)
+    -> Option<T>
+{
+    create_processor(create, true, &mut |_| {})
+}
+pub fn create_ocio_processor_between_configs<T>(
+    create: impl FnOnce() -> Result<T, String>) -> Option<T>
+{
+    create_processor(create, true, &mut |_| {})
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn error_paths() {
+        let mut messages = Vec::new();
+        let result: Option<i32> = create_ocio_processor(
+            || Err("unknown colorspace".to_string()),
+            &mut |m| messages.push(m.to_string()));
+        assert_eq!(result, None);
+        assert_eq!(messages.len(), 1);
+        let result: Option<i32> = create_ocio_processor_silent(
+            || Err("unknown".to_string()));
+        assert_eq!(result, None);
+        assert_eq!(create_ocio_processor_between_configs(|| Ok(3)), Some(3));
+    }
+}

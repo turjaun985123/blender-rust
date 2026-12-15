@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/OCIO_api.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/OCIO_api.hh` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/OCIO_api.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Umbrella header: the public OCIO wrapper surface, as module names.
+pub const API_MODULES: &[&str] = &[
+    "colorspace","config","cpu_processor","display","gpu_shader_binder",
+    "look","matrix","packed_image","role_names","scope","view",
+];
+pub fn is_api_module(name: &str) -> bool { API_MODULES.contains(&name) }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn modules() { assert_eq!(API_MODULES.len(), 11); assert!(is_api_module("config")); }
+}

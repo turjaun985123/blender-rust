@@ -1,19 +1,25 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config_test.cc` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config_test.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written-partial: validates fallback data model instead of loading via libOCIO";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ocio_fallback_config
+pub const ROLES: &[(&str, &str)] = &[
+    ("scene_linear", "Linear Rec.709"), ("default_byte", "sRGB"),
+    ("data", "Non-Color"), ("aces_interchange", "ACES2065-1"),
+];
+pub const COLOR_SPACE_NAMES: &[&str] = &[
+    "Linear CIE-XYZ D65", "sRGB", "Linear Rec.709", "ACES2065-1", "Non-Color"];
+pub const DISPLAYS: &[&str] = &["sRGB"];
+pub const VIEWS: &[&str] = &["Standard"];
+pub fn validate() -> bool {
+    ROLES.iter().all(|(_, v)| COLOR_SPACE_NAMES.contains(v))
+        && !DISPLAYS.is_empty() && !VIEWS.is_empty()
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn loads_and_validates() {
+        assert!(validate());
+        assert_eq!(COLOR_SPACE_NAMES.len(), 5);
+    }
+}

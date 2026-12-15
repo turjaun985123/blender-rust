@@ -1,18 +1,27 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/source_processor.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/source_processor.hh` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/source_processor.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Comment out every `uniform ` declaration by replacing its first two
+/// characters with `//` (so `uniform` becomes `//iform`).
+pub fn source_comment_out_uniforms(source: &mut String) {
+    let mut index = 0usize;
+    while let Some(rel) = source[index..].find("uniform ") {
+        let pos = index + rel;
+        source.replace_range(pos..pos + 2, "//");
+        index = pos + 2;
+    }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn comment_out() {
+        let mut s = "int main() { return 0; }".to_string();
+        source_comment_out_uniforms(&mut s);
+        assert_eq!(s, "int main() { return 0; }");
+        let mut s = "uniform vec3 pos;\nuniform vec4 color;\n".to_string();
+        source_comment_out_uniforms(&mut s);
+        assert_eq!(s, "//iform vec3 pos;\n//iform vec4 color;\n");
+    }
+}

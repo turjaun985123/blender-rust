@@ -58,4 +58,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/draw (Wave 11) | 31 | 3 | 531 | 12,403 | DRW1 shaders/tests |
 
-Cumulative: 1039 written + 1302 written-partial + 9441 stub = 11,782.
+| source/blender/imbuf (Wave 18) | 29 | 40 | 87 | 5,463 | IMB1 movie/opencolorio/tests |
+
+Cumulative: 1066 written + 1342 written-partial + 9374 stub = 11,782.

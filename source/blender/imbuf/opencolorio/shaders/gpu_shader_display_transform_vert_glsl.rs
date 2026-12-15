@@ -1,18 +1,28 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_vert.glsl`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_vert.glsl` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_vert.glsl";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 12;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
+/// Vertex stage: clip position from ModelViewProjectionMatrix, pass UV.
+pub fn vertex_main(mvp: &[[f32; 4]; 4], pos: [f32; 2], tex_coord: [f32; 2])
+    -> ([f32; 4], [f32; 2])
+{
+    let v = [pos[0], pos[1], 0.0, 1.0];
+    let mut clip = [0.0f32; 4];
+    for i in 0..4 {
+        clip[i] = mvp[i][0] * v[0] + mvp[i][1] * v[1]
+            + mvp[i][2] * v[2] + mvp[i][3] * v[3];
+    }
+    (clip, tex_coord)
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn identity_mvp() {
+        let mvp = [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],
+                   [0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]];
+        let (clip, uv) = vertex_main(&mvp, [0.5, -0.5], [0.25, 0.75]);
+        assert_eq!(clip, [0.5, -0.5, 0.0, 1.0]);
+        assert_eq!(uv, [0.25, 0.75]);
+    }
+}

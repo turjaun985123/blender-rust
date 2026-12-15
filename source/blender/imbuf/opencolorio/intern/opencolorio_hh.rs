@@ -1,18 +1,15 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/opencolorio.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/opencolorio.hh` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/opencolorio.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 16;
+pub const STATUS: &str = "written-partial: MSVC warning pragmas and OCIO namespace alias have no Rust counterpart";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Upstream this header only includes OpenColorIO with MSVC warnings
+/// 4251/4275 suppressed. The Rust stand-in records that contract.
+pub const SUPPRESSED_MSVC_WARNINGS: &[u32] = &[4251, 4275];
+pub const OCIO_NAMESPACE: &str = "OpenColorIO";
+pub fn warning_suppressed(code: u32) -> bool { SUPPRESSED_MSVC_WARNINGS.contains(&code) }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn warnings() { assert!(warning_suppressed(4251)); assert!(!warning_suppressed(4996)); }
+}

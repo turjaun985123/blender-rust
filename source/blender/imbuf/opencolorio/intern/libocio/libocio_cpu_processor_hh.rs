@@ -1,19 +1,19 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.hh` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written-partial: OCIO CPU processor replaced by closure";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] LibOCIOCPUProcessor
+use std::sync::Arc;
+pub type PixelFn = Arc<dyn Fn(&mut [f32; 4]) + Send + Sync>;
+#[derive(Clone)]
+pub struct LibOcioCpuProcessor { pub noop: bool, pub func: PixelFn }
+impl LibOcioCpuProcessor {
+    pub fn new(noop: bool, func: PixelFn) -> Self { Self { noop, func } }
+    pub fn identity() -> Self { Self::new(true, Arc::new(|_| {})) }
+    pub fn is_noop(&self) -> bool { self.noop }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn identity() { assert!(LibOcioCpuProcessor::identity().is_noop()); }
+}

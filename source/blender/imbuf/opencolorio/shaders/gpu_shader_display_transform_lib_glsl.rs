@@ -1,19 +1,27 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_lib.glsl`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_lib.glsl` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_lib.glsl";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written-partial: runtime-generated OCIO functions are identity placeholders";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] OCIO_to_scene_linear
-// - [ ] OCIO_to_display
+/// Placeholder library replaced at runtime by OCIO-generated code.
+pub const RUNTIME_GENERATED: bool = true;
+pub fn ocio_to_scene_linear(pixel: [f32; 4]) -> [f32; 4] { pixel }
+pub fn ocio_to_display(pixel: [f32; 4]) -> [f32; 4] { pixel }
+pub fn srgb_to_linear_rgb(c: f32) -> f32 {
+    if c < 0.04045 {
+        if c < 0.0 { 0.0 } else { c * (1.0 / 12.92) }
+    } else { ((c + 0.055) * (1.0 / 1.055)).powf(2.4) }
+}
+pub fn linear_rgb_to_srgb(c: f32) -> f32 {
+    if c < 0.0031308 {
+        if c < 0.0 { 0.0 } else { c * 12.92 }
+    } else { 1.055 * c.powf(1.0 / 2.4) - 0.055 }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn identity_placeholders() {
+        assert_eq!(ocio_to_display([0.1, 0.2, 0.3, 1.0]), [0.1, 0.2, 0.3, 1.0]);
+        assert!(RUNTIME_GENERATED);
+    }
+}

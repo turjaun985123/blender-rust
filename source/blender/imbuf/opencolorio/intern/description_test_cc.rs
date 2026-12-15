@@ -1,18 +1,18 @@
-//! Scaffold stub for upstream Blender file `source/blender/imbuf/opencolorio/intern/description_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/description_test.cc` (write-only conversion).
+//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/description_test.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub fn cleanup_description(description: &str) -> String {
+    description.trim_matches(|c| c == '\r' || c == '\n')
+        .chars().map(|c| if c == '\r' || c == '\n' { ' ' } else { c }).collect()
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn ocio_description_cleanup() {
+        assert_eq!(cleanup_description(""), "");
+        assert_eq!(cleanup_description("\n\rfoo\r\n"), "foo");
+        assert_eq!(cleanup_description("\n\rfoo\r\nbar\r\n"), "foo  bar");
+    }
+}
