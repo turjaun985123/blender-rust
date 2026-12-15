@@ -120,7 +120,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/wayland_dynload (Wave 23) | 6 | 4 | 0 | 1,909 | intern/wayland_dynload |
 
-| source/blender/render (Wave 27) | 6 | 11 | 27 | 5,891 | render |
+| source/blender/render (Wave 27) | 10 | 34 | 0 | 11,419 | render, REN2 |
 
 | doc (Wave 27) | 10 | 119 | 0 | 6,299 | doc, doc |
 
@@ -140,4 +140,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/ikplugin (Wave 27) | 6 | 2 | 0 | 2,144 | SRC_ikplugin |
 
-Cumulative: 4298 written + 5196 written-partial + 2286 stub = 11,782.
+Cumulative: 4302 written + 5219 written-partial + 2259 stub = 11,782.

@@ -1,19 +1,33 @@
-//! Scaffold stub for upstream Blender file `source/blender/render/hydra/preview_engine.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of `source/blender/render/hydra/preview_engine.cc`: the
+//! one override — PreviewEngine::notify_status is intentionally empty,
+//! so preview renders never update progress/stats.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/render/hydra/preview_engine.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 16;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Status sink the preview engine writes to: nothing. Kept as a type so
+/// the suppression is explicit and testable rather than a missing call.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PreviewStatus {
+    pub progress: f32,
+    pub title: String,
+    pub info: String,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] notify_status
+pub fn notify_status(status: &mut PreviewStatus, _progress: f32,
+                     _title: &str, _info: &str) {
+    // Empty upstream: previews do not report progress or stats.
+    let _ = status;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn notify_status_changes_nothing() {
+        let mut status = PreviewStatus::default();
+        notify_status(&mut status, 0.75, "Scene", "Done: 75%");
+        assert_eq!(status, PreviewStatus::default());
+    }
+}

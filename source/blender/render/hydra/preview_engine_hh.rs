@@ -1,19 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/render/hydra/preview_engine.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of `source/blender/render/hydra/preview_engine.hh`:
+//! PreviewEngine — FinalEngine whose status notifications are silenced
+//! (material previews must not spam render stats).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/render/hydra/preview_engine.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str =
+    "written-partial: FinalEngine base is a stand-in";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Debug, Default)]
+pub struct PreviewEngineState {
+    pub render_delegate_name: String,
+    /// Notifications received and deliberately dropped.
+    pub suppressed_notifications: u64,
+}
+impl PreviewEngineState {
+    pub fn new(render_delegate_name: &str) -> Self {
+        PreviewEngineState { render_delegate_name: render_delegate_name.into(),
+                             suppressed_notifications: 0 }
+    }
+    pub fn notify_status(&mut self, _progress: f32, _title: &str, _info: &str) {
+        self.suppressed_notifications += 1;
+    }
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] PreviewEngine
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn notifications_are_suppressed() {
+        let mut e = PreviewEngineState::new("HdStormRendererPlugin");
+        e.notify_status(0.5, "Preview", "Done: 50%");
+        assert_eq!(e.suppressed_notifications, 1);
+    }
+}

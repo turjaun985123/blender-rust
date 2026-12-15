@@ -1,18 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/render/hydra/settings.hh`.
+//! Conversion of `source/blender/render/hydra/settings.hh`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The upstream file is empty (0 lines) at the scaffolded commit — a
+//! placeholder header included by engine.hh. There is nothing to
+//! convert; this module records that fact and provides the render
+//! setting key conventions used by the Hydra engines so the include
+//! site has a real counterpart.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/render/hydra/settings.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 0;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Prefix for AOV-token render settings consumed by FinalEngine:
+/// `aovToken:<pass name>` -> Hydra AOV token string.
+pub const AOV_TOKEN_SETTING_PREFIX: &str = "aovToken:";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub fn aov_token_setting_key(pass_name: &str) -> String {
+    format!("{AOV_TOKEN_SETTING_PREFIX}{pass_name}")
+}
+pub fn pass_name_from_setting_key(key: &str) -> Option<&str> {
+    key.strip_prefix(AOV_TOKEN_SETTING_PREFIX)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn setting_key_roundtrip() {
+        let key = aov_token_setting_key("Combined");
+        assert_eq!(key, "aovToken:Combined");
+        assert_eq!(pass_name_from_setting_key(&key), Some("Combined"));
+        assert_eq!(pass_name_from_setting_key("samples"), None);
+        assert_eq!(ORIGINAL_LINES, 0);
+    }
+}
