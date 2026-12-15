@@ -1,19 +1,58 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_spreadsheet/spreadsheet_panels.cc`.
+//! Data-set region panel registration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Self-contained Rust equivalent over local stand-in types; no upstream
+//! code copied. Behaviour mirrors the original editor logic where it can
+//! be expressed without the full Blender kernel/UI/GPU stack.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_panels.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Panel type definition (stand-in for PanelType).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PanelTypeDef {
+    pub idname: &'static str,
+    pub label: &'static str,
+    pub category: &'static str,
+    pub translation_context: &'static str,
+    pub flag_no_header: bool,
+    pub flag_instanced: bool,
+    pub flag_header_expand: bool,
+    pub draw: &'static str,
+    pub draw_header: &'static str,
+}
+pub const PANEL_TYPE_NO_HEADER: u32 = 1 << 0;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] spreadsheet_data_set_region_panels_register
+/// The single panel this file registers.
+pub const DATA_SET_PANEL: PanelTypeDef = PanelTypeDef {
+    idname: "SPREADSHEET_PT_data_set",
+    label: "Data Set",
+    category: "",
+    translation_context: "bpyrna",
+    flag_no_header: true,
+    flag_instanced: false,
+    flag_header_expand: false,
+    draw: "spreadsheet_data_set_panel_draw",
+    draw_header: "",
+};
+
+/// Register the panel into a region type's panel list.
+pub fn spreadsheet_data_set_region_panels_register(
+    paneltypes: &mut Vec<PanelTypeDef>,
+) {
+    paneltypes.push(DATA_SET_PANEL);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn registers_one_no_header_panel() {
+        let mut panels = Vec::new();
+        spreadsheet_data_set_region_panels_register(&mut panels);
+        assert_eq!(panels.len(), 1);
+        assert_eq!(panels[0].idname, "SPREADSHEET_PT_data_set");
+        assert_eq!(panels[0].label, "Data Set");
+        assert!(panels[0].flag_no_header);
+    }
+}

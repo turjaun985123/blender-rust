@@ -1,20 +1,44 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_spreadsheet/spreadsheet_row_filter_ui.hh`.
+//! Row filter panel registration declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Self-contained Rust equivalent over local stand-in types; no upstream
+//! code copied. Behaviour mirrors the original editor logic where it can
+//! be expressed without the full Blender kernel/UI/GPU stack.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_spreadsheet/spreadsheet_row_filter_ui.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Panel definitions registered by this module.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PanelTypeDef {
+    pub idname: &'static str,
+    pub label: &'static str,
+    pub category: &'static str,
+    pub flag_no_header: bool,
+    pub flag_instanced: bool,
+    pub flag_header_expand: bool,
+}
+pub const ROW_FILTERS_PANEL: PanelTypeDef = PanelTypeDef {
+    idname: "SPREADSHEET_PT_row_filters", label: "Filters", category: "Filters",
+    flag_no_header: true, flag_instanced: false, flag_header_expand: false,
+};
+pub const FILTER_PANEL: PanelTypeDef = PanelTypeDef {
+    idname: "SPREADSHEET_PT_filter", label: "", category: "Filters",
+    flag_no_header: false, flag_instanced: true, flag_header_expand: true,
+};
+pub fn register_row_filter_panels(paneltypes: &mut Vec<PanelTypeDef>) {
+    paneltypes.push(ROW_FILTERS_PANEL);
+    paneltypes.push(FILTER_PANEL);
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ARegionType
-// - [ ] ed
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn two_panels() {
+        let mut p = Vec::new();
+        register_row_filter_panels(&mut p);
+        assert_eq!(p.len(), 2);
+        assert!(p[1].flag_instanced && p[1].flag_header_expand);
+    }
+}
