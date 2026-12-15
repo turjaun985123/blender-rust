@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/version.h`.
+//! Rust conversion of upstream Blender file `intern/cycles/util/version.h`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Upstream commit: 7d892b4e. Self-contained equivalent with local
+//! stand-in types; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/version.h";
@@ -12,7 +10,12 @@ pub const ORIGINAL_PATH: &str = "intern/cycles/util/version.h";
 pub const ORIGINAL_LINES: u32 = 22;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const CYCLES_VERSION_MAJOR:u32=5;
+pub const CYCLES_VERSION_MINOR:u32=3;
+pub const CYCLES_VERSION_PATCH:u32=0;
+pub const CYCLES_VERSION_STRING:&str="5.3.0";
+pub fn cycles_version()->(u32,u32,u32){(CYCLES_VERSION_MAJOR,CYCLES_VERSION_MINOR,CYCLES_VERSION_PATCH)}
+#[cfg(test)] mod tests{use super::*;#[test] fn t(){
+ assert_eq!(CYCLES_VERSION_STRING,format!("{}.{}.{}",CYCLES_VERSION_MAJOR,CYCLES_VERSION_MINOR,CYCLES_VERSION_PATCH));}}

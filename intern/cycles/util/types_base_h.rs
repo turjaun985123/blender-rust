@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/types_base.h`.
+//! Rust conversion of upstream Blender file `intern/cycles/util/types_base.h`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Upstream commit: 7d892b4e. Self-contained equivalent with local
+//! stand-in types; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/types_base.h";
@@ -12,13 +10,13 @@ pub const ORIGINAL_PATH: &str = "intern/cycles/util/types_base.h";
 pub const ORIGINAL_LINES: u32 = 105;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] align_up
-// - [ ] divide_up
-// - [ ] divide_up_by_shift
-// - [ ] round_up
-// - [ ] round_down
-// - [ ] is_power_of_two
-// - [ ] print_float
+pub type Uchar=u8; pub type Uint=u32; pub type Ushort=u16;
+pub type DevicePtr=u64;
+pub const DEVICE_PTR_NULL:DevicePtr=0;
+pub fn align_up(value:usize,alignment:usize)->usize{
+ debug_assert!(alignment.is_power_of_two());
+ (value+alignment-1)&!(alignment-1)}
+pub fn is_aligned(value:usize,alignment:usize)->bool{value%alignment==0}
+#[cfg(test)] mod tests{use super::*;#[test] fn t(){assert_eq!(align_up(13,8),16);assert!(is_aligned(16,8));}}

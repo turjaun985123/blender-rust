@@ -50,4 +50,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | extern (Wave 24) | 7 | 3 | 1284 | 1,913 | EXT1 wcwidth/wintab/xdnd/xxhash |
 
-Cumulative: 970 written + 1256 written-partial + 9556 stub = 11,782.
+| intern/cycles (Wave 22) | 49 | 28 | 862 | 3,978 | CYC1 util md5..xml |
+
+Cumulative: 990 written + 1246 written-partial + 9546 stub = 11,782.
