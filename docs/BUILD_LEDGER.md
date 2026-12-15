@@ -30,4 +30,4 @@ duplicate types do not collide during measurement and fixing.
 | 2026-12-15 | d3dc18c5 | 49560528799 | cargo check | **3** | 0 | 3 | failure — mechanical `//!`->`//` in 517 files cleared 1021; 3 syntax errors remain (all in tests/) |
 | 2026-12-15 | 1f42ebe2 | 49560735364 | cargo check | **4** | 0 | 4 | failure — parse errors were masking more: 3 uncommented prose lines + unclosed delimiter |
 | 2026-12-15 | 1f35a173 | 49560935819 | cargo check | **20** | 19 | 7 | failure — syntax clean, semantic errors surface (orphan impls, RefCell !Sync, macro token mixup, …) |
-| 2026-12-15 | (fix 4) | (pending) | cargo check | ? | | | fix all 7 files: assignop macro tokens, `From` type-param shadow, BitSpan manual Copy, drop blanket `From<T> for Any`, Bounds add/sub trait methods (orphan rule), `T: 'static` guard bound, RefCell->Mutex in virtual_array |
+| 2026-12-15 | 70bb7f0b | 49561188882 | cargo check | **124** | 28 | 44 | failure — next layer surfaces (E0369 divide T/T ×25, borrow errors, trait bounds…); ci_check now lists every file + compact errors for fixer partitioning |

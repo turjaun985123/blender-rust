@@ -57,8 +57,16 @@ def main() -> int:
         print("errors by code:", dict(by_code.most_common(15)))
     if by_file:
         print(f"files with errors: {len(by_file)}")
-        for f, n in by_file.most_common(25):
+        for f, n in by_file.most_common():
             print(f"  {n:5d}  {f}")
+    print("compact error list (file:line:col code message):")
+    for m in errors:
+        spans = m.get("spans") or []
+        primary = next((s for s in spans if s.get("is_primary")), None)
+        loc = (f"{primary['file_name']}:{primary['line_start']}:{primary['column_start']}"
+               if primary else "?")
+        code = (m.get("code") or {}).get("code", "-")
+        print(f"  {loc} {code} {m.get('message', '')}")
     for m in errors[:MAX_SHOWN]:
         rendered = (m.get("rendered") or m.get("message", "")).rstrip()
         print(rendered)
