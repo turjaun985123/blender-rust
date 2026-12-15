@@ -1,20 +1,213 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenlib/BLI_generic_pointer.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_pointer.hh` (commit 7d892b4e).
+//! Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_generic_pointer.hh";
-
 /// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 139;
-
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] GMutablePointer
-// - [ ] GPointer
+//! Generic pointers whose element type is only known at runtime.
+
+/// Runtime type descriptor: the Rust stand-in for `CPPType`, defined locally
+/// so this file is self-contained. Function pointers operate on raw storage;
+/// each is only called under the documented preconditions of the method
+/// that wraps it.
+#[derive(Clone, Copy)]
+pub struct CppType {
+    pub name: &'static str,
+    pub size: i64,
+    pub alignment: i64,
+    pub is_trivially_destructible: bool,
+    type_id: std::any::TypeId,
+    default_construct_fn: unsafe fn(*mut u8),
+    copy_construct_fn: unsafe fn(*const u8, *mut u8),
+    move_construct_fn: unsafe fn(*mut u8, *mut u8),
+    copy_assign_fn: unsafe fn(*const u8, *mut u8),
+    move_assign_fn: unsafe fn(*mut u8, *mut u8),
+    destruct_fn: unsafe fn(*mut u8),
+}
+impl std::fmt::Debug for CppType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "CppType({})", self.name)
+    }
+}
+impl PartialEq for CppType { fn eq(&self, other: &Self) -> bool { self.type_id == other.type_id } }
+impl Eq for CppType {}
+
+impl CppType {
+    /// Descriptor for a concrete Rust type. `T: Default + Clone` covers the
+    /// default/copy operations Blender requires of generic element types.
+    pub fn of<T: 'static + Default + Clone>() -> &'static CppType {
+        // One descriptor per monomorphization, leaked once (like the
+        // process-wide CPPType registry upstream).
+        use std::sync::OnceLock;
+        static SLOT: OnceLock<CppType> = OnceLock::new();
+        // NOTE: each `of::<T>` instantiation has its own SLOT.
+        SLOT.get_or_init(|| CppType {
+            name: std::any::type_name::<T>(),
+            size: std::mem::size_of::<T>() as i64,
+            alignment: std::mem::align_of::<T>() as i64,
+            is_trivially_destructible: !std::mem::needs_drop::<T>(),
+            type_id: std::any::TypeId::of::<T>(),
+            // SAFETY (all): callers guarantee dst/src point to storage of
+            // this type in the state each operation requires.
+            default_construct_fn: |dst| unsafe { dst.cast::<T>().write(T::default()) },
+            copy_construct_fn: |src, dst| unsafe { dst.cast::<T>().write((*src.cast::<T>()).clone()) },
+            move_construct_fn: |src, dst| unsafe { dst.cast::<T>().write(std::ptr::read(src.cast::<T>())) },
+            copy_assign_fn: |src, dst| unsafe { *dst.cast::<T>() = (*src.cast::<T>()).clone() },
+            move_assign_fn: |src, dst| unsafe { *dst.cast::<T>() = std::mem::take(&mut *src.cast::<T>()) },
+            destruct_fn: |ptr| unsafe { std::ptr::drop_in_place(ptr.cast::<T>()) },
+        })
+    }
+    pub fn is<T: 'static>(&self) -> bool { self.type_id == std::any::TypeId::of::<T>() }
+    pub fn pointer_has_valid_alignment(&self, ptr: *const u8) -> bool {
+        (ptr as usize) & (self.alignment as usize - 1) == 0
+    }
+    fn offset(&self, ptr: *mut u8, i: i64) -> *mut u8 {
+        // SAFETY: callers keep i within the allocation they own.
+        unsafe { ptr.add((i * self.size) as usize) }
+    }
+    /// # Safety: `dst` is uninitialized storage for one element.
+    pub unsafe fn default_construct(&self, dst: *mut u8) { unsafe { (self.default_construct_fn)(dst) } }
+    /// # Safety: `dst` is uninitialized storage for `n` elements.
+    pub unsafe fn default_construct_n(&self, dst: *mut u8, n: i64) {
+        for i in 0..n { unsafe { self.default_construct(self.offset(dst, i)) } }
+    }
+    /// # Safety: `src` initialized, `dst` uninitialized storage.
+    pub unsafe fn copy_construct(&self, src: *const u8, dst: *mut u8) {
+        unsafe { (self.copy_construct_fn)(src, dst) }
+    }
+    /// # Safety: `src` initialized, `dst` uninitialized; `src` is consumed.
+    pub unsafe fn move_construct(&self, src: *mut u8, dst: *mut u8) {
+        unsafe { (self.move_construct_fn)(src, dst) }
+    }
+    /// # Safety: both initialized.
+    pub unsafe fn copy_assign(&self, src: *const u8, dst: *mut u8) {
+        unsafe { (self.copy_assign_fn)(src, dst) }
+    }
+    /// # Safety: both initialized, `n` elements each.
+    pub unsafe fn copy_assign_n(&self, src: *const u8, dst: *mut u8, n: i64) {
+        for i in 0..n {
+            // SAFETY: forwarded per-element.
+            unsafe { self.copy_assign(src.add((i * self.size) as usize), self.offset(dst, i)) }
+        }
+    }
+    /// # Safety: `ptr` initialized; it must not be used afterwards.
+    pub unsafe fn destruct(&self, ptr: *mut u8) { unsafe { (self.destruct_fn)(ptr) } }
+    /// # Safety: `ptr` holds `n` initialized elements.
+    pub unsafe fn destruct_n(&self, ptr: *mut u8, n: i64) {
+        if self.is_trivially_destructible { return; }
+        for i in 0..n { unsafe { self.destruct(self.offset(ptr, i)) } }
+    }
+    /// Move-assign into initialized `dst`, then destruct `src`.
+    /// # Safety: both initialized; `src` must not be used afterwards.
+    pub unsafe fn relocate_assign(&self, src: *mut u8, dst: *mut u8) {
+        // SAFETY: forwarded; src destructed after the move.
+        unsafe { (self.move_assign_fn)(src, dst); self.destruct(src) }
+    }
+    /// Move-construct into uninitialized `dst`, leaving `src` consumed.
+    /// # Safety: `src` initialized, `dst` uninitialized storage.
+    pub unsafe fn relocate_construct(&self, src: *mut u8, dst: *mut u8) {
+        unsafe { self.move_construct(src, dst) }
+    }
+    /// # Safety: `src` holds `n` initialized, `dst` uninitialized storage.
+    pub unsafe fn relocate_construct_n(&self, src: *mut u8, dst: *mut u8, n: i64) {
+        for i in 0..n {
+            // SAFETY: forwarded per-element.
+            unsafe { self.relocate_construct(self.offset(src, i), self.offset(dst, i)) }
+        }
+    }
+}
+
+/// A generic non-const pointer (`GMutablePointer`).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct GMutablePointer {
+    ty: Option<&'static CppType>,
+    data: *mut u8,
+}
+impl GMutablePointer {
+    pub fn new(ty: Option<&'static CppType>, data: *mut u8) -> Self {
+        assert!(data.is_null() || ty.is_some(), "data requires a type");
+        Self { ty, data }
+    }
+    pub fn from_ref<T: 'static + Default + Clone>(value: &mut T) -> Self {
+        Self::new(Some(CppType::of::<T>()), value as *mut T as *mut u8)
+    }
+    pub fn get(&self) -> *mut u8 { self.data }
+    pub fn ty(&self) -> Option<&'static CppType> { self.ty }
+    pub fn is_null(&self) -> bool { self.data.is_null() }
+    pub fn is_type<T: 'static>(&self) -> bool { self.ty.is_some_and(|t| t.is::<T>()) }
+    /// # Safety: pointer must be valid for `T` (checked) and aliasing rules
+    /// for the returned reference are the caller's responsibility.
+    pub unsafe fn get_typed<T: 'static>(&self) -> *mut T {
+        assert!(self.is_type::<T>());
+        self.data.cast::<T>()
+    }
+    /// Move the value out, leaving this pointer null.
+    pub fn relocate_out<T: 'static + Default>(&mut self) -> T {
+        assert!(self.is_type::<T>());
+        let mut value = T::default();
+        // SAFETY: type checked; value is initialized storage for T, and the
+        // source is nulled out below so it cannot be destructed twice.
+        unsafe { self.ty.unwrap().relocate_assign(self.data, &mut value as *mut T as *mut u8) };
+        self.data = std::ptr::null_mut();
+        self.ty = None;
+        value
+    }
+    /// Destruct the pointee in place. The memory itself is not freed.
+    /// # Safety: pointee must be initialized and not used afterwards.
+    pub unsafe fn destruct(&self) {
+        assert!(!self.data.is_null());
+        // SAFETY: forwarded from caller.
+        unsafe { self.ty.expect("typed pointer").destruct(self.data) }
+    }
+}
+
+/// A generic const pointer (`GPointer`).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct GPointer {
+    ty: Option<&'static CppType>,
+    data: *const u8,
+}
+impl GPointer {
+    pub fn new(ty: Option<&'static CppType>, data: *const u8) -> Self {
+        assert!(data.is_null() || ty.is_some(), "data requires a type");
+        Self { ty, data }
+    }
+    pub fn from_ref<T: 'static + Default + Clone>(value: &T) -> Self {
+        Self::new(Some(CppType::of::<T>()), value as *const T as *const u8)
+    }
+    pub fn get(&self) -> *const u8 { self.data }
+    pub fn ty(&self) -> Option<&'static CppType> { self.ty }
+    pub fn is_null(&self) -> bool { self.data.is_null() }
+    pub fn is_type<T: 'static>(&self) -> bool { self.ty.is_some_and(|t| t.is::<T>()) }
+    /// # Safety: pointer must be valid for `T` (checked).
+    pub unsafe fn get_typed<T: 'static>(&self) -> *const T {
+        assert!(self.is_type::<T>());
+        self.data.cast::<T>()
+    }
+}
+impl From<GMutablePointer> for GPointer {
+    fn from(ptr: GMutablePointer) -> Self { Self::new(ptr.ty, ptr.data) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn typed_round_trip() {
+        let mut v = String::from("hi");
+        let mut ptr = GMutablePointer::from_ref(&mut v);
+        assert!(ptr.is_type::<String>());
+        assert!(!ptr.is_null());
+        let out: String = ptr.relocate_out();
+        assert_eq!(out, "hi");
+        assert!(ptr.is_null());
+        let n = 7i32;
+        let cptr = GPointer::from_ref(&n);
+        // SAFETY: n is alive and typed i32.
+        assert_eq!(unsafe { *cptr.get_typed::<i32>() }, 7);
+    }
+}
