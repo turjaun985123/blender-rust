@@ -1,22 +1,61 @@
-//! Scaffold stub for upstream Blender file `source/blender/sequencer/intern/prefetch.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/sequencer/intern/prefetch.hh` (commit 7d892b4e).
+//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/prefetch.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 32;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Declarations for the prefetch job (see prefetch_cc).
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Scene
-// - [ ] Strip
-// - [ ] seq
-// - [ ] RenderData
+pub const SEQ_CACHE_PREFETCH_ENABLE: u32 = 1 << 10;
+
+#[derive(Clone, Debug, Default)]
+pub struct Scene {
+    pub name: String,
+    pub has_editing: bool,
+    pub cache_flag: u32,
+}
+#[derive(Clone, Debug, Default)]
+pub struct Strip {
+    pub name: String,
+}
+#[derive(Clone, Debug, Default)]
+pub struct RenderData {
+    pub scene_name: String,
+    pub is_prefetch_render: bool,
+    pub rectx: i32,
+    pub recty: i32,
+}
+
+/// Operations the header exposes; state lives in the prefetch job itself.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PrefetchOp {
+    Start,
+    Free,
+    JobIsRunning,
+    GetTimeRange,
+    GetOriginalScene,
+    GetOriginalSceneAndStrip,
+}
+
+pub const PREFETCH_OPS: [PrefetchOp; 6] = [
+    PrefetchOp::Start,
+    PrefetchOp::Free,
+    PrefetchOp::JobIsRunning,
+    PrefetchOp::GetTimeRange,
+    PrefetchOp::GetOriginalScene,
+    PrefetchOp::GetOriginalSceneAndStrip,
+];
+
+/// "Impossible" range reported when no job is running.
+pub fn no_prefetch_range() -> (i32, i32) { (i32::MIN, i32::MIN) }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn range_sentinel() {
+        assert_eq!(no_prefetch_range(), (i32::MIN, i32::MIN));
+        assert_eq!(PREFETCH_OPS.len(), 6);
+    }
+}
