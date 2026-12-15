@@ -269,7 +269,7 @@ PipelineCompute tris_single_material(tris_main, TriangleConstants{.is_multi_mate
 PipelineCompute tris_multiple_materials(tris_main, TriangleConstants{.is_multi_material = true});
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

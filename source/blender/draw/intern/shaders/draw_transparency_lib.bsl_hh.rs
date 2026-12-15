@@ -125,7 +125,7 @@ float hashed_alpha_threshold(float hash_scale, float hash_offset, float3 P)
 }
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

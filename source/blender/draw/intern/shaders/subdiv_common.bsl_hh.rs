@@ -165,7 +165,7 @@ struct PolygonOffsetBase {
     return first - 1;
   }
 };
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

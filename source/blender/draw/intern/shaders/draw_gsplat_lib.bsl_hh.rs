@@ -603,7 +603,7 @@ float evaluate_gaussian(float2 x_min_mu, float opacity)
 }
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

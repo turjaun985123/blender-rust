@@ -247,7 +247,7 @@ struct ViewFinalize {
 PipelineCompute view_finalize(view_finalize_main);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

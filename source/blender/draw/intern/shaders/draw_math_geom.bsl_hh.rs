@@ -247,7 +247,7 @@ void make_orthonormal_basis(float3 N, float3 &T, float3 &B)
   T = normalize(cross(up_vector, N));
   B = cross(N, T);
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

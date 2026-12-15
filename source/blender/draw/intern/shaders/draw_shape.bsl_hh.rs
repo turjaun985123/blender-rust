@@ -202,7 +202,7 @@ Cone shape_cone(float3 direction, float angle_cosine)
 {
   return {direction, angle_cosine};
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

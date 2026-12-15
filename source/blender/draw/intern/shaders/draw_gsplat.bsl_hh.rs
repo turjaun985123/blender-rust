@@ -366,7 +366,7 @@ PipelineCompute compute_radiance(compute_entry, Pipeline{.do_ellipses = false, .
 PipelineCompute compute_ellipses_radiance(compute_entry, Pipeline{.do_ellipses = true, .do_radiance = true});
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -194,7 +194,7 @@ PipelineCompute scatter_faces_12(scatter_faces_main<StoredUint3>);
 PipelineCompute scatter_faces_16(scatter_faces_main<StoredUint4>);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

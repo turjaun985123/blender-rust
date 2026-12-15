@@ -609,7 +609,7 @@ bool intersect(Circle circle_a, Circle circle_b)
   return distance_squared(circle_a.center, circle_b.center) <
          square(circle_a.radius + circle_b.radius);
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

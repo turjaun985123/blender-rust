@@ -630,7 +630,7 @@ PipelineCompute patch_evaluation_verts_orcos(patch_eval_verts,
                                              });
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

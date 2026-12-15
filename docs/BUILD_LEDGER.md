@@ -151,3 +151,4 @@ Wired 2026-12-15 after nodes green. Isolated crates `crates/draw` (564 modules; 
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | 519ef360 | 49608358481 | cargo check + test | draw check 5/5, gpu check 1/1 (all parse); eevee-lut GREEN check 0 test 1; test-compile draw 10, gpu 2 | 0 | 6 | baselines — tiny |
 | 2026-12-15 | 7014dcc5 | 49609078151 | cargo check + test | draw check 1/1 (raw string), gpu check 90/28 (parse fix unmasked layer); test-compile draw 2, gpu 189/33 | 5 | 29 | failure |
+| 2026-12-15 | fe564667 | 49610360992 | cargo check + test | gpu check 0 (90->0), test-compile 1/1; draw check 1/1 raw-string (rustc parse-abort masks siblings: 25 reversed terminators found+fixed mechanically) | 5 | 2 | failure |

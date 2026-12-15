@@ -407,7 +407,7 @@ PipelineCompute custom_data_interp_4d_i16_normalize(attribute_interp<float4, 4, 
 PipelineCompute custom_data_interp_4d_i10_normalize(attribute_interp<float4, 4, I10, true>);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

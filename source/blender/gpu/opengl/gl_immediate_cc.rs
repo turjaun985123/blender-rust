@@ -220,7 +220,8 @@ mod tests {
         assert_eq!(big.len(), 16_000_000);
         assert_eq!(imm.size(true), 16_000_000);
         let mut len = 1_000_000;
-        imm.end(0x0004, &mut len, len, 16, true, false, false, 1.0, false);
+        let requested = len;
+        imm.end(0x0004, &mut len, requested, 16, true, false, false, 1.0, false);
         // Small strict draw shrinks it back to 4 MiB.
         imm.begin(3, 16, true, false, false, 256);
         assert_eq!(imm.size(true), DEFAULT_INTERNAL_BUFFER_SIZE);

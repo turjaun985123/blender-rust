@@ -618,7 +618,7 @@ PipelineCompute paint_overlay_flag(paint_overlay_flag_main);
 PipelineCompute sculpt_data(sculpt_data_main);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

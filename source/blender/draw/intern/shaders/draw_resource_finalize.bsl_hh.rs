@@ -182,7 +182,7 @@ struct ResourceFinalize {
 PipelineCompute resource_finalize(resource_finalize_main);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

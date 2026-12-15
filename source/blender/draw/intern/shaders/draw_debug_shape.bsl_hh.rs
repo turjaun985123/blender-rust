@@ -138,7 +138,7 @@ void drw_debug(Sphere shape)
 {
   drw_debug(shape, drw_debug_default_color);
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

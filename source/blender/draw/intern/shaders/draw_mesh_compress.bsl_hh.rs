@@ -134,7 +134,7 @@ PipelineCompute compress_normal_lq(compress_main<StoredFloat3, StoredNormalLQ>);
 PipelineCompute compress_normal_hq(compress_main<StoredFloat3, StoredNormalHQ>);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -98,7 +98,7 @@ pub const SHADER_SOURCE: &str = r##"
 #ifdef SRT_CONSTANT_use_1st_derivatives
 #  define OPENSUBDIV_GLSL_COMPUTE_USE_1ST_DERIVATIVES
 #endif
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

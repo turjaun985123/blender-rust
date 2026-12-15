@@ -178,7 +178,7 @@ void visibility([[resource_table]] Visibility &srt,
 PipelineCompute visibility_compute(visibility);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
