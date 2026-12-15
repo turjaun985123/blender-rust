@@ -20,7 +20,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/makesdna (Wave 4) | 71 | 43 | 0 | 107,100 | MD1 DNA ID/action/anim/armature/brush/camera, MD3 DNA meshdata/modifier/node/object, MD2 DNA curve/fluid/grease-pencil/image/mesh, MD5 DNA space/theme/userdef/view3d/wm, MD6 dna_genfile/parse/makesdna, MD4 DNA object/particle/scene/screen/sequence |
 
-| source/blender/makesrna (Wave 5) | 17 | 118 | 7 | 130,447 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta, MR10 rna main/mask/material/mesh-api, MR9 rna image/key/lattice/light/linestyle, MR14 rna space/text/texture/tracking/ui-api, MR16 rna_scene, MR8 fcurve/fluid/grease-pencil/image-api, MR15 screen/sculpt/sequencer/shader/sound/space-api, MR13 ui/usd/userdef/vfont/volume, MR18 object/object-force/packedfile/palette/particle, MR19 nodes-geometry/shader/texture/nodetree/object-api, MR12 wm/workspace/world/xr/cleaner, MR17 path/pointcloud/pose/render/rigidbody/rna/scene-api |
+| source/blender/makesrna (Wave 5) | 17 | 125 | 0 | 210,163 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta, MR10 rna main/mask/material/mesh-api, MR9 rna image/key/lattice/light/linestyle, MR14 rna space/text/texture/tracking/ui-api, MR16 rna_scene, MR8 fcurve/fluid/grease-pencil/image-api, MR15 screen/sculpt/sequencer/shader/sound/space-api, MR13 ui/usd/userdef/vfont/volume, MR18 object/object-force/packedfile/palette/particle, MR19 nodes-geometry/shader/texture/nodetree/object-api, MR12 wm/workspace/world/xr/cleaner, MR17 path/pointcloud/pose/render/rigidbody/rna/scene-api, MR20 modifier/movieclip/nla/node-socket/interface/compositor/function |
 
 | source/blender/nodes (Wave 10) | 4 | 53 | 681 | 7,172 | NOD1 shader-tex/vector/volume + texture nodes |
 
@@ -42,4 +42,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/editors (Wave 13) | 0 | 3 | 1247 | 2,312 | ED1 uvedit select/smart-stitch/unwrap |
 
-Cumulative: 869 written + 1127 written-partial + 9786 stub = 11,782.
+Cumulative: 869 written + 1125 written-partial + 9788 stub = 11,782.
