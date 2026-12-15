@@ -1,18 +1,44 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/app/opengl/window.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! SDL/OpenGL window callbacks for the standalone GUI.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/app/opengl/window.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type WindowInitFunc = fn();
+pub type WindowExitFunc = fn();
+pub type WindowResizeFunc = fn(i32, i32);
+pub type WindowDisplayFunc = fn();
+pub type WindowKeyboardFunc = fn(u8);
+/// (dx, dy, button) where button 0 = left, 2 = right.
+pub type WindowMotionFunc = fn(i32, i32, i32);
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[derive(Clone, Copy, Default)]
+pub struct WindowCallbacks {
+    pub init: Option<WindowInitFunc>,
+    pub exit: Option<WindowExitFunc>,
+    pub resize: Option<WindowResizeFunc>,
+    pub display: Option<WindowDisplayFunc>,
+    pub keyboard: Option<WindowKeyboardFunc>,
+    pub motion: Option<WindowMotionFunc>,
+}
+
+/// Window operations implemented in `window_cpp` over an SDL stand-in.
+pub trait Window {
+    fn window_main_loop(&mut self, title: &str, width: i32, height: i32,
+                        callbacks: WindowCallbacks);
+    fn window_display_info(&mut self, info: &str);
+    fn window_display_help(&mut self);
+    fn window_redraw(&mut self);
+    fn window_opengl_context_enable(&mut self) -> bool;
+    fn window_opengl_context_disable(&mut self);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn callbacks_default_empty() {
+        let callbacks = WindowCallbacks::default();
+        assert!(callbacks.init.is_none() && callbacks.motion.is_none());
+    }
+}
