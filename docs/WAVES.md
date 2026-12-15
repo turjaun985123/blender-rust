@@ -132,4 +132,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/blenfont (Wave 27) | 4 | 11 | 0 | 4,972 | SRC_blenfont |
 
-Cumulative: 4204 written + 5066 written-partial + 2510 stub = 11,782.
+| source/blender/blenloader (Wave 27) | 9 | 9 | 32 | 6,458 | SRC_blenloader |
+
+Cumulative: 4182 written + 5050 written-partial + 2548 stub = 11,782.
