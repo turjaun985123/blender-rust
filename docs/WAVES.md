@@ -40,7 +40,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
 
-| source/blender/editors (Wave 13) | 96 | 202 | 952 | 58,724 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla |
+| source/blender/editors (Wave 13) | 99 | 217 | 934 | 65,264 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla, ED5 transform convert/gizmo/modes |
 
 | source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
 
@@ -62,4 +62,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | tests (Wave 26) | 66 | 52 | 272 | 98,560 | TST1 view_layer/workbench/utils |
 
-Cumulative: 1364 written + 1680 written-partial + 8738 stub = 11,782.
+Cumulative: 1367 written + 1695 written-partial + 8720 stub = 11,782.
