@@ -13,6 +13,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 | Module | Written | Written-partial | Stub left | Rust lines | Batch commits |
 |---|---:|---:|---:|---:|---|
 | source/blender/blenlib (Wave 1) | 303 | 214 | 0 | 139,045 | see WAVE1.md |
-| source/blender/bmesh (Wave 2) | 14 | 14 | 122 | 10,437 | b10 `0e8f1cf3`, b1 core/construct/iterators |
+| source/blender/bmesh (Wave 2) | 21 | 24 | 105 | 14,228 | b10 `0e8f1cf3`, b1 `de191899`, b5 uvselect/walkers/operators |
 
-Cumulative: 317 written + 228 written-partial + 11,237 stub = 11,782.
+Cumulative: 324 written + 238 written-partial + 11,220 stub = 11,782.
