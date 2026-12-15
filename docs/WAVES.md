@@ -38,7 +38,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/animrig (Wave 9) | 14 | 39 | 0 | 19,033 | ANIM1 animdata/bone-collections/evaluation/keyframing/nla/pose, ANIM2 action/animdata (animrig complete) |
 
-| source/blender/sequencer (Wave 16) | 16 | 44 | 37 | 15,843 | SEQ1 render/scene-strip/sequencer/sound/strip-*, SEQ2 cache/effects/modifiers/proxy |
+| source/blender/sequencer (Wave 16) | 21 | 76 | 0 | 21,466 | SEQ1 render/scene-strip/sequencer/sound/strip-*, SEQ2 cache/effects/modifiers/proxy, SEQ3 headers/cache (module complete) |
 
 | source/blender/editors (Wave 13) | 178 | 331 | 741 | 120,921 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla, ED5 transform convert/gizmo/modes, ED12 space_text/topbar/userpref/view3d, ED19 space_node/outliner, ED20 space_node draw/edit/group/ops, ED18 outliner draw/edit/select/sync, ED21 space_nla/space_node add/copy, ED23 space_graph/space_image, ED25 space_file/space_graph, ED24 space_graph edit/select/view, ED16 outliner tree/space_project/script/sequencer, ED26 space_file, ED27 space_clip/console/file, ED28 space_buttons/space_clip |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 45 | 72 | 409 | 5,594 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map |
 
-Cumulative: 1930 written + 2635 written-partial + 7217 stub = 11,782.
+Cumulative: 1936 written + 2671 written-partial + 7175 stub = 11,782.

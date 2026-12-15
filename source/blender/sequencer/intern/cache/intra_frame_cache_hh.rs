@@ -1,21 +1,38 @@
-//! Scaffold stub for upstream Blender file `source/blender/sequencer/intern/cache/intra_frame_cache.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/sequencer/intern/cache/intra_frame_cache.hh` (commit 7d892b4e).
+//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+//! cache logic is ported, job/threading/GPU work is modelled as state.
+//! Omissions: SeqResult as record; implementation in intra_frame_cache_cc port.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/cache/intra_frame_cache.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 45;
+pub const STATUS: &str = "written-partial";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Strip
-// - [ ] Scene
-// - [ ] seq
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SeqResult {
+    pub image_id: Option<u64>,
+    pub width: i32,
+    pub height: i32,
+}
+impl SeqResult {
+    pub fn is_valid(&self) -> bool { self.image_id.is_some() }
+}
+pub trait IntraFrameCacheApi {
+    fn get_preprocessed(&self, strip_id: u64) -> SeqResult;
+    fn get_composite(&self, strip_id: u64) -> SeqResult;
+    fn put_preprocessed(&mut self, strip_id: u64, channel: i32, result: SeqResult);
+    fn put_composite(&mut self, strip_id: u64, channel: i32, result: SeqResult);
+    fn destroy(&mut self);
+    fn invalidate_strip(&mut self, strip_id: u64, channel: i32);
+    fn invalidate_all(&mut self);
+    fn set_cur_frame(&mut self, frame: f32, view_id: i32, width: i32, height: i32,
+                     is_render: bool);
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn validity() {
+        assert!(!SeqResult::default().is_valid());
+        assert!(SeqResult { image_id: Some(1), ..Default::default() }.is_valid());
+    }
+}
