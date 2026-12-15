@@ -1,18 +1,31 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/bmesh/bmesh_py_api.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/bmesh/bmesh_py_api.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-ins; the CPython C-API runtime itself
+//! is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/bmesh/bmesh_py_api.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str =
+    "written-partial: CPython C-API runtime (PyModule_Create for BPyInit_bmesh)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Module identity returned by `BPyInit_bmesh` upstream.
+pub const MODULE_NAME: &str = "bmesh";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Submodules registered on the `bmesh` module, in upstream order.
+pub const SUBMODULES: &[&str] = &["types", "ops", "utils", "geometry"];
+
+/// Fully-qualified submodule names as added to `sys.modules`.
+pub fn qualified_submodules() -> Vec<String> {
+    SUBMODULES.iter().map(|name| format!("{MODULE_NAME}.{name}")).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn submodule_names() {
+        assert_eq!(
+            qualified_submodules(),
+            vec!["bmesh.types", "bmesh.ops", "bmesh.utils", "bmesh.geometry"]
+        );
+    }
+}

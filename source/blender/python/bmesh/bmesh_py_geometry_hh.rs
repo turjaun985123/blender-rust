@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/bmesh/bmesh_py_geometry.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/bmesh/bmesh_py_geometry.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-ins; the CPython C-API runtime itself
+//! is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/bmesh/bmesh_py_geometry.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str =
+    "written-partial: CPython C-API runtime (PyModule_Create for BPyInit_bmesh_geometry)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Module identity returned by `BPyInit_bmesh_geometry` upstream.
+pub const MODULE_NAME: &str = "bmesh.geometry";
+pub const MODULE_DOC: &str =
+    "This module provides access to bmesh geometry evaluation functions.\n";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Methods exposed by the module.
+pub const METHODS: &[&str] = &["intersect_face_point"];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn module_identity() {
+        assert_eq!(MODULE_NAME, "bmesh.geometry");
+        assert_eq!(METHODS, &["intersect_face_point"]);
+    }
+}

@@ -44,7 +44,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/asset_system (Wave 20) | 13 | 34 | 0 | 18,200 | AST1 catalog/library/remote/tests, AST2 asset catalog (asset_system complete) |
 
-| source/blender/python (Wave 19) | 21 | 174 | 14 | 25,576 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback, PY5 bpy_app/handlers/msgbus, PY6 gpu_py/bpy_app, PY7 (28 generic/gpu_py), PY8 (18 bmesh_py) |
+| source/blender/python (Wave 19) | 24 | 185 | 0 | 28,410 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback, PY5 bpy_app/handlers/msgbus, PY6 gpu_py/bpy_app, PY7 (28 generic/gpu_py), PY8 (18 bmesh_py), PY9 |
 
 | scripts (Wave 25) | 15 | 146 | 670 | 114,129 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8 |
 
@@ -66,4 +66,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 22 | 43 | 87 | 10,435 | GH1 (36 window/XR), GH2, GH3 |
 
-Cumulative: 2780 written + 3790 written-partial + 5210 stub = 11,782.
+Cumulative: 2783 written + 3803 written-partial + 5194 stub = 11,782.

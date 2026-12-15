@@ -1,18 +1,31 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/CMakeLists.txt` (commit 7d892b4e).
+//! Build-description data only; no CPython C-API surface.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Subdirectories added unconditionally, in upstream order.
+pub const SUBDIRECTORIES: &[&str] = &["intern", "generic", "gpu", "mathutils", "bmesh"];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Compile definitions from this file: `Py_ENABLE_SHARED` only when
+/// building Blender as a Python module.
+pub fn compile_definitions(with_python_module: bool) -> Vec<&'static str> {
+    if with_python_module {
+        vec!["Py_ENABLE_SHARED"]
+    } else {
+        Vec::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn subdirs_and_definitions() {
+        assert_eq!(SUBDIRECTORIES.len(), 5);
+        assert_eq!(SUBDIRECTORIES[0], "intern");
+        assert_eq!(compile_definitions(true), vec!["Py_ENABLE_SHARED"]);
+        assert!(compile_definitions(false).is_empty());
+    }
+}
