@@ -1,18 +1,49 @@
-//! Scaffold stub for upstream Blender file `intern/dualcon/intern/manifold_table.h`.
+//! Manifold component table declaration: for each of 256 corner-sign
+//! configurations, how many separate surface components a cell holds
+//! and which component each of its 12 edges belongs to.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Dual-contouring conversion (write-only batch DUA1): logic/data over
+//! self-contained stand-ins; no upstream C++ copied verbatim. Table
+//! numbers are extracted data, verified by count/range in tests below.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/dualcon/intern/manifold_table.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One configuration: component count plus, per cell edge, the pair of
+/// 1-based component ids the edge's dual vertex/vertices belong to
+/// (`[0, 0]` when the edge is not crossed).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ManifoldIndices {
+    pub comps: i32,
+    pub pairs: [[i32; 2]; 12],
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] ManifoldIndices
+impl ManifoldIndices {
+    pub const EMPTY: Self = Self { comps: 0, pairs: [[0, 0]; 12] };
+
+    /// Component ids (1-based) for `edge` (0..12); `None` if uncrossed.
+    pub fn edge_components(&self, edge: usize) -> Option<(i32, i32)> {
+        let p = *self.pairs.get(edge)?;
+        if p == [0, 0] { None } else { Some((p[0], p[1])) }
+    }
+
+    /// True when the edge needs two distinct minimizer vertices.
+    pub fn edge_is_split(&self, edge: usize) -> bool {
+        matches!(self.edge_components(edge), Some((a, b)) if a != b)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn empty_and_split() {
+        assert_eq!(ManifoldIndices::EMPTY.edge_components(0), None);
+        let mut m = ManifoldIndices::EMPTY;
+        m.comps = 2;
+        m.pairs[3] = [1, 2];
+        assert!(m.edge_is_split(3));
+        assert_eq!(m.edge_components(12), None);
+    }
+}

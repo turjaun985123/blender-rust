@@ -80,4 +80,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/mikktspace (Wave 23) | 4 | 1 | 0 | 1,727 | intern/mikktspace |
 
-Cumulative: 3550 written + 4373 written-partial + 3857 stub = 11,782.
+| intern/dualcon (Wave 23) | 4 | 2 | 10 | 2,497 | intern/dualcon |
+
+Cumulative: 3552 written + 4374 written-partial + 3854 stub = 11,782.

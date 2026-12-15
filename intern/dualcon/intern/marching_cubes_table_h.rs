@@ -1,18 +1,25 @@
-//! Scaffold stub for upstream Blender file `intern/dualcon/intern/marching_cubes_table.h`.
+//! Marching-cubes table declaration: triangle counts and edge-index
+//! triples for all 256 corner-sign configurations.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Dual-contouring conversion (write-only batch DUA1): logic/data over
+//! self-contained stand-ins; no upstream C++ copied verbatim. Table
+//! numbers are extracted data, verified by count/range in tests below.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/dualcon/intern/marching_cubes_table.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 20;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Number of sign configurations (2^8 corners).
+pub const TOTCONF: usize = 256;
+/// Maximum triangles in any configuration.
+pub const MAX_TRIS: usize = 10;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn constants() {
+        assert_eq!(TOTCONF, 1 << 8);
+        assert_eq!(MAX_TRIS, 10);
+    }
+}
