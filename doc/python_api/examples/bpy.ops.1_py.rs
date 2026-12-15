@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.ops.1.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Overriding context to delete all scene objects.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.ops.1.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 31;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy context.temp_override and ops.object.delete (override logic over stand-ins)";
+use std::collections::BTreeMap;
+pub type ContextOverride=BTreeMap<String,Vec<String>>;
+pub fn override_selected_with_scene(scene_objects:&[String])->ContextOverride{
+    let mut ctx=ContextOverride::new(); // copy of current context as basis
+    ctx.insert("selected_objects".into(),scene_objects.to_vec()); ctx }
+pub fn delete_under_override(ctx:&ContextOverride)->Vec<String>{
+    ctx.get("selected_objects").cloned().unwrap_or_default() }
+pub const NOTES:[&str;2]=["copy actual context as basis",
+    "overrides cover context members, not methods or Python functionality"];
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn deletes_all(){ let scene=vec!["A".to_string(),"B".to_string()];
+        assert_eq!(delete_under_override(&override_selected_with_scene(&scene)),scene); } }

@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.Context.temp_override.4.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Log context member access during an override.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.Context.temp_override.4.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 30;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy temp_override logging_set and delete operator (logging spec over stand-ins)";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Logging{ pub enabled:bool, pub hide_missing:bool }
+pub const LOGGING:Logging=Logging{enabled:true,hide_missing:true};
+pub fn steps(camera:&str)->Vec<String>{ vec![
+    format!("my_objects = [scene.camera = {camera}]"),
+    "temp_override(selected_objects=my_objects)".into(),
+    "override.logging_set(True, hide_missing=True)".into(),
+    "ops.object.delete()".into()] }
+pub const NOTE:&str="not all operators rely on context members";
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn logging(){ assert!(LOGGING.enabled && LOGGING.hide_missing);
+        assert_eq!(steps("Camera").len(),4); } }

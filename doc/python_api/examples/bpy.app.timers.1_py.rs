@@ -1,18 +1,10 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.app.timers.1.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Run a function in 5 seconds.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.app.timers.1.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 12;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] in_5_seconds
+pub const STATUS: &str = "written-partial: bpy.app.timers.register (timer spec over stand-ins)";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Timer{ pub name:&'static str, pub first_interval:f64 }
+pub const TIMER:Timer=Timer{name:"in_5_seconds",first_interval:5.0};
+pub fn in_5_seconds()->&'static str{ "Hello World" }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn timer(){ assert_eq!(TIMER.first_interval,5.0); assert_eq!(in_5_seconds(),"Hello World"); } }

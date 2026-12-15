@@ -1,18 +1,11 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.app.handlers.0.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Basic frame-change handler.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.app.handlers.0.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] my_handler
+pub const STATUS: &str = "written-partial: bpy.app.handlers registration (handler logic over stand-ins)";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Scene{ pub frame_current:i32 }
+pub fn my_handler(scene:&Scene)->String{ format!("Frame Change {}",scene.frame_current) }
+pub const HANDLER_LIST:&str="frame_change_pre";
+pub fn registration()->Vec<&'static str>{ vec!["frame_change_pre.append(my_handler)"] }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn handler(){ assert_eq!(my_handler(&Scene{frame_current:7}),"Frame Change 7"); } }

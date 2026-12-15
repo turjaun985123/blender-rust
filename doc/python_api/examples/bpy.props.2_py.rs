@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.props.2.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! PropertyGroup collecting material settings via PointerProperty.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.props.2.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 27;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] MaterialSettings
+pub const STATUS: &str = "written-partial: bpy PropertyGroup/PointerProperty registration (settings over stand-ins)";
+#[derive(Clone,Debug,Default,PartialEq)] pub struct MaterialSettings{
+    pub my_int:i64, pub my_float:f64, pub my_string:String }
+#[derive(Clone,Debug,Default,PartialEq)] pub struct Material{ pub my_settings:MaterialSettings }
+pub const POINTER_PROP:(&str,&str,&str)=("Material","my_settings","MaterialSettings");
+pub fn example()->Material{ let mut m=Material::default();
+    m.my_settings.my_int=5; m.my_settings.my_float=3.0;
+    m.my_settings.my_string="Foo".into(); m }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn settings(){ let m=example();
+        assert_eq!((m.my_settings.my_int,m.my_settings.my_float),(5,3.0));
+        assert_eq!(m.my_settings.my_string,"Foo"); } }

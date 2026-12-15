@@ -1,18 +1,13 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.Context.temp_override.2.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Set context after reloading file, add sphere, edit mode.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.Context.temp_override.2.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] files
+pub const STATUS: &str = "written-partial: bpy ops.wm.open_mainfile/temp_override/mesh and mode operators (sequence over stand-ins)";
+pub fn steps(filepath:&str)->Vec<String>{ vec![
+    format!("ops.wm.open_mainfile(filepath={filepath:?})"),
+    "window = window_manager.windows[0]".into(),
+    "temp_override(window=window)".into(),
+    "ops.mesh.primitive_uv_sphere_add()".into(),
+    "ops.object.mode_set(mode=EDIT)".into()] }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn sequence(){ assert_eq!(steps("/tmp/a.blend").len(),5); } }

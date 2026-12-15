@@ -1,18 +1,15 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.ID.user_clear.1.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! user_clear misuse example (what not to do).
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.ID.user_clear.1.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 16;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy ID.user_clear and data removal (documented hazard as data; not executed)";
+pub const OBJECT_NAME:&str="Cube";
+pub const WARNING:&str="advanced use only; misuse can crash Blender";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Step{ pub action:&'static str, pub effect:&'static str }
+pub const STEPS:[Step;2]=[
+    Step{action:"obj.user_clear()",effect:"removal no longer raises"},
+    Step{action:"data.objects.remove(obj)",effect:"no exception, crash on redraw"}];
+pub fn removal_blocked(users:u32,user_cleared:bool)->bool{ users>0 && !user_cleared }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn hazard_model(){ assert!(removal_blocked(1,false));
+        assert!(!removal_blocked(1,true)); assert_eq!(STEPS.len(),2); } }

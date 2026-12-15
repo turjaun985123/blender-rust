@@ -1,19 +1,13 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.app.handlers.1.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Persistent load handler surviving file loads.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.app.handlers.1.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 21;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] load_handler
-// - [ ] files
+pub const STATUS: &str = "written-partial: bpy persistent decorator and handlers.load_post (handler logic over stand-ins)";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Handler{ pub name:&'static str,
+    pub list:&'static str, pub persistent:bool }
+pub const LOAD_HANDLER:Handler=Handler{name:"load_handler",list:"load_post",persistent:true};
+pub fn load_handler(filepath:&str)->String{ format!("Load Handler: {filepath}") }
+pub fn survives_file_load(h:&Handler)->bool{ h.persistent }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn persistent(){ assert!(survives_file_load(&LOAD_HANDLER));
+        assert_eq!(load_handler("/tmp/a.blend"),"Load Handler: /tmp/a.blend"); } }

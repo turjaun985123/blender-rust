@@ -1,18 +1,93 @@
-//! Scaffold stub for upstream Blender file `doc/doxygen/doxygen.source.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Doxygen groups: Blender source modules.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/doxygen/doxygen.source.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 311;
+pub const STATUS: &str = "written";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct Group{ pub id:&'static str,
+    pub title:&'static str, pub parents:&'static [&'static str] }
+pub const GROUPS:[Group;77]=[
+    Group{id:"render",title:"Rendering",parents:&["blender"]},
+    Group{id:"bmesh",title:"BMesh",parents:&["blender"]},
+    Group{id:"compositor",title:"Compositing",parents:&["blender"]},
+    Group{id:"python",title:"Python",parents:&["blender"]},
+    Group{id:"pygen",title:"Python Generic",parents:&["python"]},
+    Group{id:"pymathutils",title:"Python Mathutils",parents:&["python"]},
+    Group{id:"pythonintern",title:"Python RNA and Operators",parents:&["python"]},
+    Group{id:"blender",title:"Blender",parents:&["blender"]},
+    Group{id:"balembic",title:"BlenderAlembic",parents:&["blender"]},
+    Group{id:"blt",title:"BlenTranslation",parents:&["blender"]},
+    Group{id:"blf",title:"BlenFont",parents:&["blender"]},
+    Group{id:"bke",title:"BlenKernel",parents:&["blender"]},
+    Group{id:"bli",title:"BlenLib",parents:&["blender"]},
+    Group{id:"depsgraph",title:"Dependency Graph",parents:&["blender"]},
+    Group{id:"bph",title:"Physics",parents:&["blender"]},
+    Group{id:"nodes",title:"Nodes",parents:&["blender"]},
+    Group{id:"cmpnodes",title:"Nodes (Compositor)",parents:&["nodes"]},
+    Group{id:"shdnodes",title:"Nodes (Shader)",parents:&["nodes"]},
+    Group{id:"texnodes",title:"Nodes (Texture)",parents:&["nodes"]},
+    Group{id:"modifiers",title:"Object Modifiers",parents:&["blender"]},
+    Group{id:"shader_fx",title:"Shader Effects",parents:&["blender"]},
+    Group{id:"data",title:"DNA, RNA and .blend access",parents:&["blender"]},
+    Group{id:"gpu",title:"GPU",parents:&["blender"]},
+    Group{id:"ikplugin",title:"IK Plugin",parents:&["blender"]},
+    Group{id:"DNA",title:"Struct DNA (File Format)",parents:&["blender", "data"]},
+    Group{id:"RNA",title:"RNA (Data API)",parents:&["blender", "data"]},
+    Group{id:"blenloader",title:"Blend file IO",parents:&["blender", "data"]},
+    Group{id:"gui",title:"GUI",parents:&["blender"]},
+    Group{id:"wm",title:"Window Manager",parents:&["gui"]},
+    Group{id:"editors",title:"Editors",parents:&["blender"]},
+    Group{id:"edanimation",title:"animation",parents:&["editors"]},
+    Group{id:"edarmature",title:"armature",parents:&["editors"]},
+    Group{id:"edasset",title:"asset",parents:&["editors"]},
+    Group{id:"edcurve",title:"curve",parents:&["editors"]},
+    Group{id:"eddatafiles",title:"datafiles",parents:&["editors"]},
+    Group{id:"edgizmolib",title:"gizmo library",parents:&["editors"]},
+    Group{id:"edgpencil",title:"gpencil",parents:&["editors"]},
+    Group{id:"edinterface",title:"interface",parents:&["editors"]},
+    Group{id:"edlattice",title:"lattice",parents:&["editors"]},
+    Group{id:"edmesh",title:"mesh",parents:&["editors"]},
+    Group{id:"edmeta",title:"metaball",parents:&["editors"]},
+    Group{id:"edobj",title:"object",parents:&["editors"]},
+    Group{id:"edphys",title:"physics",parents:&["editors"]},
+    Group{id:"edrend",title:"render",parents:&["editors"]},
+    Group{id:"edscr",title:"screen",parents:&["editors"]},
+    Group{id:"edscene",title:"scene",parents:&["editors"]},
+    Group{id:"edsculpt",title:"sculpt and paint",parents:&["editors"]},
+    Group{id:"edsnd",title:"sound",parents:&["editors"]},
+    Group{id:"spaction",title:"action space",parents:&["editors"]},
+    Group{id:"spapi",title:"space API",parents:&["editors"]},
+    Group{id:"spbuttons",title:"buttons space",parents:&["editors"]},
+    Group{id:"spconsole",title:"console space",parents:&["editors"]},
+    Group{id:"spfile",title:"fileselector",parents:&["editors"]},
+    Group{id:"spgraph",title:"graph editor",parents:&["editors"]},
+    Group{id:"spimage",title:"image and UV editor",parents:&["editors"]},
+    Group{id:"spinfo",title:"info space",parents:&["editors"]},
+    Group{id:"spnla",title:"NLA editor",parents:&["editors"]},
+    Group{id:"spnode",title:"node editor",parents:&["editors"]},
+    Group{id:"spoutliner",title:"outliner space",parents:&["editors"]},
+    Group{id:"spscript",title:"script space",parents:&["editors"]},
+    Group{id:"spseq",title:"sequencer",parents:&["editors"]},
+    Group{id:"spsnd",title:"sound space",parents:&["editors"]},
+    Group{id:"sptext",title:"text editor",parents:&["editors"]},
+    Group{id:"sptime",title:"time line",parents:&["editors"]},
+    Group{id:"spuserpref",title:"user preferences",parents:&["editors"]},
+    Group{id:"spview3d",title:"3D view",parents:&["editors"]},
+    Group{id:"edtransform",title:"transform",parents:&["editors"]},
+    Group{id:"edutil",title:"editor utilities",parents:&["editors"]},
+    Group{id:"edundo",title:"undo utilities",parents:&["editors"]},
+    Group{id:"spuv",title:"UV editing",parents:&["editors"]},
+    Group{id:"editorui",title:"Interface and Widgets",parents:&["gui"]},
+    Group{id:"externformats",title:"External Formats",parents:&["blender"]},
+    Group{id:"avi",title:"AVI",parents:&["externformats"]},
+    Group{id:"imbuf",title:"Image Buffer (ImBuf)",parents:&["blender"]},
+    Group{id:"imbcineon",title:"Cineon",parents:&["imbuf"]},
+    Group{id:"openexr",title:"OpenEXR",parents:&["imbuf"]},
+    Group{id:"undoc",title:"Undocumented",parents:&[]}];
+pub fn group(id:&str)->Option<&'static Group>{ GROUPS.iter().find(|g|g.id==id) }
+pub fn children(parent:&str)->Vec<&'static Group>{
+    GROUPS.iter().filter(|g|g.parents.contains(&parent)).collect() }
+pub fn roots()->Vec<&'static Group>{ GROUPS.iter().filter(|g|g.parents.is_empty()).collect() }
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn table(){ assert_eq!(GROUPS.len(),77);
+        assert!(group(GROUPS[0].id).is_some()); } }

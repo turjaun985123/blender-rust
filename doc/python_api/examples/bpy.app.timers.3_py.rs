@@ -1,18 +1,12 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.app.timers.3.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Run a function 10 times every 0.1 seconds.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.app.timers.3.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] run_10_times
+pub const STATUS: &str = "written-partial: bpy.app.timers.register (counter logic over stand-ins)";
+#[derive(Clone,Debug,Default,PartialEq)] pub struct Counter{ pub value:u32 }
+impl Counter{ pub fn run_10_times(&mut self)->Option<f64>{
+    self.value+=1; if self.value==10{None}else{Some(0.1)} } }
+pub fn run_all()->Vec<u32>{ let mut c=Counter::default(); let mut seen=Vec::new();
+    loop{ let next=c.run_10_times(); seen.push(c.value); if next.is_none(){break;} } seen }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn ten_times(){ assert_eq!(run_all(),(1..=10).collect::<Vec<_>>()); } }

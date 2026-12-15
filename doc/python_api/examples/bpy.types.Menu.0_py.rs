@@ -1,19 +1,16 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.Menu.0.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Basic select menu.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.Menu.0.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 42;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BasicMenu
-// - [ ] draw
+pub const STATUS: &str = "written-partial: bpy Menu registration and wm.call_menu (draw layout over stand-ins)";
+#[derive(Clone,Debug,PartialEq)] pub struct MenuItem{ pub operator:&'static str,
+    pub text:&'static str, pub action:Option<&'static str> }
+pub const BL_IDNAME:&str="OBJECT_MT_select_test"; pub const BL_LABEL:&str="Select";
+pub fn draw()->Vec<MenuItem>{ vec![
+    MenuItem{operator:"object.select_all",text:"Select/Deselect All",action:Some("TOGGLE")},
+    MenuItem{operator:"object.select_all",text:"Inverse",action:Some("INVERT")},
+    MenuItem{operator:"object.select_random",text:"Random",action:None}] }
+pub const OPERATOR_CONTEXT:&str="EXEC_REGION_WIN";
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn menu(){ assert_eq!(draw().len(),3);
+        assert_eq!(draw()[0].action,Some("TOGGLE")); } }

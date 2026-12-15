@@ -1,18 +1,9 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.app.timers.2.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Run a function every 2 seconds.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.app.timers.2.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] every_2_seconds
+pub const STATUS: &str = "written-partial: bpy.app.timers.register (repeat-interval logic over stand-ins)";
+pub fn every_2_seconds()->(&'static str,f64){ ("Hello World",2.0) }
+pub fn run_ticks(n:usize)->Vec<f64>{ (0..n).map(|_|every_2_seconds().1).collect() }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn repeats(){ assert_eq!(run_ticks(3),vec![2.0,2.0,2.0]); } }

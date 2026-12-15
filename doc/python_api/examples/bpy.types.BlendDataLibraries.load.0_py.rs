@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.BlendDataLibraries.load.0.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Load/link data-blocks from a library blend file.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.BlendDataLibraries.load.0.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy.data.libraries.load context manager (selection logic over stand-ins)";
+use std::collections::BTreeMap;
+pub const FILEPATH:&str="//link_library.blend";
+pub type Library=BTreeMap<String,Vec<String>>;
+pub fn load_named(src:&Library,attr:&str,names:&[&str])->Vec<Option<String>>{
+    names.iter().map(|n|src.get(attr).filter(|v|v.iter().any(|x|x==n))
+        .map(|_|n.to_string())).collect() }
+pub fn load_all(src:&Library,attr:&str)->Vec<Option<String>>{
+    src.get(attr).cloned().unwrap_or_default().into_iter().map(Some).collect() }
+pub fn link_starting_with(src:&Library,attr:&str,prefix:&str)->Vec<String>{
+    src.get(attr).cloned().unwrap_or_default().into_iter()
+        .filter(|n|n.starts_with(prefix)).collect() }
+pub fn append_everything(src:&Library)->Library{ src.clone() }
+pub fn loaded_mesh_names(dst:&[Option<String>])->Vec<&str>{
+    dst.iter().filter_map(|m|m.as_deref()).collect() }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn selections(){ let mut src=Library::new();
+        src.insert("scenes".into(),vec!["Scene".into()]);
+        src.insert("objects".into(),vec!["Apple".into(),"Berry".into()]);
+        assert_eq!(load_named(&src,"scenes",&["Scene","Missing"]),
+            vec![Some("Scene".to_string()),None]);
+        assert_eq!(link_starting_with(&src,"objects","A"),vec!["Apple".to_string()]); } }

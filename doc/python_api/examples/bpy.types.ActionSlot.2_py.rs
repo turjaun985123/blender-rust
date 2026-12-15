@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.ActionSlot.2.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Manually create an action slot with ID-type prefix.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.ActionSlot.2.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 23;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy.data.actions.new and slots.new (identifier logic over stand-ins)";
+pub fn id_prefix(id_type:&str)->&'static str{ match id_type{
+    "OBJECT"=>"OB","MESH"=>"ME",_=>"" } }
+#[derive(Clone,Debug,PartialEq)] pub struct ActionSlot{ pub target_id_type:String,
+    pub name_display:String, pub identifier:String }
+pub fn new_slot(id_type:&str,name:&str)->ActionSlot{
+    ActionSlot{target_id_type:id_type.into(),name_display:name.into(),
+        identifier:format!("{}{}",id_prefix(id_type),name)} }
+pub const ACTION_NAME:&str="SuzanneAction";
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn identifier(){ let s=new_slot("OBJECT","Suzanne");
+        assert_eq!(s.identifier,"OBSuzanne");
+        assert_eq!(new_slot("MESH","Suzanne").identifier,"MESuzanne"); } }

@@ -1,22 +1,17 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.Depsgraph.2.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Access original object from evaluated, check selection.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.Depsgraph.2.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 45;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] OBJECT_OT_original_example
-// - [ ] check_object_selected
-// - [ ] execute
-// - [ ] register
-// - [ ] unregister
+pub const STATUS: &str = "written-partial: bpy depsgraph evaluated_get/original/select_get (execute logic over stand-ins)";
+#[derive(Clone,Debug,PartialEq)] pub struct Object{ pub name:String, pub selected:bool }
+pub const BL_IDNAME:&str="object.original_example";
+pub const BL_LABEL:&str="DEG Access Original Object";
+pub fn check_object_selected(object_eval_original:&Object)->bool{
+    object_eval_original.selected }
+pub fn execute(editable:&[Object])->(&'static str,Vec<String>){
+    ("FINISHED",editable.iter().filter(|o|check_object_selected(o))
+        .map(|o|format!("Object is selected: {}",o.name)).collect()) }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn selected_only(){ let objs=vec![
+        Object{name:"A".into(),selected:true},Object{name:"B".into(),selected:false}];
+        assert_eq!(execute(&objs).1,vec!["Object is selected: A".to_string()]); } }

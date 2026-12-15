@@ -1,20 +1,10 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.NodeTree.0.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Cycles node tree visible only with Cycles engine.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.NodeTree.0.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] CyclesNodeTree
-// - [ ] poll
-// - [ ] context
+pub const STATUS: &str = "written-partial: bpy NodeTree registration (poll logic over stand-ins)";
+pub const BL_LABEL:&str="Cycles Node Tree"; pub const BL_ICON:&str="NONE";
+pub fn poll(render_engine:&str)->bool{ render_engine=="CYCLES" }
+pub fn registration()->Vec<&'static str>{ vec!["register_class(CyclesNodeTree)"] }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn poll_engine(){ assert!(poll("CYCLES")); assert!(!poll("BLENDER_EEVEE")); } }

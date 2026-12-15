@@ -1,18 +1,15 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.ops.4.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Undoable operator call via second positional argument.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.ops.4.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy.ops undo stack handling (call spec over stand-ins)";
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct OpCall{ pub idname:&'static str,
+    pub execution_context:&'static str, pub undo:bool }
+pub const EXAMPLE:OpCall=OpCall{idname:"mesh.primitive_cube_add",
+    execution_context:"EXEC_DEFAULT",undo:true};
+pub fn pushed_to_undo(call:&OpCall,nested:bool)->bool{
+    // Default false for scripts; nested calls: outer call suppresses undo.
+    call.undo && !nested }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn undo_rules(){ assert!(pushed_to_undo(&EXAMPLE,false));
+        assert!(!pushed_to_undo(&EXAMPLE,true)); } }

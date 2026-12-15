@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.ops.3.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Maximize 3D view in every window via temp_override.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.ops.3.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 16;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written-partial: bpy window/area context override and screen operator (search logic over stand-ins)";
+#[derive(Clone,Debug,PartialEq)] pub struct Area{ pub area_type:String }
+#[derive(Clone,Debug,PartialEq)] pub struct Window{ pub areas:Vec<Area> }
+pub fn first_view3d(window:&Window)->Option<usize>{
+    window.areas.iter().position(|a|a.area_type=="VIEW_3D") }
+pub fn maximize_calls(windows:&[Window])->Vec<(usize,usize,&'static str)>{
+    windows.iter().enumerate().filter_map(|(wi,w)|
+        first_view3d(w).map(|ai|(wi,ai,"screen.screen_full_area"))).collect() }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn one_per_window(){ let ws=vec![
+        Window{areas:vec![Area{area_type:"VIEW_3D".into()},Area{area_type:"VIEW_3D".into()}]},
+        Window{areas:vec![Area{area_type:"IMAGE_EDITOR".into()}]}];
+        assert_eq!(maximize_calls(&ws).len(),1); } }

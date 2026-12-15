@@ -1,21 +1,22 @@
-//! Scaffold stub for upstream Blender file `doc/python_api/examples/bpy.types.Macro.0.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Macro operator: translate then rotate active object.
+//! Example/tool logic over plain Rust stand-ins; named omissions in STATUS are not executed here.
 pub const ORIGINAL_PATH: &str = "doc/python_api/examples/bpy.types.Macro.0.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 50;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] OBJECT_OT_simple_macro
-// - [ ] poll
-// - [ ] register
-// - [ ] unregister
+pub const STATUS: &str = "written-partial: bpy Macro registration/define and ops call (macro steps over stand-ins)";
+#[derive(Clone,Debug,PartialEq)] pub struct MacroStep{ pub operator:&'static str,
+    pub properties:Vec<(&'static str,String)> }
+pub const BL_IDNAME:&str="object.simple_macro";
+pub const BL_LABEL:&str="Simple Transform Macro";
+pub const BL_OPTIONS:[&str;2]=["REGISTER","UNDO"];
+pub fn poll(has_active_object:bool)->bool{ has_active_object }
+pub fn define_steps()->Vec<MacroStep>{ vec![
+    MacroStep{operator:"transform.translate",properties:vec![
+        ("value","(1.0, 0.0, 0.0)".into()),("constraint_axis","(True, False, False)".into())]},
+    MacroStep{operator:"transform.rotate",properties:vec![
+        ("value","0.785398".into()),("orient_axis","Z".into())]}] }
+pub fn register_steps()->Vec<&'static str>{ vec![
+    "register_class(OBJECT_OT_simple_macro)","define translate","define rotate"] }
+#[cfg(test)] mod tests{ use super::*;
+    #[test] fn macro_steps(){ assert!(poll(true)); assert!(!poll(false));
+        let steps=define_steps(); assert_eq!(steps.len(),2);
+        assert_eq!(steps[1].properties[0].1,"0.785398"); } }
