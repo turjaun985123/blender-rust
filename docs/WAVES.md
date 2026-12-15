@@ -46,7 +46,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/python (Wave 19) | 24 | 185 | 0 | 28,410 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback, PY5 bpy_app/handlers/msgbus, PY6 gpu_py/bpy_app, PY7 (28 generic/gpu_py), PY8 (18 bmesh_py), PY9 |
 
-| scripts (Wave 25) | 141 | 291 | 399 | 181,815 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts |
+| scripts (Wave 25) | 157 | 339 | 335 | 191,402 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9, SCR10, SCR11, scripts, scripts |
 
 | extern (Wave 24) | 61 | 123 | 1110 | 50,931 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern |
 
@@ -110,4 +110,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ktx_bridge (Wave 23) | 4 | 3 | 0 | 1,598 | intern/ktx_bridge |
 
-Cumulative: 3852 written + 4599 written-partial + 3329 stub = 11,782.
+Cumulative: 3868 written + 4647 written-partial + 3265 stub = 11,782.

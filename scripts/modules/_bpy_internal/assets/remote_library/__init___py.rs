@@ -1,18 +1,29 @@
-//! Scaffold stub for upstream Blender file `scripts/modules/_bpy_internal/assets/remote_library/__init__.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! `blender -c asset_listing` entry point, late-importing the cli module
+//! so it (and its dependencies) load only when actually used.
 pub const ORIGINAL_PATH: &str = "scripts/modules/_bpy_internal/assets/remote_library/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 27;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] asset_listing_main
+pub const STATUS: &str = "written";
+pub const SUBMODULES: &[&str] = &["asset_downloader", "blender_asset_library_openapi", "cli",
+    "cli_listing_downloader", "cli_listing_generator", "cli_listing_generator_asset_finder",
+    "cli_listing_generator_pagination", "hashing", "http_metadata", "json_parsing",
+    "listing_asset_catalogs", "listing_common", "listing_downloader", "sync_mutex"];
+/// Outcome of the late-imported `cli.main(args)` stand-in.
+pub enum CliOutcome { Ok, SystemExitInt(i32), SystemExitOther, Raised(String) }
+/// Port of `asset_listing_main`: int SystemExit codes pass through, other
+/// SystemExit payloads become 2, other exceptions print a traceback and
+/// become 1, success is 0.
+pub fn asset_listing_main<F: FnOnce(&[String]) -> CliOutcome>(args: &[String], cli_main: F) -> i32 {
+    match cli_main(args) {
+        CliOutcome::Ok => 0,
+        CliOutcome::SystemExitInt(code) => code,
+        CliOutcome::SystemExitOther => 2,
+        CliOutcome::Raised(traceback) => { eprintln!("{traceback}"); 1 }
+    }
+}
+#[cfg(test)] mod tests { use super::*;
+    #[test] fn exit_codes() {
+        assert_eq!(asset_listing_main(&[], |_| CliOutcome::Ok), 0);
+        assert_eq!(asset_listing_main(&[], |_| CliOutcome::SystemExitInt(7)), 7);
+        assert_eq!(asset_listing_main(&[], |_| CliOutcome::SystemExitOther), 2);
+        assert_eq!(asset_listing_main(&[], |_| CliOutcome::Raised("tb".into())), 1);
+    } }

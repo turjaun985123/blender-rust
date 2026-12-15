@@ -1,18 +1,62 @@
-//! Scaffold stub for upstream Blender file `scripts/freestyle/styles/contour.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Freestyle style module: Draws each object's visible contour
+//! Pipeline (select/chain/split/sort/create) extracted in full as data;
+//! execution against the Freestyle kernel (bpy/freestyle bindings) is the named omission.
 pub const ORIGINAL_PATH: &str = "scripts/freestyle/styles/contour.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 33;
+pub const STATUS: &str = "written-partial: freestyle kernel execution (Operators/predicates/shaders are data, not run)";
+pub const PURPOSE: &str = "Draws each object's visible contour";
+pub const AUTHOR: &str = "Stephane Grabli";
+pub const DATE: &str = "04/08/2005";
+/// (module, imported names) in source order, complete.
+pub const IMPORTS: &[(&str, &[&str])] = &[("freestyle.chainingiterators", &["ChainPredicateIterator"]), ("freestyle.predicates", &["AndUP1D", "ContourUP1D", "NotUP1D", "QuantitativeInvisibilityUP1D", "SameShapeIdBP1D", "TrueUP1D"]), ("freestyle.shaders", &["ConstantThicknessShader", "IncreasingColorShader"]), ("freestyle.types", &["Operators"])];
+#[derive(Clone, Debug, PartialEq)]
+pub enum Expr { Call(&'static str, Vec<Expr>), Kw(&'static str, Box<Expr>), Name(&'static str),
+    Attr(&'static str, &'static str), Num(f64), Str(&'static str), Bool(bool), Neg(Box<Expr>), List(Vec<Expr>) }
+impl Expr {
+    pub fn head(&self) -> Option<&'static str> { match self { Expr::Call(n, _) => Some(n), _ => None } }
+    pub fn args(&self) -> &[Expr] { match self { Expr::Call(_, a) => a, _ => &[] } }
+    /// All call heads in this tree, depth-first (predicate/shader/iterator names used).
+    pub fn call_heads(&self, out: &mut Vec<&'static str>) {
+        if let Expr::Call(n, a) = self { out.push(n); for x in a { x.call_heads(out); } }
+        if let Expr::List(a) = self { for x in a { x.call_heads(out); } }
+        if let Expr::Kw(_, v) | Expr::Neg(v) = self { v.call_heads(out); }
+    }
+    pub fn numeric_args(&self) -> Vec<f64> {
+        self.args().iter().filter_map(|a| match a { Expr::Num(v) => Some(*v),
+            Expr::Neg(v) => if let Expr::Num(x) = **v { Some(-x) } else { None }, _ => None }).collect()
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+pub enum Step { Assign(&'static str, Expr), Op(&'static str, Vec<Expr>) }
+impl Step {
+    pub fn op_name(&self) -> Option<&'static str> { match self { Step::Op(n, _) => Some(n), _ => None } }
+}
+/// The module body in source order: assignments and Operators.* calls, complete.
+pub fn pipeline() -> Vec<Step> { vec![Step::Op("select", vec![Expr::Call("AndUP1D", vec![Expr::Call("QuantitativeInvisibilityUP1D", vec![Expr::Num(0.0)]), Expr::Call("ContourUP1D", vec![])])]),
+    Step::Assign("bpred", Expr::Call("SameShapeIdBP1D", vec![])),
+    Step::Assign("upred", Expr::Call("AndUP1D", vec![Expr::Call("QuantitativeInvisibilityUP1D", vec![Expr::Num(0.0)]), Expr::Call("ContourUP1D", vec![])])),
+    Step::Op("bidirectional_chain", vec![Expr::Call("ChainPredicateIterator", vec![Expr::Name("upred"), Expr::Name("bpred")]), Expr::Call("NotUP1D", vec![Expr::Call("QuantitativeInvisibilityUP1D", vec![Expr::Num(0.0)])])]),
+    Step::Assign("shaders_list", Expr::List(vec![Expr::Call("ConstantThicknessShader", vec![Expr::Num(5.0)]), Expr::Call("IncreasingColorShader", vec![Expr::Num(0.8), Expr::Num(0.0), Expr::Num(0.0), Expr::Num(1.0), Expr::Num(0.1), Expr::Num(0.0), Expr::Num(0.0), Expr::Num(1.0)])])),
+    Step::Op("create", vec![Expr::Call("TrueUP1D", vec![]), Expr::Name("shaders_list")])] }
+pub fn operator_sequence() -> Vec<&'static str> {
+    pipeline().iter().filter_map(|s| s.op_name()).collect()
+}
+/// Shader constructors from the `shaders_list` assignment, in order.
+pub fn shaders() -> Vec<Expr> {
+    for s in pipeline() { if let Step::Assign("shaders_list", Expr::List(items)) = s { return items; } }
+    Vec::new()
+}
+pub fn shader_names() -> Vec<&'static str> { shaders().iter().filter_map(|e| e.head()).collect() }
+/// Sanity invariants every style module satisfies: a selection happens,
+/// chaining precedes creation, and creation is the final operator call.
+pub fn validate() -> Result<(), &'static str> {
+    let ops = operator_sequence();
+    if !ops.contains(&"select") { return Err("no select"); }
+    if ops.last() != Some(&"create") { return Err("create is not last"); }
+    if shaders().is_empty() { return Err("empty shaders_list"); }
+    Ok(())
+}
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)] mod tests { use super::*;
+    #[test] fn pipeline_shape() { assert!(validate().is_ok()); assert!(!shader_names().is_empty());
+        assert_eq!(operator_sequence().last(), Some(&"create")); } }
