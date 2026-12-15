@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `extern/bullet2/src/BulletCollision/CollisionShapes/btCollisionMargin.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of Bullet Physics `extern/bullet2/src/BulletCollision/CollisionShapes/btCollisionMargin.h` as vendored in Blender.
+//! Bullet is (c) Erwin Coumans and contributors, zlib licence; this is an
+//! independent reimplementation of its public types and behaviour, with no
+//! copied C/C++ text. Self-contained: sibling modules are not wired yet.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/bullet2/src/BulletCollision/CollisionShapes/btCollisionMargin.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// CONVEX_DISTANCE_MARGIN: default margin for convex shapes derived from
+/// btConvexInternalShape.
+pub const CONVEX_DISTANCE_MARGIN:f32=0.04;
+/// Shapes clamp their margin to at most this fraction of the smallest
+/// half extent so implicit dimensions stay positive.
+pub fn clamped_margin(requested:f32,smallest_half_extent:f32)->f32{
+ requested.max(0.0).min(smallest_half_extent.max(0.0))}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn margin_value(){assert_eq!(CONVEX_DISTANCE_MARGIN,0.04);
+  assert_eq!(clamped_margin(0.04,0.01),0.01);assert_eq!(clamped_margin(-1.0,1.0),0.0);}}
