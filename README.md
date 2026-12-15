@@ -3,7 +3,7 @@
 An unofficial, file-by-file, folder-by-folder **scaffold mirror of Blender**,
 created as the starting point for a future Rust conversion.
 
-> **Status: Wave 1 (blenlib) written — 517/517 files (303 written, 214 written-partial, 0 stub), unverified.** See `docs/WAVE1.md`. The rest of the tree is still scaffold.
+> **Status: Wave 1 (blenlib) + Wave 2 (bmesh) written — 667/11,782 code files (372 written, 295 written-partial), unverified.** See `docs/WAVES.md`. Writing continues end-to-end, module after module, pushed continuously.
 > Every upstream file has exactly one counterpart here, so the conversion
 > can proceed module by module against a complete map of the tree.
 
