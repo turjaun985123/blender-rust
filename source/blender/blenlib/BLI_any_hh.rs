@@ -76,9 +76,8 @@ impl Any {
         if self.is::<T>() { Some(self.get::<T>()) } else { None }
     }
 }
-impl<T: Clone + 'static> From<T> for Any {
-    fn from(value: T) -> Self { Self::from_value(value) }
-}
+// No blanket `impl<T> From<T> for Any`: it conflicts with the core
+// `From<Any> for Any`. Use `Any::from_value` / `emplace`.
 
 #[cfg(test)]
 mod tests {

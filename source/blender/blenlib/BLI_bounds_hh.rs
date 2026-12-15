@@ -12,9 +12,9 @@ pub const STATUS: &str = "written-partial";
 use std::ops::{Add, Div, Mul, Sub};
 
 /// Element type supporting component-wise min/max and arithmetic.
-pub trait BoundValue:
-    Copy + PartialOrd + Add<Output = Self> + Sub<Output = Self>
-{
+pub trait BoundValue: Copy + PartialOrd {
+    fn add(self, other: Self) -> Self;
+    fn sub(self, other: Self) -> Self;
     fn comp_min(self, other: Self) -> Self;
     fn comp_max(self, other: Self) -> Self;
     fn midpoint(self, other: Self) -> Self;
@@ -27,6 +27,8 @@ pub trait BoundValue:
 macro_rules! scalar_bound {
     ($($t:ty),*) => {$(
         impl BoundValue for $t {
+            fn add(self, o: Self) -> Self { self + o }
+            fn sub(self, o: Self) -> Self { self - o }
             fn comp_min(self, o: Self) -> Self { if self < o { self } else { o } }
             fn comp_max(self, o: Self) -> Self { if self > o { self } else { o } }
             fn midpoint(self, o: Self) -> Self { (self + o) / 2.0 }
@@ -40,6 +42,8 @@ macro_rules! scalar_bound {
 }
 scalar_bound!(f32, f64);
 impl BoundValue for i32 {
+    fn add(self, o: Self) -> Self { self + o }
+    fn sub(self, o: Self) -> Self { self - o }
     fn comp_min(self, o: Self) -> Self { self.min(o) }
     fn comp_max(self, o: Self) -> Self { self.max(o) }
     fn midpoint(self, o: Self) -> Self { (self + o) / 2 }
@@ -52,6 +56,12 @@ impl BoundValue for i32 {
 macro_rules! vec_bound {
     ($n:expr) => {
         impl<T: BoundValue> BoundValue for [T; $n] {
+            fn add(self, o: Self) -> Self {
+                std::array::from_fn(|i| self[i].add(o[i]))
+            }
+            fn sub(self, o: Self) -> Self {
+                std::array::from_fn(|i| self[i].sub(o[i]))
+            }
             fn comp_min(self, o: Self) -> Self {
                 std::array::from_fn(|i| self[i].comp_min(o[i]))
             }
@@ -78,14 +88,7 @@ macro_rules! vec_bound {
 vec_bound!(2);
 vec_bound!(3);
 vec_bound!(4);
-impl<T: BoundValue, const N: usize> Add for [T; N] {
-    type Output = Self;
-    fn add(self, o: Self) -> Self { std::array::from_fn(|i| self[i] + o[i]) }
-}
-impl<T: BoundValue, const N: usize> Sub for [T; N] {
-    type Output = Self;
-    fn sub(self, o: Self) -> Self { std::array::from_fn(|i| self[i] - o[i]) }
-}
+// No `impl Add/Sub for [T; N]` (orphan rule); use BoundValue::add/sub.
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Bounds<T> {
@@ -97,28 +100,28 @@ impl<T: BoundValue> Bounds<T> {
     pub fn from_point(p: T) -> Self { Self { min: p, max: p } }
     pub fn is_empty(&self) -> bool { self.max.any_less_or_equal(self.min) }
     pub fn center(&self) -> T { self.min.midpoint(self.max) }
-    pub fn size(&self) -> T { (self.max - self.min).abs() }
+    pub fn size(&self) -> T { self.max.sub(self.min).abs() }
     pub fn translate(&mut self, offset: T) {
-        self.min = self.min + offset;
-        self.max = self.max + offset;
+        self.min = self.min.add(offset);
+        self.max = self.max.add(offset);
     }
     pub fn scale_from_center(&mut self, scale: f64) {
         let center = self.center();
         let half = self.size().scale(0.5 * scale);
-        self.min = center - half;
-        self.max = center + half;
+        self.min = center.sub(half);
+        self.max = center.add(half);
     }
     pub fn resize(&mut self, new_size: T) {
-        self.min = self.center() - new_size.scale(0.5);
-        self.max = self.min + new_size;
+        self.min = self.center().sub(new_size.scale(0.5));
+        self.max = self.min.add(new_size);
     }
     pub fn recenter(&mut self, new_center: T) {
-        let offset = new_center - self.center();
+        let offset = new_center.sub(self.center());
         self.translate(offset);
     }
     pub fn pad(&mut self, padding: T) {
-        self.min = self.min - padding;
-        self.max = self.max + padding;
+        self.min = self.min.sub(padding);
+        self.max = self.max.add(padding);
     }
     pub fn contains(&self, point: T) -> bool {
         !point.any_less(self.min) && !point.any_greater(self.max)
@@ -183,10 +186,10 @@ pub fn min_max_masked<T: BoundValue>(indices: &[usize], values: &[T]) -> Option<
 pub fn min_max_with_radii<T: BoundValue>(values: &[T], radii: &[T]) -> Option<Bounds<T>> {
     assert_eq!(values.len(), radii.len());
     if values.is_empty() { return None; }
-    let mut result = Bounds::new(values[0] - radii[0], values[0] + radii[0]);
+    let mut result = Bounds::new(values[0].sub(radii[0]), values[0].add(radii[0]));
     for i in 1..values.len() {
-        result.min = result.min.comp_min(values[i] - radii[i]);
-        result.max = result.max.comp_max(values[i] + radii[i]);
+        result.min = result.min.comp_min(values[i].sub(radii[i]));
+        result.max = result.max.comp_max(values[i].add(radii[i]));
     }
     Some(result)
 }

@@ -64,19 +64,19 @@ binop!(Sub, sub, -);
 binop!(Mul, mul, *);
 binop!(Div, div, /);
 macro_rules! assignop {
-    ($trait:ident, $method:ident, $op:tt) => {
-        impl<T: Copy + $op<Output = T>, const N: usize> $trait for Vec<T, N> {
+    ($trait:ident, $method:ident, $base:ident, $op:tt) => {
+        impl<T: Copy + $base<Output = T>, const N: usize> $trait for Vec<T, N> {
             fn $method(&mut self, rhs: Self) { *self = *self $op rhs; }
         }
-        impl<T: Copy + $op<Output = T>, const N: usize> $trait<T> for Vec<T, N> {
+        impl<T: Copy + $base<Output = T>, const N: usize> $trait<T> for Vec<T, N> {
             fn $method(&mut self, rhs: T) { *self = *self $op Self::splat(rhs); }
         }
     };
 }
-assignop!(AddAssign, add_assign, Add);
-assignop!(SubAssign, sub_assign, Sub);
-assignop!(MulAssign, mul_assign, Mul);
-assignop!(DivAssign, div_assign, Div);
+assignop!(AddAssign, add_assign, Add, +);
+assignop!(SubAssign, sub_assign, Sub, -);
+assignop!(MulAssign, mul_assign, Mul, *);
+assignop!(DivAssign, div_assign, Div, /);
 impl<T: Copy + Neg<Output = T>, const N: usize> Neg for Vec<T, N> {
     type Output = Self;
     fn neg(self) -> Self { Self(self.0.map(|v| -v)) }

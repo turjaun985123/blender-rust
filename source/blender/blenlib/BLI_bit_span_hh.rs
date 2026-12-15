@@ -31,11 +31,16 @@ fn word_mask(start: usize, end: usize) -> u64 {
 }
 
 /// `blender::bits::BitSpan`.
-#[derive(Clone, Copy, Debug)]
+#[derive(Debug)]
 pub struct BitSpan<'a> {
     data: &'a [BitInt],
     bit_range: Range<usize>,
 }
+
+impl Clone for BitSpan<'_> {
+    fn clone(&self) -> Self { *self }
+}
+impl Copy for BitSpan<'_> {}
 
 /// `blender::bits::MutableBitSpan`.
 #[derive(Debug)]

@@ -6,7 +6,7 @@
 // `VArraySpan`/`MutableVArraySpan` materializing views; `SingleAsSpan`,
 // `VArrayRef`, devirtualization helpers.
 // Rust: trait objects (`Arc<dyn VArrayImpl>`) with lifetimes for borrowed
-// spans; interior mutability (`RefCell`) for mutable impls so `set` takes
+// spans; interior mutability (`Mutex`) for mutable impls so `set` takes
 // `&self` like upstream const-ness. Masked materialize takes `&[i64]`
 // indices (the `IndexMask` of `BLI_index_mask.hh` is not importable here).
 // Omissions (written-partial): `GVArray`/`GVMutableArray` conversion
@@ -15,7 +15,7 @@
 // uninitialized-destination materialize (safe slices only),
 // `print_mutable_varray_span_warning` diagnostic.
 
-use std::cell::RefCell;
+use std::sync::Mutex;
 use std::sync::Arc;
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_virtual_array.hh";
@@ -178,26 +178,26 @@ impl<'a, S: Send + Sync, T, G: Fn(&S) -> T + Send + Sync> VArrayImpl<T>
 
 /// Mutable span impl (original `VArrayImpl_For_Span<T>` as mutable).
 pub struct VMutableArrayImplForSpan<'a, T> {
-    data: RefCell<&'a mut [T]>,
+    data: Mutex<&'a mut [T]>,
 }
 impl<'a, T: Clone + Send + Sync> VArrayImpl<T> for VMutableArrayImplForSpan<'a, T> {
     fn size(&self) -> i64 {
-        self.data.borrow().len() as i64
+        self.data.lock().unwrap_or_else(|e| e.into_inner()).len() as i64
     }
     fn get(&self, index: i64) -> T {
-        self.data.borrow()[index as usize].clone()
+        self.data.lock().unwrap_or_else(|e| e.into_inner())[index as usize].clone()
     }
     fn common_info(&self) -> CommonVArrayInfo {
         CommonVArrayInfo { ty: CommonVArrayType::Span, may_have_ownership: false }
     }
-    // No `as_span`: the RefCell borrow cannot escape.
+    // No `as_span`: the Mutex guard cannot escape.
 }
 impl<'a, T: Clone + Send + Sync> VMutableArrayImpl<T> for VMutableArrayImplForSpan<'a, T> {
     fn set(&self, index: i64, value: T) {
-        self.data.borrow_mut()[index as usize] = value;
+        self.data.lock().unwrap_or_else(|e| e.into_inner())[index as usize] = value;
     }
     fn set_all(&self, src: &[T]) {
-        self.data.borrow_mut().clone_from_slice(src);
+        self.data.lock().unwrap_or_else(|e| e.into_inner()).clone_from_slice(src);
     }
 }
 
@@ -207,7 +207,7 @@ where
     G: Fn(&S) -> T + Send + Sync,
     F: Fn(&mut S, T) + Send + Sync,
 {
-    data: RefCell<&'a mut [S]>,
+    data: Mutex<&'a mut [S]>,
     get_func: G,
     set_func: F,
     _marker: std::marker::PhantomData<fn() -> T>,
@@ -218,10 +218,10 @@ where
     F: Fn(&mut S, T) + Send + Sync,
 {
     fn size(&self) -> i64 {
-        self.data.borrow().len() as i64
+        self.data.lock().unwrap_or_else(|e| e.into_inner()).len() as i64
     }
     fn get(&self, index: i64) -> T {
-        (self.get_func)(&self.data.borrow()[index as usize])
+        (self.get_func)(&self.data.lock().unwrap_or_else(|e| e.into_inner())[index as usize])
     }
 }
 impl<'a, S: Send + Sync, T: Clone, G, F> VMutableArrayImpl<T>
@@ -231,7 +231,7 @@ where
     F: Fn(&mut S, T) + Send + Sync,
 {
     fn set(&self, index: i64, value: T) {
-        (self.set_func)(&mut self.data.borrow_mut()[index as usize], value);
+        (self.set_func)(&mut self.data.lock().unwrap_or_else(|e| e.into_inner())[index as usize], value);
     }
 }
 
@@ -383,7 +383,7 @@ impl<'a, T: Clone + Send + Sync + 'a> VMutableArray<'a, T> {
     }
     /// Original: `VMutableArray::from_span(MutableSpan<T>)` (non-owning).
     pub fn from_span(values: &'a mut [T]) -> Self {
-        Self::from_impl(VMutableArrayImplForSpan { data: RefCell::new(values) })
+        Self::from_impl(VMutableArrayImplForSpan { data: Mutex::new(values) })
     }
     /// Original: `VMutableArray::from_derived_span<...>(MutableSpan<StructT>)`.
     pub fn from_derived_span<S, G, F>(values: &'a mut [S], get_func: G, set_func: F) -> Self
@@ -393,7 +393,7 @@ impl<'a, T: Clone + Send + Sync + 'a> VMutableArray<'a, T> {
         F: Fn(&mut S, T) + Send + Sync + 'a,
     {
         Self::from_impl(VMutableArrayImplForDerivedSpan {
-            data: RefCell::new(values),
+            data: Mutex::new(values),
             get_func,
             set_func,
             _marker: std::marker::PhantomData,
@@ -402,13 +402,13 @@ impl<'a, T: Clone + Send + Sync + 'a> VMutableArray<'a, T> {
     /// Original: `VMutableArray::from_container(ContainerT)` — owning,
     /// interior-mutable container.
     pub fn from_container(container: Vec<T>) -> Self {
-        struct Container<T>(RefCell<Vec<T>>);
+        struct Container<T>(Mutex<Vec<T>>);
         impl<T: Clone + Send + Sync> VArrayImpl<T> for Container<T> {
             fn size(&self) -> i64 {
-                self.0.borrow().len() as i64
+                self.0.lock().unwrap_or_else(|e| e.into_inner()).len() as i64
             }
             fn get(&self, index: i64) -> T {
-                self.0.borrow()[index as usize].clone()
+                self.0.lock().unwrap_or_else(|e| e.into_inner())[index as usize].clone()
             }
             fn common_info(&self) -> CommonVArrayInfo {
                 CommonVArrayInfo { ty: CommonVArrayType::Span, may_have_ownership: true }
@@ -416,13 +416,13 @@ impl<'a, T: Clone + Send + Sync + 'a> VMutableArray<'a, T> {
         }
         impl<T: Clone + Send + Sync> VMutableArrayImpl<T> for Container<T> {
             fn set(&self, index: i64, value: T) {
-                self.0.borrow_mut()[index as usize] = value;
+                self.0.lock().unwrap_or_else(|e| e.into_inner())[index as usize] = value;
             }
             fn set_all(&self, src: &[T]) {
-                self.0.borrow_mut().clone_from_slice(src);
+                self.0.lock().unwrap_or_else(|e| e.into_inner()).clone_from_slice(src);
             }
         }
-        Self::from_impl(Container(RefCell::new(container)))
+        Self::from_impl(Container(Mutex::new(container)))
     }
     /// Original: `set(index, value)`.
     pub fn set(&self, index: i64, value: T) {

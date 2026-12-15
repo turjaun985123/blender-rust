@@ -56,8 +56,8 @@ pub unsafe fn uninitialized_copy_n<T: Clone>(src: *const T, n: i64, dst: *mut T)
 }
 /// Convert-construct `n` elements of another type.
 /// # Safety: as `uninitialized_copy_n`, with `From: Into<To>` conversion.
-pub unsafe fn uninitialized_convert_n<From: Clone, To: From<From>>(
-    src: *const From, n: i64, dst: *mut To,
+pub unsafe fn uninitialized_convert_n<Src: Clone, To: From<Src>>(
+    src: *const Src, n: i64, dst: *mut To,
 ) {
     for i in 0..n {
         // SAFETY: forwarded.

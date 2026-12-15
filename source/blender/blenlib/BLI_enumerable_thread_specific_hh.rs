@@ -56,7 +56,10 @@ impl<T> EnumerableThreadSpecific<T> {
             .clone()
     }
     /// This thread's value (created on first use).
-    pub fn local(&self) -> LocalGuard<'_, T> {
+    pub fn local(&self) -> LocalGuard<'_, T>
+    where
+        T: 'static,
+    {
         // Leak-free guard: hold the Arc; lock per access via Deref is not
         // possible, so lock eagerly and keep both alive in the guard.
         let arc = self.local_arc();
