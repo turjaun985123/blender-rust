@@ -110,4 +110,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ktx_bridge (Wave 23) | 4 | 3 | 0 | 1,598 | intern/ktx_bridge |
 
-Cumulative: 3884 written + 4682 written-partial + 3214 stub = 11,782.
+| intern/eigen (Wave 23) | 6 | 4 | 0 | 1,878 | intern/eigen |
+
+Cumulative: 3890 written + 4686 written-partial + 3204 stub = 11,782.
