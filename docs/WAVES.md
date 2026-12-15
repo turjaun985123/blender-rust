@@ -16,6 +16,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 | source/blender/bmesh (Wave 2) | 69 | 81 | 0 | 67,001 | b10 `0e8f1cf3`, b1 `de191899`, b5 `b5b91cc1`, b3 `289628af`, b7 `a7bc6580`, b8 `0ec32f6b`, b6 `03dc3f03`, b4 `b77516a9`, b9 `cf1544bf`, b2 log/marking/mesh/normals — bmesh complete |
 
 
-| source/blender/blenkernel (Wave 3) | 46 | 273 | 257 | 87,332 | BK9 `f05eba9f`, BK4 `99ec2eb9`, BK5 `c7c45fec`, BK6 `73e12915`, BK3 geometry/grease-pencil/image/lib headers, BK7 action/anim intern, BK10 project/blendfile/boids/bpath, BK2 collection/curve/customdata headers, BK1 action/attribute/bake headers, BK8 annotations/armature/asset, BK15 curves, BK17 displist/dynamicpaint, BK12 collection/collision/color, BK14 cryptomatte/curve, BK11 brush/bvh/camera/cloth, BK16 customdata/data-transfer/deform |
+| source/blender/blenkernel (Wave 3) | 55 | 275 | 246 | 90,799 | BK9 `f05eba9f`, BK4 `99ec2eb9`, BK5 `c7c45fec`, BK6 `73e12915`, BK3 geometry/grease-pencil/image/lib headers, BK7 action/anim intern, BK10 project/blendfile/boids/bpath, BK2 collection/curve/customdata headers, BK1 action/attribute/bake headers, BK8 annotations/armature/asset, BK15 curves, BK17 displist/dynamicpaint, BK12 collection/collision/color, BK14 cryptomatte/curve, BK11 brush/bvh/camera/cloth, BK16 customdata/data-transfer/deform, BK19 fluid/freestyle/geometry-components |
 
-Cumulative: 401 written + 537 written-partial + 10774 stub = 11,782.
+Cumulative: 410 written + 539 written-partial + 10763 stub = 11,782.
