@@ -142,4 +142,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/SRC_blendthumb (Wave 27) | 0 | 0 | 0 | 0 | SRC_blendthumb |
 
-Cumulative: 4304 written + 5230 written-partial + 2246 stub = 11,782.
+| source/blender/SRC_cpucheck (Wave 27) | 0 | 0 | 0 | 0 | SRC_cpucheck |
+
+Cumulative: 4304 written + 5228 written-partial + 2248 stub = 11,782.
