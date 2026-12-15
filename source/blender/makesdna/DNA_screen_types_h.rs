@@ -27,7 +27,7 @@ pub const STATUS: &str = "written-partial: AssetShelfSettings methods AssetShelf
 
 /// Doubly-linked list head, duplicated from `DNA_listBase.h`.
 /// Written to .blend files as two pointers; never change this layout.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Copy, Debug, Hash)]
 #[repr(C)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
@@ -655,7 +655,7 @@ impl Default for vec2s {
 
 /// Neighbour type duplicated from `DNA_ID.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ID {
@@ -1170,7 +1170,7 @@ impl From<i16> for eScreen_Redraws_Flag {
     fn from(bits: i16) -> Self { Self(bits) }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct bScreen {
@@ -1482,7 +1482,7 @@ impl Default for LayoutPanelState {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct Panel {
@@ -1794,7 +1794,7 @@ pub const UI_LIST_AUTO_SIZE_THRESHOLD: i32 = 1;
 
 pub type uiListFreeRuntimeDataFunc = Option<extern "C" fn(*mut uiList)>;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct uiListDyn {
@@ -2636,7 +2636,7 @@ pub fn rgn_align_enum_from_mask(align: eRegion_Alignment) -> eRegion_Alignment {
     align & eRegion_Alignment((1 << 4) - 1)
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ARegion {

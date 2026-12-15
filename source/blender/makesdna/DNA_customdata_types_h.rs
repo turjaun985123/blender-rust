@@ -217,7 +217,7 @@ pub const CD_FLAG_RUNTIME_NOINTERP: eCustomDataLayer_Flag = eCustomDataLayer_Fla
 
 /// DNA struct `CustomDataLayer`; member order is serialization-relevant.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Copy)]
 pub struct CustomDataLayer {
     pub r#type: eCustomDataType,
     pub offset: i32,

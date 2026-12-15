@@ -39,7 +39,7 @@ impl Default for Link {
 /// List element carrying an untyped payload pointer, for cases where
 /// a dedicated element struct is not worthwhile.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct LinkData {
     pub next: *mut LinkData,
     pub prev: *mut LinkData,
@@ -59,7 +59,7 @@ impl Default for LinkData {
 /// The basic double linked-list head: first and last element, both
 /// untyped. Never change the size or definition of this struct.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
     pub last_: *mut core::ffi::c_void,

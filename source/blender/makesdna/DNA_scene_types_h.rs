@@ -27,7 +27,7 @@ pub const STATUS: &str = "written-partial: function-like macro BASE_VISIBLE (dep
 
 /// Doubly-linked list head, duplicated from `DNA_listBase.h`.
 /// Written to .blend files as two pointers; never change this layout.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Copy, Debug, Hash)]
 #[repr(C)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
@@ -2064,7 +2064,7 @@ impl Default for ColorManagedDisplaySettings {
 
 /// Neighbour type duplicated from `DNA_color_types.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ColorManagedViewSettings {
@@ -2292,7 +2292,7 @@ impl Default for View3DCursor {
 
 /// Neighbour type duplicated from `DNA_view3d_types.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct View3DShading {
@@ -2442,7 +2442,7 @@ impl Default for CurveMapping {
 
 /// Neighbour type duplicated from `DNA_ID.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ID {
@@ -6287,7 +6287,7 @@ impl From<i32> for eParticleEdit_SelectMode {
     fn from(bits: i32) -> Self { Self(bits) }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ParticleEditSettings {
@@ -6920,7 +6920,7 @@ impl Default for GP_Sculpt_Guide {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct GP_Sculpt_Settings {
@@ -9964,7 +9964,7 @@ impl From<i32> for eScene_IterFlag {
     fn from(bits: i32) -> Self { Self(bits) }
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct Scene {

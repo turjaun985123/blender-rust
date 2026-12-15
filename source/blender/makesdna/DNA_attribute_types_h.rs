@@ -24,7 +24,7 @@ pub struct ImplicitSharingInfoHandle { pub _opaque: [u8; 0] }
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct AttributeArray {
     pub data: *mut core::ffi::c_void,
@@ -47,7 +47,7 @@ impl Default for AttributeArray {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct AttributeSingle {
     pub data: *mut core::ffi::c_void,
@@ -64,7 +64,7 @@ impl Default for AttributeSingle {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct Attribute {
     pub name: *mut core::ffi::c_char,

@@ -27,7 +27,7 @@ pub const STATUS: &str = "written-partial: Object methods object_to_world, world
 
 /// Doubly-linked list head, duplicated from `DNA_listBase.h`.
 /// Written to .blend files as two pointers; never change this layout.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Copy, Debug, Hash)]
 #[repr(C)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
@@ -557,7 +557,7 @@ impl Default for bAnimVizSettings {
 
 /// Neighbour type duplicated from `DNA_ID.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ID {

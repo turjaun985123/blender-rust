@@ -60,8 +60,8 @@ impl eConstraintTargetFlag {
 impl core::ops::BitOr for eConstraintTargetFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eConstraintTargetFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eConstraintTargetFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eConstraintTargetFlag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eConstraintTargetFlag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eConstraintTargetFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eConstraintTargetFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eConstraintTargetFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -98,8 +98,8 @@ impl eGeometryAttributeConstraint_Flags {
 impl core::ops::BitOr for eGeometryAttributeConstraint_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eGeometryAttributeConstraint_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eGeometryAttributeConstraint_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eGeometryAttributeConstraint_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eGeometryAttributeConstraint_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eGeometryAttributeConstraint_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eGeometryAttributeConstraint_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eGeometryAttributeConstraint_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `u8` in the original layout.
@@ -195,8 +195,8 @@ impl eBConstraint_Flags {
 impl core::ops::BitOr for eBConstraint_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eBConstraint_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eBConstraint_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eBConstraint_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eBConstraint_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eBConstraint_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eBConstraint_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eBConstraint_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i8` in the original layout.
@@ -245,8 +245,8 @@ impl eCopyRotation_Flags {
 impl core::ops::BitOr for eCopyRotation_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCopyRotation_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCopyRotation_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCopyRotation_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCopyRotation_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCopyRotation_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCopyRotation_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCopyRotation_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i8` in the original layout.
@@ -280,8 +280,8 @@ impl eCopyLocation_Flags {
 impl core::ops::BitOr for eCopyLocation_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCopyLocation_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCopyLocation_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCopyLocation_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCopyLocation_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCopyLocation_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCopyLocation_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCopyLocation_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -301,8 +301,8 @@ impl eCopyScale_Flags {
 impl core::ops::BitOr for eCopyScale_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCopyScale_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCopyScale_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCopyScale_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCopyScale_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCopyScale_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCopyScale_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCopyScale_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -317,8 +317,8 @@ impl eCopyTransforms_Flags {
 impl core::ops::BitOr for eCopyTransforms_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCopyTransforms_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCopyTransforms_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCopyTransforms_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCopyTransforms_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCopyTransforms_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCopyTransforms_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCopyTransforms_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i8` in the original layout.
@@ -407,8 +407,8 @@ impl eActionConstraint_Flags {
 impl core::ops::BitOr for eActionConstraint_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eActionConstraint_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eActionConstraint_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eActionConstraint_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eActionConstraint_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eActionConstraint_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eActionConstraint_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eActionConstraint_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i8` in the original layout.
@@ -474,8 +474,8 @@ impl eShrinkwrap_Flags {
 impl core::ops::BitOr for eShrinkwrap_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eShrinkwrap_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eShrinkwrap_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eShrinkwrap_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eShrinkwrap_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eShrinkwrap_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eShrinkwrap_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eShrinkwrap_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -492,8 +492,8 @@ impl eFollowPath_Flags {
 impl core::ops::BitOr for eFollowPath_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eFollowPath_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eFollowPath_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eFollowPath_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eFollowPath_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eFollowPath_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eFollowPath_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eFollowPath_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -508,8 +508,8 @@ impl eTrackTo_Flags {
 impl core::ops::BitOr for eTrackTo_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eTrackTo_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eTrackTo_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eTrackTo_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eTrackTo_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eTrackTo_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eTrackTo_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eTrackTo_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
@@ -556,8 +556,8 @@ impl eClampTo_Flags {
 impl core::ops::BitOr for eClampTo_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eClampTo_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eClampTo_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eClampTo_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eClampTo_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eClampTo_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eClampTo_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eClampTo_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -586,8 +586,8 @@ impl eKinematic_Flags {
 impl core::ops::BitOr for eKinematic_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eKinematic_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eKinematic_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eKinematic_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eKinematic_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eKinematic_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eKinematic_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eKinematic_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -609,8 +609,8 @@ impl eSplineIK_Flags {
 impl core::ops::BitOr for eSplineIK_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eSplineIK_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eSplineIK_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eSplineIK_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eSplineIK_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eSplineIK_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eSplineIK_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eSplineIK_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -648,8 +648,8 @@ impl eArmature_Flags {
 impl core::ops::BitOr for eArmature_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eArmature_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eArmature_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eArmature_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eArmature_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eArmature_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eArmature_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eArmature_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -664,8 +664,8 @@ impl eFloor_Flags {
 impl core::ops::BitOr for eFloor_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eFloor_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eFloor_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eFloor_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eFloor_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eFloor_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eFloor_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eFloor_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -680,8 +680,8 @@ impl eTransformLimits_Flags2 {
 impl core::ops::BitOr for eTransformLimits_Flags2 { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eTransformLimits_Flags2 { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eTransformLimits_Flags2 { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eTransformLimits_Flags2 { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eTransformLimits_Flags2 { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eTransformLimits_Flags2 { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eTransformLimits_Flags2 { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eTransformLimits_Flags2 { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -701,8 +701,8 @@ impl eTransformLimits_Flags {
 impl core::ops::BitOr for eTransformLimits_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eTransformLimits_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eTransformLimits_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eTransformLimits_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eTransformLimits_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eTransformLimits_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eTransformLimits_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eTransformLimits_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -720,8 +720,8 @@ impl eRotLimit_Flags {
 impl core::ops::BitOr for eRotLimit_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eRotLimit_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eRotLimit_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eRotLimit_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eRotLimit_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eRotLimit_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eRotLimit_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eRotLimit_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -737,8 +737,8 @@ impl eDistLimit_Flag {
 impl core::ops::BitOr for eDistLimit_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eDistLimit_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eDistLimit_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eDistLimit_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eDistLimit_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eDistLimit_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eDistLimit_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eDistLimit_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -773,8 +773,8 @@ impl eChildOf_Flags {
 impl core::ops::BitOr for eChildOf_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eChildOf_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eChildOf_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eChildOf_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eChildOf_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eChildOf_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eChildOf_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eChildOf_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -804,8 +804,8 @@ impl ePivotConstraint_Flag {
 impl core::ops::BitOr for ePivotConstraint_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for ePivotConstraint_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for ePivotConstraint_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for ePivotConstraint_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for ePivotConstraint_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for ePivotConstraint_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for ePivotConstraint_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for ePivotConstraint_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -822,8 +822,8 @@ impl eFollowTrack_Flags {
 impl core::ops::BitOr for eFollowTrack_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eFollowTrack_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eFollowTrack_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eFollowTrack_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eFollowTrack_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eFollowTrack_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eFollowTrack_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eFollowTrack_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
@@ -848,8 +848,8 @@ impl eCameraSolver_Flags {
 impl core::ops::BitOr for eCameraSolver_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCameraSolver_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCameraSolver_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCameraSolver_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCameraSolver_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCameraSolver_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCameraSolver_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCameraSolver_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -865,8 +865,8 @@ impl eObjectSolver_Flags {
 impl core::ops::BitOr for eObjectSolver_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eObjectSolver_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eObjectSolver_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eObjectSolver_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eObjectSolver_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eObjectSolver_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eObjectSolver_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eObjectSolver_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -882,13 +882,13 @@ impl eStretchTo_Flags {
 impl core::ops::BitOr for eStretchTo_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eStretchTo_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eStretchTo_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eStretchTo_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eStretchTo_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eStretchTo_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eStretchTo_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eStretchTo_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct bConstraint {
     pub next: Option<Box<bConstraint>>,
@@ -919,8 +919,8 @@ impl Default for bConstraint {
             tarspace: eBConstraint_SpaceTypes::CONSTRAINT_SPACE_WORLD,
             ui_expand_flag: 0,
             space_object: None,
-            space_subtarget: Default::default(),
-            name: Default::default(),
+            space_subtarget: core::array::from_fn(|_| Default::default()),
+            name: core::array::from_fn(|_| Default::default()),
             enforce: 1.0,
             headtail: 0.0,
             lin_error: 0.0,
@@ -953,7 +953,7 @@ impl Default for bConstraintTarget {
             next: None,
             prev: None,
             tar: None,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             matrix: core::array::from_fn(|_| core::array::from_fn(|_| 0.0)),
             space: eBConstraint_SpaceTypes::CONSTRAINT_SPACE_WORLD,
             _pad1: 0,
@@ -995,9 +995,9 @@ impl Default for bKinematicConstraint {
             flag: eKinematic_Flags(0),
             rootbone: 0,
             max_rootbone: 0,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             poletar: None,
-            polesubtarget: Default::default(),
+            polesubtarget: core::array::from_fn(|_| Default::default()),
             poleangle: 0.0,
             weight: 0.0,
             orientweight: 0.0,
@@ -1085,7 +1085,7 @@ impl Default for bTrackToConstraint {
             reserved2: eUpAxis_Modes::UP_Y,
             flags: eTrackTo_Flags(0),
             _pad: core::array::from_fn(|_| 0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1110,7 +1110,7 @@ impl Default for bRotateLikeConstraint {
             euler_order: eConstraint_EulerOrder::CONSTRAINT_EULER_AUTO,
             mix_mode: eCopyRotation_MixMode::ROTLIKE_MIX_REPLACE,
             _pad: core::array::from_fn(|_| 0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1131,7 +1131,7 @@ impl Default for bLocateLikeConstraint {
             tar: None,
             flag: eCopyLocation_Flags(0),
             reserved1: 0,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1152,7 +1152,7 @@ impl Default for bSizeLikeConstraint {
             tar: None,
             flag: eCopyScale_Flags::SIZELIKE_MULTIPLY,
             power: 0.0,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1196,7 +1196,7 @@ impl Default for bTransLikeConstraint {
             flag: eCopyTransforms_Flags(0),
             mix_mode: eCopyTransforms_MixMode::TRANSLIKE_MIX_REPLACE,
             _pad: core::array::from_fn(|_| 0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1220,7 +1220,7 @@ impl Default for bMinMaxConstraint {
             minmaxflag: 0,
             offset: 0.0,
             flag: eFloor_Flags(0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             _pad: 0,
         }
     }
@@ -1264,9 +1264,9 @@ impl Default for bActionConstraint {
             eval_time: 0.0,
             act: None,
             action_slot_handle: 0,
-            last_slot_identifier: Default::default(),
+            last_slot_identifier: core::array::from_fn(|_| Default::default()),
             _pad1: core::array::from_fn(|_| 0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1287,7 +1287,7 @@ impl Default for bLockTrackConstraint {
             tar: None,
             trackflag: eTrackToAxis_Modes::TRACK_X,
             lockflag: eLockAxis_Modes::LOCK_X,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1308,7 +1308,7 @@ impl Default for bDampTrackConstraint {
             tar: None,
             trackflag: eTrackToAxis_Modes::TRACK_X,
             _pad: core::array::from_fn(|_| 0),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1366,7 +1366,7 @@ impl Default for bStretchToConstraint {
             bulge_min: 0.0,
             bulge_max: 0.0,
             bulge_smooth: 0.0,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1449,7 +1449,7 @@ impl Default for bChildOfConstraint {
             flag: eChildOf_Flags(eChildOf_Flags::CHILDOF_ALL),
             _pad: core::array::from_fn(|_| 0),
             invmat: core::array::from_fn(|_| core::array::from_fn(|_| 0.0)),
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -1488,7 +1488,7 @@ impl Default for bTransformConstraint {
     fn default() -> Self {
         Self {
             tar: None,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             from: eTransform_ToFrom::TRANS_LOCATION,
             to: eTransform_ToFrom::TRANS_LOCATION,
             map: Default::default(),
@@ -1530,7 +1530,7 @@ impl Default for bPivotConstraint {
     fn default() -> Self {
         Self {
             tar: None,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             offset: core::array::from_fn(|_| 0.0),
             rotAxis: ePivotConstraint_Axis::PIVOTCON_AXIS_X_NEG,
             flag: ePivotConstraint_Flag(0),
@@ -1646,7 +1646,7 @@ impl Default for bDistLimitConstraint {
     fn default() -> Self {
         Self {
             tar: None,
-            subtarget: Default::default(),
+            subtarget: core::array::from_fn(|_| Default::default()),
             dist: 0.0,
             soft: 0.0,
             flag: eDistLimit_Flag(0),
@@ -1706,10 +1706,10 @@ impl Default for bFollowTrackConstraint {
     fn default() -> Self {
         Self {
             clip: None,
-            track: Default::default(),
+            track: core::array::from_fn(|_| Default::default()),
             flag: eFollowTrack_Flags(0),
             frame_method: eFollowTrack_FrameMethod::FOLLOWTRACK_FRAME_STRETCH,
-            object: Default::default(),
+            object: core::array::from_fn(|_| Default::default()),
             camera: None,
             depth_ob: None,
         }
@@ -1753,7 +1753,7 @@ impl Default for bObjectSolverConstraint {
             clip: None,
             flag: eObjectSolver_Flags(0),
             _pad: core::array::from_fn(|_| 0),
-            object: Default::default(),
+            object: core::array::from_fn(|_| Default::default()),
             invmat: core::array::from_fn(|_| core::array::from_fn(|_| 0.0)),
             camera: None,
         }
@@ -1774,9 +1774,9 @@ impl Default for bTransformCacheConstraint {
     fn default() -> Self {
         Self {
             cache_file: None,
-            object_path: Default::default(),
+            object_path: core::array::from_fn(|_| Default::default()),
             reader: None,
-            reader_object_path: Default::default(),
+            reader_object_path: core::array::from_fn(|_| Default::default()),
         }
     }
 }

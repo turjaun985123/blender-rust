@@ -41,7 +41,7 @@ pub struct MaskSplineRuntime { pub _opaque: [usize; 0] }
 
 /// Doubly-linked list head: two pointers, layout-fixed for .blend files.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
     pub last_: *mut core::ffi::c_void,
@@ -68,7 +68,7 @@ impl Default for Link {
 
 /// List element carrying an untyped payload pointer.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct LinkData {
     pub next: *mut LinkData,
     pub prev: *mut LinkData,
@@ -633,7 +633,7 @@ impl Default for MaskSplinePoint {
             _pad: [0; 4],
             tot_uw: 0,
             uw: core::ptr::null_mut(),
-            parent: Default::default(),
+            parent: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -662,7 +662,7 @@ impl Default for MaskSpline {
             weight_interp: Default::default(),
             tot_point: 0,
             points: core::ptr::null_mut(),
-            parent: Default::default(),
+            parent: core::array::from_fn(|_| Default::default()),
             runtime: core::ptr::null_mut(),
         }
     }

@@ -98,7 +98,7 @@ impl Default for AssetTag {
         Self {
             next: None,
             prev: None,
-            name: Default::default(),
+            name: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -115,8 +115,8 @@ impl AssetMetaDataFlag {
 impl core::ops::BitOr for AssetMetaDataFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for AssetMetaDataFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for AssetMetaDataFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for AssetMetaDataFlag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for AssetMetaDataFlag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for AssetMetaDataFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for AssetMetaDataFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for AssetMetaDataFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -145,7 +145,7 @@ impl Default for AssetMetaData {
             local_type_info: None,
             properties: None,
             catalog_id: Default::default(),
-            catalog_simple_name: Default::default(),
+            catalog_simple_name: core::array::from_fn(|_| Default::default()),
             author: core::ptr::null_mut(),
             description: core::ptr::null_mut(),
             copyright: core::ptr::null_mut(),

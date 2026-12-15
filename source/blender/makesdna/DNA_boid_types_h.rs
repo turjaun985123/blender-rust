@@ -70,8 +70,8 @@ impl eBoidRule_Flag {
 impl core::ops::BitOr for eBoidRule_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eBoidRule_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eBoidRule_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eBoidRule_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eBoidRule_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eBoidRule_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eBoidRule_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eBoidRule_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -88,8 +88,8 @@ impl eBoidRuleGoalAvoid_Option {
 impl core::ops::BitOr for eBoidRuleGoalAvoid_Option { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eBoidRuleGoalAvoid_Option { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eBoidRuleGoalAvoid_Option { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eBoidRuleGoalAvoid_Option { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eBoidRuleGoalAvoid_Option { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eBoidRuleGoalAvoid_Option { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eBoidRuleGoalAvoid_Option { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eBoidRuleGoalAvoid_Option { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -105,8 +105,8 @@ impl eBoidRuleAvoidCollision_Option {
 impl core::ops::BitOr for eBoidRuleAvoidCollision_Option { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eBoidRuleAvoidCollision_Option { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eBoidRuleAvoidCollision_Option { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eBoidRuleAvoidCollision_Option { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eBoidRuleAvoidCollision_Option { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eBoidRuleAvoidCollision_Option { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eBoidRuleAvoidCollision_Option { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eBoidRuleAvoidCollision_Option { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -145,8 +145,8 @@ impl eBoid_Option {
 impl core::ops::BitOr for eBoid_Option { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eBoid_Option { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eBoid_Option { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eBoid_Option { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eBoid_Option { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eBoid_Option { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eBoid_Option { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eBoid_Option { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -310,7 +310,7 @@ impl Default for BoidData {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct BoidState {
     pub next: Option<Box<BoidState>>,

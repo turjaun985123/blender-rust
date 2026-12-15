@@ -2931,7 +2931,7 @@ impl core::ops::BitOrAssign for NodeGeometryGreasePencilStrokeType { fn bitor_as
 impl core::ops::BitAndAssign for NodeGeometryGreasePencilStrokeType { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `bNodeStack`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct bNodeStack {
     pub vec: [f32; 4],
@@ -2965,7 +2965,7 @@ impl Default for bNodeStack {
 }
 
 /// DNA struct `bNodeSocket`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct bNodeSocket {
     pub next: Option<Box<bNodeSocket>>,
@@ -3045,7 +3045,7 @@ impl Default for bNodePanelState {
 }
 
 /// DNA struct `bNode`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct bNode {
     pub next: Option<Box<bNode>>,
@@ -3197,7 +3197,7 @@ impl Default for bNestedNodeRef {
         Self {
             id: (0) as i32,
             _pad: [0; 4],
-            path: Default::default(),
+            path: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -4199,7 +4199,7 @@ impl Default for NodeDefocus {
 }
 
 /// DNA struct `NodeScriptDict`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct NodeScriptDict {
     pub node: Option<Box<core::ffi::c_void>>,

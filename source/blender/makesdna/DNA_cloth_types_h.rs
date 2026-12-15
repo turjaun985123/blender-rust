@@ -44,8 +44,8 @@ impl CLOTH_SIMSETTINGS_FLAGS {
 impl core::ops::BitOr for CLOTH_SIMSETTINGS_FLAGS { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for CLOTH_SIMSETTINGS_FLAGS { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for CLOTH_SIMSETTINGS_FLAGS { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for CLOTH_SIMSETTINGS_FLAGS { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for CLOTH_SIMSETTINGS_FLAGS { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for CLOTH_SIMSETTINGS_FLAGS { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for CLOTH_SIMSETTINGS_FLAGS { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for CLOTH_SIMSETTINGS_FLAGS { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i16` in the original layout.
@@ -70,8 +70,8 @@ impl CLOTH_COLLISIONSETTINGS_FLAGS {
 impl core::ops::BitOr for CLOTH_COLLISIONSETTINGS_FLAGS { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for CLOTH_COLLISIONSETTINGS_FLAGS { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for CLOTH_COLLISIONSETTINGS_FLAGS { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for CLOTH_COLLISIONSETTINGS_FLAGS { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for CLOTH_COLLISIONSETTINGS_FLAGS { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for CLOTH_COLLISIONSETTINGS_FLAGS { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for CLOTH_COLLISIONSETTINGS_FLAGS { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for CLOTH_COLLISIONSETTINGS_FLAGS { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the

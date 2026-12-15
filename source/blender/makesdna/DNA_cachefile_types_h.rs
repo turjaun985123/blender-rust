@@ -78,8 +78,8 @@ impl eCacheFile_Flag {
 impl core::ops::BitOr for eCacheFile_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCacheFile_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCacheFile_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCacheFile_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCacheFile_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCacheFile_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCacheFile_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCacheFile_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -94,8 +94,8 @@ impl eCacheFileLayer_Flag {
 impl core::ops::BitOr for eCacheFileLayer_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCacheFileLayer_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCacheFileLayer_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCacheFileLayer_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCacheFileLayer_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCacheFileLayer_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCacheFileLayer_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCacheFileLayer_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i8` in the original layout.
@@ -121,7 +121,7 @@ impl Default for CacheObjectPath {
         Self {
             next: None,
             prev: None,
-            path: Default::default(),
+            path: core::array::from_fn(|_| Default::default()),
         }
     }
 }
@@ -142,7 +142,7 @@ impl Default for CacheFileLayer {
         Self {
             next: None,
             prev: None,
-            filepath: Default::default(),
+            filepath: core::array::from_fn(|_| Default::default()),
             flag: eCacheFileLayer_Flag(0),
             _pad: 0,
         }
@@ -185,7 +185,7 @@ impl Default for CacheFile {
             adt: None,
             object_paths: ListBaseT::default(),
             layers: ListBaseT::default(),
-            filepath: Default::default(),
+            filepath: core::array::from_fn(|_| Default::default()),
             is_sequence: false,
             forward_axis: 0,
             up_axis: 0,
@@ -199,10 +199,10 @@ impl Default for CacheFile {
             active_layer: 0,
             _pad2: core::array::from_fn(|_| 0),
             velocity_unit: eCacheFile_VelocityUnit::CACHEFILE_VELOCITY_UNIT_FRAME,
-            velocity_name: Default::default(),
+            velocity_name: core::array::from_fn(|_| Default::default()),
             _pad3: core::array::from_fn(|_| 0),
             handle: None,
-            handle_filepath: Default::default(),
+            handle_filepath: core::array::from_fn(|_| Default::default()),
             handle_readers: None,
         }
     }
@@ -214,7 +214,7 @@ impl CacheFile { pub const ID_TYPE: ID_Type = ID_Type::ID_CF; }
 // From DNA_ID.h:
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ID {
     pub next: *mut core::ffi::c_void,
@@ -249,7 +249,7 @@ impl Default for ID {
             newid: None,
             lib: None,
             asset_data: None,
-            name: Default::default(),
+            name: core::array::from_fn(|_| Default::default()),
             flag: 0,
             tag: 0,
             us: 0,

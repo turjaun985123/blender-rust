@@ -271,7 +271,7 @@ impl Default for IDPropertyUIDataID {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct IDPropertyData {
     pub pointer: *mut core::ffi::c_void,
@@ -357,8 +357,8 @@ impl eID_OverrideLib_OpFlag {
 impl core::ops::BitOr for eID_OverrideLib_OpFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_OverrideLib_OpFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_OverrideLib_OpFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_OverrideLib_OpFlag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_OverrideLib_OpFlag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_OverrideLib_OpFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_OverrideLib_OpFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_OverrideLib_OpFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i16`.
@@ -374,8 +374,8 @@ impl eID_OverrideLib_PropTag {
 impl core::ops::BitOr for eID_OverrideLib_PropTag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_OverrideLib_PropTag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_OverrideLib_PropTag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_OverrideLib_PropTag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_OverrideLib_PropTag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_OverrideLib_PropTag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_OverrideLib_PropTag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_OverrideLib_PropTag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -432,8 +432,8 @@ impl eID_OverrideLib_Flag {
 impl core::ops::BitOr for eID_OverrideLib_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_OverrideLib_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_OverrideLib_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_OverrideLib_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_OverrideLib_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_OverrideLib_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_OverrideLib_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_OverrideLib_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -501,8 +501,8 @@ impl eID_RemapStatus {
 impl core::ops::BitOr for eID_RemapStatus { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_RemapStatus { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_RemapStatus { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_RemapStatus { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_RemapStatus { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_RemapStatus { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_RemapStatus { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_RemapStatus { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -527,7 +527,7 @@ impl IDHash {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ID {
     pub next: *mut core::ffi::c_void,
@@ -590,7 +590,7 @@ impl ID {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct Library {
     pub id: ID,
@@ -607,7 +607,7 @@ impl Default for Library {
     fn default() -> Self {
         Self {
             id: Default::default(),
-            filepath: Default::default(),
+            filepath: core::array::from_fn(|_| Default::default()),
             flag: 0,
             undo_runtime_tag: 0,
             _pad: core::array::from_fn(|_| 0),
@@ -632,8 +632,8 @@ pub struct LibraryWeakReference {
 impl Default for LibraryWeakReference {
     fn default() -> Self {
         Self {
-            library_filepath: Default::default(),
-            library_id_name: Default::default(),
+            library_filepath: core::array::from_fn(|_| Default::default()),
+            library_id_name: core::array::from_fn(|_| Default::default()),
             _pad: core::array::from_fn(|_| 0),
         }
     }
@@ -664,8 +664,8 @@ impl ePreviewImage_Tag {
 impl core::ops::BitOr for ePreviewImage_Tag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for ePreviewImage_Tag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for ePreviewImage_Tag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for ePreviewImage_Tag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for ePreviewImage_Tag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for ePreviewImage_Tag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for ePreviewImage_Tag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for ePreviewImage_Tag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -710,8 +710,8 @@ impl eID_Flag {
 impl core::ops::BitOr for eID_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -747,8 +747,8 @@ impl eID_Tag {
 impl core::ops::BitOr for eID_Tag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eID_Tag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eID_Tag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eID_Tag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eID_Tag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eID_Tag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eID_Tag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_Tag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
@@ -930,8 +930,8 @@ impl eIDPropertyFlag {
 impl core::ops::BitOr for eIDPropertyFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eIDPropertyFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eIDPropertyFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eIDPropertyFlag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eIDPropertyFlag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eIDPropertyFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eIDPropertyFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eIDPropertyFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_ID_enums.h:

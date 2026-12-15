@@ -305,7 +305,7 @@ impl core::ops::BitOrAssign for ModifierFlag { fn bitor_assign(&mut self, rhs: S
 impl core::ops::BitAndAssign for ModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `ModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ModifierData {
     pub next: Option<Box<ModifierData>>,
@@ -506,7 +506,7 @@ impl core::ops::BitOrAssign for LatticeModifierFlag { fn bitor_assign(&mut self,
 impl core::ops::BitAndAssign for LatticeModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `LatticeModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct LatticeModifierData {
     pub modifier: ModifierData,
@@ -565,7 +565,7 @@ impl core::ops::BitOrAssign for CurveModifierDefaultAxis { fn bitor_assign(&mut 
 impl core::ops::BitAndAssign for CurveModifierDefaultAxis { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `CurveModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct CurveModifierData {
     pub modifier: ModifierData,
@@ -660,7 +660,7 @@ impl core::ops::BitOrAssign for MaskModifierFlag { fn bitor_assign(&mut self, rh
 impl core::ops::BitAndAssign for MaskModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `MaskModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct MaskModifierData {
     pub modifier: ModifierData,
@@ -801,7 +801,7 @@ impl core::ops::BitOrAssign for MirrorModifierFlag { fn bitor_assign(&mut self, 
 impl core::ops::BitAndAssign for MirrorModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `MirrorModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct MirrorModifierData {
     pub axis: i16, // deprecated in the original, kept for file compatibility
@@ -1075,7 +1075,7 @@ impl core::ops::BitOrAssign for FluidModifierType { fn bitor_assign(&mut self, r
 impl core::ops::BitAndAssign for FluidModifierType { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `FluidModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct FluidModifierData {
     pub modifier: ModifierData,
@@ -1381,7 +1381,7 @@ impl core::ops::BitOrAssign for CastModifierType { fn bitor_assign(&mut self, rh
 impl core::ops::BitAndAssign for CastModifierType { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `CastModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct CastModifierData {
     pub modifier: ModifierData,
@@ -1432,7 +1432,7 @@ impl core::ops::BitOrAssign for WaveModifierFlag { fn bitor_assign(&mut self, rh
 impl core::ops::BitAndAssign for WaveModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `WaveModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct WaveModifierData {
     pub modifier: ModifierData,
@@ -1555,7 +1555,7 @@ impl core::ops::BitOrAssign for HookModifierFalloff { fn bitor_assign(&mut self,
 impl core::ops::BitAndAssign for HookModifierFalloff { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `HookModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct HookModifierData {
     pub modifier: ModifierData,
@@ -2008,7 +2008,7 @@ impl core::ops::BitOrAssign for ParticleInstanceModifierSpace { fn bitor_assign(
 impl core::ops::BitAndAssign for ParticleInstanceModifierSpace { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `ParticleSystemModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ParticleSystemModifierData {
     pub modifier: ModifierData,
@@ -2040,7 +2040,7 @@ impl Default for ParticleSystemModifierData {
 }
 
 /// DNA struct `ParticleInstanceModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ParticleInstanceModifierData {
     pub modifier: ModifierData,
@@ -2102,7 +2102,7 @@ impl core::ops::BitOrAssign for ExplodeModifierFlag { fn bitor_assign(&mut self,
 impl core::ops::BitAndAssign for ExplodeModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `ExplodeModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ExplodeModifierData {
     pub modifier: ModifierData,
@@ -2182,7 +2182,7 @@ impl Default for MultiresModifierData {
 }
 
 /// DNA struct `FluidsimModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct FluidsimModifierData {
     pub modifier: ModifierData,
@@ -2301,7 +2301,7 @@ impl core::ops::BitOrAssign for SimpleDeformModifierLockAxis { fn bitor_assign(&
 impl core::ops::BitAndAssign for SimpleDeformModifierLockAxis { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `SimpleDeformModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct SimpleDeformModifierData {
     pub modifier: ModifierData,
@@ -2488,7 +2488,7 @@ impl core::ops::BitOrAssign for ScrewModifierFlag { fn bitor_assign(&mut self, r
 impl core::ops::BitAndAssign for ScrewModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `ScrewModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ScrewModifierData {
     pub modifier: ModifierData,
@@ -2691,7 +2691,7 @@ impl core::ops::BitOrAssign for WarpModifierFalloff { fn bitor_assign(&mut self,
 impl core::ops::BitAndAssign for WarpModifierFalloff { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `WarpModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct WarpModifierData {
     pub modifier: ModifierData,
@@ -2909,7 +2909,7 @@ impl core::ops::BitOrAssign for WeightVGProximityModifierMaskTexChannel { fn bit
 impl core::ops::BitAndAssign for WeightVGProximityModifierMaskTexChannel { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `WeightVGEditModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct WeightVGEditModifierData {
     pub modifier: ModifierData,
@@ -3664,7 +3664,7 @@ impl core::ops::BitOrAssign for LaplacianDeformModifierFlag { fn bitor_assign(&m
 impl core::ops::BitAndAssign for LaplacianDeformModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `LaplacianDeformModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct LaplacianDeformModifierData {
     pub modifier: ModifierData,
@@ -3817,7 +3817,7 @@ impl core::ops::BitOrAssign for DataTransferModifierFlag { fn bitor_assign(&mut 
 impl core::ops::BitAndAssign for DataTransferModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `DataTransferModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct DataTransferModifierData {
     pub modifier: ModifierData,
@@ -3913,7 +3913,7 @@ impl core::ops::BitOrAssign for NormalEditModifierMixMode { fn bitor_assign(&mut
 impl core::ops::BitAndAssign for NormalEditModifierMixMode { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `NormalEditModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct NormalEditModifierData {
     pub modifier: ModifierData,
@@ -4334,7 +4334,7 @@ impl Default for NodesModifierPackedBake {
 }
 
 /// DNA struct `NodesModifierBake`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct NodesModifierBake {
     pub id: i32,
@@ -4421,7 +4421,7 @@ impl core::ops::BitOrAssign for MeshToVolumeModifierResolutionMode { fn bitor_as
 impl core::ops::BitAndAssign for MeshToVolumeModifierResolutionMode { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `MeshToVolumeModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct MeshToVolumeModifierData {
     pub modifier: ModifierData,
@@ -4523,7 +4523,7 @@ impl core::ops::BitOrAssign for VolumeToMeshFlag { fn bitor_assign(&mut self, rh
 impl core::ops::BitAndAssign for VolumeToMeshFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `VolumeToMeshModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct VolumeToMeshModifierData {
     pub modifier: ModifierData,
@@ -4577,7 +4577,7 @@ impl core::ops::BitOrAssign for GreasePencilModifierInfluenceFlag { fn bitor_ass
 impl core::ops::BitAndAssign for GreasePencilModifierInfluenceFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilModifierInfluenceData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilModifierInfluenceData {
     pub flag: GreasePencilModifierInfluenceFlag,
@@ -4639,7 +4639,7 @@ impl core::ops::BitOrAssign for GreasePencilOpacityModifierFlag { fn bitor_assig
 impl core::ops::BitAndAssign for GreasePencilOpacityModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilOpacityModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilOpacityModifierData {
     pub modifier: ModifierData,
@@ -4682,7 +4682,7 @@ impl core::ops::BitOrAssign for GreasePencilSubdivideType { fn bitor_assign(&mut
 impl core::ops::BitAndAssign for GreasePencilSubdivideType { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilSubdivModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilSubdivModifierData {
     pub modifier: ModifierData,
@@ -4706,7 +4706,7 @@ impl Default for GreasePencilSubdivModifierData {
 }
 
 /// DNA struct `GreasePencilColorModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilColorModifierData {
     pub modifier: ModifierData,
@@ -4759,7 +4759,7 @@ impl core::ops::BitOrAssign for GreasePencilTintModifierFlag { fn bitor_assign(&
 impl core::ops::BitAndAssign for GreasePencilTintModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilTintModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilTintModifierData {
     pub modifier: ModifierData,
@@ -4812,7 +4812,7 @@ impl core::ops::BitOrAssign for eGreasePencilSmooth_Flag { fn bitor_assign(&mut 
 impl core::ops::BitAndAssign for eGreasePencilSmooth_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilSmoothModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilSmoothModifierData {
     pub modifier: ModifierData,
@@ -4869,7 +4869,7 @@ impl core::ops::BitOrAssign for GreasePencilOffsetModifierMode { fn bitor_assign
 impl core::ops::BitAndAssign for GreasePencilOffsetModifierMode { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilOffsetModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilOffsetModifierData {
     pub modifier: ModifierData,
@@ -4911,7 +4911,7 @@ impl Default for GreasePencilOffsetModifierData {
 }
 
 /// DNA struct `GreasePencilNoiseModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilNoiseModifierData {
     pub modifier: ModifierData,
@@ -5004,7 +5004,7 @@ impl core::ops::BitOrAssign for GreasePencilThicknessModifierFlag { fn bitor_ass
 impl core::ops::BitAndAssign for GreasePencilThicknessModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilThickModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilThickModifierData {
     pub modifier: ModifierData,
@@ -5132,7 +5132,7 @@ impl core::ops::BitOrAssign for GreasePencilMultiplyModifierFlag { fn bitor_assi
 impl core::ops::BitAndAssign for GreasePencilMultiplyModifierFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilMultiModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilMultiModifierData {
     pub modifier: ModifierData,
@@ -5166,7 +5166,7 @@ impl Default for GreasePencilMultiModifierData {
 }
 
 /// DNA struct `GreasePencilLengthModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilLengthModifierData {
     pub modifier: ModifierData,
@@ -5242,7 +5242,7 @@ impl core::ops::BitOrAssign for GreasePencilWeightAngleModifierSpace { fn bitor_
 impl core::ops::BitAndAssign for GreasePencilWeightAngleModifierSpace { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `GreasePencilWeightAngleModifierData`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct GreasePencilWeightAngleModifierData {
     pub modifier: ModifierData,

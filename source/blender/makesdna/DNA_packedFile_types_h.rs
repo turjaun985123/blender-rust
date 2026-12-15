@@ -37,7 +37,7 @@ pub struct ImplicitSharingInfoHandle {
 // ---------------------------------------------------------------------
 // Definitions from source/blender/makesdna/DNA_packedFile_types.h
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct PackedFile {

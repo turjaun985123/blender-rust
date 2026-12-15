@@ -38,8 +38,8 @@ impl eCurveMapPoint_Flag {
 impl core::ops::BitOr for eCurveMapPoint_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCurveMapPoint_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCurveMapPoint_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCurveMapPoint_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCurveMapPoint_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCurveMapPoint_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCurveMapPoint_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCurveMapPoint_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Flag set (originally an enum with bitwise operators); stored as `i32`.
@@ -59,8 +59,8 @@ impl eCurveMappingFlags {
 impl core::ops::BitOr for eCurveMappingFlags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eCurveMappingFlags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eCurveMappingFlags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eCurveMappingFlags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eCurveMappingFlags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eCurveMappingFlags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eCurveMappingFlags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eCurveMappingFlags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
@@ -115,8 +115,8 @@ impl eHistogram_Flag {
 impl core::ops::BitOr for eHistogram_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eHistogram_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eHistogram_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eHistogram_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eHistogram_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eHistogram_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eHistogram_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eHistogram_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
@@ -165,8 +165,8 @@ impl eColorManageView_Flag {
 impl core::ops::BitOr for eColorManageView_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eColorManageView_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eColorManageView_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eColorManageView_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eColorManageView_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eColorManageView_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eColorManageView_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eColorManageView_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Data-block / DNA struct; field order and padding fields match the
@@ -358,7 +358,7 @@ impl Default for Scopes {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ColorManagedViewSettings {
     pub flag: eColorManageView_Flag,
@@ -377,8 +377,8 @@ impl Default for ColorManagedViewSettings {
         Self {
             flag: eColorManageView_Flag(0),
             _pad: core::array::from_fn(|_| 0),
-            look: Default::default(),
-            view_transform: Default::default(),
+            look: core::array::from_fn(|_| Default::default()),
+            view_transform: core::array::from_fn(|_| Default::default()),
             exposure: 0.0,
             gamma: 0.0,
             temperature: 0.0,
@@ -401,7 +401,7 @@ pub struct ColorManagedDisplaySettings {
 impl Default for ColorManagedDisplaySettings {
     fn default() -> Self {
         Self {
-            display_device: Default::default(),
+            display_device: core::array::from_fn(|_| Default::default()),
             emulation: eColorManageDisplay_Emulation::COLORMANAGE_DISPLAY_EMULATION_AUTO,
             _pad: core::array::from_fn(|_| 0),
         }
@@ -419,8 +419,8 @@ pub struct ColorManagedColorspaceSettings {
 impl Default for ColorManagedColorspaceSettings {
     fn default() -> Self {
         Self {
-            name: Default::default(),
-            interop_id: Default::default(),
+            name: core::array::from_fn(|_| Default::default()),
+            interop_id: core::array::from_fn(|_| Default::default()),
         }
     }
 }

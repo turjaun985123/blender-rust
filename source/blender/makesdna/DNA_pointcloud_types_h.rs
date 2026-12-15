@@ -147,7 +147,7 @@ impl Default for CustomData {
     fn default() -> Self {
         Self {
             layers: core::ptr::null_mut(),
-            typemap: Default::default(),
+            typemap: core::array::from_fn(|_| Default::default()),
             totlayer: 0,
             maxlayer: 0,
             totsize: 0,
@@ -175,7 +175,7 @@ impl Default for IDHash {
 
 /// Neighbour type duplicated from `DNA_ID.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Copy, Debug)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ID {

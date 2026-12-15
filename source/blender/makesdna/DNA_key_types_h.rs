@@ -37,7 +37,7 @@ pub struct ID { pub _opaque: [usize; 0] }
 
 /// Doubly-linked list head: two pointers, layout-fixed for .blend files.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
     pub last_: *mut core::ffi::c_void,
@@ -64,7 +64,7 @@ impl Default for Link {
 
 /// List element carrying an untyped payload pointer.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct LinkData {
     pub next: *mut LinkData,
     pub prev: *mut LinkData,
@@ -303,7 +303,7 @@ pub const ID_OV: ID_Type = ID_Type::ID_OV;
 
 /// DNA struct `KeyBlock`; member order is serialization-relevant.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Copy)]
 pub struct KeyBlock {
     pub next: *mut KeyBlock,
     pub prev: *mut KeyBlock,

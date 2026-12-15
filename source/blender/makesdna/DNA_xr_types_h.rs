@@ -24,7 +24,7 @@ pub const fn dna_str<const N: usize>(s: &str) -> [u8; N] {
 
 /// Intrusive doubly-linked list head (duplicated from DNA_listBase.h).
 #[repr(C)]
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Copy, Debug, Default)]
 pub struct ListBase { pub first_: *mut core::ffi::c_void, pub last_: *mut core::ffi::c_void }
 impl ListBase { pub const DEFAULT_CONST: Self = Self { first_: core::ptr::null_mut(), last_: core::ptr::null_mut() }; }
 
@@ -61,7 +61,7 @@ impl PointerRNA { pub const DEFAULT_CONST: Self = Self { _opaque: [] }; }
 
 /// Neighbour struct duplicated from DNA_view3d_types.h.
 #[repr(C)]
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Copy, Debug)]
 pub struct View3DShading {
     pub type_: eDrawType,
     pub prev_type: eDrawType,

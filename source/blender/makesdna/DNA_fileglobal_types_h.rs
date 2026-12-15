@@ -35,7 +35,7 @@ pub struct bScreen { pub _opaque: [usize; 0] }
 
 /// DNA struct `FileGlobal`; member order is serialization-relevant.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Copy)]
 pub struct FileGlobal {
     pub subvstr: [i8; 4],
     pub subversion: i16,

@@ -685,7 +685,7 @@ impl Default for LightProbeBlockData {
 
 /// DNA struct `LightProbeGridCacheFrame`; member order is serialization-relevant.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Copy)]
 pub struct LightProbeGridCacheFrame {
     pub size: [i32; 3],
     pub data_layout: eLightProbeGridCacheLayout,

@@ -201,7 +201,7 @@ impl Default for MovieClipProxy {
 }
 
 /// DNA struct `MovieClip_RuntimeGPUTexture`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct MovieClip_RuntimeGPUTexture {
     pub next: Option<Box<core::ffi::c_void>>,
@@ -237,7 +237,7 @@ impl Default for MovieClip_Runtime {
 }
 
 /// DNA struct `MovieClip`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct MovieClip {
     pub id: ID,

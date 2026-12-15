@@ -179,7 +179,7 @@ impl core::ops::BitOrAssign for NodeDefaultInputType { fn bitor_assign(&mut self
 impl core::ops::BitAndAssign for NodeDefaultInputType { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 
 /// DNA struct `bNodeTreeInterfaceSocket`; field order and padding as in the original.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct bNodeTreeInterfaceSocket {
     pub item: bNodeTreeInterfaceItem,

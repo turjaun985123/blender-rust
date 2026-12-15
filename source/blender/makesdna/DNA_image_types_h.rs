@@ -80,7 +80,7 @@ pub struct Stereo3dFormat { pub _opaque: [usize; 0] }
 
 /// Doubly-linked list head: two pointers, layout-fixed for .blend files.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct ListBase {
     pub first_: *mut core::ffi::c_void,
     pub last_: *mut core::ffi::c_void,
@@ -107,7 +107,7 @@ impl Default for Link {
 
 /// List element carrying an untyped payload pointer.
 #[repr(C)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Copy, Hash)]
 pub struct LinkData {
     pub next: *mut LinkData,
     pub prev: *mut LinkData,

@@ -32,7 +32,7 @@ pub const RUNTIME_STRUCT_SKIPPED_FROM_SDNA: bool = true;
 /// derives the file pointer size as half of this struct's size.
 /// Member ids are `first_`/`last_` in source, stored as `first`/`last`.
 #[repr(C)]
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Copy, Debug, Default)]
 pub struct ListBase {
     pub first_: *mut c_void,
     pub last_: *mut c_void,
@@ -42,7 +42,7 @@ pub struct ListBase {
 pub const MAX_ID_NAME: usize = 258;
 
 #[repr(C)]
-#[derive(Clone, Copy, Debug)]
+#[derive(Copy, Debug)]
 pub struct TestStruct {
     pub next: *mut c_void,
     pub prev: *mut c_void,

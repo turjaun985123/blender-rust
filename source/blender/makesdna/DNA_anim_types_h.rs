@@ -67,7 +67,7 @@ pub type ParsedRNAPathRef<'a> = &'a [Item];
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct FModifier {
     pub next: Option<Box<FModifier>>,
@@ -335,7 +335,7 @@ impl Default for DriverTarget {
         Self {
             id: None,
             rna_path: core::ptr::null_mut(),
-            pchan_name: Default::default(),
+            pchan_name: core::array::from_fn(|_| Default::default()),
             transChan: eDriverTarget_TransformChannels::DTAR_TRANSCHAN_LOCX,
             rotation_mode: eDriverTarget_RotationMode::DTAR_ROTMODE_AUTO,
             _pad: core::array::from_fn(|_| 0),
@@ -379,7 +379,7 @@ impl Default for DriverVar {
 
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ChannelDriver {
     pub variables: ListBaseT<DriverVar>,
@@ -395,7 +395,7 @@ impl Default for ChannelDriver {
     fn default() -> Self {
         Self {
             variables: ListBaseT::default(),
-            expression: Default::default(),
+            expression: core::array::from_fn(|_| Default::default()),
             expr_comp: core::ptr::null_mut(),
             expr_simple: None,
             curval: 0.0,
@@ -522,7 +522,7 @@ impl Default for NlaStrip {
             strips: ListBaseT::default(),
             act: None,
             action_slot_handle: 0,
-            last_slot_identifier: Default::default(),
+            last_slot_identifier: core::array::from_fn(|_| Default::default()),
             _pad0: core::array::from_fn(|_| 0),
             fcurves: ListBaseT::default(),
             modifiers: ListBaseT::default(),
@@ -597,7 +597,7 @@ impl Default for KS_Path {
             next: None,
             prev: None,
             id: None,
-            group: Default::default(),
+            group: core::array::from_fn(|_| Default::default()),
             idtype: 0,
             groupmode: eKSP_Grouping::KSP_GROUP_NAMED,
             flag: eKSP_Settings(0),
@@ -633,10 +633,10 @@ impl Default for KeyingSet {
             next: None,
             prev: None,
             paths: ListBaseT::default(),
-            idname: Default::default(),
+            idname: core::array::from_fn(|_| Default::default()),
             name: Default::default(),
-            description: Default::default(),
-            typeinfo: Default::default(),
+            description: core::array::from_fn(|_| Default::default()),
+            typeinfo: core::array::from_fn(|_| Default::default()),
             active_path: 0,
             flag: eKS_Settings(0),
             keyingflag: eInsertKeyFlags(0),
@@ -699,11 +699,11 @@ impl Default for AnimData {
         Self {
             action: None,
             slot_handle: 0,
-            last_slot_identifier: Default::default(),
+            last_slot_identifier: core::array::from_fn(|_| Default::default()),
             _pad0: core::array::from_fn(|_| 0),
             tmpact: None,
             tmp_slot_handle: 0,
-            tmp_last_slot_identifier: Default::default(),
+            tmp_last_slot_identifier: core::array::from_fn(|_| Default::default()),
             _pad1: core::array::from_fn(|_| 0),
             nla_tracks: ListBaseT::default(),
             act_track: None,
@@ -777,8 +777,8 @@ impl eFModifier_Flags {
 impl core::ops::BitOr for eFModifier_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eFModifier_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eFModifier_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eFModifier_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eFModifier_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eFModifier_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eFModifier_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eFModifier_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -941,8 +941,8 @@ impl eDriverTarget_Flag {
 impl core::ops::BitOr for eDriverTarget_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eDriverTarget_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eDriverTarget_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eDriverTarget_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eDriverTarget_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eDriverTarget_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eDriverTarget_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eDriverTarget_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -999,8 +999,8 @@ impl eDriverVar_Flags {
 impl core::ops::BitOr for eDriverVar_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eDriverVar_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eDriverVar_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eDriverVar_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eDriverVar_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eDriverVar_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eDriverVar_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eDriverVar_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1034,8 +1034,8 @@ impl eDriver_Flags {
 impl core::ops::BitOr for eDriver_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eDriver_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eDriver_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eDriver_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eDriver_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eDriver_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eDriver_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eDriver_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1061,8 +1061,8 @@ impl eFCurve_Flags {
 impl core::ops::BitOr for eFCurve_Flags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eFCurve_Flags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eFCurve_Flags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eFCurve_Flags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eFCurve_Flags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eFCurve_Flags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eFCurve_Flags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eFCurve_Flags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1159,8 +1159,8 @@ impl eNlaStrip_Flag {
 impl core::ops::BitOr for eNlaStrip_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eNlaStrip_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eNlaStrip_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eNlaStrip_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eNlaStrip_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eNlaStrip_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eNlaStrip_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eNlaStrip_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1183,8 +1183,8 @@ impl eNlaTrack_Flag {
 impl core::ops::BitOr for eNlaTrack_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eNlaTrack_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eNlaTrack_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eNlaTrack_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eNlaTrack_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eNlaTrack_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eNlaTrack_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eNlaTrack_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1211,8 +1211,8 @@ impl eKSP_Settings {
 impl core::ops::BitOr for eKSP_Settings { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eKSP_Settings { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eKSP_Settings { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eKSP_Settings { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eKSP_Settings { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eKSP_Settings { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eKSP_Settings { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eKSP_Settings { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1236,8 +1236,8 @@ impl eInsertKeyFlags {
 impl core::ops::BitOr for eInsertKeyFlags { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eInsertKeyFlags { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eInsertKeyFlags { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eInsertKeyFlags { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eInsertKeyFlags { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eInsertKeyFlags { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eInsertKeyFlags { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eInsertKeyFlags { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1253,8 +1253,8 @@ impl eKS_Settings {
 impl core::ops::BitOr for eKS_Settings { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eKS_Settings { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eKS_Settings { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eKS_Settings { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eKS_Settings { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eKS_Settings { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eKS_Settings { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eKS_Settings { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_anim_enums.h:
@@ -1281,14 +1281,14 @@ impl eAnimData_Flag {
 impl core::ops::BitOr for eAnimData_Flag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
 impl core::ops::BitAnd for eAnimData_Flag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
 impl core::ops::BitXor for eAnimData_Flag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
-impl core::ops::BitOrAssign for eAnimData_Flag { fn bitorassign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
-impl core::ops::BitAndAssign for eAnimData_Flag { fn bitandassign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::BitOrAssign for eAnimData_Flag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for eAnimData_Flag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eAnimData_Flag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 // From DNA_ID.h:
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ID {
     pub next: *mut core::ffi::c_void,

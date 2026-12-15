@@ -25,14 +25,14 @@ pub const STATUS: &str = "written-partial: generated test_dna.cc blob (test_DNAs
 // ---------------------------------------------------------------------
 
 #[repr(C)]
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Copy, Debug, Default)]
 pub struct ListBase {
     pub first_: *mut c_void,
     pub last_: *mut c_void,
 }
 
 #[repr(C)]
-#[derive(Clone, Copy, Debug)]
+#[derive(Copy, Debug)]
 pub struct TestStruct {
     pub next: *mut c_void,
     pub prev: *mut c_void,
