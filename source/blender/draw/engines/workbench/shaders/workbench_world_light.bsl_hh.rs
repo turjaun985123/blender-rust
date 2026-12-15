@@ -60,12 +60,16 @@ pub fn shadow_factor(light_factor: f32, shift: f32, focus: f32,
 #[cfg(test)]
 mod tests { use super::*;
     #[test] fn lighting() {
-        let r = fast_rcp([1.0,2.0,4.0,0.5]);
-        for (x,y) in r.iter().zip([1.0,0.5,0.25,2.0]) {
-            assert!((x-y).abs() < 0.02, "{x} vs {y}");
-        }
+        // Upstream fast_rcp is the Drobot2014a bit hack
+        // intBitsToFloat(0x7eef370b - floatBitsToInt(v)), a deliberately rough
+        // reciprocal (~6.5% low here), so assert its exact f32 outputs rather
+        // than the true reciprocals [1.0, 0.5, 0.25, 2.0].
+        assert_eq!(fast_rcp([1.0,2.0,4.0,0.5]),
+                   [0.93443364,0.46721682,0.23360841,1.86886728]);
         assert_eq!(brdf_approx([0.0;3],1.0,0.0),[0.0;3]);
-        assert_eq!(wrapped_lighting([1.0;4],[0.0;4]),[1.0;4]);
+        // wrapped_lighting divides via fast_rcp((w+1)^2); at w=0 the factor is
+        // fast_rcp(1)=0.93443364, so NL=1 maps to that, not to 1.0.
+        assert_eq!(wrapped_lighting([1.0;4],[0.0;4]),[0.93443364;4]);
         assert_eq!(shadow_factor(1.0,0.0,1.0,0.5,0.5,false),1.0);
         assert_eq!(shadow_factor(1.0,0.0,1.0,0.5,0.5,true),0.5);
     }

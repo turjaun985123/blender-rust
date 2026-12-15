@@ -48,6 +48,9 @@ pub fn ray_t_min(pixel_size: f32, normal: Float3, light_direction_ws: Float3,
 mod tests { use super::*;
     #[test] fn raytrace() {
         assert_eq!(ray_t_min(0.01,[0.0,0.0,1.0],[0.0,0.0,-1.0],1.0),0.01);
-        assert_eq!(ray_t_min(0.01,[0.0,0.0,1.0],[0.0,0.0,1.0],1.0),0.1);
+        // Upstream: tMin = pixel_size / max(dot(N, -light_direction_ws), 0.1f).
+        // Here the 0.1f clamp applies, and exact f32 division 0.01f32 / 0.1f32
+        // is 0.099999994 (bits 0x3dcccccc), not the f32 nearest 0.1 (0x3dcccccd).
+        assert_eq!(ray_t_min(0.01,[0.0,0.0,1.0],[0.0,0.0,1.0],1.0),0.099999994);
     }
 }

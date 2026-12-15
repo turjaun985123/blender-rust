@@ -88,9 +88,17 @@ pub fn sync_view(
     previous_extent: Extent,
     sample_count: u32,
 ) -> ViewSync {
-    let render_extent = display_extent
-        .scaled(1.0 + overscan.max(0.0) * 2.0)
-        .scaled(resolution_scale.clamp(0.05, 4.0));
+    // Upstream Film sync: scale the extent first, then add a scalar
+    // overscan pixel count to both axes:
+    // overscan_pixels = ceil(max(0, overscan) * reduce_max(extent))
+    // (Film::overscan_pixels_get), render_extent += overscan * 2.
+    let scaled = display_extent.scaled(resolution_scale.clamp(0.05, 4.0));
+    let overscan_pixels =
+        (overscan.max(0.0) * scaled.width.max(scaled.height) as f32).ceil() as u32;
+    let render_extent = Extent {
+        width: scaled.width + overscan_pixels * 2,
+        height: scaled.height + overscan_pixels * 2,
+    };
     ViewSync {
         reallocated: render_extent != previous_extent,
         render_extent,
@@ -169,7 +177,8 @@ mod tests {
         assert!(!s.reallocated);
         let s = sync_view(display, 0.1, 1.0, display, 16);
         assert!(s.reallocated);
-        assert_eq!(s.render_extent.width, 120);
+        // ceil(0.1 * max(100, 50)) = 10 overscan pixels on every side.
+        assert_eq!(s.render_extent, Extent { width: 120, height: 70 });
     }
     #[test]
     fn progressive_converges() {

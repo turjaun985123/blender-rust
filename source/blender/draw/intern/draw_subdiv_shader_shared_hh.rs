@@ -151,7 +151,9 @@ mod tests {
 
     #[test]
     fn shared_layout_sizes() {
-        assert_eq!(size_of::<DrwSubdivUboStorage>(), 22 * 4);
+        // Upstream `DRWSubdivUboStorage` has exactly 20 32-bit fields
+        // (src_offset through _pad4), so 20 * 4 = 80 bytes.
+        assert_eq!(size_of::<DrwSubdivUboStorage>(), 20 * 4);
         assert_eq!(size_of::<SculptData>(), 8);
         assert_eq!(size_of::<UvStretchAngle>(), 12);
         assert_eq!(size_of::<Position>(), 12);

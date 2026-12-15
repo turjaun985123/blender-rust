@@ -314,10 +314,13 @@ pub fn clip_segment_planes(
                     }
                 }
             } else {
-                if t <= div {
+                // Upstream `clip_segment_v3_plane_n`, div < 0 branch:
+                // clip p2 upper bounds. (A segment parallel to the
+                // plane, div == 0, is not rejected upstream either.)
+                if t >= 0.0 {
                     return None;
                 }
-                if t < 0.0 {
+                if t > div {
                     t /= div;
                     if t < p2_fac {
                         p2_fac = t;
@@ -327,8 +330,6 @@ pub fn clip_segment_planes(
                     }
                 }
             }
-        } else if dot3([plane[0], plane[1], plane[2]], p1) + plane[3] < 0.0 {
-            return None;
         }
     }
     let at = |fac: f32| {

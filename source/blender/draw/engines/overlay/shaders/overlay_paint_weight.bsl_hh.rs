@@ -63,6 +63,8 @@ mod tests { use super::*;
         assert_eq!(split_weight(-0.3), (0.0, 0.3));
         assert_eq!(color_fac(0.0,false), 0.1);
         assert_eq!(color_fac(0.0,true), 1.0);
-        assert_eq!(apply_color_fac([0.0,1.0,0.0,1.0],0.5), [0.0025,0.5,0.0,1.0]);
+        // Upstream: max(float3(0.005f), color.rgb) * color_fac, so the
+        // 0.005 floor applies to every channel, blue included.
+        assert_eq!(apply_color_fac([0.0,1.0,0.0,1.0],0.5), [0.0025,0.5,0.0025,1.0]);
     }
 }

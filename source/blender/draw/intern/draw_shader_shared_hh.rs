@@ -630,8 +630,11 @@ mod tests {
         view.winmat[2][3] = -1.0;
         view.winmat[3][2] = -2.0 * far * near / (far - near);
         assert!(view.is_perspective());
-        assert!((view.near() - near).abs() < 1e-5);
-        assert!((view.far() - far).abs() < 1e-3);
+        // Upstream `near()`/`far()` return signed view-space Z of the
+        // clip planes (`-winmat[3][2] / (winmat[2][2] -/+ 1)`), i.e.
+        // -near / -far for this winmat; callers negate for distances.
+        assert!((view.near() + near).abs() < 1e-5);
+        assert!((view.far() + far).abs() < 1e-3);
     }
 
     #[test]

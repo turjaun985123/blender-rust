@@ -110,7 +110,12 @@ pub fn eval_step(scattering: Float3, extinction: f32, step: f32,
 mod tests { use super::*;
     #[test] fn volume() {
         assert!((phase_function_isotropic()-0.0795775).abs()<1e-6);
-        assert_eq!(line_unit_box_intersect_dist([0.0;3],[1.0,0.0,0.0]),1.0);
+        // Upstream: reduce_max(min((1-origin)*safe_rcp(dir), (-1-origin)*safe_rcp(dir)))
+        // with safe_rcp(0)=0. This is the slab entry distance used to advance an
+        // outside ray origin to the box, not the exit distance: from the center
+        // along +x it is max(-1, 0, 0)=0, while from x=-2 it is max(1, 0, 0)=1.
+        assert_eq!(line_unit_box_intersect_dist([0.0;3],[1.0,0.0,0.0]),0.0);
+        assert_eq!(line_unit_box_intersect_dist([-2.0,0.0,0.0],[1.0,0.0,0.0]),1.0);
         let (add,t) = eval_step([1.0,0.0,0.0],0.0,1.0,1.0);
         assert_eq!(add,[0.0;3]); assert_eq!(t,1.0);
         assert_eq!(IN_FRONT_STENCIL_BITS,2);

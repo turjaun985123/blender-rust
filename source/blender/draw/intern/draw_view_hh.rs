@@ -299,7 +299,11 @@ mod tests {
         let mut win=identity(); win[3][3]=0.0; win[2][2]=-1.01; win[3][2]=-0.2;
         v.sync(&identity(),&win,0);
         assert!(v.is_persp(0));
-        assert!(v.near_clip(0)>0.0 && v.far_clip(0)>v.near_clip(0));
+        // Upstream near/far_clip return signed view-space Z:
+        // near = -win[3][2]/(win[2][2]-1) = 0.2/-2.01, far = 0.2/-0.01.
+        assert!((v.near_clip(0) - (0.2f32 / -2.01)).abs() < 1e-6);
+        assert!((v.far_clip(0) - -20.0).abs() < 1e-5);
+        assert!(v.far_clip(0) < v.near_clip(0) && v.near_clip(0) < 0.0);
         assert_eq!(v.visibility_word_per_draw(),0);
     }
     #[test] fn multi_view_words() {

@@ -125,11 +125,18 @@ pub struct GpuState {
     pub clip_control: bool, pub polygon_smooth: bool, pub line_smooth: bool,
 }
 impl GpuState {
+    /// Upstream `operator~` flips the packed union, but each field is a
+    /// narrow bitfield (gpu_state_private.hh), so reads truncate to the
+    /// field width. Masking here reproduces that: unmasked, the widened
+    /// `u32` fields invert to `u32::MAX` -- notably `clip_distances`
+    /// (3 bits upstream), which made the constructor's force-apply loop
+    /// over ~4.3 billion clip-distance disables and hang.
     pub fn inverted(self) -> Self {
-        Self { blend: !self.blend, write_mask: !self.write_mask, depth_test: !self.depth_test,
-               stencil_test: !self.stencil_test, stencil_op: !self.stencil_op,
-               clip_distances: !self.clip_distances, culling_test: !self.culling_test,
-               invert_facing: !self.invert_facing, provoking_vert: !self.provoking_vert,
+        Self { blend: !self.blend & 0xF, write_mask: !self.write_mask & 0x1FFF,
+               depth_test: !self.depth_test & 0x7,
+               stencil_test: !self.stencil_test & 0x7, stencil_op: !self.stencil_op & 0x7,
+               clip_distances: !self.clip_distances & 0x7, culling_test: !self.culling_test & 0x3,
+               invert_facing: !self.invert_facing, provoking_vert: !self.provoking_vert & 0x1,
                clip_control: !self.clip_control, polygon_smooth: !self.polygon_smooth,
                line_smooth: !self.line_smooth }
     }
@@ -398,6 +405,8 @@ impl GlStateManager {
             reference: state.stencil_reference, mask: state.stencil_compare_mask });
     }
     fn set_clip_distances(new_len: u32, old_len: u32, actions: &mut Vec<GlAction>) {
+        // 3-bit field upstream: assignment truncates, so counts are 0..=7.
+        let (new_len, old_len) = (new_len & 0x7, old_len & 0x7);
         for i in 0..new_len { actions.push(GlAction::Enable { cap: GL_CLIP_DISTANCE0 + i }); }
         for i in new_len..old_len { actions.push(GlAction::Disable { cap: GL_CLIP_DISTANCE0 + i }); }
     }

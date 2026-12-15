@@ -258,7 +258,12 @@ mod tests {
         assert!(sync.in_front.state.stencil_always && sync.main.state.stencil_nequal);
         assert!(opaque_draw_plan(true, true, false, false, false, false).is_empty());
         let steps = transparent_draw_plan(false, true);
-        assert_eq!(steps.len(), 5);
+        // Upstream TransparentPass::draw with only the main accumulation pass
+        // non-empty: acquire accumulation_tx + reveal_tx (2), submit
+        // accumulation_ps_ then resolve_ps_ (2), release both textures (2) = 6.
+        assert_eq!(steps.len(), 6);
+        assert_eq!(steps[2].target, "Transparent.Accumulation");
+        assert_eq!(steps[3].target, "Transparent.Resolve");
         let td = transparent_depth_draw_plan(false, false);
         assert_eq!(td[1].target, "TransparentDepth.Merge");
     }

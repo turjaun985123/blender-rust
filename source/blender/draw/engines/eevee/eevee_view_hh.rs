@@ -22,11 +22,15 @@ impl Extent {
     pub fn pixel_count(&self) -> u64 { self.width as u64 * self.height as u64 }
     pub fn is_empty(&self) -> bool { self.width == 0 || self.height == 0 }
     /// Grow by an overscan fraction on every side (for reprojection
-    /// and filter support at the frame edges).
+    /// and filter support at the frame edges). Upstream Film sync
+    /// adds a scalar pixel count to both axes:
+    /// overscan_pixels = ceil(max(0, overscan) * reduce_max(extent))
+    /// (Film::overscan_pixels_get), render_extent += overscan * 2.
     pub fn with_overscan(&self, fraction: f32) -> Self {
-        let f = 1.0 + fraction.max(0.0) * 2.0;
-        Self::new((self.width as f32 * f).ceil() as u32,
-                  (self.height as f32 * f).ceil() as u32)
+        let overscan_pixels =
+            (fraction.max(0.0) * self.width.max(self.height) as f32).ceil() as u32;
+        Self::new(self.width + overscan_pixels * 2,
+                  self.height + overscan_pixels * 2)
     }
     pub fn halved(&self) -> Self {
         Self::new((self.width / 2).max(1), (self.height / 2).max(1))
@@ -148,5 +152,9 @@ mod tests {
         assert_eq!(v.render_extent(), Extent::new(100, 100));
         v.is_panoramic = false;
         assert_eq!(v.render_extent(), Extent::new(120, 120));
+        // Scalar overscan from the larger axis: ceil(0.1 * 100) = 10
+        // pixels per side on both axes, not 10% of each axis.
+        v.shading.extent = Extent::new(100, 50);
+        assert_eq!(v.render_extent(), Extent::new(120, 70));
     }
 }

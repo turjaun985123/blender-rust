@@ -399,7 +399,12 @@ mod tests {
             && d.use_screen_reflection && d.use_feedback_output);
         assert_eq!(direct_radiance_layers(5), 3);
         assert!(volume_bounds_degenerate(Some(([0.0, 0.0], [0.0, 0.0]))));
+        // Upstream VolumeObjectBounds: only a perspective corner with
+        // vs_corner.z >= 1.0e-8 (crossing the z=0 plane) forces the
+        // full-screen bounds; z == 0.0 keeps the projected point bounds.
         assert_eq!(volume_screen_bounds(&[[0.0, 0.0]], &[0.0], true),
+                   Some(([0.0, 0.0], [0.0, 0.0])));
+        assert_eq!(volume_screen_bounds(&[[0.0, 0.0]], &[1.0e-8], true),
                    Some(([-1.0, -1.0], [1.0, 1.0])));
         assert!(!capture_material_accepted(true));
     }

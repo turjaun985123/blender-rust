@@ -70,7 +70,9 @@ pub fn min_width_world(homogenous_w: f32, pixel_size: f32) -> f32 {
 mod tests { use super::*;
     #[test] fn prepass() {
         assert_eq!(outline_object_id(0), 1);
-        assert_eq!(min_width_world(2.0, 0.01), 0.025);
+        // Upstream: w * 1.25f * pixel factor. Binary-exact factor 1/128:
+        // in f32, 2.0 * 1.25 * 0.01 = 0.024999999 != 0.025.
+        assert_eq!(min_width_world(2.0, 0.0078125), 0.01953125);
         assert_eq!([PREPASS_MESH,PREPASS_CURVES,PREPASS_POINTCLOUD], [0,1,2]);
     }
 }

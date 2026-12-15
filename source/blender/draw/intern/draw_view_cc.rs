@@ -566,8 +566,12 @@ mod tests {
         let mut view = View::new("test", 1, false);
         view.sync(IDENTITY4, ortho_winmat(), 0);
         let corners = view.frustum_corners_get(0);
-        assert_eq!(corners[0], [-2.0, -2.0, -10.0]);
-        assert_eq!(corners[6], [2.0, 2.0, 10.0]);
+        // Upstream projmat_dimensions for this winmat (winmat[2][2]=-0.1,
+        // winmat[3][2]=0) gives near=(0+1)/-0.1=-10, far=(0-1)/-0.1=10;
+        // corners[0] is the near-plane corner at z=-near=+10 and
+        // corners[6] the far-plane corner at z=-far=-10.
+        assert_eq!(corners[0], [-2.0, -2.0, 10.0]);
+        assert_eq!(corners[6], [2.0, 2.0, -10.0]);
         let sphere = view.culling[0].bound_sphere;
         assert_eq!([sphere[0], sphere[1], sphere[2]], [0.0, 0.0, 0.0]);
         assert!((sphere[3] - (4.0f32 + 4.0 + 100.0).sqrt()).abs() < 1e-5);

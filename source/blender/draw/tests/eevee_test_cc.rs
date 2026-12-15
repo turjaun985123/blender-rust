@@ -37,8 +37,9 @@ pub const TEST_CASES: &[&str] = &[
 
 /// Fixed-capacity page allocator over a shadow atlas: pages are allocated
 /// first-fit from the free list, freed pages return to it, and
-/// [`Self::defragment`] compacts live pages to the front, reporting the
-/// moves a GPU implementation would have to copy.
+/// [`Self::defragment`] compacts live pages to the end of the buffer
+/// (holes move to the front, as upstream), reporting the moves a GPU
+/// implementation would have to copy.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PageAllocator {
     /// Owner id per page, `None` when free.
@@ -88,33 +89,53 @@ impl PageAllocator {
         self.pages.get(page).copied().flatten()
     }
 
-    /// Compact live pages to the front preserving their relative order.
-    /// Returns the `(from, to)` moves performed, in order.
+    /// Compact live pages into one continuous array at the end of the
+    /// buffer, mirroring upstream `PageAllocator::defrag`
+    /// (eevee_shadow_page_ops.bsl.hh): scan `dst` down from the last
+    /// slot, fill each hole with the first live page at `src`, and
+    /// advance `src` to the next live page. Holes end up in front
+    /// (upstream test descriptor `"cfi"` becomes `"fcc"`) and the
+    /// relative order of moved pages is not preserved. Returns the
+    /// `(from, to)` moves performed, in order.
     pub fn defragment(&mut self) -> Vec<(usize, usize)> {
         let mut moves = Vec::new();
-        let mut write = 0;
-        for read in 0..self.pages.len() {
-            if self.pages[read].is_some() {
-                if read != write {
-                    self.pages[write] = self.pages[read];
-                    self.pages[read] = None;
-                    moves.push((read, write));
-                }
-                write += 1;
+        let end = self.pages.len();
+        let find_first_valid = |pages: &[Option<u32>], src: usize, dst: usize| {
+            (src..dst)
+                .find(|index| pages[*index].is_some())
+                .unwrap_or(dst)
+        };
+        let mut src = find_first_valid(&self.pages, 0, end);
+        if src == end {
+            return moves;
+        }
+        let mut dst = end - 1;
+        while dst > src {
+            if self.pages[dst].is_some() {
+                dst -= 1;
+                continue;
             }
+            self.pages[dst] = self.pages[src];
+            self.pages[src] = None;
+            moves.push((src, dst));
+            src = find_first_valid(&self.pages, src, dst);
+            dst -= 1;
         }
         moves
     }
 
-    /// Fragmentation measure: free pages that sit before the last live
-    /// page (0 after defragmentation or when empty/full).
+    /// Fragmentation measure: free pages inside the live span, between
+    /// the first and last live page (0 after defragmentation, whose
+    /// leading holes sit before the span, or when empty/full).
     pub fn fragmentation(&self) -> usize {
-        match self.pages.iter().rposition(|page| page.is_some()) {
-            None => 0,
-            Some(last) => self.pages[..last]
+        let first = self.pages.iter().position(|page| page.is_some());
+        let last = self.pages.iter().rposition(|page| page.is_some());
+        match (first, last) {
+            (Some(first), Some(last)) => self.pages[first..last]
                 .iter()
                 .filter(|page| page.is_none())
                 .count(),
+            _ => 0,
         }
     }
 }
@@ -382,12 +403,18 @@ mod tests {
         allocator.free_owner(1);
         allocator.free_owner(3);
         assert_eq!(allocator.fragmentation(), 2);
+        // Upstream defrag fills the rightmost hole (page 3) with the
+        // first live page (page 0), leaving holes in front:
+        // [0, -, 2, -, 4, 5] -> [-, -, 2, 0, 4, 5].
         let moves = allocator.defragment();
-        assert_eq!(moves, vec![(2, 1), (4, 3), (5, 4)]);
+        assert_eq!(moves, vec![(0, 3)]);
         assert_eq!(allocator.fragmentation(), 0);
         assert_eq!(allocator.used_count(), 4);
-        assert_eq!(allocator.owner_of(0), Some(0));
-        assert_eq!(allocator.owner_of(3), Some(4));
+        assert_eq!(allocator.owner_of(0), None);
+        assert_eq!(allocator.owner_of(1), None);
+        assert_eq!(allocator.owner_of(2), Some(2));
+        assert_eq!(allocator.owner_of(3), Some(0));
+        assert_eq!(allocator.owner_of(5), Some(5));
     }
 
     #[test]

@@ -43,5 +43,9 @@ pub fn angle_weight(center_n:Vec3,sample_n:Vec3)->f32{
  #[test] fn gaussian_at_center(){assert_eq!(gaussian_weight(2.0,0.0),1.0);}
  #[test] fn gaussian_falls(){assert!(gaussian_weight(1.0,4.0)<gaussian_weight(1.0,1.0));}
  #[test] fn planar_on_plane(){assert_eq!(planar_weight([0.0,0.0,1.0],[0.0;3],[5.0,5.0,0.0],1.0),1.0);}
- #[test] fn angle_opposite(){assert_eq!(angle_weight([0.0,0.0,1.0],[0.0,0.0,-1.0]),0.0);
+ // Upstream: saturate(pow8f(dot(center_N, sample_N))) -- the even 8th
+ // power makes opposite normals (dot = -1) weigh 1, not 0; only
+ // perpendicular normals (dot = 0) weigh 0.
+ #[test] fn angle_opposite(){assert_eq!(angle_weight([0.0,0.0,1.0],[0.0,0.0,-1.0]),1.0);
+  assert_eq!(angle_weight([0.0,0.0,1.0],[0.0,1.0,0.0]),0.0);
   assert_eq!(angle_weight([0.0,0.0,1.0],[0.0,0.0,1.0]),1.0);}}

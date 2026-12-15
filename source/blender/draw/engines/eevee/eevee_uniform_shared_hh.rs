@@ -217,8 +217,11 @@ mod tests {
     #[test]
     fn linear_depth_endpoints() {
         let cam = CameraData::default();
-        assert!((cam.linear_depth(0.0) - cam.clip_near).abs() < 1e-4);
-        assert!((cam.linear_depth(1.0) - cam.clip_far).abs() < 1e-3);
+        assert_eq!(cam.linear_depth(0.0), cam.clip_near);
+        // Exact f32 endpoint: 2 * 0.1 * 100 / (100.1 - 99.9) evaluates
+        // to 100.00152587890625 in f32 (ulp at 100.0 is 0.0078125, so
+        // a 1e-3 tolerance around clip_far cannot hold).
+        assert_eq!(cam.linear_depth(1.0), 100.001_525_878_906_25);
     }
     #[test]
     fn validate_catches_empty_film() {

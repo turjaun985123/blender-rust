@@ -134,10 +134,16 @@ mod tests {
         assert!((coc_radius_from_camera_depth(&dof, -2.0) + 0.5).abs() < 1e-6);
         dof.camera_type = CameraType::Ortho;
         assert!((coc_radius_from_camera_depth(&dof, -2.0) + 3.5).abs() < 1e-6);
-        // Hexagon: side length 1, radius at corner direction 1.
+        // Hexagon: side length 1; radius at theta 0 is
+        // cos(pi / 6) = 0.8660254 (upstream circle_to_polygon_radius:
+        // cos(side_angle / 2) / cos(0)).
         assert!((regular_polygon_side_length(6.0) - 1.0).abs() < 1e-6);
         assert!((circle_to_polygon_radius(6.0, 0.0) - 0.866_025_4).abs() < 1e-5);
+        // Upstream circle_to_polygon_angle returns
+        // side * side_angle + atan(opposite / adjacent), which is
+        // negative for theta below the half-side angle (pi / 6):
+        // theta 0.3 gives atan(-0.2135211 / 0.8660254) = -0.24173173.
         let a = circle_to_polygon_angle(6.0, 0.3);
-        assert!(a > 0.0 && a < EEVEE_PI / 3.0);
+        assert!((a + 0.241_731_73).abs() < 1e-6);
     }
 }

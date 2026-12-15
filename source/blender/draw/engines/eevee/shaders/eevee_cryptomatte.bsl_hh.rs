@@ -137,13 +137,15 @@ mod tests {
     }
     #[test]
     fn accumulation_merges_and_sorts() {
+        // Binary-exact coverages: in f32, 0.3 + 0.4 = 0.70000005 != 0.7,
+        // so decimal coverages cannot be asserted with exact equality.
         let mut out = CryptomatteOutput::new(2);
-        out.add(10, 0.3);
+        out.add(10, 0.25);
         out.add(20, 0.5);
-        out.add(10, 0.4);
-        out.add(30, 0.1);
+        out.add(10, 0.5);
+        out.add(30, 0.125);
         assert_eq!(out.samples.len(), 2);
-        assert_eq!(out.coverage_of(10), 0.7);
+        assert_eq!(out.coverage_of(10), 0.75);
         assert_eq!(out.samples[0].id, 10);
     }
     #[test]

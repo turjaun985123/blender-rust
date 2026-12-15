@@ -123,7 +123,10 @@ mod tests {
     use super::*;
     #[test] fn registry() {
         assert_eq!(LevelOfDetail::Max as i32, 3);
-        assert_eq!(accessors_in_group("mesh").len(), 19);
+        // Upstream "Meshes" section declares exactly 18
+        // `DRW_cache_mesh_*_get` accessors (all_verts through
+        // surface_viewer_attribute); the registry lists all 18.
+        assert_eq!(accessors_in_group("mesh").len(), 18);
         assert!(CACHE_ACCESSORS.iter().any(|a| a.name == "DRW_cache_object_surface_blas_get"
                                             && a.kind == BatchKind::Blas));
         assert_eq!(DrwVolumeGrid::identity("density").texture_to_object[15], 1.0);

@@ -117,10 +117,16 @@ impl Curves{
             } else {segment.v_idx as f32};
         offset*2.0-1.0
     }
+    // Upstream fetches via texelFetch, which yields zeroes for an
+    // out-of-range texel instead of trapping; the end-of-curve restart
+    // point relies on this (its tangent fetch is point_id + 1, past the
+    // last point, and is discarded via the NaN position). Mirror that
+    // rather than panicking on Vec indexing.
     pub fn point_position_and_radius_get(&self,point_id:u32)->Float4{
-        self.curves_pos_rad_buf[point_id as usize]}
+        self.curves_pos_rad_buf.get(point_id as usize).copied()
+            .unwrap_or([0.0;4])}
     pub fn point_position_get(&self,point_id:u32)->Float3{
-        let v=self.curves_pos_rad_buf[point_id as usize];
+        let v=self.point_position_and_radius_get(point_id);
         [v[0],v[1],v[2]]
     }
     pub fn point_get(&self,vertex_id:u32)->Point{
@@ -204,6 +210,9 @@ mod tests{
         let c=curves();
         let pt=c.point_get(4);
         assert!(pt.p[0].is_nan());
+        // Tangent fetch is one past the last point; texelFetch-style
+        // zero-fill minus the NaN position stays NaN, without panicking.
+        assert!(pt.t[0].is_nan());
     }
     #[test] fn shape_point_strand(){
         let mut c=curves();

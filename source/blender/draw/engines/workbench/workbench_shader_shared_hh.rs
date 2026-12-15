@@ -68,8 +68,11 @@ impl Default for WorldData {
                background_color: [0.0; 4] }
     }
 }
-/// 64 (header) + 4*48 lights + 16 ambient + 5*16 scalars + 16 background.
-pub const WORLD_DATA_BYTES: usize = 64 + 192 + 16 + 80 + 16;
+/// 64 (header) + 4*48 lights + 16 ambient + 4*16 scalars + 16 background.
+/// Upstream WorldData has four groups of four 4-byte scalars between
+/// ambient_color and background_color (cavity x8, curvature/ui/alpha x4,
+/// matcap/use_specular/xray x4), i.e. 64 scalar bytes, for 352 total.
+pub const WORLD_DATA_BYTES: usize = 64 + 192 + 16 + 64 + 16;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[repr(C)]

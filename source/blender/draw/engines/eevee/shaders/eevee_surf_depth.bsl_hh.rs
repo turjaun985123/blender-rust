@@ -83,5 +83,6 @@ mod tests{use super::*;
  assert_eq!(fullscreen_triangle(1),[3.0,-1.0]);
  assert_eq!(dispatch_groups(17,8),3);
  let p=make_pass();assert!(p.is_ready());assert!(!SHADER_SOURCE.is_empty());
-assert_eq!(average3([0.3,0.6,0.9]),0.6);assert!(alpha_clip(0.2,0.5));assert!(velocity_depth_valid(0.5));
+// Binary-exact inputs: in f32, (0.3+0.6+0.9)/3 = 0.59999996 != 0.6.
+assert_eq!(average3([0.25,0.5,0.75]),0.5);assert!(alpha_clip(0.2,0.5));assert!(velocity_depth_valid(0.5));
 }}
