@@ -1,0 +1,29 @@
+# Build ledger
+
+Build phase ordered 2026-12-15 ("start the build phase — blenlib first,
+with the CI ledger"), after 100% of the code was written (11,782/11,782
+files, 0 stubs; see `docs/WAVES.md`). GitHub Actions CI is the only judge —
+nothing is built locally. Progress is a number going down: the compiler
+error count per module, recorded after every CI run. A module is done only
+when its `cargo check` and then `cargo test` jobs are green in CI;
+`written-partial` files are completed inside their module's turn and
+verified by that green check, never ahead of it.
+
+## Module order
+
+blenlib -> makesdna -> makesrna -> blenkernel -> bmesh ->
+depsgraph/geometry/functions -> modifiers/animrig -> nodes ->
+draw/gpu -> compositor/sequencer/io/imbuf -> editors/windowmanager ->
+python/asset_system/freestyle -> intern/* -> extern/* ->
+scripts/tests/build_files/doc/tools/release remainder.
+
+Each module is wired as an isolated crate under `crates/<module>/` whose
+generated `src/lib.rs` (tools/gen_crate_modules.py) declares every mirror
+file as its own namespaced module via `#[path]`, so self-contained
+duplicate types do not collide during measurement and fixing.
+
+## blenlib (517 files)
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files w/ errors | Verdict |
+|---|---|---|---|---|---|---|---|
+| 2026-12-15 | (wiring) | (pending) | cargo check | baseline pending first run | | | measuring |

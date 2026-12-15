@@ -1,0 +1,30 @@
+name: CI
+
+# Build phase (ordered 2026-12-15): one job per module, error counts are
+# the progress metric and are recorded in docs/BUILD_LEDGER.md.
+# GitHub Actions is the only judge; nothing is built locally.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blenlib:
+    name: blenlib check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check blenlib (error-counted)
+        run: python3 tools/ci_check.py blenlib -- check --manifest-path crates/blenlib/Cargo.toml

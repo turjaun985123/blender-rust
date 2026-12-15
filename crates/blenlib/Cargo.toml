@@ -1,0 +1,14 @@
+[package]
+name = "blenlib"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "blender-rust build phase: isolated check crate wiring the 517 blenlib mirror files as namespaced modules. See docs/BUILD_LEDGER.md."
+
+# Detached from the root package until the workspace wiring phase.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
