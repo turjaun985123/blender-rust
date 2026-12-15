@@ -1,19 +1,14 @@
-//! Scaffold stub for upstream Blender file `extern/mantaflow/preprocessed/kernel.h.reg.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Python registration for kernel.h (MantaFlow `kernel.h.reg.cpp`,
+//! preprocessor-generated). Third-party: MantaFlow, Apache License 2.0.
+//! Upstream registers nothing: KernelBase is not a Python class.
 pub const ORIGINAL_PATH: &str = "extern/mantaflow/preprocessed/kernel.h.reg.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Manta
-// - [ ] PbRegister_file_15
+pub const STATUS: &str = "written";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegisteredClass { pub name: &'static str, pub base: &'static str,
+    pub methods: &'static [&'static str] }
+/// Upstream `PbRegister_file_15`: empty body, no classes registered.
+pub fn register_file_15() -> &'static [RegisteredClass] { &[] }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn empty_registry() { assert!(register_file_15().is_empty()); } }

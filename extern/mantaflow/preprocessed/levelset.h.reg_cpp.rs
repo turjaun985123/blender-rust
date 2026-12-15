@@ -1,19 +1,28 @@
-//! Scaffold stub for upstream Blender file `extern/mantaflow/preprocessed/levelset.h.reg.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Python registration for levelset.h (MantaFlow `levelset.h.reg.cpp`,
+//! preprocessor-generated). Third-party: MantaFlow, Apache License 2.0.
+//! No verbatim upstream code; the registry table is data, not the Pb glue.
 pub const ORIGINAL_PATH: &str = "extern/mantaflow/preprocessed/levelset.h.reg.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Manta
-// - [ ] PbRegister_file_11
+pub const STATUS: &str = "written";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegisteredClass { pub name: &'static str, pub base: &'static str,
+    pub methods: &'static [&'static str] }
+pub const LEVELSET_GRID: RegisteredClass = RegisteredClass {
+    name: "LevelsetGrid", base: "Grid<Real>",
+    methods: &["LevelsetGrid", "reinitMarching", "createMesh", "join",
+               "subtract", "initFromFlags", "fillHoles", "floodFill"],
+};
+/// Upstream `PbRegister_file_11` (registrations _R_11.._R_19).
+pub fn register_file_11() -> &'static [RegisteredClass] { &[LEVELSET_GRID] }
+pub fn find_method(name: &str) -> Option<usize> {
+    LEVELSET_GRID.methods.iter().position(|m| *m == name)
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn registry_shape() {
+        let r = register_file_11();
+        assert_eq!(r.len(), 1); assert_eq!(r[0].base, "Grid<Real>");
+        assert_eq!(r[0].methods.len(), 8);
+        assert_eq!(find_method("floodFill"), Some(7));
+        assert!(find_method("nope").is_none());
+    } }

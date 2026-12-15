@@ -1,19 +1,26 @@
-//! Scaffold stub for upstream Blender file `extern/mantaflow/preprocessed/movingobs.h.reg.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Python registration for movingobs.h (MantaFlow `movingobs.h.reg.cpp`,
+//! preprocessor-generated). Third-party: MantaFlow, Apache License 2.0.
+//! No verbatim upstream code; the registry table is data, not the Pb glue.
 pub const ORIGINAL_PATH: &str = "extern/mantaflow/preprocessed/movingobs.h.reg.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Manta
-// - [ ] PbRegister_file_17
+pub const STATUS: &str = "written";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegisteredClass { pub name: &'static str, pub base: &'static str,
+    pub methods: &'static [&'static str] }
+pub const MOVING_OBSTACLE: RegisteredClass = RegisteredClass {
+    name: "MovingObstacle", base: "PbClass",
+    methods: &["MovingObstacle", "add", "moveLinear", "projectOutside"],
+};
+/// Upstream `PbRegister_file_17` (registrations _R_17.._R_21).
+pub fn register_file_17() -> &'static [RegisteredClass] { &[MOVING_OBSTACLE] }
+pub fn find_method(name: &str) -> Option<usize> {
+    MOVING_OBSTACLE.methods.iter().position(|m| *m == name)
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn registry_shape() {
+        let r = register_file_17();
+        assert_eq!(r.len(), 1); assert_eq!(r[0].methods.len(), 4);
+        assert_eq!(find_method("moveLinear"), Some(2));
+        assert!(find_method("nope").is_none());
+    } }
