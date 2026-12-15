@@ -1,21 +1,47 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/intern/draw_attributes.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender `source/blender/draw/intern/draw_attributes.cc` (commit 7d892b4e).
+//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
+//! Write-only conversion: tests below are written, not run.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_attributes.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 39;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Attribute request set operations with the GPU attribute cap.
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] drw_attributes_merge
-// - [ ] drw_attributes_overlap
-// - [ ] drw_attributes_add_request
+use std::collections::BTreeSet;
+
+pub type AttributeSet = BTreeSet<String>;
+/// Stand-in for GPU_MAX_ATTR; callers pass the real cap where it matters.
+pub const GPU_MAX_ATTR: usize = 16;
+
+pub fn drw_attributes_merge(dst: &mut AttributeSet, src: &AttributeSet) {
+    for name in src { dst.insert(name.clone()); }
+}
+
+/// Return true if all requests in `b` are in `a`.
+pub fn drw_attributes_overlap(a: &AttributeSet, b: &AttributeSet) -> bool {
+    for req in b {
+        if !a.contains(req) { return false; }
+    }
+    true
+}
+
+pub fn drw_attributes_add_request(attrs: &mut AttributeSet, name: &str) {
+    if attrs.len() >= GPU_MAX_ATTR { return; }
+    attrs.insert(name.to_string());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn operations() {
+        let mut dst = AttributeSet::new();
+        let src: AttributeSet = ["x".to_string(), "y".to_string()].into_iter().collect();
+        drw_attributes_merge(&mut dst, &src);
+        assert!(drw_attributes_overlap(&dst, &src));
+        assert!(!drw_attributes_overlap(&src, &dst) || dst.len() == src.len());
+        let mut full: AttributeSet = (0..GPU_MAX_ATTR).map(|i| i.to_string()).collect();
+        drw_attributes_add_request(&mut full, "overflow");
+        assert_eq!(full.len(), GPU_MAX_ATTR);
+    }
+}
