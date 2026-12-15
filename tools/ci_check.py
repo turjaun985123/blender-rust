@@ -22,6 +22,7 @@ def main() -> int:
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True)
     errors, warnings = [], 0
+    tests_passed = tests_failed = tests_ignored = 0
     by_file = collections.Counter()
     by_code = collections.Counter()
     for line in proc.stdout:
@@ -29,6 +30,12 @@ def main() -> int:
         if not line.startswith("{"):
             if line:
                 print(line)
+            m = __import__("re").match(
+                r"test result: \w+\. (\d+) passed; (\d+) failed; (\d+) ignored", line)
+            if m:
+                tests_passed += int(m.group(1))
+                tests_failed += int(m.group(2))
+                tests_ignored += int(m.group(3))
             continue
         try:
             msg = json.loads(line)
@@ -75,7 +82,8 @@ def main() -> int:
         print(f"... and {len(errors) - MAX_SHOWN} more errors (see counts above)")
     # Machine-readable line for the ledger.
     print(f"LEDGER {label} exit={rc} errors={len(errors)} warnings={warnings} "
-          f"files_with_errors={len(by_file)}")
+          f"files_with_errors={len(by_file)} tests_passed={tests_passed} "
+          f"tests_failed={tests_failed} tests_ignored={tests_ignored}")
     return rc
 
 
