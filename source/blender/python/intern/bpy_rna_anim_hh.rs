@@ -1,18 +1,22 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_rna_anim.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/intern/bpy_rna_anim.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-in RNA/DNA records; the CPython C-API
+//! runtime itself is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_rna_anim.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 31;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/module/type creation, GIL, refcounting) (declarations only, as in the header)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+//! Declarations mirroring the header: keyframe/driver methods and their
+//! docstrings, consumed by the RNA struct type.
+pub const DOC_NAMES: &[&str] = &[
+    "pyrna_struct_keyframe_insert_doc", "pyrna_struct_keyframe_delete_doc",
+    "pyrna_struct_driver_add_doc", "pyrna_struct_driver_remove_doc",
+];
+pub trait RnaAnimApi {
+    fn keyframe_insert(&self, data_path: &str) -> Result<bool, String>;
+    fn keyframe_delete(&self, data_path: &str) -> Result<bool, String>;
+    fn driver_add(&self, path: &str, index: i32) -> Result<String, String>;
+    fn driver_remove(&self, path: &str, index: i32) -> Result<bool, String>;
+}
+#[cfg(test)]
+mod tests { #[test] fn docs() { assert_eq!(super::DOC_NAMES.len(), 4); } }

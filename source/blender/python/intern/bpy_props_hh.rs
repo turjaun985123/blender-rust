@@ -1,20 +1,28 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_props.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/intern/bpy_props.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-in RNA/DNA records; the CPython C-API
+//! runtime itself is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_props.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 43;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/module/type creation, GIL, refcounting) (declarations only, as in the header)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] StructRNA
-// - [ ] BPy_PropDeferred
+//! Declarations mirroring the header: module creation, exit clearing,
+//! pointer/collection property entry points, deferred-property record.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PropDeferredRecord { pub function: String, pub keywords: Vec<String> }
+pub trait PropsApi {
+    fn rna_props_module(&self) -> &'static str;
+    /// Clear all callback users and disable the RNA callback on exit.
+    fn rna_props_clear_all(&self);
+    fn pointer_property(&self, type_name: &str) -> Result<String, String>;
+    fn collection_property(&self, type_name: &str) -> Result<String, String>;
+    /// Resolve a Python value to its RNA struct identifier.
+    fn pointer_type_from_py(&self, value: &str) -> Result<String, String>;
+}
+#[cfg(test)]
+mod tests {
+    #[test] fn record() {
+        let r = super::PropDeferredRecord { function: "IntProperty".into(), keywords: vec![] };
+        assert_eq!(r.function, "IntProperty");
+    }
+}
