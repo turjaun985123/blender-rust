@@ -34,4 +34,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/gpu (Wave 12) | 17 | 27 | 661 | 3,131 | GPU1 vulkan ray-tracing..work-in-flight |
 
-Cumulative: 690 written + 1084 written-partial + 10008 stub = 11,782.
+| source/blender/compositor (Wave 15) | 165 | 5 | 205 | 27,364 | COM1 shaders/infos/library/utilities |
+
+Cumulative: 855 written + 1091 written-partial + 9836 stub = 11,782.
