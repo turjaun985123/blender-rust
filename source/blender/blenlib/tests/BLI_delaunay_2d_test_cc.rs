@@ -331,9 +331,11 @@ mod subject {
         }
         let shift = mag_trailing_zeros(a).min(mag_trailing_zeros(b));
         let mut u = a.to_vec();
-        mag_shr_in_place(&mut u, mag_trailing_zeros(&u));
+        let u_tz = mag_trailing_zeros(&u);
+        mag_shr_in_place(&mut u, u_tz);
         let mut v = b.to_vec();
-        mag_shr_in_place(&mut v, mag_trailing_zeros(&v));
+        let v_tz = mag_trailing_zeros(&v);
+        mag_shr_in_place(&mut v, v_tz);
         loop {
             if u == v {
                 break;
@@ -604,7 +606,7 @@ mod subject {
         let d1 = dx1d.mul(&dy2d);
         let t2 = dy1n.mul(&dx2n);
         let d2 = dy1d.mul(&dx2d);
-        t1.mul(&d2).sub(&t2.mul(&d1)).sign()
+        t1.mul(&d2).sub(&t2.mul(&d1)).sign as i32
     }
 
     /// Sign of the orientation determinant: positive when `c` is left of
@@ -700,7 +702,7 @@ mod subject {
         let term1 = wb.mul(&wc).mul(&norm(&ua)).mul(&cross(&ub, &uc));
         let term2 = wc.mul(&wa).mul(&norm(&ub)).mul(&cross(&uc, &ua));
         let term3 = wa.mul(&wb).mul(&norm(&uc)).mul(&cross(&ua, &ub));
-        term1.add(&term2).add(&term3).sign()
+        term1.add(&term2).add(&term3).sign as i32
     }
 
     /* ------------------------------------------------------------------ */
