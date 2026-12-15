@@ -294,7 +294,8 @@ fn path_abs(path: &str, blendfile_path: &str) -> String {
         None => "",
     };
     let mut parts: Vec<&str> = Vec::new();
-    for part in format!("{dir}{rel}").split('/') {
+    let combined = format!("{dir}{rel}");
+    for part in combined.split('/') {
         match part {
             "" | "." => {
                 if parts.is_empty() && dir.starts_with('/') {
@@ -735,7 +736,7 @@ mod tests {
         lib.runtime_mut().tag = LIBRARY_ASSET_FILE_WRITABLE;
         lib.runtime_mut().temp_index = 7;
         let copy = library_copy_data(&lib);
-        assert_eq!(copy.packedfile.unwrap().data, vec![1, 2, 3]);
+        assert_eq!(copy.packedfile.as_ref().unwrap().data, vec![1, 2, 3]);
         assert_eq!(copy.runtime().filepath_abs, "/x/lib.blend");
         assert_eq!(copy.runtime().temp_index, 0);
     }

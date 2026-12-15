@@ -2434,7 +2434,8 @@ mod tests {
         let input = tree.node(math).unwrap().inputs[0].id;
         assert!(node_add_link(&mut tree, value, out, math, input).is_some());
         // Same-direction link is rejected.
-        assert!(node_add_link(&mut tree, value, out, math, tree.node(math).unwrap().outputs[0].id).is_none());
+        let math_out = tree.node(math).unwrap().outputs[0].id;
+        assert!(node_add_link(&mut tree, value, out, math, math_out).is_none());
         assert_eq!(node_count_socket_links(&tree, input), 1);
 
         let copy = node_tree_copy_tree(&tree);

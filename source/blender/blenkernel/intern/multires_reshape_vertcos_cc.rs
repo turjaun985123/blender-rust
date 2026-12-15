@@ -157,7 +157,7 @@ mod tests {
             subdiv_vert_index: 0,
         }];
         assert!(assign_final_coords_from_vertcos(&mut ctx, &positions, 1, &assignments));
-        assert!(disps.iter().all(|g| g[0] == [1.0, 2.0, 3.0]));
+        assert!(ctx.displacements.iter().all(|g| g[0] == [1.0, 2.0, 3.0]));
         // Count mismatch aborts.
         assert!(!assign_final_coords_from_vertcos(&mut ctx, &positions, 2, &assignments));
     }

@@ -988,6 +988,7 @@ where
     }
     drop(tree);
     grid.tag_tree_modified();
+    drop(_token);
     grid
 }
 
@@ -1012,6 +1013,7 @@ mod tests {
             .insert(CoordBBox::create_cube([8, 0, 0], 8), GridValue::Float(3.0));
         drop(tree);
         grid.tag_tree_modified();
+        drop(_t);
         grid
     }
 

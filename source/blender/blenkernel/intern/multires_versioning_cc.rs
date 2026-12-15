@@ -73,25 +73,27 @@ mod tests {
     use super::*;
     #[test]
     fn sequence_and_guards() {
-        let mut log: Vec<&str> = Vec::new();
+        // RefCell: all four stage closures are alive at once in `stages`,
+        // so they cannot each hold a `&mut` capture of the log.
+        let log: std::cell::RefCell<Vec<&str>> = std::cell::RefCell::new(Vec::new());
         let mut stages = VersioningStages {
             create_simple_subdiv: &mut |s: &SimpleEmulationSharpness| {
                 assert!(s.edge_sharpness.iter().all(|&v| v == SHARPNESS_INFINITE));
-                log.push("create");
+                log.borrow_mut().push("create");
                 true
             },
             store_object_space_grids: &mut || {
-                log.push("store");
+                log.borrow_mut().push("store");
                 true
             },
-            free_simple_subdiv: &mut || log.push("free"),
+            free_simple_subdiv: &mut || log.borrow_mut().push("free"),
             convert_to_tangent_displacement: &mut || {
-                log.push("convert");
+                log.borrow_mut().push("convert");
                 true
             },
         };
         assert!(do_versions_simple_to_catmull_clark(4, 4, 4, true, &mut stages));
-        assert_eq!(log, ["create", "store", "free", "convert"]);
+        assert_eq!(*log.borrow(), ["create", "store", "free", "convert"]);
         assert!(!do_versions_simple_to_catmull_clark(0, 0, 0, true, &mut stages));
         assert!(!do_versions_simple_to_catmull_clark(4, 4, 4, false, &mut stages));
     }
