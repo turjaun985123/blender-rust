@@ -24,7 +24,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/nodes (Wave 10) | 81 | 107 | 550 | 34,787 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent, NOD3 intern/shader-materialx/bsdf, NOD4 node_declaration/exec/socket, NOD5 geometry_nodes zones/lazy_function |
 
-| source/blender/modifiers (Wave 8) | 44 | 50 | 15 | 15,983 | MOD1 wireframe + lineart, MOD2 solidify..weld, MOD3 nodes/ocean/shrinkwrap/solidify, MOD4 grease_pencil/hook/lineart/multires, MOD5 displace/grease_pencil |
+| source/blender/modifiers (Wave 8) | 48 | 61 | 0 | 20,769 | MOD1 wireframe + lineart, MOD2 solidify..weld, MOD3 nodes/ocean/shrinkwrap/solidify, MOD4 grease_pencil/hook/lineart/multires, MOD5 displace/grease_pencil, MOD6 armature/array/bevel/boolean (module complete) |
 
 | source/blender/depsgraph (Wave 6) | 84 | 45 | 0 | 26,076 | DG3 cmake/headers/builder, DG1 node/eval/query/tag/light/physics, DG2 builder-relations/pipeline/debug |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 384 | 84 | 58 | 33,638 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction, FRE6 python Interface0D/iterators/shaders, FRE7 python BPy core |
 
-Cumulative: 2524 written + 3365 written-partial + 5891 stub = 11,782.
+Cumulative: 2490 written + 3365 written-partial + 5925 stub = 11,782.
