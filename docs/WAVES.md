@@ -46,7 +46,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/python (Wave 19) | 19 | 48 | 142 | 14,378 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback |
 
-| scripts (Wave 25) | 15 | 43 | 773 | 35,910 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref |
+| scripts (Wave 25) | 15 | 57 | 759 | 63,630 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_* |
 
 | extern (Wave 24) | 11 | 10 | 1273 | 21,854 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 112 | 81 | 333 | 9,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke |
 
-Cumulative: 2070 written + 2942 written-partial + 6768 stub = 11,782.
+Cumulative: 2070 written + 2956 written-partial + 6754 stub = 11,782.
