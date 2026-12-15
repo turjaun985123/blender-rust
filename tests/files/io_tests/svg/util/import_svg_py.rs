@@ -1,18 +1,63 @@
-//! Scaffold stub for upstream Blender file `tests/files/io_tests/svg/util/import_svg.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust transcription of upstream
+//! `tests/files/io_tests/svg/util/import_svg.py`: import the `.svg` file
+//! sitting next to the current `.blend` file as curves.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/files/io_tests/svg/util/import_svg.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+use std::path::{Path, PathBuf};
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] import_svg
+/// Stand-in for the `bpy` surface used: current blend filepath and the
+/// `bpy.ops.import_curve.svg` operator.
+pub trait Bpy {
+    fn data_filepath(&self) -> &Path;
+    fn import_curve_svg(&mut self, filepath: &Path);
+}
+
+/// `Path(bpy.data.filepath).with_suffix(".svg")`.
+pub fn svg_filepath(blend_filepath: &Path) -> PathBuf {
+    blend_filepath.with_extension("svg")
+}
+
+/// `import_svg(context)`.
+pub fn import_svg<B: Bpy>(bpy: &mut B) {
+    let path = svg_filepath(bpy.data_filepath());
+    bpy.import_curve_svg(&path);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct FakeBpy {
+        filepath: PathBuf,
+        imported: Vec<PathBuf>,
+    }
+    impl Bpy for FakeBpy {
+        fn data_filepath(&self) -> &Path {
+            &self.filepath
+        }
+        fn import_curve_svg(&mut self, filepath: &Path) {
+            self.imported.push(filepath.to_path_buf());
+        }
+    }
+
+    #[test]
+    fn imports_sibling_svg() {
+        let mut bpy = FakeBpy {
+            filepath: PathBuf::from("/tests/svg/curve_test.blend"),
+            imported: Vec::new(),
+        };
+        import_svg(&mut bpy);
+        assert_eq!(bpy.imported, vec![PathBuf::from("/tests/svg/curve_test.svg")]);
+    }
+
+    #[test]
+    fn suffix_replacement() {
+        assert_eq!(
+            svg_filepath(Path::new("a/b.blend")),
+            PathBuf::from("a/b.svg")
+        );
+    }
+}

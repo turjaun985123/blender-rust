@@ -1,18 +1,53 @@
-//! Scaffold stub for upstream Blender file `tests/coverage/coverage_report/util.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust transcription of upstream `tests/coverage/coverage_report/util.py`:
+//! a progress line that overwrites itself on the terminal.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/coverage/coverage_report/util.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+use std::io::Write;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] print_updateable_line
+/// Length of the previously printed line (`last_line_length` global).
+static LAST_LINE_LENGTH: AtomicUsize = AtomicUsize::new(0);
+
+/// Render what `print_updateable_line` writes for `data` given the previous
+/// line length: blank the old line, carriage-return, write the new text,
+/// carriage-return. Pure, so the exact byte sequence is testable.
+pub fn render_updateable_line(data: &str, last_line_length: usize) -> String {
+    let mut out = " ".repeat(last_line_length);
+    out.push('\r');
+    out.push_str(data);
+    out.push('\r');
+    out
+}
+
+/// `print_updateable_line(data)`: overwrite the current terminal line and
+/// remember its length for the next call.
+pub fn print_updateable_line(data: &str) {
+    let last = LAST_LINE_LENGTH.load(Ordering::Relaxed);
+    let rendered = render_updateable_line(data, last);
+    let mut stdout = std::io::stdout().lock();
+    let _ = stdout.write_all(rendered.as_bytes());
+    let _ = stdout.flush();
+    LAST_LINE_LENGTH.store(data.len(), Ordering::Relaxed);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn first_line_has_no_blanking() {
+        assert_eq!(render_updateable_line("hello", 0), "\rhello\r");
+    }
+
+    #[test]
+    fn shorter_line_blanks_previous() {
+        // Previous line was 10 chars; it is blanked before the new text.
+        assert_eq!(
+            render_updateable_line("hi", 10),
+            "          \rhi\r"
+        );
+    }
+}

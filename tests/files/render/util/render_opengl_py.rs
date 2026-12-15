@@ -1,18 +1,62 @@
-//! Scaffold stub for upstream Blender file `tests/files/render/util/render_opengl.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust transcription of upstream `tests/files/render/util/render_opengl.py`:
+//! render frame 1 with OpenGL (animation mode) and quit Blender.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/files/render/util/render_opengl.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Stand-in for the `bpy`/scene surface `render` drives.
+pub trait OpenGlContext {
+    fn set_frame_start(&mut self, frame: i32);
+    fn set_frame_end(&mut self, frame: i32);
+    /// `bpy.ops.render.opengl(animation=True)`.
+    fn render_opengl_animation(&mut self);
+    /// `bpy.ops.wm.quit_blender()`.
+    fn quit_blender(&mut self);
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] render
+/// `render(context)`.
+pub fn render<C: OpenGlContext>(context: &mut C) {
+    context.set_frame_start(1);
+    context.set_frame_end(1);
+    context.render_opengl_animation();
+    context.quit_blender();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Default)]
+    struct Fake {
+        frame_start: i32,
+        frame_end: i32,
+        calls: Vec<String>,
+    }
+    impl OpenGlContext for Fake {
+        fn set_frame_start(&mut self, frame: i32) {
+            self.frame_start = frame;
+        }
+        fn set_frame_end(&mut self, frame: i32) {
+            self.frame_end = frame;
+        }
+        fn render_opengl_animation(&mut self) {
+            self.calls.push("opengl animation=True".into());
+        }
+        fn quit_blender(&mut self) {
+            self.calls.push("quit".into());
+        }
+    }
+
+    #[test]
+    fn renders_single_frame_then_quits() {
+        let mut ctx = Fake {
+            frame_start: 10,
+            frame_end: 250,
+            ..Default::default()
+        };
+        render(&mut ctx);
+        assert_eq!((ctx.frame_start, ctx.frame_end), (1, 1));
+        assert_eq!(ctx.calls, vec!["opengl animation=True", "quit"]);
+    }
+}

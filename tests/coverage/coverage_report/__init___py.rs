@@ -1,18 +1,32 @@
-//! Scaffold stub for upstream Blender file `tests/coverage/coverage_report/__init__.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust transcription of upstream
+//! `tests/coverage/coverage_report/__init__.py`: the package re-exports
+//! exactly two names — `report_as_html` from `.build_report` and `parse`
+//! from `.parse`.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/coverage/coverage_report/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 6;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Names re-exported by the package, with the submodule each comes from.
+pub const RE_EXPORTS: &[(&str, &str)] = &[
+    ("report_as_html", "build_report"),
+    ("parse", "parse"),
+];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Whether `name` is part of the package's public surface.
+pub fn is_re_exported(name: &str) -> bool {
+    RE_EXPORTS.iter().any(|(n, _)| *n == name)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn re_exports_match_original() {
+        assert!(is_re_exported("report_as_html"));
+        assert!(is_re_exported("parse"));
+        assert!(!is_re_exported("build_summary"));
+        assert_eq!(RE_EXPORTS.len(), 2);
+    }
+}
