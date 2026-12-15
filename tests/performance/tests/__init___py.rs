@@ -1,18 +1,12 @@
-//! Scaffold stub for upstream Blender file `tests/performance/tests/__init__.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Performance test package marker.
+//! Rust conversion of upstream Blender `tests/performance/tests/__init__.py` (commit 7d892b4e).
+//! Self-contained stand-ins replace bpy/gtest/CMake runtime where noted.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/performance/tests/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 3;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const PACKAGE: &str = "tests.performance.tests";
+#[cfg(test)]
+mod tests { #[test] fn package_name() { assert_eq!(super::PACKAGE, "tests.performance.tests"); } }

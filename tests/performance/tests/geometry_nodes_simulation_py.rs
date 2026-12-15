@@ -1,24 +1,61 @@
-//! Scaffold stub for upstream Blender file `tests/performance/tests/geometry_nodes_simulation.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! GeometryNodesSimulationTest performance test.
+//! Rust conversion of upstream Blender `tests/performance/tests/geometry_nodes_simulation.py` (commit 7d892b4e).
+//! Self-contained stand-ins replace bpy/gtest/CMake runtime where noted.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/performance/tests/geometry_nodes_simulation.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 68;
+pub const STATUS: &str = "written-partial: bpy scene execution is a timing stand-in";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] GeometryNodesSimulationTest
-// - [ ] _run
-// - [ ] __init__
-// - [ ] name
-// - [ ] category
-// - [ ] run
-// - [ ] generate
+use std::path::PathBuf;
+pub fn stand_in_time(filepath: &std::path::Path) -> f64 {
+    // Deterministic stand-in for measured bpy time, keyed by file name.
+    let h: u64 = filepath.to_string_lossy().bytes().fold(0xcbf29ce484222325u64,
+        |a, b| (a ^ b as u64).wrapping_mul(0x100000001b3));
+    0.1 + (h % 10000) as f64 / 1000.0
+}
+pub fn file_stem(filepath: &std::path::Path) -> String {
+    filepath.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
+}
+pub fn per_frame_time(elapsed: f64, total_frames: usize) -> f64 { if total_frames==0 {0.0} else {elapsed/total_frames as f64} }
+#[derive(Clone, Debug)]
+pub struct GeometryNodesSimulationTest { pub filepath: PathBuf }
+impl GeometryNodesSimulationTest {
+    pub fn new(filepath: PathBuf) -> Self { Self { filepath } }
+    pub fn name(&self) -> String { file_stem(&self.filepath) }
+    pub fn category(&self) -> &'static str { "geometry_nodes_simulation" }
+    pub fn use_device(&self) -> bool { false }
+    pub fn use_combined_devices(&self) -> bool { false }
+    pub fn use_background(&self) -> bool { true }
+    pub fn supported_device_types(&self) -> Vec<&'static str> {
+        vec!["CPU"]
+    }
+    pub fn remove_redundant_device_types(&self, devices: Vec<String>) -> Vec<String> {
+        // HWRT variants are redundant next to their base type.
+        let mut out: Vec<String> = Vec::new();
+        for d in devices {
+            let base = d.trim_end_matches("_HWRT").to_string();
+            if let Some(e) = out.iter_mut().find(|e| e.trim_end_matches("_HWRT") == base) {
+                if e.ends_with("_HWRT") && !d.ends_with("_HWRT") { *e = d; }
+            } else { out.push(d); }
+        }
+        out
+    }
+    pub fn run(&self, _device_id: &str, _gpu_backend: &str) -> Vec<(String, f64)> { vec![("time".into(), stand_in_time(&self.filepath))] }
+}
+pub fn generate(filepaths: Vec<PathBuf>) -> Vec<GeometryNodesSimulationTest> {
+    filepaths.into_iter().map(GeometryNodesSimulationTest::new).collect()
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn name_category_generate() {
+        let tests = generate(vec![PathBuf::from("bench/scene.blend")]);
+        assert_eq!(tests.len(), 1);
+        assert_eq!(tests[0].name(), "scene");
+        assert_eq!(tests[0].category(), "geometry_nodes_simulation");
+        assert_eq!(tests[0].use_device(), false);
+        assert_eq!(tests[0].use_background(), true);
+        assert!(tests[0].run("CPU", "")[0].1 > 0.0);
+    }
+}

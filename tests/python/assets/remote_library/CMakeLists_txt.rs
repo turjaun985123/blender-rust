@@ -1,18 +1,30 @@
-//! Scaffold stub for upstream Blender file `tests/python/assets/remote_library/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Remote asset library listing tests registration.
+//! Rust conversion of upstream Blender `tests/python/assets/remote_library/CMakeLists.txt` (commit 7d892b4e).
+//! Self-contained stand-ins replace bpy/gtest/CMake runtime where noted.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/python/assets/remote_library/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BlenderTest { pub name: &'static str, pub script: &'static str, pub arg: &'static str }
+pub const TESTS: &[BlenderTest] = &[
+    BlenderTest { name: "assets_remote_library_listing_asset_catalogs_test",
+                  script: "listing_asset_catalogs_test.py", arg: "--outdir" },
+    BlenderTest { name: "assets_remote_library_listing_downloader_test",
+                  script: "listing_downloader_test.py", arg: "--outdir" },
+    BlenderTest { name: "assets_remote_library_listing_generator_test",
+                  script: "listing_generator_test.py", arg: "--testdir" },
+];
+pub fn add_blender_test(t: &BlenderTest, value: &str) -> Vec<String> {
+    vec!["--python".into(), t.script.into(), "--".into(), t.arg.into(), value.into()]
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn three_tests() {
+        assert_eq!(TESTS.len(), 3);
+        assert_eq!(add_blender_test(&TESTS[2], "tests/files/asset_library")[3], "--testdir");
+    }
+}

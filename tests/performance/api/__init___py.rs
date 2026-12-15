@@ -1,18 +1,34 @@
-//! Scaffold stub for upstream Blender file `tests/performance/api/__init__.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Performance API package re-exports.
+//! Rust conversion of upstream Blender `tests/performance/api/__init__.py` (commit 7d892b4e).
+//! Self-contained stand-ins replace bpy/gtest/CMake runtime where noted.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tests/performance/api/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 12;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Names re-exported by the package, grouped by submodule.
+pub const REEXPORTS: &[(&str, &[&str])] = &[
+    ("common", &["normalize_device_id"]),
+    ("environment", &["TestFailure", "TestEnvironment"]),
+    ("device", &["TestDevice", "TestMachine"]),
+    ("config", &["TestEntry", "TestQueue", "TestConfig"]),
+    ("test", &["Test", "TestCollection"]),
+    ("graph", &["TestGraph"]),
+    ("table", &["MarkdownTable"]),
+    ("bisect", &["Bisect", "BisectProgress"]),
+];
+pub fn exported_names() -> Vec<&'static str> { REEXPORTS.iter().flat_map(|(_, n)| n.iter().copied()).collect() }
+pub fn module_of(name: &str) -> Option<&'static str> {
+    REEXPORTS.iter().find(|(_, n)| n.contains(&name)).map(|(m, _)| *m)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn reexports() {
+        assert_eq!(exported_names().len(), 14);
+        assert_eq!(module_of("TestGraph"), Some("graph"));
+        assert_eq!(module_of("normalize_device_id"), Some("common"));
+        assert_eq!(module_of("nope"), None);
+    }
+}
