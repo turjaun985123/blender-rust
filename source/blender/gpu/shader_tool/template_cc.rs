@@ -247,8 +247,25 @@ pub fn lower_template_instantiation(
             content.insert_str(pos + 1, &template_def.name_space);
         }
     }
-    // Remove the added first line from the injected namespace/line directive
-    // handling upstream; keep content otherwise intact.
+    // Upstream runs lower_pre_template on the instance: the injected
+    // namespace wrapper is lowered away and scope resolution becomes the
+    // underscore prefix (`namespace NS { float NS::read(..) }` becomes
+    // `float NS_read(..)`), then the added first line is removed.
+    // Methods keep their struct wrapper here (upstream strips it by line
+    // removal after namespace lowering inside the containing struct).
+    if !template_def.is_method {
+        if !template_def.name_space.is_empty() {
+            let ns_name = template_def.name_space.trim_end_matches("::");
+            content = content.replacen(&format!("namespace {ns_name} {{\n"), "", 1);
+            if let Some(stripped) = content.strip_suffix("\n}\n") {
+                content = format!("{stripped}\n");
+            }
+            content = content.replace("::", "_");
+        }
+        if let Some(first_newline) = content.find('\n') {
+            content = content[first_newline + 1..].to_string();
+        }
+    }
     Some(content)
 }
 
@@ -402,21 +419,42 @@ fn process_template(
         let after_name = pos + full_name.len();
         if rest[after_name..].starts_with('<') {
             if let Some(close) = rest[after_name..].find('>') {
-                let args_text = &rest[after_name + 1..after_name + close];
-                if let Some(instance) = lower_template_instantiation(
-                    filepath,
-                    template_def,
-                    &template_def.identifier,
-                    &arg_list,
-                    args_text,
-                    &decl,
-                    all_in_signature,
-                    errors,
-                ) {
-                    out.push_str(&rest[..pos]);
-                    out.push_str(&instance);
-                    rest = &rest[after_name + close + 1..];
-                    continue;
+                // Upstream only matches explicit instantiation statements
+                // (`template Ret Name<args>(...);` / `template struct
+                // Name<args>;`): the instance is inserted after the
+                // statement and lower_templates then erases the statement,
+                // so the net effect replaces the whole statement. A bare
+                // `Name<args>(...)` call is mangled later, not instantiated.
+                let stmt_start = rest[..pos].rfind("template").filter(|&start| {
+                    let between = &rest[start + "template".len()..pos];
+                    !between.contains(|c| c == ';' || c == '{' || c == '}')
+                        && (start == 0
+                            || !(rest.as_bytes()[start - 1] as char).is_ascii_alphanumeric()
+                                && rest.as_bytes()[start - 1] != b'_')
+                });
+                if let Some(stmt_start) = stmt_start {
+                    let args_text = &rest[after_name + 1..after_name + close];
+                    if let Some(instance) = lower_template_instantiation(
+                        filepath,
+                        template_def,
+                        &template_def.identifier,
+                        &arg_list,
+                        args_text,
+                        &decl,
+                        all_in_signature,
+                        errors,
+                    ) {
+                        out.push_str(&rest[..stmt_start]);
+                        out.push_str(&instance);
+                        // Consume through the terminating `;` of the
+                        // instantiation statement when present.
+                        let tail = &rest[after_name + close + 1..];
+                        rest = match tail.find(';') {
+                            Some(semi) if !tail[..semi].contains('{') => &tail[semi + 1..],
+                            _ => tail,
+                        };
+                        continue;
+                    }
                 }
             }
         }
@@ -529,7 +567,12 @@ mod tests {
         assert_eq!(template_full_specified_name(&def), "NS_read");
         let mut errors = Vec::new();
         let out = process_template_function(&def, "template float NS_read<float>(float);", "a.bsl.hh", &mut errors);
-        assert!(out.contains("float read(float a)"), "{out}");
+        // Namespace lowering prefixes the symbol (upstream namespace test:
+        // `float NS_read(float a)`), and the instantiation statement
+        // itself is erased, leaving only the instance.
+        assert!(out.contains("float NS_read(float a) { return a; }"), "{out}");
+        assert!(!out.contains("template float"), "{out}");
+        assert!(!out.contains("(float);"), "{out}");
         assert!(errors.is_empty(), "{errors:?}");
     }
 

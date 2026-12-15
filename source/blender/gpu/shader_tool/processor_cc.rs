@@ -1921,11 +1921,13 @@ pub fn lower_gather_component(str: &str) -> String {
         if args.len() >= 2 {
             let last = args[args.len() - 1].trim();
             if last.chars().all(|c| c.is_ascii_digit()) && !last.is_empty() {
-                out.push_str(&format!(
-                    "textureGather{}({})",
-                    last,
-                    args[..args.len() - 1].join(", ")
-                ));
+                // Upstream erases `, <component>` in place, leaving the
+                // remaining arguments with their original single spacing;
+                // trim each split argument before re-joining so the space
+                // after each comma is not duplicated.
+                let kept: Vec<&str> =
+                    args[..args.len() - 1].iter().map(|a| a.trim()).collect();
+                out.push_str(&format!("textureGather{}({})", last, kept.join(", ")));
                 rest = &rest[close + 1..];
                 continue;
             }

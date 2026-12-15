@@ -150,14 +150,19 @@ impl Parser {
     fn logical_or(&mut self) -> Result<i64, String> {
         let mut v = self.logical_and()?;
         while self.eat("||") {
-            v = ((v != 0) || (self.logical_and()? != 0)) as i64;
+            // Evaluate the RHS unconditionally: `||` would short-circuit
+            // and leave its tokens unconsumed when `v` is already true.
+            let rhs = self.logical_and()?;
+            v = ((v != 0) || (rhs != 0)) as i64;
         }
         Ok(v)
     }
     fn logical_and(&mut self) -> Result<i64, String> {
         let mut v = self.bit_or()?;
         while self.eat("&&") {
-            v = ((v != 0) && (self.bit_or()? != 0)) as i64;
+            // Same as above: `&&` would skip parsing the RHS when `v` is 0.
+            let rhs = self.bit_or()?;
+            v = ((v != 0) && (rhs != 0)) as i64;
         }
         Ok(v)
     }

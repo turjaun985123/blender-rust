@@ -98,10 +98,20 @@ pub fn select(char_value: u8, char_class: u8, cond: bool) -> u8 {
 
 /// Identifier interning stand-in (see identifier.hh mirror for the
 /// slot-layout version); atoms step by at least 2 here as well.
-#[derive(Default)]
 pub struct IdentifierMap {
     map: HashMap<String, u16>,
     next_atom: u16,
+}
+impl Default for IdentifierMap {
+    fn default() -> Self {
+        // Atom 0 is reserved as invalid: upstream's lex pass interns " "
+        // first (preprocessor.cc `hash(" ")`) before creating keywords,
+        // whose KeywordTable asserts atom != 0. " " occupies 2 slots
+        // (header + 1 data slot), so the next atom is 2.
+        let mut map = HashMap::new();
+        map.insert(" ".to_string(), 0);
+        Self { map, next_atom: 2 }
+    }
 }
 impl IdentifierMap {
     pub fn new() -> Self { Self::default() }

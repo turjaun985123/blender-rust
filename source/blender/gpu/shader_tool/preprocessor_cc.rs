@@ -775,6 +775,10 @@ impl Preprocessor {
 
     /// Register a `#define` given the directive text after `#define`.
     fn define_macro(&mut self, rest: &str, line: u32, errors: &mut ErrorHandler) {
+        // Callers pass the text after the `define` keyword, leading
+        // whitespace included; `raw_definition` below slices by name
+        // length, so the name must start at offset 0.
+        let rest = rest.trim_start();
         let mut ids = IdentifierMap::new();
         let tokens = lex(rest, &mut ids);
         let Some(name_tok) = tokens.first() else {

@@ -145,19 +145,43 @@ pub fn pad(offset: i32, align: i32) -> i32 {
     ((offset + align - 1) / align) * align
 }
 
-/// Exact float formatting: max_digits10 precision, `.0` if integral,
-/// trailing `f`.
+/// Exact float formatting, mirroring upstream
+/// `ss << std::setprecision(max_digits10) << val`: defaultfloat with 9
+/// significant digits (scientific when the decimal exponent is < -4 or
+/// >= 9, fixed otherwise), trailing zeros/dot trimmed by the stream,
+/// then `.0` appended if no `.`/`e`/`E` remains, plus a trailing `f`.
+/// E.g. 2.0 streams as "2", so the result is "2.0f" (not "2.f").
 pub fn to_string_exact(val: f32) -> String {
-    let mut s = format!("{val:.prec$}", prec = 9);
-    // Trim to the shortest round-trip form like stream output.
-    while s.contains('.') && s.ends_with('0') {
-        let shorter = s[..s.len() - 1].to_string();
-        if shorter.parse::<f32>() == Ok(val) {
-            s = shorter;
+    if !val.is_finite() {
+        // Stream spellings; upstream still appends ".0" (no `.eE` present).
+        let s = if val.is_nan() {
+            "nan"
+        } else if val > 0.0 {
+            "inf"
         } else {
-            break;
-        }
+            "-inf"
+        };
+        return format!("{s}.0f");
     }
+    // 9 significant digits in scientific form, to get the decimal exponent
+    // and the correctly rounded mantissa digits.
+    let sci = format!("{val:.8e}"); // e.g. "-1.50000000e0", "2.00000000e0"
+    let (mantissa, exponent) = sci.split_once('e').unwrap();
+    let exponent: i32 = exponent.parse().unwrap();
+    let mut s = if !(-4..9).contains(&exponent) {
+        // Scientific: trim mantissa, exponent at least two digits, signed.
+        let mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
+        format!("{mantissa}e{exponent:+03}")
+    } else {
+        // Fixed: 9 significant digits means 8 - exponent fractional digits.
+        let frac = (8 - exponent).max(0) as usize;
+        let fixed = format!("{val:.frac$}");
+        if fixed.contains('.') {
+            fixed.trim_end_matches('0').trim_end_matches('.').to_string()
+        } else {
+            fixed
+        }
+    };
     if !s.contains(['.', 'e', 'E']) {
         s += ".0";
     }

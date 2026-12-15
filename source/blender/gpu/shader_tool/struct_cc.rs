@@ -174,7 +174,13 @@ pub fn lower_classes(src: &str) -> String {
         }
         out.push_str(&src[cursor..pos]);
         out.push_str("struct ");
+        // Upstream `parser.replace(token, "struct ")` replaces the token
+        // span including its trailing whitespace (str_index_last), so the
+        // original space after `class` must not be emitted again.
         cursor = pos + 5;
+        while cursor < src.len() && src.as_bytes()[cursor].is_ascii_whitespace() {
+            cursor += 1;
+        }
     }
     out.push_str(&src[cursor..]);
     out

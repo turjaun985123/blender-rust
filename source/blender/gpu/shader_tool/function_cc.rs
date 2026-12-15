@@ -510,9 +510,32 @@ pub fn replace_word(s: &str, word: &str, replacement: &str) -> String {
     out
 }
 /// Replace `word.` with `replacement` (accessor flattening).
+/// Upstream replaces the word token through the following Dot token
+/// (function.cc `replace_word_and_accessor`); the member name after the
+/// dot is kept, so no trailing word-boundary check applies to `word.`.
 pub fn replace_word_and_accessor(s: &str, word: &str, replacement: &str) -> String {
-    replace_word(s, &format!("{word}."), replacement)
-        .replace(&format!("{word} ."), replacement)
+    if word.is_empty() { return s.to_string(); }
+    let bytes = s.as_bytes();
+    let mut out = String::with_capacity(s.len());
+    let mut i = 0;
+    while i < s.len() {
+        if s[i..].starts_with(word)
+            && (i == 0 || !is_ident(bytes[i - 1])) {
+            let mut j = i + word.len();
+            while j < s.len() && bytes[j].is_ascii_whitespace() { j += 1; }
+            if bytes.get(j) == Some(&b'.') {
+                j += 1;
+                while j < s.len() && bytes[j].is_ascii_whitespace() { j += 1; }
+                out.push_str(replacement);
+                i = j;
+                continue;
+            }
+        }
+        let ch_len = s[i..].chars().next().map_or(1, |c| c.len_utf8());
+        out.push_str(&s[i..i + ch_len]);
+        i += ch_len;
+    }
+    out
 }
 
 #[cfg(test)]

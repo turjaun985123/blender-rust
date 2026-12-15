@@ -354,13 +354,16 @@ fn try_unroll(src: &str) -> Option<String> {
     let loops = parse_for_loops(src);
     let loop_ = loops.first()?;
     if loop_.unroll_n != Some(-1) {
-        // unroll_n: guard body with the condition.
+        // unroll_n: guard body with the condition. A nested unrolled loop
+        // in the body is unrolled the same way.
         if loop_.cond.is_empty() {
             return None;
         }
+        let body = try_unroll(&loop_.body)
+            .unwrap_or_else(|| loop_.body.trim().to_string());
         return Some(format!(
             "{{ if({}) {{ {} }} if({}) {{ {} }} }}",
-            loop_.cond, loop_.body.trim(), loop_.cond, loop_.body.trim()
+            loop_.cond, body, loop_.cond, body
         ));
     }
     let init_words: Vec<&str> = loop_.init.split_whitespace().collect();
@@ -382,11 +385,25 @@ fn try_unroll(src: &str) -> Option<String> {
         if !holds || guard > MAX_UNROLL_ITERATIONS {
             break;
         }
-        let body = replace_word(&loop_.body, var, &value.to_string());
-        out.push_str(&format!("{{ {} }} ", body.trim()));
-        if loop_.incr.contains(',') {
-            let extra: Vec<&str> = loop_.incr.split(',').skip(1).collect();
-            out.push_str(&format!("{}; ", extra.join(",").trim()));
+        // With a comma increment the loop variable is not substituted
+        // upstream: the body keeps `i` and the full increment statement
+        // (`i++, y++;`) runs between iterations. A compound condition
+        // likewise guards each iteration with the whole condition.
+        let has_comma_incr = loop_.incr.contains(',');
+        let body = if has_comma_incr {
+            loop_.body.trim().to_string()
+        } else {
+            replace_word(&loop_.body, var, &value.to_string())
+                .trim()
+                .to_string()
+        };
+        if loop_.cond.contains("&&") || loop_.cond.contains("||") {
+            out.push_str(&format!("if({}) {{ {} }} ", loop_.cond, body));
+        } else {
+            out.push_str(&format!("{{ {} }} ", body));
+        }
+        if has_comma_incr {
+            out.push_str(&format!("{}; ", loop_.incr.trim()));
         }
         value += step;
         guard += 1;
@@ -526,9 +543,9 @@ fn check_force_inline(src: &str) -> Option<String> {
                 // `int result = f3(5);` in the mutual-recursion case is
                 // already reported above; declaration init is allowed.
                 let after_call = search[pos + name.len()..].trim_start();
-                let compound_after = after_call
-                    .strip_prefix('(')
-                    .and_then(|args| matching(args, '(', ')').map(|end| &args[end + 1..]))
+                // `matching` counts from the opening paren itself.
+                let compound_after = matching(after_call, '(', ')')
+                    .map(|end| &after_call[end + 1..])
                     .map(|tail| {
                         let tail = tail.trim_start();
                         tail.starts_with('+') || tail.starts_with('-') || tail.starts_with('*')

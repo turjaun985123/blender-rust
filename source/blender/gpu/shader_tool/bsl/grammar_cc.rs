@@ -1165,7 +1165,15 @@ impl BslParser {
         if is_word(self.peek()) {
             self.node("Id", |p| {
                 p.next();
-                if p.peek() == "<" {
+                // Upstream, the lexer emits distinct TemplateOpen tokens:
+                // a `<` preceded by whitespace is a comparison/shift
+                // operator, only an adjacent `<` opens template arguments
+                // (lexit's lex_angle). This tokenizer emits "<" for both,
+                // so use the id token's trailing trivia to tell them apart;
+                // otherwise `i < 4; ... sum > 10` swallows everything up
+                // to the `>` as template arguments.
+                let adjacent = p.tokens[p.curr - 1].trailing.is_empty();
+                if p.peek() == "<" && adjacent {
                     p.template_argument_list();
                 }
             });

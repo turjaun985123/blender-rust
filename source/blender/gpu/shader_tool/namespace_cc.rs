@@ -160,11 +160,21 @@ fn find_namespaces(s: &str) -> Vec<NamespaceBlock> {
     while let Some(rel) = find_word(&s[search..], "namespace") {
         let start = search + rel;
         let after = skip_ws(s, start + "namespace".len());
-        // Optional name (possibly qualified A::B, expanded earlier).
-        let (name, name_end) = match read_ident(s, after) {
+        // Optional name, possibly qualified (`namespace A::B {}`):
+        // keep the whole chain so expand_compound_namespaces can split it.
+        let (mut name, mut name_end) = match read_ident(s, after) {
             Some((n, e)) => (n.to_string(), e),
             None => (String::new(), after),
         };
+        while !name.is_empty() {
+            let colons = skip_ws(s, name_end);
+            if !s[colons..].starts_with("::") { break; }
+            let part_at = skip_ws(s, colons + 2);
+            let Some((part, part_end)) = read_ident(s, part_at) else { break };
+            name.push_str("::");
+            name.push_str(part);
+            name_end = part_end;
+        }
         let brace = skip_ws(s, name_end);
         if s.as_bytes().get(brace) != Some(&b'{') {
             search = start + 9;

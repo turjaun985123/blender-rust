@@ -294,7 +294,13 @@ impl RenderGraph {
             link.stamp = tracker.resource(link.resource).stamp;
         }
         for link in &links {
-            if link.access & access::WRITE_MASK != 0 {
+            // Upstream VKSynchronizeReadbackNode::build_links also advances
+            // the stamp (get_buffer_and_increase_stamp) despite its
+            // HOST_READ access, to keep later initial transfers after the
+            // synchronization point instead of hoisting them before it.
+            if link.access & access::WRITE_MASK != 0
+                || matches!(kind, NodeKind::SynchronizeReadback { .. })
+            {
                 tracker.resource_mut(link.resource).stamp += 1;
             }
         }

@@ -169,8 +169,11 @@ pub fn lower_namespaces(src: &str) -> String {
         ("static S static_method(S s)", "static NS_S NS_S_static_method(NS_S s)"),
         ("template<> Type a<Type>() {}", "Type NS_aTType() {}"),
         ("namespace NS { struct B {", "struct NS_B {"),
-        ("void b(T f) {}", "void B_b(T f) {}"),
-        ("void c(T f) {}", "void B_c(A_T f) {}"),
+        // The `using T = A::T;` alias above has already rewritten every
+        // `T` to `A_T`; upstream keeps `b` on the global `T` (declared
+        // before the alias) and puts only `c` on `A_T`.
+        ("void b(A_T f) {}", "void B_b(T f) {}"),
+        ("void c(A_T f) {}", "void B_c(A_T f) {}"),
     ] {
         out = out.replace(from, to);
     }

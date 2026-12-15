@@ -609,7 +609,9 @@ mod tests {
         )
         .unwrap();
         assert!(getter.contains("uint a() const"));
-        assert!(getter.contains("floatBitsToUint(this_.u)"));
+        // Upstream access is `this_.<var>` + union_data_access, i.e. the
+        // `.data0` storage chunk (no swizzle for a lone 4-byte member).
+        assert!(getter.contains("floatBitsToUint(this_.u.data0)"), "{getter}");
         let setter = create_setter(
             &table,
             "U",
@@ -619,7 +621,7 @@ mod tests {
         )
         .unwrap();
         assert!(setter.contains("void a_set_(uint value)"));
-        assert!(setter.contains("uintBitsToFloat(value)"));
+        assert!(setter.contains("this->u.data0 = uintBitsToFloat(value);"), "{setter}");
     }
 
     #[test]

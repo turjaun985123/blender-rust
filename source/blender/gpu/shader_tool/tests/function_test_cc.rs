@@ -248,16 +248,29 @@ fn check_virtual(src: &str) -> Option<String> {
         }
         out
     };
-    let is_virtual = |type_name: &str, method: &str| -> bool {
+    // (virtual anywhere in the chain, nearest declaration is pure).
+    // An override of a virtual method is itself virtual even without the
+    // keyword, so the whole chain must be walked, not just the nearest
+    // declaration.
+    let virtual_status = |type_name: &str, method: &str| -> (bool, bool) {
+        let mut virtual_ = false;
+        let mut nearest_pure = false;
+        let mut nearest_seen = false;
         let mut current = Some(type_name.to_string());
         while let Some(name) = current {
             let Some(info) = structs.iter().find(|s| s.name == name) else { break };
-            if let Some((_, virtual_, _, _)) = info.methods.iter().find(|m| m.0 == method) {
-                return *virtual_;
+            if let Some((_, is_virtual, _, pure)) =
+                info.methods.iter().find(|m| m.0 == method)
+            {
+                virtual_ |= *is_virtual;
+                if !nearest_seen {
+                    nearest_pure = *pure;
+                    nearest_seen = true;
+                }
             }
             current = info.base.clone();
         }
-        false
+        (virtual_, nearest_pure)
     };
     let overridden_in_descendant = |type_name: &str, method: &str| -> bool {
         descendants(type_name).iter().any(|desc| {
@@ -272,8 +285,12 @@ fn check_virtual(src: &str) -> Option<String> {
     // Receiver calls `x.method()` with `Type &x` parameter, plus bare calls
     // inside a struct method.
     for (receiver_type, method) in receiver_calls(src, &structs) {
-        if is_virtual(&receiver_type, &method)
-            && overridden_in_descendant(&receiver_type, &method)
+        // Allowed only when the final override is known: a concrete
+        // nearest declaration that no descendant overrides. A pure
+        // nearest declaration has no body to call at all.
+        let (virtual_, nearest_pure) = virtual_status(&receiver_type, &method);
+        if virtual_
+            && (nearest_pure || overridden_in_descendant(&receiver_type, &method))
         {
             return Some(format!(
                 "Call to virtual function '{method}' is not allowed, manually call the final override instead"

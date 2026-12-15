@@ -420,8 +420,10 @@ mod tests {
         assert!(out.contains("#if SRT_CONSTANT_use_foo"));
         assert!(out.contains("#else") && out.contains("#endif"));
         let mut proc = SourceProcessor::default();
+        // Upstream form: `if constexpr` alone; lowering inserts
+        // `[[static_branch]]` itself (flow_control.cc:277-280).
         let out = proc.lower_static_branch(
-            "if constexpr (true) [[static_branch]] { a(); }");
+            "if constexpr (true) { a(); }");
         assert!(out.contains("#if 1"));
     }
 }
