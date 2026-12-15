@@ -1,6 +1,6 @@
-//! Public depsgraph API surface: evaluation modes, graph lifecycle,
-//! update tagging, evaluation entry points, editor callbacks and
-//! debug-print hooks, over a local state model.
+// Public depsgraph API surface: evaluation modes, graph lifecycle,
+// update tagging, evaluation entry points, editor callbacks and
+// debug-print hooks, over a local state model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph.hh";
 pub const ORIGINAL_LINES: usize = 297;

@@ -1,7 +1,7 @@
-//! Cylinder/cone primitive. Side is `side_segments` quad rings between bottom
-//! and top circles; caps per fill type (none / n-gon / triangle fan), with
-//! optional concentric fill rings. Radius 0 at an end gives a cone apex ring
-//! (verts coincide, as upstream). Selection outputs mark top/bottom/side faces.
+// Cylinder/cone primitive. Side is `side_segments` quad rings between bottom
+// and top circles; caps per fill type (none / n-gon / triangle fan), with
+// optional concentric fill rings. Radius 0 at an end gives a cone apex ring
+// (verts coincide, as upstream). Selection outputs mark top/bottom/side faces.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_cylinder_cone.cc";
 pub const ORIGINAL_LINES:u32=733;
 pub const STATUS:&str="written";

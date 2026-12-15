@@ -1,6 +1,6 @@
-//! Template relation helpers: generic key resolution, node-handle
-//! relations, transform dependency with the rigid-body geometry rule,
-//! and same-bone / same-nodetree false-cycle checks.
+// Template relation helpers: generic key resolution, node-handle
+// relations, transform dependency with the rigid-body geometry rule,
+// and same-bone / same-nodetree false-cycle checks.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_impl.h";
 pub const ORIGINAL_LINES: usize = 214;

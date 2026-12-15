@@ -1,12 +1,12 @@
-//! Node construction for every datablock kind: ID/component/
-//! operation creation, build dispatch by ID type, object/collection/
-//! animation/driver/geometry construction, and rebuild carry-over
-//! (entry tags, needs-update, invalid COW pointers).
-//!
-//! Datablocks are descriptors in a registry; child references are
-//! by ID, mirroring how the upstream builder recurses through
-//! DNA pointers. Operation/component names and dispatch table are
-//! verified against the upstream source.
+// Node construction for every datablock kind: ID/component/
+// operation creation, build dispatch by ID type, object/collection/
+// animation/driver/geometry construction, and rebuild carry-over
+// (entry tags, needs-update, invalid COW pointers).
+//
+// Datablocks are descriptors in a registry; child references are
+// by ID, mirroring how the upstream builder recurses through
+// DNA pointers. Operation/component names and dispatch table are
+// verified against the upstream source.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_nodes.cc";
 pub const ORIGINAL_LINES: usize = 2697;

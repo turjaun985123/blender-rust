@@ -1,5 +1,5 @@
-//! Mesh triangulation: quads by chosen diagonal, n-gons by ear clipping
-//! with an optional beauty edge-flip pass, over a local mesh stand-in.
+// Mesh triangulation: quads by chosen diagonal, n-gons by ear clipping
+// with an optional beauty edge-flip pass, over a local mesh stand-in.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/mesh_triangulate.cc";
 pub const ORIGINAL_LINES: u32 = 727;
 pub const STATUS: &str = "written-partial: beauty ngon uses edge-flip approximation instead of upstream polyfill beauty kernel; attributes are generic corner/face f32 vectors only";

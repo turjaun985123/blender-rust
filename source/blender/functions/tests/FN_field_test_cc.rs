@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/tests/FN_field_test.cc`.
-//! Field tests: constants, index input, operations, multiple outputs, ignored output, varray destinations.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/tests/FN_field_test.cc`.
+// Field tests: constants, index input, operations, multiple outputs, ignored output, varray destinations.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/tests/FN_field_test.cc";
 pub const ORIGINAL_LINES: u32 = 306;

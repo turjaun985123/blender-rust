@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/FN_multi_function_params.hh`.
-//! Builder and accessor for the actual arguments of a multi-function call.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/FN_multi_function_params.hh`.
+// Builder and accessor for the actual arguments of a multi-function call.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/FN_multi_function_params.hh";
 pub const ORIGINAL_LINES: u32 = 456;

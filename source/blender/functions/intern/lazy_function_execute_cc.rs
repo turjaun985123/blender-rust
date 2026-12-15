@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/lazy_function_execute.cc`.
-//! Basic and remapped parameter access, plus eager execution.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/lazy_function_execute.cc`.
+// Basic and remapped parameter access, plus eager execution.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/lazy_function_execute.cc";
 pub const ORIGINAL_LINES: u32 = 144;

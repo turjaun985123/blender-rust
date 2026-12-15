@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/FN_multi_function.hh`.
-//! Throughput-oriented function over many elements at once, with signature, hints and identity.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/FN_multi_function.hh`.
+// Throughput-oriented function over many elements at once, with signature, hints and identity.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/FN_multi_function.hh";
 pub const ORIGINAL_LINES: u32 = 152;

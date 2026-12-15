@@ -1,5 +1,5 @@
-//! From-collection pipeline: gather enabled object IDs from the
-//! collection's bases, then build like the from-IDs pipeline.
+// From-collection pipeline: gather enabled object IDs from the
+// collection's bases, then build like the from-IDs pipeline.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/pipeline_from_collection.cc";
 pub const ORIGINAL_LINES: usize = 133;

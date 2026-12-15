@@ -1,7 +1,7 @@
-//! Cuboid mesh primitive.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Cuboid mesh primitive.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_mesh_primitive_cuboid.hh";
 pub const ORIGINAL_LINES: u32 = 28;

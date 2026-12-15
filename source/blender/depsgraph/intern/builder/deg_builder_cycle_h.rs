@@ -1,6 +1,6 @@
-//! Cycle detection entry point declaration. The solver itself is
-//! in the `.cc` port; this header port carries the graph model the
-//! declaration operates on plus a reachability-based check.
+// Cycle detection entry point declaration. The solver itself is
+// in the `.cc` port; this header port carries the graph model the
+// declaration operates on plus a reachability-based check.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_cycle.h";
 pub const ORIGINAL_LINES: usize = 18;

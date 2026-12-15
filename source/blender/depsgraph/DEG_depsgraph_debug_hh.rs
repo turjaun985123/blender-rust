@@ -1,6 +1,6 @@
-//! Debug/inspection API: flags, naming, simple stats, dot export,
-//! comparison, consistency checks and recalc-flag stringification,
-//! over a local index-based graph model.
+// Debug/inspection API: flags, naming, simple stats, dot export,
+// comparison, consistency checks and recalc-flag stringification,
+// over a local index-based graph model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_debug.hh";
 pub const ORIGINAL_LINES: usize = 83;

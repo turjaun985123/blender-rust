@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval.cc` (write-only phase).
-//! Self-contained: neighbour types are duplicated locally; module wiring
-//! and deduplication belong to a later phase. No upstream code copied.
+// Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval.cc` (write-only phase).
+// Self-contained: neighbour types are duplicated locally; module wiring
+// and deduplication belong to a later phase. No upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/eval/deg_eval.cc";
 pub const ORIGINAL_LINES: usize = 516;

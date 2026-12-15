@@ -1,7 +1,7 @@
-//! Merging point-cloud points by explicit group ids or by distance.
-//! Selected points sharing a merge id collapse to one point whose
-//! attributes are the group average (`id` keeps the first member's value);
-//! unselected points pass through first, merged groups follow.
+// Merging point-cloud points by explicit group ids or by distance.
+// Selected points sharing a merge id collapse to one point whose
+// attributes are the group average (`id` keeps the first member's value);
+// unselected points pass through first, merged groups follow.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/point_merge.cc";
 pub const ORIGINAL_LINES: u32 = 102;
 pub const STATUS: &str = "written";

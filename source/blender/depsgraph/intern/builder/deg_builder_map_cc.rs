@@ -1,5 +1,5 @@
-//! Implementation of the builder tag map (see the header port for
-//! the tag constants; duplicated here to stay self-contained).
+// Implementation of the builder tag map (see the header port for
+// the tag constants; duplicated here to stay self-contained).
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_map.cc";
 pub const ORIGINAL_LINES: usize = 47;

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_procedure_test.cc`.
-//! Procedure tests: constant, simple, branch, evaluate-one, loop, vectors, buffer reuse.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_procedure_test.cc`.
+// Procedure tests: constant, simple, branch, evaluate-one, loop, vectors, buffer reuse.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/tests/FN_multi_function_procedure_test.cc";
 pub const ORIGINAL_LINES: u32 = 430;

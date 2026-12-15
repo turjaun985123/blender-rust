@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/multi_function_procedure_optimization.cc`.
-//! Implementation of the destruct-moving optimization pass.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/multi_function_procedure_optimization.cc`.
+// Implementation of the destruct-moving optimization pass.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/multi_function_procedure_optimization.cc";
 pub const ORIGINAL_LINES: u32 = 83;

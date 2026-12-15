@@ -1,6 +1,6 @@
-//! Prune relations into unused no-op operations, cascading to parents
-//! that become unused once their only consumer relation is scheduled
-//! for removal. Cross-owner relations are preserved for visibility.
+// Prune relations into unused no-op operations, cascading to parents
+// that become unused once their only consumer relation is scheduled
+// for removal. Cross-owner relations are preserved for visibility.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_remove_noop.cc";
 pub const ORIGINAL_LINES: usize = 100;
 pub const STATUS: &str = "written";

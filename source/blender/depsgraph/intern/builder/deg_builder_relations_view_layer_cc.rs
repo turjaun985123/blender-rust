@@ -1,6 +1,6 @@
-//! View-layer relation building: layer-collection hierarchy, bases,
-//! camera, rigidbody, world, caches, masks, clips, overrides, freestyle,
-//! compositor/parameters, sequencer, and set scenes.
+// View-layer relation building: layer-collection hierarchy, bases,
+// camera, rigidbody, world, caches, masks, clips, overrides, freestyle,
+// compositor/parameters, sequencer, and set scenes.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_view_layer.cc";
 pub const ORIGINAL_LINES: usize = 166;

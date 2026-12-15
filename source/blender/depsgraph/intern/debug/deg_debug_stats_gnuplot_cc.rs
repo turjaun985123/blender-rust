@@ -1,5 +1,5 @@
-//! Gnuplot statistics export: top-32 ID nodes by evaluation time as a
-//! horizontal bar chart script with CRLF line endings.
+// Gnuplot statistics export: top-32 ID nodes by evaluation time as a
+// horizontal bar chart script with CRLF line endings.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/debug/deg_debug_stats_gnuplot.cc";
 pub const ORIGINAL_LINES: usize = 154;

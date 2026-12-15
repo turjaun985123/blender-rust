@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/field_evaluation.cc`.
-//! Field evaluation: tree preprocessing, deduplication, varying vs constant fields, evaluator with destinations and selection.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/field_evaluation.cc`.
+// Field evaluation: tree preprocessing, deduplication, varying vs constant fields, evaluator with destinations and selection.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/field_evaluation.cc";
 pub const ORIGINAL_LINES: u32 = 643;

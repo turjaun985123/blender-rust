@@ -1,6 +1,6 @@
-//! Ico-sphere: icosahedron subdivided `subdivisions` times, projected to radius.
-//! Upstream delegates subdivision to BMesh; here the same midpoint scheme is
-//! implemented directly (each triangle -> 4, shared midpoints cached by edge).
+// Ico-sphere: icosahedron subdivided `subdivisions` times, projected to radius.
+// Upstream delegates subdivision to BMesh; here the same midpoint scheme is
+// implemented directly (each triangle -> 4, shared midpoints cached by edge).
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_ico_sphere.cc";
 pub const ORIGINAL_LINES:u32=65;
 pub const STATUS:&str="written";

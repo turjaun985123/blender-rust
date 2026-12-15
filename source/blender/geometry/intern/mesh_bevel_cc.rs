@@ -1,19 +1,19 @@
 
-//! Mesh bevel (edge and vertex affect), ported in structure from upstream
-//! (itself a port of BMesh bevel): BevVert/EdgeHalf/BoundVert/VMesh
-//! construction, superellipse profile spacing with even chords, custom
-//! profile resampling, profile fullness, offset clamping, miter kinds
-//! (sharp/patch/arc), bevel strips along selected edges, vertex caps, and
-//! shrunk original faces.
-//!
-//! Named approximations vs the 7,916-line upstream kernel: original faces
-//! are shrunk by Sutherland-Hodgman clipping against offset lines of
-//! selected edges (upstream builds BoundVert chains with loop-slide);
-//! the VMesh cap is a fan/patch/arc ring triangulation instead of the
-//! full ADJ/Cutoff recursive subdivision; UV interpolation is barycentric
-//! over source faces; seam/sharp marking and face-strength/harden-normals
-//! are recorded as flags only. Profile spacing, fullness, superellipse
-//! exponent mapping and offset semantics follow upstream exactly.
+// Mesh bevel (edge and vertex affect), ported in structure from upstream
+// (itself a port of BMesh bevel): BevVert/EdgeHalf/BoundVert/VMesh
+// construction, superellipse profile spacing with even chords, custom
+// profile resampling, profile fullness, offset clamping, miter kinds
+// (sharp/patch/arc), bevel strips along selected edges, vertex caps, and
+// shrunk original faces.
+//
+// Named approximations vs the 7,916-line upstream kernel: original faces
+// are shrunk by Sutherland-Hodgman clipping against offset lines of
+// selected edges (upstream builds BoundVert chains with loop-slide);
+// the VMesh cap is a fan/patch/arc ring triangulation instead of the
+// full ADJ/Cutoff recursive subdivision; UV interpolation is barycentric
+// over source faces; seam/sharp marking and face-strength/harden-normals
+// are recorded as flags only. Profile spacing, fullness, superellipse
+// exponent mapping and offset semantics follow upstream exactly.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_bevel.cc";
 pub const ORIGINAL_LINES:u32=7916;
 pub const STATUS:&str="written-partial: VMesh ADJ/Cutoff subdivision, loop-slide BoundVert chains and UV component logic approximated by clipping+fans; profile spacing/fullness/miter kinds ported";

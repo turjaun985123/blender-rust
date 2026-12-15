@@ -1,8 +1,8 @@
-//! Entry point for registering the common multi-functions.
-//! Upstream this header declares one registration function whose
-//! implementation populates the registry exactly once. This port models
-//! that contract: registration is idempotent and thread-safe, and
-//! registrars may be queued before the one-time registration runs.
+// Entry point for registering the common multi-functions.
+// Upstream this header declares one registration function whose
+// implementation populates the registry exactly once. This port models
+// that contract: registration is idempotent and thread-safe, and
+// registrars may be queued before the one-time registration runs.
 
 use std::sync::{Mutex, OnceLock};
 

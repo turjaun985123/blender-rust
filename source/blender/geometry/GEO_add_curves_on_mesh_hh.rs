@@ -1,7 +1,7 @@
-//! Add new curves rooted at UV locations on a surface mesh.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Add new curves rooted at UV locations on a surface mesh.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_add_curves_on_mesh.hh";
 pub const ORIGINAL_LINES: u32 = 73;

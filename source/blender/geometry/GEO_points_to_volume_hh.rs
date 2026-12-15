@@ -1,7 +1,7 @@
-//! Rasterize points into fog/SDF/attribute volume grids.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Rasterize points into fog/SDF/attribute volume grids.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_points_to_volume.hh";
 pub const ORIGINAL_LINES: u32 = 148;

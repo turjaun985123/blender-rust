@@ -1,7 +1,7 @@
-//! Copy only selected mesh elements (by domain) into a new mesh.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Copy only selected mesh elements (by domain) into a new mesh.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_mesh_copy_selection.hh";
 pub const ORIGINAL_LINES: u32 = 47;

@@ -1,9 +1,9 @@
-//! Lazy functions: computations with inputs, outputs and possible side
-//! effects where only used outputs must be computed and inputs may be
-//! requested on demand. A lazy function can be executed repeatedly, each
-//! time advancing until its required outputs are ready (the switch node
-//! is the canonical example: request the condition, then one branch).
-//! Composition into graphs is handled by the graph headers.
+// Lazy functions: computations with inputs, outputs and possible side
+// effects where only used outputs must be computed and inputs may be
+// requested on demand. A lazy function can be executed repeatedly, each
+// time advancing until its required outputs are ready (the switch node
+// is the canonical example: request the condition, then one branch).
+// Composition into graphs is handled by the graph headers.
 
 use std::any::{Any, TypeId};
 use std::cell::RefCell;

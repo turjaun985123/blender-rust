@@ -1,7 +1,7 @@
-//! Reverse UV lookup: find triangle + barycentric weights for a UV query.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Reverse UV lookup: find triangle + barycentric weights for a UV query.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_reverse_uv_sampler.hh";
 pub const ORIGINAL_LINES: u32 = 51;

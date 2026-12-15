@@ -1,6 +1,6 @@
-//! Gaussian-like 1D smoothing of curve point data (binomial kernel,
-//! evaluated with the same closed-form weight recurrence as upstream,
-//! including keep-shape negative side lobes and fixed-end handling).
+// Gaussian-like 1D smoothing of curve point data (binomial kernel,
+// evaluated with the same closed-form weight recurrence as upstream,
+// including keep-shape negative side lobes and fixed-end handling).
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/smooth_curves.cc";
 pub const ORIGINAL_LINES: u32 = 387;
 pub const STATUS: &str = "written";

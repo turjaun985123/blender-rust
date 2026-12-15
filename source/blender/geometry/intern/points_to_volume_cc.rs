@@ -1,6 +1,6 @@
-//! Points to volume: SDF/fog grids from spheres at points, point-data
-//! grids bucketing points into voxels, and kernel rasterization of point
-//! attributes into dense grids (OpenVDB replaced by dense stand-ins).
+// Points to volume: SDF/fog grids from spheres at points, point-data
+// grids bucketing points into voxels, and kernel rasterization of point
+// attributes into dense grids (OpenVDB replaced by dense stand-ins).
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/points_to_volume.cc";
 pub const ORIGINAL_LINES: u32 = 741;
 pub const STATUS: &str = "written-partial: OpenVDB sparse trees replaced by dense grids with origin+voxel size; SDF narrow band computed over dense bounds";

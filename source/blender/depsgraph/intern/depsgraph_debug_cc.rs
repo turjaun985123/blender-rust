@@ -1,6 +1,6 @@
-//! Public debug API: flags/name accessors, graph comparison, relation
-//! validation, consistency check, simple stats, eval print helpers, and
-//! recalc-flag stringification.
+// Public debug API: flags/name accessors, graph comparison, relation
+// validation, consistency check, simple stats, eval print helpers, and
+// recalc-flag stringification.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph_debug.cc";
 pub const ORIGINAL_LINES: usize = 396;
 pub const STATUS: &str =

@@ -1,4 +1,4 @@
-//! From-IDs pipeline: filtered builders plus view-layer then per-ID build.
+// From-IDs pipeline: filtered builders plus view-layer then per-ID build.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_from_ids.cc";
 pub const ORIGINAL_LINES: usize = 119;
 pub const STATUS: &str = "written";

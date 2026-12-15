@@ -1,9 +1,9 @@
-//! Merge vertices: by distance (all pairs via spatial hash, or connected-only
-//! along edges), by explicit src->target map, or by shared merge ID.
-//! Faces that collapse (repeated vert after remap) are dropped; duplicate
-//! edges are deduplicated; loose verts that merge away disappear. Attribute
-//! mixing averages positions of each cluster when `do_mix_data` is set
-//! (upstream mixes all attributes; position is the stand-in attribute).
+// Merge vertices: by distance (all pairs via spatial hash, or connected-only
+// along edges), by explicit src->target map, or by shared merge ID.
+// Faces that collapse (repeated vert after remap) are dropped; duplicate
+// edges are deduplicated; loose verts that merge away disappear. Attribute
+// mixing averages positions of each cluster when `do_mix_data` is set
+// (upstream mixes all attributes; position is the stand-in attribute).
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_merge_verts.cc";
 pub const ORIGINAL_LINES:u32=1450;
 pub const STATUS:&str="written";

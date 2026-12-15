@@ -1,7 +1,7 @@
-//! Splitting geometry by a selection: selected elements form one output,
-//! the complement another. Mesh separation keeps faces whose selection
-//! state matches, dropping now-unused vertices and remapping corners;
-//! curves/points/instances/grease-pencil layers filter by element.
+// Splitting geometry by a selection: selected elements form one output,
+// the complement another. Mesh separation keeps faces whose selection
+// state matches, dropping now-unused vertices and remapping corners;
+// curves/points/instances/grease-pencil layers filter by element.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/separate_geometry.cc";
 pub const ORIGINAL_LINES: u32 = 266;
 pub const STATUS: &str = "written-partial: mesh edge-domain selection approximated by face selection; grease pencil is layer/point stand-in";

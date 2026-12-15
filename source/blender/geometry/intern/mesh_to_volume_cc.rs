@@ -1,9 +1,9 @@
-//! Mesh to volume grids. Upstream uses OpenVDB (level-set / fog conversion
-//! with narrow-band SDF). Named approximation: dense grid over the mesh bounds
-//! expanded by the band width; signed distance by closest-triangle distance
-//! with sign from the closest triangle normal (exact for closed meshes near
-//! the surface, approximate in deep interior/exterior corners); density grid
-//! is the fog conversion `clamp(0.5 - sdf/(2*band)) * density`.
+// Mesh to volume grids. Upstream uses OpenVDB (level-set / fog conversion
+// with narrow-band SDF). Named approximation: dense grid over the mesh bounds
+// expanded by the band width; signed distance by closest-triangle distance
+// with sign from the closest triangle normal (exact for closed meshes near
+// the surface, approximate in deep interior/exterior corners); density grid
+// is the fog conversion `clamp(0.5 - sdf/(2*band)) * density`.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_to_volume.cc";
 pub const ORIGINAL_LINES:u32=230;
 pub const STATUS:&str="written-partial: OpenVDB narrow-band level-set kernel substituted with dense-grid closest-triangle SDF approximation";

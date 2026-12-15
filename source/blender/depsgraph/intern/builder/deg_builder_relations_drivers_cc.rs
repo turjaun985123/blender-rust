@@ -1,6 +1,6 @@
-//! Driver serialization relations: drivers in one RNA-prefix group that
-//! may write shared memory are chained with relations, skipping links
-//! that would cycle or that a transitive path already provides.
+// Driver serialization relations: drivers in one RNA-prefix group that
+// may write shared memory are chained with relations, skipping links
+// that would cycle or that a transitive path already provides.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_drivers.cc";
 pub const ORIGINAL_LINES: usize = 284;

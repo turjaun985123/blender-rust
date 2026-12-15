@@ -1,5 +1,5 @@
-//! Depsgraph debug state: flags, name, evaluation timing, and the
-//! conditional-print / terminal-colour helpers.
+// Depsgraph debug state: flags, name, evaluation timing, and the
+// conditional-print / terminal-colour helpers.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/debug/deg_debug.h";
 pub const ORIGINAL_LINES: usize = 72;
 pub const STATUS: &str = "written";

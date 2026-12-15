@@ -1,5 +1,5 @@
-//! Rust conversion of upstream Blender file `source/blender/geometry/xpbd/intern/xpbd_constraint_coloring.cc` (write-only batch GEO1).
-//! Self-contained: local stand-in types replace BKE/DNA/BLI dependencies.
+// Rust conversion of upstream Blender file `source/blender/geometry/xpbd/intern/xpbd_constraint_coloring.cc` (write-only batch GEO1).
+// Self-contained: local stand-in types replace BKE/DNA/BLI dependencies.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/xpbd/intern/xpbd_constraint_coloring.cc";
 pub const ORIGINAL_LINES: u32 = 98;

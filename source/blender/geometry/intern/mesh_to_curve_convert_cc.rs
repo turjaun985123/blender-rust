@@ -1,7 +1,7 @@
-//! Mesh to curves. Edges mode: walk edge graph into poly splines, breaking at
-//! branch verts (degree != 2) and at selected-edge boundaries; closed loops
-//! become cyclic curves. Faces mode: each selected face becomes a cyclic
-//! curve. Point attributes carried via `point_vert_map` (curve point -> vert).
+// Mesh to curves. Edges mode: walk edge graph into poly splines, breaking at
+// branch verts (degree != 2) and at selected-edge boundaries; closed loops
+// become cyclic curves. Faces mode: each selected face becomes a cyclic
+// curve. Point attributes carried via `point_vert_map` (curve point -> vert).
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_to_curve_convert.cc";
 pub const ORIGINAL_LINES:u32=359;
 pub const STATUS:&str="written";

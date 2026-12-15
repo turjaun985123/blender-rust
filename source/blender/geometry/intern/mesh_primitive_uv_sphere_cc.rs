@@ -1,5 +1,5 @@
-//! UV sphere: pole verts + rings of quads + triangle fans at poles, seam UVs
-//! duplicated per corner (u wraps 0..1 around, v 0 at bottom pole).
+// UV sphere: pole verts + rings of quads + triangle fans at poles, seam UVs
+// duplicated per corner (u wraps 0..1 around, v 0 at bottom pole).
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_uv_sphere.cc";
 pub const ORIGINAL_LINES:u32=345;
 pub const STATUS:&str="written";

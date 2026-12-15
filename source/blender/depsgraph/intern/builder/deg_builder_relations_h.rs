@@ -1,7 +1,7 @@
-//! Relation builder declaration: the full build_* surface, key-based
-//! relation helpers, and builder state (built map, RNA query, stack).
-//! Implementations live in the relations .cc ports; here each entry
-//! point records its invocation so pipelines can be exercised.
+// Relation builder declaration: the full build_* surface, key-based
+// relation helpers, and builder state (built map, RNA query, stack).
+// Implementations live in the relations .cc ports; here each entry
+// point records its invocation so pipelines can be exercised.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations.h";
 pub const ORIGINAL_LINES: usize = 394;

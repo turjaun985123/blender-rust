@@ -1,5 +1,5 @@
-//! Rig relation building: IK and spline-IK solver wiring, overlapping
-//! IK chains, and the per-bone pose operation chain.
+// Rig relation building: IK and spline-IK solver wiring, overlapping
+// IK chains, and the per-bone pose operation chain.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_rig.cc";
 pub const ORIGINAL_LINES: usize = 481;

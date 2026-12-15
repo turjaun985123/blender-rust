@@ -1,7 +1,7 @@
-//! Implementation: add curves on mesh with guide interpolation.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: add curves on mesh with guide interpolation.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/add_curves_on_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 533;

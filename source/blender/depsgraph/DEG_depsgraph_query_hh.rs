@@ -1,6 +1,6 @@
-//! Query API: input/evaluated data access, object & ID iteration
-//! with dupli instances, ancestor/dependent traversal, and timing.
-//! Implemented over a local index-based graph model.
+// Query API: input/evaluated data access, object & ID iteration
+// with dupli instances, ancestor/dependent traversal, and timing.
+// Implemented over a local index-based graph model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_query.hh";
 pub const ORIGINAL_LINES: usize = 485;

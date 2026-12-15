@@ -1,9 +1,9 @@
-//! Fields: functions producing a value per element from arbitrary inputs
-//! supplied by a field context at evaluation time (e.g. displacing every
-//! vertex based on its position). Fields form a directed tree: inputs at
-//! the leaves, multi-function operations in between, constants anywhere.
-//! [`GField`] is the type-erased form, [`Field<T>`] the typed wrapper,
-//! and [`GFieldRef`] a non-owning view used during evaluation.
+// Fields: functions producing a value per element from arbitrary inputs
+// supplied by a field context at evaluation time (e.g. displacing every
+// vertex based on its position). Fields form a directed tree: inputs at
+// the leaves, multi-function operations in between, constants anywhere.
+// [`GField`] is the type-erased form, [`Field<T>`] the typed wrapper,
+// and [`GFieldRef`] a non-owning view used during evaluation.
 
 use std::any::{Any, TypeId};
 use std::collections::HashMap;

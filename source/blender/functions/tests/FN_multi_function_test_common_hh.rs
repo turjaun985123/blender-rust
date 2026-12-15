@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_test_common.hh`.
-//! Shared test multi-functions: prefix, range, append, concat, sum, optional outputs.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_test_common.hh`.
+// Shared test multi-functions: prefix, range, append, concat, sum, optional outputs.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/tests/FN_multi_function_test_common.hh";
 pub const ORIGINAL_LINES: u32 = 187;

@@ -1,7 +1,7 @@
-//! Utilities to build multi-functions with less redundant code: element
-//! functions are lifted to whole-array multi-functions (`si1_so`,
-//! `si2_so`, ... `sm`, multi-output variants), plus ready-made constant,
-//! default-output and copy multi-functions.
+// Utilities to build multi-functions with less redundant code: element
+// functions are lifted to whole-array multi-functions (`si1_so`,
+// `si2_so`, ... `sm`, multi-output variants), plus ready-made constant,
+// default-output and copy multi-functions.
 
 use std::any::{Any, TypeId};
 use std::hash::{Hash, Hasher};

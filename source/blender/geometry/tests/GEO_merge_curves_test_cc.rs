@@ -1,5 +1,5 @@
-//! Rust conversion of upstream Blender file `source/blender/geometry/tests/GEO_merge_curves_test.cc` (write-only batch GEO1).
-//! Self-contained: local stand-in types replace BKE/DNA/BLI dependencies.
+// Rust conversion of upstream Blender file `source/blender/geometry/tests/GEO_merge_curves_test.cc` (write-only batch GEO1).
+// Self-contained: local stand-in types replace BKE/DNA/BLI dependencies.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/tests/GEO_merge_curves_test.cc";
 pub const ORIGINAL_LINES: u32 = 204;

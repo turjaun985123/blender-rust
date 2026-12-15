@@ -1,7 +1,7 @@
-//! Implementation: curve length/collision constraint solver.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: curve length/collision constraint solver.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/curve_constraints.cc";
 pub const ORIGINAL_LINES: u32 = 187;

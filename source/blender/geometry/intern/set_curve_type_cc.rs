@@ -1,8 +1,8 @@
-//! Converting curves between Poly / Catmull-Rom / Bezier / NURBS types,
-//! preserving shape where the options request it: Catmull-Rom becomes
-//! Bezier via tangent handles, Bezier/Catmull-Rom become NURBS by
-//! inserting handle control points, NURBS becomes Bezier when its knots
-//! allow a one-to-one mapping.
+// Converting curves between Poly / Catmull-Rom / Bezier / NURBS types,
+// preserving shape where the options request it: Catmull-Rom becomes
+// Bezier via tangent handles, Bezier/Catmull-Rom become NURBS by
+// inserting handle control points, NURBS becomes Bezier when its knots
+// allow a one-to-one mapping.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/set_curve_type.cc";
 pub const ORIGINAL_LINES: u32 = 811;
 pub const STATUS: &str = "written-partial: NURBS custom knot vectors represented as order+weights only; nurbs-to-bezier handles derived from control polygon";

@@ -1,5 +1,5 @@
-//! Evaluation entry points: refresh and frame-change, with sync
-//! writeback callbacks run only for the active graph when requested.
+// Evaluation entry points: refresh and frame-change, with sync
+// writeback callbacks run only for the active graph when requested.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph_eval.cc";
 pub const ORIGINAL_LINES: usize = 92;
 pub const STATUS: &str =

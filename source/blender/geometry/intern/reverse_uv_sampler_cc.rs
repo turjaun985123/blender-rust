@@ -1,6 +1,6 @@
-//! Reverse UV lookup: given a UV coordinate, find the mesh triangle
-//! containing it and the barycentric weights, accelerated by a uniform
-//! grid over UV space (rows of cells, triangles sorted into rows).
+// Reverse UV lookup: given a UV coordinate, find the mesh triangle
+// containing it and the barycentric weights, accelerated by a uniform
+// grid over UV space (rows of cells, triangles sorted into rows).
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/reverse_uv_sampler.cc";
 pub const ORIGINAL_LINES: u32 = 320;
 pub const STATUS: &str = "written";

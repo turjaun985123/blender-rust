@@ -1,7 +1,7 @@
-//! Dependency-cycle detection and solving. Iterative DFS over
-//! operation nodes; when a back-edge is found, one relation on the
-//! cycle is marked cyclic (preferring non-godmode relations),
-//! matching the upstream "sacrifice a relation" strategy.
+// Dependency-cycle detection and solving. Iterative DFS over
+// operation nodes; when a back-edge is found, one relation on the
+// cycle is marked cyclic (preferring non-godmode relations),
+// matching the upstream "sacrifice a relation" strategy.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_cycle.cc";
 pub const ORIGINAL_LINES: usize = 221;

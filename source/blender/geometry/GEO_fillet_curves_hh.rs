@@ -1,7 +1,7 @@
-//! Round curve corners with fillet arcs (poly and bezier variants).
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Round curve corners with fillet arcs (poly and bezier variants).
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_fillet_curves.hh";
 pub const ORIGINAL_LINES: u32 = 30;

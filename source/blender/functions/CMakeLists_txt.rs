@@ -1,7 +1,7 @@
-//! Rust mirror of the build description for the functions module.
-//! Upstream this file only lists sources, headers, include directories and
-//! link dependencies; the port keeps that data as typed constants plus
-//! lookup helpers.
+// Rust mirror of the build description for the functions module.
+// Upstream this file only lists sources, headers, include directories and
+// link dependencies; the port keeps that data as typed constants plus
+// lookup helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 82;

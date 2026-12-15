@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/user_data.cc`.
-//! Default user-data implementation: no thread-local data.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/user_data.cc`.
+// Default user-data implementation: no thread-local data.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/user_data.cc";
 pub const ORIGINAL_LINES: u32 = 18;

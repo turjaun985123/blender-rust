@@ -1,9 +1,9 @@
-//! Realizing instances: recursively flatten nested instancing into real
-//! geometry. Each instance copy is transformed, topology indices offset,
-//! attributes propagated (instance attributes land on the point domain,
-//! missing attributes filled with defaults), material indices remapped,
-//! face winding flipped for negative-determinant transforms, and ids
-//! regenerated unless originals are kept.
+// Realizing instances: recursively flatten nested instancing into real
+// geometry. Each instance copy is transformed, topology indices offset,
+// attributes propagated (instance attributes land on the point domain,
+// missing attributes filled with defaults), material indices remapped,
+// face winding flipped for negative-determinant transforms, and ids
+// regenerated unless originals are kept.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/realize_instances.cc";
 pub const ORIGINAL_LINES: u32 = 3118;
 pub const STATUS: &str = "written-partial: grease-pencil layers flattened to point/curve stand-ins; edit-data (sculpt/UV seam) propagation omitted; attribute types are f32/vec3/i32 only";

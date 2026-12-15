@@ -1,6 +1,6 @@
-//! Rig node construction: pose init/cleanup/done, per-bone
-//! operations, pose constraints, and IK / spline-IK solver nodes
-//! (one per chain root).
+// Rig node construction: pose init/cleanup/done, per-bone
+// operations, pose constraints, and IK / spline-IK solver nodes
+// (one per chain root).
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_nodes_rig.cc";
 pub const ORIGINAL_LINES: usize = 302;

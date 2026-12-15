@@ -1,5 +1,5 @@
-//! Declaration of the Manifold-library boolean solver entry point.
-//! Solver/operation/error enums mirror GEO_mesh_boolean.hh values exactly.
+// Declaration of the Manifold-library boolean solver entry point.
+// Solver/operation/error enums mirror GEO_mesh_boolean.hh values exactly.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_boolean_manifold.hh";
 pub const ORIGINAL_LINES:u32=22;
 pub const STATUS:&str="written";

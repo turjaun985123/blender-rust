@@ -1,7 +1,7 @@
-//! Graphviz (DOT) export of the depsgraph: ID/component clusters with
-//! operation nodes inside, relation edges styled by flag, plus legend.
-//! DOT text is generated directly (the BLI dot-export helper is a
-//! neighbour subsystem, reimplemented here in miniature).
+// Graphviz (DOT) export of the depsgraph: ID/component clusters with
+// operation nodes inside, relation edges styled by flag, plus legend.
+// DOT text is generated directly (the BLI dot-export helper is a
+// neighbour subsystem, reimplemented here in miniature).
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/debug/deg_debug_relations_graphviz.cc";
 pub const ORIGINAL_LINES: usize = 529;

@@ -1,6 +1,6 @@
-//! Convert a BMesh-operator result to a Mesh. Stand-in BMesh is an explicit
-//! vert/edge/face list; conversion preserves order, drops faces with <3 verts
-//! or repeated verts, and rebuilds corner edges.
+// Convert a BMesh-operator result to a Mesh. Stand-in BMesh is an explicit
+// vert/edge/face list; conversion preserves order, drops faces with <3 verts
+// or repeated verts, and rebuilds corner edges.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_from_bmesh_operator.cc";
 pub const ORIGINAL_LINES:u32=58;
 pub const STATUS:&str="written";

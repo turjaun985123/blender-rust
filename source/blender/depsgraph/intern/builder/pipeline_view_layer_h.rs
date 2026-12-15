@@ -1,4 +1,4 @@
-//! View-layer pipeline: builds for the visible contents of one view layer.
+// View-layer pipeline: builds for the visible contents of one view layer.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_view_layer.h";
 pub const ORIGINAL_LINES: usize = 24;
 pub const STATUS: &str = "written";

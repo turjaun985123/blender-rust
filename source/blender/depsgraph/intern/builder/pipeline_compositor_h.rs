@@ -1,4 +1,4 @@
-//! Compositor pipeline declaration.
+// Compositor pipeline declaration.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_compositor.h";
 pub const ORIGINAL_LINES: usize = 32;
 pub const STATUS: &str = "written";

@@ -1,7 +1,7 @@
-//! Realize instances into real geometry, recursively.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Realize instances into real geometry, recursively.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_realize_instances.hh";
 pub const ORIGINAL_LINES: u32 = 86;

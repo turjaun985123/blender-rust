@@ -1,4 +1,4 @@
-//! All-objects pipeline: every object in the layer, visible or not.
+// All-objects pipeline: every object in the layer, visible or not.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_all_objects.h";
 pub const ORIGINAL_LINES: usize = 27;
 pub const STATUS: &str = "written";

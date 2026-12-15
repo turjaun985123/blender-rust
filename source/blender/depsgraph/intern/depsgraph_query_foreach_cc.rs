@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender `source/blender/depsgraph/intern/depsgraph_query_foreach.cc` (write-only phase).
-//! Self-contained: neighbour types are duplicated locally; module wiring
-//! and deduplication belong to a later phase. No upstream code copied.
+// Rust port of upstream Blender `source/blender/depsgraph/intern/depsgraph_query_foreach.cc` (write-only phase).
+// Self-contained: neighbour types are duplicated locally; module wiring
+// and deduplication belong to a later phase. No upstream code copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph_query_foreach.cc";
 pub const ORIGINAL_LINES: usize = 447;

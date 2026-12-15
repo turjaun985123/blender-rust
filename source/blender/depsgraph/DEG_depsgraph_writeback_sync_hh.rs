@@ -1,6 +1,6 @@
-//! Deferred writeback to original data-blocks. Tasks queued during
-//! evaluation run afterwards, only while the depsgraph is active,
-//! because they may add ID relations (non-atomic user counts).
+// Deferred writeback to original data-blocks. Tasks queued during
+// evaluation run afterwards, only while the depsgraph is active,
+// because they may add ID relations (non-atomic user counts).
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_writeback_sync.hh";
 pub const ORIGINAL_LINES: usize = 34;

@@ -1,7 +1,7 @@
-//! Trimming curves between start/end parameters, either as factors of
-//! total length or as absolute lengths. Interior control points are
-//! copied, endpoints are inserted by splitting the segment at the trim
-//! parameter (linear / Catmull-Rom / Bezier de Casteljau / evaluated).
+// Trimming curves between start/end parameters, either as factors of
+// total length or as absolute lengths. Interior control points are
+// copied, endpoints are inserted by splitting the segment at the trim
+// parameter (linear / Catmull-Rom / Bezier de Casteljau / evaluated).
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/trim_curves.cc";
 pub const ORIGINAL_LINES: u32 = 1134;
 pub const STATUS: &str = "written-partial: NURBS trimmed via evaluated polyline; bezier handle types of inserted endpoints are Align";

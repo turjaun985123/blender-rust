@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_test.cc`.
-//! Multi-function tests: add, prefix, range, append, constants, ignored outputs, move-only builder.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/tests/FN_multi_function_test.cc`.
+// Multi-function tests: add, prefix, range, append, constants, ignored outputs, move-only builder.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/tests/FN_multi_function_test.cc";
 pub const ORIGINAL_LINES: u32 = 284;

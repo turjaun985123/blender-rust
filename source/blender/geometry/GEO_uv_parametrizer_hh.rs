@@ -1,7 +1,7 @@
-//! UV parametrization handle: LSCM-style harmonic unwrap with pins.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// UV parametrization handle: LSCM-style harmonic unwrap with pins.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_uv_parametrizer.hh";
 pub const ORIGINAL_LINES: u32 = 209;

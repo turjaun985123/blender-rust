@@ -1,7 +1,7 @@
-//! Resample curves to count / length / evaluated points.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Resample curves to count / length / evaluated points.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_resample_curves.hh";
 pub const ORIGINAL_LINES: u32 = 73;

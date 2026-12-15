@@ -1,4 +1,4 @@
-//! Grid primitive in XY plane, centred at origin, quad faces, full-frame UVs.
+// Grid primitive in XY plane, centred at origin, quad faces, full-frame UVs.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_grid.cc";
 pub const ORIGINAL_LINES:u32=289;
 pub const STATUS:&str="written";

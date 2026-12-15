@@ -1,5 +1,5 @@
-//! Builder call-stack tracing: cheap entries pushed while a builder step
-//! runs, popped by a scoped guard, printable as a backtrace table.
+// Builder call-stack tracing: cheap entries pushed while a builder step
+// runs, popped by a scoped guard, printable as a backtrace table.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_stack.h";
 pub const ORIGINAL_LINES: usize = 133;
 pub const STATUS: &str = "written";

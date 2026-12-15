@@ -1,5 +1,5 @@
-//! Animated-property storage implementation: identity, hashing,
-//! tagging, and initialization from an ID's F-Curves.
+// Animated-property storage implementation: identity, hashing,
+// tagging, and initialization from an ID's F-Curves.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_cache.cc";
 pub const ORIGINAL_LINES: usize = 149;

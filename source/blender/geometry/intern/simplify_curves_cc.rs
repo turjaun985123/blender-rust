@@ -1,6 +1,6 @@
-//! Curve simplification by Ramer-Douglas-Peucker over a generic attribute:
-//! a point is kept when its value deviates from the value interpolated
-//! (by positional projection) between the range endpoints by > epsilon.
+// Curve simplification by Ramer-Douglas-Peucker over a generic attribute:
+// a point is kept when its value deviates from the value interpolated
+// (by positional projection) between the range endpoints by > epsilon.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/simplify_curves.cc";
 pub const ORIGINAL_LINES: u32 = 165;
 pub const STATUS: &str = "written";

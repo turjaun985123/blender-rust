@@ -1,8 +1,8 @@
-//! Split selected edges: duplicate vertices so faces on either side of a
-//! selected edge no longer share verts. Algorithm mirrors upstream grouping:
-//! at each vertex, face corners are grouped by connectivity through
-//! *unselected* edges; each group (plus each loose selected edge end) gets its
-//! own copy of the vertex. Unselected edges keep shared verts within a group.
+// Split selected edges: duplicate vertices so faces on either side of a
+// selected edge no longer share verts. Algorithm mirrors upstream grouping:
+// at each vertex, face corners are grouped by connectivity through
+// *unselected* edges; each group (plus each loose selected edge end) gets its
+// own copy of the vertex. Unselected edges keep shared verts within a group.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_split_edges.cc";
 pub const ORIGINAL_LINES:u32=710;
 pub const STATUS:&str="written";

@@ -1,5 +1,5 @@
-//! From-IDs pipeline declaration: graph built from a given ID set; bases
-//! whose objects are outside the set are ignored entirely.
+// From-IDs pipeline declaration: graph built from a given ID set; bases
+// whose objects are outside the set are ignored entirely.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_from_ids.h";
 pub const ORIGINAL_LINES: usize = 39;
 pub const STATUS: &str = "written";

@@ -1,7 +1,7 @@
-//! Remove selected points, splitting curves at gaps.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Remove selected points, splitting curves at gaps.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_curves_remove_and_split.hh";
 pub const ORIGINAL_LINES: u32 = 28;

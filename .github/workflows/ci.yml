@@ -98,3 +98,48 @@ jobs:
       - name: cargo test bmesh intern+tests modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py bmesh-test-rest -- test --release --manifest-path crates/bmesh/Cargo.toml -- --nocapture --skip bm_ --skip operators__ --skip tools__
+  depsgraph:
+    name: depsgraph check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check depsgraph (error-counted)
+        run: python3 -u tools/ci_check.py depsgraph-check -- check --manifest-path crates/depsgraph/Cargo.toml
+      - name: cargo test depsgraph root modules
+        run: timeout 8m python3 -u tools/ci_check.py depsgraph-test-root -- test --release --manifest-path crates/depsgraph/Cargo.toml -- --nocapture --skip intern__ --skip tests__
+      - name: cargo test depsgraph intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py depsgraph-test-rest -- test --release --manifest-path crates/depsgraph/Cargo.toml -- --nocapture intern__ tests__
+  geometry:
+    name: geometry check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check geometry (error-counted)
+        run: python3 -u tools/ci_check.py geometry-check -- check --manifest-path crates/geometry/Cargo.toml
+      - name: cargo test geometry root modules
+        run: timeout 8m python3 -u tools/ci_check.py geometry-test-root -- test --release --manifest-path crates/geometry/Cargo.toml -- --nocapture --skip intern__ --skip tests__
+      - name: cargo test geometry intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py geometry-test-rest -- test --release --manifest-path crates/geometry/Cargo.toml -- --nocapture intern__ tests__
+  functions:
+    name: functions check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check functions (error-counted)
+        run: python3 -u tools/ci_check.py functions-check -- check --manifest-path crates/functions/Cargo.toml
+      - name: cargo test functions root modules
+        run: timeout 8m python3 -u tools/ci_check.py functions-test-root -- test --release --manifest-path crates/functions/Cargo.toml -- --nocapture --skip intern__ --skip tests__
+      - name: cargo test functions intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py functions-test-rest -- test --release --manifest-path crates/functions/Cargo.toml -- --nocapture intern__ tests__

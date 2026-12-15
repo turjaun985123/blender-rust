@@ -1,6 +1,6 @@
-//! Lookup keys for graph nodes: time source, component, operation
-//! (plus a persistent, owning variant) and RNA-path keys. Enum
-//! order/values verified against deg_node.hh / deg_node_operation.hh.
+// Lookup keys for graph nodes: time source, component, operation
+// (plus a persistent, owning variant) and RNA-path keys. Enum
+// order/values verified against deg_node.hh / deg_node_operation.hh.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_key.h";
 pub const ORIGINAL_LINES: usize = 183;

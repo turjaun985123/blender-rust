@@ -1,7 +1,7 @@
-//! Cuboid primitive: subdivided box. Vertices are generated per face-grid with
-//! shared seam vertices deduplicated by exact position key, so the result is a
-//! closed manifold mesh (upstream shares verts across faces the same way).
-//! Face order: +Z,-Z,+X,-X,+Y,-Y grids; UVs span each face 0..1.
+// Cuboid primitive: subdivided box. Vertices are generated per face-grid with
+// shared seam vertices deduplicated by exact position key, so the result is a
+// closed manifold mesh (upstream shares verts across faces the same way).
+// Face order: +Z,-Z,+X,-X,+Y,-Y grids; UVs span each face 0..1.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_cuboid.cc";
 pub const ORIGINAL_LINES:u32=410;
 pub const STATUS:&str="written";

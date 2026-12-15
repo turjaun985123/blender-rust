@@ -1,11 +1,11 @@
-//! Main relation builder: dispatch by ID type and per-datablock relation
-//! wiring for objects, animation, drivers, geometry, shading, particles,
-//! rigid bodies, node trees, sequencer/audio, and copy-on-eval ordering.
-//!
-//! Self-contained form: datablocks arrive as descriptors and relations
-//! are recorded as key-to-key edges, so the control flow (once-only
-//! tags, conditional relations, ordering) is the real logic while DNA,
-//! RNA, BKE walks and node lookup are caller-supplied facts.
+// Main relation builder: dispatch by ID type and per-datablock relation
+// wiring for objects, animation, drivers, geometry, shading, particles,
+// rigid bodies, node trees, sequencer/audio, and copy-on-eval ordering.
+//
+// Self-contained form: datablocks arrive as descriptors and relations
+// are recorded as key-to-key edges, so the control flow (once-only
+// tags, conditional relations, ordering) is the real logic while DNA,
+// RNA, BKE walks and node lookup are caller-supplied facts.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations.cc";
 pub const ORIGINAL_LINES: usize = 4042;

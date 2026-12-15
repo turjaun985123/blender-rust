@@ -1,6 +1,6 @@
-//! Debug randomization of element order: deterministic seeded permutations
-//! applied consistently to topology and attributes, used to expose code
-//! that accidentally depends on element ordering. Gated by an env-style flag.
+// Debug randomization of element order: deterministic seeded permutations
+// applied consistently to topology and attributes, used to expose code
+// that accidentally depends on element ordering. Gated by an env-style flag.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/randomize.cc";
 pub const ORIGINAL_LINES: u32 = 331;
 pub const STATUS: &str = "written";

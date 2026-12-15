@@ -1,6 +1,6 @@
-//! Base builder class declaration: shared state (main, graph,
-//! cache, dynamic-override context) and the virtual queries every
-//! builder answers, plus graph membership helpers.
+// Base builder class declaration: shared state (main, graph,
+// cache, dynamic-override context) and the virtual queries every
+// builder answers, plus graph membership helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder.h";
 pub const ORIGINAL_LINES: usize = 78;

@@ -1,4 +1,4 @@
-//! Line primitive: `count` verts from start to end (inclusive), chained edges.
+// Line primitive: `count` verts from start to end (inclusive), chained edges.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_primitive_line.cc";
 pub const ORIGINAL_LINES:u32=55;
 pub const STATUS:&str="written";

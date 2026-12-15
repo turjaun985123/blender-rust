@@ -1,7 +1,7 @@
-//! Merge grease-pencil layers into groups.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Merge grease-pencil layers into groups.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_merge_layers.hh";
 pub const ORIGINAL_LINES: u32 = 35;

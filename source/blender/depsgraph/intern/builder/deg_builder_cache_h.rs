@@ -1,6 +1,6 @@
-//! Cache of animated-property lookups shared between builders.
-//! Identity is (data pointer, RNA property); here both are opaque
-//! ids, with property lookup by name through a local registry.
+// Cache of animated-property lookups shared between builders.
+// Identity is (data pointer, RNA property); here both are opaque
+// ids, with property lookup by name through a local registry.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_cache.h";
 pub const ORIGINAL_LINES: usize = 109;

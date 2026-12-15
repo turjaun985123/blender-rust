@@ -1,5 +1,5 @@
-//! Render pipeline: builder flavours that skip ID properties, and a
-//! constructor that flags the graph as a render-pipeline depsgraph.
+// Render pipeline: builder flavours that skip ID properties, and a
+// constructor that flags the graph as a render-pipeline depsgraph.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_render.cc";
 pub const ORIGINAL_LINES: usize = 63;
 pub const STATUS: &str = "written";

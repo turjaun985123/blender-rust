@@ -1,6 +1,6 @@
-//! Data types describing multi-function parameters: a single element or
-//! a vector of elements, each of some runtime-known element type. Only
-//! these two categories exist upstream.
+// Data types describing multi-function parameters: a single element or
+// a vector of elements, each of some runtime-known element type. Only
+// these two categories exist upstream.
 
 use std::any::TypeId;
 use std::collections::hash_map::DefaultHasher;

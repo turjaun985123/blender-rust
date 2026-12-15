@@ -1,7 +1,7 @@
-//! Call context passed along with every multi-function invocation.
-//! It currently carries only optional user data, existing so debug info,
-//! reusable buffers or cached data can travel down the call stack later
-//! without changing every signature. A builder assembles the context.
+// Call context passed along with every multi-function invocation.
+// It currently carries only optional user data, existing so debug info,
+// reusable buffers or cached data can travel down the call stack later
+// without changing every signature. A builder assembles the context.
 
 use std::any::Any;
 use std::sync::Arc;

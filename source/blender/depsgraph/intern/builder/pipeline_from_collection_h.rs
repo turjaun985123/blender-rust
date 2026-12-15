@@ -1,4 +1,4 @@
-//! From-collection pipeline declaration.
+// From-collection pipeline declaration.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/pipeline_from_collection.h";
 pub const ORIGINAL_LINES: usize = 45;

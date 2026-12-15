@@ -1,7 +1,7 @@
-//! Implementation: interpolate curves from guides.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: interpolate curves from guides.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/interpolate_curves.cc";
 pub const ORIGINAL_LINES: u32 = 1377;

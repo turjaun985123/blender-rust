@@ -1,4 +1,4 @@
-//! Debug timing and terminal colour implementation.
+// Debug timing and terminal colour implementation.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/debug/deg_debug.cc";
 pub const ORIGINAL_LINES: usize = 81;
 pub const STATUS: &str = "written";

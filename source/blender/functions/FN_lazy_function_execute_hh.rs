@@ -1,7 +1,7 @@
-//! Utilities for actually executing a lazy function: a basic `Params`
-//! backed by plain value slots, a remapping wrapper for nested functions
-//! handling a subset of inputs/outputs, and an eager execution helper
-//! for callers (mainly tests) that know all inputs up front.
+// Utilities for actually executing a lazy function: a basic `Params`
+// backed by plain value slots, a remapping wrapper for nested functions
+// handling a subset of inputs/outputs, and an eager execution helper
+// for callers (mainly tests) that know all inputs up front.
 
 use std::any::{Any, TypeId};
 use std::cell::RefCell;

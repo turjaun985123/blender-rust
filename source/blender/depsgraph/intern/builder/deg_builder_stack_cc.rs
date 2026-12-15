@@ -1,4 +1,4 @@
-//! Backtrace table printing for the builder stack.
+// Backtrace table printing for the builder stack.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_stack.cc";
 pub const ORIGINAL_LINES: usize = 95;
 pub const STATUS: &str = "written";

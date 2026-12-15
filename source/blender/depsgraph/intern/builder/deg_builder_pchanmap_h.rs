@@ -1,5 +1,5 @@
-//! Map from pose-channel (bone) name to the set of root bones it
-//! belongs to; used to decide whether two bones share a root.
+// Map from pose-channel (bone) name to the set of root bones it
+// belongs to; used to decide whether two bones share a root.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_pchanmap.h";
 pub const ORIGINAL_LINES: usize = 35;

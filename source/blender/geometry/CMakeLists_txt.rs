@@ -1,7 +1,7 @@
-//! Build manifest for the geometry module (bf_geometry), transcribed as data.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Build manifest for the geometry module (bf_geometry), transcribed as data.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 187;

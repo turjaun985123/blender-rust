@@ -1,5 +1,5 @@
-//! Shared boolean internals: concatenated-mesh offsets and attribute
-//! transfer helpers used by both exact and Manifold solver paths.
+// Shared boolean internals: concatenated-mesh offsets and attribute
+// transfer helpers used by both exact and Manifold solver paths.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_boolean_intern.hh";
 pub const ORIGINAL_LINES:u32=85;
 pub const STATUS:&str="written";

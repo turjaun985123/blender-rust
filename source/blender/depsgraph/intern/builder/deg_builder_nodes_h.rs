@@ -1,8 +1,8 @@
-//! Node builder declaration: index-based ID/component/operation
-//! graph, builder state, and the full set of `build_*` entry
-//! points. Implementations live in the `.cc` port; here the
-//! methods record build steps and create the generic nodes so the
-//! declared surface is usable on its own.
+// Node builder declaration: index-based ID/component/operation
+// graph, builder state, and the full set of `build_*` entry
+// points. Implementations live in the `.cc` port; here the
+// methods record build steps and create the generic nodes so the
+// declared surface is usable on its own.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_nodes.h";
 pub const ORIGINAL_LINES: usize = 380;

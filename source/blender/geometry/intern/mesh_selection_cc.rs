@@ -1,5 +1,5 @@
-//! Selection conversion between mesh domains. Port of upstream logic over
-//! stand-in spans; IndexMask is represented as sorted `Vec<i32>`.
+// Selection conversion between mesh domains. Port of upstream logic over
+// stand-in spans; IndexMask is represented as sorted `Vec<i32>`.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_selection.cc";
 pub const ORIGINAL_LINES:u32=107;
 pub const STATUS:&str="written";

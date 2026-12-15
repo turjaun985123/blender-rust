@@ -1,7 +1,7 @@
-//! Triangulate mesh faces (ear clipping + quad diagonal modes).
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Triangulate mesh faces (ear clipping + quad diagonal modes).
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_mesh_triangulate.hh";
 pub const ORIGINAL_LINES: u32 = 55;

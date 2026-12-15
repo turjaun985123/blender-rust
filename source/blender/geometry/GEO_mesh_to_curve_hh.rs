@@ -1,7 +1,7 @@
-//! Convert mesh edges / face boundaries to curves.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Convert mesh edges / face boundaries to curves.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_mesh_to_curve.hh";
 pub const ORIGINAL_LINES: u32 = 42;

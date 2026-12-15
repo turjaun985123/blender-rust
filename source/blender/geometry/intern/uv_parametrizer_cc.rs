@@ -1,5 +1,5 @@
-//! Rust conversion of upstream Blender file `source/blender/geometry/intern/uv_parametrizer.cc` (write-only batch GEO1).
-//! Self-contained: index-based arena replaces pointer graph; local stand-ins for BKE/BLI/SLIM.
+// Rust conversion of upstream Blender file `source/blender/geometry/intern/uv_parametrizer.cc` (write-only batch GEO1).
+// Self-contained: index-based arena replaces pointer graph; local stand-ins for BKE/BLI/SLIM.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/uv_parametrizer.cc";
 pub const ORIGINAL_LINES: u32 = 5484;

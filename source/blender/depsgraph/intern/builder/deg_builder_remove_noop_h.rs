@@ -1,5 +1,5 @@
-//! Declaration for pruning unused no-op operation nodes.
-//! Index-based graph: operations and relations refer by position.
+// Declaration for pruning unused no-op operation nodes.
+// Index-based graph: operations and relations refer by position.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_remove_noop.h";
 pub const ORIGINAL_LINES: usize = 18;

@@ -1,5 +1,5 @@
-//! RNA node query implementation: classify an RNA pointer/property into
-//! a node identifier, then resolve it against the graph index.
+// RNA node query implementation: classify an RNA pointer/property into
+// a node identifier, then resolve it against the graph index.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_rna.cc";
 pub const ORIGINAL_LINES: usize = 435;
 pub const STATUS: &str =

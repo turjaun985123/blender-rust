@@ -1,7 +1,7 @@
-//! Simplify curves by removing points within epsilon (Douglas-Peucker style).
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Simplify curves by removing points within epsilon (Douglas-Peucker style).
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_simplify_curves.hh";
 pub const ORIGINAL_LINES: u32 = 39;

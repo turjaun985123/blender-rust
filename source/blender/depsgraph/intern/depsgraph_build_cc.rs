@@ -1,5 +1,5 @@
-//! External build API: relation helpers for dependency callbacks plus
-//! graph-build entry points per pipeline and relations-update tagging.
+// External build API: relation helpers for dependency callbacks plus
+// graph-build entry points per pipeline and relations-update tagging.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph_build.cc";
 pub const ORIGINAL_LINES: usize = 367;
 pub const STATUS: &str =

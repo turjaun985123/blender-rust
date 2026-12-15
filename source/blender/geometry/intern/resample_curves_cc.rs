@@ -1,7 +1,7 @@
-//! Resampling curves to uniform arc-length spacing: by count, by segment
-//! length, or to the evaluated points. Curves are first evaluated to a
-//! dense polyline (per type), then sampled by cumulative length with
-//! attribute interpolation; tangent/normal can be emitted.
+// Resampling curves to uniform arc-length spacing: by count, by segment
+// length, or to the evaluated points. Curves are first evaluated to a
+// dense polyline (per type), then sampled by cumulative length with
+// attribute interpolation; tangent/normal can be emitted.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/resample_curves.cc";
 pub const ORIGINAL_LINES: u32 = 704;
 pub const STATUS: &str = "written-partial: evaluation uses fixed per-segment sampling instead of resolution attribute; NURBS evaluated as uniform B-spline approximation";

@@ -1,7 +1,7 @@
-//! Shared declarations for the generic lazy-function graph executor.
-//! Executing a graph needs per-node state; instead of many small
-//! allocations the executor reserves one buffer and records offsets into
-//! it. [`PreprocessData`] holds those offsets for reuse across executions.
+// Shared declarations for the generic lazy-function graph executor.
+// Executing a graph needs per-node state; instead of many small
+// allocations the executor reserves one buffer and records offsets into
+// it. [`PreprocessData`] holds those offsets for reuse across executions.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/functions/FN_lazy_function_graph_executor_generic.hh";

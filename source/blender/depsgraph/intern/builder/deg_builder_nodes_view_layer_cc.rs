@@ -1,6 +1,6 @@
-//! View-layer node construction: bases, layer collections,
-//! cameras, rigid body, world, cache files, masks, movie clips,
-//! overrides, freestyle linesets, sequencer/audio and set scenes.
+// View-layer node construction: bases, layer collections,
+// cameras, rigid body, world, cache files, masks, movie clips,
+// overrides, freestyle linesets, sequencer/audio and set scenes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_nodes_view_layer.cc";
 pub const ORIGINAL_LINES: usize = 170;

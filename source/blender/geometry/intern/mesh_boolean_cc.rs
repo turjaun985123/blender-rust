@@ -1,10 +1,10 @@
-//! Mesh boolean dispatch (exact MeshArr / float BMesh / Manifold solvers).
-//! Named approximation: the exact GMP arrangement kernel, the BMesh float
-//! solver and the Manifold library are substituted with face-centroid
-//! classification against the other operand (ray-cast point-in-mesh) plus
-//! segment/triangle intersecting-edge detection. Exact for disjoint and
-//! fully-contained operands; intersecting faces are kept/dropped whole
-//! rather than split along intersection curves.
+// Mesh boolean dispatch (exact MeshArr / float BMesh / Manifold solvers).
+// Named approximation: the exact GMP arrangement kernel, the BMesh float
+// solver and the Manifold library are substituted with face-centroid
+// classification against the other operand (ray-cast point-in-mesh) plus
+// segment/triangle intersecting-edge detection. Exact for disjoint and
+// fully-contained operands; intersecting faces are kept/dropped whole
+// rather than split along intersection curves.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_boolean.cc";
 pub const ORIGINAL_LINES:u32=1296;
 pub const STATUS:&str="written-partial: exact GMP MeshArr, BMesh float and Manifold kernels substituted with face-centroid classification approximation; intersection faces not split";

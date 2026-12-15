@@ -1,7 +1,7 @@
-//! Implementation: join geometry sets.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: join geometry sets.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/join_geometries.cc";
 pub const ORIGINAL_LINES: u32 = 282;

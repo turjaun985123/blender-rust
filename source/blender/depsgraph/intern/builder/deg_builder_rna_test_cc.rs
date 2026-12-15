@@ -1,5 +1,5 @@
-//! Test port for the RNA path component-containment helper. The helper
-//! is reproduced locally so the test file is self-contained.
+// Test port for the RNA path component-containment helper. The helper
+// is reproduced locally so the test file is self-contained.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_rna_test.cc";
 pub const ORIGINAL_LINES: usize = 45;
 pub const STATUS: &str = "written";

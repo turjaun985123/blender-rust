@@ -1,6 +1,6 @@
-//! Public entry point for refreshing evaluated light-linking runtime
-//! data on an object. The receiver lists themselves live on the
-//! evaluated object; this module models that state and the refresh.
+// Public entry point for refreshing evaluated light-linking runtime
+// data on an object. The receiver lists themselves live on the
+// evaluated object; this module models that state and the refresh.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_light_linking.hh";
 pub const ORIGINAL_LINES: usize = 22;

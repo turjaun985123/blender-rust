@@ -1,6 +1,6 @@
-//! Transitive reduction: for each target, mark every ancestor reachable
-//! through a path of length >= 2; direct inlinks from marked ancestors
-//! are redundant and unlinked. Time-source inlinks are exempt.
+// Transitive reduction: for each target, mark every ancestor reachable
+// through a path of length >= 2; direct inlinks from marked ancestors
+// are redundant and unlinked. Time-source inlinks are exempt.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_transitive.cc";
 pub const ORIGINAL_LINES: usize = 97;
 pub const STATUS: &str = "written";

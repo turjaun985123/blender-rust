@@ -1,5 +1,5 @@
-//! RNA node query declarations: map an RNA pointer/property to the
-//! depsgraph node responsible for it.
+// RNA node query declarations: map an RNA pointer/property to the
+// depsgraph node responsible for it.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_rna.h";
 pub const ORIGINAL_LINES: usize = 104;
 pub const STATUS: &str = "written";

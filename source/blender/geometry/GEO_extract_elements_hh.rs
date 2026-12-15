@@ -1,7 +1,7 @@
-//! Extract each element of a geometry into its own geometry.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Extract each element of a geometry into its own geometry.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_extract_elements.hh";
 pub const ORIGINAL_LINES: u32 = 74;

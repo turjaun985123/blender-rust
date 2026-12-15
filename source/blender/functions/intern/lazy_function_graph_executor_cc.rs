@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/lazy_function_graph_executor.cc`.
-//! Graph executor as a lazy function, with logger and side-effect provider defaults.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/lazy_function_graph_executor.cc`.
+// Graph executor as a lazy function, with logger and side-effect provider defaults.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/lazy_function_graph_executor.cc";
 pub const ORIGINAL_LINES: u32 = 145;

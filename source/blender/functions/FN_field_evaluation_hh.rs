@@ -1,7 +1,7 @@
-//! Evaluating fields: [`FieldEvaluator`] collects fields (optionally
-//! with a selection field and destinations) and evaluates them together
-//! so shared sub-fields are computed once. [`evaluate_fields`] is the
-//! underlying batch operation; constant helpers cover input-free fields.
+// Evaluating fields: [`FieldEvaluator`] collects fields (optionally
+// with a selection field and destinations) and evaluates them together
+// so shared sub-fields are computed once. [`evaluate_fields`] is the
+// underlying batch operation; constant helpers cover input-free fields.
 
 use std::any::{Any, TypeId};
 use std::collections::HashMap;

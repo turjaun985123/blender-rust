@@ -1,5 +1,5 @@
-//! Abstract builder pipeline: sanity check, dynamic overrides, nodes,
-//! relations, finalize. Concrete pipelines supply the middle two steps.
+// Abstract builder pipeline: sanity check, dynamic overrides, nodes,
+// relations, finalize. Concrete pipelines supply the middle two steps.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline.h";
 pub const ORIGINAL_LINES: usize = 77;
 pub const STATUS: &str = "written";

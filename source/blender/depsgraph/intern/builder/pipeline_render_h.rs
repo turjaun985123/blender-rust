@@ -1,4 +1,4 @@
-//! Render pipeline declaration.
+// Render pipeline declaration.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_render.h";
 pub const ORIGINAL_LINES: usize = 27;
 pub const STATUS: &str = "written";

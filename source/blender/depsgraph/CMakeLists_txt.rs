@@ -1,6 +1,6 @@
-//! Build manifest for the depsgraph library, as data plus queries.
-//! Mirrors the upstream CMakeLists: include dirs, sources, link libs,
-//! and the optional Python / gtest additions.
+// Build manifest for the depsgraph library, as data plus queries.
+// Mirrors the upstream CMakeLists: include dirs, sources, link libs,
+// and the optional Python / gtest additions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/CMakeLists.txt";
 pub const ORIGINAL_LINES: usize = 189;

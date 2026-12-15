@@ -1,6 +1,6 @@
-//! Subdividing curves: insert `cuts` points into every segment.
-//! Poly/NURBS interpolate linearly, Catmull-Rom with the spline basis,
-//! Bezier by de Casteljau splitting (handles adjusted so shape is kept).
+// Subdividing curves: insert `cuts` points into every segment.
+// Poly/NURBS interpolate linearly, Catmull-Rom with the spline basis,
+// Bezier by de Casteljau splitting (handles adjusted so shape is kept).
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/subdivide_curves.cc";
 pub const ORIGINAL_LINES: u32 = 439;
 pub const STATUS: &str = "written-partial: NURBS knot insertion approximated by linear subdivision of control points";

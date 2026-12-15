@@ -1,11 +1,11 @@
-//! Graph data structure composing many lazy functions into one.
-//! Function nodes wrap a lazy function (its inputs/outputs become
-//! sockets); two interface nodes mark the graph's own inputs and outputs.
-//! Links run from output sockets to input sockets of the same type.
-//! Upstream sockets/nodes are arena-allocated and referenced by pointer;
-//! here they live in vectors inside [`Graph`] and are referenced by the
-//! copyable [`NodeId`]/[`SocketId`] handles, with borrowed view types
-//! mirroring the upstream class hierarchy.
+// Graph data structure composing many lazy functions into one.
+// Function nodes wrap a lazy function (its inputs/outputs become
+// sockets); two interface nodes mark the graph's own inputs and outputs.
+// Links run from output sockets to input sockets of the same type.
+// Upstream sockets/nodes are arena-allocated and referenced by pointer;
+// here they live in vectors inside [`Graph`] and are referenced by the
+// copyable [`NodeId`]/[`SocketId`] handles, with borrowed view types
+// mirroring the upstream class hierarchy.
 
 use std::any::{Any, TypeId};
 use std::sync::Arc;

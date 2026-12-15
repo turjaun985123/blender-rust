@@ -1,6 +1,6 @@
-//! Internal depsgraph object: ID nodes, operations, relations, time
-//! source, tagging state, and evaluation bookkeeping. Index-based
-//! storage replaces the upstream pointer graph.
+// Internal depsgraph object: ID nodes, operations, relations, time
+// source, tagging state, and evaluation bookkeeping. Index-based
+// storage replaces the upstream pointer graph.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph.hh";
 pub const ORIGINAL_LINES: usize = 216;
 pub const STATUS: &str = "written";

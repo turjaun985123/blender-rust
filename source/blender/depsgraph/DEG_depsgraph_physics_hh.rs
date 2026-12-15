@@ -1,5 +1,5 @@
-//! Physics relation queries: collision/effector relations built
-//! during relation building and read back during evaluation.
+// Physics relation queries: collision/effector relations built
+// during relation building and read back during evaluation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_physics.hh";
 pub const ORIGINAL_LINES: usize = 60;

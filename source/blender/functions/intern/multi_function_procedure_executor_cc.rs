@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/multi_function_procedure_executor.cc`.
-//! Procedure executor implementation: variable states, value allocator, instruction scheduler with mask splitting.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/multi_function_procedure_executor.cc`.
+// Procedure executor implementation: variable states, value allocator, instruction scheduler with mask splitting.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/multi_function_procedure_executor.cc";
 pub const ORIGINAL_LINES: u32 = 1257;

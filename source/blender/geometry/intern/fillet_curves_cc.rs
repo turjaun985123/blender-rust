@@ -1,7 +1,7 @@
-//! Implementation: fillet (round) curve corners.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: fillet (round) curve corners.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/fillet_curves_cc.rs";
 pub const ORIGINAL_LINES: u32 = 628;

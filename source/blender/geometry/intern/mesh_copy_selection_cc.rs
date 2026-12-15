@@ -1,9 +1,9 @@
-//! Copy the selected part of a mesh into a new mesh. Selection domain may be
-//! point/edge/face/corner; a face is copied iff selected (face domain), or all
-//! its corners/verts/edges selected (other domains, matching upstream rules).
-//! Keep-verts / keep-edges variants retain unselected verts/edges as loose
-//! geometry. Returns None when nothing is selected (upstream nullopt) or when
-//! everything is selected and no filtering is needed is still a copy here.
+// Copy the selected part of a mesh into a new mesh. Selection domain may be
+// point/edge/face/corner; a face is copied iff selected (face domain), or all
+// its corners/verts/edges selected (other domains, matching upstream rules).
+// Keep-verts / keep-edges variants retain unselected verts/edges as loose
+// geometry. Returns None when nothing is selected (upstream nullopt) or when
+// everything is selected and no filtering is needed is still a copy here.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_copy_selection.cc";
 pub const ORIGINAL_LINES:u32=488;
 pub const STATUS:&str="written";

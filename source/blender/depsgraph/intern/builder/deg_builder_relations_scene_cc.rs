@@ -1,5 +1,5 @@
-//! Scene relation building: render entry, camera (including marker
-//! cameras), parameters, and compositor effects.
+// Scene relation building: render entry, camera (including marker
+// cameras), parameters, and compositor effects.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_scene.cc";
 pub const ORIGINAL_LINES: usize = 96;

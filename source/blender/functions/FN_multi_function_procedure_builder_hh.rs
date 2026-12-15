@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/FN_multi_function_procedure_builder.hh`.
-//! Cursor-based builder for procedures: calls, branches, loops, destructs and parameters.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/FN_multi_function_procedure_builder.hh`.
+// Cursor-based builder for procedures: calls, branches, loops, destructs and parameters.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/FN_multi_function_procedure_builder.hh";
 pub const ORIGINAL_LINES: u32 = 190;

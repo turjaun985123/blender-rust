@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/multi_function_params.cc`.
-//! Scratch output allocation for functions that do not support unused outputs.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/multi_function_params.cc`.
+// Scratch output allocation for functions that do not support unused outputs.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/multi_function_params.cc";
 pub const ORIGINAL_LINES: u32 = 25;

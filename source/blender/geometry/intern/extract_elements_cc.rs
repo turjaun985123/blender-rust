@@ -1,7 +1,7 @@
-//! Implementation: extract elements into separate geometries.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: extract elements into separate geometries.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/extract_elements.cc";
 pub const ORIGINAL_LINES: u32 = 558;

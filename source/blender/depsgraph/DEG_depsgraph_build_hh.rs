@@ -1,6 +1,6 @@
-//! Graph-building API: build entry points (view layer, render,
-//! compositor, collection, explicit IDs) and the relation-adding
-//! callbacks components use, modelled as a relation recorder.
+// Graph-building API: build entry points (view layer, render,
+// compositor, collection, explicit IDs) and the relation-adding
+// callbacks components use, modelled as a relation recorder.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/DEG_depsgraph_build.hh";
 pub const ORIGINAL_LINES: usize = 196;

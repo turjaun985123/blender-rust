@@ -1,7 +1,7 @@
-//! Create a mesh by applying a BMesh-style operator.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Create a mesh by applying a BMesh-style operator.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_mesh_from_bmesh_operator.hh";
 pub const ORIGINAL_LINES: u32 = 32;

@@ -1,5 +1,5 @@
-//! View-layer pipeline implementation: both phases delegate to the
-//! builder's view-layer entry point with directly-linked state.
+// View-layer pipeline implementation: both phases delegate to the
+// builder's view-layer entry point with directly-linked state.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_view_layer.cc";
 pub const ORIGINAL_LINES: usize = 31;
 pub const STATUS: &str = "written";

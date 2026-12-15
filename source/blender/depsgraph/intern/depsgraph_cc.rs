@@ -1,5 +1,5 @@
-//! Core depsgraph routines and the public graph API (new/free, active
-//! flag, visibility optimization, update count, owner replacement).
+// Core depsgraph routines and the public graph API (new/free, active
+// flag, visibility optimization, update count, owner replacement).
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/depsgraph.cc";
 pub const ORIGINAL_LINES: usize = 366;
 pub const STATUS: &str =

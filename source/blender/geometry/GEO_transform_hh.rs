@@ -1,7 +1,7 @@
-//! Apply 4x4 transforms to geometry.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Apply 4x4 transforms to geometry.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_transform.hh";
 pub const ORIGINAL_LINES: u32 = 44;

@@ -1,4 +1,4 @@
-//! Declaration for transitive reduction of the relation graph.
+// Declaration for transitive reduction of the relation graph.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_transitive.h";
 pub const ORIGINAL_LINES: usize = 18;

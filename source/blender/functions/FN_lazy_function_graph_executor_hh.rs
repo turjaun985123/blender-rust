@@ -1,8 +1,8 @@
-//! Turning a lazy-function graph into a lazy function itself, so graphs
-//! compose: a [`GraphExecutor`] wraps a [`Graph`] and executes it on
-//! demand, computing only the outputs the caller uses (plus nodes with
-//! side effects). Optional logger, side-effect provider and node-execute
-//! wrapper hooks mirror the upstream extension points.
+// Turning a lazy-function graph into a lazy function itself, so graphs
+// compose: a [`GraphExecutor`] wraps a [`Graph`] and executes it on
+// demand, computing only the outputs the caller uses (plus nodes with
+// side effects). Optional logger, side-effect provider and node-execute
+// wrapper hooks mirror the upstream extension points.
 
 use std::any::{Any, TypeId};
 use std::cell::RefCell;

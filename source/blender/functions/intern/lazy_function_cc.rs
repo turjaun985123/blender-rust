@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/intern/lazy_function.cc`.
-//! Lazy-function defaults: names, storage, output dependencies, input availability.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/intern/lazy_function.cc`.
+// Lazy-function defaults: names, storage, output dependencies, input availability.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/intern/lazy_function.cc";
 pub const ORIGINAL_LINES: u32 = 71;

@@ -1,7 +1,7 @@
-//! Implementation: merge curves by endpoint proximity into chains.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: merge curves by endpoint proximity into chains.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/merge_curves.cc";
 pub const ORIGINAL_LINES: u32 = 333;

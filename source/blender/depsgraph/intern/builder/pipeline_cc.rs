@@ -1,4 +1,4 @@
-//! Abstract pipeline orchestration and post-build sanity checks.
+// Abstract pipeline orchestration and post-build sanity checks.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline.cc";
 pub const ORIGINAL_LINES: usize = 197;
 pub const STATUS: &str =

@@ -1,5 +1,5 @@
-//! Driver descriptor: groups drivers by RNA prefix so serialization
-//! relations can be decided between drivers writing shared memory.
+// Driver descriptor: groups drivers by RNA prefix so serialization
+// relations can be decided between drivers writing shared memory.
 pub const ORIGINAL_PATH: &str =
     "source/blender/depsgraph/intern/builder/deg_builder_relations_drivers.h";
 pub const ORIGINAL_LINES: usize = 76;

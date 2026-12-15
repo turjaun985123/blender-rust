@@ -1,6 +1,6 @@
-//! Base builder implementation: visibility/animation queries,
-//! B-Bone detection, scene-camera RNA path handling, and the
-//! build finalizer that re-tags IDs whose state changed.
+// Base builder implementation: visibility/animation queries,
+// B-Bone detection, scene-camera RNA path handling, and the
+// build finalizer that re-tags IDs whose state changed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder.cc";
 pub const ORIGINAL_LINES: usize = 261;

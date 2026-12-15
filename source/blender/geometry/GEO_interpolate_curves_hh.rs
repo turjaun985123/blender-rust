@@ -1,7 +1,7 @@
-//! Interpolate new curves from guide curves at given surface points.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Interpolate new curves from guide curves at given surface points.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_interpolate_curves.hh";
 pub const ORIGINAL_LINES: u32 = 72;

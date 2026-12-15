@@ -1,4 +1,4 @@
-//! Implementation of the root pose-channel map.
+// Implementation of the root pose-channel map.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_pchanmap.cc";
 pub const ORIGINAL_LINES: usize = 52;

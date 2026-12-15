@@ -1,6 +1,6 @@
-//! Reordering geometry elements by explicit index maps (new index per old
-//! element, -1 = drop), plus grouped sorting helpers used to sort by
-//! attribute weights / group identifiers.
+// Reordering geometry elements by explicit index maps (new index per old
+// element, -1 = drop), plus grouped sorting helpers used to sort by
+// attribute weights / group identifiers.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/reorder.cc";
 pub const ORIGINAL_LINES: u32 = 550;
 pub const STATUS: &str = "written";

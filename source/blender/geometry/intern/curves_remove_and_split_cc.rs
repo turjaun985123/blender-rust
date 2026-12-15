@@ -1,7 +1,7 @@
-//! Implementation: remove points and split curves.
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Implementation: remove points and split curves.
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/curves_remove_and_split.cc";
 pub const ORIGINAL_LINES: u32 = 191;

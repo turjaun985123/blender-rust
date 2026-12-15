@@ -1,5 +1,5 @@
-//! All-objects builders: node and relation flavours whose only override
-//! is unconditionally pulling bases into the graph.
+// All-objects builders: node and relation flavours whose only override
+// is unconditionally pulling bases into the graph.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_all_objects.cc";
 pub const ORIGINAL_LINES: usize = 72;
 pub const STATUS: &str = "written";

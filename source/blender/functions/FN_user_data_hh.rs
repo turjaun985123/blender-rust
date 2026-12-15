@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/functions/FN_user_data.hh`.
-//! Arbitrary user data passed into function evaluation, with thread-local extension.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/functions/FN_user_data.hh`.
+// Arbitrary user data passed into function evaluation, with thread-local extension.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/functions/FN_user_data.hh";
 pub const ORIGINAL_LINES: u32 = 42;

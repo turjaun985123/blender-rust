@@ -1,5 +1,5 @@
-//! Builder bookkeeping: which parts of each ID have been built.
-//! Tag constants verified against the upstream header.
+// Builder bookkeeping: which parts of each ID have been built.
+// Tag constants verified against the upstream header.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_map.h";
 pub const ORIGINAL_LINES: usize = 80;

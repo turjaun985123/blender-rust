@@ -1,6 +1,6 @@
-//! Mixing two geometries by a factor: attributes present in both are
-//! blended element-wise (matched by `id` when both sides have ids,
-//! otherwise by index), recursively through bundles and socket values.
+// Mixing two geometries by a factor: attributes present in both are
+// blended element-wise (matched by `id` when both sides have ids,
+// otherwise by index), recursively through bundles and socket values.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/mix_geometries.cc";
 pub const ORIGINAL_LINES: u32 = 337;
 pub const STATUS: &str = "written-partial: socket values limited to float/vec3/geometry/bundle/list variants; sharing-info identity approximated by Rc pointer equality";

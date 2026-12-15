@@ -1,9 +1,9 @@
-//! Manifold-library boolean path: convert operands to Manifold MeshGL,
-//! run boolean, convert back merging coplanar output faces into n-gons
-//! (face groups via shared edges + coplanarity), restoring attribute maps.
-//! Named approximation: the Manifold library kernel is substituted with
-//! face-centroid classification; the conversion, cleaning, face-group
-//! merging and out->in mapping structure is ported for real.
+// Manifold-library boolean path: convert operands to Manifold MeshGL,
+// run boolean, convert back merging coplanar output faces into n-gons
+// (face groups via shared edges + coplanarity), restoring attribute maps.
+// Named approximation: the Manifold library kernel is substituted with
+// face-centroid classification; the conversion, cleaning, face-group
+// merging and out->in mapping structure is ported for real.
 pub const ORIGINAL_PATH:&str="source/blender/geometry/intern/mesh_boolean_manifold.cc";
 pub const ORIGINAL_LINES:u32=1909;
 pub const STATUS:&str="written-partial: Manifold library kernel substituted with face-centroid classification approximation; MeshGL conversion/cleaning/coplanar face merging ported";

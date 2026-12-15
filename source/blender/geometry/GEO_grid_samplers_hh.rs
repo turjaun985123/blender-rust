@@ -1,7 +1,7 @@
-//! Trilinear / B-spline sampling kernels for volume grids (dense-grid stand-in for OpenVDB).
-//!
-//! Self-contained stand-in types; no upstream code copied. Approximations
-//! for exact/OpenVDB/attribute kernels are named where they occur.
+// Trilinear / B-spline sampling kernels for volume grids (dense-grid stand-in for OpenVDB).
+//
+// Self-contained stand-in types; no upstream code copied. Approximations
+// for exact/OpenVDB/attribute kernels are named where they occur.
 
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/GEO_grid_samplers.hh";
 pub const ORIGINAL_LINES: u32 = 451;

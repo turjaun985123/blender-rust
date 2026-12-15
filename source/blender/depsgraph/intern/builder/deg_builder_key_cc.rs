@@ -1,7 +1,7 @@
-//! Key identifier formatting and RNA-path key construction.
-//! Path resolution is injected as a callback (RNA subsystem);
-//! failed resolution yields an empty pointer and no property,
-//! exactly as upstream.
+// Key identifier formatting and RNA-path key construction.
+// Path resolution is injected as a callback (RNA subsystem);
+// failed resolution yields an empty pointer and no property,
+// exactly as upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_key.cc";
 pub const ORIGINAL_LINES: usize = 110;

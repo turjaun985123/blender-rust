@@ -1,7 +1,7 @@
-//! Applying a 4x4 transform (or pure translation) to every geometry
-//! component: mesh/curves/point-cloud positions, instance transforms,
-//! grease-pencil points and layer offsets, volume grid transform, and
-//! edit hints. Normals-like data is not stored in the stand-ins.
+// Applying a 4x4 transform (or pure translation) to every geometry
+// component: mesh/curves/point-cloud positions, instance transforms,
+// grease-pencil points and layer offsets, volume grid transform, and
+// edit hints. Normals-like data is not stored in the stand-ins.
 pub const ORIGINAL_PATH: &str = "source/blender/geometry/intern/transform.cc";
 pub const ORIGINAL_LINES: u32 = 320;
 pub const STATUS: &str = "written-partial: volume transform updates grid matrix only (no OpenVDB resampling); edit hints are position vectors";

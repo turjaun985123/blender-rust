@@ -1,6 +1,6 @@
-//! Scene node construction for the render pipeline: scene ID,
-//! time source, animation, parameters, audio, compositor,
-//! sequencer, speakers and cameras (including marker cameras).
+// Scene node construction for the render pipeline: scene ID,
+// time source, animation, parameters, audio, compositor,
+// sequencer, speakers and cameras (including marker cameras).
 
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/deg_builder_nodes_scene.cc";
 pub const ORIGINAL_LINES: usize = 91;
