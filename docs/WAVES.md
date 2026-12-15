@@ -22,7 +22,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/makesrna (Wave 5) | 17 | 125 | 0 | 210,163 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta, MR10 rna main/mask/material/mesh-api, MR9 rna image/key/lattice/light/linestyle, MR14 rna space/text/texture/tracking/ui-api, MR16 rna_scene, MR8 fcurve/fluid/grease-pencil/image-api, MR15 screen/sculpt/sequencer/shader/sound/space-api, MR13 ui/usd/userdef/vfont/volume, MR18 object/object-force/packedfile/palette/particle, MR19 nodes-geometry/shader/texture/nodetree/object-api, MR12 wm/workspace/world/xr/cleaner, MR17 path/pointcloud/pose/render/rigidbody/rna/scene-api, MR20 modifier/movieclip/nla/node-socket/interface/compositor/function |
 
-| source/blender/nodes (Wave 10) | 53 | 65 | 620 | 18,384 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent |
+| source/blender/nodes (Wave 10) | 75 | 81 | 582 | 26,690 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent, NOD3 intern/shader-materialx/bsdf |
 
 | source/blender/modifiers (Wave 8) | 2 | 5 | 102 | 5,306 | MOD1 wireframe + lineart |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1447 written + 1801 written-partial + 8534 stub = 11,782.
+Cumulative: 1481 written + 1831 written-partial + 8470 stub = 11,782.

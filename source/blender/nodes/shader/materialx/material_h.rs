@@ -1,26 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/shader/materialx/material.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `source/blender/nodes/shader/materialx/material.h`: MaterialX export parameters and entry point declaration.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/material.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 35;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Parameters for exporting a material to MaterialX.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ExportParams {
+    pub output_node_name: String,
+    /// Image export callback (stand-in name; upstream passes a function that
+    /// maps an image to an exported file path).
+    pub image_fn_name: Option<String>,
+    pub new_active_uvmap_name: String,
+    pub original_active_uvmap_name: String,
+}
+/// Declaration record for the export entry point.
+pub struct ExportDecl {
+    pub function_name: &'static str,
+    pub returns_document: bool,
+}
+pub const EXPORT_DECLARATION: ExportDecl = ExportDecl {
+    function_name: "export_to_materialx", returns_document: true,
+};
+pub type ExportFn<D> = fn(depsgraph_id: u64, material_id: u64, params: &ExportParams) -> D;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Depsgraph
-// - [ ] Image
-// - [ ] ImageUser
-// - [ ] Main
-// - [ ] Material
-// - [ ] Scene
-// - [ ] nodes
-// - [ ] ExportParams
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn params() {
+        let p = ExportParams { output_node_name: "Material".into(), ..ExportParams::default() };
+        assert_eq!(p.output_node_name, "Material");
+        assert!(EXPORT_DECLARATION.returns_document);
+    }
+}
