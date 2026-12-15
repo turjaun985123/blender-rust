@@ -566,7 +566,7 @@ impl From<i8> for eSpaceOutliner_StateFilter {
     fn from(bits: i8) -> Self { Self(bits) }
 }
 
-pub const SO_FILTER_OB_TYPE: eSpaceOutliner_Filter = (eSpaceOutliner_Filter::SO_FILTER_NO_OB_MESH | eSpaceOutliner_Filter::SO_FILTER_NO_OB_ARMATURE | eSpaceOutliner_Filter::SO_FILTER_NO_OB_EMPTY | eSpaceOutliner_Filter::SO_FILTER_NO_OB_LAMP | eSpaceOutliner_Filter::SO_FILTER_NO_OB_CAMERA | eSpaceOutliner_Filter::SO_FILTER_NO_OB_GREASE_PENCIL | eSpaceOutliner_Filter::SO_FILTER_NO_OB_OTHERS);
+pub const SO_FILTER_OB_TYPE: eSpaceOutliner_Filter = eSpaceOutliner_Filter(eSpaceOutliner_Filter::SO_FILTER_NO_OB_MESH.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_ARMATURE.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_EMPTY.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_LAMP.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_CAMERA.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_GREASE_PENCIL.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_OTHERS.0);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]
@@ -615,9 +615,9 @@ impl From<i8> for eSpaceOutliner_ShowRestrictFlag {
     fn from(bits: i8) -> Self { Self(bits) }
 }
 
-pub const SO_FILTER_OB_STATE: eSpaceOutliner_Filter = (eSpaceOutliner_Filter::SO_FILTER_OB_STATE_VISIBLE | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_SELECTED | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_ACTIVE | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_SELECTABLE);
+pub const SO_FILTER_OB_STATE: eSpaceOutliner_Filter = eSpaceOutliner_Filter(eSpaceOutliner_Filter::SO_FILTER_OB_STATE_VISIBLE.0 | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_SELECTED.0 | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_ACTIVE.0 | eSpaceOutliner_Filter::SO_FILTER_OB_STATE_SELECTABLE.0);
 
-pub const SO_FILTER_OB_CONTENT_TYPE: eSpaceOutliner_Filter = (eSpaceOutliner_Filter::SO_FILTER_NO_OB_DATA | eSpaceOutliner_Filter::SO_FILTER_NO_OB_ANIMATION | eSpaceOutliner_Filter::SO_FILTER_NO_OB_CONSTRAINTS | eSpaceOutliner_Filter::SO_FILTER_NO_OB_SHAPE_KEYS | eSpaceOutliner_Filter::SO_FILTER_NO_OB_MATERIAL | eSpaceOutliner_Filter::SO_FILTER_NO_OB_DEFGROUP | eSpaceOutliner_Filter::SO_FILTER_NO_OB_MODIFIERS | eSpaceOutliner_Filter::SO_FILTER_NO_ARMATURE_BONE_COLLECTION | eSpaceOutliner_Filter::SO_FILTER_NO_GREASE_PENCIL_EFFECTS | eSpaceOutliner_Filter::SO_FILTER_NO_POSE_BONES);
+pub const SO_FILTER_OB_CONTENT_TYPE: eSpaceOutliner_Filter = eSpaceOutliner_Filter(eSpaceOutliner_Filter::SO_FILTER_NO_OB_DATA.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_ANIMATION.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_CONSTRAINTS.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_SHAPE_KEYS.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_MATERIAL.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_DEFGROUP.0 | eSpaceOutliner_Filter::SO_FILTER_NO_OB_MODIFIERS.0 | eSpaceOutliner_Filter::SO_FILTER_NO_ARMATURE_BONE_COLLECTION.0 | eSpaceOutliner_Filter::SO_FILTER_NO_GREASE_PENCIL_EFFECTS.0 | eSpaceOutliner_Filter::SO_FILTER_NO_POSE_BONES.0);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]
@@ -666,7 +666,7 @@ impl From<i16> for eSpaceOutliner_Mode {
     fn from(bits: i16) -> Self { Self(bits) }
 }
 
-pub const SO_FILTER_ANY: eSpaceOutliner_Filter = (eSpaceOutliner_Filter::SO_FILTER_NO_OB_CONTENT | eSpaceOutliner_Filter::SO_FILTER_NO_CHILDREN | SO_FILTER_OB_TYPE | SO_FILTER_OB_STATE | eSpaceOutliner_Filter::SO_FILTER_NO_COLLECTION | eSpaceOutliner_Filter::SO_FILTER_NO_VIEW_LAYERS | SO_FILTER_OB_CONTENT_TYPE);
+pub const SO_FILTER_ANY: eSpaceOutliner_Filter = eSpaceOutliner_Filter(eSpaceOutliner_Filter::SO_FILTER_NO_OB_CONTENT.0 | eSpaceOutliner_Filter::SO_FILTER_NO_CHILDREN.0 | SO_FILTER_OB_TYPE.0 | SO_FILTER_OB_STATE.0 | eSpaceOutliner_Filter::SO_FILTER_NO_COLLECTION.0 | eSpaceOutliner_Filter::SO_FILTER_NO_VIEW_LAYERS.0 | SO_FILTER_OB_CONTENT_TYPE.0);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]

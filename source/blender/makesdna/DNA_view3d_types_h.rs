@@ -597,7 +597,7 @@ impl View3DShading {
     pub const DEFAULT_CONST: Self = Self {
         type_: OB_SOLID,
         prev_type: OB_SOLID,
-        prev_type_wire: eDrawType{},
+        prev_type_wire: 0,
         color_type: V3D_SHADING_MATERIAL_COLOR,
         flag: V3D_SHADING_SPECULAR_HIGHLIGHT | V3D_SHADING_XRAY_WIREFRAME |
                              V3D_SHADING_SCENE_LIGHTS_RENDER | V3D_SHADING_SCENE_WORLD_RENDER,
@@ -611,7 +611,7 @@ impl View3DShading {
         lookdev_light: dna_str(""),
         matcap: dna_str(""),
         shadow_intensity: 0.5,
-        single_color: [0.8f, 0.8f, 0.8f],
+        single_color: [0.8, 0.8, 0.8],
         studiolight_rot_z: 0.0,
         studiolight_background: 0.0,
         studiolight_intensity: 1.0,
@@ -621,10 +621,10 @@ impl View3DShading {
         xray_alpha_wire: 0.5,
         cavity_valley_factor: 1.0,
         cavity_ridge_factor: 1.0,
-        background_color: [0.05f, 0.05f, 0.05f],
+        background_color: [0.05, 0.05, 0.05],
         curvature_ridge_factor: 1.0,
         curvature_valley_factor: 1.0,
-        render_pass: SCE_PASS_COMBINED,
+        render_pass: SCE_PASS_COMBINED as i32,
         aov_name: dna_str(""),
         prop: core::ptr::null_mut(),
         _pad2: core::ptr::null_mut(),
@@ -694,9 +694,9 @@ impl View3DOverlay {
         gpencil_paper_opacity: 0.5,
         gpencil_grid_opacity: 0.9,
         gpencil_fade_layer: 0.0,
-        gpencil_grid_color: [0.5f, 0.5f, 0.5f],
-        gpencil_grid_scale: [1.0f, 1.0f],
-        gpencil_grid_offset: [0.0f, 0.0f],
+        gpencil_grid_color: [0.5, 0.5, 0.5],
+        gpencil_grid_scale: [1.0, 1.0],
+        gpencil_grid_offset: [0.0, 0.0],
         gpencil_grid_subdivisions: 4,
         gpencil_vertex_paint_opacity: 1.0,
         handle_display: CURVE_HANDLE_SELECTED,
@@ -818,8 +818,8 @@ impl View3D {
         multiview_eye: 0,
         object_type_exclude_viewport: 0,
         object_type_exclude_select: 0,
-        persp: eRegionView3D_Persp{},
-        view: eRegionView3D_View{},
+        persp: 0,
+        view: 0,
         _pad8: [0; 2],
         camera: core::ptr::null_mut(),
         ob_center: core::ptr::null_mut(),
@@ -833,7 +833,7 @@ impl View3D {
         _pad7: [0; 2],
         debug_flag: 0,
         ob_center_cursor: 0,
-        scenelock: true,
+        scenelock: 1,
         gp_flag: V3D_GP_SHOW_EDIT_LINES,
         flag: V3D_SELECT_OUTLINE,
         flag2: V3D_SHOW_RECONSTRUCTION | V3D_SHOW_ANNOTATION | V3D_SHOW_VIEWER |
@@ -1132,12 +1132,12 @@ mod tests {
 // manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
 impl Clone for ListBase {
     fn clone(&self) -> Self {
-        Self { first_: self.first_ }
+        Self { first_: self.first_, last_: self.last_ }
     }
 }
 impl PartialEq for ListBase {
     fn eq(&self, other: &Self) -> bool {
-        self.first_ == other.first_
+        self.first_ == other.first_ && self.last_ == other.last_
     }
 }
 impl Clone for View3DShading {

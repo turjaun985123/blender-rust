@@ -315,7 +315,7 @@ impl Default for DynamicOverrideRuleTargetFilter {
         Self {
             r#type: Default::default(),
             _pad: [0; 5],
-            id_type: ID_OB.0,
+            id_type: ID_OB.0 as i16,
             target_id: core::ptr::null_mut(),
         }
     }

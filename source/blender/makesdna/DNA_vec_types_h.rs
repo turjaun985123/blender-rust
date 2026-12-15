@@ -154,7 +154,6 @@ pub struct rcti {
     pub xmax: i32,
     pub ymin: i32,
     pub ymax: i32,
-    pub operator: bool,
 }
 impl rcti {
     /// Compile-time default mirroring the C++ member initializers.
@@ -163,14 +162,6 @@ impl rcti {
         xmax: 0,
         ymin: 0,
         ymax: 0,
-        operator: =(const rcti &other) const
-  {
-    return xmin == other.xmin && xmax == other.xmax && ymin == other.ymin && ymax == other.ymax;
-  }
-  bool operator!=(const rcti &other) const
-  {
-    return !(*this == other);
-  },
     };
 }
 impl Default for rcti {

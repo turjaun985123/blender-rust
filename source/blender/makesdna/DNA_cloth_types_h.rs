@@ -213,7 +213,7 @@ impl Default for ClothSimSettings {
             compression_damp: 5.0,
             shear_damp: 5.0,
             internal_spring_max_length: 0.0,
-            internal_spring_max_diversion: core::f64::consts::PI_4,
+            internal_spring_max_diversion: core::f32::consts::FRAC_PI_4,
             vgroup_intern: 0,
             _pad1: core::array::from_fn(|_| 0),
             internal_tension: 15.0,

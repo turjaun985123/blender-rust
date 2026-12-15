@@ -321,15 +321,18 @@ impl Default for ePchan_BBoneFlag { fn default() -> Self { Self::PCHAN_BBONE_CUS
 pub enum eRotationModes {
     ROT_MODE_QUAT = 0,
     ROT_MODE_EUL = 1,
-    ROT_MODE_XYZ = 1,
     ROT_MODE_XZY = 2,
     ROT_MODE_YXZ = 3,
     ROT_MODE_YZX = 4,
     ROT_MODE_ZXY = 5,
     ROT_MODE_ZYX = 6,
     ROT_MODE_AXISANGLE = -1,
-    ROT_MODE_MIN = -1,
-    ROT_MODE_MAX = 6,
+}
+impl eRotationModes {
+    // C++ enum aliases (duplicate discriminants are not Rust variants).
+    pub const ROT_MODE_XYZ: Self = Self::ROT_MODE_EUL;
+    pub const ROT_MODE_MIN: Self = Self::ROT_MODE_AXISANGLE;
+    pub const ROT_MODE_MAX: Self = Self::ROT_MODE_ZYX;
 }
 impl Default for eRotationModes { fn default() -> Self { Self::ROT_MODE_QUAT } }
 
@@ -869,7 +872,7 @@ impl Default for bPoseChannel {
             prop: None,
             system_properties: None,
             constraints: ListBaseT::default(),
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             flag: ePchan_Flag(0),
             ikflag: ePchan_IkFlag(0),
             protectflag: 0,
@@ -894,7 +897,7 @@ impl Default for bPoseChannel {
             loc: core::array::from_fn(|_| 0.0),
             scale: [1.0, 1.0, 1.0],
             eul: core::array::from_fn(|_| 0.0),
-            quat: [1.0, 0.0, 0.0],
+            quat: [1.0, 0.0, 0.0, 0.0],
             rotAxis: core::array::from_fn(|_| 0.0),
             rotAngle: 0.0,
             rotmode: eRotationModes::ROT_MODE_QUAT,
@@ -1053,7 +1056,7 @@ impl Default for bActionGroup {
             channelbag: None,
             flag: eActionGroup_Flag(0),
             customCol: 0,
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             cs: Default::default(),
         }
     }
@@ -1220,8 +1223,8 @@ impl Default for SpaceChannelDNAState {
         Self {
             next: None,
             prev: None,
-            identifier: core::array::from_fn(|_| Default::default()),
-            is_collapsed: false,
+            identifier: Default::default(),
+            is_collapsed: 0,
             _pad0: core::array::from_fn(|_| 0),
             last_used: 0,
         }
@@ -1296,7 +1299,7 @@ pub struct ActionLayer {
 impl Default for ActionLayer {
     fn default() -> Self {
         Self {
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             influence: 1.0,
             layer_flags: 0,
             layer_mix_mode: 0,
@@ -1538,7 +1541,7 @@ impl Default for ID {
             newid: None,
             lib: None,
             asset_data: None,
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             flag: 0,
             tag: 0,
             us: 0,

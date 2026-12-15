@@ -41,11 +41,20 @@ impl Default for ListBase {
 }
 
 /// Typed list head; layout-identical to `ListBase` (two pointers).
-#[derive(Debug, PartialEq, Eq, Hash)]
+#[derive(Debug)]
 #[repr(C)]
 pub struct ListBaseT<T> {
     pub first_: *mut T,
     pub last_: *mut T,
+}
+// Manual impls: both fields are raw pointers, so equality/hash do not
+// depend on `T` (a derive would add spurious `T: PartialEq/Eq/Hash` bounds).
+impl<T> PartialEq for ListBaseT<T> {
+    fn eq(&self, other: &Self) -> bool { self.first_ == other.first_ && self.last_ == other.last_ }
+}
+impl<T> Eq for ListBaseT<T> {}
+impl<T> core::hash::Hash for ListBaseT<T> {
+    fn hash<H: core::hash::Hasher>(&self, state: &mut H) { core::hash::Hash::hash(&self.first_, state); core::hash::Hash::hash(&self.last_, state); }
 }
 
 impl<T> ListBaseT<T> {

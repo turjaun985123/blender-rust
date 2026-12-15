@@ -429,7 +429,7 @@ impl Default for Brush {
             normal_weight: 0.0,
             rake_factor: 0.0,
             blend: 0,
-            ob_mode: OB_MODE_ALL_PAINT_MESH,
+            ob_mode: OB_MODE_ALL_PAINT_MESH as i16,
             weight: 1.0,
             size: 70,
             flag: eBrushFlags::BRUSH_ALPHA_PRESSURE | eBrushFlags::BRUSH_SPACE_ATTEN,

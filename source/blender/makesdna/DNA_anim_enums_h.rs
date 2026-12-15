@@ -195,8 +195,11 @@ pub enum eDriverTarget_RotationMode {
     DTAR_ROTMODE_SWING_TWIST_X = 8,
     DTAR_ROTMODE_SWING_TWIST_Y = 9,
     DTAR_ROTMODE_SWING_TWIST_Z = 10,
-    DTAR_ROTMODE_EULER_MIN = 1,
-    DTAR_ROTMODE_EULER_MAX = 6,
+}
+impl eDriverTarget_RotationMode {
+    // Upstream alias enumerators: EULER_MIN = EULER_XYZ, EULER_MAX = EULER_ZYX.
+    pub const DTAR_ROTMODE_EULER_MIN: Self = Self::DTAR_ROTMODE_EULER_XYZ;
+    pub const DTAR_ROTMODE_EULER_MAX: Self = Self::DTAR_ROTMODE_EULER_ZYX;
 }
 impl Default for eDriverTarget_RotationMode { fn default() -> Self { Self::DTAR_ROTMODE_AUTO } }
 

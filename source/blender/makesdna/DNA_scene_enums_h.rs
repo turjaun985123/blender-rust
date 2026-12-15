@@ -216,7 +216,7 @@ impl From<i32> for eUnifiedPaintSettingsFlags {
     fn from(bits: i32) -> Self { Self(bits) }
 }
 
-pub const PAINT_SYMM_AXIS_ALL: ePaintSymmetryFlags = (ePaintSymmetryFlags::PAINT_SYMM_X | ePaintSymmetryFlags::PAINT_SYMM_Y | ePaintSymmetryFlags::PAINT_SYMM_Z);
+pub const PAINT_SYMM_AXIS_ALL: ePaintSymmetryFlags = ePaintSymmetryFlags::from_bits(ePaintSymmetryFlags::PAINT_SYMM_X.bits() | ePaintSymmetryFlags::PAINT_SYMM_Y.bits() | ePaintSymmetryFlags::PAINT_SYMM_Z.bits());
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]

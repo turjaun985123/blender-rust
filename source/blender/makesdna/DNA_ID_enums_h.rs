@@ -18,7 +18,10 @@ pub const STATUS: &str = "written";
 pub const IDP_STRUCT_BASE: i32 = 64;
 pub const IDP_NUM_BASIC_TYPES: i32 = 11;
 pub const IDP_NUM_STRUCT_TYPES: i32 = 3;
-pub const IDP_ANY_STRUCT_TYPE_CASE: i32 = case eIDPropertyType::IDP_CURVE_MAPPING:    case eIDPropertyType::IDP_COLOR_BAND:    case eIDPropertyType::IDP_CURVE_PROFILE;
+/// Upstream `IDP_ANY_STRUCT_TYPE_CASE` is a switch-case-label macro
+/// (`case IDP_CURVE_MAPPING: case IDP_COLOR_BAND: case IDP_CURVE_PROFILE`);
+/// represented here as the set of case values it expands to.
+pub const IDP_ANY_STRUCT_TYPE_CASE: [eIDPropertyType; 3] = [eIDPropertyType::IDP_CURVE_MAPPING, eIDPropertyType::IDP_COLOR_BAND, eIDPropertyType::IDP_CURVE_PROFILE];
 /// Packs a two-character ID code the way the original macro does.
 pub const fn make_id2(c: u8, d: u8) -> i32 { ((d as i32) << 8) | c as i32 }
 pub const ID_LINK_PLACEHOLDER: i32 = 17481;

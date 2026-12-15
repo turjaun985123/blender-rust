@@ -927,8 +927,8 @@ impl bUserAssetLibrary {
         uuid: bUUID::DEFAULT_CONST,
         invalid_uuid: core::ptr::null_mut(),
         extension_id: dna_str(""),
-        import_method: ASSET_IMPORT_PACK,
-        flag: ASSET_LIBRARY_RELATIVE_PATH,
+        import_method: ASSET_IMPORT_PACK as i16,
+        flag: ASSET_LIBRARY_RELATIVE_PATH as i16,
         _pad0: [0; 4],
     };
 }
@@ -999,9 +999,9 @@ impl SolidLight {
     pub const DEFAULT_CONST: Self = Self {
         flag: 0,
         smooth: 0.0,
-        col: [0.8f, 0.8f, 0.8f],
-        spec: [0.8f, 0.8f, 0.8f],
-        vec: [0.0f, 0.0f, 1.0f],
+        col: [0.8f32, 0.8f32, 0.8f32],
+        spec: [0.8f32, 0.8f32, 0.8f32],
+        vec: [0.0f32, 0.0f32, 1.0f32],
     };
 }
 impl Default for SolidLight {
@@ -1480,10 +1480,10 @@ impl UserDef {
         flag: USER_AUTOSAVE | USER_TOOLTIPS | USER_RELPATHS | USER_RELEASECONFIRM |
                         USER_SCRIPT_AUTOEXEC_DISABLE | USER_NONEGFRAMES | USER_FILECOMPRESS |
                         USER_HIDE_DOT_DATABLOCK,
-        dupflag: USER_DUP_MESH | USER_DUP_CURVE | USER_DUP_SURF | USER_DUP_LATTICE |
+        dupflag: (USER_DUP_MESH | USER_DUP_CURVE | USER_DUP_SURF | USER_DUP_LATTICE |
                          USER_DUP_FONT | USER_DUP_MBALL | USER_DUP_LAMP | USER_DUP_ARM |
                          USER_DUP_CAMERA | USER_DUP_SPEAKER | USER_DUP_ACT | USER_DUP_LIGHTPROBE |
-                         USER_DUP_GPENCIL | USER_DUP_CURVES | USER_DUP_POINTCLOUD,
+                         USER_DUP_GPENCIL | USER_DUP_CURVES | USER_DUP_POINTCLOUD) as u32,
         pref_flag: USER_PREF_FLAG_SAVE | USER_PREF_FLAG_PROJECT_SAVE,
         savetime: 2,
         mouse_emulate_3_button_modifier: 0,
@@ -1626,7 +1626,7 @@ impl UserDef {
         ndof_navigation_mode: 0,
         _pad17: [0; 3],
         glalphaclip: 0.004,
-        autokey_mode: eAutokey_Mode(AUTOKEY_MODE_NORMAL & ~AUTOKEY_ON),
+        autokey_mode: AUTOKEY_MODE_NORMAL & !AUTOKEY_ON,
         keying_flag: KEYING_FLAG_XYZ2RGB | AUTOKEY_FLAG_INSERTNEEDED |
                              AUTOKEY_FLAG_INSERTAVAILABLE,
         key_insert_channels: USER_ANIM_KEY_CHANNEL_LOCATION |
@@ -1670,8 +1670,7 @@ impl UserDef {
         text_flag: 0,
         save_modified_images: USER_SAVE_MODIFIED_IMAGES_ASK,
         file_preview_type: USER_FILE_PREVIEW_AUTO,
-        statusbar_flag: eUserpref_StatusBar_Flag(
-      STATUSBAR_SHOW_VERSION | STATUSBAR_SHOW_EXTENSIONS_UPDATES),
+        statusbar_flag: STATUSBAR_SHOW_VERSION | STATUSBAR_SHOW_EXTENSIONS_UPDATES,
         walk_navigation: WalkNavigation::DEFAULT_CONST,
         xr_navigation: XrNavigation::DEFAULT_CONST,
         space_data: UserDef_SpaceData::DEFAULT_CONST,
@@ -2132,11 +2131,11 @@ mod tests {
 // manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
 impl Clone for ListBase {
     fn clone(&self) -> Self {
-        Self { first_: self.first_ }
+        Self { first_: self.first_, last_: self.last_ }
     }
 }
 impl PartialEq for ListBase {
     fn eq(&self, other: &Self) -> bool {
-        self.first_ == other.first_
+        self.first_ == other.first_ && self.last_ == other.last_
     }
 }

@@ -101,7 +101,7 @@ impl View3DShading {
     pub const DEFAULT_CONST: Self = Self {
         type_: OB_SOLID,
         prev_type: OB_SOLID,
-        prev_type_wire: eDrawType{},
+        prev_type_wire: 0,
         color_type: V3D_SHADING_MATERIAL_COLOR,
         flag: V3D_SHADING_SPECULAR_HIGHLIGHT | V3D_SHADING_XRAY_WIREFRAME |
                              V3D_SHADING_SCENE_LIGHTS_RENDER | V3D_SHADING_SCENE_WORLD_RENDER,
@@ -115,7 +115,7 @@ impl View3DShading {
         lookdev_light: dna_str(""),
         matcap: dna_str(""),
         shadow_intensity: 0.5,
-        single_color: [0.8f, 0.8f, 0.8f],
+        single_color: [0.8f32, 0.8f32, 0.8f32],
         studiolight_rot_z: 0.0,
         studiolight_background: 0.0,
         studiolight_intensity: 1.0,
@@ -125,10 +125,10 @@ impl View3DShading {
         xray_alpha_wire: 0.5,
         cavity_valley_factor: 1.0,
         cavity_ridge_factor: 1.0,
-        background_color: [0.05f, 0.05f, 0.05f],
+        background_color: [0.05f32, 0.05f32, 0.05f32],
         curvature_ridge_factor: 1.0,
         curvature_valley_factor: 1.0,
-        render_pass: SCE_PASS_COMBINED,
+        render_pass: SCE_PASS_COMBINED as i32,
         aov_name: dna_str(""),
         prop: core::ptr::null_mut(),
         _pad2: core::ptr::null_mut(),
@@ -615,12 +615,12 @@ mod tests {
 // manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
 impl Clone for ListBase {
     fn clone(&self) -> Self {
-        Self { first_: self.first_ }
+        Self { first_: self.first_, last_: self.last_ }
     }
 }
 impl PartialEq for ListBase {
     fn eq(&self, other: &Self) -> bool {
-        self.first_ == other.first_
+        self.first_ == other.first_ && self.last_ == other.last_
     }
 }
 impl Clone for View3DShading {

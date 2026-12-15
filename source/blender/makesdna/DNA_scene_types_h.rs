@@ -2280,9 +2280,9 @@ impl Default for View3DCursor {
     fn default() -> Self {
         Self {
             location: Default::default(),
-            rotation_quaternion: [1, 0, 0, 0],
+            rotation_quaternion: [1.0, 0.0, 0.0, 0.0],
             rotation_euler: Default::default(),
-            rotation_axis: [0, 1, 0],
+            rotation_axis: [0.0, 1.0, 0.0],
             rotation_angle: 0.0,
             rotation_mode: 1,
             _pad: Default::default(),
@@ -3302,7 +3302,7 @@ impl Default for SceneRenderLayer {
         Self {
             next: core::ptr::null_mut(),
             prev: core::ptr::null_mut(),
-            name: Default::default(),
+            name: [0; 64],
             mat_override: core::ptr::null_mut(),
             world_override: core::ptr::null_mut(),
             lay: 0,
@@ -5358,6 +5358,11 @@ impl RenderData {
         unsafe { core::ptr::read(self) }
     }
 }
+impl Clone for RenderData {
+    /// DNA shallow copy (see `shallow_copy`): raw-pointer fields are
+    /// duplicated by value, exactly as in the C++ DNA copy.
+    fn clone(&self) -> Self { self.shallow_copy() }
+}
 impl Default for RenderData {
     fn default() -> Self {
         Self {
@@ -5392,7 +5397,7 @@ impl Default for RenderData {
             frs_sec: 24,
             alphamode: 0,
             _pad0: Default::default(),
-            border: [0.0, 1.0, 0.0, 1.0],
+            border: rctf { xmin: 0.0, xmax: 1.0, ymin: 0.0, ymax: 1.0 },
             layers: ListBaseT::EMPTY,
             actlay: 0,
             _pad1: Default::default(),
@@ -5457,7 +5462,7 @@ impl Default for RenderData {
     }
 }
 
-pub const R_STAMP_ALL: eRender_Stamp = (eRender_Stamp::R_STAMP_TIME | eRender_Stamp::R_STAMP_FRAME | eRender_Stamp::R_STAMP_DATE | eRender_Stamp::R_STAMP_CAMERA | eRender_Stamp::R_STAMP_SCENE | eRender_Stamp::R_STAMP_NOTE | eRender_Stamp::R_STAMP_MARKER | eRender_Stamp::R_STAMP_FILENAME | eRender_Stamp::R_STAMP_SEQSTRIP | eRender_Stamp::R_STAMP_RENDERTIME | eRender_Stamp::R_STAMP_CAMERALENS | eRender_Stamp::R_STAMP_MEMORY | eRender_Stamp::R_STAMP_HIDE_LABELS | eRender_Stamp::R_STAMP_FRAME_RANGE | eRender_Stamp::R_STAMP_HOSTNAME);
+pub const R_STAMP_ALL: eRender_Stamp = eRender_Stamp::from_bits(eRender_Stamp::R_STAMP_TIME.bits() | eRender_Stamp::R_STAMP_FRAME.bits() | eRender_Stamp::R_STAMP_DATE.bits() | eRender_Stamp::R_STAMP_CAMERA.bits() | eRender_Stamp::R_STAMP_SCENE.bits() | eRender_Stamp::R_STAMP_NOTE.bits() | eRender_Stamp::R_STAMP_MARKER.bits() | eRender_Stamp::R_STAMP_FILENAME.bits() | eRender_Stamp::R_STAMP_SEQSTRIP.bits() | eRender_Stamp::R_STAMP_RENDERTIME.bits() | eRender_Stamp::R_STAMP_CAMERALENS.bits() | eRender_Stamp::R_STAMP_MEMORY.bits() | eRender_Stamp::R_STAMP_HIDE_LABELS.bits() | eRender_Stamp::R_STAMP_FRAME_RANGE.bits() | eRender_Stamp::R_STAMP_HOSTNAME.bits());
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(C)]
@@ -8134,7 +8139,7 @@ impl From<i8> for eTool_ProportionalEdit {
     fn from(bits: i8) -> Self { Self(bits) }
 }
 
-pub const SCE_SNAP_TO_VERTEX: eSnapMode = (eSnapMode::SCE_SNAP_TO_POINT | eSnapMode::SCE_SNAP_TO_EDGE_ENDPOINT);
+pub const SCE_SNAP_TO_VERTEX: eSnapMode = eSnapMode::from_bits(eSnapMode::SCE_SNAP_TO_POINT.bits() | eSnapMode::SCE_SNAP_TO_EDGE_ENDPOINT.bits());
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]
@@ -8179,7 +8184,7 @@ impl From<i8> for eTool_WeightUser {
     fn from(bits: i8) -> Self { Self(bits) }
 }
 
-pub const SCE_SNAP_TO_GEOM: eSnapMode = (SCE_SNAP_TO_VERTEX | eSnapMode::SCE_SNAP_TO_EDGE | eSnapMode::SCE_SNAP_TO_FACE | eSnapMode::SCE_SNAP_TO_FACE_MIDPOINT | eSnapMode::SCE_SNAP_TO_EDGE_MIDPOINT | eSnapMode::SCE_SNAP_TO_EDGE_PERPENDICULAR);
+pub const SCE_SNAP_TO_GEOM: eSnapMode = eSnapMode::from_bits(SCE_SNAP_TO_VERTEX.bits() | eSnapMode::SCE_SNAP_TO_EDGE.bits() | eSnapMode::SCE_SNAP_TO_FACE.bits() | eSnapMode::SCE_SNAP_TO_FACE_MIDPOINT.bits() | eSnapMode::SCE_SNAP_TO_EDGE_MIDPOINT.bits() | eSnapMode::SCE_SNAP_TO_EDGE_PERPENDICULAR.bits());
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(transparent)]
@@ -9549,6 +9554,11 @@ impl SceneEEVEE {
         // a bitwise copy is exactly the documented C++ semantics.
         unsafe { core::ptr::read(self) }
     }
+}
+impl Clone for SceneEEVEE {
+    /// DNA shallow copy (see `shallow_copy`): raw-pointer fields are
+    /// duplicated by value, exactly as in the C++ DNA copy.
+    fn clone(&self) -> Self { self.shallow_copy() }
 }
 impl Default for SceneEEVEE {
     fn default() -> Self {

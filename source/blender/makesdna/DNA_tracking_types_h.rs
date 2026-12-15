@@ -274,7 +274,7 @@ pub struct MovieTrackingMarker {
 impl MovieTrackingMarker {
     /// Compile-time default mirroring the C++ member initializers.
     pub const DEFAULT_CONST: Self = Self {
-        pos: [0.0f, 0.0f],
+        pos: [0.0, 0.0],
         pattern_corners: [[0.0; 2]; 4],
         search_min: [0.0; 2],
         search_max: [0.0; 2],
@@ -850,12 +850,12 @@ mod tests {
 // manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
 impl Clone for ListBase {
     fn clone(&self) -> Self {
-        Self { first_: self.first_ }
+        Self { first_: self.first_, last_: self.last_ }
     }
 }
 impl PartialEq for ListBase {
     fn eq(&self, other: &Self) -> bool {
-        self.first_ == other.first_
+        self.first_ == other.first_ && self.last_ == other.last_
     }
 }
 impl Clone for MovieTrackingCamera {

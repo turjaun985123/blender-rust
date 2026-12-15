@@ -587,7 +587,7 @@ pub struct MaskParent {
 impl Default for MaskParent {
     fn default() -> Self {
         Self {
-            id_type: ID_MC.0,
+            id_type: ID_MC.0 as i32,
             r#type: MaskParentType::MASK_PARENT_POINT_TRACK,
             id: core::ptr::null_mut(),
             parent: [0; 64],
@@ -633,7 +633,7 @@ impl Default for MaskSplinePoint {
             _pad: [0; 4],
             tot_uw: 0,
             uw: core::ptr::null_mut(),
-            parent: core::array::from_fn(|_| Default::default()),
+            parent: MaskParent::default(),
         }
     }
 }
@@ -662,7 +662,7 @@ impl Default for MaskSpline {
             weight_interp: Default::default(),
             tot_point: 0,
             points: core::ptr::null_mut(),
-            parent: core::array::from_fn(|_| Default::default()),
+            parent: MaskParent::default(),
             runtime: core::ptr::null_mut(),
         }
     }

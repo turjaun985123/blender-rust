@@ -65,6 +65,46 @@ pub struct bActionGroup { pub _opaque: [u8; 0] }
 pub enum Item { Member(Member), LookupIndex(LookupIndex), LookupKey(LookupKey) }
 pub type ParsedRNAPathRef<'a> = &'a [Item];
 
+/// `bke::FCurveRuntimeFlag` (`BKE_fcurve.hh`), flag set stored as `i8`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[repr(transparent)]
+pub struct FCurveRuntimeFlag(pub i8);
+impl FCurveRuntimeFlag {
+    pub const SKIP: Self = Self(1 << 0);
+    pub const fn bits(self) -> i8 { self.0 }
+    pub const fn contains(self, other: Self) -> bool { self.0 & other.0 == other.0 }
+}
+impl core::ops::BitOr for FCurveRuntimeFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
+impl core::ops::BitAnd for FCurveRuntimeFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
+impl core::ops::BitXor for FCurveRuntimeFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
+impl core::ops::BitOrAssign for FCurveRuntimeFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for FCurveRuntimeFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::Not for FCurveRuntimeFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
+
+/// `bke::FCurveRuntime` (`BKE_fcurve.hh`); only forward-declared in
+/// `DNA_anim_types.h` and referenced through a pointer, so it is not
+/// part of the DNA layout. `parsed_rna_path` is upstream
+/// `std::optional<ParsedRNAPath<>>`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct FCurveRuntime {
+    pub curval: f32,
+    pub flag: FCurveRuntimeFlag,
+    pub parsed_rna_path: Option<Vec<Item>>,
+}
+
+/// `bke::NlaStripRuntime` (`BKE_sound_types.hh`); only forward-declared
+/// in `DNA_anim_types.h` and referenced through a pointer, so it is not
+/// part of the DNA layout. Upstream `speaker_handle` is an
+/// `AUD_SequenceEntry` (`std::shared_ptr<void>`); ownership lives in
+/// the sound code, so a raw pointer stands in for it here.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct NlaStripRuntime {
+    pub speaker_handle: *mut core::ffi::c_void,
+}
+impl Default for NlaStripRuntime {
+    fn default() -> Self { Self { speaker_handle: core::ptr::null_mut() } }
+}
+
 /// Data-block / DNA struct; field order and padding fields match the
 /// original so the in-memory layout stays .blend-compatible on 64-bit.
 #[derive(Debug)]
@@ -92,7 +132,7 @@ impl Default for FModifier {
             prev: None,
             curve: None,
             data: core::ptr::null_mut(),
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             r#type: eFModifier_Types::FMODIFIER_TYPE_NULL,
             flag: eFModifier_Flags(0),
             ui_expand_flag: 0,
@@ -367,7 +407,7 @@ impl Default for DriverVar {
         Self {
             next: None,
             prev: None,
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             targets: core::array::from_fn(|_| Default::default()),
             num_targets: 0,
             r#type: eDriverVar_Types::DVAR_TYPE_SINGLE_PROP,
@@ -526,7 +566,7 @@ impl Default for NlaStrip {
             _pad0: core::array::from_fn(|_| 0),
             fcurves: ListBaseT::default(),
             modifiers: ListBaseT::default(),
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             influence: 0.0,
             strip_time: 0.0,
             start: 0.0,
@@ -569,7 +609,7 @@ impl Default for NlaTrack {
             strips: ListBaseT::default(),
             flag: eNlaTrack_Flag(0),
             index: 0,
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
         }
     }
 }
@@ -634,7 +674,7 @@ impl Default for KeyingSet {
             prev: None,
             paths: ListBaseT::default(),
             idname: core::array::from_fn(|_| Default::default()),
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             description: core::array::from_fn(|_| Default::default()),
             typeinfo: core::array::from_fn(|_| Default::default()),
             active_path: 0,
@@ -918,8 +958,11 @@ pub enum eDriverTarget_RotationMode {
     DTAR_ROTMODE_SWING_TWIST_X = 8,
     DTAR_ROTMODE_SWING_TWIST_Y = 9,
     DTAR_ROTMODE_SWING_TWIST_Z = 10,
-    DTAR_ROTMODE_EULER_MIN = 1,
-    DTAR_ROTMODE_EULER_MAX = 6,
+}
+impl eDriverTarget_RotationMode {
+    // C++ enum aliases (duplicate discriminants are not Rust variants).
+    pub const DTAR_ROTMODE_EULER_MIN: Self = Self::DTAR_ROTMODE_EULER_XYZ;
+    pub const DTAR_ROTMODE_EULER_MAX: Self = Self::DTAR_ROTMODE_EULER_ZYX;
 }
 impl Default for eDriverTarget_RotationMode { fn default() -> Self { Self::DTAR_ROTMODE_AUTO } }
 
@@ -1323,7 +1366,7 @@ impl Default for ID {
             newid: None,
             lib: None,
             asset_data: None,
-            name: Default::default(),
+            name: core::array::from_fn(|_| 0),
             flag: 0,
             tag: 0,
             us: 0,

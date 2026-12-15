@@ -18,6 +18,10 @@ pub const STATUS: &str = "written";
 pub const DEFAULT_SENSOR_WIDTH: f32 = 36.0;
 pub const DEFAULT_SENSOR_HEIGHT: f32 = 24.0;
 
+/// `DEG2RADF` from `BLI_math_constants.hh`: `((_deg) * (float)(M_PI / 180.0))`.
+/// A `const fn` so the DNA default values below keep the upstream expression.
+pub const fn DEG2RADF(deg: f32) -> f32 { deg * ((core::f64::consts::PI / 180.0) as f32) }
+
 /// Doubly-linked list head (first/last), as stored in .blend files.
 #[derive(Debug, PartialEq)]
 #[repr(C)]
@@ -442,12 +446,12 @@ impl Default for Camera {
             sensor_fit: eCamera_SensorFit::CAMERA_SENSOR_FIT_AUTO,
             panorama_type: eCamera_PanoType::CAM_PANORAMA_FISHEYE_EQUISOLID,
             _pad2: core::array::from_fn(|_| 0),
-            fisheye_fov: core::f64::consts::PI,
+            fisheye_fov: core::f32::consts::PI,
             fisheye_lens: 10.5,
             latitude_min: -0.5 * core::f32::consts::PI,
             latitude_max: 0.5 * core::f32::consts::PI,
-            longitude_min: -core::f64::consts::PI,
-            longitude_max: core::f64::consts::PI,
+            longitude_min: -core::f32::consts::PI,
+            longitude_max: core::f32::consts::PI,
             fisheye_polynomial_k0: -1.1735143712967577e-05,
             fisheye_polynomial_k1: -0.019988736953434998,
             fisheye_polynomial_k2: -3.3525322965709175e-06,

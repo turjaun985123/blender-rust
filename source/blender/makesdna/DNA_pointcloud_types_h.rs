@@ -175,7 +175,7 @@ impl Default for IDHash {
 
 /// Neighbour type duplicated from `DNA_ID.h` for self-containment;
 /// the canonical definition lives in that file's Rust module.
-#[derive(Copy, Debug)]
+#[derive(Copy, Debug, PartialEq, Eq)]
 #[repr(C)]
 #[allow(non_camel_case_types, non_snake_case)]
 pub struct ID {

@@ -335,7 +335,7 @@ impl View3DShading {
     pub const DEFAULT_CONST: Self = Self {
         type_: OB_SOLID,
         prev_type: OB_SOLID,
-        prev_type_wire: eDrawType{},
+        prev_type_wire: 0,
         color_type: V3D_SHADING_MATERIAL_COLOR,
         flag: V3D_SHADING_SPECULAR_HIGHLIGHT | V3D_SHADING_XRAY_WIREFRAME |
                              V3D_SHADING_SCENE_LIGHTS_RENDER | V3D_SHADING_SCENE_WORLD_RENDER,
@@ -349,7 +349,7 @@ impl View3DShading {
         lookdev_light: dna_str(""),
         matcap: dna_str(""),
         shadow_intensity: 0.5,
-        single_color: [0.8f, 0.8f, 0.8f],
+        single_color: [0.8f32, 0.8f32, 0.8f32],
         studiolight_rot_z: 0.0,
         studiolight_background: 0.0,
         studiolight_intensity: 1.0,
@@ -359,10 +359,10 @@ impl View3DShading {
         xray_alpha_wire: 0.5,
         cavity_valley_factor: 1.0,
         cavity_ridge_factor: 1.0,
-        background_color: [0.05f, 0.05f, 0.05f],
+        background_color: [0.05f32, 0.05f32, 0.05f32],
         curvature_ridge_factor: 1.0,
         curvature_valley_factor: 1.0,
-        render_pass: SCE_PASS_COMBINED,
+        render_pass: SCE_PASS_COMBINED as i32,
         aov_name: dna_str(""),
         prop: core::ptr::null_mut(),
         _pad2: core::ptr::null_mut(),
@@ -1009,22 +1009,22 @@ mod tests {
 // manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
 impl Clone for ID {
     fn clone(&self) -> Self {
-        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone() }
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone(), runtime: self.runtime }
     }
 }
 impl PartialEq for ID {
     fn eq(&self, other: &Self) -> bool {
-        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference && self.runtime == other.runtime
     }
 }
 impl Clone for ListBase {
     fn clone(&self) -> Self {
-        Self { first_: self.first_ }
+        Self { first_: self.first_, last_: self.last_ }
     }
 }
 impl PartialEq for ListBase {
     fn eq(&self, other: &Self) -> bool {
-        self.first_ == other.first_
+        self.first_ == other.first_ && self.last_ == other.last_
     }
 }
 impl Clone for View3DShading {

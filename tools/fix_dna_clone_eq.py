@@ -30,7 +30,7 @@ STRUCT_RE = re.compile(
     r"pub struct (?P<name>\w+)(?P<gen><[^>]*>)?\s*\{(?P<body>[^}]*)\}",
     re.S,
 )
-FIELD_RE = re.compile(r"pub\s+(?P<name>r#\w+|\w+):\s*(?P<type>[^,]+),")
+FIELD_RE = re.compile(r"pub\s+(?P<name>r#\w+|\w+):\s*(?P<type>[^,]+?)(?:,|$)")
 
 
 def fields_of(body):

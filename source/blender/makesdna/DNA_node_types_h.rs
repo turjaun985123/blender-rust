@@ -3197,7 +3197,7 @@ impl Default for bNestedNodeRef {
         Self {
             id: (0) as i32,
             _pad: [0; 4],
-            path: core::array::from_fn(|_| Default::default()),
+            path: Default::default(),
         }
     }
 }

@@ -62,7 +62,7 @@ pub const FILTER_ID_GP: u64 = (1u64 << 40);
 pub const FILTER_ID_IP: u64 = (1u64 << 41);
 pub const FILTER_ID_OV: u64 = (1u64 << 42);
 pub const FILTER_ID_ALL: i64 = 8795019280383;
-pub const INDEX_ID_MAX: u64 = (INDEX_ID_None + 1);
+pub const INDEX_ID_MAX: u64 = (eID_Index::INDEX_ID_NULL as u64 + 1);
 
 /// Doubly-linked list head (first/last), as stored in .blend files.
 #[derive(Debug, PartialEq)]
@@ -317,7 +317,7 @@ impl Default for IDProperty {
             r#type: eIDPropertyType::IDP_STRING,
             subtype: 0,
             flag: eIDPropertyFlag(0),
-            name: Default::default(),
+            name: [0; 64],
             _pad0: core::array::from_fn(|_| 0),
             data: Default::default(),
             len: 0,
@@ -562,7 +562,7 @@ impl Default for ID {
             newid: None,
             lib: None,
             asset_data: None,
-            name: Default::default(),
+            name: [0; 258],
             flag: 0,
             tag: 0,
             us: 0,
@@ -751,46 +751,59 @@ impl core::ops::BitOrAssign for eID_Tag { fn bitor_assign(&mut self, rhs: Self) 
 impl core::ops::BitAndAssign for eID_Tag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
 impl core::ops::Not for eID_Tag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
-/// Enumeration stored as `i32` in the original layout.
+/// Flag set (originally an enum with bitwise operators); stored as `u32`
+/// (the `ID.recalc*` fields). Alias/aggregate enumerators upstream
+/// (`ID_RECALC_ANIMATION_NO_FLUSH = ID_RECALC_SYNC_TO_EVAL`,
+/// `ID_RECALC_GEOMETRY_ALL_MODES`, `ID_RECALC_ALL = 0xffffffff`,
+/// `ID_RECALC_PSYS_ALL`) are associated consts with the same values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[repr(i32)]
-pub enum IDRecalcFlag {
-    ID_RECALC_TRANSFORM = 1,
-    ID_RECALC_GEOMETRY = 2,
-    ID_RECALC_ANIMATION = 4,
-    ID_RECALC_PSYS_REDO = 8,
-    ID_RECALC_PSYS_RESET = 16,
-    ID_RECALC_PSYS_CHILD = 32,
-    ID_RECALC_PSYS_PHYS = 64,
-    ID_RECALC_SHADING = 128,
-    ID_RECALC_SELECT = 512,
-    ID_RECALC_BASE_FLAGS = 1024,
-    ID_RECALC_POINT_CACHE = 2048,
-    ID_RECALC_EDITORS = 4096,
-    ID_RECALC_SYNC_TO_EVAL = 8192,
-    ID_RECALC_SEQUENCER_STRIPS = 16384,
-    ID_RECALC_FRAME_CHANGE = 32768,
-    ID_RECALC_AUDIO_FPS = 65536,
-    ID_RECALC_AUDIO_VOLUME = 131072,
-    ID_RECALC_AUDIO_MUTE = 262144,
-    ID_RECALC_AUDIO_LISTENER = 524288,
-    ID_RECALC_AUDIO = 1048576,
-    ID_RECALC_PARAMETERS = 2097152,
-    ID_RECALC_SOURCE = 8388608,
-    ID_RECALC_TAG_FOR_UNDO = 16777216,
-    ID_RECALC_NTREE_OUTPUT = 33554432,
-    ID_RECALC_HIERARCHY = 67108864,
-    ID_RECALC_COMPOSITOR = 134217728,
-    ID_RECALC_DYNAMIC_OVERRIDE = 268435456,
-    ID_RECALC_PROVISION_29 = 536870912,
-    ID_RECALC_PROVISION_30 = 1073741824,
-    ID_RECALC_PROVISION_31 = 2147483648,
-    ID_RECALC_ANIMATION_NO_FLUSH = 8192,
-    ID_RECALC_GEOMETRY_ALL_MODES = 8194,
-    ID_RECALC_ALL = 8195,
-    ID_RECALC_PSYS_ALL = 120,
+#[repr(transparent)]
+pub struct IDRecalcFlag(pub u32);
+impl IDRecalcFlag {
+    pub const ID_RECALC_TRANSFORM: Self = Self(1);
+    pub const ID_RECALC_GEOMETRY: Self = Self(2);
+    pub const ID_RECALC_ANIMATION: Self = Self(4);
+    pub const ID_RECALC_PSYS_REDO: Self = Self(8);
+    pub const ID_RECALC_PSYS_RESET: Self = Self(16);
+    pub const ID_RECALC_PSYS_CHILD: Self = Self(32);
+    pub const ID_RECALC_PSYS_PHYS: Self = Self(64);
+    pub const ID_RECALC_SHADING: Self = Self(128);
+    pub const ID_RECALC_SELECT: Self = Self(512);
+    pub const ID_RECALC_BASE_FLAGS: Self = Self(1024);
+    pub const ID_RECALC_POINT_CACHE: Self = Self(2048);
+    pub const ID_RECALC_EDITORS: Self = Self(4096);
+    pub const ID_RECALC_SYNC_TO_EVAL: Self = Self(8192);
+    pub const ID_RECALC_SEQUENCER_STRIPS: Self = Self(16384);
+    pub const ID_RECALC_FRAME_CHANGE: Self = Self(32768);
+    pub const ID_RECALC_AUDIO_FPS: Self = Self(65536);
+    pub const ID_RECALC_AUDIO_VOLUME: Self = Self(131072);
+    pub const ID_RECALC_AUDIO_MUTE: Self = Self(262144);
+    pub const ID_RECALC_AUDIO_LISTENER: Self = Self(524288);
+    pub const ID_RECALC_AUDIO: Self = Self(1048576);
+    pub const ID_RECALC_PARAMETERS: Self = Self(2097152);
+    pub const ID_RECALC_SOURCE: Self = Self(8388608);
+    pub const ID_RECALC_TAG_FOR_UNDO: Self = Self(16777216);
+    pub const ID_RECALC_NTREE_OUTPUT: Self = Self(33554432);
+    pub const ID_RECALC_HIERARCHY: Self = Self(67108864);
+    pub const ID_RECALC_COMPOSITOR: Self = Self(134217728);
+    pub const ID_RECALC_DYNAMIC_OVERRIDE: Self = Self(268435456);
+    pub const ID_RECALC_PROVISION_29: Self = Self(536870912);
+    pub const ID_RECALC_PROVISION_30: Self = Self(1073741824);
+    pub const ID_RECALC_PROVISION_31: Self = Self(2147483648);
+    pub const ID_RECALC_ANIMATION_NO_FLUSH: Self = Self::ID_RECALC_SYNC_TO_EVAL;
+    pub const ID_RECALC_GEOMETRY_ALL_MODES: Self = Self(Self::ID_RECALC_GEOMETRY.0 | Self::ID_RECALC_SYNC_TO_EVAL.0);
+    pub const ID_RECALC_ALL: Self = Self(0xffffffff);
+    pub const ID_RECALC_PSYS_ALL: Self = Self(Self::ID_RECALC_PSYS_REDO.0 | Self::ID_RECALC_PSYS_RESET.0 | Self::ID_RECALC_PSYS_CHILD.0 | Self::ID_RECALC_PSYS_PHYS.0);
+    pub const fn bits(self) -> u32 { self.0 }
+    pub const fn contains(self, other: Self) -> bool { self.0 & other.0 == other.0 }
 }
 impl Default for IDRecalcFlag { fn default() -> Self { Self::ID_RECALC_TRANSFORM } }
+impl core::ops::BitOr for IDRecalcFlag { type Output = Self; fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) } }
+impl core::ops::BitAnd for IDRecalcFlag { type Output = Self; fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) } }
+impl core::ops::BitXor for IDRecalcFlag { type Output = Self; fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) } }
+impl core::ops::BitOrAssign for IDRecalcFlag { fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; } }
+impl core::ops::BitAndAssign for IDRecalcFlag { fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; } }
+impl core::ops::Not for IDRecalcFlag { type Output = Self; fn not(self) -> Self { Self(!self.0) } }
 
 /// Enumeration stored as `i32` in the original layout.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

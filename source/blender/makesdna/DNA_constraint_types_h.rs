@@ -15,7 +15,7 @@ pub const ORIGINAL_LINES: usize = 1204;
 pub const STATUS: &str = "written";
 
 
-pub const CON_SHRINKWRAP_PROJECT_CULL_MASK: u64 = (eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_FRONTFACE | eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_BACKFACE);
+pub const CON_SHRINKWRAP_PROJECT_CULL_MASK: u64 = (eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_FRONTFACE | eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_BACKFACE).0 as u64;
 
 /// Doubly-linked list head (first/last), as stored in .blend files.
 #[derive(Debug, PartialEq)]
@@ -913,7 +913,7 @@ impl Default for bConstraint {
             next: None,
             prev: None,
             data: core::ptr::null_mut(),
-            r#type: CONSTRAINT_TYPE_None,
+            r#type: eBConstraint_Types::CONSTRAINT_TYPE_NULL,
             flag: eBConstraint_Flags(0),
             ownspace: eBConstraint_SpaceTypes::CONSTRAINT_SPACE_WORLD,
             tarspace: eBConstraint_SpaceTypes::CONSTRAINT_SPACE_WORLD,
@@ -1446,7 +1446,7 @@ impl Default for bChildOfConstraint {
     fn default() -> Self {
         Self {
             tar: None,
-            flag: eChildOf_Flags(eChildOf_Flags::CHILDOF_ALL),
+            flag: eChildOf_Flags::CHILDOF_ALL,
             _pad: core::array::from_fn(|_| 0),
             invmat: core::array::from_fn(|_| core::array::from_fn(|_| 0.0)),
             subtarget: core::array::from_fn(|_| Default::default()),

@@ -525,7 +525,7 @@ impl eScenePassType {
     pub const SCE_PASS_SUBSURFACE_DIRECT: Self = Self(((1 << 28)) as u32);
     pub const SCE_PASS_SUBSURFACE_INDIRECT: Self = Self(((1 << 29)) as u32);
     pub const SCE_PASS_SUBSURFACE_COLOR: Self = Self(((1 << 30)) as u32);
-    pub const SCE_PASS_ROUGHNESS: Self = Self(((1u << 31u)) as u32);
+    pub const SCE_PASS_ROUGHNESS: Self = Self(1u32 << 31);
     pub const fn from_raw(raw: u32) -> Self { Self(raw) }
     pub const fn to_raw(self) -> u32 { self.0 }
     pub const fn contains(self, other: Self) -> bool { self.0 & other.0 == other.0 }
@@ -647,7 +647,7 @@ impl Default for ViewLayerEEVEE {
         Self {
             render_passes: Default::default(),
             ambient_occlusion_distance: 10.0f32,
-            denoising_pass_flags: EEVEE_DENOISING_PASS_USE_ALBEDO_ROUGHNESS_WEIGHTING.0,
+            denoising_pass_flags: EEVEE_DENOISING_PASS_USE_ALBEDO_ROUGHNESS_WEIGHTING.0 as i32,
             _pad: [0; 4],
         }
     }
@@ -754,7 +754,7 @@ impl Default for ViewLayer {
             layer_collections: Default::default(),
             active_collection: core::ptr::null_mut(),
             layflag: SCE_LAY_FLAG_DEFAULT.0,
-            passflag: SCE_PASS_COMBINED.0,
+            passflag: SCE_PASS_COMBINED.0 as i32,
             pass_alpha_threshold: 0.5f32,
             cryptomatte_flag: eViewLayerCryptomatteFlags::VIEW_LAYER_CRYPTOMATTE_ACCURATE,
             cryptomatte_levels: 6,
