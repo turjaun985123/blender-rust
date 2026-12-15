@@ -1,20 +1,24 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/usd/intern/usd_reader_utils.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_utils.hh` (USD io).
+//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_utils.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 23;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ID
-// - [ ] io
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum PropertyImportMode{None=0,User=1,All=2}
+#[derive(Clone,Debug,Default,PartialEq)] pub enum PropValue{#[default] None,Int(i32),Float(f32),Double(f64),Bool(bool),String(String),FloatArray(Vec<f32>),DoubleArray(Vec<f64>),IntArray(Vec<i32>)}
+#[derive(Clone,Debug,Default)] pub struct Id{pub name:String,pub props:Vec<(String,PropValue)>}
+#[derive(Clone,Debug,Default)] pub struct Attribute{pub name:String,pub type_name:String,pub custom:bool,pub value:PropValue}
+/// Declaration: copy a prim's custom/accessibility attributes onto an ID.
+pub fn set_id_props_from_prim(id:&mut Id,attrs:&[Attribute],mode:PropertyImportMode){
+ for a in attrs{
+  if !a.custom{continue;}
+  let parts:Vec<&str>=a.name.split(':').collect();
+  let is_user=parts.first()==Some(&"userProperties");
+  if parts.len()>2&&is_user&&parts[1]=="blender"{continue;}
+  if mode!=PropertyImportMode::All&&!is_user{continue;}
+  if mode==PropertyImportMode::None{continue;}
+  let name=if is_user{a.name["userProperties:".len()..].to_string()}else{a.name.clone()};
+  id.props.push((name,a.value.clone()));
+ }}
+#[cfg(test)] mod tests{use super::*;#[test] fn t(){let mut id=Id::default();set_id_props_from_prim(&mut id,&[Attribute{name:"userProperties:foo".into(),custom:true,value:PropValue::Int(3),..Default::default()}],PropertyImportMode::User);assert_eq!(id.props[0].0,"foo");}}
