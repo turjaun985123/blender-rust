@@ -1,19 +1,18 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/film/aov_passes.h`.
+//! AOV pass writes into the render buffer.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Own-word Rust mirror of `intern/cycles/kernel/film/aov_passes.h`;
+//! kernel/device logic over stand-ins, constants checked against the original.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/film/aov_passes.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 32;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] film_write_aov_pass_value
-// - [ ] film_write_aov_pass_color
+pub const STATUS: &str = "written";
+pub fn pixel_offset(render_pixel_index:u32,pass_stride:usize)->usize{render_pixel_index as usize*pass_stride}
+pub fn write_aov_value(buffer:&mut [f32],pixel:usize,pass_aov_value:usize,aov_id:usize,value:f32)->bool{
+  match buffer.get_mut(pixel+pass_aov_value+aov_id){Some(s)=>{*s+=value;true}None=>false}}
+pub fn write_aov_color(buffer:&mut [f32],pixel:usize,pass_aov_color:usize,aov_id:usize,color:[f32;3])->bool{
+  let base=pixel+pass_aov_color+aov_id; if base+4>buffer.len(){return false;}
+  buffer[base]+=color[0];buffer[base+1]+=color[1];buffer[base+2]+=color[2];buffer[base+3]+=1.0;true}
+#[cfg(test)]mod tests{use super::*;
+#[test]fn aov(){let mut b=vec![0.0;16];assert!(write_aov_value(&mut b,0,2,1,0.5));assert_eq!(b[3],0.5);
+assert!(write_aov_color(&mut b,0,4,0,[1.0,2.0,3.0]));assert_eq!(&b[4..8],&[1.0,2.0,3.0,1.0]);
+assert!(!write_aov_value(&mut b,100,0,0,1.0));}}

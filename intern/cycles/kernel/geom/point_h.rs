@@ -1,22 +1,33 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/geom/point.h`.
+//! Point-cloud attributes, position, radius and random value.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Own-word Rust mirror of `intern/cycles/kernel/geom/point.h`;
+//! kernel/device logic over stand-ins, constants checked against the original.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/geom/point.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 100;
+pub const STATUS: &str = "written";
+pub type V2=[f32;2]; pub type V3=[f32;3]; pub type V4=[f32;4];
+pub fn v3_add(a:V3,b:V3)->V3{[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+pub fn v3_sub(a:V3,b:V3)->V3{[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+pub fn v3_scale(a:V3,s:f32)->V3{[a[0]*s,a[1]*s,a[2]*s]}
+pub fn v3_dot(a:V3,b:V3)->f32{a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+pub fn v3_cross(a:V3,b:V3)->V3{[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+pub fn v3_len(a:V3)->f32{v3_dot(a,a).sqrt()}
+pub fn v3_norm(a:V3)->V3{let l=v3_len(a);if l>0.0{v3_scale(a,1.0/l)}else{[0.0;3]}}
+pub fn v3_lerp(a:V3,b:V3,t:f32)->V3{[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+pub fn clampf(x:f32,lo:f32,hi:f32)->f32{if x<lo{lo}else if x>hi{hi}else{x}}
+pub fn average3(a:V3)->f32{(a[0]+a[1]+a[2])/3.0}
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] point_attribute
-// - [ ] point_position
-// - [ ] point_radius
-// - [ ] point_random
-// - [ ] point_motion_center_location
+pub fn point_attribute(keys:&[f32],index:usize)->f32{keys.get(index).copied().unwrap_or(0.0)}
+pub fn point_attribute_v3(keys:&[V3],index:usize)->V3{keys.get(index).copied().unwrap_or([0.0;3])}
+pub fn point_position(points:&[V4],index:usize)->V3{
+  let p=points.get(index).copied().unwrap_or([0.0;4]);[p[0],p[1],p[2]]}
+pub fn point_radius(points:&[V4],index:usize)->f32{points.get(index).map(|p|p[3]).unwrap_or(0.0)}
+pub fn point_random(hash:u32)->f32{((hash>>8)&0xFFFFFF)as f32/16777216.0}
+pub fn motion_center_location(centers:&[V3])->V3{
+  if centers.is_empty(){return [0.0;3];}
+  let mut s=[0.0;3];for c in centers{s=v3_add(s,*c);}v3_scale(s,1.0/centers.len()as f32)}
+#[cfg(test)]mod tests{use super::*;
+#[test]fn pt(){let pts=[[1.0,2.0,3.0,0.5]];
+assert_eq!(point_position(&pts,0),[1.0,2.0,3.0]);assert_eq!(point_radius(&pts,0),0.5);
+assert_eq!(point_radius(&pts,9),0.0);assert!(point_random(0xFFFFFF)>=0.0);}}

@@ -1,18 +1,20 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/image.h`.
+//! Image-texture include shim: CPU fallback when not on GPU.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Own-word Rust mirror of `intern/cycles/kernel/image.h`;
+//! kernel/device logic over stand-ins, constants checked against the original.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/image.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written";
+pub const CPU_COMPAT_HEADER:&str="kernel/device/cpu/compat.h";
+pub const CPU_GLOBALS_HEADER:&str="kernel/device/cpu/globals.h";
+pub const UTIL_IMAGE_HEADER:&str="kernel/util/image.h";
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum ImageSource{PredefinedByDevice,CpuHeaders}
+pub fn image_source(kernel_gpu:bool)->ImageSource{
+  if kernel_gpu{ImageSource::PredefinedByDevice}else{ImageSource::CpuHeaders}}
+pub fn included_headers(kernel_gpu:bool)->&'static [&'static str]{
+  if kernel_gpu{&[]}else{&[CPU_COMPAT_HEADER,CPU_GLOBALS_HEADER,UTIL_IMAGE_HEADER]}}
+#[cfg(test)]mod tests{use super::*;
+#[test]fn shim(){assert_eq!(image_source(false),ImageSource::CpuHeaders);
+assert_eq!(included_headers(false)[2],UTIL_IMAGE_HEADER);}}
