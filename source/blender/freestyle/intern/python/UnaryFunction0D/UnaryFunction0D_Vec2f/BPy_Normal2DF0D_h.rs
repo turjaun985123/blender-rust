@@ -1,18 +1,56 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/UnaryFunction0D/UnaryFunction0D_Vec2f/BPy_Normal2DF0D.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Python wrapper declaration for Normal2DF0D: descriptor + wrapper layout stand-in.
+//! Self-contained Rust port; Python surface as descriptor tables, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/UnaryFunction0D/UnaryFunction0D_Vec2f/BPy_Normal2DF0D.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 25;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Upstream includes of the declaration.
+pub const INCLUDES: &[&str] = &["../BPy_UnaryFunction0DVec2f.h"];
+/// Module-init prototype declared here, if any.
+pub const MODULE_INIT: Option<&str> = None;
+/// Wrapped functor pointer type declared here, if any.
+pub const FUNCTOR_TYPE: Option<&str> = None;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BPy_Normal2DF0D
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BPy_UnaryFunction0DVec2f { pub type_name: &'static str }
+impl BPy_UnaryFunction0DVec2f { pub fn new() -> Self { Self { type_name: "UnaryFunction0DVec2f" } } }
+impl Default for BPy_UnaryFunction0DVec2f { fn default() -> Self { Self::new() } }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PyTypeDescriptor { pub name: &'static str, pub base_wrapper: &'static str, pub flags: u32, pub has_module_init: bool }
+/// Py_TPFLAGS_BASETYPE (1 << 10); Py_TPFLAGS_DEFAULT is 0.
+pub const PY_TPFLAGS_BASETYPE: u32 = 1 << 10;
+pub const NORMAL2_D_F0_D_TYPE: PyTypeDescriptor = PyTypeDescriptor {
+    name: "Normal2DF0D", base_wrapper: "BPy_UnaryFunction0DVec2f", flags: PY_TPFLAGS_BASETYPE,
+    has_module_init: false };
+
+/// Wrapper struct mirroring the original member layout; the functor pointer
+/// becomes an owned optional stand-in value (no CPython object layout).
+#[derive(Clone, Debug, PartialEq)]
+pub struct BPy_Normal2DF0D {
+    pub py_uf0D_vec2f: BPy_UnaryFunction0DVec2f,
+}
+impl Default for BPy_Normal2DF0D {
+    fn default() -> Self { Self { py_uf0D_vec2f: BPy_UnaryFunction0DVec2f::new() } }
+}
+impl BPy_Normal2DF0D {
+    pub fn new() -> Self { Self::default() }
+    pub fn type_descriptor() -> PyTypeDescriptor { NORMAL2_D_F0_D_TYPE }
+}
+/// Exact type-name check.
+pub fn is_normal2_d_f0_d(type_name: &str) -> bool { type_name == "Normal2DF0D" }
+/// Equivalent of the original Check macro (instance check: subclasses pass,
+/// modelled by the candidate type's MRO names).
+pub fn check_normal2_d_f0_d(mro: &[&str]) -> bool { mro.iter().any(|t| is_normal2_d_f0_d(t)) }
+
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn descriptor_and_check() {
+        assert_eq!(BPy_Normal2DF0D::type_descriptor().name, "Normal2DF0D");
+        assert_eq!(BPy_Normal2DF0D::type_descriptor().flags, 1 << 10);
+        assert!(is_normal2_d_f0_d("Normal2DF0D"));
+        assert!(check_normal2_d_f0_d(&["Sub", "Normal2DF0D"]));
+        assert!(!check_normal2_d_f0_d(&["Other"]));
+        assert_eq!(MODULE_INIT.is_some(), false);
+    }
+}
