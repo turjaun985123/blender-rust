@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/doc/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/doc/CMakeLists.txt`: the documentation
+//! folder only recurses into its license subfolder.
 pub const ORIGINAL_PATH: &str = "intern/cycles/doc/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 5;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Subdirectories added, in order.
+pub const SUBDIRECTORIES: [&str; 1] = ["license"];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Nothing is built or installed at this level; all payload lives below.
+pub const BUILDS_TARGET: bool = false;
+
+pub fn visits(subdir: &str) -> bool {
+    SUBDIRECTORIES.contains(&subdir)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn only_license_subdir() {
+        assert!(visits("license"));
+        assert!(!visits("precompute"));
+        assert!(!BUILDS_TARGET);
+    }
+}
