@@ -62,6 +62,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | tests (Wave 26) | 86 | 172 | 132 | 113,787 | TST1 view_layer/workbench/utils, TST2 ui_simulate/view_layer, TST3 python tests sculpt/physics, TST4 python tests usd/gltf/mesh |
 
-| source/blender/freestyle (Wave 21) | 246 | 81 | 199 | 24,540 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction |
+| source/blender/freestyle (Wave 21) | 331 | 81 | 114 | 31,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction, FRE6 python Interface0D/iterators/shaders |
 
-Cumulative: 2298 written + 3260 written-partial + 6222 stub = 11,782.
+Cumulative: 2383 written + 3260 written-partial + 6137 stub = 11,782.
