@@ -154,7 +154,7 @@ pub fn radial_map(x:f32,y:f32,w:usize,h:usize,distortion:f32,fit_scale:f32)
  let rel=[(x+0.5-center[0])/larger,(y+0.5-center[1])/larger];
  let d2=(rel[0]*rel[0]+rel[1]*rel[1])*4.0;
  let scale=distortion_scale(distortion,d2)*2.0*fit_scale;
- [center[0]+rel[0]*larger*scale-0.5,center[1]+rel[1]*larger*scale-0.5]}
+ (center[0]+rel[0]*larger*scale-0.5,center[1]+rel[1]*larger*scale-0.5)}
 pub fn execute(image:&Image,settings:&LensSettings)->Image{
  let s=settings.clamped();
  if image.is_empty(){return image.clone();}

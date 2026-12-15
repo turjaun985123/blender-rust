@@ -36,7 +36,7 @@ pub struct SocketDecl {
 pub struct PanelDecl { pub name: &'static str, pub default_closed: bool }
 
 /// Node-type registration record (identity, class, callbacks, storage).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct NodeTypeDecl {
     pub idname: &'static str,
     pub legacy_type_name: Option<&'static str>,
@@ -73,6 +73,9 @@ pub struct MaterialXPlan {
 /// Verified DNA/BKE enum and flag values referenced by this node.
 pub const NODE_CLASS_SCRIPT: i32 = 32;
 pub const NODE_SCRIPT_INTERNAL: i32 = 0;
+/// Upstream: `enum eNodeScript_Mode` in
+/// `source/blender/makesdna/DNA_node_types.h` (`NODE_SCRIPT_EXTERNAL = 1`).
+pub const NODE_SCRIPT_EXTERNAL: i32 = 1;
 
 /// Declared sockets for `ShaderNodeScript` in declaration order.
 pub const SOCKETS: &[SocketDecl] = &[

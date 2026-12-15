@@ -34,7 +34,7 @@ gizmo!(corner_pin,GizmoKind::CornerPin); gizmo!(ellipse_mask,GizmoKind::EllipseM
 gizmo!(split,GizmoKind::Split); gizmo!(translate,GizmoKind::Translate);
 gizmo!(transform,GizmoKind::Transform); gizmo!(scale,GizmoKind::Scale);
 pub mod viewer{use super::*;
- pub fn poll(n:Option<&Node>)->bool{poll(GizmoKind::Viewer,Space::Node,n)}
+ pub fn poll(n:Option<&Node>)->bool{super::poll(GizmoKind::Viewer,Space::Node,n)}
  pub fn setup(g:&mut GizmoGroup){super::setup(g,GizmoKind::Viewer)}
  pub fn refresh(g:&mut GizmoGroup){super::refresh(g)}}
 pub fn bbox_draw_prepare_space_node(g:&mut GizmoGroup){prepare(g,Space::Node)}

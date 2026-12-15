@@ -308,21 +308,23 @@ pub fn gather_eval_dependencies_recursive(
     fn compute(
         trees: &[TreeStandIn],
         index: usize,
-        cache: &mut BTreeMap<usize, EvalDependencies>,
+        // Interior mutability: `gather_tree_dependencies` takes an `Fn`
+        // callback, so the recursive callback cannot capture `&mut` cache.
+        cache: &std::cell::RefCell<BTreeMap<usize, EvalDependencies>>,
     ) -> EvalDependencies {
-        if let Some(deps) = cache.get(&index) {
+        if let Some(deps) = cache.borrow().get(&index) {
             return deps.clone();
         }
         // Insert a placeholder first to break group cycles.
-        cache.insert(index, EvalDependencies::default());
+        cache.borrow_mut().insert(index, EvalDependencies::default());
         let deps = gather_tree_dependencies(&trees[index], &|group| {
             Some(compute(trees, group, cache))
         });
-        cache.insert(index, deps.clone());
+        cache.borrow_mut().insert(index, deps.clone());
         deps
     }
-    let mut cache = BTreeMap::new();
-    compute(trees, root, &mut cache)
+    let cache = std::cell::RefCell::new(BTreeMap::new());
+    compute(trees, root, &cache)
 }
 
 #[cfg(test)]

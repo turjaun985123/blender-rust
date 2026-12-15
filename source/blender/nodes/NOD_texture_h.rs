@@ -52,7 +52,7 @@ impl TextureTree{
  /// checker-like value from the coordinate when the tree is valid.
  pub fn exec_tree(&self,co:[f32;3],which_output:i32)->Option<TexResult>{
   if !self.executing||!self.cyclic_nodes().is_empty(){return None;}
-  let value=((co[0].floor()+co[1].floor()+co[2].floor()) as i32
+  let value=(((co[0].floor()+co[1].floor()+co[2].floor()) as i32)
    .rem_euclid(2)) as f32;
   let _=which_output;
   Some(TexResult{color:[value,value,value,1.0],value})}

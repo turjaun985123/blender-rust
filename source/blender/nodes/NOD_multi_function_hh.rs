@@ -6,8 +6,11 @@ pub const STATUS: &str = "written-partial: building multi-functions for all tree
 
 use std::collections::BTreeMap; use std::sync::Arc;
 #[derive(Clone,Debug,PartialEq)] pub enum Value{Float(f32),Int(i32),Bool(bool),Vector([f32;3]),None}
-#[derive(Clone,Debug)] pub struct MultiFunction{pub name:String,pub inputs:Vec<String>,pub outputs:Vec<String>,
+#[derive(Clone)] pub struct MultiFunction{pub name:String,pub inputs:Vec<String>,pub outputs:Vec<String>,
  pub func:Arc<dyn Fn(&[Value])->Vec<Value>+Send+Sync>}
+impl std::fmt::Debug for MultiFunction{fn fmt(&self,f:&mut std::fmt::Formatter<'_>)->std::fmt::Result{
+ f.debug_struct("MultiFunction").field("name",&self.name).field("inputs",&self.inputs)
+  .field("outputs",&self.outputs).field("func",&"<dyn Fn>").finish()}}
 impl MultiFunction{pub fn call(&self,inputs:&[Value])->Vec<Value>{(self.func)(inputs)}}
 #[derive(Clone,Debug,PartialEq,Eq)] pub struct NodeInfo{pub id:i32,pub idname:String,pub tree:String}
 pub struct NodeMultiFunctionBuilder{

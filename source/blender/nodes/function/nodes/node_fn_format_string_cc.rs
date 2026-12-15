@@ -125,10 +125,10 @@ pub fn format_string(format:&str,items:&[FormatItem])->Result<String,String>{
  let mut used_auto=false;let mut used_manual=false;
  while i<chars.len(){
   match chars[i]{
-   '{' if i+1<chars.len()&&chars[i+1]=='{'{out.push('{');i+=2;}
-   '}' if i+1<chars.len()&&chars[i+1]=='}'{out.push('}');i+=2;}
-   '}'{return Err(format!("Unescaped '}}' in format string: \"{format}\""));}
-   '{'{
+   '{' if i+1<chars.len()&&chars[i+1]=='{'=>{out.push('{');i+=2;}
+   '}' if i+1<chars.len()&&chars[i+1]=='}'=>{out.push('}');i+=2;}
+   '}'=>{return Err(format!("Unescaped '}}' in format string: \"{format}\""));}
+   '{'=>{
      let start=i;i+=1;let mut depth=1i32;let mut content=String::new();
      while i<chars.len()&&depth>0{
       match chars[i]{'{'=>{depth+=1;content.push(chars[i]);}

@@ -86,7 +86,7 @@ pub fn zone_wrapper_input_name(zone:&str,index:i32)->String{format!("{zone} Inpu
 pub fn zone_wrapper_output_name(zone:&str,index:i32)->String{format!("{zone} Output {index}")}
 pub fn default_value_for_socket_type(socket_type:&str)->String{match socket_type{
  "Float"=>"0.0","Int"=>"0","Bool"=>"false","String"=>"","Vector"=>"(0, 0, 0)",_=>"None"}.into()}
-#[derive(Clone,Debug,Default,PartialEq,Eq)] pub struct FoundNestedNodeID{pub id:i32,pub is_in_simulation:bool,pub is_in_loop:bool,pub is_in_closure:bool}
+#[derive(Clone,Copy,Debug,Default,PartialEq,Eq)] pub struct FoundNestedNodeID{pub id:i32,pub is_in_simulation:bool,pub is_in_loop:bool,pub is_in_closure:bool}
 pub fn find_nested_node_id(nodes:&[FoundNestedNodeID],id:i32)->Option<FoundNestedNodeID>{
  nodes.iter().find(|n|n.id==id).copied()}
 #[cfg(test)] mod tests{use super::*;#[test]fn lazy(){

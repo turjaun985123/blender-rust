@@ -111,7 +111,7 @@ pub const FLOAT3_MATH_OPERATIONS: &[FloatMathOperationInfo] = &[
     info(29, "Round", "vector_math_round", "round(float3)"), // NODE_VECTOR_MATH_ROUND
 ];
 
-fn lookup(table: &[FloatMathOperationInfo], operation: i32) -> Option<&'static FloatMathOperationInfo> {
+fn lookup(table: &'static [FloatMathOperationInfo], operation: i32) -> Option<&'static FloatMathOperationInfo> {
     table.iter().find(|i| i.operation == operation)
 }
 
@@ -131,7 +131,7 @@ pub fn get_base_multi_function(custom1: i32) -> Option<&'static str> {
 }
 
 /// Wraps a float multi-function, clamping the (last) output to [0, 1].
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ClampWrapperFunction {
     pub base_multi_function_name: &'static str,
 }

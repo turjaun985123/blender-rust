@@ -172,7 +172,7 @@ pub fn rotation_between(from:Vec3,to:Vec3)->Quat{
  if v_len(f)==0.0||v_len(t)==0.0{return [1.0,0.0,0.0,0.0];}
  let d=v_dot(f,t).clamp(-1.0,1.0);
  if d>0.999999{return [1.0,0.0,0.0,0.0];}
- if d<-0.999999{ // opposite: any perpendicular axis
+ if d < -0.999999{ // opposite: any perpendicular axis
   let helper=if f[0].abs()<0.9{[1.0,0.0,0.0]}else{[0.0,1.0,0.0]};
   return q_axis_angle(v_cross(f,helper),std::f32::consts::PI);}
  let axis=v_cross(f,t);let s=((1.0+d)*2.0).sqrt();

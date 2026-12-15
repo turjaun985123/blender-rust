@@ -36,7 +36,7 @@ pub struct SocketDecl {
 pub struct PanelDecl { pub name: &'static str, pub default_closed: bool }
 
 /// Node-type registration record (identity, class, callbacks, storage).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct NodeTypeDecl {
     pub idname: &'static str,
     pub legacy_type_name: Option<&'static str>,

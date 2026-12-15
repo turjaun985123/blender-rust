@@ -9,8 +9,10 @@ use std::collections::BTreeMap;
 #[derive(Clone,Debug,PartialEq)] pub struct InputItem{pub key:String,pub type_name:String,pub value:SocketValue}
 #[derive(Clone,Debug,PartialEq)] pub struct OutputItem{pub key:String,pub type_name:String,pub value:Option<SocketValue>}
 #[derive(Clone,Debug,Default,PartialEq)] pub struct ClosureEagerEvalParams{pub inputs:Vec<InputItem>,pub outputs:Vec<OutputItem>,pub user_data:Option<String>}
-#[derive(Clone,Debug)] pub struct Closure{pub defaults:BTreeMap<String,SocketValue>,
+#[derive(Clone)] pub struct Closure{pub defaults:BTreeMap<String,SocketValue>,
  pub func:std::sync::Arc<dyn Fn(&BTreeMap<String,SocketValue>)->BTreeMap<String,SocketValue>+Send+Sync>}
+impl std::fmt::Debug for Closure{fn fmt(&self,f:&mut std::fmt::Formatter<'_>)->std::fmt::Result{
+ f.debug_struct("Closure").field("defaults",&self.defaults).field("func",&"<dyn Fn>").finish()}}
 pub fn evaluate_closure_eagerly(closure:&Closure,params:&mut ClosureEagerEvalParams){
  let mut inputs=closure.defaults.clone();
  for i in&params.inputs{inputs.insert(i.key.clone(),i.value.clone());}

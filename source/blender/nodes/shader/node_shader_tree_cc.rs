@@ -453,7 +453,7 @@ pub fn disconnect_inactive_mix_branches(tree: &mut TreeRecord) -> Vec<usize> {
         if factor_input.linked { continue; }
         let factor = if factor_input.socket_type == SOCK_VECTOR {
             let v = factor_input.default_vector;
-            if v[0] == v[1] && v[0] == v[2] { v[0] } else { continue };
+            if v[0] == v[1] && v[0] == v[2] { v[0] } else { continue }
         } else {
             factor_input.default_float
         };

@@ -52,7 +52,6 @@ pub const OUTPUTS: &[SocketDef] = &[
 #[derive(Clone, Debug, PartialEq)]
 pub struct Component<T> { pub kind: &'static str, pub values: Vec<T> }
 
-v
 /// Selection-masked assignment over every component that carries the
 /// attribute; unselected elements keep their previous value.
 pub fn execute<T: Copy>(components: &mut [Component<T>], selection: &[bool], field: &[T],

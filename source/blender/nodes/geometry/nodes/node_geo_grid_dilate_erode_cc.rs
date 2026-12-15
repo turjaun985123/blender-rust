@@ -738,10 +738,10 @@ let grid = inputs.grid("Grid", ctx);
     let connectivity = inputs.string("Connectivity", "Face");
     let mut offsets: Vec<[i32; 3]> = FACE_OFFSETS.to_vec();
     if connectivity.contains("Edge") || connectivity.contains("Vertex") {
-        for x in -1..=1 { for y in -1..=1 { for z in -1..=1 {
+        for x in -1i32..=1 { for y in -1i32..=1 { for z in -1i32..=1 {
             let o = [x, y, z];
-            let manhattan = x.abs() + y.abs() + z.abs();
-            let limit = if connectivity.contains("Vertex") { 3 } else { 2 };
+            let manhattan: i32 = x.abs() + y.abs() + z.abs();
+            let limit: i32 = if connectivity.contains("Vertex") { 3 } else { 2 };
             if manhattan > 1 && manhattan <= limit { offsets.push(o); }
         }}}
     }
