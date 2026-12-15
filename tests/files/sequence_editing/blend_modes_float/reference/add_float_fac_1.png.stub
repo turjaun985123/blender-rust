@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: tests/files/sequence_editing/blend_modes_float/reference/add_float_fac_1.png
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 130
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

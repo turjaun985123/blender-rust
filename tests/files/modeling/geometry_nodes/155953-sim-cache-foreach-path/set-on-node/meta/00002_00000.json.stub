@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: tests/files/modeling/geometry_nodes/155953-sim-cache-foreach-path/set-on-node/meta/00002_00000.json
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 1563
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: doc/blender_file_format/mystery_of_the_blend.css
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 2363
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

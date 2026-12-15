@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: release/darwin/blender_liquid_glass.icon/Assets/Blender Logo.svg
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 4091
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

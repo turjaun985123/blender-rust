@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: tests/files/io_tests/obj/cube4m_clamp_05.json
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 24
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

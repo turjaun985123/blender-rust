@@ -1,0 +1,3 @@
+# Rust build output for the root CLI crate.
+# Keep this minimal: the mirrored scaffold tree must never be ignored.
+/target/

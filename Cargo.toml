@@ -1,0 +1,18 @@
+[package]
+name = "blender-rust"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Unofficial 1:1 file/folder scaffold mirror of Blender, for a future Rust conversion. 0% converted."
+# The mirrored tree contains tests/, examples-like and bench-like paths full of
+# scaffold stubs. They are not part of this crate and must never be picked up
+# as cargo targets.
+autotests = false
+autobenches = false
+autoexamples = false
+
+[[bin]]
+name = "blender-rust"
+path = "src/main.rs"
+
+[dependencies]

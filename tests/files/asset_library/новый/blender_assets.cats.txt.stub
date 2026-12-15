@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: tests/files/asset_library/новый/blender_assets.cats.txt
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 357
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

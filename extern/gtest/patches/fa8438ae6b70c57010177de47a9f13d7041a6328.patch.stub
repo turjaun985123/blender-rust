@@ -1,0 +1,9 @@
+Scaffold placeholder for upstream Blender file: extern/gtest/patches/fa8438ae6b70c57010177de47a9f13d7041a6328.patch
+Upstream commit: 7d892b4e
+Category: data
+Original bytes: 2026
+Status: stub - 0% converted
+
+Binary/data content is not copied into this repository. The original
+file remains an upstream / Git LFS reference at the path above; this
+placeholder exists so the scaffold mirrors the upstream tree 1:1.

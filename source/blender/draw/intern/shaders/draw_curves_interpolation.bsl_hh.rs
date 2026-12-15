@@ -1,0 +1,30 @@
+//! Scaffold stub for upstream Blender file `source/blender/draw/intern/shaders/draw_curves_interpolation.bsl.hh`.
+//!
+//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
+//! This file mirrors the upstream folder layout 1:1. It contains no
+//! copied upstream code, only the original path, its line count, and
+//! a checklist of declared symbol names to convert.
+
+/// Path of the original file in the upstream Blender repository.
+pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/shaders/draw_curves_interpolation.bsl.hh";
+
+/// Line count of the original file at the scaffolded upstream commit.
+pub const ORIGINAL_LINES: u32 = 568;
+
+/// Conversion status of this file.
+pub const STATUS: &str = "stub";
+
+// TODO(convert): declared symbols in the original, to be implemented in Rust:
+// - [ ] curves
+// - [ ] InterpPosition
+// - [ ] CurvesData
+// - [ ] catmull_rom
+// - [ ] bezier
+// - [ ] nurbs
+// - [ ] mix4
+// - [ ] calculate_basis
+// - [ ] get_points
+// - [ ] evaluate_curve
+// - [ ] evaluate_segment
+// - [ ] per_curve_point_offsets_range
+// - [ ] copy_curve_data
