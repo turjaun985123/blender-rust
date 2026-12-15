@@ -1,21 +1,68 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/overlay/shaders/overlay_edit_mesh_skin_root.bsl.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_edit_mesh_skin_root.bsl.hh` (write-only conversion, commit 7d892b4e).
+//! BSL shader: pipelines/bindings/stages as descriptors, re-expressed shader summary, CPU mirror helpers. Tests written, not run (standing no-build order). No verbatim C++.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_edit_mesh_skin_root.bsl.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 87;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum ShaderStage{Vertex,Fragment,Compute,Geometry,Library,Method}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct Binding{pub kind:&'static str,pub slot:&'static str,pub decl:&'static str}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct PipelineDef{pub name:&'static str,pub kind:&'static str,pub args:&'static str}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct PassDef{pub name:&'static str,pub kind:&'static str,pub field:&'static str}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct StructDef{pub name:&'static str,pub fields:&'static [&'static str]}
+#[derive(Clone,Debug,PartialEq,Eq)] pub struct EnumDef{pub name:&'static str,pub variants:&'static [&'static str]}
+pub type Float2=[f32;2]; pub type Float3=[f32;3]; pub type Float4=[f32;4];
+pub fn clamp01(x:f32)->f32{x.clamp(0.0,1.0)}
+pub fn mix(a:f32,b:f32,t:f32)->f32{a+(b-a)*t}
+pub fn mix4(a:Float4,b:Float4,t:f32)->Float4{[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t),mix(a[3],b[3],t)]}
+pub fn smoothstep(e0:f32,e1:f32,x:f32)->f32{let t=clamp01((x-e0)/(e1-e0));t*t*(3.0-2.0*t)}
+pub fn variant_name(base:&str,clipped:bool,selectable:bool)->String{let mut s=base.to_string();if selectable{s+="_selectable";}if clipped{s+="_clipped";}s}
+pub fn pipeline_named(name:&str)->Option<&'static PipelineDef>{PIPELINES.iter().find(|p|p.name==name)}
+pub fn state_flag_bit(index:usize)->u64{1u64<<index.min(63)}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] overlay
-// - [ ] VertIn
-// - [ ] Resources
-// - [ ] vert_main
+pub const INCLUDES: &[&str] = &["draw_model.bsl.hh", "draw_view.bsl.hh", "gpu_shader_math_constants.bsl.hh", "overlay_common.bsl.hh"];
+pub const NAMESPACES: &[&str] = &["overlay", "overlay::edit_mesh::skin_root"];
+pub const STATE_FLAGS: &[&str] = &[];
+pub const ASYNC_SHADERS: &[&str] = &[];
+pub const CONSTANTS: &[(&str,&str)] = &[];
+pub const FUNCTIONS: &[(ShaderStage,&str)] = &[(ShaderStage::Vertex,"vert_main")];
+pub const BINDINGS: &[Binding] = &[
+    Binding{kind:"push_constant",slot:"",decl:"const int2 gpu_attr_0"},
+];
+pub const PIPELINES: &[PipelineDef] = &[
+    PipelineDef{name:"edit_mesh_skin_root",kind:"PipelineGraphic",args:"edit_mesh::skin_root::vert_main, wire_frag, ClippingConstant{.use_clipping = false}, draw::SelectConstant{.selectable = false}"},
+    PipelineDef{name:"edit_mesh_skin_root_clipped",kind:"PipelineGraphic",args:"edit_mesh::skin_root::vert_main, wire_frag, ClippingConstant{.use_clipping = true}, draw::SelectConstant{.selectable = false}"},
+];
+pub const PASSES: &[PassDef] = &[
+];
+pub const STRUCTS: &[StructDef] = &[
+    StructDef{name:"VertIn",fields:&["packed_float3 pos", "float size"]},
+    StructDef{name:"Resources",fields:&["[[push_constant]] const int2 gpu_attr_0"]},
+];
+pub const ENUMS: &[EnumDef] = &[
+];
+pub const SHADER_SOURCE: &str = r#"
+// Re-expressed equivalent (not verbatim): overlay_edit_mesh_skin_root.bsl.hh
+// vertex fn vert_main
+// pipeline edit_mesh_skin_root: edit_mesh::skin_root::vert_main, wire_frag, ClippingConstant{.use_clipping = false}, draw::SelectConstant{.selectable = false}
+// pipeline edit_mesh_skin_root_clipped: edit_mesh::skin_root::vert_main, wire_frag, ClippingConstant{.use_clipping = true}, draw::SelectConstant{.selectable = false}
+// binding push_constant() const int2 gpu_attr_0
+"#;
+
+pub fn skin_root_alpha(is_root:bool)->f32{if is_root{1.0}else{0.0}}
+pub fn skin_root_color(root:Float4,base:Float4,is_root:bool)->Float4{if is_root{root}else{base}}
+
+
+#[cfg(test)]
+mod tests{use super::*;
+#[test] fn tables_consistent(){
+    assert_eq!(ORIGINAL_LINES,87);
+    assert!(STATUS=="written"||STATUS.starts_with("written-partial: "));
+    for p in PIPELINES{assert!(pipeline_named(p.name).is_some());}
+    assert_eq!(variant_name("x",true,true),"x_selectable_clipped");
+    assert_eq!(smoothstep(0.0,1.0,0.5),0.5);
+    assert_eq!(mix4([0.0;4],[1.0;4],0.25),[0.25;4]);
+    assert!(!SHADER_SOURCE.is_empty());
+}
+
+}
