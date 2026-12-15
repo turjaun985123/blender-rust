@@ -56,7 +56,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/io (Wave 17) | 118 | 232 | 0 | 58,495 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common, IO7, IO8 (4, module complete) |
 
-| source/blender/draw (Wave 11) | 252 | 206 | 107 | 68,118 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders, DRW8 overlay engine/shaders, DRW9 overlay headers, DRW10 gpencil/image/overlay armature, DRW11 (54 eevee shaders/gpencil), DRW12, DRW13 |
+| source/blender/draw (Wave 11) | 264 | 234 | 67 | 75,170 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders, DRW8 overlay engine/shaders, DRW9 overlay headers, DRW10 gpencil/image/overlay armature, DRW11 (54 eevee shaders/gpencil), DRW12, DRW13, DRW14 |
 
 | source/blender/imbuf (Wave 18) | 61 | 95 | 0 | 22,640 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio, IMB3 colormanagement/formats/oiio/openexr, IMB4 colormanagement/cineon/types, IMB5 cmake/cache (imbuf complete) |
 
@@ -68,4 +68,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/libmv (Wave 23) | 32 | 23 | 117 | 12,027 | LMV1 |
 
-Cumulative: 2970 written + 3965 written-partial + 4845 stub = 11,782.
+Cumulative: 2871 written + 3964 written-partial + 4945 stub = 11,782.
