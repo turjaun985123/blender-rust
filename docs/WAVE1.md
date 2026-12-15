@@ -56,6 +56,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 25 | tests | 25 | 25 | 0 | 2,784 | 5f734669 |
 
-| 24 | tests | 45 | 17 | 28 | 2,200 | (this commit) |
+| 24 | tests | 45 | 17 | 28 | 2,200 | 900d16b2 |
 
-Cumulative: 273 written + 209 written-partial of 517; 35 stub remaining.
+| 23 | tests | 21 | 20 | 1 | 10,035 | (this commit) |
+
+Cumulative: 293 written + 210 written-partial of 517; 14 stub remaining.
