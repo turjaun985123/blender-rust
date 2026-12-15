@@ -163,7 +163,7 @@ pub fn select_more_less(m:&mut Mask,more:bool)->usize{
    spline.points[i].selected=new;
    spline.points[i].handle_left_selected=new;
    spline.points[i].handle_right_selected=new;
-  }}}}
+  }}}
  changed}
 #[cfg(test)]
 mod tests{use super::*;
