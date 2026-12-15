@@ -40,7 +40,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
 
-| source/blender/editors (Wave 13) | 115 | 240 | 895 | 79,748 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla, ED5 transform convert/gizmo/modes, ED12 space_text/topbar/userpref/view3d, ED19 space_node/outliner, ED20 space_node draw/edit/group/ops |
+| source/blender/editors (Wave 13) | 117 | 245 | 888 | 85,519 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla, ED5 transform convert/gizmo/modes, ED12 space_text/topbar/userpref/view3d, ED19 space_node/outliner, ED20 space_node draw/edit/group/ops, ED18 outliner draw/edit/select/sync |
 
 | source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1393 written + 1730 written-partial + 8659 stub = 11,782.
+Cumulative: 1404 written + 1741 written-partial + 8637 stub = 11,782.
