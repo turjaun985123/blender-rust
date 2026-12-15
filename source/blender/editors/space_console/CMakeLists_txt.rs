@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_console/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `source/blender/editors/space_console/CMakeLists.txt` (write-only program; stand-in types, no copied C++).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_console/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 42;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const LIB_NAME: &str = "bf_editor_space_console";
+pub const INC: &[&str] = &["../include", "../../makesrna"];
+pub const SRC: &[&str] = &["console_draw.cc", "console_ops.cc", "space_console.cc", "console_intern.hh"];
+pub const LIB: &[&str] = &["bf::blenfont", "bf::blenkernel", "bf::blenlib", "bf::blenloader", "bf::dna", "bf::gpu", "bf::intern::guardedalloc", "bf::windowmanager"];
+/// Conditional defines/libs: (option, define-or-lib, is_define).
+pub const CONDITIONALS: &[(&str, &str, bool)] = &[("WITH_INPUT_IME", "WITH_INPUT_IME", true), ("WITH_PYTHON", "WITH_PYTHON", true)];
+pub fn active_conditionals(enabled: &[&str]) -> Vec<&'static str> {
+    CONDITIONALS.iter().filter(|(opt, _, _)| enabled.contains(opt)).map(|(_, v, _)| *v).collect() }
+pub fn source_count() -> usize { SRC.len() }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn tables() { assert!(!SRC.is_empty()); assert!(LIB_NAME.starts_with("bf_editor_")); } }
