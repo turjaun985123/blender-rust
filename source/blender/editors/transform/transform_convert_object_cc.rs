@@ -107,12 +107,13 @@ pub fn mark_children(bases: &mut [Base], objects: &[Object]) -> bool {
     let selected_objects: Vec<usize> = bases.iter()
         .filter(|b| b.flag & base_flag::BA_TRANSFORM_PARENT != 0)
         .map(|b| b.object_index).collect();
+    let child_objects: Vec<usize> = bases.iter()
+        .filter(|b| b.flag & base_flag::BA_TRANSFORM_CHILD != 0)
+        .map(|b| b.object_index).collect();
     let mut any = false;
     for base in bases.iter_mut() {
         if let Some(parent) = objects[base.object_index].parent {
-            if selected_objects.contains(&parent)
-                || bases.iter().any(|b| b.object_index == parent
-                    && b.flag & base_flag::BA_TRANSFORM_CHILD != 0) {
+            if selected_objects.contains(&parent) || child_objects.contains(&parent) {
                 base.flag |= base_flag::BA_TRANSFORM_CHILD; any = true; } }
     }
     any

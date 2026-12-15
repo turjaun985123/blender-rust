@@ -172,8 +172,8 @@ pub fn declaration_kind(name: &str) -> DeclKind {
     else if name.starts_with("MESH_OT_") { DeclKind::Operator }
     else { DeclKind::Utility }
 }
-pub fn operators() -> impl Iterator<Item = &&'static str> {
-    DECLARATIONS.iter().filter(|d| declaration_kind(d) == DeclKind::Operator)
+pub fn operators() -> impl Iterator<Item = &'static str> {
+    DECLARATIONS.iter().copied().filter(|d| declaration_kind(d) == DeclKind::Operator)
 }
 pub fn is_declared(name: &str) -> bool { DECLARATIONS.contains(&name) }
 /// Category by idname infix, mirroring the header's section grouping.

@@ -6,7 +6,7 @@ pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/view3d_gizm
 pub const ORIGINAL_LINES: u32 = 614;
 pub const STATUS: &str = "written-partial: GPU drawing, mesh raycast picking and tool-settings lookup omitted";
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
 pub struct Vec3(pub [f32; 3]);
 impl Vec3 {
     pub const ZERO: Self = Self([0.0; 3]);

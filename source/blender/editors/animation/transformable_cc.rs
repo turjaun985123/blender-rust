@@ -12,7 +12,7 @@ pub mod axis_mutable {
     pub const X: u8 = 1 << 0;
     pub const Y: u8 = 1 << 1;
     pub const Z: u8 = 1 << 2;
-    pub const ALL: u8 = (1 << 8) - 1;
+    pub const ALL: u8 = u8::MAX;
 }
 pub fn is_axis_mutable(axis_flag: u8, axis: usize) -> bool {
     axis < 8 && axis_flag & (1u8 << axis) != 0

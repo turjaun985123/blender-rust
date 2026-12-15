@@ -11,10 +11,10 @@ pub const ROWS: usize = 2;
 pub enum LayerIcon { None, Active, Used }
 impl LayerIcon { pub fn name(self) -> &'static str { match self {
     Self::None => "NONE", Self::Active => "LAYER_ACTIVE", Self::Used => "LAYER_USED" } } }
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LayerButton { pub layer: usize, pub group: usize, pub row: usize, pub col: usize,
     pub icon: LayerIcon, pub width_units: f32, pub height_units: f32 }
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LayersLayout { pub layers: usize, pub cols: usize, pub groups: usize, pub buttons: Vec<LayerButton> }
 /// Grouping: two rows; cols = ceil(layers/2); split into 5-wide groups only
 /// when a half-row would hold at least 5 (cols/2 >= 5), else one group.

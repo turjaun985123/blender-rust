@@ -97,10 +97,13 @@ pub fn console_move_exec(sc: &mut SpaceConsole, ty: MoveType, select: bool) {
 }
 pub fn console_line_insert(sc: &mut SpaceConsole, text: &str) {
     sc.console_delete_editable_selection();
-    let line = sc.console_history_verify();
-    let at = line.cursor.min(line.text.len());
-    line.text.insert_str(at, text); line.cursor = at + text.len();
-    sc.sel_start = line.cursor as i32; sc.sel_end = line.cursor as i32;
+    let cursor = {
+        let line = sc.console_history_verify();
+        let at = line.cursor.min(line.text.len());
+        line.text.insert_str(at, text); line.cursor = at + text.len();
+        line.cursor
+    };
+    sc.sel_start = cursor as i32; sc.sel_end = cursor as i32;
 }
 pub fn console_insert_exec(sc: &mut SpaceConsole, text: &str) { console_line_insert(sc, text); }
 /// Indent inserts 4 spaces at line start (or at cursor for empty line).

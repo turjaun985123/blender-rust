@@ -93,7 +93,11 @@ pub const SELECT_MODE_ITEMS: &[EnumItem] = &[
     EnumItem { value: 5, identifier: "XOR", name: "Difference", description: "Invert existing selection" },
     EnumItem { value: 4, identifier: "AND", name: "Intersect", description: "Intersect existing selection" },
 ];
-pub const SELECT_MODE_SIMPLE_ITEMS: &[EnumItem] = &SELECT_MODE_ITEMS[..3];
+pub const SELECT_MODE_SIMPLE_ITEMS: &[EnumItem] = &[
+    EnumItem { value: 3, identifier: "SET", name: "Set", description: "Set a new selection" },
+    EnumItem { value: 1, identifier: "ADD", name: "Extend", description: "Extend existing selection" },
+    EnumItem { value: 2, identifier: "SUB", name: "Subtract", description: "Subtract existing selection" },
+];
 
 const fn bool_prop(id: &'static str, name: &'static str, desc: &'static str) -> PropDef {
     PropDef {

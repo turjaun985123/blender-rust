@@ -8,7 +8,7 @@ pub enum OpStatus { #[default] Finished, Cancelled }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum PbvhType { #[default] Mesh, Grids, BMesh }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum ShapeType { Lasso, Box, Line, Polyline }
+pub enum ShapeType { #[default] Lasso, Box, Line, Polyline }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[repr(i32)]
 pub enum OperationType { Intersect = 0, #[default] Difference = 1, Union = 2, Join = 3 }

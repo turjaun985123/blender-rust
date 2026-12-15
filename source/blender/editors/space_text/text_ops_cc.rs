@@ -497,7 +497,7 @@ pub enum OpStatus {
     Interface,
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct SpaceText {
     pub text_index: Option<usize>,
     pub top: i32,

@@ -228,16 +228,16 @@ pub fn gesture_apply_for_symmetry_pass(
 /// Symmetry passes: mirror affected test across enabled axes (X/Y/Z flags).
 pub fn gesture_apply(object: &mut MaskObject, verts: &[usize], op: &MaskOperation,
                      symmetry_axes: [bool; 3],
-                     affected: impl Fn([f32; 3], [f32; 3]) -> bool + Copy,
-                     clipped: impl Fn([f32; 3]) -> bool + Copy) -> bool {
-    let mut changed = gesture_apply_for_symmetry_pass(object, verts, op, affected, clipped);
+                     affected: impl Fn([f32; 3], [f32; 3]) -> bool,
+                     clipped: impl Fn([f32; 3]) -> bool) -> bool {
+    let mut changed = gesture_apply_for_symmetry_pass(object, verts, op, &affected, &clipped);
     for axis in 0..3 {
         if symmetry_axes[axis] {
-            let mirror = move |mut p: [f32; 3], mut n: [f32; 3]| {
+            let mirror = |mut p: [f32; 3], mut n: [f32; 3]| {
                 p[axis] = -p[axis]; n[axis] = -n[axis];
                 affected(p, n)
             };
-            changed |= gesture_apply_for_symmetry_pass(object, verts, op, mirror, clipped);
+            changed |= gesture_apply_for_symmetry_pass(object, verts, op, mirror, &clipped);
         }
     }
     changed
@@ -245,7 +245,7 @@ pub fn gesture_apply(object: &mut MaskObject, verts: &[usize], op: &MaskOperatio
 
 pub fn gesture_exec(object: &mut MaskObject, verts: &[usize], op: &MaskOperation,
                     sculpt_poll_ok: bool,
-                    affected: impl Fn([f32; 3], [f32; 3]) -> bool + Copy)
+                    affected: impl Fn([f32; 3], [f32; 3]) -> bool)
     -> OperatorStatus {
     if !sculpt_poll_ok { return OperatorStatus::Cancelled; }
     gesture_apply(object, verts, op, [false; 3], affected, |_| false);

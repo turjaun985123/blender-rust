@@ -12,7 +12,7 @@ pub const INCLUDE_SYSTEM_DIRS: &[&str] = &[];
 pub const SOURCES: &[&str] = &["project_ops.cc", "project_splash_ops.cc", "space_project.cc", "project_intern.hh"];
 pub const LIBRARIES: &[&str] = &["bf::blenkernel", "bf::blenlib", "bf::blenloader", "bf::blentranslation", "bf::dna", "bf::imbuf", "bf::intern::guardedalloc", "bf::windowmanager"];
 /// Dependency on the generated RNA prototypes, where declared.
-pub const DEPENDS_ON_RNA: bool = True;
+pub const DEPENDS_ON_RNA: bool = true;
 pub const RNA_DEPENDENCY: &str = "bf_rna";
 #[cfg(test)] mod tests { use super::*;
  #[test] fn target_and_sources(){ assert!(!TARGET.is_empty()); assert!(!SOURCES.is_empty());

@@ -1860,7 +1860,7 @@ pub fn filenum_newname(filename: &str, add: i32) -> String {
         for _ in 1..digits {
             exp *= 10;
         }
-        if pic >= exp && pic + add as i64 < exp {
+        if pic >= exp && pic + (add as i64) < exp {
             digits -= 1;
         }
     }

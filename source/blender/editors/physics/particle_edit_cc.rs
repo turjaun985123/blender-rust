@@ -144,8 +144,8 @@ pub fn select_linked_pick(edit: &mut PtCacheEdit, co: [f32;3], radius: f32, dese
 fn region_select(edit: &mut PtCacheEdit, screen: &[[f32;2]], inside: impl Fn([f32;2]) -> bool,
         op: SelectOp) -> bool {
     let mut idx = 0; let mut changed = false;
-    for p in edit.points.iter_mut() { for k in &mut p.keys {
-        if p.visible() { if let Some(&s) = screen.get(idx) { if inside(s) {
+    for p in edit.points.iter_mut() { let visible = p.visible(); for k in &mut p.keys {
+        if visible { if let Some(&s) = screen.get(idx) { if inside(s) {
             changed = true;
             match op { SelectOp::Set | SelectOp::Add => k.flag |= PEK_SELECT,
                 SelectOp::Sub => k.flag &= !PEK_SELECT,

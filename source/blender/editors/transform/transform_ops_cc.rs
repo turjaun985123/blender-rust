@@ -362,36 +362,36 @@ pub fn value_property(idname: &str) -> Option<PropDef> {
     })
 }
 /// Extra mode-specific boolean/array properties.
-pub fn extra_properties(idname: &str) -> &'static [PropDef] {
+pub fn extra_properties(idname: &str) -> Vec<PropDef> {
     match idname {
-        "TRANSFORM_OT_resize" => &[prop_arr("mouse_dir_constraint",
+        "TRANSFORM_OT_resize" => vec![prop_arr("mouse_dir_constraint",
                                             PropKind::FloatArray, 3, false)],
-        "TRANSFORM_OT_shrink_fatten" => &[prop("use_even_offset", PropKind::Bool)],
-        "TRANSFORM_OT_edge_slide" => &[
+        "TRANSFORM_OT_shrink_fatten" => vec![prop("use_even_offset", PropKind::Bool)],
+        "TRANSFORM_OT_edge_slide" => vec![
             prop_h("single_side", PropKind::Bool),
             prop("use_even", PropKind::Bool),
             prop("flipped", PropKind::Bool),
             prop("use_clamp", PropKind::Bool),
         ],
-        "TRANSFORM_OT_vert_slide" => &[
+        "TRANSFORM_OT_vert_slide" => vec![
             prop("use_even", PropKind::Bool),
             prop("flipped", PropKind::Bool),
             prop("use_clamp", PropKind::Bool),
             prop_arr("direction", PropKind::FloatArray, 3, false),
         ],
-        "TRANSFORM_OT_seq_slide" => &[
+        "TRANSFORM_OT_seq_slide" => vec![
             prop("use_restore_handle_selection", PropKind::Bool),
             prop("overlap_mode", PropKind::Enum),
         ],
-        "TRANSFORM_OT_transform" => &[prop("mode", PropKind::Enum)],
-        "TRANSFORM_OT_create_orientation" => &[
+        "TRANSFORM_OT_transform" => vec![prop("mode", PropKind::Enum)],
+        "TRANSFORM_OT_create_orientation" => vec![
             prop("name", PropKind::String),
             prop("use_view", PropKind::Bool),
             prop("use", PropKind::Bool),
             prop("overwrite", PropKind::Bool),
         ],
-        "TRANSFORM_OT_select_orientation" => &[prop("orientation", PropKind::Enum)],
-        _ => &[],
+        "TRANSFORM_OT_select_orientation" => vec![prop("orientation", PropKind::Enum)],
+        _ => vec![],
     }
 }
 /// RNA enum items for the generic transform operator's mode property:

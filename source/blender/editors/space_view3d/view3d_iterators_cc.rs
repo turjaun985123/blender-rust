@@ -55,7 +55,7 @@ pub const CLIP_PLANE_COUNT: usize = 6;
 /// Content clip planes from the view clip flag: returns plane count used.
 pub fn content_planes_from_clip_flag(clip_flag:u32, planes:&mut [[f32;4];6])->i32{
     let mut n=0;
-    for i in 0..6 { if clip_flag&(1<<i)!=0 { planes[n]=[0.0,0.0,0.0,0.0]; planes[n][i%3]=if i<3 {1.0} else {-1.0}; n+=1; } }
+    for i in 0..6 { if clip_flag&(1<<i)!=0 { planes[n as usize]=[0.0,0.0,0.0,0.0]; planes[n as usize][i%3]=if i<3 {1.0} else {-1.0}; n+=1; } }
     n }
 pub fn point_clipped(co:Vec3, planes:&[[f32;4]])->bool{
     planes.iter().any(|p| p[0]*co.0[0]+p[1]*co.0[1]+p[2]*co.0[2]+p[3] < 0.0) }

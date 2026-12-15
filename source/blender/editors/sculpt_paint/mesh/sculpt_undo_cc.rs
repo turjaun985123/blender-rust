@@ -260,7 +260,7 @@ pub fn restore_vert_visibility_mesh(hide_vert: &mut [bool], node: &mut Node,
         }
     }
 }
-pub fn restore_vert_visibility_grids(grid_hidden: &mut [Vec<bool>], node: &mut Node) {
+pub fn restore_vert_visibility_grids(grid_hidden: &mut Vec<Vec<bool>>, node: &mut Node) {
     if node.grid_hidden.is_empty() { grid_hidden.clear(); return; }
     for (i, stored) in node.grid_hidden.iter_mut().enumerate() {
         if let Some(&grid) = node.grids.get(i) {

@@ -142,7 +142,7 @@ impl fmt::Display for ChannelTagStack {
 }
 
 /// Parsed RNA path items; empty prints as `-empty path-`.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
 pub struct ParsedSourcePath {
     pub items: Vec<String>,
 }

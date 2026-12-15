@@ -1044,12 +1044,15 @@ pub fn connect_copied_nodes_to_interface(
         }
     }
 
-    let copied_nodes: Vec<&Node> = copied
-        .node_map
-        .values()
-        .filter_map(|n| dst_tree.node(n))
-        .collect();
-    if let Some(bounds) = node_bounds(&copied_nodes) {
+    let (bounds, location_bounds) = {
+        let copied_nodes: Vec<&Node> = copied
+            .node_map
+            .values()
+            .filter_map(|n| dst_tree.node(n))
+            .collect();
+        (node_bounds(&copied_nodes), node_location_bounds(&copied_nodes))
+    };
+    if let Some(bounds) = bounds {
         if let Some(node) = dst_tree.node_mut(&input_name) {
             node.location[0] = bounds.min[0] - 200.0;
         }
@@ -1057,7 +1060,7 @@ pub fn connect_copied_nodes_to_interface(
             node.location[0] = bounds.max[0] + 60.0;
         }
     }
-    if let Some(bounds) = node_location_bounds(&copied_nodes) {
+    if let Some(bounds) = location_bounds {
         let center_y = nearest_node_grid_coord(bounds.center()[1]);
         if let Some(node) = dst_tree.node_mut(&input_name) {
             node.location[1] = center_y;

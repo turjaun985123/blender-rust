@@ -46,7 +46,7 @@ impl AnimChannelType {
             36 => ShapeKey, 37 => GpLayer, 38 => GreasePencilDatablock,
             39 => GreasePencilLayerGroup, 40 => GreasePencilLayer,
             41 => MaskDatablock, 42 => MaskLayer, 43 => NlaTrack,
-            44 => NlaAction, 45 => Palette, _ => return None,
+            44 => NlaAction, 45 => Palette, _ => return Option::None,
         })
     }
     pub fn is_data_expander(self) -> bool {
@@ -343,7 +343,7 @@ pub fn channel_action_get(elem: &ChannelElem) -> Option<&str> {
     use AnimChannelType::*;
     let ok = (matches!(elem.channel_type, Group | Fcurve) && elem.fcurve_owner_is_action)
         || matches!(elem.channel_type, FillActLayered | FillActd | NlaAction);
-    if ok { elem.action_name.as_deref() } else { None }
+    if ok { elem.action_name.as_deref() } else { Option::None }
 }
 
 #[derive(Clone, Copy, Debug)]

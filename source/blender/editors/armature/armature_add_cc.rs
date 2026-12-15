@@ -413,8 +413,9 @@ pub fn armature_subdivide_exec(bones: &mut Vec<EditBone>, number_cuts: usize) ->
             new.flag |= CONNECTED;
             new.constraints = vec![]; // custom props cleared upstream too
             // Children of the bone being cut move to the new segment.
+            let new_index = bones.len();
             for b in bones.iter_mut() {
-                if b.parent == Some(src) { b.parent = Some(bones.len()); }
+                if b.parent == Some(src) { b.parent = Some(new_index); }
             }
             new.parent = Some(src);
             bones[src].tail = new.head;

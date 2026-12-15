@@ -237,8 +237,9 @@ impl ShapeKeys {
             }
         }
         self.blocks = kept;
+        let blocks_len = self.blocks.len();
         for block in &mut self.blocks {
-            if block.relative_key >= self.blocks.len() {
+            if block.relative_key >= blocks_len {
                 block.relative_key = 0;
             }
         }

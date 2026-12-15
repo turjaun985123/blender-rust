@@ -1246,7 +1246,7 @@ pub fn subdivide(ec: &mut EditCurve, number_cuts: usize) -> OpResult {
 
 fn selected_runs(selected: &[bool], cyclic: bool) -> Vec<Vec<usize>> {
     let n = selected.len();
-    let mut runs = Vec::new();
+    let mut runs: Vec<Vec<usize>> = Vec::new();
     let mut i = 0;
     while i < n {
         if selected[i] {
@@ -1382,6 +1382,7 @@ pub fn split(ec: &mut EditCurve, handles_visible: bool) -> OpResult {
 pub fn delete_vertices(ec: &mut EditCurve, handles_visible: bool) -> bool {
     let mut changed = false;
     let mut kept = Vec::new();
+    let mut deleted_nurbs = Vec::new();
     for (ni, mut nu) in ec.nurbs.drain(..).enumerate() {
         if nu.is_bezier() {
             let before = nu.bezt.len();
@@ -1391,7 +1392,7 @@ pub fn delete_vertices(ec: &mut EditCurve, handles_visible: bool) -> bool {
             if nu.pntsu > 0 {
                 kept.push(nu);
             } else {
-                key_index_delete_nurb(ec, ni);
+                deleted_nurbs.push(ni);
             }
         } else if nu.pntsv <= 1 {
             let before = nu.bp.len();
@@ -1403,7 +1404,7 @@ pub fn delete_vertices(ec: &mut EditCurve, handles_visible: bool) -> bool {
                 nu.recalc_knots();
                 kept.push(nu);
             } else {
-                key_index_delete_nurb(ec, ni);
+                deleted_nurbs.push(ni);
             }
         } else {
             // Surface: delete fully-selected rows/columns.
@@ -1414,7 +1415,7 @@ pub fn delete_vertices(ec: &mut EditCurve, handles_visible: bool) -> bool {
             rows.retain(|row| !row.iter().all(|b| b.selected()));
             changed |= rows.len() != before;
             if rows.is_empty() {
-                key_index_delete_nurb(ec, ni);
+                deleted_nurbs.push(ni);
                 continue;
             }
             nu.pntsv = rows.len();
@@ -1423,6 +1424,9 @@ pub fn delete_vertices(ec: &mut EditCurve, handles_visible: bool) -> bool {
             nu.recalc_knots();
             kept.push(nu);
         }
+    }
+    for ni in deleted_nurbs.into_iter().rev() {
+        key_index_delete_nurb(ec, ni);
     }
     ec.nurbs = kept;
     ec.actvert = CU_ACT_NONE;

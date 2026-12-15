@@ -183,7 +183,7 @@ pub fn posemode_exec(objects: &mut [Object]) -> Result<bool, String> {
 }
 /// flush_bone_selection_to_pose / flush_pose_selection_to_bone: the two
 /// selection sets mirror each other by bone name.
-pub fn flush_selection(source_selected: &[String], target: &mut [String]) {
+pub fn flush_selection(source_selected: &[String], target: &mut Vec<String>) {
     target.clear();
     target.extend(source_selected.iter().cloned());
 }

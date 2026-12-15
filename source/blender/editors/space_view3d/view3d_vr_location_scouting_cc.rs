@@ -41,7 +41,7 @@ impl CaptureReviewModal {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ModalKeymapItem {
     pub value: CaptureReviewModal,
     pub identifier: &'static str,

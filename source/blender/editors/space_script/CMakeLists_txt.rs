@@ -12,7 +12,7 @@ pub const INCLUDE_SYSTEM_DIRS: &[&str] = &[];
 pub const SOURCES: &[&str] = &["script_edit.cc", "script_ops.cc", "space_script.cc", "script_intern.hh"];
 pub const LIBRARIES: &[&str] = &["bf::blenkernel", "bf::blenlib", "bf::blenloader", "bf::blentranslation", "bf::dna", "bf::gpu", "bf::intern::guardedalloc", "bf::windowmanager"];
 /// Dependency on the generated RNA prototypes, where declared.
-pub const DEPENDS_ON_RNA: bool = False;
+pub const DEPENDS_ON_RNA: bool = false;
 /// With Python enabled, the python include dir and WITH_PYTHON define are added.
 pub const WITH_PYTHON_INCLUDE: &str = "../../python";
 pub const WITH_PYTHON_DEFINE: &str = "WITH_PYTHON";

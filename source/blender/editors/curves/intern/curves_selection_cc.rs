@@ -198,10 +198,12 @@ pub fn select_linked(curves: &mut CurvesGeometry, unselect: bool) {
         curves.point_selection.as_ref()
             .is_some_and(|sel| (s..e).any(|p| sel.get(p)))
     }).collect();
+    let ranges: Vec<(usize, usize)> =
+        (0..curves.curves_num()).map(|c| curves.curve_range(c)).collect();
     foreach_selection_attribute_writer(curves, AttrDomain::Point, |sel| {
         for (curve, &is_touched) in touched.iter().enumerate() {
             if is_touched {
-                let (s, e) = curves.curve_range(curve);
+                let (s, e) = ranges[curve];
                 for p in s..e { sel.set(p, !unselect); }
             }
         }
@@ -209,9 +211,10 @@ pub fn select_linked(curves: &mut CurvesGeometry, unselect: bool) {
 }
 /// select_alternate: keep every other selected point per curve.
 pub fn select_alternate(curves: &mut CurvesGeometry, deselect_ends: bool) {
+    let ranges: Vec<(usize, usize)> =
+        (0..curves.curves_num()).map(|c| curves.curve_range(c)).collect();
     let Some(sel) = &mut curves.point_selection else { return; };
-    for curve in 0..curves.curves_num() {
-        let (s, e) = curves.curve_range(curve);
+    for (s, e) in ranges {
         let selected: Vec<usize> = (s..e).filter(|&p| sel.get(p)).collect();
         for (k, p) in selected.iter().enumerate() {
             if k % 2 == 1 { sel.set(*p, false); }

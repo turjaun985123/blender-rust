@@ -43,14 +43,14 @@ fn material_offset(src:&GreasePencil,dst:&mut GreasePencil)->i32{
   for m in &src.materials{if !dst.materials.contains(m){dst.materials.push(m.clone());}}
   // Offset is only exact when all appended; name lookup below fixes indices.
   let _=offset;0}
-fn remap_materials(src:&GreasePencil,dst:&GreasePencil,drawing:&mut Drawing){
+fn remap_materials(src:&GreasePencil,dst_materials:&[String],drawing:&mut Drawing){
   for c in &mut drawing.curves{if c.material>=0{
     if let Some(name)=src.materials.get(c.material as usize){
-      c.material=dst.materials.iter().position(|m|m==name).map_or(-1,|i|i as i32);}}}}
+      c.material=dst_materials.iter().position(|m|m==name).map_or(-1,|i|i as i32);}}}}
 /// Merge src layers into dst: same-name layers merge frames, others are copied.
 pub fn merge_layers(src:&GreasePencil,dst:&mut GreasePencil,conflict:InsertKeyframe)->Vec<String>{
   let group_map=copy_layer_groups_without_layers(src,dst);
-  material_offset(src,dst);let mut actions=Vec::new();
+  material_offset(src,dst);let dst_materials=dst.materials.clone();let mut actions=Vec::new();
   for &li in &get_sorted_layer_parents(src){let layer=&src.layers[li];
     let group=layer.group.and_then(|g|group_map.get(g).copied().flatten());
     if let Some(existing)=dst.layers.iter_mut().find(|l|l.name==layer.name){
@@ -59,13 +59,13 @@ pub fn merge_layers(src:&GreasePencil,dst:&mut GreasePencil,conflict:InsertKeyfr
           match conflict{
             InsertKeyframe::KeepExisting|InsertKeyframe::Skip=>{},
             InsertKeyframe::Replace=>{let mut d=frame.drawing.clone();
-              remap_materials(src,dst,&mut d);ef.drawing=d;}}
-        }else{let mut d=frame.drawing.clone();remap_materials(src,dst,&mut d);
+              remap_materials(src,&dst_materials,&mut d);ef.drawing=d;}}
+        }else{let mut d=frame.drawing.clone();remap_materials(src,&dst_materials,&mut d);
           existing.frames.push(Frame{number:frame.number,drawing:d});}}
       existing.frames.sort_by_key(|f|f.number);
       actions.push(format!("merge:{}",layer.name));
     }else{let mut copy=layer.clone();copy.group=group;
-      for f in &mut copy.frames{remap_materials(src,dst,&mut f.drawing);}
+      for f in &mut copy.frames{remap_materials(src,&dst_materials,&mut f.drawing);}
       dst.layers.push(copy);actions.push(format!("copy:{}",layer.name));}}
   actions.push("tag:depsgraph".into());actions}
 #[cfg(test)] mod tests{use super::*;

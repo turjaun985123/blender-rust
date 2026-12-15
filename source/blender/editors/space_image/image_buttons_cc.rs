@@ -245,7 +245,7 @@ pub fn template_image(has_image: bool, compact: bool) -> Vec<LayoutItem> {
 
 /// Image-format settings template, including the color-management panel.
 pub fn template_image_settings(
-    panel_idname: Option<&str>,
+    panel_idname: Option<&'static str>,
     show_color_management: bool,
 ) -> Vec<LayoutItem> {
     let mut items = vec![

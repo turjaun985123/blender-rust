@@ -150,8 +150,8 @@ pub const LINK_LIBRARIES: &[&str] = &[
 pub fn source_count() -> usize { SOURCES.len() }
 pub fn has_source(name: &str) -> bool { SOURCES.contains(&name) }
 pub fn is_header(name: &str) -> bool { name.ends_with(".hh") || name.ends_with(".h") }
-pub fn translation_units() -> impl Iterator<Item = &&'static str> {
-    SOURCES.iter().filter(|s| s.ends_with(".cc"))
+pub fn translation_units() -> impl Iterator<Item = &'static str> {
+    SOURCES.iter().copied().filter(|s| s.ends_with(".cc"))
 }
 #[cfg(test)]
 mod tests {

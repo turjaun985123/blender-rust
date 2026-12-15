@@ -57,7 +57,7 @@ pub fn object_add_exec(ob: &mut SceneObject, ty: RigidBodyType) -> Result<(), &'
     if ed_rigidbody_object_add(ob, ty) { Ok(()) } else { Err("OPERATOR_CANCELLED") } }
 pub fn objects_add_exec(objects: &mut [SceneObject], ty: RigidBodyType) -> usize {
     objects.iter_mut().filter(|o| o.selected && o.is_mesh)
-        .filter(|o| ed_rigidbody_object_add(o, ty)).count() }
+        .filter(|o| ed_rigidbody_object_add(&mut **o, ty)).count() }
 pub fn objects_remove_exec(objects: &mut [SceneObject]) -> usize {
     let mut n = 0; for o in objects.iter_mut().filter(|o| o.selected) {
         if o.rigidbody.take().is_some() { n += 1; } } n }

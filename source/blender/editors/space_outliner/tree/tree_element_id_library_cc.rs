@@ -7,6 +7,7 @@
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_outliner/tree/tree_element_id_library.cc";
 pub const ORIGINAL_LINES: u32 = 44;
 pub const STATUS: &str = "written";
+pub const TSE_SOME_ID: i16 = 0; // DNA_outliner_types.h
 
 /// Stand-in for a legacy outliner tree element: display name, tree-store
 /// type, optional icon name, open/selected state and owned children.

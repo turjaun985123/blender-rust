@@ -412,7 +412,7 @@ impl Layout {
         let f = filter.to_lowercase();
         let mut matched = false;
         for item in &mut self.items {
-            let text = match &item.kind {
+            let text = match &mut item.kind {
                 ItemKind::Label { name, .. } => name.clone(),
                 ItemKind::Action(LayoutAction::Prop { prop, .. }) => prop.clone(),
                 ItemKind::Action(LayoutAction::Operator { idname, .. }) => idname.clone(),

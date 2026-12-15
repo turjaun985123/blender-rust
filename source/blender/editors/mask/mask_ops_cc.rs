@@ -99,7 +99,7 @@ pub fn ed_mask_layer_ensure(mask:&mut Mask)->(usize,bool){
   mask.active_layer=0;(0,true)}
  else{(mask.active_layer.min(mask.layers.len()-1),false)}}
 pub fn layer_new(mask:&mut Mask,name:&str)->usize{
- let n=if name.is_empty(){format!("Layer.{{:03}}",mask.layers.len())}else{name.into()};
+ let n=if name.is_empty(){format!("Layer.{:03}",mask.layers.len())}else{name.into()};
  mask.layers.push(MaskLayer{name:n,alpha:1.0,..Default::default()});
  mask.active_layer=mask.layers.len()-1;mask.active_layer}
 pub fn layer_remove(mask:&mut Mask)->bool{

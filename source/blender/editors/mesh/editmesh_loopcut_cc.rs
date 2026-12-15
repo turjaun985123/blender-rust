@@ -147,11 +147,12 @@ pub fn loopcut_exec(props: LoopCutProps, objects: &mut [EditObject])
         return (OperatorStatus::Cancelled, None);
     }
     let (oi, ei) = (props.object_index as usize, props.edge_index as usize);
+    let bases_len = objects.len();
     let Some(ob) = objects.get_mut(oi) else {
         return (OperatorStatus::Cancelled, None);
     };
     if ei >= ob.edge_rings.len() { return (OperatorStatus::Cancelled, None); }
-    let mut data = RingSelOpData { props, bases_len: objects.len(),
+    let mut data = RingSelOpData { props, bases_len,
         base_index: oi, cuts: props.number_cuts as f32,
         smoothness: props.smoothness, do_cut: true, ..Default::default() };
     let ring = ob.edge_rings[ei].clone();

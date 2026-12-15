@@ -183,28 +183,25 @@ pub struct MacroProperty {
     pub value: MacroPropertyValue,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct MacroStep {
     pub operator_idname: &'static str,
-    pub properties: &'static [MacroProperty],
+    pub properties: Vec<MacroProperty>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct OperatorMacro {
     pub idname: &'static str,
     pub name: &'static str,
     pub description: &'static str,
     pub flag: u32,
-    pub steps: &'static [MacroStep],
+    pub steps: Vec<MacroStep>,
 }
 
-const fn step(idname: &'static str) -> MacroStep {
-    MacroStep { operator_idname: idname, properties: &[] }
+fn step(idname: &'static str) -> MacroStep {
+    MacroStep { operator_idname: idname, properties: Vec::new() }
 }
-const fn step_props(
-    idname: &'static str,
-    properties: &'static [MacroProperty],
-) -> MacroStep {
+fn step_props(idname: &'static str, properties: Vec<MacroProperty>) -> MacroStep {
     MacroStep { operator_idname: idname, properties }
 }
 const fn bool_prop(name: &'static str, value: bool) -> MacroProperty {
@@ -220,10 +217,10 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Link Viewer",
             description: "Select node and link it to a viewer node",
             flag: UNDO,
-            steps: &[
+            steps: vec![
                 step_props(
                     "NODE_OT_select",
-                    &[
+                    vec![
                         bool_prop("extend", false),
                         bool_prop("socket_select", true),
                         bool_prop("clear_viewer", true),
@@ -237,11 +234,11 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Join in Named Frame",
             description: "Create a new frame node around the selected nodes and name it immediately",
             flag: UNDO,
-            steps: &[
+            steps: vec![
                 step("NODE_OT_join"),
                 step_props(
                     "WM_OT_call_panel",
-                    &[
+                    vec![
                         MacroProperty {
                             name: "name",
                             value: MacroPropertyValue::String("TOPBAR_PT_name"),
@@ -256,17 +253,17 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Move and Attach",
             description: "Move nodes and attach to frame",
             flag: UNDO | REGISTER,
-            steps: &[step("TRANSFORM_OT_translate"), step("NODE_OT_attach")],
+            steps: vec![step("TRANSFORM_OT_translate"), step("NODE_OT_attach")],
         },
         OperatorMacro {
             idname: "NODE_OT_translate_attach_remove_on_cancel",
             name: "Move and Attach",
             description: "Move nodes and attach to frame",
             flag: UNDO | REGISTER,
-            steps: &[
+            steps: vec![
                 step_props(
                     "TRANSFORM_OT_translate",
-                    &[
+                    vec![
                         bool_prop("remove_on_cancel", true),
                         bool_prop("view2d_edge_pan", true),
                     ],
@@ -279,7 +276,7 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Detach and Move",
             description: "Detach nodes, move and attach to frame",
             flag: UNDO | REGISTER,
-            steps: &[
+            steps: vec![
                 step("NODE_OT_detach"),
                 step("TRANSFORM_OT_translate"),
                 step("NODE_OT_attach"),
@@ -290,8 +287,8 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Duplicate",
             description: "Duplicate selected nodes and move them",
             flag: UNDO | REGISTER,
-            steps: &[
-                step_props("NODE_OT_duplicate", &[bool_prop("linked", false)]),
+            steps: vec![
+                step_props("NODE_OT_duplicate", vec![bool_prop("linked", false)]),
                 step("NODE_OT_translate_attach"),
             ],
         },
@@ -300,8 +297,8 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Duplicate Linked",
             description: "Duplicate selected nodes, but not their node trees, and move them",
             flag: UNDO | REGISTER,
-            steps: &[
-                step_props("NODE_OT_duplicate", &[bool_prop("linked", true)]),
+            steps: vec![
+                step_props("NODE_OT_duplicate", vec![bool_prop("linked", true)]),
                 step("NODE_OT_translate_attach"),
             ],
         },
@@ -310,8 +307,8 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Duplicate",
             description: "Duplicate selected nodes keeping input links and move them",
             flag: UNDO | REGISTER,
-            steps: &[
-                step_props("NODE_OT_duplicate", &[bool_prop("keep_inputs", true)]),
+            steps: vec![
+                step_props("NODE_OT_duplicate", vec![bool_prop("keep_inputs", true)]),
                 step("NODE_OT_translate_attach"),
             ],
         },
@@ -320,28 +317,28 @@ pub fn ed_operatormacros_node() -> Vec<OperatorMacro> {
             name: "Detach",
             description: "Move a node to detach links",
             flag: UNDO | REGISTER,
-            steps: &[step("NODE_OT_links_detach"), step("TRANSFORM_OT_translate")],
+            steps: vec![step("NODE_OT_links_detach"), step("TRANSFORM_OT_translate")],
         },
         OperatorMacro {
             idname: "NODE_OT_move_detach_links_release",
             name: "Detach",
             description: "Move a node to detach links",
             flag: UNDO | REGISTER,
-            steps: &[step("NODE_OT_links_detach"), step("NODE_OT_translate_attach")],
+            steps: vec![step("NODE_OT_links_detach"), step("NODE_OT_translate_attach")],
         },
         OperatorMacro {
             idname: "NODE_OT_delete_copy_reconnect",
             name: "Delete with Copy and Reconnect",
             description: "Copy nodes to clipboard, remove and reconnect them.",
             flag: UNDO | REGISTER,
-            steps: &[step("NODE_OT_clipboard_copy"), step("NODE_OT_delete_reconnect")],
+            steps: vec![step("NODE_OT_clipboard_copy"), step("NODE_OT_delete_reconnect")],
         },
         OperatorMacro {
             idname: "NODE_OT_duplicate_compositing_node_group",
             name: "New Compositing Node Group",
             description: "Duplicate the currently assigned compositing node group.",
             flag: UNDO | REGISTER,
-            steps: &[step("SCENE_OT_duplicate_compositor_effect_node_group")],
+            steps: vec![step("SCENE_OT_duplicate_compositor_effect_node_group")],
         },
     ]
 }

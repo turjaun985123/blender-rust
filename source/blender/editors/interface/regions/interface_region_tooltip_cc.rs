@@ -323,13 +323,14 @@ pub fn tooltip_data_from_tool(input: &ToolTipInput) -> Option<TooltipData> {
     }
     if !input.is_quick_tip {
         if let Some(desc) = &input.description {
+            let pad = !data.fields.is_empty();
             tooltip_text_field_add(
                 &mut data,
                 tooltip_with_period(desc),
                 "",
                 TooltipStyle::Normal,
                 TooltipColorId::Main,
-                !data.fields.is_empty(),
+                pad,
             );
         }
         if let Some(shortcut) = &input.shortcut {
@@ -518,13 +519,14 @@ pub fn tooltip_uibut_python_add(data: &mut TooltipData, input: &ButtonPythonInpu
         } else {
             format!("Python: {}.{}", input.rna_struct, input.rna_prop)
         };
+        let pad = !data.fields.is_empty();
         tooltip_text_field_add(
             data,
             text,
             "",
             TooltipStyle::Mono,
             TooltipColorId::Dimmed,
-            !data.fields.is_empty(),
+            pad,
         );
         if input.has_owner_id {
             tooltip_text_field_add(
@@ -550,13 +552,14 @@ pub fn tooltip_uibut_icon_add(
         return;
     }
     if let Some(name) = icon_name {
+        let pad = !data.fields.is_empty();
         tooltip_text_field_add(
             data,
             format!("Icon: {name}"),
             "",
             TooltipStyle::Mono,
             TooltipColorId::Dimmed,
-            !data.fields.is_empty(),
+            pad,
         );
     }
 }
@@ -599,34 +602,37 @@ pub fn tooltip_data_from_button(input: &ButtonTipInput) -> Option<TooltipData> {
     if !input.is_quick_tip {
         if let Some(desc) = &input.description {
             if !desc.is_empty() {
+                let pad = !data.fields.is_empty();
                 tooltip_text_field_add(
                     &mut data,
                     tooltip_with_period(desc),
                     "",
                     TooltipStyle::Normal,
                     TooltipColorId::Main,
-                    !data.fields.is_empty(),
+                    pad,
                 );
             }
         }
         if let Some(hint) = &input.disabled_hint {
+            let pad = !data.fields.is_empty();
             tooltip_text_field_add(
                 &mut data,
                 hint.clone(),
                 "",
                 TooltipStyle::Normal,
                 TooltipColorId::Alert,
-                !data.fields.is_empty(),
+                pad,
             );
         }
         if let Some(shortcut) = &input.shortcut {
+            let pad = !data.fields.is_empty();
             tooltip_text_field_add(
                 &mut data,
                 format!("Shortcut: {shortcut}"),
                 "",
                 TooltipStyle::Normal,
                 TooltipColorId::Value,
-                !data.fields.is_empty(),
+                pad,
             );
         }
         if input.show_python {
@@ -672,13 +678,14 @@ pub fn tooltip_data_from_gizmo(input: &GizmoTipInput) -> Option<TooltipData> {
         );
     }
     if let Some(desc) = &input.description {
+        let pad = !data.fields.is_empty();
         tooltip_text_field_add(
             &mut data,
             tooltip_with_period(desc),
             "",
             TooltipStyle::Normal,
             TooltipColorId::Main,
-            !data.fields.is_empty(),
+            pad,
         );
     }
     tooltip_data_append_from_keymap(&mut data, &input.actions, input.show_python);

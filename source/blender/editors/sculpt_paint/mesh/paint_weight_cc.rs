@@ -66,7 +66,7 @@ pub fn undo_lock_relative(weight: f32, old_weight: f32, locked_weight: f32,
         weight * (free_weight - old_weight) / (1.0 - weight)
     } else { 1.0 }
 }
-fn valid(dv: &DeformVert, validmap: &[bool]) -> impl Iterator<Item = usize> + '_ {
+fn valid<'a>(dv: &'a DeformVert, validmap: &'a [bool]) -> impl Iterator<Item = usize> + 'a {
     dv.iter().enumerate()
         .filter(move |(_, (g, _))| *g >= 0 && validmap.get(*g as usize).copied().unwrap_or(false))
         .map(|(i, _)| i)

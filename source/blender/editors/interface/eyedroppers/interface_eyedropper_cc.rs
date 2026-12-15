@@ -52,7 +52,7 @@ pub struct ModalKeyMap {
     pub operators: Vec<String>,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum EyedropperAction {
     EnsureModalKeyMap { name: String },
     AssignModalKeyMap { keymap: String, operator: String },

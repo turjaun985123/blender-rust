@@ -42,8 +42,10 @@ pub fn reverse_points(curve:&mut Curve,start:usize,end:usize){
   curve.points[start..end].reverse();
   if curve.handle_left.len()>=end{curve.handle_left[start..end].reverse();}
   if curve.handle_right.len()>=end{curve.handle_right[start..end].reverse();}
-  swap_handle_attributes(&mut curve.handle_left[start..end.min(curve.handle_left.len())],
-                         &mut curve.handle_right[start..end.min(curve.handle_right.len())]);}
+  let (left_end, right_end) = (end.min(curve.handle_left.len()),
+                               end.min(curve.handle_right.len()));
+  swap_handle_attributes(&mut curve.handle_left[start..left_end],
+                         &mut curve.handle_right[start..right_end]);}
 fn endpoints(curves:&[Curve],r:PointsRange)->(Vec3,Vec3){
   let pts=range_points(&curves[r.curve],r,false);
   (*pts.first().unwrap_or(&Vec3::default()),*pts.last().unwrap_or(&Vec3::default()))}

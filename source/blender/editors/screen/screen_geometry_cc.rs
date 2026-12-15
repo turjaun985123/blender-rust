@@ -258,7 +258,7 @@ pub fn vertices_scale(
         if global_areas.verts[area.v[0]].y as i32 > window_rect.ymin {
             height += p.pixel_size;
         }
-        if global_areas.verts[area.v[1]].y as i32 < window_rect.ymax - 1 {
+        if (global_areas.verts[area.v[1]].y as i32) < window_rect.ymax - 1 {
             height += p.pixel_size;
         }
         let (xmin, xmax) = (window_rect.xmin as i16, (window_rect.xmax - 1) as i16);
@@ -321,7 +321,7 @@ pub fn find_area_split_point(
         if (map.verts[area.v[1]].y as i32) < window_rect.ymax - 1 {
             area_min += pixel_size;
         }
-        if y - v1.y as i32 < area_min {
+        if y - (v1.y as i32) < area_min {
             y = v1.y as i32 + area_min;
         } else if map.verts[area.v[1]].y as i32 - y < area_min {
             y = map.verts[area.v[1]].y as i32 - area_min;
@@ -336,7 +336,7 @@ pub fn find_area_split_point(
         if (map.verts[area.v[3]].x as i32) < window_rect.xmax - 1 {
             area_min += pixel_size;
         }
-        if x - v1.x as i32 < area_min {
+        if x - (v1.x as i32) < area_min {
             x = v1.x as i32 + area_min;
         } else if map.verts[area.v[3]].x as i32 - x < area_min {
             x = map.verts[area.v[3]].x as i32 - area_min;

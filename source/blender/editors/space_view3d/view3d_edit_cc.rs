@@ -135,7 +135,7 @@ impl ViewState {
         self.redraw_tagged=true; OpStatus::Finished }
     pub fn toggle_xray(&mut self)->OpStatus{ self.xray=!self.xray; self.redraw_tagged=true; OpStatus::Finished }
 }
-pub fn wrap_angle(a:f32)->f32{ let pi=std::f32::consts::PI; let mut x=a%(2.0*pi); if x>pi{x-=2.0*pi;} if x<-pi{x+=2.0*pi;} x }
+pub fn wrap_angle(a:f32)->f32{ let pi=std::f32::consts::PI; let mut x=a%(2.0*pi); if x>pi{x-=2.0*pi;} if x < -pi{x+=2.0*pi;} x }
 #[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum NavigationMethod { Fly, Walk }
 pub fn navigate_operator_idname(m:NavigationMethod)->&'static str{ match m {NavigationMethod::Fly=>"VIEW3D_OT_fly", NavigationMethod::Walk=>"VIEW3D_OT_walk"} }
 #[derive(Clone,Debug,Default)] pub struct CameraBgImages { pub paths: Vec<String>, pub override_library: bool }

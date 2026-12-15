@@ -48,8 +48,8 @@ pub fn get_editable_fcurves(curves: &[FCurveRef], only_selected: bool) -> Vec<u6
 }
 
 /// Summary tree group names, rebuilt when the channel generation moved.
-pub fn get_summary_tree(runtime: &mut SpaceGraphRuntime, curves: &[FCurveRef],
-                        generation: u64) -> (&[String], Vec<GraphSpaceAction>) {
+pub fn get_summary_tree<'a>(runtime: &'a mut SpaceGraphRuntime, curves: &[FCurveRef],
+                        generation: u64) -> (&'a [String], Vec<GraphSpaceAction>) {
     let mut actions = Vec::new();
     if runtime.summary_generation != generation {
         runtime.summary_names.clear();

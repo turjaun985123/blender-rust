@@ -737,13 +737,15 @@ impl VGroupObject {
             return false;
         };
         let source = self.verts[active].clone();
+        let locked: Vec<bool> = self.groups.iter().map(|g| g.locked).collect();
+        let editable = |g: usize| locked.get(g).is_some_and(|l| !l);
         for vert in self.selected_verts() {
             if vert == active {
                 continue;
             }
-            self.verts[vert].retain(|(g, _)| !self.editable(*g));
+            self.verts[vert].retain(|(g, _)| !editable(*g));
             for (group, w) in &source {
-                if self.editable(*group) {
+                if editable(*group) {
                     self.vert_add(vert, *group, *w, false);
                 }
             }

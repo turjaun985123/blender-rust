@@ -108,7 +108,7 @@ impl Default for FillProps{fn default()->Self{Self{invert:false,precision:false}
 pub fn point_in_polygon(p:[f32;2],polygon:&[[f32;2]])->bool{
     let mut inside=false;let n=polygon.len();if n<3{return false;}
     let mut j=n-1;
-    for i in 0..n{let (xi,yi)=polygon[i];let (xj,yj)=polygon[j];
+    for i in 0..n{let [xi,yi]=polygon[i];let [xj,yj]=polygon[j];
         if (yi>p[1])!=(yj>p[1]){
             let x=xi+(p[1]-yi)/(yj-yi)*(xj-xi);
             if p[0]<x{inside=!inside;}}

@@ -350,9 +350,12 @@ pub fn insert_bezt_to_nurb(cu: &mut EditCurve, nu_index: usize, data: &CutData)
     new_bezt.h2 = HandleType::Align;
     let mut handle_prev = prev.vec[2];
     let mut handle_next = next.vec[0];
+    let (mut new_h0, mut new_h2) = (new_bezt.vec[0], new_bezt.vec[2]);
     calculate_new_bezier_point(prev.vec[1], &mut handle_prev,
-                               &mut new_bezt.vec[0], &mut new_bezt.vec[2],
+                               &mut new_h0, &mut new_h2,
                                &mut handle_next, next.vec[1], data.parameter);
+    new_bezt.vec[0] = new_h0;
+    new_bezt.vec[2] = new_h2;
     nu.bezt[prev_index].vec[2] = handle_prev;
     if next_index != prev_index { nu.bezt[next_index].vec[0] = handle_next; }
     nu.bezt.insert(index, new_bezt);

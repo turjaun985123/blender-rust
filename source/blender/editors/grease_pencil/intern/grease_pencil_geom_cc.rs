@@ -128,6 +128,6 @@ pub fn closest_point_on_curve(curve:&Curve,p:Vec2)->Option<(usize,f32,Vec2)>{
    assert_eq!(polyline_detect_corners(&pts,30.,false),vec![1]);}
  #[test]fn outline_area(){let c=Curve{points:vec![Vec2::new(0.,0.),Vec2::new(2.,0.)],radii:vec![0.5,0.5],cyclic:false,material:0};
    assert!(polygon_area(&create_curve_outline(&c,CapType::Flat)).abs()>1.9);}
- #[test]fn merge_endpoints(){let a=Curve{points:vec![Vec2::new(0.,0.),Vec2::new(1.,0.)],radii:vec![.1,.1],cyclic:false,material:0};
-   let b=Curve{points:vec![Vec2::new(2.,0.),Vec2::new(1.05,0.)],radii:vec![.1,.1],cyclic:false,material:0};
+ #[test]fn merge_endpoints(){let a=Curve{points:vec![Vec2::new(0.,0.),Vec2::new(1.,0.)],radii:vec![0.1,0.1],cyclic:false,material:0};
+   let b=Curve{points:vec![Vec2::new(2.,0.),Vec2::new(1.05,0.)],radii:vec![0.1,0.1],cyclic:false,material:0};
    let m=curves_merge_endpoints(vec![a,b],0.1);assert_eq!(m.len(),1);assert_eq!(m[0].points.len(),4);}}

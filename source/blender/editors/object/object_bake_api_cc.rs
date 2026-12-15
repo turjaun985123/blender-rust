@@ -837,7 +837,7 @@ pub const BAKE_PROPS: &[PropDef] = &[
     prop("uv_layer", "string", "UV Layer", "UV layer to override active", ""),
 ];
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct OperatorDef {
     pub name: &'static str,
     pub description: &'static str,

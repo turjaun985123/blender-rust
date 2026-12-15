@@ -139,12 +139,13 @@ pub fn strip_modifier_duplicate_exec(strip: &mut Strip, name: &str) -> OpStatus 
 /// Equalizer presets: 1 = Unique, 2 = Double, 3 = Triplet.
 pub fn strip_modifier_equalizer_redefine_exec(strip: &mut Strip, name: &str, graphs: u32) -> OpStatus {
     if !(1..=3).contains(&graphs) { return OpStatus::Cancelled; }
-    let Some(m) = strip.modifiers.iter_mut()
-        .find(|m| m.name == name && m.mod_type == MOD_SOUND_EQUALIZER)
-        .or_else(|| strip.modifiers.iter_mut().find(|m| m.is_active())) else {
+    let index = strip.modifiers.iter()
+        .position(|m| m.name == name && m.mod_type == MOD_SOUND_EQUALIZER)
+        .or_else(|| strip.modifiers.iter().position(|m| m.is_active()));
+    let Some(index) = index else {
         return OpStatus::Cancelled;
     };
-    m.equalizer_graphs = graphs;
+    strip.modifiers[index].equalizer_graphs = graphs;
     OpStatus::Finished
 }
 pub fn modifier_move_to_index_exec(strip: &mut Strip, name: &str, index: i32) -> OpStatus {

@@ -820,7 +820,7 @@ pub fn icon_draw_rect_geometry(
 }
 
 /// Inputs `icon_draw_size` reads from theme/icon state.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct IconDrawParams {
     pub x: f32,
     pub y: f32,

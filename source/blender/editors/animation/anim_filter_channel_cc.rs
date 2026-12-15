@@ -1098,8 +1098,9 @@ impl DataChannel {
         if self.data_type == DataChannelType::Sentinel {
             return;
         }
+        let time_mapping = self.time_mapping;
         for key in &mut self.keys {
-            let scene = self.scene_frame(key.frame);
+            let scene = time_mapping.0 + key.frame * time_mapping.1;
             if scene < range.0 || scene > range.1 {
                 continue;
             }

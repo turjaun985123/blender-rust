@@ -12,7 +12,7 @@ pub struct ChannelDrawContext {
     pub view_min_y: f32, pub view_max_y: f32,
 }
 /// One channel row rectangle in region coordinates.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ChannelRow { pub channel: i32, pub y_min: f32, pub y_max: f32, pub label: String }
 /// Channels are 1-based; row height comes from the timeline channel height.
 pub fn channel_y_range(channel: i32, channel_height: f32) -> (f32, f32) {

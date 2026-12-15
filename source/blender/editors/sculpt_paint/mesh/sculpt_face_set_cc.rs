@@ -150,6 +150,13 @@ pub fn init_op_exec(mode: InitMode, threshold: f32, mesh: &mut FaceSetMesh) -> b
     let separated = |a: usize, b: usize, mesh: &FaceSetMesh| -> bool {
         mesh.separated_pairs.contains(&(a, b)) || mesh.separated_pairs.contains(&(b, a))
     };
+    let old_sets = mesh.face_sets.clone();
+    let mut assigned = vec![false; mesh.face_sets.len()];
+    let mut next_id = 1;
+    for start in 0..mesh.face_sets.len() {
+        if assigned[start] { continue; }
+        // FaceSetBoundaries keeps existing ids per region where possible.
+        let region = {
     let can_cross = |a: usize, b: usize| -> bool {
         match mode {
             InitMode::LooseParts => true,
@@ -166,13 +173,8 @@ pub fn init_op_exec(mode: InitMode, threshold: f32, mesh: &mut FaceSetMesh) -> b
             | InitMode::BevelWeight => !separated(a, b, mesh),
         }
     };
-    let old_sets = mesh.face_sets.clone();
-    let mut assigned = vec![false; mesh.face_sets.len()];
-    let mut next_id = 1;
-    for start in 0..mesh.face_sets.len() {
-        if assigned[start] { continue; }
-        // FaceSetBoundaries keeps existing ids per region where possible.
-        let region = flood_fill(mesh, start, &assigned, &can_cross);
+        flood_fill(mesh, start, &assigned, &can_cross)
+        };
         let id = if mode == InitMode::FaceSetBoundaries
             && old_sets[start] != FACE_SET_NONE_ID {
             old_sets[start]
