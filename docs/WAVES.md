@@ -54,7 +54,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/windowmanager (Wave 14) | 27 | 54 | 0 | 35,845 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture, WM5 gizmo/wm_cursors/dragdrop, WM6 (8, module complete) |
 
-| source/blender/io (Wave 17) | 114 | 180 | 56 | 46,205 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common |
+| source/blender/io (Wave 17) | 116 | 230 | 4 | 57,316 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common, IO7 |
 
 | source/blender/draw (Wave 11) | 231 | 196 | 138 | 65,579 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders, DRW8 overlay engine/shaders, DRW9 overlay headers, DRW10 gpencil/image/overlay armature, DRW11 (54 eevee shaders/gpencil), DRW12 |
 
@@ -66,4 +66,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 12 | 24 | 116 | 4,195 | GH1 (36 window/XR) |
 
-Cumulative: 2579 written + 3484 written-partial + 5717 stub = 11,782.
+Cumulative: 2581 written + 3534 written-partial + 5665 stub = 11,782.
