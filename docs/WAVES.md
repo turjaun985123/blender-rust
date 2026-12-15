@@ -120,4 +120,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/wayland_dynload (Wave 23) | 6 | 4 | 0 | 1,909 | intern/wayland_dynload |
 
-Cumulative: 3998 written + 4757 written-partial + 3025 stub = 11,782.
+| source/blender/render (Wave 27) | 6 | 11 | 27 | 5,891 | render |
+
+Cumulative: 4004 written + 4767 written-partial + 3009 stub = 11,782.
