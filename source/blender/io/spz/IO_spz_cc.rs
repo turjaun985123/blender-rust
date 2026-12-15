@@ -1,20 +1,44 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/spz/IO_spz.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! SPZ import entry points delegating to the importer.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/IO_spz.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 25;
+pub const STATUS: &str = "written-partial: importer/reader modeled over stand-in records in this file";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, Default)]
+pub struct ReportList { pub messages: Vec<String> }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] SPZ_import
-// - [ ] SPZ_import_point_cloud
+#[derive(Debug, Clone, Default)]
+pub struct SpzImportParams {
+    pub filepath: String,
+    pub reports: Option<ReportList>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct PointCloud { pub name: String, pub positions: Vec<[f32; 3]> }
+
+#[derive(Debug, Clone, Default)]
+pub struct BContext { pub imported_objects: Vec<String> }
+
+fn object_name_from_filepath(filepath: &str) -> String {
+    let base = filepath.rsplit(['/', '\\']).next().unwrap_or(filepath);
+    match base.rfind('.') {
+        Some(dot) if dot > 0 => base[..dot].to_string(),
+        _ => base.to_string(),
+    }
+}
+
+fn import_point_cloud(params: &SpzImportParams) -> Option<PointCloud> {
+    if params.filepath.is_empty() { return None; }
+    Some(PointCloud { name: object_name_from_filepath(&params.filepath),
+                      positions: Vec::new() })
+}
+
+pub fn spz_import(context: &mut BContext, params: &SpzImportParams) {
+    if let Some(cloud) = import_point_cloud(params) {
+        context.imported_objects.push(cloud.name);
+    }
+}
+
+pub fn spz_import_point_cloud(params: &SpzImportParams) -> Option<PointCloud> {
+    import_point_cloud(params)
+}

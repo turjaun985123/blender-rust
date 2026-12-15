@@ -54,7 +54,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/windowmanager (Wave 14) | 14 | 27 | 40 | 13,640 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window |
 
-| source/blender/io (Wave 17) | 58 | 66 | 226 | 16,911 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers |
+| source/blender/io (Wave 17) | 66 | 128 | 156 | 33,559 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra |
 
 | source/blender/draw (Wave 11) | 55 | 25 | 485 | 19,857 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 45 | 72 | 409 | 5,594 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map |
 
-Cumulative: 1740 written + 2217 written-partial + 7825 stub = 11,782.
+Cumulative: 1770 written + 2281 written-partial + 7731 stub = 11,782.

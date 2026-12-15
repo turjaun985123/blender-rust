@@ -1,20 +1,28 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/stl/importer/stl_import_ascii_reader.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! ASCII STL reader interface with the format grammar.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_ascii_reader.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written-partial: Mesh modeled as a stand-in record";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// ASCII STL grammar:
+/// solid name
+///   facet normal ni nj nk
+///     outer loop
+///       vertex v1x v1y v1z
+///       vertex v2x v2y v2z
+///       vertex v3x v3y v3z
+///     endloop
+///   endfacet
+/// endsolid name
+pub const ASCII_GRAMMAR_TOKENS: &[&str] = &[
+    "solid", "facet", "normal", "outer", "loop", "vertex",
+    "endloop", "endfacet", "endsolid",
+];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Mesh
-// - [ ] io
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Mesh {
+    pub positions: Vec<[f32; 3]>,
+    pub corner_verts: Vec<i32>,
+    pub face_offsets: Vec<i32>,
+    pub loop_normals: Vec<[f32; 3]>,
+}

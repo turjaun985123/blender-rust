@@ -1,22 +1,29 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/spz/IO_spz.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Public SPZ import interface: import parameters and entry points.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/IO_spz.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 29;
+pub const STATUS: &str = "written-partial: bContext/PointCloud/ReportList modeled as stand-in records";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, Default)]
+pub struct ReportList { pub messages: Vec<String> }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] bContext
-// - [ ] PointCloud
-// - [ ] ReportList
-// - [ ] SPZImportParams
+#[derive(Debug, Clone, Default)]
+pub struct SpzImportParams {
+    /// Full path to the source SPZ file to import.
+    pub filepath: String,
+    pub reports: Option<ReportList>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct PointCloud {
+    pub name: String,
+    pub positions: Vec<[f32; 3]>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct BContext {
+    pub scene_name: String,
+    pub has_editable_collection: bool,
+    pub imported_objects: Vec<String>,
+    pub warnings: Vec<String>,
+}
