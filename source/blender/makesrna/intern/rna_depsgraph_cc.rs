@@ -1,47 +1,439 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/intern/rna_depsgraph.cc`.
+//! RNA surface for the dependency graph: evaluated object instances,
+//! update records, collections over IDs/objects/instances/updates, and
+//! the debug/update functions.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Local stand-ins hold evaluated data explicitly. The real depsgraph
+//! evaluation, dupli generation and graphviz/gnuplot emitters are the
+//! named omissions; iterator ping-pong semantics (previous item stays
+//! readable after advancing) are reproduced.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_depsgraph.cc";
+pub const ORIGINAL_LINES: usize = 864;
+pub const STATUS: &str = "written-partial: real depsgraph evaluation/iteration over evaluated IDs, dupli-object generation, DEG debug graphviz/gnuplot emitters, Python instance invalidation";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 864;
+pub const STATS_MAX_SIZE: usize = 16384;
+pub const MAX_DUPLI_RECUR: usize = 8;
+pub const FILE_MAX: i32 = 1024;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const DAG_EVAL_VIEWPORT: i32 = 0;
+pub const DAG_EVAL_RENDER: i32 = 1;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] RNA_DepsgraphIterator
-// - [ ] RNA_Depsgraph_Instances_Iterator
-// - [ ] rna_DepsgraphIterator_instance
-// - [ ] rna_DepsgraphObjectInstance_object_get
-// - [ ] rna_DepsgraphObjectInstance_is_instance_get
-// - [ ] rna_DepsgraphObjectInstance_instance_object_get
-// - [ ] rna_DepsgraphObjectInstance_show_self_get
-// - [ ] rna_DepsgraphObjectInstance_show_particles_get
-// - [ ] rna_DepsgraphObjectInstance_parent_get
-// - [ ] rna_DepsgraphObjectInstance_particle_system_get
-// - [ ] rna_DepsgraphObjectInstance_persistent_id_get
-// - [ ] rna_DepsgraphObjectInstance_random_id_get
-// - [ ] rna_DepsgraphObjectInstance_matrix_world_get
-// - [ ] rna_DepsgraphObjectInstance_orco_get
-// - [ ] rna_DepsgraphObjectInstance_uv_get
-// - [ ] rna_Depsgraph_mode_get
-// - [ ] rna_DepsgraphUpdate_id_get
-// - [ ] rna_DepsgraphUpdate_is_updated_transform_get
-// - [ ] rna_DepsgraphUpdate_is_updated_shading_get
-// - [ ] rna_DepsgraphUpdate_is_updated_geometry_get
-// - [ ] rna_Depsgraph_debug_relations_graphviz
-// - [ ] rna_Depsgraph_debug_stats_gnuplot
-// - [ ] rna_Depsgraph_debug_tag_update
-// - [ ] rna_Depsgraph_debug_stats
-// - [ ] rna_Depsgraph_update
-// - [ ] rna_Depsgraph_objects_begin
-// - [ ] rna_Depsgraph_objects_next
-// - [ ] rna_Depsgraph_objects_end
-// - [ ] rna_Depsgraph_objects_get
+pub const ID_RECALC_TRANSFORM: u32 = 1 << 0;
+pub const ID_RECALC_GEOMETRY: u32 = 1 << 1;
+pub const ID_RECALC_ANIMATION: u32 = 1 << 2;
+pub const ID_RECALC_SHADING: u32 = 1 << 7;
+pub const ID_RECALC_ALL: u32 = 0xffff_ffff;
+
+pub const OB_VISIBLE_SELF: i32 = 1;
+pub const OB_VISIBLE_PARTICLES: i32 = 2;
+pub const OB_VISIBLE_INSTANCES: i32 = 4;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PropDef {
+    pub identifier: &'static str, pub kind: &'static str, pub subtype: &'static str,
+    pub label: &'static str, pub description: &'static str, pub sdna: &'static str,
+    pub sdna_flag: &'static str, pub struct_type: &'static str,
+    pub hard_min: f64, pub hard_max: f64, pub soft_min: f64, pub soft_max: f64,
+    pub step: f64, pub precision: i32, pub animatable: bool, pub editable: bool,
+    pub update: &'static str, pub items: &'static str, pub default_value: &'static str,
+}
+#[allow(clippy::too_many_arguments)]
+pub const fn p(identifier: &'static str, kind: &'static str, subtype: &'static str, label: &'static str, description: &'static str, sdna: &'static str, sdna_flag: &'static str, struct_type: &'static str, hard_min: f64, hard_max: f64, soft_min: f64, soft_max: f64, step: f64, precision: i32, animatable: bool, editable: bool, update: &'static str, items: &'static str, default_value: &'static str) -> PropDef {
+    PropDef { identifier, kind, subtype, label, description, sdna, sdna_flag, struct_type, hard_min, hard_max, soft_min, soft_max, step, precision, animatable, editable, update, items, default_value }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EnumItem { pub value: i32, pub identifier: &'static str, pub icon: i32, pub name: &'static str, pub description: &'static str }
+
+pub const ENUM_DEPSGRAPH_MODE_ITEMS: &[EnumItem] = &[
+    EnumItem { value: DAG_EVAL_VIEWPORT, identifier: "VIEWPORT", icon: 0, name: "Viewport", description: "Viewport non-rendered mode" },
+    EnumItem { value: DAG_EVAL_RENDER, identifier: "RENDER", icon: 0, name: "Render", description: "Render" },
+];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StructDef { pub identifier: &'static str, pub label: &'static str, pub description: &'static str }
+pub const STRUCTS: &[StructDef] = &[
+    StructDef { identifier: "DepsgraphObjectInstance", label: "Dependency Graph Object Instance", description: "Extended information about dependency graph object iterator (Warning: All data here is 'evaluated' one, not original .blend IDs)" },
+    StructDef { identifier: "DepsgraphUpdate", label: "Dependency Graph Update", description: "Information about ID that was updated" },
+    StructDef { identifier: "Depsgraph", label: "Dependency Graph", description: "" },
+];
+
+pub const DEPSGRAPH_PROPERTIES: &[PropDef] = &[
+    p("object","pointer","PROP_NONE","Object","Evaluated object the iterator points to","","","Object",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("show_self","bool","PROP_NONE","Show Self","The object geometry itself should be visible in the render","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("show_particles","bool","PROP_NONE","Show Particles","Particles part of the object should be visible in the render","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("is_instance","bool","PROP_NONE","Is Instance","Denotes if the object is generated by another object","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("instance_object","pointer","PROP_NONE","Instance Object","Evaluated object which is being instanced by this iterator","","","Object",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("parent","pointer","PROP_NONE","Parent","If the object is an instance, the parent object that generated it","","","Object",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("particle_system","pointer","PROP_NONE","Particle System","Evaluated particle system that this object was instanced from","","","ParticleSystem",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("persistent_id","int_array","PROP_NONE","Persistent ID","Persistent identifier for inter-frame matching of objects with motion blur","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("random_id","int","PROP_UNSIGNED","Instance Random ID","Random id for this instance, typically for randomized shading","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("matrix_world","float_array","PROP_MATRIX","Generated Matrix","Generated transform matrix in world space","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("orco","float_array","PROP_TRANSLATION","Generated Coordinates","Generated coordinates in parent object space","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("uv","float_array","PROP_NONE","UV Coordinates","UV coordinates in parent object space","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("id","pointer","PROP_NONE","ID","Updated data-block","","","ID",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("is_updated_transform","bool","PROP_NONE","Transform","Object transformation is updated","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("is_updated_geometry","bool","PROP_NONE","Geometry","Object geometry is updated","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("is_updated_shading","bool","PROP_NONE","Shading","Object shading is updated","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,false,false,"","",""),
+    p("mode","enum","PROP_NONE","Mode","Evaluation mode","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,false,"","enum_depsgraph_mode_items",""),
+    p("debug_relations_graphviz","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("debug_stats_gnuplot","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("debug_tag_update","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("debug_stats","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("update","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("scene","pointer","PROP_NONE","Scene","Original scene dependency graph is built for","","","Scene",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,false,"","",""),
+    p("view_layer","pointer","PROP_NONE","View Layer","Original view layer dependency graph is built for","","","ViewLayer",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,false,"","",""),
+    p("id_eval_get","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("id_type_updated","function","PROP_NONE","","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("scene_eval","pointer","PROP_NONE","Scene","Scene at its evaluated state","","","Scene",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,false,"","",""),
+    p("view_layer_eval","pointer","PROP_NONE","View Layer","View layer at its evaluated state","","","ViewLayer",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,false,"","",""),
+    p("ids","collection","PROP_NONE","IDs","All evaluated data-blocks","","","ID",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("objects","collection","PROP_NONE","Objects","Evaluated objects in the dependency graph","","","Object",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("object_instances","collection","PROP_NONE","Object Instances","All object instances to display or render  (Warning: Only use this as an iterator, never as a sequence,  and do not keep any references to its items)","","","DepsgraphObjectInstance",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("updates","collection","PROP_NONE","Updates","Updates to data-blocks","","","DepsgraphUpdate",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+];
+pub const DEPSGRAPH_FUNCTION_PARAMETERS: &[PropDef] = &[
+    p("filepath","string","PROP_FILEPATH","File Name","Optional output path for the graphviz debug file","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("dot_graph","string","PROP_NONE","Dot Graph","Graph in dot format","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("filepath","string","PROP_FILEPATH","File Name","Output path for the gnuplot debug file","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("output_filepath","string","PROP_FILEPATH","Output File Name","File name where gnuplot script will save the result","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("result","string","PROP_NONE","result","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("id","pointer","PROP_NONE","","Original ID to get evaluated complementary part for","","","ID",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("id_eval","pointer","PROP_NONE","","Evaluated ID for the given original one","","","ID",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+    p("id_type","enum","PROP_NONE","ID Type","","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","rna_enum_id_type_items",""),
+    p("updated","bool","PROP_NONE","Updated","True if any data-block with this type was added, updated or removed","","","",f64::NAN,f64::NAN,f64::NAN,f64::NAN,0.0,0,true,true,"","",""),
+];
+
+/// An evaluated data-block in the local model.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Id {
+    pub name: String,
+    /// Two-letter ID code packed as in DNA names, e.g. `ID_OB`.
+    pub id_type: i32,
+    pub recalc: u32,
+    /// For objects: recalc flags of the object data, if any.
+    pub data_recalc: Option<u32>,
+    pub matrix_world: [f32; 16],
+    pub visibility: i32,
+}
+
+pub const ID_OB: i32 = 0x4f42; // 'OB'
+
+impl Id {
+    pub fn object(name: &str) -> Self {
+        Self { name: name.into(), id_type: ID_OB, recalc: 0, data_recalc: None,
+               matrix_world: identity(), visibility: OB_VISIBLE_SELF | OB_VISIBLE_PARTICLES | OB_VISIBLE_INSTANCES }
+    }
+}
+
+pub fn identity() -> [f32; 16] {
+    let mut m = [0.0; 16];
+    m[0] = 1.0; m[5] = 1.0; m[10] = 1.0; m[15] = 1.0;
+    m
+}
+
+/// Dupli/instance payload attached to an iterated object, when present.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DupliObject {
+    pub object_name: String,
+    pub parent_name: Option<String>,
+    pub particle_system: Option<String>,
+    pub persistent_id: [i32; MAX_DUPLI_RECUR],
+    pub random_id: u32,
+    pub matrix: [f32; 16],
+    pub orco: [f32; 3],
+    pub uv: [f32; 2],
+}
+
+/// One item of the `object_instances` collection.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DepsgraphObjectInstance {
+    pub object: Id,
+    pub dupli: Option<DupliObject>,
+}
+
+impl DepsgraphObjectInstance {
+    pub fn object(&self) -> &Id { &self.object }
+    pub fn is_instance(&self) -> bool { self.dupli.is_some() }
+    pub fn instance_object(&self) -> Option<&str> {
+        self.dupli.as_ref().map(|d| d.object_name.as_str())
+    }
+    pub fn show_self(&self) -> bool { self.object.visibility & OB_VISIBLE_SELF != 0 }
+    pub fn show_particles(&self) -> bool { self.object.visibility & OB_VISIBLE_PARTICLES != 0 }
+    pub fn parent(&self) -> Option<&str> {
+        self.dupli.as_ref().and_then(|d| d.parent_name.as_deref())
+    }
+    pub fn particle_system(&self) -> Option<&str> {
+        self.dupli.as_ref().and_then(|d| d.particle_system.as_deref())
+    }
+    pub fn persistent_id(&self) -> [i32; MAX_DUPLI_RECUR] {
+        self.dupli.as_ref().map_or([0; MAX_DUPLI_RECUR], |d| d.persistent_id)
+    }
+    pub fn random_id(&self) -> u32 {
+        self.dupli.as_ref().map_or(0, |d| d.random_id)
+    }
+    pub fn matrix_world(&self) -> [f32; 16] {
+        self.dupli.as_ref().map_or(self.object.matrix_world, |d| d.matrix)
+    }
+    pub fn orco(&self) -> [f32; 3] { self.dupli.as_ref().map_or([0.0; 3], |d| d.orco) }
+    pub fn uv(&self) -> [f32; 2] { self.dupli.as_ref().map_or([0.0; 2], |d| d.uv) }
+}
+
+/// One item of the `updates` collection.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DepsgraphUpdate {
+    pub id: Id,
+}
+
+impl DepsgraphUpdate {
+    pub fn is_updated_transform(&self) -> bool { self.id.recalc & ID_RECALC_TRANSFORM != 0 }
+    pub fn is_updated_shading(&self) -> bool {
+        // Animated parameters are assumed able to affect shading.
+        self.id.recalc & (ID_RECALC_SHADING | ID_RECALC_ANIMATION) != 0
+    }
+    pub fn is_updated_geometry(&self) -> bool {
+        if self.id.recalc & ID_RECALC_GEOMETRY != 0 {
+            return true;
+        }
+        if self.id.id_type != ID_OB {
+            return false;
+        }
+        match self.id.data_recalc {
+            None => false,
+            Some(recalc) => recalc & ID_RECALC_ALL != 0,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Depsgraph {
+    pub mode: i32,
+    pub scene: String,
+    pub view_layer: String,
+    pub scene_eval: String,
+    pub view_layer_eval: String,
+    pub ids: Vec<Id>,
+    pub objects: Vec<Id>,
+    pub instances: Vec<DepsgraphObjectInstance>,
+    pub evaluating: bool,
+    pub relations_tagged: usize,
+    pub update_count: usize,
+    /// (original name, evaluated name) pairs for `id_eval_get`.
+    pub evaluated_map: Vec<(String, String)>,
+    pub updated_id_types: Vec<i32>,
+    pub stats: (usize, usize, usize), // outer, operations, relations
+}
+
+impl Depsgraph {
+    pub fn mode(&self) -> i32 { self.mode }
+    pub fn scene(&self) -> &str { &self.scene }
+    pub fn view_layer(&self) -> &str { &self.view_layer }
+    pub fn scene_eval(&self) -> &str { &self.scene_eval }
+    pub fn view_layer_eval(&self) -> &str { &self.view_layer_eval }
+
+    pub fn id_eval_get(&self, original_name: &str) -> Option<&str> {
+        self.evaluated_map.iter().find(|(o, _)| o == original_name).map(|(_, e)| e.as_str())
+    }
+    pub fn id_type_updated(&self, id_type: i32) -> bool {
+        self.updated_id_types.contains(&id_type)
+    }
+
+    pub fn debug_tag_update(&mut self) { self.relations_tagged += 1; }
+
+    pub fn debug_stats(&self) -> String {
+        let (outer, ops, rels) = self.stats;
+        let mut s = format!("Approx {ops} Operations, {rels} Relations, {outer} Outer Nodes");
+        s.truncate(STATS_MAX_SIZE - 1);
+        s
+    }
+
+    /// A small dot rendering of the local model; the real emitter walks
+    /// the relation graph, which this stand-in does not have.
+    pub fn debug_relations_graphviz(&self) -> String {
+        let mut out = String::from("digraph Depsgraph {\n");
+        for id in &self.ids {
+            out.push_str(&format!("  \"{}\";\n", id.name));
+        }
+        out.push_str("}\n");
+        out
+    }
+
+    pub fn debug_stats_gnuplot(&self, output_filepath: &str) -> String {
+        format!("# Timing Statistics\nset output \"{output_filepath}\"\n")
+    }
+
+    pub fn update(&mut self) -> Result<(), String> {
+        if self.evaluating {
+            return Err("Dependency graph update requested during evaluation".into());
+        }
+        self.update_count += 1;
+        // Evaluation consumes the recalc tags in this model.
+        for id in &mut self.ids { id.recalc = 0; }
+        for ob in &mut self.objects { ob.recalc = 0; }
+        Ok(())
+    }
+
+    pub fn updates(&self) -> Vec<DepsgraphUpdate> {
+        self.ids.iter().filter(|id| id.recalc != 0)
+            .map(|id| DepsgraphUpdate { id: id.clone() }).collect()
+    }
+}
+
+/// Collection iterator with the original's ping-pong behaviour: after
+/// `next`, the previously returned item remains readable via `previous`,
+/// because two slots alternate instead of one being overwritten.
+#[derive(Clone, Debug)]
+pub struct InstancesIterator {
+    items: Vec<DepsgraphObjectInstance>,
+    slots: [Option<DepsgraphObjectInstance>; 2],
+    counter: usize,
+    index: usize,
+    pub valid: bool,
+}
+
+impl InstancesIterator {
+    pub fn begin(items: Vec<DepsgraphObjectInstance>) -> Self {
+        let mut it = Self { items, slots: [None, None], counter: 0, index: 0, valid: false };
+        it.load_current();
+        it
+    }
+    fn load_current(&mut self) {
+        if self.index < self.items.len() {
+            self.slots[self.counter % 2] = Some(self.items[self.index].clone());
+            self.valid = true;
+        } else {
+            self.valid = false;
+        }
+    }
+    pub fn get(&self) -> Option<&DepsgraphObjectInstance> {
+        if self.valid { self.slots[self.counter % 2].as_ref() } else { None }
+    }
+    pub fn previous(&self) -> Option<&DepsgraphObjectInstance> {
+        if self.counter == 0 { None } else { self.slots[(self.counter + 1) % 2].as_ref() }
+    }
+    pub fn next(&mut self) {
+        // Copy current into the other slot before advancing, mirroring the
+        // original so a held reference to the previous item stays valid.
+        self.slots[(self.counter + 1) % 2] = self.slots[self.counter % 2].clone();
+        self.counter += 1;
+        self.index += 1;
+        self.load_current();
+    }
+    pub fn end(&mut self) {
+        self.valid = false;
+        self.slots = [None, None];
+    }
+}
+
+/// Plain forward iterator used for `ids`, `objects` and `updates`.
+#[derive(Clone, Debug)]
+pub struct CollectionIterator<T> {
+    items: Vec<T>,
+    index: usize,
+    pub valid: bool,
+    pub only_updated: bool,
+}
+
+impl<T: Clone> CollectionIterator<T> {
+    pub fn begin(items: Vec<T>) -> Self {
+        let valid = !items.is_empty();
+        Self { items, index: 0, valid, only_updated: false }
+    }
+    pub fn get(&self) -> Option<&T> {
+        if self.valid { self.items.get(self.index) } else { None }
+    }
+    pub fn next(&mut self) {
+        self.index += 1;
+        self.valid = self.index < self.items.len();
+    }
+    pub fn end(&mut self) { self.valid = false; }
+}
+
+impl Depsgraph {
+    pub fn objects_begin(&self) -> CollectionIterator<Id> {
+        CollectionIterator::begin(self.objects.clone())
+    }
+    pub fn ids_begin(&self) -> CollectionIterator<Id> {
+        CollectionIterator::begin(self.ids.clone())
+    }
+    pub fn updates_begin(&self) -> CollectionIterator<DepsgraphUpdate> {
+        let mut it = CollectionIterator::begin(self.updates());
+        it.only_updated = true;
+        it
+    }
+    pub fn object_instances_begin(&self) -> InstancesIterator {
+        InstancesIterator::begin(self.instances.clone())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn instance() -> DepsgraphObjectInstance {
+        let mut object = Id::object("Cube");
+        object.matrix_world[12] = 3.0;
+        DepsgraphObjectInstance { object, dupli: None }
+    }
+
+    #[test]
+    fn plain_instance_getters() {
+        let inst = instance();
+        assert!(!inst.is_instance());
+        assert_eq!(inst.persistent_id(), [0; MAX_DUPLI_RECUR]);
+        assert_eq!(inst.random_id(), 0);
+        assert_eq!(inst.matrix_world()[12], 3.0);
+        assert_eq!(inst.orco(), [0.0; 3]);
+        assert!(inst.show_self() && inst.show_particles());
+    }
+
+    #[test]
+    fn dupli_instance_getters() {
+        let mut inst = instance();
+        let mut matrix = identity();
+        matrix[13] = 7.0;
+        inst.dupli = Some(DupliObject {
+            object_name: "Cube.001".into(), parent_name: Some("Empty".into()),
+            particle_system: None, persistent_id: [1, 2, 0, 0, 0, 0, 0, 0],
+            random_id: 42, matrix, orco: [0.5, 0.0, 0.0], uv: [0.25, 0.75],
+        });
+        assert!(inst.is_instance());
+        assert_eq!(inst.parent(), Some("Empty"));
+        assert_eq!(inst.matrix_world()[13], 7.0);
+        assert_eq!(inst.uv(), [0.25, 0.75]);
+    }
+
+    #[test]
+    fn update_flags() {
+        let mut id = Id::object("Cube");
+        id.recalc = ID_RECALC_ANIMATION;
+        let upd = DepsgraphUpdate { id: id.clone() };
+        assert!(upd.is_updated_shading());
+        assert!(!upd.is_updated_transform());
+        id.recalc = 0;
+        id.data_recalc = Some(ID_RECALC_GEOMETRY);
+        assert!(DepsgraphUpdate { id }.is_updated_geometry());
+    }
+
+    #[test]
+    fn iterator_ping_pong_and_update_guard() {
+        let mut a = instance();
+        let mut b = instance();
+        b.object.name = "Sphere".into();
+        a.object.name = "Cube".into();
+        let mut it = InstancesIterator::begin(vec![a, b]);
+        assert_eq!(it.get().unwrap().object.name, "Cube");
+        it.next();
+        assert_eq!(it.get().unwrap().object.name, "Sphere");
+        assert_eq!(it.previous().unwrap().object.name, "Cube");
+        it.next();
+        assert!(!it.valid);
+
+        let mut dg = Depsgraph { evaluating: true, ..Default::default() };
+        assert!(dg.update().is_err());
+        dg.evaluating = false;
+        assert!(dg.update().is_ok());
+        assert_eq!(ENUM_DEPSGRAPH_MODE_ITEMS[1].value, DAG_EVAL_RENDER);
+        assert!(DEPSGRAPH_PROPERTIES.iter().any(|p| p.identifier == "object_instances"));
+    }
+}
