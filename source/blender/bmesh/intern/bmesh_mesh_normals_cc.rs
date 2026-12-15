@@ -2145,6 +2145,7 @@ mod tests {
                     ..Default::default()
                 },
                 loops,
+                no: [0.0; 3],
                 mat_nr: 0,
             });
         }

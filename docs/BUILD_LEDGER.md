@@ -86,3 +86,4 @@ Wired 2026-12-15 after blenkernel green. Isolated crate `crates/bmesh`.
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | 81b2cd21 | 49589704376 | cargo check | 47 | 3 | 15 | baseline — missing BMO slot subtype consts 26, borrow/index layer |
+| 2026-12-15 | bafaf8e1 | 49591244975 | cargo check | 0 | 3 | 0 | check green; test-compile 6 errors/5 files (debug_assertions gates vs release tests) |

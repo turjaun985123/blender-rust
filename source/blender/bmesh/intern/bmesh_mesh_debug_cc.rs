@@ -99,7 +99,7 @@ impl BMesh {
 /// `BM_mesh_debug_info`: build the Python-literal-style dump. Upstream
 /// returns a heap string freed by the caller with `MEM_delete`; here the
 /// returned `String` owns it.
-#[cfg(debug_assertions)]
+#[cfg(any(debug_assertions, test))]
 pub fn bm_mesh_debug_info(bm: &BMesh) -> String {
     let indent8 = "        ";
     let mut s = String::from("{\n");
@@ -129,7 +129,7 @@ pub fn bm_mesh_debug_info(bm: &BMesh) -> String {
 }
 
 /// `BM_mesh_debug_print`: print the dump and flush stdout.
-#[cfg(debug_assertions)]
+#[cfg(any(debug_assertions, test))]
 pub fn bm_mesh_debug_print(bm: &BMesh) {
     use std::io::Write;
     let info = bm_mesh_debug_info(bm);

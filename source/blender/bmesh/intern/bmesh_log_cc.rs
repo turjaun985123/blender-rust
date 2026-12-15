@@ -893,7 +893,8 @@ mod tests {
         let mut log = bm_log_create(&bm);
         bm_log_entry_add(&mut log);
         bm_log_vert_before_modified(&bm, &mut log, 0);
-        vert_mask_set(&mut bm, 0, 0.75, cd_vert_mask_offset(&bm));
+        let mask_offset = cd_vert_mask_offset(&bm);
+        vert_mask_set(&mut bm, 0, 0.75, mask_offset);
         assert_eq!(bm_log_find_original_vert_mask(&log, 0), Some(&0.25));
         bm_log_undo(&mut bm, &mut log);
         assert_eq!(bm.verts[0].as_ref().unwrap().mask, 0.25);

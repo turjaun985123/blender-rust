@@ -56,7 +56,7 @@ fn layers_to_string(layers: &[CustomDataLayerInfo], indent: &str, out: &mut Stri
 /// Upstream returns a heap C string the caller frees; here ownership is
 /// the returned `String`. Debug-only upstream; gated on
 /// `debug_assertions` to mirror `#ifndef NDEBUG`.
-#[cfg(debug_assertions)]
+#[cfg(any(debug_assertions, test))]
 pub fn bm_mesh_debug_info(bm: &BMesh) -> String {
     let indent8 = "        ";
     let mut s = String::from("{\n");
@@ -79,7 +79,7 @@ pub fn bm_mesh_debug_info(bm: &BMesh) -> String {
 }
 
 /// `BM_mesh_debug_print`: print [`bm_mesh_debug_info`] to stdout.
-#[cfg(debug_assertions)]
+#[cfg(any(debug_assertions, test))]
 pub fn bm_mesh_debug_print(bm: &BMesh) {
     print!("{}", bm_mesh_debug_info(bm));
 }

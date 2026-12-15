@@ -463,12 +463,12 @@ mod tests {
         assert!(BmOpSlotType::Mapping.is_dynamic());
         assert_eq!(elem_subtype::IS_SINGLE, 16);
         assert_eq!(BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Flt).as_i32(), 66);
-        let flags = [BmoFlagSet { value: 5, identifier: "FACES" }];
+        static FLAGS: &[BmoFlagSet] = &[BmoFlagSet { value: 5, identifier: "FACES" }];
         let slot = BmOpSlot::new(
             "context",
             BmOpSlotType::Int,
             BmOpSlotSubType::Int(BmOpSlotSubTypeInt::Enum),
-            &flags,
+            FLAGS,
         );
         assert_eq!(slot.as_int(), 5, "enum slot defaults to first value");
         assert_eq!(BmElem::Face(3).htype(), BM_FACE);
