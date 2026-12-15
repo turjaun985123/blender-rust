@@ -1,18 +1,243 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/eevee/eevee_defines.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of `engines/eevee/eevee_defines.hh`.
+//! Defines shared with GPUShaderCreateInfos (kept header-light upstream).
+//! CPU-mirror: every constant with its original value; texture formats
+//! are name strings, binding slots keep their reserved-slot numbering.
 
 /// Path of the original file in the upstream Blender repository.
-pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_defines.hh";
-
+pub const ORIGINAL_PATH: &str =
+    "source/blender/draw/engines/eevee/eevee_defines.hh";
 /// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 327;
-
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const LUT_WORKGROUP_SIZE: i32 = 16;
+pub const LIGHT_CHUNK: i32 = 256;
+pub const SPHERE_PROBE_FORMAT: &str = "SFLOAT_16_16_16_16";
+pub const VOLUME_PROBE_FORMAT: &str = "SFLOAT_16_16_16_16";
+pub const GBUF_HEADER_FB_LAYER_COUNT: i32 = 1;
+pub const GBUF_CLOSURE_FB_LAYER_COUNT: i32 = 2;
+pub const GBUF_NORMAL_FB_LAYER_COUNT: i32 = 1;
+pub const DEFERRED_RADIANCE_FORMAT: &str = "UINT_32";
+pub const DEFERRED_GBUFFER_ROG_ID: i32 = 0;
+pub const RAYTRACE_RADIANCE_FORMAT: &str = "UFLOAT_11_11_10";
+pub const RAYTRACE_RAYDATA_FORMAT: &str = "UINT_16_16_16_16";
+pub const RAYTRACE_RAYTIME_FORMAT: &str = "SFLOAT_32";
+pub const RAYTRACE_VARIANCE_FORMAT: &str = "SFLOAT_16";
+pub const RAYTRACE_TILEMASK_FORMAT: &str = "UINT_8";
+pub const SUBSURFACE_RADIANCE_FORMAT: &str = "UFLOAT_11_11_10";
+pub const SUBSURFACE_OBJECT_ID_FORMAT: &str = "UINT_16";
+pub const FILM_GROUP_SIZE: i32 = 16;
+pub const MOTION_BLUR_GROUP_SIZE: i32 = 32;
+pub const MOTION_BLUR_DILATE_GROUP_SIZE: i32 = 512;
+pub const AMBIENT_OCCLUSION_PASS_TILE_SIZE: i32 = 16;
+pub const SURFEL_GROUP_SIZE: i32 = 256;
+pub const SURFEL_LIST_GROUP_SIZE: i32 = 256;
+pub const IRRADIANCE_GRID_GROUP_SIZE: i32 = 4;
+pub const IRRADIANCE_GRID_BRICK_SIZE: i32 = 4;
+pub const IRRADIANCE_BOUNDS_GROUP_SIZE: i32 = 64;
+pub const VOLUME_GROUP_SIZE: i32 = 4;
+pub const VOLUME_INTEGRATION_GROUP_SIZE: i32 = 8;
+pub const VERTEX_COPY_GROUP_SIZE: i32 = 64;
+pub const UTIL_TEX_SIZE: i32 = 64;
+pub const UTIL_SHEEN_TEX_SIZE: i32 = 32;
+pub const UTIL_BSDF_LAYER_COUNT: i32 = 16;
+pub const UTIL_TEX_UV_SCALE: f32 = ((UTIL_TEX_SIZE as f32 - 1.0) / UTIL_TEX_SIZE as f32);
+pub const UTIL_TEX_UV_BIAS: f32 = (0.5 / UTIL_TEX_SIZE as f32);
+pub const UTIL_BLUE_NOISE_LAYER: i32 = 0;
+pub const UTIL_SSS_TRANSMITTANCE_PROFILE_LAYER: i32 = 1;
+pub const UTIL_LTC_MAT_GGX_LAYER: i32 = 2;
+pub const UTIL_OREN_NAYAR_LAYER: i32 = 3;
+pub const UTIL_LTC_MAT_OREN_NAYAR_LAYER: i32 = 4;
+pub const UTIL_LTC_SHEEN_LAYER: i32 = 5;
+pub const UTIL_BRDF_LAYER: i32 = 6;
+pub const UTIL_BSDF_LAYER: i32 = 7;
+pub const UTIL_DISK_INTEGRAL_LAYER: i32 = UTIL_SSS_TRANSMITTANCE_PROFILE_LAYER;
+pub const UTIL_DISK_INTEGRAL_COMP: i32 = 3;
+pub const PREPASS_FRAG_OUT_NORMAL: i32 = 0;
+pub const PREPASS_FRAG_OUT_OB_ID: i32 = 1;
+pub const PREPASS_FRAG_OUT_VELOCITY: i32 = 2;
+pub const RBUFS_UTILITY_TEX_SLOT: i32 = 2;
+pub const HIZ_TEX_SLOT: i32 = 3;
+pub const SHADOW_TILEMAPS_TEX_SLOT: i32 = 4;
+pub const SHADOW_ATLAS_TEX_SLOT: i32 = 5;
+pub const VOLUME_PROBE_TEX_SLOT: i32 = 6;
+pub const SPHERE_PROBE_TEX_SLOT: i32 = 7;
+pub const VOLUME_SCATTERING_TEX_SLOT: i32 = 8;
+pub const VOLUME_TRANSMITTANCE_TEX_SLOT: i32 = 9;
+pub const HIZ_PREVIOUS_LAYER_TEX_SLOT: i32 = 10;
+pub const RADIANCE_PREVIOUS_LAYER_TEX_SLOT: i32 = 11;
+pub const RAYCAST_DEPTH_TEX_SLOT: i32 = 12;
+pub const OBJECT_ID_TEX_SLOT: i32 = 13;
+pub const PREPASS_NORMAL_TEX_SLOT: i32 = 14;
+pub const PLANAR_PROBE_DEPTH_TEX_SLOT: i32 = 15;
+pub const PLANAR_PROBE_RADIANCE_TEX_SLOT: i32 = 16;
+pub const GBUF_CLOSURE_TEX_SLOT: i32 = 17;
+pub const GBUF_NORMAL_TEX_SLOT: i32 = 18;
+pub const GBUF_HEADER_TEX_SLOT: i32 = 19;
+pub const RBUFS_COLOR_SLOT: i32 = 0;
+pub const RBUFS_VALUE_SLOT: i32 = 1;
+pub const RBUFS_CRYPTOMATTE_SLOT: i32 = 2;
+pub const GBUF_CLOSURE_SLOT: i32 = 3;
+pub const GBUF_NORMAL_SLOT: i32 = 4;
+pub const GBUF_HEADER_SLOT: i32 = 5;
+pub const VOLUME_PROP_SCATTERING_IMG_SLOT: i32 = 0;
+pub const VOLUME_PROP_EXTINCTION_IMG_SLOT: i32 = 1;
+pub const VOLUME_PROP_EMISSION_IMG_SLOT: i32 = 2;
+pub const VOLUME_PROP_PHASE_IMG_SLOT: i32 = 3;
+pub const VOLUME_PROP_PHASE_WEIGHT_IMG_SLOT: i32 = 4;
+pub const VOLUME_OCCUPANCY_SLOT: i32 = 5;
+pub const VOLUME_HIT_DEPTH_SLOT: i32 = 0;
+pub const VOLUME_HIT_COUNT_SLOT: i32 = 1;
+pub const SHADOW_ATLAS_IMG_SLOT: i32 = 4;
+pub const UNIFORM_BUF_SLOT: i32 = 1;
+pub const PIPELINE_BUF_SLOT: i32 = 2;
+pub const RAYTRACE_BUF_SLOT: i32 = 3;
+pub const IRRADIANCE_GRID_BUF_SLOT: i32 = 4;
+pub const SPHERE_PROBE_BUF_SLOT: i32 = 5;
+pub const PLANAR_PROBE_BUF_SLOT: i32 = 6;
+pub const VELOCITY_CAMERA_PREV_BUF: i32 = 4;
+pub const VELOCITY_CAMERA_CURR_BUF: i32 = 5;
+pub const VELOCITY_CAMERA_NEXT_BUF: i32 = 6;
+pub const CLIP_PLANE_BUF: i32 = 7;
+pub const SUBSURFACE_BUF_SLOT: i32 = 4;
+pub const LIGHT_CULL_BUF_SLOT: i32 = 0;
+pub const LIGHT_BUF_SLOT: i32 = 1;
+pub const LIGHT_ZBIN_BUF_SLOT: i32 = 2;
+pub const LIGHT_TILE_BUF_SLOT: i32 = 3;
+pub const IRRADIANCE_BRICK_BUF_SLOT: i32 = 4;
+pub const SAMPLING_BUF_SLOT: i32 = 6;
+pub const CRYPTOMATTE_BUF_SLOT: i32 = 7;
+pub const SURFEL_BUF_SLOT: i32 = 4;
+pub const CAPTURE_BUF_SLOT: i32 = 5;
+pub const SHADOW_RENDER_MAP_BUF_SLOT: i32 = 3;
+pub const SHADOW_PAGE_INFO_SLOT: i32 = 4;
+pub const SHADOW_RENDER_VIEW_BUF_SLOT: i32 = 5;
+pub const VELOCITY_OBJ_PREV_BUF_SLOT: i32 = 0;
+pub const VELOCITY_OBJ_NEXT_BUF_SLOT: i32 = 1;
+pub const VELOCITY_GEO_PREV_BUF_SLOT: i32 = 2;
+pub const VELOCITY_GEO_NEXT_BUF_SLOT: i32 = 3;
+pub const VELOCITY_INDIRECTION_BUF_SLOT: i32 = 4;
+pub const CLOSURE_WEIGHT_CUTOFF: f32 = 1e-5;
+pub const BSDF_ROUGHNESS_THRESHOLD: f32 = 2e-2;
+pub const EEVEE_PI: f32 = 3.14159265358979323846;
+pub const HIZ_MIP_COUNT: i32 = 7;
+pub const HIZ_GROUP_SIZE: i32 = 16;
+pub const CULLING_SELECT_GROUP_SIZE: i32 = 256;
+pub const CULLING_SORT_GROUP_SIZE: i32 = 256;
+pub const CULLING_ZBIN_GROUP_SIZE: i32 = 1024;
+pub const CULLING_TILE_GROUP_SIZE: i32 = 256;
+pub const SPHERE_PROBE_REMAP_GROUP_SIZE: i32 = 32;
+pub const SPHERE_PROBE_GROUP_SIZE: i32 = 16;
+pub const SPHERE_PROBE_SELECT_GROUP_SIZE: i32 = 64;
+pub const SPHERE_PROBE_MIPMAP_LEVELS: i32 = 5;
+pub const SPHERE_PROBE_SH_GROUP_SIZE: i32 = 256;
+pub const SPHERE_PROBE_SH_SAMPLES_PER_GROUP: i32 = 64;
+pub const SPHERE_PROBE_ATLAS_MAX_SUBDIV: i32 = 12;
+pub const SPHERE_PROBE_ATLAS_RES: i32 = (1 << SPHERE_PROBE_ATLAS_MAX_SUBDIV);
+pub const SPHERE_PROBE_MAX_HARMONIC: i32 = (SPHERE_PROBE_ATLAS_RES / SPHERE_PROBE_REMAP_GROUP_SIZE) * (SPHERE_PROBE_ATLAS_RES / SPHERE_PROBE_REMAP_GROUP_SIZE);
+pub const SPHERE_PROBE_MIX_START_ROUGHNESS: f32 = 0.7;
+pub const SPHERE_PROBE_MIX_END_ROUGHNESS: f32 = 0.9;
+pub const SPHERE_PROBE_MIP_MAX_ROUGHNESS: f32 = 0.7;
+pub const SPHERE_PROBE_MAX: i32 = 128;
+pub const PLANAR_PROBE_MAX: i32 = 16;
+pub const SHADOW_TILEMAP_RES: i32 = 32;
+pub const SHADOW_TILEMAP_LOD: i32 = 5;
+pub const SHADOW_TILEMAP_LOD0_LEN: i32 = ((SHADOW_TILEMAP_RES / 1) * (SHADOW_TILEMAP_RES / 1));
+pub const SHADOW_TILEMAP_LOD1_LEN: i32 = ((SHADOW_TILEMAP_RES / 2) * (SHADOW_TILEMAP_RES / 2));
+pub const SHADOW_TILEMAP_LOD2_LEN: i32 = ((SHADOW_TILEMAP_RES / 4) * (SHADOW_TILEMAP_RES / 4));
+pub const SHADOW_TILEMAP_LOD3_LEN: i32 = ((SHADOW_TILEMAP_RES / 8) * (SHADOW_TILEMAP_RES / 8));
+pub const SHADOW_TILEMAP_LOD4_LEN: i32 = ((SHADOW_TILEMAP_RES / 16) * (SHADOW_TILEMAP_RES / 16));
+pub const SHADOW_TILEMAP_LOD5_LEN: i32 = ((SHADOW_TILEMAP_RES / 32) * (SHADOW_TILEMAP_RES / 32));
+pub const SHADOW_TILEMAP_PER_ROW: i32 = 64;
+pub const SHADOW_TILEDATA_PER_TILEMAP: i32 = (SHADOW_TILEMAP_LOD0_LEN + SHADOW_TILEMAP_LOD1_LEN + SHADOW_TILEMAP_LOD2_LEN + SHADOW_TILEMAP_LOD3_LEN + SHADOW_TILEMAP_LOD4_LEN + SHADOW_TILEMAP_LOD5_LEN);
+pub const SHADOW_TILEMAP_MAX_CLIPMAP_LOD: i32 = 8;
+pub const SHADOW_PAGE_CLEAR_GROUP_SIZE: i32 = 32;
+pub const SHADOW_PAGE_RES: i32 = 256;
+pub const SHADOW_PAGE_LOD: i32 = 8;
+pub const SHADOW_MAP_MAX_RES: i32 = (SHADOW_PAGE_RES * SHADOW_TILEMAP_RES);
+pub const SHADOW_DEPTH_SCAN_GROUP_SIZE: i32 = 8;
+pub const SHADOW_AABB_TAG_GROUP_SIZE: i32 = 64;
+pub const SHADOW_MAX_TILEMAP: i32 = 4096;
+pub const SHADOW_MAX_TILE: i32 = (SHADOW_MAX_TILEMAP * SHADOW_TILEDATA_PER_TILEMAP);
+pub const SHADOW_MAX_PAGE: i32 = 8192;
+pub const SHADOW_BOUNDS_GROUP_SIZE: i32 = 64;
+pub const SHADOW_CLIPMAP_GROUP_SIZE: i32 = 64;
+pub const SHADOW_VIEW_MAX: i32 = 64;
+pub const SHADOW_RENDER_MAP_SIZE: i32 = (SHADOW_VIEW_MAX * SHADOW_TILEMAP_LOD0_LEN);
+pub const SHADOW_ATOMIC: i32 = 1;
+pub const SHADOW_PAGE_PER_ROW: i32 = 8;
+pub const SHADOW_PAGE_PER_COL: i32 = 8;
+pub const SHADOW_PAGE_MAX_LAYER: i32 = 128;
+pub const SHADOW_PAGE_PER_LAYER: i32 = (SHADOW_PAGE_PER_ROW * SHADOW_PAGE_PER_COL);
+pub const SHADOW_MAX_STEP: i32 = 16;
+pub const SHADOW_MAX_RAY: i32 = 4;
+pub const SHADOW_ROG_ID: i32 = 0;
+pub const RAYTRACE_GROUP_SIZE: i32 = 8;
+pub const SUBSURFACE_GROUP_SIZE: i32 = RAYTRACE_GROUP_SIZE;
+pub const IRRADIANCE_GRID_MAX: i32 = 64;
+pub const DOF_TILES_SIZE: i32 = 8;
+pub const DOF_TILES_FLATTEN_GROUP_SIZE: i32 = DOF_TILES_SIZE;
+pub const DOF_TILES_DILATE_GROUP_SIZE: i32 = 8;
+pub const DOF_BOKEH_LUT_SIZE: i32 = 32;
+pub const DOF_MAX_SLIGHT_FOCUS_RADIUS: i32 = 5;
+pub const DOF_SLIGHT_FOCUS_SAMPLE_MAX: i32 = 16;
+pub const DOF_MIP_COUNT: i32 = 4;
+pub const DOF_REDUCE_GROUP_SIZE: i32 = (1 << (DOF_MIP_COUNT - 1));
+pub const DOF_DEFAULT_GROUP_SIZE: i32 = 32;
+pub const DOF_STABILIZE_GROUP_SIZE: i32 = 16;
+pub const DOF_FILTER_GROUP_SIZE: i32 = 8;
+pub const DOF_GATHER_GROUP_SIZE: i32 = DOF_TILES_SIZE;
+pub const DOF_RESOLVE_GROUP_SIZE: i32 = (DOF_TILES_SIZE * 2);
+pub const VOLUME_HIT_DEPTH_MAX: i32 = 16;
+
+/// Texture binding slots in order (0/1 reserved by draw_gpencil;
+/// surface-shading slots 4-19, gbuffer 17-19).
+pub const TEXTURE_SLOTS: &[(&str, i32)] = &[
+    ("RBUFS_UTILITY_TEX_SLOT", RBUFS_UTILITY_TEX_SLOT),
+    ("HIZ_TEX_SLOT", HIZ_TEX_SLOT),
+    ("SHADOW_TILEMAPS_TEX_SLOT", SHADOW_TILEMAPS_TEX_SLOT),
+    ("SHADOW_ATLAS_TEX_SLOT", SHADOW_ATLAS_TEX_SLOT),
+    ("VOLUME_PROBE_TEX_SLOT", VOLUME_PROBE_TEX_SLOT),
+    ("SPHERE_PROBE_TEX_SLOT", SPHERE_PROBE_TEX_SLOT),
+    ("VOLUME_SCATTERING_TEX_SLOT", VOLUME_SCATTERING_TEX_SLOT),
+    ("VOLUME_TRANSMITTANCE_TEX_SLOT", VOLUME_TRANSMITTANCE_TEX_SLOT),
+    ("HIZ_PREVIOUS_LAYER_TEX_SLOT", HIZ_PREVIOUS_LAYER_TEX_SLOT),
+    ("RADIANCE_PREVIOUS_LAYER_TEX_SLOT", RADIANCE_PREVIOUS_LAYER_TEX_SLOT),
+    ("RAYCAST_DEPTH_TEX_SLOT", RAYCAST_DEPTH_TEX_SLOT),
+    ("OBJECT_ID_TEX_SLOT", OBJECT_ID_TEX_SLOT),
+    ("PREPASS_NORMAL_TEX_SLOT", PREPASS_NORMAL_TEX_SLOT),
+    ("PLANAR_PROBE_DEPTH_TEX_SLOT", PLANAR_PROBE_DEPTH_TEX_SLOT),
+    ("PLANAR_PROBE_RADIANCE_TEX_SLOT", PLANAR_PROBE_RADIANCE_TEX_SLOT),
+    ("GBUF_CLOSURE_TEX_SLOT", GBUF_CLOSURE_TEX_SLOT),
+    ("GBUF_NORMAL_TEX_SLOT", GBUF_NORMAL_TEX_SLOT),
+    ("GBUF_HEADER_TEX_SLOT", GBUF_HEADER_TEX_SLOT),
+];
+
+/// Utility-texture layers; BSDF layer is last for correct layer count.
+pub const UTIL_LAYERS: &[(&str, i32)] = &[
+    ("UTIL_BLUE_NOISE_LAYER", UTIL_BLUE_NOISE_LAYER),
+    ("UTIL_SSS_TRANSMITTANCE_PROFILE_LAYER", UTIL_SSS_TRANSMITTANCE_PROFILE_LAYER),
+    ("UTIL_LTC_MAT_GGX_LAYER", UTIL_LTC_MAT_GGX_LAYER),
+    ("UTIL_OREN_NAYAR_LAYER", UTIL_OREN_NAYAR_LAYER),
+    ("UTIL_LTC_MAT_OREN_NAYAR_LAYER", UTIL_LTC_MAT_OREN_NAYAR_LAYER),
+    ("UTIL_LTC_SHEEN_LAYER", UTIL_LTC_SHEEN_LAYER),
+    ("UTIL_BRDF_LAYER", UTIL_BRDF_LAYER),
+    ("UTIL_BSDF_LAYER", UTIL_BSDF_LAYER),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn derived_constants() {
+        assert_eq!(SHADOW_TILEMAP_LOD0_LEN, 1024);
+        assert_eq!(SHADOW_TILEDATA_PER_TILEMAP, 1024 + 256 + 64 + 16 + 4 + 1);
+        assert_eq!(SPHERE_PROBE_ATLAS_RES, 4096);
+        assert_eq!(DOF_REDUCE_GROUP_SIZE, 8);
+        assert_eq!(TEXTURE_SLOTS.len(), 18);
+        assert_eq!(UTIL_LAYERS.last().unwrap().1, 7);
+        assert!((EEVEE_PI - std::f32::consts::PI).abs() < 1e-6);
+    }
+}
+
