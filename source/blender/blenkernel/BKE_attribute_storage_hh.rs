@@ -136,13 +136,14 @@ pub struct AttributeStorageRuntime {
 pub struct AttributeStorage {
     pub runtime: Box<AttributeStorageRuntime>,
 }
+/// Data computed while preparing a blend write
+/// (upstream nested `AttributeStorage::BlendWriteData`).
+#[derive(Clone, Debug, Default)]
+pub struct BlendWriteData {
+    pub prepared_names: Vec<String>,
+    pub use_5_0_compatibility: bool,
+}
 impl AttributeStorage {
-    /// Data computed while preparing a blend write.
-    #[derive(Clone, Debug, Default)]
-    pub struct BlendWriteData {
-        pub prepared_names: Vec<String>,
-        pub use_5_0_compatibility: bool,
-    }
     pub fn new() -> Self { Self::default() }
     fn rebuild_index(&mut self) {
         self.runtime.name_to_index = self.runtime.attributes.iter().enumerate()
@@ -216,7 +217,7 @@ impl AttributeStorage {
         }
     }
     /// Placeholder blend write: names/domains/types, one per line.
-    pub fn blend_write(&self, write_data: &Self::BlendWriteData) -> Vec<u8> {
+    pub fn blend_write(&self, write_data: &BlendWriteData) -> Vec<u8> {
         self.runtime.attributes.iter()
             .filter(|a| write_data.prepared_names.is_empty()
                 || write_data.prepared_names.iter().any(|n| n == &a.name))
@@ -297,7 +298,7 @@ mod tests {
         assert!(storage.lookup("index").is_some());
         assert!(storage.remove("index"));
         assert_eq!(storage.count(), 1);
-        let bytes = storage.blend_write(&AttributeStorage::BlendWriteData::default());
+        let bytes = storage.blend_write(&BlendWriteData::default());
         let mut back = AttributeStorage::new();
         back.blend_read(&bytes, |_| 4);
         assert_eq!(back.lookup("position").unwrap().data().len(), 4);

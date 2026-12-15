@@ -58,10 +58,16 @@ impl Bounds {
 }
 
 /// Lazily computed value with a dirty tag, like the runtime bounds caches.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Cache<T> {
     data: Option<T>,
     dirty: bool,
+}
+
+impl<T> Default for Cache<T> {
+    fn default() -> Self {
+        Self { data: None, dirty: false }
+    }
 }
 
 impl<T: Clone> Cache<T> {

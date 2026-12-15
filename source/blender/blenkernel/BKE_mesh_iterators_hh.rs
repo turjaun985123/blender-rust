@@ -44,7 +44,7 @@ pub fn foreach_mapped_face_center(mesh:&Mesh,flag:MeshForeachFlag,
         let n=if flag.use_normal()&&v.len()>=3{
             let a=mesh.positions[v[0] as usize]; let b=mesh.positions[v[1] as usize];
             let d=mesh.positions[v[2] as usize];
-            let u=std::array::from_fn(|i|b[i]-a[i]); let w=std::array::from_fn(|i|d[i]-a[i]);
+            let u:[f32;3]=std::array::from_fn(|i|b[i]-a[i]); let w:[f32;3]=std::array::from_fn(|i|d[i]-a[i]);
             let cr=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
             let l=(cr[0]*cr[0]+cr[1]*cr[1]+cr[2]*cr[2]).sqrt();
             if l>0.0{ std::array::from_fn(|i|cr[i]/l) } else { [0.0;3] } } else { [0.0;3] };
@@ -55,7 +55,7 @@ fn vert_normals(mesh:&Mesh)->Vec<[f32;3]>{ let mut n=vec![[0.0;3];mesh.positions
     for face in 0..mesh.faces_num(){ let v=mesh.face_verts(face); if v.len()<3{ continue; }
         let a=mesh.positions[v[0] as usize]; let b=mesh.positions[v[1] as usize];
         let d=mesh.positions[v[2] as usize];
-        let u=std::array::from_fn(|i|b[i]-a[i]); let w=std::array::from_fn(|i|d[i]-a[i]);
+        let u:[f32;3]=std::array::from_fn(|i|b[i]-a[i]); let w:[f32;3]=std::array::from_fn(|i|d[i]-a[i]);
         let cr=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
         for vert in v{ for i in 0..3{ n[vert as usize][i]+=cr[i]; } } }
     n.iter().map(|v|{ let l=(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]).sqrt();

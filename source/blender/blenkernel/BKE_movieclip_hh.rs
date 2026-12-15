@@ -41,7 +41,7 @@ impl MovieClip {
         let (stem,ext)=match self.filepath.rsplit_once('.'){
             Some((s,e))=>(s.to_string(),format!(".{e}")), None=>(self.filepath.clone(),String::new()) };
         let digits=stem.chars().rev().take_while(|c|c.is_ascii_digit()).count();
-        if digits>0{ format!("{}{:0width$}{}",&stem[..stem.len()-digits],frame,width=digits,ext) }
+        if digits>0{ format!("{}{:0width$}{}",&stem[..stem.len()-digits],frame,ext,width=digits) }
         else { format!("{stem}{frame:04}{ext}") } }
     pub fn clear_cache(&mut self){ self.cached_frames.clear(); }
     pub fn has_cached_frame(&self,frame:i32)->bool{ self.cached_frames.contains(&frame) }

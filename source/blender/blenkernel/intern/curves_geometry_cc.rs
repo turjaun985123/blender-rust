@@ -790,8 +790,9 @@ impl CurvesGeometry {
             let tr: Vec<_> = self.handle_type_right[range.clone()].iter().rev().copied().collect();
             self.handle_type_left[range.clone()].copy_from_slice(&tr);
             self.handle_type_right[range.clone()].copy_from_slice(&tl);
+            let points_num = self.points_num();
             for data in self.generic_point.values_mut() {
-                if data.len() == self.points_num() { data[range.clone()].reverse(); }
+                if data.len() == points_num { data[range.clone()].reverse(); }
             }
             // Custom knots reverse around their midpoint.
             if self.knots_mode[ci] == NURBS_KNOT_MODE_CUSTOM

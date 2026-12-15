@@ -23,23 +23,28 @@ pub enum AttrType { Bool, Int8, Int32, Float, Float2, Float3, FloatColor, ByteCo
 
 /// Values that can be averaged when several source elements map onto one
 /// destination element.
-pub trait Blend: Clone + Default {
+pub trait Blend: Clone {
+    fn zero() -> Self;
     fn add_assign(&mut self, other: &Self);
     fn scale(&mut self, factor: f32);
 }
 impl Blend for f32 {
+    fn zero() -> Self { 0.0 }
     fn add_assign(&mut self, o: &Self) { *self += o; }
     fn scale(&mut self, f: f32) { *self *= f; }
 }
 impl Blend for i32 {
+    fn zero() -> Self { 0 }
     fn add_assign(&mut self, o: &Self) { *self += o; }
     fn scale(&mut self, f: f32) { *self = (*self as f32 * f).round() as i32; }
 }
 impl Blend for bool {
+    fn zero() -> Self { false }
     fn add_assign(&mut self, o: &Self) { *self |= o; }
     fn scale(&mut self, _f: f32) {}
 }
 impl<const N: usize> Blend for [f32; N] {
+    fn zero() -> Self { [0.0; N] }
     fn add_assign(&mut self, o: &Self) { for i in 0..N { self[i] += o[i]; } }
     fn scale(&mut self, f: f32) { for v in self.iter_mut() { *v *= f; } }
 }
@@ -80,7 +85,7 @@ impl MeshTopology {
 /// Average `src` values grouped by `dst_index_of_src` into `dst_len` slots.
 /// Slots with no contributors stay default.
 fn gather_average<T: Blend>(src: &[T], dst_index_of_src: &[usize], dst_len: usize) -> Vec<T> {
-    let mut sums = vec![T::default(); dst_len];
+    let mut sums = vec![T::zero(); dst_len];
     let mut counts = vec![0usize; dst_len];
     for (value, &dst) in src.iter().zip(dst_index_of_src) {
         if dst < dst_len {
@@ -115,7 +120,7 @@ pub fn adapt_face_to_corner<T: Clone>(mesh: &MeshTopology, src: &[T]) -> Vec<T> 
 }
 pub fn adapt_corner_to_edge<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> {
     // Corners without an edge (-1) contribute nowhere.
-    let mut sums = vec![T::default(); mesh.edges.len()];
+    let mut sums = vec![T::zero(); mesh.edges.len()];
     let mut counts = vec![0usize; mesh.edges.len()];
     for (value, &e) in src.iter().zip(&mesh.corner_edges) {
         if e >= 0 && (e as usize) < mesh.edges.len() {
@@ -130,7 +135,7 @@ pub fn adapt_corner_to_edge<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> 
 }
 pub fn adapt_edge_to_corner<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> {
     mesh.corner_edges.iter()
-        .map(|&e| if e >= 0 { src[e as usize].clone() } else { T::default() })
+        .map(|&e| if e >= 0 { src[e as usize].clone() } else { T::zero() })
         .collect()
 }
 pub fn adapt_face_to_point<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> {
@@ -160,7 +165,7 @@ pub fn adapt_point_to_edge<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> {
     }).collect()
 }
 pub fn adapt_edge_to_point<T: Blend>(mesh: &MeshTopology, src: &[T]) -> Vec<T> {
-    let mut sums = vec![T::default(); mesh.vert_count];
+    let mut sums = vec![T::zero(); mesh.vert_count];
     let mut counts = vec![0usize; mesh.vert_count];
     for (value, e) in src.iter().zip(&mesh.edges) {
         for &v in e {

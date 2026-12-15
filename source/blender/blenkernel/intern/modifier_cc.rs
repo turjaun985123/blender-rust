@@ -242,7 +242,7 @@ pub fn builtin_type_info(type_id: i32) -> Option<ModifierTypeInfo> {
             i.has_modify_geometry_set = true;
             i
         }
-        _ => return None,
+        _ => return Option::None,
     })
 }
 

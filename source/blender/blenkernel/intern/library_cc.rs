@@ -365,20 +365,26 @@ fn rebuild_best_parent_find(
     in_hierarchy.insert(lib);
     let mut best: Option<IdIndex> = None;
     let mut done = false;
-    for (id_index, id) in main.ids.iter().enumerate() {
+    for id_index in 0..main.ids.len() {
         if done {
             break;
         }
-        if !id.is_linked() || id.lib != Some(lib) || id.is_packed() {
-            continue;
+        {
+            let id = &main.ids[id_index];
+            if !id.is_linked() || id.lib != Some(lib) || id.is_packed() {
+                continue;
+            }
         }
         let Some(from_ids) = relations.get(&id_index) else { continue };
         for &from in from_ids {
-            let from_id = &main.ids[from];
-            if !from_id.is_linked() || from_id.is_packed() {
+            let (from_linked, from_packed, from_lib) = {
+                let from_id = &main.ids[from];
+                (from_id.is_linked(), from_id.is_packed(), from_id.lib)
+            };
+            if !from_linked || from_packed {
                 continue;
             }
-            let Some(from_lib) = from_id.lib else { continue };
+            let Some(from_lib) = from_lib else { continue };
             if from_lib == lib {
                 continue;
             }
@@ -697,9 +703,10 @@ pub fn pack_linked_id_hierarchy(main: &mut Main, root: IdIndex) -> PackReport {
     let packed_indices: Vec<IdIndex> =
         report.packed_sources.iter().filter_map(|&s| main.ids[s].newid).collect();
     for packed in packed_indices {
-        for link in &mut main.ids[packed].links {
-            if let Some(newid) = main.ids[*link].newid {
-                *link = newid;
+        for link_index in 0..main.ids[packed].links.len() {
+            let link = main.ids[packed].links[link_index];
+            if let Some(newid) = main.ids[link].newid {
+                main.ids[packed].links[link_index] = newid;
             }
         }
     }

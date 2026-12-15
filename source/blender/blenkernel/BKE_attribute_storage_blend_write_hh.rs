@@ -16,14 +16,14 @@ pub struct StoredAttribute { pub name: String, pub domain: AttrDomain, pub eleme
 pub struct AttributeStorage {
     pub attributes: Vec<StoredAttribute>,
 }
-impl AttributeStorage {
-    /// Data computed while preparing a blend write.
-    #[derive(Clone, Debug, Default)]
-    pub struct BlendWriteData {
-        /// Attributes to write, with domain sizes resolved.
-        pub prepared: Vec<StoredAttribute>,
-        pub use_5_0_compatibility: bool,
-    }
+/// Data computed while preparing a blend write (upstream
+/// `AttributeStorage::BlendWriteData`; Rust has no nested types, so it
+/// lives at module level).
+#[derive(Clone, Debug, Default)]
+pub struct BlendWriteData {
+    /// Attributes to write, with domain sizes resolved.
+    pub prepared: Vec<StoredAttribute>,
+    pub use_5_0_compatibility: bool,
 }
 /// Prepare `data` for blend writing: resolve each attribute's element
 /// count from its domain size, dropping attributes on empty domains.
@@ -33,7 +33,7 @@ pub fn attribute_storage_blend_write_prepare(
     data: &AttributeStorage,
     use_5_0_compatibility: bool,
     get_domain_size: impl Fn(AttrDomain) -> i32,
-    write_data: &mut AttributeStorage::BlendWriteData,
+    write_data: &mut BlendWriteData,
 ) {
     write_data.use_5_0_compatibility = use_5_0_compatibility;
     write_data.prepared.clear();
@@ -56,7 +56,7 @@ mod tests {
             StoredAttribute { name: ".a_hash".into(), domain: AttrDomain::Point, element_count: 0 },
             StoredAttribute { name: "uv".into(), domain: AttrDomain::Corner, element_count: 0 },
         ] };
-        let mut write = AttributeStorage::BlendWriteData::default();
+        let mut write = BlendWriteData::default();
         attribute_storage_blend_write_prepare(&storage, true,
             |d| if d == AttrDomain::Point { 8 } else { 0 }, &mut write);
         assert_eq!(write.prepared.len(), 1);

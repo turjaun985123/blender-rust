@@ -80,8 +80,9 @@ pub fn calculate_tangents(positions: &[Vec3], cyclic: bool) -> Vec<Vec3> {
     let Some(first_valid) = first_valid else {
         return vec![[0.0, 0.0, 1.0]; n];
     };
+    let first_tangent = tangents[first_valid];
     for slot in tangents.iter_mut().take(first_valid) {
-        *slot = tangents[first_valid];
+        *slot = first_tangent;
     }
     let mut prev_delta = tangents[first_valid];
     let mut prev_equal = false;

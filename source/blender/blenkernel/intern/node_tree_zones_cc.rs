@@ -85,7 +85,8 @@ impl NodeTree {
     pub fn node_by_id(&self, identifier: i32) -> Option<&Node> {
         self.nodes.iter().find(|n| n.identifier == identifier)
     }
-    pub fn nodes_by_type<'a>(&'a self, idname: &'a str) -> impl Iterator<Item = &'a Node> + 'a {
+    pub fn nodes_by_type<'a>(&'a self, idname: &str) -> impl Iterator<Item = &'a Node> + 'a {
+        let idname = idname.to_owned();
         self.nodes.iter().filter(move |n| n.idname == idname)
     }
     fn index_of(&self, identifier: i32) -> Option<usize> {

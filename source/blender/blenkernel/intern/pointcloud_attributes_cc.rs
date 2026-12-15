@@ -394,11 +394,12 @@ impl PointCloudAccessor {
 
     /// Replace an attribute's data in place.
     pub fn assign_data(owner: &mut PointCloud, name: &str, init: AttributeInit) -> bool {
+        let totpoint = owner.totpoint;
         let Some(attr) = owner.lookup_mut(name) else {
             return false;
         };
         let tag = !init.is_construct();
-        attr.data = init.into_data(name, attr.data_type, owner.totpoint);
+        attr.data = init.into_data(name, attr.data_type, totpoint);
         if tag {
             owner.tag_changed(name);
         }

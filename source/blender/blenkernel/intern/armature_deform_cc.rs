@@ -255,7 +255,6 @@ pub fn dq_from_mat4(m: Mat4) -> DualQuat {
 
 // ---- deform model -----------------------------------------------------------------
 
-#[derive(Debug)]
 pub struct DeformBone {
     pub name: String,
     pub flag: i32,
@@ -274,6 +273,28 @@ pub struct DeformBone {
     pub bbone_deform_mats: Vec<Mat4>,
     pub bbone_dual_quats: Vec<DualQuat>,
     pub bbone_segment_index: Option<Box<dyn Fn(Vec3) -> (i32, f32) + Send + Sync>>,
+}
+
+// Manual `Debug`: the B-Bone segment-index callback is a trait object.
+impl std::fmt::Debug for DeformBone {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("DeformBone")
+            .field("name", &self.name)
+            .field("flag", &self.flag)
+            .field("arm_head", &self.arm_head)
+            .field("arm_tail", &self.arm_tail)
+            .field("rad_head", &self.rad_head)
+            .field("rad_tail", &self.rad_tail)
+            .field("dist", &self.dist)
+            .field("weight", &self.weight)
+            .field("segments", &self.segments)
+            .field("chan_mat", &self.chan_mat)
+            .field("deform_dual_quat", &self.deform_dual_quat)
+            .field("bbone_deform_mats", &self.bbone_deform_mats)
+            .field("bbone_dual_quats", &self.bbone_dual_quats)
+            .field("bbone_segment_index_is_some", &self.bbone_segment_index.is_some())
+            .finish()
+    }
 }
 
 impl Default for DeformBone {

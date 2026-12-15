@@ -1095,13 +1095,14 @@ fn read_frame(pid: &mut PtCacheId, callbacks: &mut dyn PointCacheCallbacks, cfra
     let use_index = pm.data_types & (1 << data_type::INDEX) != 0
         && pid.data_types & (1 << data_type::INDEX) != 0;
     let indices = if use_index { pm.indices() } else { None };
+    let frame = pm.frame as f32;
     for slot in 0..totpoint.max(0) as usize {
         let index = indices
             .as_ref()
             .and_then(|list| list.get(slot).copied())
             .unwrap_or(slot as u32) as i32;
         let mut view = point_view(&mut pm, slot);
-        callbacks.read_point(index, &mut view, pm.frame as f32);
+        callbacks.read_point(index, &mut view, frame);
     }
     if !pm.extradata.is_empty() {
         callbacks.read_extra_data(&pm, pm.frame as f32);

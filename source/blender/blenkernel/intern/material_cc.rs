@@ -596,7 +596,7 @@ pub enum ShaderNodeKind {
     Other,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ShaderNode {
     pub kind: ShaderNodeKind,
     pub image_name: Option<String>,

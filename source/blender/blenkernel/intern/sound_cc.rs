@@ -704,7 +704,9 @@ impl AnimateableProperty {
         let value = self.framed.range(..=frame).next_back().map(|(_, v)| v)
             .or_else(|| self.framed.values().next())
             .unwrap_or(&self.static_value);
-        out[..self.count.min(out.len())].copy_from_slice(&value[..self.count.min(value.len())]);
+        let dest_len = self.count.min(out.len());
+        let src_len = self.count.min(value.len());
+        out[..dest_len].copy_from_slice(&value[..src_len]);
     }
     pub fn read_frames(&self, frame: i32, frames: i32) -> Vec<f32> {
         let mut result = Vec::new();

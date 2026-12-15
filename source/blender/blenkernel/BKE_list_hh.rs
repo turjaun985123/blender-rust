@@ -36,7 +36,7 @@ impl<T:Clone> List<T> {
         match &self.data{ Data::Array(v)=>v, Data::Single(_)=>unreachable!() } }
     /// Mutable span, materializing and unsharing first (`span_for_write`).
     pub fn span_for_write(&mut self)->&mut [T]{ self.ensure_array_storage();
-        match &mut self.data{ Data::Array(v)=>Arc::make_mut(v), Data::Single(_)=>unreachable!() } }
+        match &mut self.data{ Data::Array(v)=>Arc::make_mut(v).as_mut_slice(), Data::Single(_)=>unreachable!() } }
     pub fn resize(&mut self,new_size:usize,fill:T){
         if new_size==self.size{ return; }
         let mut vals=self.values(); vals.resize(new_size,fill);

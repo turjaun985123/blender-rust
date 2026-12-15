@@ -514,13 +514,26 @@ pub struct CustomDataExternal {
     pub filepath: String,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct CustomData {
     pub layers: Vec<CustomDataLayer>,
     pub typemap: [i32; CD_NUMTYPES],
     pub totelem: usize,
     pub totsize: usize,
     pub external: Option<CustomDataExternal>,
+}
+
+impl Default for CustomData {
+    fn default() -> Self {
+        Self {
+            layers: Vec::new(),
+            // -1 = no layer of that type, as `update_typemap` leaves it.
+            typemap: [-1; CD_NUMTYPES],
+            totelem: 0,
+            totsize: 0,
+            external: None,
+        }
+    }
 }
 
 fn truncate_layer_name(name: &str) -> String {

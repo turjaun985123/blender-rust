@@ -80,10 +80,17 @@ pub fn attribute_to_reader(attr:&Attribute,domain_size:usize)->AttributeReader{
 pub struct AttributeWriter<'a>{ storage:&'a mut AttributeStorage, name:String, on_change:Option<AttrUpdateOnChange>, pub domain:AttrDomain, pub data_type:AttrType }
 impl<'a> AttributeWriter<'a>{
     pub fn values_mut(&mut self)->&mut Vec<AttrValue>{
-        let attr=self.storage.lookup_mut(&self.name).expect("writer attribute exists");
-        match &mut attr.data{
-            AttrData::Single(v)=>{let v=v.clone();attr.data=AttrData::Array(Rc::new(vec![v]));self.values_mut()}
+        let single=match &self.storage.lookup_mut(&self.name).expect("writer attribute exists").data{
+            AttrData::Single(v)=>Some(v.clone()),
+            AttrData::Array(_)=>None,
+        };
+        if let Some(v)=single{
+            self.storage.lookup_mut(&self.name).expect("writer attribute exists").data=
+                AttrData::Array(Rc::new(vec![v]));
+        }
+        match &mut self.storage.lookup_mut(&self.name).expect("writer attribute exists").data{
             AttrData::Array(a)=>Rc::make_mut(a),
+            AttrData::Single(_)=>unreachable!("single value converted to array above"),
         }
     }
     pub fn finish(self){ if let Some(cb)=self.on_change{ cb(self.storage); } }

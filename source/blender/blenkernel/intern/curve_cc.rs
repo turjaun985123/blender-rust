@@ -665,8 +665,9 @@ pub fn forward_diff_tangent_bezier(control: [Vec3; 4], result: &mut [Vec3]) {
         scale(sub(control[2], control[1]), 3.0),
         scale(sub(control[3], control[2]), 3.0),
     ];
+    let result_len = result.len();
     for (i, slot) in result.iter_mut().enumerate() {
-        let t = i as f32 / result.len() as f32;
+        let t = i as f32 / result_len as f32;
         let s = 1.0 - t;
         *slot = add(add(scale(d[0], s * s), scale(d[1], 2.0 * s * t)),
             scale(d[2], t * t));
@@ -979,7 +980,7 @@ pub fn nurbs_vert_coords_get(nurbs: &[Nurb]) -> Vec<Vec3> {
 pub fn nurbs_vert_coords_apply(nurbs: &mut [Nurb], coords: &[Vec3],
     matrix: Option<&Mat4>) {
     let mut index = 0usize;
-    for nu in nurbs {
+    for nu in nurbs.iter_mut() {
         if nu.curve_type == CU_BEZIER {
             for b in &mut nu.bezt {
                 if let Some(&co) = coords.get(index) {

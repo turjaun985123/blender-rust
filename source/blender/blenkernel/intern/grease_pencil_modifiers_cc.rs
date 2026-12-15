@@ -59,7 +59,7 @@ impl GpencilModifierType {
             18 => Texture, 19 => Lineart, 20 => Length,
             21 => WeightProximity, 22 => Dash, 23 => WeightAngle,
             24 => Shrinkwrap, 25 => Envelope, 26 => Outline,
-            _ => return None,
+            _ => return Option::None,
         })
     }
     /// DNA struct that stores this modifier (base struct for `None`

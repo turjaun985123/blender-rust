@@ -70,7 +70,7 @@ impl TreeStoreElemKey {
     /// Combined hash of the three fields (upstream `get_default_hash`).
     pub fn hash(&self) -> u64 {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
-        self.hash(&mut hasher);
+        Hash::hash(self, &mut hasher);
         hasher.finish()
     }
 }

@@ -253,11 +253,12 @@ impl MainNamemaps {
             if Some(id.handle) == ignore {
                 continue;
             }
-            if !map.is_global && id.library != library {
+            let is_global = map.is_global;
+            if !is_global && id.library != library {
                 continue;
             }
             let type_map = map.type_map(id.id_type);
-            if map.is_global {
+            if is_global {
                 let count = type_map.full_names.entry(id.name.clone()).or_insert(0);
                 *count += 1;
                 if *count > 1 {

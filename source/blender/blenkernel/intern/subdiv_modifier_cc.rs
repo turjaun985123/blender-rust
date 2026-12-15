@@ -144,13 +144,24 @@ pub fn bke_subsurf_modifier_settings_init(
     }
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct SubsurfRuntimeData<S = ()> {
     pub settings: Settings,
     pub used_cpu: i32,
     pub used_gpu: i32,
     pub subdiv_cpu: Option<S>,
     pub subdiv_gpu: Option<S>,
+}
+impl<S> Default for SubsurfRuntimeData<S> {
+    fn default() -> Self {
+        Self {
+            settings: Settings::default(),
+            used_cpu: 0,
+            used_gpu: 0,
+            subdiv_cpu: None,
+            subdiv_gpu: None,
+        }
+    }
 }
 
 /// Returns false when level is 0 (modifier effectively disabled), but

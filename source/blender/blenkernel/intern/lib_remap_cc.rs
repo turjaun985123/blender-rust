@@ -364,16 +364,18 @@ fn remap_slot(
     }
 
     // Cleanup mode: every slot of the owner is unassigned, one rule at a time.
-    let mut cleanup_remapper;
-    let active: &IdRemapper = if remap_type == RemapType::Cleanup {
-        cleanup_remapper = IdRemapper::new();
-        cleanup_remapper.add(old_id, None);
-        &cleanup_remapper
-    } else {
-        remapper
-    };
+    // Owned (not a borrowed alias) so `remapper` stays mutably available
+    // for `never_null_users_add` below.
+    let cleanup_remapper = (remap_type == RemapType::Cleanup).then(|| {
+        let mut cleanup = IdRemapper::new();
+        cleanup.add(old_id, None);
+        cleanup
+    });
     let unmap_when_self = link.cb_flag & cb::NEVER_SELF != 0;
-    let expected = active.mapping_result(old_id, unmap_when_self, Some(self_id));
+    let expected = match &cleanup_remapper {
+        Some(cleanup) => cleanup.mapping_result(old_id, unmap_when_self, Some(self_id)),
+        None => remapper.mapping_result(old_id, unmap_when_self, Some(self_id)),
+    };
     if matches!(expected, MappingResult::SourceUnavailable | MappingResult::SourceNotMappable) {
         return outcome;
     }
@@ -423,7 +425,10 @@ fn remap_slot(
         None
     } else {
         let mut slot = main.ids[self_id].links[slot_index].target;
-        active.apply(&mut slot, unmap_when_self, Some(self_id));
+        match &cleanup_remapper {
+            Some(cleanup) => cleanup.apply(&mut slot, unmap_when_self, Some(self_id)),
+            None => remapper.apply(&mut slot, unmap_when_self, Some(self_id)),
+        };
         main.ids[self_id].links[slot_index].target = slot;
         if flags & remap_flag::SKIP_UPDATE_TAGGING == 0 {
             outcome.report_deg = true;

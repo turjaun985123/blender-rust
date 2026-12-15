@@ -43,7 +43,7 @@ impl MeshWrapper {
         if v.len()<3{ return [0.0,0.0,1.0]; }
         let a=self.mesh.positions[v[0] as usize]; let b=self.mesh.positions[v[1] as usize];
         let c=self.mesh.positions[v[2] as usize];
-        let u=std::array::from_fn(|i|b[i]-a[i]); let w=std::array::from_fn(|i|c[i]-a[i]);
+        let u:[f32;3]=std::array::from_fn(|i|b[i]-a[i]); let w:[f32;3]=std::array::from_fn(|i|c[i]-a[i]);
         let cr=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
         let l=(cr[0]*cr[0]+cr[1]*cr[1]+cr[2]*cr[2]).sqrt();
         if l>0.0{ std::array::from_fn(|i|cr[i]/l) } else { [0.0,0.0,1.0] } }).collect() }

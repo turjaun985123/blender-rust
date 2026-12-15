@@ -93,7 +93,7 @@ pub enum LogSeverity {
 }
 
 pub fn log_severity(report_type: u16) -> LogSeverity {
-    use report_type as t;
+    use self::report_type as t;
     match report_type {
         t::DEBUG => LogSeverity::Debug,
         t::INFO | t::OPERATOR | t::PROPERTY => LogSeverity::Info,
@@ -113,7 +113,7 @@ pub fn report_log<F: FnMut(LogSeverity, &str)>(report_type: u16, message: &str, 
 }
 
 pub fn report_type_str(report_type: u16) -> &'static str {
-    use report_type as t;
+    use self::report_type as t;
     match report_type {
         t::DEBUG => "Debug",
         t::INFO => "Info",

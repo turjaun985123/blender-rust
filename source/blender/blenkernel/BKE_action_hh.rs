@@ -18,7 +18,7 @@ pub struct FCurve {
     pub array_index: i32,
     pub group_name: String,
 }
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct BActionGroup {
     pub name: String,
     pub color: BoneColor,

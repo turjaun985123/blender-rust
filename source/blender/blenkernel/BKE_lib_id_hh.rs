@@ -112,15 +112,14 @@ pub fn bke_libblock_runtime_ensure(id: &mut Id, session_uid: u32) {
     }
 }
 pub fn bke_lib_libblock_session_uid_ensure(main: &mut Main, name: &str) -> u32 {
-    let next = main.next_session_uid;
-    if let Some(id) = main.find_mut(name) {
-        if id.runtime.session_uid == MAIN_ID_SESSION_UID_UNSET {
-            id.runtime.session_uid = next;
-            main.next_session_uid += 1;
-        }
-        return id.runtime.session_uid;
+    let Some(index) = main.ids.iter().position(|id| id.name == name) else {
+        return MAIN_ID_SESSION_UID_UNSET;
+    };
+    if main.ids[index].runtime.session_uid == MAIN_ID_SESSION_UID_UNSET {
+        main.ids[index].runtime.session_uid = main.next_session_uid;
+        main.next_session_uid += 1;
     }
-    MAIN_ID_SESSION_UID_UNSET
+    main.ids[index].runtime.session_uid
 }
 pub fn bke_lib_libblock_session_uid_renew(main: &mut Main, name: &str) {
     let next = main.next_session_uid;

@@ -57,7 +57,7 @@ pub fn asset_edit_id_save_as(
         reports.messages.push("Asset name is empty".into());
         return None;
     }
-    let prefix = std::str::from_utf8(&id.id_type().0).unwrap_or("ID");
+    let prefix = std::str::from_utf8(&id.id_type().0).unwrap_or("ID").to_owned();
     let mut saved = id.clone();
     saved.name = format!("{prefix}{name}");
     saved.lib_filepath = format!("{}/{name}.blend", user_library.dirpath.trim_end_matches('/'));
@@ -129,7 +129,8 @@ mod tests {
         let path = asset_edit_id_save_as(&mut main, &id, "Cube", &lib, &mut weak, &mut reports).unwrap();
         assert_eq!(path, "/assets/Cube.blend");
         assert!(asset_edit_id_from_weak_reference(&main, IdType(*b"OB"), &weak).is_some());
-        let local = asset_edit_id_ensure_local(&mut main, &main.ids[0].clone());
+        let first = main.ids[0].clone();
+        let local = asset_edit_id_ensure_local(&mut main, &first);
         assert!(main.ids[local].lib_filepath.is_empty());
     }
 }

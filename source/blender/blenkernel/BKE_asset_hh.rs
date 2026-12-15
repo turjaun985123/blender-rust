@@ -18,7 +18,7 @@ pub struct AssetTag { pub name: String }
 pub struct IdProperty { pub name: String, pub value: String }
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PreviewImage { pub width: u32, pub height: u32, pub pixels: Vec<u8> }
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct AssetMetaData {
     pub catalog_id: BUuid,
     pub catalog_simple_name: String,

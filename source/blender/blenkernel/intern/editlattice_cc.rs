@@ -154,8 +154,9 @@ pub fn bke_editlattice_make(obedit: &mut LatticeObject) {
         editlatt: None,
     };
     // Upstream copies exactly pntsu*pntsv*pntsw deform verts.
+    let tot_points = editlt.tot_points();
     if let Some(dvert) = &mut editlt.dvert {
-        dvert.truncate(editlt.tot_points());
+        dvert.truncate(tot_points);
     }
     let shapenr = if obedit.data.key.is_some() { obedit.shapenr } else { 0 };
     obedit.data.editlatt = Some(Box::new(EditLatt { latt: Box::new(editlt), shapenr }));
@@ -200,7 +201,7 @@ pub fn bke_editlattice_load(obedit: &mut LatticeObject) {
         }
     }
 
-    lt.dvert = editlt.dvert.map(|mut dvert| {
+    lt.dvert = editlt.dvert.clone().map(|mut dvert| {
         dvert.truncate(lt.tot_points());
         dvert
     });

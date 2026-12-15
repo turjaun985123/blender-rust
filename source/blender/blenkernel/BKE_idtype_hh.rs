@@ -74,7 +74,7 @@ pub fn bke_idtype_cache_key_hash(key: &IdCacheKey) -> u32 {
 pub fn bke_idtype_cache_key_cmp(a: &IdCacheKey, b: &IdCacheKey) -> bool { a == b }
 
 /// Callback slots of an ID type; `None` is the upstream invalid pointer.
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct IdTypeCallbacks {
     pub init_data: Option<fn(&mut IdStub)>,
     pub copy_data: Option<fn(&mut IdStub, &IdStub)>,

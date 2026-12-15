@@ -38,26 +38,35 @@ pub struct UnitDef { pub name: &'static str, pub display: &'static str,
 const fn u(name: &'static str, short: &'static str, scalar: f64) -> UnitDef {
     UnitDef { name, display: name, short, identifier: short, scalar, suppressed: false }
 }
+// Unit tables as named constants: array literals built by the `const fn`
+// helper in return position are temporaries, not promotable statics.
+const METRIC_LENGTH: &[UnitDef] = &[
+    u("Micrometers", "um", 1e-6), u("Millimeters", "mm", 0.001),
+    u("Centimeters", "cm", 0.01), u("Meters", "m", 1.0),
+    u("Kilometers", "km", 1000.0)];
+const IMPERIAL_LENGTH: &[UnitDef] = &[
+    u("Thou", "thou", 0.0000254), u("Inches", "in", 0.0254),
+    u("Feet", "ft", 0.3048), u("Yards", "yd", 0.9144), u("Miles", "mi", 1609.344)];
+const METRIC_MASS: &[UnitDef] = &[
+    u("Milligrams", "mg", 1e-6), u("Grams", "g", 0.001),
+    u("Kilograms", "kg", 1.0), u("Tonnes", "t", 1000.0)];
+const IMPERIAL_MASS: &[UnitDef] = &[
+    u("Ounces", "oz", 0.0283495), u("Pounds", "lb", 0.453592),
+    u("Tons", "ton", 907.185)];
+const TIME_UNITS: &[UnitDef] = &[
+    u("Milliseconds", "ms", 0.001), u("Seconds", "s", 1.0),
+    u("Minutes", "min", 60.0), u("Hours", "h", 3600.0)];
+const ROTATION_UNITS: &[UnitDef] = &[u("Radians", "rad", 1.0),
+    u("Degrees", "deg", std::f64::consts::PI / 180.0)];
+
 pub fn unit_system(system: i32, unit_type: i32) -> &'static [UnitDef] {
     match (system, unit_type) {
-        (USER_UNIT_METRIC, B_UNIT_LENGTH) => &[
-            u("Micrometers", "um", 1e-6), u("Millimeters", "mm", 0.001),
-            u("Centimeters", "cm", 0.01), u("Meters", "m", 1.0),
-            u("Kilometers", "km", 1000.0)],
-        (USER_UNIT_IMPERIAL, B_UNIT_LENGTH) => &[
-            u("Thou", "thou", 0.0000254), u("Inches", "in", 0.0254),
-            u("Feet", "ft", 0.3048), u("Yards", "yd", 0.9144), u("Miles", "mi", 1609.344)],
-        (USER_UNIT_METRIC, B_UNIT_MASS) => &[
-            u("Milligrams", "mg", 1e-6), u("Grams", "g", 0.001),
-            u("Kilograms", "kg", 1.0), u("Tonnes", "t", 1000.0)],
-        (USER_UNIT_IMPERIAL, B_UNIT_MASS) => &[
-            u("Ounces", "oz", 0.0283495), u("Pounds", "lb", 0.453592),
-            u("Tons", "ton", 907.185)],
-        (_, B_UNIT_TIME) | (_, B_UNIT_TIME_ABSOLUTE) => &[
-            u("Milliseconds", "ms", 0.001), u("Seconds", "s", 1.0),
-            u("Minutes", "min", 60.0), u("Hours", "h", 3600.0)],
-        (_, B_UNIT_ROTATION) => &[u("Radians", "rad", 1.0),
-            u("Degrees", "deg", std::f64::consts::PI / 180.0)],
+        (USER_UNIT_METRIC, B_UNIT_LENGTH) => METRIC_LENGTH,
+        (USER_UNIT_IMPERIAL, B_UNIT_LENGTH) => IMPERIAL_LENGTH,
+        (USER_UNIT_METRIC, B_UNIT_MASS) => METRIC_MASS,
+        (USER_UNIT_IMPERIAL, B_UNIT_MASS) => IMPERIAL_MASS,
+        (_, B_UNIT_TIME) | (_, B_UNIT_TIME_ABSOLUTE) => TIME_UNITS,
+        (_, B_UNIT_ROTATION) => ROTATION_UNITS,
         _ => &[],
     }
 }

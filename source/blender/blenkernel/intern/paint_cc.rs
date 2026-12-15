@@ -1295,7 +1295,7 @@ pub fn paint_grid_paint_mask(data: &[f32], mask_level: u32, level: u32, x: usize
 // --- Rake rotation ---
 
 fn rake_rotation_spacing(brush: &Brush, in_stroke: bool, is_first_dab: bool) -> f32 {
-    let spacing = if brush.sculpt_brush_type == SCULPT_BRUSH_TYPE_CLAY_STRIPS {
+    let spacing: f32 = if brush.sculpt_brush_type == SCULPT_BRUSH_TYPE_CLAY_STRIPS {
         1.0
     } else {
         20.0

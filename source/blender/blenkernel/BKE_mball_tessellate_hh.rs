@@ -28,7 +28,7 @@ pub struct PolygonizedMesh { pub positions:Vec<[f32;3]>, pub faces:Vec<[u32;4]> 
 pub fn bke_mball_polygonize(elems:&[MetaElemField],bounds:([f32;3],[f32;3]),
     resolution:usize,iso:f32)->PolygonizedMesh{
     let res=resolution.max(1); let (mn,mx)=bounds;
-    let step=std::array::from_fn(|i|(mx[i]-mn[i])/res as f32);
+    let step:[f32;3]=std::array::from_fn(|i|(mx[i]-mn[i])/res as f32);
     let mut mesh=PolygonizedMesh::default();
     for x in 0..res{ for y in 0..res{ for z in 0..res{
         let c=std::array::from_fn(|i|mn[i]+([x,y,z][i] as f32+0.5)*step[i]);

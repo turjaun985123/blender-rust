@@ -11,7 +11,7 @@ pub const ORIGINAL_LINES: u32 = 154;
 pub const STATUS: &str = "written-partial";
 use std::collections::{HashMap, HashSet};
 #[derive(Clone,Copy,PartialEq,Eq,Hash,Debug)] pub struct Id(pub u64);
-#[derive(Clone,Copy,PartialEq,Eq,Hash,Debug)] pub struct LibraryId(pub u64);
+#[derive(Clone,Copy,PartialEq,Eq,Hash,Debug,Default)] pub struct LibraryId(pub u64);
 /// `eLibrary_Tag` bit flags.
 #[derive(Clone,Copy,PartialEq,Eq,Debug,Default)] pub struct LibraryTag(pub u16);
 impl LibraryTag {

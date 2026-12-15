@@ -383,29 +383,60 @@ pub struct WorkSpace {
     pub handle: u64,
     pub sequencer_scene: Option<Scene>,
 }
-#[derive(Clone, Debug, Default)]
+// `ContextCallback` (`Rc<dyn Fn..>`) is not `Debug`, so the three
+// structs holding one implement `Debug` manually, reporting only
+// whether a callback is installed.
+#[derive(Clone, Default)]
 pub struct BScreen {
     pub handle: u64,
     pub context: Option<ContextCallback>,
+}
+impl std::fmt::Debug for BScreen {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BScreen")
+            .field("handle", &self.handle)
+            .field("context", &self.context.as_ref().map(|_| "<callback>"))
+            .finish()
+    }
 }
 #[derive(Clone, Debug)]
 pub struct SpaceLink {
     pub space_type: SpaceType,
     pub data: u64,
 }
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct ScrArea {
     pub handle: u64,
     pub space_type: SpaceType,
     pub spacedata: Vec<SpaceLink>,
     pub context: Option<ContextCallback>,
 }
-#[derive(Clone, Debug)]
+impl std::fmt::Debug for ScrArea {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ScrArea")
+            .field("handle", &self.handle)
+            .field("space_type", &self.space_type)
+            .field("spacedata", &self.spacedata)
+            .field("context", &self.context.as_ref().map(|_| "<callback>"))
+            .finish()
+    }
+}
+#[derive(Clone)]
 pub struct ARegion {
     pub handle: u64,
     pub region_type: i32,
     pub regiondata: u64,
     pub context: Option<ContextCallback>,
+}
+impl std::fmt::Debug for ARegion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ARegion")
+            .field("handle", &self.handle)
+            .field("region_type", &self.region_type)
+            .field("regiondata", &self.regiondata)
+            .field("context", &self.context.as_ref().map(|_| "<callback>"))
+            .finish()
+    }
 }
 #[derive(Clone, Debug, Default)]
 pub struct WmWindow {

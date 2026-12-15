@@ -717,9 +717,10 @@ pub fn mesh_ensure_default_orig_index_customdata(mesh: &mut Mesh) {
         (".orig_index_edge", AttrDomain::Edge),
         (".orig_index_face", AttrDomain::Face),
     ] {
+        let size = mesh.domain_size(domain) as i32;
         mesh.attributes.entry(name.to_string()).or_insert_with(|| Attribute {
             meta: AttributeMetaData { domain, data_type: AttrType::Int32 },
-            data: AttributeData::Int((0..mesh.domain_size(domain) as i32).collect()),
+            data: AttributeData::Int((0..size).collect()),
         });
     }
 }

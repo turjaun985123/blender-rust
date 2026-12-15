@@ -570,8 +570,12 @@ impl AnimDataConvertor {
     /// Convert matching curves in place; in transfer mode also
     /// record which curves move to the destination.
     pub fn fcurves_convert(&mut self, anim: &mut AnimData) {
-        for (index, curve) in anim.fcurves.iter_mut().enumerate() {
-            if !self.curve_eligible(anim, curve) {
+        // Eligibility reads only the (unchanging) action fields; snapshot
+        // it before mutably iterating the curves.
+        let eligible: Vec<bool> = anim.fcurves.iter()
+            .map(|curve| self.curve_eligible(anim, curve)).collect();
+        for ((index, curve), eligible) in anim.fcurves.iter_mut().enumerate().zip(eligible) {
+            if !eligible {
                 continue;
             }
             let mut converted = false;

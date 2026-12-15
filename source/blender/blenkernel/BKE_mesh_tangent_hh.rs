@@ -41,8 +41,8 @@ pub fn calc_uv_tangents(mesh:&Mesh,corner_normals:&[[f32;3]],uv_map:&[[f32;2]])
             let det=duv1[0]*duv2[1]-duv2[0]*duv1[1];
             if det.abs()<f32::EPSILON{ continue; }
             let r=1.0/det;
-            let t=std::array::from_fn(|k|(e1[k]*duv2[1]-e2[k]*duv1[1])*r);
-            let b=std::array::from_fn(|k|(e2[k]*duv1[0]-e1[k]*duv2[0])*r);
+            let t:[f32;3]=std::array::from_fn(|k|(e1[k]*duv2[1]-e2[k]*duv1[1])*r);
+            let b:[f32;3]=std::array::from_fn(|k|(e2[k]*duv1[0]-e1[k]*duv2[0])*r);
             for c in tri{ for k in 0..3{ tangents[c][k]+=t[k]; bitangents[c][k]+=b[k]; } } } }
     (0..mesh.corners_num()).map(|c|{
         let n=corner_normals.get(c).copied().unwrap_or([0.0,0.0,1.0]);

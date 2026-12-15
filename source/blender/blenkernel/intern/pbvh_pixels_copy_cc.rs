@@ -20,7 +20,9 @@ pub const SEAM_TILE_BITS: i32 = 6;
 pub const SEAM_TILE_SIZE: i32 = 1 << SEAM_TILE_BITS;
 
 // ----- coordinate spaces -----
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct UvSpace;
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct TileSpace;
 
 #[derive(Clone, Copy, Debug, PartialEq)]

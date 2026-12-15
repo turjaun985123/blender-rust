@@ -73,7 +73,7 @@ pub fn invert_m4(m: &Mat4) -> Option<Mat4> {
         for row in 0..4 {
             a[row][col] = m[col][row];
         }
-        a[row][4 + row] = 1.0;
+        a[col][4 + col] = 1.0;
     }
     for col in 0..4 {
         // Partial pivot.

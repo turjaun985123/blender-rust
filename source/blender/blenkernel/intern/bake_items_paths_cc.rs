@@ -9,7 +9,7 @@ use std::path::{Path,PathBuf};
 pub type SubFrame = f32;
 /// `%011.5f` with `.` replaced by `_`, e.g. frame 1.5 -> `00001_50000`.
 pub fn frame_to_file_name(frame:SubFrame)->String{
-    format!("{frame:011.5}").replace('.','_')
+    format!("{frame:011.5}").replace('.',"_")
 }
 pub fn file_name_to_frame(file_name:&str)->Option<SubFrame>{
     // Upstream parses the leading float of the name (extension ignored by stof

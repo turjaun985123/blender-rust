@@ -832,7 +832,11 @@ pub fn bke_fcurve_bezt_subdivide_handles(
         return None;
     }
     let mut p = [prev.vec[1], prev.vec[2], next.vec[0], next.vec[1]];
-    bke_fcurve_correct_bezpart(p[0], &mut p[1], &mut p[2], p[3]);
+    // Destructure so the two handle borrows are provably disjoint
+    // (indexed borrows into `p` cannot be split by the borrow checker).
+    let [p0, mut p1, mut p2, p3] = p;
+    bke_fcurve_correct_bezpart(p0, &mut p1, &mut p2, p3);
+    p = [p0, p1, p2, p3];
     let t = cubic_solve_t_for_x(p, new_coords[0]);
     if t <= 0.0 || t >= 1.0 {
         return None;
@@ -1091,7 +1095,11 @@ fn eval_between(fcu: &FCurve, prev: &BezTriple, next: &BezTriple, evaltime: f32)
             {
                 return p[0][1];
             }
-            bke_fcurve_correct_bezpart(p[0], &mut p[1], &mut p[2], p[3]);
+            // Destructure so the two handle borrows are provably disjoint
+            // (indexed borrows into `p` cannot be split by the borrow checker).
+            let [p0, mut p1, mut p2, p3] = p;
+            bke_fcurve_correct_bezpart(p0, &mut p1, &mut p2, p3);
+            p = [p0, p1, p2, p3];
             let t = cubic_solve_t_for_x(p, evaltime);
             cubic_point(p, t)[1]
         }

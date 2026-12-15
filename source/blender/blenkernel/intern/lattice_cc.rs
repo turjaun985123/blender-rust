@@ -126,7 +126,7 @@ impl Lattice {
 
 pub fn lattice_init_data(name: &str) -> Lattice {
     let mut lt = Lattice { name: name.to_string(), def: vec![BPoint::default()], ..Lattice::default() };
-    bke_lattice_resize(&mut lt, 2, 2, 2, None::<&mut dyn FnMut(&mut Vec<[f32; 3]>)>);
+    bke_lattice_resize(&mut lt, 2, 2, 2, None::<&mut fn(&mut Vec<[f32; 3]>)>);
     lt
 }
 
@@ -470,7 +470,7 @@ mod tests {
     #[test]
     fn index_round_trip_and_flip() {
         let mut lt = Lattice::default();
-        bke_lattice_resize(&mut lt, 3, 4, 5, None::<&mut dyn FnMut(&mut Vec<[f32; 3]>)>);
+        bke_lattice_resize(&mut lt, 3, 4, 5, None::<&mut fn(&mut Vec<[f32; 3]>)>);
         for index in 0..60 {
             let (u, v, w) = bke_lattice_index_to_uvw(&lt, index);
             assert_eq!(bke_lattice_index_from_uvw(&lt, u, v, w), index);
@@ -489,7 +489,7 @@ mod tests {
     #[test]
     fn resize_caps_total_points() {
         let mut lt = Lattice::default();
-        bke_lattice_resize(&mut lt, 100, 100, 100, None::<&mut dyn FnMut(&mut Vec<[f32; 3]>)>);
+        bke_lattice_resize(&mut lt, 100, 100, 100, None::<&mut fn(&mut Vec<[f32; 3]>)>);
         assert!(lt.points_num() <= 32000);
         assert_eq!(lt.actbp, LT_ACTBP_NONE);
     }
@@ -497,7 +497,7 @@ mod tests {
     #[test]
     fn outside_hides_interior() {
         let mut lt = Lattice::default();
-        bke_lattice_resize(&mut lt, 3, 3, 3, None::<&mut dyn FnMut(&mut Vec<[f32; 3]>)>);
+        bke_lattice_resize(&mut lt, 3, 3, 3, None::<&mut fn(&mut Vec<[f32; 3]>)>);
         lt.flag |= LT_OUTSIDE;
         lt.def[13].f1 |= SELECT;
         outside_lattice(&mut lt);

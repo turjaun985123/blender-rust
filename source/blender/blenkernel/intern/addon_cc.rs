@@ -14,14 +14,19 @@ pub const ORIGINAL_LINES: u32 = 138;
 pub const STATUS: &str = "written";
 
 /// Minimal owned stand-in for an `IDProperty` group attached to an add-on.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum IdPropertyValue {
-    #[default]
     Group(Vec<(String, IdPropertyValue)>),
     Int(i64),
     Float(f64),
     Bool(bool),
     Str(String),
+}
+
+impl Default for IdPropertyValue {
+    fn default() -> Self {
+        Self::Group(Vec::new())
+    }
 }
 
 /// `bAddon`: one enabled add-on, identified by its Python module name.
@@ -78,7 +83,6 @@ pub fn addon_remove_safe(addon_list: &mut Vec<BAddon>, module: &str) -> bool {
 
 /// `BKE_addon_free`: dropping the value frees its property tree.
 pub fn addon_free(addon: BAddon) {
-    drop(addon.prop);
     drop(addon);
 }
 

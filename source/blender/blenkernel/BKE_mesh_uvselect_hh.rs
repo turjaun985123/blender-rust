@@ -39,7 +39,7 @@ impl UvSelectTopology {
                 let corner=mesh.face_offsets[f] as usize+i;
                 vert_to_corner.entry(*vert).or_default().push(corner);
                 let next=v[(i+1)%v.len()];
-                edge_to_corner.entry((*vert).min(next),(*vert).max(next))
+                edge_to_corner.entry(((*vert).min(next),(*vert).max(next)))
                     .or_default().push(corner); } }
         Self{ mesh, hide_poly, uv_map, vert_to_corner, edge_to_corner } }
     pub fn is_empty(&self)->bool{ self.mesh.corners_num()==0 }

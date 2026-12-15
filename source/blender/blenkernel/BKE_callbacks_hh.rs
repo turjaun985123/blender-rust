@@ -21,7 +21,7 @@ pub enum CbEvent {
     ExtensionReposSync, ExtensionReposFilesClear, BlendImportPre,
     BlendImportPost, ExitPre,
 }
-pub const BKE_CB_EVT_TOT: usize = 44;
+pub const BKE_CB_EVT_TOT: usize = 43;
 impl CbEvent {
     pub const ALL: [CbEvent; BKE_CB_EVT_TOT] = [
         Self::FrameChangePre, Self::FrameChangePost, Self::RenderPre, Self::RenderPost,

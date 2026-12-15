@@ -412,11 +412,11 @@ pub fn update_ob_array(world: &mut RigidBodyWorld) {
 
 /// Create rigid-body settings on an object. Existing settings are kept.
 /// Active bodies default to convex hull, passive to triangle mesh.
-pub fn create_object(
+pub fn create_object<'a>(
     world: Option<&mut RigidBodyWorld>,
-    ob: &mut Object,
+    ob: &'a mut Object,
     type_: i16,
-) -> Option<&mut RigidBodyOb> {
+) -> Option<&'a mut RigidBodyOb> {
     if ob.rigidbody_object.is_none() {
         ob.rigidbody_object = Some(RigidBodyOb {
             type_,
@@ -451,11 +451,11 @@ pub fn create_object(
 }
 
 /// Create constraint settings on an object; refuses when one exists.
-pub fn create_constraint(
+pub fn create_constraint<'a>(
     world: Option<&mut RigidBodyWorld>,
-    ob: &mut Object,
+    ob: &'a mut Object,
     type_: i16,
-) -> Option<&mut RigidBodyCon> {
+) -> Option<&'a mut RigidBodyCon> {
     if ob.rigidbody_constraint.is_some() {
         return None;
     }

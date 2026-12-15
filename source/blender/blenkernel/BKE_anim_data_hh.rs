@@ -158,7 +158,15 @@ pub fn bke_animdata_blend_read_data(data: &[u8], id: &mut Id) {
 pub fn bke_animdata_liboverride_post_process(_id: &mut Id) {}
 pub fn bke_animdata_main_cb(bmain: &mut Main, mut func: impl FnMut(&mut Id, &mut AnimData)) {
     for id in &mut bmain.ids {
-        if let Some(adt) = &mut id.anim_data { func(id, adt); }
+        // Take the AnimData out so the callback can hold `&mut Id` and
+        // `&mut AnimData` at once; restore it unless the callback
+        // installed a replacement.
+        if let Some(mut adt) = id.anim_data.take() {
+            func(id, &mut adt);
+            if id.anim_data.is_none() {
+                id.anim_data = Some(adt);
+            }
+        }
     }
 }
 pub fn bke_fcurves_main_cb(bmain: &Main, mut func: impl FnMut(&Id, &FCurve)) {

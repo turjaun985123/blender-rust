@@ -21,7 +21,7 @@ impl<T> Default for ArrayState<T> {
     }
 }
 
-impl<T: PartialEq> ArrayState<T> {
+impl<T> ArrayState<T> {
     pub fn is_empty(&self) -> bool {
         matches!(self, ArrayState::Empty)
     }
@@ -29,6 +29,9 @@ impl<T: PartialEq> ArrayState<T> {
         let len = data.len();
         ArrayState::Shared { data, offset: 0, len }
     }
+}
+
+impl<T: PartialEq> ArrayState<T> {
     pub fn same_as(&self, other: &ArrayState<T>) -> bool {
         match (self, other) {
             (ArrayState::Empty, ArrayState::Empty) => true,

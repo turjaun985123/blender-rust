@@ -70,7 +70,7 @@ impl Default for ClipRect {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CurveMap {
     pub points: Vec<CurveMapPoint>,
     pub default_handle: HandleType,
@@ -424,7 +424,7 @@ pub enum Tone {
     FilmicLike,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CurveMapping {
     pub curves: Vec<CurveMap>,
     pub clip: ClipRect,
@@ -529,7 +529,8 @@ impl CurveMapping {
         let clip = self.clip;
         let (do_clip, extrapolate, wrapping) =
             (self.do_clip, self.extend_extrapolate, self.use_wrapping);
-        let map = &mut self.curves[channel.min(self.curves.len() - 1)];
+        let channel = channel.min(self.curves.len() - 1);
+        let map = &mut self.curves[channel];
         map.ensure_table();
         let (x0, x1) = {
             let table = map.table.as_ref().unwrap();

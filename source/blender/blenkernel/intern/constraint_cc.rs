@@ -881,6 +881,7 @@ pub fn new_constraint_data(con_type: ConstraintType) -> ConstraintData {
         }),
         T::CameraSolver => ConstraintData::CameraSolver(CameraSolverData {
             flag: CAMERASOLVER_ACTIVECLIP,
+            ..Default::default()
         }),
         T::ObjectSolver => ConstraintData::ObjectSolver(ObjectSolverData {
             flag: OBJECTSOLVER_ACTIVECLIP,

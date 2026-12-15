@@ -274,7 +274,7 @@ pub fn library_foreach_subdata_id<F: FnMut(&mut CallbackData) -> u32>(
 
 // --------------------------------------------------------- unused IDs -----
 
-#[derive(Default, Clone, Debug)]
+#[derive(Clone, Debug)]
 pub struct LibQueryUnusedIdsData {
     pub do_local_ids: bool,
     pub do_linked_ids: bool,
@@ -282,6 +282,21 @@ pub struct LibQueryUnusedIdsData {
     pub num_total: [i32; INDEX_ID_MAX],
     pub num_local: [i32; INDEX_ID_MAX],
     pub num_linked: [i32; INDEX_ID_MAX],
+}
+
+// Manual `Default`: `[i32; 45]` has no derived `Default` (only arrays of
+// up to 32 elements implement it).
+impl Default for LibQueryUnusedIdsData {
+    fn default() -> Self {
+        Self {
+            do_local_ids: false,
+            do_linked_ids: false,
+            do_recursive: false,
+            num_total: [0; INDEX_ID_MAX],
+            num_local: [0; INDEX_ID_MAX],
+            num_linked: [0; INDEX_ID_MAX],
+        }
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -333,13 +348,21 @@ pub fn lib_query_unused_ids_tag(main: &mut Main, tag: i32, params: &mut LibQuery
         .filter(|(_, s)| **s == Status::Used)
         .map(|(&i, _)| i)
         .collect();
+    // Snapshot the linked-object exception per ID up front: the walk
+    // below borrows `main` mutably, so the callback cannot also read it.
+    // The walk is READONLY and nothing mutates `main` during this loop,
+    // so the snapshot is identical to reading `main.ids[to]` inline.
+    let linked_object: Vec<bool> = main
+        .ids
+        .iter()
+        .map(|id| id.code == ID_OB && id.is_linked())
+        .collect();
     while let Some(current) = todo.pop() {
         let mut found = Vec::new();
         library_foreach_id_link(main, current, walk::READONLY, &mut |data| {
             if data.cb_flag & (cb::LOOPBACK | cb::EMBEDDED) == 0 {
                 if let Some(to) = data.target {
-                    let exception =
-                        main.ids[to].code == ID_OB && main.ids[to].is_linked();
+                    let exception = linked_object[to];
                     if to != data.owner_id
                         && status.get(&to).copied() != Some(Status::Used)
                         && (data.cb_flag & required != 0 || exception)

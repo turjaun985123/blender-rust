@@ -48,7 +48,10 @@ impl CDataFile {
     pub fn layer_add(&mut self, layer_type: i32, name: &str, datasize: usize)
         -> &mut CDataFileLayer {
         let name: String = name.chars().take(CDF_LAYER_NAME_MAX - 1).collect();
-        if let Some(existing) = self.layer_find_mut(layer_type, &name) {
+        if let Some(index) = self.layers.iter()
+            .position(|l| l.layer_type == layer_type && l.name == name)
+        {
+            let existing = &mut self.layers[index];
             existing.data = vec![0; datasize];
             return existing;
         }

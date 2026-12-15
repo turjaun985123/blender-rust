@@ -281,7 +281,7 @@ pub fn bke_object_data_transfer_dttype_to_srcdst_index(dtdata_type: i32) -> i32 
 
 // ---- mesh / attribute stand-ins ---------------------------------------------
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AttrDomain {
     Point,
     Edge,
@@ -711,8 +711,8 @@ fn vgroup_items(
     mesh_dst: &mut Mesh,
 ) -> Vec<LayerMapItem> {
     let mut items = Vec::new();
-    let sel_src = settings.layers_select_src[DT_MULTILAYER_INDEX_MDEFORMVERT];
-    let sel_dst = settings.layers_select_dst[DT_MULTILAYER_INDEX_MDEFORMVERT];
+    let sel_src = settings.layers_select_src[DT_MULTILAYER_INDEX_MDEFORMVERT as usize];
+    let sel_dst = settings.layers_select_dst[DT_MULTILAYER_INDEX_MDEFORMVERT as usize];
     let src_indices: Vec<usize> = if sel_src >= 0 {
         vec![sel_src as usize]
     } else {

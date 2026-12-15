@@ -5,6 +5,8 @@
 // and A* loop-mapping refinement is simplified to per-face best-source
 // selection without island separation.
 
+use std::collections::HashMap;
+
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_remap.cc";
 pub const ORIGINAL_LINES: usize = 2225;
 pub const STATUS: &str = "written-partial: BVH acceleration replaced by brute-force search; UV-island separation and A* island path correction in loop mapping omitted (single-island best-source selection); ray radius approximate re-casts modeled as exact ray casts with distance weighting";

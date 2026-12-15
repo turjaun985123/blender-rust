@@ -973,16 +973,16 @@ where
     let grid = create_grid_with_topology(mask, transform, grid_type);
     let (tree_rc, _token) = grid.grid_ptr_for_write();
     let mut tree = tree_rc.borrow_mut();
-    for batch in &batches {
+    for batch in batches.iter() {
         match batch {
             Batch::Voxels(coords) => {
-                let values = field(coords, &transform);
-                set_grid_values(&mut tree, &values, coords);
+                let values = field(coords.as_slice(), &transform);
+                set_grid_values(&mut tree, &values, coords.as_slice());
             }
             Batch::Tiles(tiles) => {
                 let mins: Vec<Coord> = tiles.iter().map(|b| b.min).collect();
                 let values = field(&mins, &transform);
-                set_tile_values(&mut tree, &values, tiles);
+                set_tile_values(&mut tree, &values, tiles.as_slice());
             }
         }
     }
