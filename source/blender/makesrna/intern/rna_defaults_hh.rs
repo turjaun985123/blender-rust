@@ -65,7 +65,8 @@ mod tests {
     #[test]
     fn lookup_hits_and_misses() {
         let row: DnaStructDefaults = &[Some(&[1, 2, 3, 4]), None];
-        let table = DnaMemberDefaultTable::new(&[row]);
+        let rows = [row];
+        let table = DnaMemberDefaultTable::new(&rows);
         assert_eq!(table.struct_count(), 1);
         assert_eq!(table.member_default(0, 0), Some(&[1, 2, 3, 4][..]));
         assert_eq!(table.member_default(0, 1), None);

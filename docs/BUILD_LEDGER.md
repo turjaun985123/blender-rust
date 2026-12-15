@@ -64,3 +64,4 @@ Wired 2026-12-15 after makesdna green. Pre-wiring: 963 `//!`/`#![` lines convert
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | 1337f636 | 49581433680 | cargo check | 47 | 18 | 29 | baseline — template lifetime errors (enum_by_identifier, properties_of), match-arm expressions in makesrna_cc |
+| 2026-12-15 | 7d302559 | 49582008984 | cargo check | 2 | 38 | 2 | failure — 1<<31 enum values overflow i32; test-compile 9/4 (fn shadow, temporary) |

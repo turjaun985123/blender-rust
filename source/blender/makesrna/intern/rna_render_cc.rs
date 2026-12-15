@@ -122,7 +122,7 @@ pub const RNA_ENUM_BAKE_PASS_TYPE_ITEMS_DATA: &[EnumItem] = &[
     EnumItem { value: Some(128), value_expr: "SCE_PASS_POSITION", identifier: "POSITION", icon: "", name: "Position", description: "" },
     EnumItem { value: Some(256), value_expr: "SCE_PASS_NORMAL", identifier: "NORMAL", icon: "", name: "Normal", description: "" },
     EnumItem { value: Some(4096), value_expr: "SCE_PASS_UV", identifier: "UV", icon: "", name: "UV", description: "" },
-    EnumItem { value: Some(2147483648), value_expr: "int(SCE_PASS_ROUGHNESS)", identifier: "ROUGHNESS", icon: "", name: "ROUGHNESS", description: "" },
+    EnumItem { value: Some(i32::MIN) /* 1<<31 flag bits */, value_expr: "int(SCE_PASS_ROUGHNESS)", identifier: "ROUGHNESS", icon: "", name: "ROUGHNESS", description: "" },
     EnumItem { value: Some(65536), value_expr: "SCE_PASS_EMIT", identifier: "EMIT", icon: "", name: "Emission", description: "" },
     EnumItem { value: Some(131072), value_expr: "SCE_PASS_ENVIRONMENT", identifier: "ENVIRONMENT", icon: "", name: "Environment", description: "" },
     EnumItem { value: Some(2097152), value_expr: "SCE_PASS_DIFFUSE_COLOR", identifier: "DIFFUSE", icon: "", name: "Diffuse", description: "" },

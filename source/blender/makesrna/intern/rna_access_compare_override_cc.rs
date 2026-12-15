@@ -649,11 +649,11 @@ mod tests {
         ];
         let mut op = OverrideOperation::replace();
         op.subitem_local_name = Some("B".into());
-        assert_eq!(subitem_lookup(&items, &op, true), Some(1));
+        assert_eq!(super::subitem_lookup(&items, &op, true), Some(1));
         op.subitem_local_name = Some("Missing".into());
         op.subitem_local_index = 0;
-        assert_eq!(subitem_lookup(&items, &op, true), Some(0));
+        assert_eq!(super::subitem_lookup(&items, &op, true), Some(0));
         op.subitem_local_index = 9;
-        assert_eq!(subitem_lookup(&items, &op, true), None);
+        assert_eq!(super::subitem_lookup(&items, &op, true), None);
     }
 }
