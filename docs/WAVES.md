@@ -20,6 +20,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/makesdna (Wave 4) | 71 | 43 | 0 | 107,100 | MD1 DNA ID/action/anim/armature/brush/camera, MD3 DNA meshdata/modifier/node/object, MD2 DNA curve/fluid/grease-pencil/image/mesh, MD5 DNA space/theme/userdef/view3d/wm, MD6 dna_genfile/parse/makesdna, MD4 DNA object/particle/scene/screen/sequence |
 
-| source/blender/makesrna (Wave 5) | 12 | 42 | 88 | 31,094 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve |
+| source/blender/makesrna (Wave 5) | 12 | 45 | 85 | 34,921 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta |
 
-Cumulative: 576 written + 857 written-partial + 10349 stub = 11,782.
+Cumulative: 576 written + 860 written-partial + 10346 stub = 11,782.
