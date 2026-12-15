@@ -46,7 +46,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/python (Wave 19) | 19 | 97 | 93 | 16,747 | PY1 mathutils/rna-dump, PY2 bpy/mathutils, PY3 bpy_rna core, PY4 bpy_operator/props/callback, PY5 bpy_app/handlers/msgbus |
 
-| scripts (Wave 25) | 15 | 72 | 744 | 74,118 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip |
+| scripts (Wave 25) | 15 | 84 | 732 | 83,143 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties |
 
 | extern (Wave 24) | 13 | 11 | 1270 | 26,582 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11 |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 246 | 81 | 199 | 24,540 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction |
 
-Cumulative: 2289 written + 3196 written-partial + 6295 stub = 11,782.
+Cumulative: 2289 written + 3208 written-partial + 6283 stub = 11,782.

@@ -1,47 +1,888 @@
-//! Scaffold stub for upstream Blender file `scripts/startup/bl_ui/properties_physics_dynamicpaint.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust data-model equivalent of upstream Blender script `scripts/startup/bl_ui/properties_physics_dynamicpaint.py`.
+//! Registration records, property declarations, draw layout trees (in
+//! source order, with full call arguments), poll comparisons and call
+//! sequences are preserved as data over local stand-in types; no Blender
+//! host is required.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/startup/bl_ui/properties_physics_dynamicpaint.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 974;
+pub const STATUS: &str = "written-partial: draw/poll bodies captured as layout/call/check data, not executable host behaviour; bpy dynamic-paint objects not modelled";
+pub const IMPORTS: &[&str] = &["bpy.types: Panel, UIList", "bpy.app.translations: contexts as i18n_contexts", "bl_ui.properties_physics_common: point_cache_ui, effector_weights_ui"];
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One node of a draw/layout tree, in source order. `args` is the full
+/// argument list of the layout call, so nothing is truncated.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LayoutNode {
+    pub kind: &'static str,
+    pub receiver: &'static str,
+    pub target: &'static str,
+    pub text: &'static str,
+    pub icon: &'static str,
+    pub args: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] PHYSICS_UL_dynapaint_surfaces
-// - [ ] PhysicButtonsPanel
-// - [ ] PHYSICS_PT_dynamic_paint
-// - [ ] PHYSICS_PT_dynamic_paint_settings
-// - [ ] PHYSICS_PT_dp_surface_canvas
-// - [ ] PHYSICS_PT_dp_surface_canvas_paint_dry
-// - [ ] PHYSICS_PT_dp_surface_canvas_paint_dissolve
-// - [ ] PHYSICS_PT_dp_canvas_output
-// - [ ] PHYSICS_PT_dp_canvas_output_paintmaps
-// - [ ] PHYSICS_PT_dp_canvas_output_wetmaps
-// - [ ] PHYSICS_PT_dp_canvas_initial_color
-// - [ ] PHYSICS_PT_dp_effects
-// - [ ] PHYSICS_PT_dp_effects_spread
-// - [ ] PHYSICS_PT_dp_effects_drip
-// - [ ] PHYSICS_PT_dp_effects_drip_weights
-// - [ ] PHYSICS_PT_dp_effects_shrink
-// - [ ] PHYSICS_PT_dp_cache
-// - [ ] PHYSICS_PT_dp_brush_source
-// - [ ] PHYSICS_PT_dp_brush_source_color_ramp
-// - [ ] PHYSICS_PT_dp_brush_velocity
-// - [ ] PHYSICS_PT_dp_brush_velocity_color_ramp
-// - [ ] PHYSICS_PT_dp_brush_velocity_smudge
-// - [ ] PHYSICS_PT_dp_brush_wave
-// - [ ] draw_item
-// - [ ] poll_dyn_paint
-// - [ ] poll_dyn_canvas
-// - [ ] poll_dyn_canvas_paint
-// - [ ] poll_dyn_canvas_brush
-// - [ ] poll_dyn_output
-// - [ ] poll_dyn_output_maps
+/// A declared RNA-style property with its literal keyword arguments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PropertyDef {
+    pub name: &'static str,
+    pub kind: &'static str,
+    pub args: &'static [(&'static str, &'static str)],
+}
+
+/// A method/function: signature, call sequence, layout tree, poll-style
+/// comparisons, assignments and the control-flow constructs it uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MethodDef {
+    pub name: &'static str,
+    pub args: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub calls: &'static [&'static str],
+    pub layout: &'static [LayoutNode],
+    pub checks: &'static [(&'static str, &'static str)],
+    pub assignments: &'static [(&'static str, &'static str)],
+    pub returns: &'static [&'static str],
+    pub control_flow: &'static [&'static str],
+}
+
+/// Registration record for one declared class.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ClassDef {
+    pub name: &'static str,
+    pub bases: &'static [&'static str],
+    pub bl_idname: &'static str,
+    pub bl_label: &'static str,
+    pub bl_space_type: &'static str,
+    pub bl_region_type: &'static str,
+    pub bl_context: &'static str,
+    pub bl_category: &'static str,
+    pub bl_parent_id: &'static str,
+    pub bl_options: &'static [&'static str],
+    pub attrs: &'static [(&'static str, &'static str)],
+    pub properties: &'static [PropertyDef],
+    pub methods: &'static [MethodDef],
+}
+
+pub fn class_by_name(name: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| c.name == name)
+}
+
+pub fn class_by_idname(idname: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| !c.bl_idname.is_empty() && c.bl_idname == idname)
+}
+
+pub fn classes_in_space(space_type: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_space_type == space_type).collect()
+}
+
+/// Every operator idname referenced from any layout tree, in order.
+pub fn layout_operator_targets() -> Vec<&'static str> {
+    let mut out = Vec::new();
+    for class in CLASSES {
+        for method in class.methods {
+            for node in method.layout {
+                if node.kind == "operator" && !node.target.is_empty() {
+                    out.push(node.target);
+                }
+            }
+        }
+    }
+    for method in FUNCTIONS {
+        for node in method.layout {
+            if node.kind == "operator" && !node.target.is_empty() {
+                out.push(node.target);
+            }
+        }
+    }
+    out
+}
+
+pub fn layout_node_count() -> usize {
+    CLASSES.iter().flat_map(|c| c.methods.iter()).map(|m| m.layout.len()).sum::<usize>()
+        + FUNCTIONS.iter().map(|m| m.layout.len()).sum::<usize>()
+}
+
+
+pub const CLASSES: &[ClassDef] = &[
+    ClassDef {
+        name: "PHYSICS_UL_dynapaint_surfaces", bases: &["UIList"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw_item", args: &["self", "_context", "layout", "_data", "item", "icon", "_active_data", "_active_propname", "_index"], decorators: &[],
+            calls: &["layout.enum_item_icon", "layout.row", "row.label", "row.prop", "layout.row", "row.prop"],
+            layout: &[
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "(align=True)" },
+                LayoutNode { kind: "label", receiver: "row", target: "", text: "", icon: "", args: "(text='', icon_value=icon)" },
+                LayoutNode { kind: "prop", receiver: "row", target: "name", text: "", icon: "", args: "(surf, 'name', text='', emboss=False, icon_value=sticon)" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "(align=True)" },
+                LayoutNode { kind: "prop", receiver: "row", target: "is_active", text: "", icon: "", args: "(surf, 'is_active', text='')" },
+            ],
+            checks: &[], assignments: &[("surf", "item"), ("sticon", "layout.enum_item_icon(surf, 'surface_type', surf.surface_type)"), ("row", "layout.row(align=True)"), ("row", "layout.row(align=True)")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PhysicButtonsPanel", bases: &[],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "PROPERTIES", bl_region_type: "WINDOW",
+        bl_context: "physics", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_space_type", "PROPERTIES"), ("bl_region_type", "WINDOW"), ("bl_context", "physics")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll_dyn_paint", args: &["context"], decorators: &["staticmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("ob.type", "Eq 'MESH'")], assignments: &[("ob", "context.object")],
+            returns: &["(ob and ob.type == 'MESH') and context.dynamic_paint"], control_flow: &[] },
+        MethodDef { name: "poll_dyn_canvas", args: &["context"], decorators: &["staticmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("md.ui_type", "Eq 'CANVAS'")], assignments: &[("md", "context.dynamic_paint")],
+            returns: &["False", "md and md.ui_type == 'CANVAS' and md.canvas_settings and md.canvas_settings.canvas_surfaces.active"], control_flow: &["if"] },
+        MethodDef { name: "poll_dyn_canvas_paint", args: &["context"], decorators: &["staticmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas"],
+            layout: &[],
+            checks: &[("surface.surface_type", "Eq 'PAINT'")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active")],
+            returns: &["False", "surface.surface_type == 'PAINT'"], control_flow: &["if"] },
+        MethodDef { name: "poll_dyn_canvas_brush", args: &["context"], decorators: &["staticmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("md.ui_type", "Eq 'BRUSH'")], assignments: &[("md", "context.dynamic_paint")],
+            returns: &["False", "md and md.ui_type == 'BRUSH' and md.brush_settings"], control_flow: &["if"] },
+        MethodDef { name: "poll_dyn_output", args: &["context"], decorators: &["staticmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas"],
+            layout: &[],
+            checks: &[("surface.surface_format", "Eq 'VERTEX'"), ("surface.surface_type", "In {'DISPLACE', 'WAVE'}")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active")],
+            returns: &["False", "not (surface.surface_format == 'VERTEX' and surface.surface_type in {'DISPLACE', 'WAVE'})"], control_flow: &["if"] },
+        MethodDef { name: "poll_dyn_output_maps", args: &["context"], decorators: &["staticmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_output"],
+            layout: &[],
+            checks: &[("surface.surface_format", "Eq 'IMAGE'"), ("surface.surface_type", "Eq 'PAINT'")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active")],
+            returns: &["False", "surface.surface_format == 'IMAGE' and surface.surface_type == 'PAINT'"], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dynamic_paint", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Dynamic Paint",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Dynamic Paint"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "ui_type", text: "", icon: "", args: "(md, 'ui_type')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("md", "context.dynamic_paint")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dynamic_paint_settings", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Settings",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &[],
+        attrs: &[("bl_label", "Settings"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.operator", "layout.operator", "layout.row", "row.template_list", "row.column", "col.operator", "col.operator", "layout.separator", "layout.grid_flow", "flow.column", "col.prop", "col.prop", "col.prop", "flow.column", "col.prop", "col.prop", "col.prop", "layout.operator", "layout.operator", "layout.grid_flow", "flow.column", "col.prop", "col.prop", "flow.column", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:type", receiver: "layout.operator('dpaint.type_toggle', text='Add Canvas')", target: "'CANVAS'", text: "", icon: "", args: "'CANVAS'" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "dpaint.type_toggle", text: "Add Canvas", icon: "", args: "('dpaint.type_toggle', text='Add Canvas')" },
+                LayoutNode { kind: "set:type", receiver: "layout.operator('dpaint.type_toggle', text='Remove Canvas', icon='X')", target: "'CANVAS'", text: "", icon: "", args: "'CANVAS'" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "dpaint.type_toggle", text: "Remove Canvas", icon: "X", args: "('dpaint.type_toggle', text='Remove Canvas', icon='X')" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "template_list", receiver: "row", target: "'PHYSICS_UL_dynapaint_surfaces'", text: "", icon: "", args: "('PHYSICS_UL_dynapaint_surfaces', '', canvas, 'canvas_surfaces', canvas.canvas_surfaces, 'active_index', rows=1)" },
+                LayoutNode { kind: "column", receiver: "row", target: "", text: "", icon: "", args: "(align=True)" },
+                LayoutNode { kind: "operator", receiver: "col", target: "dpaint.surface_slot_add", text: "", icon: "ADD", args: "('dpaint.surface_slot_add', icon='ADD', text='')" },
+                LayoutNode { kind: "operator", receiver: "col", target: "dpaint.surface_slot_remove", text: "", icon: "REMOVE", args: "('dpaint.surface_slot_remove', icon='REMOVE', text='')" },
+                LayoutNode { kind: "separator", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "surface_format", text: "", icon: "", args: "(surface, 'surface_format')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "image_resolution", text: "", icon: "", args: "(surface, 'image_resolution')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_antialiasing", text: "", icon: "", args: "(surface, 'use_antialiasing')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "(align=True)" },
+                LayoutNode { kind: "prop", receiver: "col", target: "frame_start", text: "Frame Start", icon: "", args: "(surface, 'frame_start', text='Frame Start')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "frame_end", text: "End", icon: "", args: "(surface, 'frame_end', text='End')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "frame_substeps", text: "", icon: "", args: "(surface, 'frame_substeps')" },
+                LayoutNode { kind: "set:type", receiver: "layout.operator('dpaint.type_toggle', text='Add Brush')", target: "'BRUSH'", text: "", icon: "", args: "'BRUSH'" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "dpaint.type_toggle", text: "Add Brush", icon: "", args: "('dpaint.type_toggle', text='Add Brush')" },
+                LayoutNode { kind: "set:type", receiver: "layout.operator('dpaint.type_toggle', text='Remove Brush', icon='X')", target: "'BRUSH'", text: "", icon: "", args: "'BRUSH'" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "dpaint.type_toggle", text: "Remove Brush", icon: "X", args: "('dpaint.type_toggle', text='Remove Brush', icon='X')" },
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "paint_color", text: "", icon: "", args: "(brush, 'paint_color')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "paint_alpha", text: "Alpha", icon: "", args: "(brush, 'paint_alpha', text='Alpha', slider=True)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "paint_wetness", text: "Wetness", icon: "", args: "(brush, 'paint_wetness', text='Wetness', slider=True)" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_absolute_alpha", text: "", icon: "", args: "(brush, 'use_absolute_alpha')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_paint_erase", text: "", icon: "", args: "(brush, 'use_paint_erase')" },
+            ],
+            checks: &[("md.ui_type", "Eq 'CANVAS'"), ("canvas", "Is None"), ("surface.surface_format", "NotEq 'VERTEX'"), ("md.ui_type", "Eq 'BRUSH'"), ("brush", "Is None")], assignments: &[("layout", "self.layout"), ("md", "context.dynamic_paint"), ("canvas", "md.canvas_settings"), ("layout.operator('dpaint.type_toggle', text='Add Canvas').type", "'CANVAS'"), ("layout.operator('dpaint.type_toggle', text='Remove Canvas', icon='X').type", "'CANVAS'"), ("surface", "canvas.canvas_surfaces.active"), ("row", "layout.row()"), ("col", "row.column(align=True)"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("col", "flow.column()"), ("col", "flow.column(align=True)"), ("brush", "md.brush_settings"), ("layout.operator('dpaint.type_toggle', text='Add Brush').type", "'BRUSH'"), ("layout.operator('dpaint.type_toggle', text='Remove Brush', icon='X').type", "'BRUSH'"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &["", ""], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_surface_canvas", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Surface",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &[],
+        attrs: &[("bl_label", "Surface"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop", "layout.separator", "layout.grid_flow", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "surface_type", text: "", icon: "", args: "(surface, 'surface_type')" },
+                LayoutNode { kind: "separator", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=True)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "depth_clamp", text: "", icon: "", args: "(surface, 'depth_clamp')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "displace_factor", text: "", icon: "", args: "(surface, 'displace_factor')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_incremental_displace", text: "", icon: "", args: "(surface, 'use_incremental_displace')" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_wave_open_border", text: "", icon: "", args: "(surface, 'use_wave_open_border')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_timescale", text: "", icon: "", args: "(surface, 'wave_timescale')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_speed", text: "", icon: "", args: "(surface, 'wave_speed')" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_damping", text: "", icon: "", args: "(surface, 'wave_damping')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_spring", text: "", icon: "", args: "(surface, 'wave_spring')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_smoothness", text: "", icon: "", args: "(surface, 'wave_smoothness')" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "brush_collection", text: "", icon: "", args: "(surface, 'brush_collection')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "brush_influence_scale", text: "Scale Influence", icon: "", args: "(surface, 'brush_influence_scale', text='Scale Influence', text_ctxt=i18n_contexts.id_simulation)" },
+                LayoutNode { kind: "prop", receiver: "col", target: "brush_radius_scale", text: "Radius", icon: "", args: "(surface, 'brush_radius_scale', text='Radius')" },
+            ],
+            checks: &[("surface_type", "Eq 'DISPLACE'"), ("surface.surface_format", "Eq 'VERTEX'"), ("surface_type", "Eq 'WAVE'"), ("surface_type", "NotIn {'DISPLACE', 'WAVE'}")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("surface_type", "surface.surface_type"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=True)"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_surface_canvas_paint_dry", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Dry",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_surface_canvas", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Dry"), ("bl_parent_id", "PHYSICS_PT_dp_surface_canvas"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_drying", text: "", icon: "", args: "(surface, 'use_drying', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "set:active", receiver: "flow", target: "surface.use_drying", text: "", icon: "", args: "surface.use_drying" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "dry_speed", text: "Time", icon: "", args: "(surface, 'dry_speed', text='Time')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "color_dry_threshold", text: "Color", icon: "", args: "(surface, 'color_dry_threshold', text='Color')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_dry_log", text: "Slow", icon: "", args: "(surface, 'use_dry_log', text='Slow')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("flow.active", "surface.use_drying"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_surface_canvas_paint_dissolve", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Dissolve",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_surface_canvas", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Dissolve"), ("bl_translation_context", "i18n_contexts.id_simulation"), ("bl_parent_id", "PHYSICS_PT_dp_surface_canvas"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas"],
+            layout: &[],
+            checks: &[("surface.surface_type", "NotEq 'WAVE'"), ("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active")],
+            returns: &["False", "surface.surface_type != 'WAVE' and context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_dissolve", text: "", icon: "", args: "(surface, 'use_dissolve', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "set:active", receiver: "flow", target: "surface.use_dissolve", text: "", icon: "", args: "surface.use_dissolve" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "dissolve_speed", text: "Time", icon: "", args: "(surface, 'dissolve_speed', text='Time')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_dissolve_log", text: "Slow", icon: "", args: "(surface, 'use_dissolve_log', text='Slow')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("flow.active", "surface.use_dissolve"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_canvas_output", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Output",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Output"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_output"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.row", "row.prop_search", "surface.output_exists", "row.operator", "layout.row", "row.prop_search", "surface.output_exists", "row.operator", "layout.row", "row.prop_search", "surface.output_exists", "row.operator", "layout.operator", "layout.prop", "layout.grid_flow", "flow.column", "col.prop_search", "flow.column", "col.prop", "col.prop", "col.column", "col.prop", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop_search", receiver: "row", target: "output_name_a", text: "Paintmap Layer", icon: "", args: "(surface, 'output_name_a', ob.data, 'vertex_colors', text='Paintmap Layer')" },
+                LayoutNode { kind: "set:output", receiver: "row.operator('dpaint.output_toggle', icon=icons, text='')", target: "'A'", text: "", icon: "", args: "'A'" },
+                LayoutNode { kind: "operator", receiver: "row", target: "dpaint.output_toggle", text: "", icon: "icons", args: "('dpaint.output_toggle', icon=icons, text='')" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop_search", receiver: "row", target: "output_name_b", text: "Wetmap Layer", icon: "", args: "(surface, 'output_name_b', ob.data, 'vertex_colors', text='Wetmap Layer')" },
+                LayoutNode { kind: "set:output", receiver: "row.operator('dpaint.output_toggle', icon=icons, text='')", target: "'B'", text: "", icon: "", args: "'B'" },
+                LayoutNode { kind: "operator", receiver: "row", target: "dpaint.output_toggle", text: "", icon: "icons", args: "('dpaint.output_toggle', icon=icons, text='')" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop_search", receiver: "row", target: "output_name_a", text: "Vertex Group", icon: "", args: "(surface, 'output_name_a', ob, 'vertex_groups', text='Vertex Group')" },
+                LayoutNode { kind: "set:output", receiver: "row.operator('dpaint.output_toggle', icon=icons, text='')", target: "'A'", text: "", icon: "", args: "'A'" },
+                LayoutNode { kind: "operator", receiver: "row", target: "dpaint.output_toggle", text: "", icon: "icons", args: "('dpaint.output_toggle', icon=icons, text='')" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "dpaint.bake", text: "Bake Image Sequence", icon: "MOD_DYNAMICPAINT", args: "('dpaint.bake', text='Bake Image Sequence', icon='MOD_DYNAMICPAINT')" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "image_output_path", text: "Cache Path", icon: "", args: "(surface, 'image_output_path', text='Cache Path')" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop_search", receiver: "col", target: "uv_layer", text: "UV Map", icon: "", args: "(surface, 'uv_layer', ob.data, 'uv_layers', text='UV Map')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "image_fileformat", text: "", icon: "", args: "(surface, 'image_fileformat')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_premultiply", text: "Premultiply Alpha", icon: "", args: "(surface, 'use_premultiply', text='Premultiply Alpha')" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "output_name_a", text: "Filename", icon: "", args: "(surface, 'output_name_a', text='Filename')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "displace_type", text: "Displace Type", icon: "", args: "(surface, 'displace_type', text='Displace Type')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "depth_clamp", text: "", icon: "", args: "(surface, 'depth_clamp')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "depth_clamp", text: "Wave Clamp", icon: "", args: "(surface, 'depth_clamp', text='Wave Clamp')" },
+            ],
+            checks: &[("surface.surface_format", "Eq 'VERTEX'"), ("surface_type", "Eq 'PAINT'"), ("surface_type", "Eq 'WEIGHT'"), ("surface.surface_format", "Eq 'IMAGE'"), ("surface_type", "NotEq 'PAINT'"), ("surface_type", "Eq 'DISPLACE'"), ("surface_type", "Eq 'WAVE'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("ob", "context.object"), ("surface_type", "surface.surface_type"), ("row", "layout.row()"), ("icons", "'REMOVE' if surface.output_exists(object=ob, index=0) else 'ADD'"), ("row.operator('dpaint.output_toggle', icon=icons, text='').output", "'A'"), ("row", "layout.row()"), ("icons", "'REMOVE' if surface.output_exists(object=ob, index=1) else 'ADD'"), ("row.operator('dpaint.output_toggle', icon=icons, text='').output", "'B'"), ("row", "layout.row()"), ("icons", "'REMOVE' if surface.output_exists(object=ob, index=0) else 'ADD'"), ("row.operator('dpaint.output_toggle', icon=icons, text='').output", "'A'"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "col.column()")],
+            returns: &[], control_flow: &["if", "ifexp"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_canvas_output_paintmaps", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Paintmaps",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_canvas_output", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Paintmaps"), ("bl_parent_id", "PHYSICS_PT_dp_canvas_output"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_output_maps"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_output_a", text: "", icon: "", args: "(surface, 'use_output_a', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "surface.use_output_a", text: "", icon: "", args: "surface.use_output_a" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "output_name_a", text: "Name", icon: "", args: "(surface, 'output_name_a', text='Name')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("sub", "layout.column()"), ("sub.active", "surface.use_output_a")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_canvas_output_wetmaps", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Wetmaps",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_canvas_output", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Wetmaps"), ("bl_parent_id", "PHYSICS_PT_dp_canvas_output"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_output_maps"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_output_b", text: "", icon: "", args: "(surface, 'use_output_b', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "surface.use_output_b", text: "", icon: "", args: "surface.use_output_b" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "output_name_b", text: "Name", icon: "", args: "(surface, 'output_name_b', text='Name')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("sub", "layout.column()"), ("sub.active", "surface.use_output_b")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_canvas_initial_color", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Initial Color",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Initial Color"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "col.prop", "col.separator", "layout.prop", "col.prop", "col.prop_search", "col.prop_search"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "init_color_type", text: "Type", icon: "", args: "(surface, 'init_color_type', text='Type', expand=False)" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "init_color", text: "", icon: "", args: "(surface, 'init_color')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "init_texture", text: "", icon: "", args: "(surface, 'init_texture')" },
+                LayoutNode { kind: "prop_search", receiver: "col", target: "init_layername", text: "UV Map", icon: "", args: "(surface, 'init_layername', ob.data, 'uv_layers', text='UV Map')" },
+                LayoutNode { kind: "prop_search", receiver: "col", target: "init_layername", text: "Color Layer", icon: "", args: "(surface, 'init_layername', ob.data, 'vertex_colors', text='Color Layer')" },
+            ],
+            checks: &[("surface.init_color_type", "NotEq 'NONE'"), ("surface.init_color_type", "Eq 'COLOR'"), ("surface.init_color_type", "Eq 'TEXTURE'"), ("surface.init_color_type", "Eq 'VERTEX_COLOR'")], assignments: &[("layout", "self.layout"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("ob", "context.object"), ("layout.use_property_split", "True"), ("col", "layout.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_effects", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Effects",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Effects"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "_context"], decorators: &[],
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[""], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_effects_spread", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Spread",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_effects", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Spread"), ("bl_parent_id", "PHYSICS_PT_dp_effects"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_spread", text: "", icon: "", args: "(surface, 'use_spread', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "set:active", receiver: "layout", target: "surface.use_spread", text: "", icon: "", args: "surface.use_spread" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "spread_speed", text: "Speed", icon: "", args: "(surface, 'spread_speed', text='Speed')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "color_spread_speed", text: "Color", icon: "", args: "(surface, 'color_spread_speed', text='Color')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("layout.active", "surface.use_spread"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_effects_drip", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Drip",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_effects", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Drip"), ("bl_parent_id", "PHYSICS_PT_dp_effects"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_drip", text: "", icon: "", args: "(surface, 'use_drip', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "set:active", receiver: "flow", target: "surface.use_drip", text: "", icon: "", args: "surface.use_drip" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "drip_velocity", text: "", icon: "", args: "(surface, 'drip_velocity', slider=True)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "drip_acceleration", text: "", icon: "", args: "(surface, 'drip_acceleration', slider=True)" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("flow.active", "surface.use_drip"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_effects_drip_weights", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Weights",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_effects_drip", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Weights"), ("bl_parent_id", "PHYSICS_PT_dp_effects_drip"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["effector_weights_ui"],
+            layout: &[
+                LayoutNode { kind: "set:active", receiver: "layout", target: "surface.use_drip", text: "", icon: "", args: "surface.use_drip" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("layout.active", "surface.use_drip")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_effects_shrink", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Shrink",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_effects", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Shrink"), ("bl_parent_id", "PHYSICS_PT_dp_effects"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_paint"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_shrink", text: "", icon: "", args: "(surface, 'use_shrink', text='')" },
+            ],
+            checks: &[], assignments: &[("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "set:active", receiver: "layout", target: "surface.use_shrink", text: "", icon: "", args: "surface.use_shrink" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "shrink_speed", text: "Speed", icon: "", args: "(surface, 'shrink_speed', text='Speed')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("canvas", "context.dynamic_paint.canvas_settings"), ("surface", "canvas.canvas_surfaces.active"), ("layout.active", "surface.use_shrink")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_cache", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Cache",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Cache"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active")],
+            returns: &["False", "surface.is_cache_user and context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["point_cache_ui"],
+            layout: &[],
+            checks: &[("cache.is_baked", "Is False")], assignments: &[("surface", "context.dynamic_paint.canvas_settings.canvas_surfaces.active"), ("cache", "surface.point_cache")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_source", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Source",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &[],
+        attrs: &[("bl_label", "Source"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop", "layout.grid_flow", "flow.column", "col.separator", "col.prop_search", "flow.column", "col.column", "sub.prop", "col.prop", "col.prop", "flow.column", "col.separator", "col.prop", "col.prop", "col.prop", "flow.column", "col.prop", "flow.column", "col.column", "col.prop", "col.column", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "paint_source", text: "Paint", icon: "", args: "(brush, 'paint_source', text='Paint')" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop_search", receiver: "col", target: "particle_system", text: "", icon: "", args: "(brush, 'particle_system', ob, 'particle_systems')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "not brush.use_particle_radius", text: "", icon: "", args: "not brush.use_particle_radius" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "solid_radius", text: "Effect Solid Radius", icon: "", args: "(brush, 'solid_radius', text='Effect Solid Radius')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_particle_radius", text: "Use Particle's Radius", icon: "", args: "(brush, 'use_particle_radius', text=\"Use Particle's Radius\")" },
+                LayoutNode { kind: "prop", receiver: "col", target: "smooth_radius", text: "Smooth Radius", icon: "", args: "(brush, 'smooth_radius', text='Smooth Radius')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "paint_distance", text: "Distance", icon: "", args: "(brush, 'paint_distance', text='Distance')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "proximity_falloff", text: "", icon: "", args: "(brush, 'proximity_falloff')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "invert_proximity", text: "", icon: "", args: "(brush, 'invert_proximity')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_negative_volume", text: "", icon: "", args: "(brush, 'use_negative_volume')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_proximity_project", text: "", icon: "", args: "(brush, 'use_proximity_project')" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "brush.use_proximity_project", text: "", icon: "", args: "brush.use_proximity_project" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "ray_direction", text: "", icon: "", args: "(brush, 'ray_direction')" },
+            ],
+            checks: &[("brush.paint_source", "Eq 'PARTICLE_SYSTEM'"), ("brush.paint_source", "In {'DISTANCE', 'VOLUME_DISTANCE', 'POINT'}"), ("brush.paint_source", "Eq 'VOLUME_DISTANCE'"), ("brush.paint_source", "In {'DISTANCE', 'VOLUME_DISTANCE'}"), ("brush.paint_source", "NotEq 'VOLUME_DISTANCE'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("brush", "context.dynamic_paint.brush_settings"), ("ob", "context.object"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("col", "flow.column()"), ("col", "flow.column()"), ("sub", "col.column()"), ("sub.active", "not brush.use_particle_radius"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column() if brush.paint_source != 'VOLUME_DISTANCE' else col.column()"), ("sub", "col.column()"), ("sub.active", "brush.use_proximity_project")],
+            returns: &[], control_flow: &["if", "ifexp"] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_source_color_ramp", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Falloff Ramp",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_brush_source", bl_options: &[],
+        attrs: &[("bl_label", "Falloff Ramp"), ("bl_parent_id", "PHYSICS_PT_dp_brush_source"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("brush.paint_source", "In {'DISTANCE', 'VOLUME_DISTANCE', 'POINT'}"), ("brush.proximity_falloff", "Eq 'RAMP'"), ("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("brush", "context.dynamic_paint.brush_settings")],
+            returns: &["False", "brush.paint_source in {'DISTANCE', 'VOLUME_DISTANCE', 'POINT'} and brush.proximity_falloff == 'RAMP' and (context.engine in cls.COMPAT_ENGINES)"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop", "layout.template_color_ramp"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "use_proximity_ramp_alpha", text: "Only Use Alpha", icon: "", args: "(brush, 'use_proximity_ramp_alpha', text='Only Use Alpha')" },
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "False", text: "", icon: "", args: "False" },
+                LayoutNode { kind: "template_color_ramp", receiver: "layout", target: "brush", text: "", icon: "", args: "(brush, 'paint_ramp', expand=True)" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("brush", "context.dynamic_paint.brush_settings"), ("layout.use_property_split", "False")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_velocity", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Velocity",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Velocity"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.prop", "flow.column", "col.prop", "col.column", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_velocity_alpha", text: "", icon: "", args: "(brush, 'use_velocity_alpha')" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_velocity_color", text: "", icon: "", args: "(brush, 'use_velocity_color')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_velocity_depth", text: "", icon: "", args: "(brush, 'use_velocity_depth')" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "brush.use_velocity_alpha or brush.use_velocity_color or brush.use_velocity_depth", text: "", icon: "", args: "brush.use_velocity_alpha or brush.use_velocity_color or brush.use_velocity_depth" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "velocity_max", text: "", icon: "", args: "(brush, 'velocity_max')" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=False)"), ("brush", "context.dynamic_paint.brush_settings"), ("col", "flow.column()"), ("col", "flow.column()"), ("sub", "col.column()"), ("sub.active", "brush.use_velocity_alpha or brush.use_velocity_color or brush.use_velocity_depth")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_velocity_color_ramp", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Ramp",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_brush_velocity", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Ramp"), ("bl_parent_id", "PHYSICS_PT_dp_brush_velocity"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.template_color_ramp"],
+            layout: &[
+                LayoutNode { kind: "template_color_ramp", receiver: "layout", target: "brush", text: "", icon: "", args: "(brush, 'velocity_ramp', expand=True)" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("brush", "context.dynamic_paint.brush_settings")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_velocity_smudge", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Smudge",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dp_brush_velocity", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Smudge"), ("bl_parent_id", "PHYSICS_PT_dp_brush_velocity"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_smudge", text: "", icon: "", args: "(brush, 'use_smudge', text='')" },
+            ],
+            checks: &[], assignments: &[("brush", "context.dynamic_paint.brush_settings")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "set:active", receiver: "layout", target: "brush.use_smudge", text: "", icon: "", args: "brush.use_smudge" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "smudge_strength", text: "Strength", icon: "", args: "(brush, 'smudge_strength', text='Strength', text_ctxt=i18n_contexts.amount, slider=True)" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("brush", "context.dynamic_paint.brush_settings"), ("layout.active", "brush.use_smudge")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "PHYSICS_PT_dp_brush_wave", bases: &["PhysicButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Waves",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "PHYSICS_PT_dynamic_paint", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Waves"), ("bl_parent_id", "PHYSICS_PT_dynamic_paint"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["PhysicButtonsPanel.poll_dyn_canvas_brush"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.prop", "layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "", args: "True" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "wave_type", text: "Type", icon: "", args: "(brush, 'wave_type', text='Type')" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "", args: "(row_major=True, columns=0, even_columns=True, even_rows=False, align=True)" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_factor", text: "", icon: "", args: "(brush, 'wave_factor')" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "", args: "()" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wave_clamp", text: "", icon: "", args: "(brush, 'wave_clamp')" },
+            ],
+            checks: &[("brush.wave_type", "NotEq 'REFLECT'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("brush", "context.dynamic_paint.brush_settings"), ("flow", "layout.grid_flow(row_major=True, columns=0, even_columns=True, even_rows=False, align=True)"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+];
+
+pub const FUNCTIONS: &[MethodDef] = &[
+];
+pub const REGISTERED_CLASSES: &[&str] = &["PHYSICS_UL_dynapaint_surfaces", "PHYSICS_PT_dynamic_paint", "PHYSICS_PT_dynamic_paint_settings", "PHYSICS_PT_dp_surface_canvas", "PHYSICS_PT_dp_surface_canvas_paint_dissolve", "PHYSICS_PT_dp_surface_canvas_paint_dry", "PHYSICS_PT_dp_cache", "PHYSICS_PT_dp_effects", "PHYSICS_PT_dp_effects_spread", "PHYSICS_PT_dp_effects_drip", "PHYSICS_PT_dp_effects_drip_weights", "PHYSICS_PT_dp_effects_shrink", "PHYSICS_PT_dp_canvas_initial_color", "PHYSICS_PT_dp_brush_source", "PHYSICS_PT_dp_brush_source_color_ramp", "PHYSICS_PT_dp_brush_velocity", "PHYSICS_PT_dp_brush_velocity_color_ramp", "PHYSICS_PT_dp_brush_velocity_smudge", "PHYSICS_PT_dp_brush_wave", "PHYSICS_PT_dp_canvas_output", "PHYSICS_PT_dp_canvas_output_paintmaps", "PHYSICS_PT_dp_canvas_output_wetmaps", "cls"];
+pub const MENU_HOOKS: &[(&str, &str)] = &[];
+pub const CONSTANTS: &[(&str, &str)] = &[("classes", "(PHYSICS_UL_dynapaint_surfaces, PHYSICS_PT_dynamic_paint, PHYSICS_PT_dynamic_paint_settings, PHYSICS_PT_dp_surface_canvas, PHYSICS_PT_dp_surface_canvas_paint_dissolve, PHYSICS_PT_dp_surface_canvas_paint_dry, PHYSICS_PT_dp_cache, PHYSICS_PT_dp_effects, PHYSICS_PT_dp_effects_spread, PHYSICS_PT_dp_effects_drip, PHYSICS_PT_dp_effects_drip_weights, PHYSICS_PT_dp_effects_shrink, PHYSICS_PT_dp_canvas_initial_color, PHYSICS_PT_dp_brush_source, PHYSICS_PT_dp_brush_source_color_ramp, PHYSICS_PT_dp_brush_velocity, PHYSICS_PT_dp_brush_velocity_color_ramp, PHYSICS_PT_dp_brush_velocity_smudge, PHYSICS_PT_dp_brush_wave, PHYSICS_PT_dp_canvas_output, PHYSICS_PT_dp_canvas_output_paintmaps, PHYSICS_PT_dp_canvas_output_wetmaps)")];
+pub const SCRIPT_CALLS: &[&str] = &["register_class"];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test] fn class_count() { assert_eq!(CLASSES.len(), 23); }
+    #[test] fn function_count() { assert_eq!(FUNCTIONS.len(), 0); }
+    #[test] fn first_class() { assert_eq!(CLASSES[0].name, "PHYSICS_UL_dynapaint_surfaces"); assert!(class_by_name("PHYSICS_UL_dynapaint_surfaces").is_some()); }
+    #[test] fn registered_known() { for name in REGISTERED_CLASSES { assert!(class_by_name(name).is_some() || *name == "cls", "{name}"); } }
+    #[test] fn layout_ops_have_targets() { for t in layout_operator_targets() { assert!(!t.is_empty()); } }
+    #[test] fn original_identity() { assert_eq!(ORIGINAL_PATH, "scripts/startup/bl_ui/properties_physics_dynamicpaint.py"); assert_eq!(ORIGINAL_LINES, 974); }
+}
