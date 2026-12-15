@@ -110,3 +110,4 @@ Wired 2026-12-15 after bmesh green. Isolated crate `crates/functions`.
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | f2f62e8f | 49595399539 | cargo check | depsgraph 1, geometry 1, functions 7 | 0 | 1/1/4 | baselines — tiny; test-compile depsgraph 8, geometry 2, functions 18 |

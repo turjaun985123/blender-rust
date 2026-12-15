@@ -108,7 +108,7 @@ impl IdNodeInfo {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct DupliObject {
     pub object_orig: u64,
     pub object_eval: u64,

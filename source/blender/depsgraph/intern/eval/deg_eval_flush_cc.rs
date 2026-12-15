@@ -28,6 +28,7 @@ pub mod relation_flag {
 }
 pub mod node_type {
     pub const COPY_ON_EVAL: i32 = 11;
+    pub const TRANSFORM: i32 = 6;
     pub const GEOMETRY: i32 = 7;
     pub const BONE: i32 = 20;
     pub const EVAL_POSE: i32 = 19;

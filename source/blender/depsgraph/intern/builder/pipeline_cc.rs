@@ -178,6 +178,7 @@ impl AbstractBuilderPipeline {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::RefCell;
     struct Nodes(HashSet<u64>, Vec<&'static str>);
     impl NodeBuilder for Nodes {
         fn begin_build(&mut self) { self.1.push("begin"); }
@@ -207,19 +208,19 @@ mod tests {
         p.graph_ids = vec![7];
         let mut nodes = Nodes([7].into_iter().collect(), Vec::new());
         let mut rels = Rels([7].into_iter().collect(), Vec::new());
-        let mut log: Vec<&str> = Vec::new();
+        let log: RefCell<Vec<&str>> = RefCell::new(Vec::new());
         let problems = {
             let mut hooks = FinalizeHooks {
-                detect_cycles: &mut || log.push("cycles"),
-                transitive_reduction: &mut || log.push("transitive"),
-                store_scene_cow: &mut || log.push("cow"),
-                build_finalize: &mut || log.push("finalize"),
-                tag_on_visible_update: &mut || log.push("tag"),
+                detect_cycles: &mut || log.borrow_mut().push("cycles"),
+                transitive_reduction: &mut || log.borrow_mut().push("transitive"),
+                store_scene_cow: &mut || log.borrow_mut().push("cow"),
+                build_finalize: &mut || log.borrow_mut().push("finalize"),
+                tag_on_visible_update: &mut || log.borrow_mut().push("tag"),
             };
             p.build(&mut nodes, &mut rels, &mut |_| {}, &mut |_| {}, &mut |_| {}, &mut hooks)
         };
         assert!(problems.is_empty());
-        assert_eq!(log, vec!["cycles", "cow", "finalize", "tag"]);
+        assert_eq!(*log.borrow(), vec!["cycles", "cow", "finalize", "tag"]);
         assert_eq!(rels.1, vec!["begin", "cow", "drivers", "audio"]);
         assert!(!p.need_update_relations);
     }

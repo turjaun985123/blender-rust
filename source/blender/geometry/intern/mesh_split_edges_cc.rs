@@ -63,10 +63,10 @@ pub fn calc_corner_groups_for_vertex(m:&Mesh,vert:i32,selected:&[bool],
   let prev_c=r.start+(k+len-1)%len;
   for e in [m.corner_edges[c],m.corner_edges[prev_c]]{
    if e>=0&&!selected.get(e as usize).copied().unwrap_or(false){
-    edge_to_corners.entry(e).or_default().push(idx);}}
+    edge_to_corners.entry(e).or_default().push(idx);}}}
  let _=vert;
  for (_,idxs) in edge_to_corners{for w in idxs.windows(2){
-  let (a,b)=(find(&mut parent,w[0]),find(&mut parent,w[1]));if a!=b{parent[a]=b;}}
+  let (a,b)=(find(&mut parent,w[0]),find(&mut parent,w[1]));if a!=b{parent[a]=b;}}}
  let mut groups:HashMap<usize,Vec<usize>>=HashMap::new();
  for i in 0..n{let r=find(&mut parent,i);groups.entry(r).or_default().push(vert_corners[i]);}
  let mut out:Vec<Vec<usize>>=groups.into_values().collect();
@@ -88,7 +88,7 @@ pub fn split_edges(m:&Mesh,selected_edges:&[i32])->Mesh{
   for group in calc_corner_groups_for_vertex(m,v as i32,&selected,&vert_corners[v]){
    let nv=out.positions.len() as i32;out.positions.push(m.positions[v]);
    if first_vert[v]<0{first_vert[v]=nv;}
-   for c in group{corner_new_vert[c]=nv;}}
+   for c in group{corner_new_vert[c]=nv;}}}
  // Loose verts (no corners) and loose edges.
  let mut loose_vert=vec![-1i32;m.verts_num()];
  for v in 0..m.verts_num(){if vert_corners[v].is_empty(){

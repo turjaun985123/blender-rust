@@ -190,15 +190,22 @@ pub trait FieldInput: Send + Sync {
 
 /// Supplies input values during evaluation.
 pub trait FieldContext {
+    /// Upstream default delegates straight to the input; Rust cannot
+    /// coerce `&Self` to `&dyn FieldContext` for unsized `Self`, so the
+    /// method is required and concrete contexts forward explicitly
+    /// (see `DefaultFieldContext`), keeping it callable via `dyn`.
+    fn get_values_for_input(&self, input: &dyn FieldInput, mask: &IndexMask,
+                            scope: &mut ResourceScope) -> GVArray;
+}
+/// Context that delegates straight to each input.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct DefaultFieldContext;
+impl FieldContext for DefaultFieldContext {
     fn get_values_for_input(&self, input: &dyn FieldInput, mask: &IndexMask,
                             scope: &mut ResourceScope) -> GVArray {
         input.get_values(self, mask, scope)
     }
 }
-/// Context that delegates straight to each input.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct DefaultFieldContext;
-impl FieldContext for DefaultFieldContext {}
 
 /// Operation node: multi-function plus one field per input.
 pub struct FieldOperation {

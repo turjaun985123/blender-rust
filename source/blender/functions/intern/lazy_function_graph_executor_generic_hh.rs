@@ -254,7 +254,8 @@ impl GenericGraphExecutor {
         }
         let mut scheduled = ScheduledNodes::default();
         // Request used graph outputs.
-        for (index, &socket) in self.graph.graph_outputs.iter().enumerate() {
+        for index in 0..self.graph.graph_outputs.len() {
+            let socket = self.graph.graph_outputs[index];
             let usage = output_usages.get(index).copied().unwrap_or(ValueUsage::Used);
             if usage == ValueUsage::Used {
                 self.request_socket(socket, &mut scheduled);

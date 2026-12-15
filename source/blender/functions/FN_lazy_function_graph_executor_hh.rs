@@ -130,7 +130,7 @@ pub trait Params {
 
 /// Typed helpers over [`Params`].
 pub trait ParamsExt: Params {
-    fn get_input<T: 'static>(&self, index: usize) -> Option<Arc<T>> {
+    fn get_input<T: Send + Sync + 'static>(&self, index: usize) -> Option<Arc<T>> {
         self.try_get_input(index)?.downcast::<T>().ok()
     }
     fn set_output_typed<T: Send + Sync + 'static>(&mut self, index: usize, v: T) {

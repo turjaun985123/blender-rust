@@ -153,6 +153,14 @@ pub struct GField {
     pub output_index: usize,
     pub type_name: String,
 }
+impl core::fmt::Debug for GField {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("GField")
+            .field("output_index", &self.output_index)
+            .field("type_name", &self.type_name)
+            .finish_non_exhaustive()
+    }
+}
 impl GField {
     pub fn from_constant(value: Value) -> Self {
         let type_name = value.type_name().to_string();

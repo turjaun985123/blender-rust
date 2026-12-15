@@ -181,12 +181,14 @@ pub struct GetValuesParams<'a> {
 /// A field is always evaluated in a context, which supplies the values
 /// of its inputs.
 pub trait FieldContext {
+    /// Upstream default builds `GetValuesParams { context: this, .. }`
+    /// and forwards to the input; Rust cannot coerce `&Self` to
+    /// `&dyn FieldContext` for unsized `Self`, so the method is
+    /// required and concrete contexts forward explicitly, keeping it
+    /// callable through `GetValuesParams::context` (`&dyn FieldContext`).
     fn get_values_for_input(&self, field_input: &dyn FieldInput,
                             mask: &IndexMask,
-                            scope: &mut ResourceScope) -> FieldInputValues {
-        let mut params = GetValuesParams { context: self, mask, scope };
-        field_input.get_values_for_context(&mut params)
-    }
+                            scope: &mut ResourceScope) -> FieldInputValues;
 }
 
 /// Leaf node of a field tree. Concrete inputs derive from this; some
@@ -210,7 +212,7 @@ pub trait FieldInput: Send + Sync {
     /// Shallow identity hash (address-based upstream).
     fn hash(&self) -> u64 {
         let mut hasher = std::collections::hash_map::DefaultHasher::new();
-        (self as *const dyn FieldInput as *const () as usize).hash(&mut hasher);
+        (self as *const Self as *const () as usize).hash(&mut hasher);
         hasher.finish()
     }
 }
@@ -534,7 +536,6 @@ impl<T: Default + Send + Sync + 'static> Field<T> {
     pub fn from_non_owning_ref(field: &Field<T>) -> Self {
         Self { field: GField::from_non_owning_ref(&field.field), marker: PhantomData }
     }
-    pub fn as_gfield(&self) -> &GField { &self.field }
     pub fn into_gfield(self) -> GField { self.field }
     pub fn depends_on_input(&self) -> bool { self.field.depends_on_input() }
     pub fn hash(&self) -> u64 { self.field.hash() }
@@ -550,6 +551,10 @@ impl<T: Default + Send + Sync + PartialEq + 'static> Field<T> {
     pub fn is_constant(&self, value: &T) -> bool {
         self.get_if_constant().map(|c| c == value).unwrap_or(false)
     }
+}
+
+impl<T> Field<T> {
+    pub fn as_gfield(&self) -> &GField { &self.field }
 }
 
 impl<T> PartialEq for Field<T> {
