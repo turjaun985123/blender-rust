@@ -1,19 +1,19 @@
-//! Conversion of `source/blender/blenlib/BLI_index_mask.hh`.
-//! Original: `blender::IndexMask` — sorted unique `int64_t` indices stored
-//! in segments of at most `max_segment_size` (16384) `int16_t` offsets plus
-//! an `int64_t` segment offset; non-owning, memory supplied by
-//! `IndexMaskMemory`/`LinearAllocator`. Constructors `from_indices`,
-//! `from_bits`, `from_bools(_inverse)`, `from_ranges`, `from_repeating`,
-//! `from_every_nth`, `from_segments`, `from_union/difference/intersection`,
-//! `from_predicate`, slicing/shifting/complement, `foreach_*`, conversions
-//! to indices/bits/bools/ranges.
-//! Rust: owning `Vec<i64>` with the same sorted-unique invariant; segments
-//! are derived views aligned to `max_segment_size`. No allocator parameter.
-//! Omissions (written-partial): non-owning segment storage + linear
-//! allocator lifetime model, parallel `exec_mode` foreach, batch-predicate
-//! and grouped-span/offset-indices typed overloads (slice equivalents
-//! provided), `VArray<bool>`/`BitSpan` typed overloads (bool-slice and
-//! bit-word equivalents), `to_spans_and_ranges`, SIMD detail helpers.
+// Conversion of `source/blender/blenlib/BLI_index_mask.hh`.
+// Original: `blender::IndexMask` — sorted unique `int64_t` indices stored
+// in segments of at most `max_segment_size` (16384) `int16_t` offsets plus
+// an `int64_t` segment offset; non-owning, memory supplied by
+// `IndexMaskMemory`/`LinearAllocator`. Constructors `from_indices`,
+// `from_bits`, `from_bools(_inverse)`, `from_ranges`, `from_repeating`,
+// `from_every_nth`, `from_segments`, `from_union/difference/intersection`,
+// `from_predicate`, slicing/shifting/complement, `foreach_*`, conversions
+// to indices/bits/bools/ranges.
+// Rust: owning `Vec<i64>` with the same sorted-unique invariant; segments
+// are derived views aligned to `max_segment_size`. No allocator parameter.
+// Omissions (written-partial): non-owning segment storage + linear
+// allocator lifetime model, parallel `exec_mode` foreach, batch-predicate
+// and grouped-span/offset-indices typed overloads (slice equivalents
+// provided), `VArray<bool>`/`BitSpan` typed overloads (bool-slice and
+// bit-word equivalents), `to_spans_and_ranges`, SIMD detail helpers.
 
 use std::cmp::Ordering;
 use std::collections::BTreeSet;

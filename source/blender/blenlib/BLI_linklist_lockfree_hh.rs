@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist_lockfree.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist_lockfree.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_linklist_lockfree.hh";
 pub const ORIGINAL_LINES: u32 = 56;
 pub const STATUS: &str = "written";
 
-//! Lock-free singly linked list declarations (`LockfreeLinkList` /
-//! `LockfreeLinkNode`, Valois queue with a permanent dummy head).
-//! The implementation is in `intern/BLI_linklist_lockfree.cc`;
-//! this port provides the same node/list shape over atomics so the
-//! header is usable on its own. Nodes are caller-owned upstream;
-//! here payloads are boxed and freed by `free`/`clear` callbacks.
+// Lock-free singly linked list declarations (`LockfreeLinkList` /
+// `LockfreeLinkNode`, Valois queue with a permanent dummy head).
+// The implementation is in `intern/BLI_linklist_lockfree.cc`;
+// this port provides the same node/list shape over atomics so the
+// header is usable on its own. Nodes are caller-owned upstream;
+// here payloads are boxed and freed by `free`/`clear` callbacks.
 
 use std::sync::atomic::{AtomicPtr, Ordering};
 

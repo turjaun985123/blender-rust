@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_inplace_priority_queue.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_inplace_priority_queue.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_inplace_priority_queue.hh";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 298;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Priority queue over an existing array without modifying it: the queue
-//! maintains heap-ordered indices into the original data. Priority changes
-//! must be announced via `priority_increased`/`priority_decreased`/
-//! `priority_changed`. Default priority: larger value = higher priority
-//! (`std::greater` upstream).
+// Priority queue over an existing array without modifying it: the queue
+// maintains heap-ordered indices into the original data. Priority changes
+// must be announced via `priority_increased`/`priority_decreased`/
+// `priority_changed`. Default priority: larger value = higher priority
+// (`std::greater` upstream).
 
 pub struct InplacePriorityQueue<'a, T, F = fn(&T, &T) -> bool> {
     data: &'a [T],

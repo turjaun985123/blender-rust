@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_mmap.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_mmap.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_mmap.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 37;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Memory-mapped file IO. Omission: contents are read into memory instead
-//! of a true OS mapping (no libc dependency); read/error semantics match.
+// Memory-mapped file IO. Omission: contents are read into memory instead
+// of a true OS mapping (no libc dependency); read/error semantics match.
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
 

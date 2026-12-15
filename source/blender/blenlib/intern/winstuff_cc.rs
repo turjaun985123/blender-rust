@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/winstuff.cc";
@@ -9,16 +9,16 @@ pub const ORIGINAL_LINES: u32 = 639;
 pub const STATUS: &str = "written-partial";
 
 
-//! Windows utility functions. Portable logic (executable dir, store
-//! install detection, default root dir, version comparison, QoS
-//! precedence, self-execution) is implemented with `std`; Win32-only
-//! parts use `cfg(target_os = "windows")` FFI where small
-//! (`ShellExecuteW`, `RtlGetVersion`).
-//! Omissions: registry writes for `.blend` extension registration /
-//! unregistration, DirectX/DXGI driver-version queries, and the
-//! `SetProcessInformation` QoS call — these return `false`/no-op and
-//! need the registry/DXGI ports. On non-Windows every `bli_windows_*`
-//! entry point reports failure, as upstream is Windows-only.
+// Windows utility functions. Portable logic (executable dir, store
+// install detection, default root dir, version comparison, QoS
+// precedence, self-execution) is implemented with `std`; Win32-only
+// parts use `cfg(target_os = "windows")` FFI where small
+// (`ShellExecuteW`, `RtlGetVersion`).
+// Omissions: registry writes for `.blend` extension registration /
+// unregistration, DirectX/DXGI driver-version queries, and the
+// `SetProcessInformation` QoS call — these return `false`/no-op and
+// need the registry/DXGI ports. On non-Windows every `bli_windows_*`
+// entry point reports failure, as upstream is Windows-only.
 
 use std::path::PathBuf;
 use std::sync::Mutex;

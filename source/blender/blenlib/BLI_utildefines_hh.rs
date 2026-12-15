@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_utildefines.hh";
@@ -9,11 +9,11 @@ pub const ORIGINAL_LINES: u32 = 635;
 pub const STATUS: &str = "written-partial";
 
 
-//! General utility macros/functions. Most C macros become `macro_rules`
-//! or plain functions. Omissions: struct-after byte surgery
-//! (`MEMCPY_STRUCT_AFTER` etc. — no safe Rust equivalent; the byte-level
-//! helpers `memory_is_zero`/`value_is_zero_memory` are kept),
-//! `UNPACK*_EX` token pasting, and `UNUSED_FUNCTION` naming.
+// General utility macros/functions. Most C macros become `macro_rules`
+// or plain functions. Omissions: struct-after byte surgery
+// (`MEMCPY_STRUCT_AFTER` etc. — no safe Rust equivalent; the byte-level
+// helpers `memory_is_zero`/`value_is_zero_memory` are kept),
+// `UNPACK*_EX` token pasting, and `UNUSED_FUNCTION` naming.
 
 use std::cmp::Ordering;
 

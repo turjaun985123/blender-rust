@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/smaa_textures.cc`
-//! (commit 7d892b4e), with declarations from `BLI_smaa_textures.hh`.
-//!
-//! Precomputed SMAA (Subpixel Morphological Antialiasing) lookup textures.
-//! Upstream data copyright 2013 Jorge Jimenez, Jose I. Echevarria,
-//! Belen Masia, Fernando Navarro and Diego Gutierrez; MIT-licensed
-//! (SPDX-License-Identifier: MIT), embedded here in this GPL-3.0 repo.
-//! The tables below are the upstream byte tables, mechanically transcribed
-//! in order; no values were recomputed or altered.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/smaa_textures.cc`
+// (commit 7d892b4e), with declarations from `BLI_smaa_textures.hh`.
+//
+// Precomputed SMAA (Subpixel Morphological Antialiasing) lookup textures.
+// Upstream data copyright 2013 Jorge Jimenez, Jose I. Echevarria,
+// Belen Masia, Fernando Navarro and Diego Gutierrez; MIT-licensed
+// (SPDX-License-Identifier: MIT), embedded here in this GPL-3.0 repo.
+// The tables below are the upstream byte tables, mechanically transcribed
+// in order; no values were recomputed or altered.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/smaa_textures.cc";
 pub const ORIGINAL_LINES: u32 = 15048;

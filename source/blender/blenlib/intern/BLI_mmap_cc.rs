@@ -1,12 +1,12 @@
-//! Rust port of `source/blender/blenlib/intern/BLI_mmap.cc` (7d892b4e).
-//! `BLI_mmap_file`: read-only memory-mapped file with IO-error reporting.
-//! Unix path uses the real `mmap`/`munmap` via libc symbols (no external
-//! crate); other platforms fall back to an owned buffer read from the file,
-//! which preserves the read API but not zero-copy mapping.
-//! Omitted: SIGBUS / Windows page-exception handler that remaps faulting
-//! regions to zeroes and sets `io_error` (so `any_io_error` only reflects
-//! open/read bounds failures here), Windows `MapViewOfFile3` placeholder
-//! mapping, the global open-mmaps registry.
+// Rust port of `source/blender/blenlib/intern/BLI_mmap.cc` (7d892b4e).
+// `BLI_mmap_file`: read-only memory-mapped file with IO-error reporting.
+// Unix path uses the real `mmap`/`munmap` via libc symbols (no external
+// crate); other platforms fall back to an owned buffer read from the file,
+// which preserves the read API but not zero-copy mapping.
+// Omitted: SIGBUS / Windows page-exception handler that remaps faulting
+// regions to zeroes and sets `io_error` (so `any_io_error` only reflects
+// open/read bounds failures here), Windows `MapViewOfFile3` placeholder
+// mapping, the global open-mmaps registry.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_mmap.cc";

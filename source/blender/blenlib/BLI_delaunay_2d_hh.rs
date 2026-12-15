@@ -1,7 +1,7 @@
-//! Constrained Delaunay triangulation interface (upstream `BLI_delaunay_2d.hh`).
-//! Implementation: Bowyer–Watson point insertion; constraint edges are
-//! enforced by flipping crossed edges where possible, faces filtered by
-//! containment for INSIDE modes. Exact CDT robustness is not replicated.
+// Constrained Delaunay triangulation interface (upstream `BLI_delaunay_2d.hh`).
+// Implementation: Bowyer–Watson point insertion; constraint edges are
+// enforced by flipping crossed edges where possible, faces filtered by
+// containment for INSIDE modes. Exact CDT robustness is not replicated.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_delaunay_2d.hh";
 pub const ORIGINAL_LINES: u32 = 245;
 pub const STATUS: &str = "written-partial: Bowyer-Watson + edge-flip constraints; orig-id maps basic (vert only), no exact arithmetic";

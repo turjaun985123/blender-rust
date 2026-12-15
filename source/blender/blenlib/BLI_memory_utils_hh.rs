@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_utils.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_utils.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_memory_utils.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 372;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Low-level memory helpers: construct/destruct/copy/move/fill over raw
-//! storage, aligned buffers, typed buffers, and container assignment
-//! helpers. In Rust most of these wrap `ptr` operations; every unsafe
-//! function documents the storage state it requires.
+// Low-level memory helpers: construct/destruct/copy/move/fill over raw
+// storage, aligned buffers, typed buffers, and container assignment
+// helpers. In Rust most of these wrap `ptr` operations; every unsafe
+// function documents the storage state it requires.
 
 use std::mem::MaybeUninit;
 

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_map_slots.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_map_slots.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_map_slots.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 362;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Slot types for `Map`: each holds a key, a value, and empty/occupied/
-//! removed state. Key/value storage is uninitialized unless occupied,
-//! mirroring upstream's `TypedBuffer` layout.
+// Slot types for `Map`: each holds a key, a value, and empty/occupied/
+// removed state. Key/value storage is uninitialized unless occupied,
+// mirroring upstream's `TypedBuffer` layout.
 
 /// Which key values mean empty/removed in an intrusive slot
 /// (see `BLI_hash_tables.hh`).

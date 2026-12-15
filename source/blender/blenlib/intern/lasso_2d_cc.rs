@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/lasso_2d.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/lasso_2d.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/lasso_2d.cc";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 88;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Lasso selection geometry over integer screen coordinates: bounding
-//! box, point-in-polygon, and edge-vs-lasso intersection. The upstream
-//! helpers `isect_point_poly_v2_int`/`isect_seg_seg_v2_int` are
-//! implemented here (even-odd rule; segment intersection including
-//! collinear overlap).
+// Lasso selection geometry over integer screen coordinates: bounding
+// box, point-in-polygon, and edge-vs-lasso intersection. The upstream
+// helpers `isect_point_poly_v2_int`/`isect_seg_seg_v2_int` are
+// implemented here (even-odd rule; segment intersection including
+// collinear overlap).
 
 /// Integer rectangle (`rcti` subset).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

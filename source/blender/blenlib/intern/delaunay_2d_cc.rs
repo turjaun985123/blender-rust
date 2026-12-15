@@ -1,39 +1,39 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenlib/intern/delaunay_2d.cc` (commit 7d892b4e).
-//! Write-only conversion: tests written, not run.
-//!
-//! 2D constrained Delaunay triangulation (`BLI_delaunay_2d.hh`):
-//! input verts/edges/faces are constraints; output contains them
-//! (split at intersections) plus Delaunay diagonals, optionally
-//! clipped to the constrained interior with even-odd or non-zero
-//! winding hole rules, with original-id tracking.
-//!
-//! Implementation strategy differs from upstream's incremental
-//! SymEdge arrangement (`CDTArrangement`/`dc_tri` divide-and-conquer
-//! plus `add_edge_constraint` walking): here vertices are merged
-//! within epsilon, constraint segments are split at all mutual
-//! intersections up front, a Bowyer-Watson Delaunay triangulation is
-//! built, constraints are recovered by edge flipping, Delaunayhood
-//! of the remaining edges is restored by Lawson flips, and regions
-//! are classified by flood fill across constraint edges (parity for
-//! even-odd, signed winding for non-zero). Same input/output
-//! contract; different internals and complexity profile
-//! (segment splitting is quadratic in constraint count).
-//!
-//! Omissions (hence `written-partial`):
-//! - Only the `double` instantiation; upstream's exact `mpq_class`
-//!   instantiation (used by the exact boolean) is not provided.
-//!   Predicates are filtered f64 (`filtered_orient2d` /
-//!   `filtered_incircle` style error bounds) with no exact fallback,
-//!   so near-degenerate inputs may misclassify where upstream exact
-//!   arithmetic would not.
-//! - Epsilon snapping of a vertex onto a near edge is approximated
-//!   by vertex merging + endpoint-on-segment splitting only.
-//! - `CDT_CONSTRAINTS_VALID_BMESH*` face merging splits repeated
-//!   vertices but does not guarantee upstream's exact diagonal
-//!   choices for isolated holes inside a face.
-//! - Debug drawing (`cdt_draw`, `short_se_dump`, stream operators)
-//!   is not ported.
+// Rust port of upstream Blender file
+// `source/blender/blenlib/intern/delaunay_2d.cc` (commit 7d892b4e).
+// Write-only conversion: tests written, not run.
+//
+// 2D constrained Delaunay triangulation (`BLI_delaunay_2d.hh`):
+// input verts/edges/faces are constraints; output contains them
+// (split at intersections) plus Delaunay diagonals, optionally
+// clipped to the constrained interior with even-odd or non-zero
+// winding hole rules, with original-id tracking.
+//
+// Implementation strategy differs from upstream's incremental
+// SymEdge arrangement (`CDTArrangement`/`dc_tri` divide-and-conquer
+// plus `add_edge_constraint` walking): here vertices are merged
+// within epsilon, constraint segments are split at all mutual
+// intersections up front, a Bowyer-Watson Delaunay triangulation is
+// built, constraints are recovered by edge flipping, Delaunayhood
+// of the remaining edges is restored by Lawson flips, and regions
+// are classified by flood fill across constraint edges (parity for
+// even-odd, signed winding for non-zero). Same input/output
+// contract; different internals and complexity profile
+// (segment splitting is quadratic in constraint count).
+//
+// Omissions (hence `written-partial`):
+// - Only the `double` instantiation; upstream's exact `mpq_class`
+//   instantiation (used by the exact boolean) is not provided.
+//   Predicates are filtered f64 (`filtered_orient2d` /
+//   `filtered_incircle` style error bounds) with no exact fallback,
+//   so near-degenerate inputs may misclassify where upstream exact
+//   arithmetic would not.
+// - Epsilon snapping of a vertex onto a near edge is approximated
+//   by vertex merging + endpoint-on-segment splitting only.
+// - `CDT_CONSTRAINTS_VALID_BMESH*` face merging splits repeated
+//   vertices but does not guarantee upstream's exact diagonal
+//   choices for isolated holes inside a face.
+// - Debug drawing (`cdt_draw`, `short_se_dump`, stream operators)
+//   is not ported.
 
 use std::collections::{HashMap, HashSet, VecDeque};
 

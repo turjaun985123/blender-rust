@@ -1,11 +1,11 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_string_utf8_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: written.
-//! Self-contained: module wiring is absent, so a minimal local subject
-//! implementation sufficient for these tests lives below, clearly marked.
-//! Every gtest case from the original is ported as a Rust test function with
-//! the same inputs and assertions; the invalid-byte stress table is
-//! converted as data.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_string_utf8_test.cc`.
+//
+// Upstream commit: 7d892b4e. Status: written.
+// Self-contained: module wiring is absent, so a minimal local subject
+// implementation sufficient for these tests lives below, clearly marked.
+// Every gtest case from the original is ported as a Rust test function with
+// the same inputs and assertions; the invalid-byte stress table is
+// converted as data.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_string_utf8_test.cc";

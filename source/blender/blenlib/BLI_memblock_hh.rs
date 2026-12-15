@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_memblock.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_memblock.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_memblock.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 55;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Fixed-element-size chunk allocator declarations. The raw byte-level
-//! API is implemented in the `intern/BLI_memblock.cc` port; this header
-//! port provides the same allocator plus a typed convenience wrapper.
-//! Elements are never moved and are handed out zero-initialized.
+// Fixed-element-size chunk allocator declarations. The raw byte-level
+// API is implemented in the `intern/BLI_memblock.cc` port; this header
+// port provides the same allocator plus a typed convenience wrapper.
+// Elements are never moved and are handed out zero-initialized.
 
 use std::alloc::{alloc_zeroed, dealloc, Layout};
 use std::marker::PhantomData;

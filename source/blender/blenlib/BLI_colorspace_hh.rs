@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_colorspace.hh` (upstream commit 7d892b4e):
-//! declarations of the `blender::colorspace` globals — luma coefficients
-//! and the scene-linear conversion matrices, which color management
-//! fills in from the OpenColorIO config at startup.
-//!
-//! Upstream these are mutable `extern` globals; here they are grouped
-//! into the [`Colorspace`] struct, whose storage (with the upstream
-//! default values) lives in the companion `intern/BLI_colorspace.cc`
-//! conversion. `float3` / `float3x3` (from `BLI_math_vector_types.hh`
-//! / `BLI_math_matrix_types.hh`, sibling conversion units) are local
-//! array aliases until the tree is wired into modules; matrices are
-//! stored as three column vectors, matching `float3x3` layout.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_colorspace.hh` (upstream commit 7d892b4e):
+// declarations of the `blender::colorspace` globals — luma coefficients
+// and the scene-linear conversion matrices, which color management
+// fills in from the OpenColorIO config at startup.
+//
+// Upstream these are mutable `extern` globals; here they are grouped
+// into the [`Colorspace`] struct, whose storage (with the upstream
+// default values) lives in the companion `intern/BLI_colorspace.cc`
+// conversion. `float3` / `float3x3` (from `BLI_math_vector_types.hh`
+// / `BLI_math_matrix_types.hh`, sibling conversion units) are local
+// array aliases until the tree is wired into modules; matrices are
+// stored as three column vectors, matching `float3x3` layout.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_colorspace.hh";

@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_jitter_2d.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Jitter offset table: well-distributed 2D sample offsets in
-//! [-0.5, 0.5)^2, relaxed from a seeded initial layout. Declared
-//! operations are implemented here (upstream defines them in
-//! `intern/jitter_2d.cc`), including the same seeded LCG upstream's
-//! `RandomNumberGenerator` uses, so tables match for a given count.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_jitter_2d.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Jitter offset table: well-distributed 2D sample offsets in
+// [-0.5, 0.5)^2, relaxed from a seeded initial layout. Declared
+// operations are implemented here (upstream defines them in
+// `intern/jitter_2d.cc`), including the same seeded LCG upstream's
+// `RandomNumberGenerator` uses, so tables match for a given count.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_jitter_2d.hh";

@@ -1,25 +1,25 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_rotation_types.hh` (upstream
-//! commit 7d892b4e).
-//!
-//! Upstream this header declares nothing of its own: it is an umbrella
-//! that re-exports the five rotation-type headers, so includers get
-//! every rotation representation at once. The types give more semantic
-//! information than plain vectors, allow overloaded functions based on
-//! rotation type, and prevent implicit casts from rotation to vector
-//! types. The re-exported headers are:
-//!
-//! - `BLI_math_angle_types.hh` — angle types (`Radian`, `Degree`, ...)
-//! - `BLI_math_axis_angle_types.hh` — axis-angle rotation
-//! - `BLI_math_basis_types.hh` — `Axis`, `AxisSigned`, `CartesianBasis`
-//! - `BLI_math_euler_types.hh` — Euler rotation
-//! - `BLI_math_quaternion_types.hh` — quaternion rotation
-//!
-//! In Rust the equivalent is a module of `pub use` re-exports, which
-//! can only be written once the sibling conversions are wired into a
-//! module tree; until then [`RotationKind`] names the five families
-//! and [`RE_EXPORTED_HEADERS`] records the umbrella contents, hence
-//! `written-partial`.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_rotation_types.hh` (upstream
+// commit 7d892b4e).
+//
+// Upstream this header declares nothing of its own: it is an umbrella
+// that re-exports the five rotation-type headers, so includers get
+// every rotation representation at once. The types give more semantic
+// information than plain vectors, allow overloaded functions based on
+// rotation type, and prevent implicit casts from rotation to vector
+// types. The re-exported headers are:
+//
+// - `BLI_math_angle_types.hh` — angle types (`Radian`, `Degree`, ...)
+// - `BLI_math_axis_angle_types.hh` — axis-angle rotation
+// - `BLI_math_basis_types.hh` — `Axis`, `AxisSigned`, `CartesianBasis`
+// - `BLI_math_euler_types.hh` — Euler rotation
+// - `BLI_math_quaternion_types.hh` — quaternion rotation
+//
+// In Rust the equivalent is a module of `pub use` re-exports, which
+// can only be written once the sibling conversions are wired into a
+// module tree; until then [`RotationKind`] names the five families
+// and [`RE_EXPORTED_HEADERS`] records the umbrella contents, hence
+// `written-partial`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_rotation_types.hh";

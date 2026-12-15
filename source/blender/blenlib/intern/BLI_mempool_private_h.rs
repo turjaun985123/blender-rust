@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_mempool_private.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_mempool_private.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_mempool_private.h";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 56;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Thread-safe mempool iteration internals. Omission: upstream iterates
-//! raw pool chunks; here chunks are modelled as vectors of item ids and
-//! chunk claiming is an atomic counter (same lock-less protocol).
+// Thread-safe mempool iteration internals. Omission: upstream iterates
+// raw pool chunks; here chunks are modelled as vectors of item ids and
+// chunk claiming is an atomic counter (same lock-less protocol).
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// A mempool modelled as chunks of items (pool must allow iteration).

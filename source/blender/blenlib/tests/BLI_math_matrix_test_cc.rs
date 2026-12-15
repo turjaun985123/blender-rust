@@ -1,8 +1,8 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_math_matrix_test.cc`.
-//! Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
-//! gtest cases ported to Rust #[test] with same inputs/assertions.
-//! Subject is a self-contained minimal local implementation (marked
-//! `local subject`) where the real subject is not yet wired across files.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_math_matrix_test.cc`.
+// Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
+// gtest cases ported to Rust #[test] with same inputs/assertions.
+// Subject is a self-contained minimal local implementation (marked
+// `local subject`) where the real subject is not yet wired across files.
 C-API interp_m4_m4m4/interp_m3_m3m3/mul_*_series cases use the same local interpolation/multiplication; pseudo-inverse C cross-check replaced by pinv*mat==identity plus the explicit rank-deficient expectation.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_math_matrix_test.cc";
 pub const ORIGINAL_LINES: u32 = 678;

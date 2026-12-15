@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_array_state.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_array_state.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_array_state.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 89;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Remembered array values for change detection. Omission: upstream
-//! implicit-sharing info is modelled with `Rc` identity (shared ownership
-//! fast path) instead of the full sharing-info refcount protocol.
+// Remembered array values for change detection. Omission: upstream
+// implicit-sharing info is modelled with `Rc` identity (shared ownership
+// fast path) instead of the full sharing-info refcount protocol.
 use std::rc::Rc;
 
 #[derive(Clone, Debug)]

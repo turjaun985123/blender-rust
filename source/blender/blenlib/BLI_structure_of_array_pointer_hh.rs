@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_pointer.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_pointer.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_structure_of_array_pointer.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 302;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Structure-of-array pointers: `SoaPtr<float3>` is essentially
-//! `[&[f32]; 3]` with convenience access reading/writing whole values.
-//!
-//! Partial: homogeneous component types (the common case) plus explicit
-//! 2- and 3-component heterogeneous variants are covered; arbitrary
-//! struct component sequences via upstream's `soa_type_sequence_t`
-//! reflection are not.
+// Structure-of-array pointers: `SoaPtr<float3>` is essentially
+// `[&[f32]; 3]` with convenience access reading/writing whole values.
+//
+// Partial: homogeneous component types (the common case) plus explicit
+// 2- and 3-component heterogeneous variants are covered; arbitrary
+// struct component sequences via upstream's `soa_type_sequence_t`
+// reflection are not.
 
 /// A value that can be split into `N` homogeneous components.
 pub trait SoaValue<const N: usize>: Sized {

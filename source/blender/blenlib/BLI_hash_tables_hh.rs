@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_tables.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_tables.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_tables.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 322;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Shared building blocks for blenlib hash tables: load-factor math,
-//! intrusive key-state markers, statistics, and default equality.
+// Shared building blocks for blenlib hash tables: load-factor math,
+// intrusive key-state markers, statistics, and default equality.
 
 /// `ceil(x / y)` for non-negative values.
 pub const fn ceil_division(x: i64, y: i64) -> i64 {

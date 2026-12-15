@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_asan.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! AddressSanitizer memory poisoning hooks. Upstream they expand to the
-//! ASAN runtime calls when built with ASAN, and to checked no-ops otherwise
-//! (the no-op still type-checks its arguments).
-//! Omission: no FFI to `__asan_poison_memory_region` /
-//! `__asan_unpoison_memory_region` is wired up, so in an ASAN-instrumented
-//! Rust build (`-Zsanitizer=address`) these remain no-ops rather than
-//! actually poisoning. The API and the no-ASAN semantics are complete.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_asan.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// AddressSanitizer memory poisoning hooks. Upstream they expand to the
+// ASAN runtime calls when built with ASAN, and to checked no-ops otherwise
+// (the no-op still type-checks its arguments).
+// Omission: no FFI to `__asan_poison_memory_region` /
+// `__asan_unpoison_memory_region` is wired up, so in an ASAN-instrumented
+// Rust build (`-Zsanitizer=address`) these remain no-ops rather than
+// actually poisoning. The API and the no-ASAN semantics are complete.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_asan.hh";

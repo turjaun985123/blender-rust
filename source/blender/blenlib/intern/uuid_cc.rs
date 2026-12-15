@@ -1,6 +1,6 @@
-//! UUID generation/formatting/parsing (upstream `intern/uuid.cc`).
-//! Randomness: time-seeded xorshift64* standing in for `std::mt19937_64`
-//! (same version-4/variant bit fixups; exact stream differs).
+// UUID generation/formatting/parsing (upstream `intern/uuid.cc`).
+// Randomness: time-seeded xorshift64* standing in for `std::mt19937_64`
+// (same version-4/variant bit fixups; exact stream differs).
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/uuid.cc";

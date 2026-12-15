@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_build_config.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Compile-time platform detection: upstream 0/1 macros become `bool` consts
-//! from `cfg!`. C/C++ compiler identity has no rustc equivalent, so those
-//! consts are false and `COMPILER_RUSTC` is added.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_build_config.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Compile-time platform detection: upstream 0/1 macros become `bool` consts
+// from `cfg!`. C/C++ compiler identity has no rustc equivalent, so those
+// consts are false and `COMPILER_RUSTC` is added.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_build_config.hh";
 pub const ORIGINAL_LINES: u32 = 457;

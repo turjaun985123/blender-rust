@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_voxel.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Voxel grid indexing and trilinear sampling. The declared sampler is
-//! implemented here (upstream defines it in `intern/voxel.cc`).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_voxel.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Voxel grid indexing and trilinear sampling. The declared sampler is
+// implemented here (upstream defines it in `intern/voxel.cc`).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_voxel.hh";

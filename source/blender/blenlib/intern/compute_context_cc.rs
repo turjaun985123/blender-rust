@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/compute_context.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/compute_context.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/compute_context.cc";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 57;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Hashing and stack printing for compute contexts.
-//!
-//! Omission: upstream hashes with XXH3-128 (`XXH3_128bits`); without the
-//! xxhash crate this uses a local 128-bit avalanche mixer, so hash values
-//! differ from upstream while remaining stable and collision-resistant
-//! enough for context identification within one build.
+// Hashing and stack printing for compute contexts.
+//
+// Omission: upstream hashes with XXH3-128 (`XXH3_128bits`); without the
+// xxhash crate this uses a local 128-bit avalanche mixer, so hash values
+// differ from upstream while remaining stable and collision-resistant
+// enough for context identification within one build.
 
 use std::fmt;
 use std::rc::Rc;

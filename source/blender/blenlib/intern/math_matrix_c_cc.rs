@@ -1,26 +1,26 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/math_matrix_c.cc`.
-//!
-//! Upstream commit: 7d892b4e.
-//!
-//! Matrices are column-major, exactly as upstream: `m[col][row]`, the
-//! translation of a 4x4 lives in `m[3][0..3]`, and the product
-//! `mul_m4_m4m4(a, b)` is the mathematical product `A * B`, so `b` acts on
-//! vectors first (its entries are `r[j][k] = sum_i b[j][i] * a[i][k]`). Quaternions are `[w, x, y, z]`.
-//! Out-parameters become return values; in-place operations take `&mut`.
-//!
-//! Partial-port notes (why STATUS is not plain "written"):
-//! - `svd_m4` uses one-sided Jacobi rotations instead of the upstream
-//!   bidiagonalisation routine: singular values/vectors are mathematically
-//!   equivalent, but ordering and signs may differ.
-//! - On a singular input, `invert_m4_m4` returns the identity alongside
-//!   `false`; upstream leaves implementation-defined partial results.
-//! - `print_m3`/`print_m4` become `format_m3`/`format_m4` returning a
-//!   `String` instead of writing to stdout.
-//! - The `_va_mul_*_series_N` varargs helpers become slice-based
-//!   `mul_m3_series`/`mul_m4_series`.
-//! - Euler composition (`loc_eul*_size_to_mat4`) is built from axis
-//!   rotations applied in the named order rather than the upstream
-//!   closed-form tables; results agree up to floating-point rounding.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/math_matrix_c.cc`.
+//
+// Upstream commit: 7d892b4e.
+//
+// Matrices are column-major, exactly as upstream: `m[col][row]`, the
+// translation of a 4x4 lives in `m[3][0..3]`, and the product
+// `mul_m4_m4m4(a, b)` is the mathematical product `A * B`, so `b` acts on
+// vectors first (its entries are `r[j][k] = sum_i b[j][i] * a[i][k]`). Quaternions are `[w, x, y, z]`.
+// Out-parameters become return values; in-place operations take `&mut`.
+//
+// Partial-port notes (why STATUS is not plain "written"):
+// - `svd_m4` uses one-sided Jacobi rotations instead of the upstream
+//   bidiagonalisation routine: singular values/vectors are mathematically
+//   equivalent, but ordering and signs may differ.
+// - On a singular input, `invert_m4_m4` returns the identity alongside
+//   `false`; upstream leaves implementation-defined partial results.
+// - `print_m3`/`print_m4` become `format_m3`/`format_m4` returning a
+//   `String` instead of writing to stdout.
+// - The `_va_mul_*_series_N` varargs helpers become slice-based
+//   `mul_m3_series`/`mul_m4_series`.
+// - Euler composition (`loc_eul*_size_to_mat4`) is built from axis
+//   rotations applied in the named order rather than the upstream
+//   closed-form tables; results agree up to floating-point rounding.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_matrix_c.cc";

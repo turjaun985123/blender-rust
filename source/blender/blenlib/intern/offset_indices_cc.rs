@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenlib/intern/offset_indices.cc` (7d892b4e).
-//! `blender::offset_indices` helpers over `OffsetIndices<int>` (represented
-//! as `&[i32]` offset arrays, group `g` = `offsets[g]..offsets[g+1]`):
-//! accumulating counts, gathering group sizes/selections, reverse maps,
-//! sorting/reversing indices within groups, building groups from indices.
-//! Parallel counting/atomic variants upstream produce identical results and
-//! are implemented serially here. Omitted: `IndexMask` overloads
-//! (`copy_group_sizes` mask form, masked `build_groups_from_indices`),
-//! and the `sort` flag / value-group chunking parameters of
-//! `reverse_indices_in_groups` (stable order always produced).
+// Rust port of `source/blender/blenlib/intern/offset_indices.cc` (7d892b4e).
+// `blender::offset_indices` helpers over `OffsetIndices<int>` (represented
+// as `&[i32]` offset arrays, group `g` = `offsets[g]..offsets[g+1]`):
+// accumulating counts, gathering group sizes/selections, reverse maps,
+// sorting/reversing indices within groups, building groups from indices.
+// Parallel counting/atomic variants upstream produce identical results and
+// are implemented serially here. Omitted: `IndexMask` overloads
+// (`copy_group_sizes` mask form, masked `build_groups_from_indices`),
+// and the `sort` flag / value-group chunking parameters of
+// `reverse_indices_in_groups` (stable order always produced).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/offset_indices.cc";

@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_vector.hh`
-//! (upstream commit 7d892b4e): `blender::Vector<T, InlineBufferCapacity, Allocator>`,
-//! a dynamically growing contiguous array with cheap append and O(n) middle removal.
-//!
-//! Omitted (hence `written-partial`): the true inline (small-buffer) storage and the
-//! custom `Allocator` template parameter — storage is a plain `std::vec::Vec`, so
-//! `is_inline` reports whether the current capacity fits the nominal inline capacity
-//! rather than where the bytes physically live, and `release`/`from_raw` transfer a
-//! `Vec` instead of a raw pointer/capacity pair. `print_stats` returns a formatted
-//! string instead of printing through `internal::vector_print_stats`. Every other
-//! public operation of the original is implemented with the same semantics.
+// Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_vector.hh`
+// (upstream commit 7d892b4e): `blender::Vector<T, InlineBufferCapacity, Allocator>`,
+// a dynamically growing contiguous array with cheap append and O(n) middle removal.
+//
+// Omitted (hence `written-partial`): the true inline (small-buffer) storage and the
+// custom `Allocator` template parameter — storage is a plain `std::vec::Vec`, so
+// `is_inline` reports whether the current capacity fits the nominal inline capacity
+// rather than where the bytes physically live, and `release`/`from_raw` transfer a
+// `Vec` instead of a raw pointer/capacity pair. `print_stats` returns a formatted
+// string instead of printing through `internal::vector_print_stats`. Every other
+// public operation of the original is implemented with the same semantics.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};

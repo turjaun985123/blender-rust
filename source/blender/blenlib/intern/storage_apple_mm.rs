@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/storage_apple.mm` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/storage_apple.mm` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/storage_apple.mm";
@@ -8,14 +8,14 @@ pub const ORIGINAL_LINES: u32 = 209;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! macOS file helpers: alias resolution, file attributes (including
-//! OneDrive offline placeholders), and working-directory access.
-//!
-//! Partial: the pure logic (xattr list parsing, attribute-bit assembly,
-//! working directory) is implemented; the Foundation/NSURL calls
-//! (alias-file resolution and resource-value queries) are stubbed
-//! behind `cfg(target_os = "macos")` returning failure, since they need
-//! Objective-C FFI that cannot be verified in this wave.
+// macOS file helpers: alias resolution, file attributes (including
+// OneDrive offline placeholders), and working-directory access.
+//
+// Partial: the pure logic (xattr list parsing, attribute-bit assembly,
+// working directory) is implemented; the Foundation/NSURL calls
+// (alias-file resolution and resource-value queries) are stubbed
+// behind `cfg(target_os = "macos")` returning failure, since they need
+// Objective-C FFI that cannot be verified in this wave.
 
 /// `FILE_MAXDIR` from `BLI_path_utils.hh`.
 pub const FILE_MAXDIR: usize = 768;

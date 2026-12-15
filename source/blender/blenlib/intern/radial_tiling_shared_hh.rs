@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/radial_tiling_shared.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Radial tiling node math, shared upstream between geometry nodes, SVM,
-//! OSL and GLSL via macro adaptation; here plain Rust f32. Output float4:
-//! (distance to angle bisector, r-gon parameter, max unit parameter,
-//! angle of the segment's angle bisector). Omissions: the macro-adaptation
-//! layers themselves; repeated spline/parameter formulas are factored into
-//! helpers, so branch-by-branch equivalence is by construction, not proof.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/radial_tiling_shared.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Radial tiling node math, shared upstream between geometry nodes, SVM,
+// OSL and GLSL via macro adaptation; here plain Rust f32. Output float4:
+// (distance to angle bisector, r-gon parameter, max unit parameter,
+// angle of the segment's angle bisector). Omissions: the macro-adaptation
+// layers themselves; repeated spline/parameter formulas are factored into
+// helpers, so branch-by-branch equivalence is by construction, not proof.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/radial_tiling_shared.hh";
 pub const ORIGINAL_LINES: u32 = 1189;

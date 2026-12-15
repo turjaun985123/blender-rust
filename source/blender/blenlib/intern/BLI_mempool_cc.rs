@@ -1,12 +1,12 @@
-//! Rust port of `source/blender/blenlib/intern/BLI_mempool.cc` (7d892b4e).
-//! `BLI_mempool`: chunked pool allocator for many same-sized elements with
-//! a free list, optional iteration over live elements
-//! (`BLI_MEMPOOL_ALLOW_ITER`). Typed Rust version: elements are `T`, handles
-//! are indices (upstream returns raw pointers); chunks of `pchunk` elements
-//! are allocated on demand and freed slots are reused LIFO like upstream.
-//! Omitted: raw-pointer ABI, ASAN poisoning, debug memset mode
-//! (`BLI_mempool_set_memory_debug` is a no-op), thread-safe parallel
-//! iterator (`mempool_iter_threadsafe_*`).
+// Rust port of `source/blender/blenlib/intern/BLI_mempool.cc` (7d892b4e).
+// `BLI_mempool`: chunked pool allocator for many same-sized elements with
+// a free list, optional iteration over live elements
+// (`BLI_MEMPOOL_ALLOW_ITER`). Typed Rust version: elements are `T`, handles
+// are indices (upstream returns raw pointers); chunks of `pchunk` elements
+// are allocated on demand and freed slots are reused LIFO like upstream.
+// Omitted: raw-pointer ABI, ASAN poisoning, debug memset mode
+// (`BLI_mempool_set_memory_debug` is a no-op), thread-safe parallel
+// iterator (`mempool_iter_threadsafe_*`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_mempool.cc";

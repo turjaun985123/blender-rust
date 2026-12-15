@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_matrix_types.hh`
-//! (commit 7d892b4e). `MatBase<T, NumCol, NumRow>` is column-major: `cols[c][r]`.
-//! Omissions: explicit alignment parameter, raw-pointer constructors/accessors,
-//! `UniqueHashBytes`, SoA struct reconstruction, and view arithmetic beyond
-//! conversion/`+`/`-`/scalar-`*`/matrix-`*`/vector-`*` (via materializing the view).
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_matrix_types.hh`
+// (commit 7d892b4e). `MatBase<T, NumCol, NumRow>` is column-major: `cols[c][r]`.
+// Omissions: explicit alignment parameter, raw-pointer constructors/accessors,
+// `UniqueHashBytes`, SoA struct reconstruction, and view arithmetic beyond
+// conversion/`+`/`-`/scalar-`*`/matrix-`*`/vector-`*` (via materializing the view).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_matrix_types.hh";
 pub const ORIGINAL_LINES: u32 = 1063;
 pub const STATUS: &str = "written-partial";

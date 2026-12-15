@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/hash_md5.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/hash_md5.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/hash_md5.cc";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 398;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! MD5 message digest (RFC 1321) for buffers and streams. Upstream's
-//! `SWAP` is the identity, i.e. it assumes little-endian words; this port
-//! reads/writes little-endian explicitly, giving the standard digest on
-//! every platform.
+// MD5 message digest (RFC 1321) for buffers and streams. Upstream's
+// `SWAP` is the identity, i.e. it assumes little-endian words; this port
+// reads/writes little-endian explicitly, giving the standard digest on
+// every platform.
 
 const S: [u32; 64] = [
     7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,

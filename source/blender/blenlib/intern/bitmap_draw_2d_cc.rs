@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/blenlib/intern/bitmap_draw_2d.cc`
-//! (commit 7d892b4e). Primitive 2D rasterisation into caller callbacks:
-//! Bresenham line (`BLI_bitmap_draw_2d_line_v2v2i`, callback may stop early),
-//! filled triangle (`BLI_bitmap_draw_2d_tri_v2i`, scanline spans, 1px
-//! anti-overlap offsets), filled polygon (`BLI_bitmap_draw_2d_poly_v2i_n`,
-//! even-odd scanline fill clipped to a bounds rect, span coordinates
-//! relative to the rect origin). No clipping for line/triangle, as upstream.
+// Rust port of `source/blender/blenlib/intern/bitmap_draw_2d.cc`
+// (commit 7d892b4e). Primitive 2D rasterisation into caller callbacks:
+// Bresenham line (`BLI_bitmap_draw_2d_line_v2v2i`, callback may stop early),
+// filled triangle (`BLI_bitmap_draw_2d_tri_v2i`, scanline spans, 1px
+// anti-overlap offsets), filled polygon (`BLI_bitmap_draw_2d_poly_v2i_n`,
+// even-odd scanline fill clipped to a bounds rect, span coordinates
+// relative to the rect origin). No clipping for line/triangle, as upstream.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/bitmap_draw_2d.cc";

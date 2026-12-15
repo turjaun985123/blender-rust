@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_dot_export.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Graphviz DOT export: graphs, clusters, nodes, ports, edges, attributes,
-//! socket-table nodes. Omissions: pointer identity becomes indices;
-//! attribute enums from BLI_dot_export_attribute_enums.hh are represented
-//! by the rankdir/shape subsets used here plus string setters.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_dot_export.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Graphviz DOT export: graphs, clusters, nodes, ports, edges, attributes,
+// socket-table nodes. Omissions: pointer identity becomes indices;
+// attribute enums from BLI_dot_export_attribute_enums.hh are represented
+// by the rankdir/shape subsets used here plus string setters.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_dot_export.hh";
 pub const ORIGINAL_LINES: u32 = 290;

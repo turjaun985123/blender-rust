@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_virtual_vector_array.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_virtual_vector_array.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_generic_virtual_vector_array.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 173;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Generic virtual vector array: many vectors of a runtime-known type,
-//! accessed element by element without materializing them.
+// Generic virtual vector array: many vectors of a runtime-known type,
+// accessed element by element without materializing them.
 
 /// Runtime type descriptor: the Rust stand-in for `CPPType`, defined locally
 /// so this file is self-contained. Function pointers operate on raw storage;

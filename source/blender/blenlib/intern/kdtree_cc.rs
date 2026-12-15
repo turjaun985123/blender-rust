@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/kdtree.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! KD-tree for nearest-neighbour search over points of dimension `D`
-//! (`blender::KDTree<T>`, `T` = `float`/`float2`/`float3`/`float4`).
-//! Build recursively splits the widest-spread dimension at its median
-//! until a node holds at most `leaf_size` points; searches prune subtrees
-//! whose splitting gap is farther than the best distance so far. Results
-//! are indices into the caller's point span.
-//!
-//! Omissions (hence `written-partial`): parallel build
-//! (`parallel_build_threads` kept as a formula only), block partitioning,
-//! per-thread node pools and linear-allocator node packing are not
-//! reproduced; this builds sequentially into a flat node arena with the
-//! same query results. `calc_duplicates` is included.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/kdtree.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// KD-tree for nearest-neighbour search over points of dimension `D`
+// (`blender::KDTree<T>`, `T` = `float`/`float2`/`float3`/`float4`).
+// Build recursively splits the widest-spread dimension at its median
+// until a node holds at most `leaf_size` points; searches prune subtrees
+// whose splitting gap is farther than the best distance so far. Results
+// are indices into the caller's point span.
+//
+// Omissions (hence `written-partial`): parallel build
+// (`parallel_build_threads` kept as a formula only), block partitioning,
+// per-thread node pools and linear-allocator node packing are not
+// reproduced; this builds sequentially into a flat node arena with the
+// same query results. `calc_duplicates` is included.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/kdtree.cc";

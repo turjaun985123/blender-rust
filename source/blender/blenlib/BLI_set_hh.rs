@@ -1,12 +1,12 @@
-//! Rust port of `source/blender/blenlib/BLI_set.hh` (commit 7d892b4e).
-//! `blender::Set<Key, InlineBufferCapacity, ProbingStrategy, Hash, IsEqual,
-//! Slot, Allocator>`: open-addressing hash set with tombstones. This port
-//! implements the same slot/probing model (power-of-two table, quadratic
-//! probing, grow at the load factor) with `Hash + Eq` keys.
-//! Omitted: custom hash/equality/probing/slot/allocator template parameters,
-//! heterogeneous `*_as` lookups (use `Borrow` via `contains_borrowed`), and
-//! inline-buffer storage (table is heap allocated, minimum 1 slot upstream
-//! becomes 8 here).
+// Rust port of `source/blender/blenlib/BLI_set.hh` (commit 7d892b4e).
+// `blender::Set<Key, InlineBufferCapacity, ProbingStrategy, Hash, IsEqual,
+// Slot, Allocator>`: open-addressing hash set with tombstones. This port
+// implements the same slot/probing model (power-of-two table, quadratic
+// probing, grow at the load factor) with `Hash + Eq` keys.
+// Omitted: custom hash/equality/probing/slot/allocator template parameters,
+// heterogeneous `*_as` lookups (use `Borrow` via `contains_borrowed`), and
+// inline-buffer storage (table is heap allocated, minimum 1 slot upstream
+// becomes 8 here).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_set.hh";

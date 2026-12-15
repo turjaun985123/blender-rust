@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_cache_mutex.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_cache_mutex.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_cache_mutex.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 123;
 pub const STATUS: &str = "written";
 
 
-//! `CacheMutex`: protects one lazily computed cache stored next to it,
-//! avoiding forgotten double-checked locking / task isolation at call
-//! sites. Implementation of the slow path lives in `intern/cache_mutex.cc`;
-//! this header port carries the full type so it is usable standalone.
+// `CacheMutex`: protects one lazily computed cache stored next to it,
+// avoiding forgotten double-checked locking / task isolation at call
+// sites. Implementation of the slow path lives in `intern/cache_mutex.cc`;
+// this header port carries the full type so it is usable standalone.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;

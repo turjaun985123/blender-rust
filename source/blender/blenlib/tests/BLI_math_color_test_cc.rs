@@ -1,8 +1,8 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_math_color_test.cc` (tests).
-//! Upstream commit: 7d892b4e. Self-contained minimal local subject
-//! (marked `subject`) where the real blenlib module is not yet wired;
-//! gtest cases ported to `#[test]` with the same inputs/assertions
-//! unless noted as an omission in STATUS.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_math_color_test.cc` (tests).
+// Upstream commit: 7d892b4e. Self-contained minimal local subject
+// (marked `subject`) where the real blenlib module is not yet wired;
+// gtest cases ported to `#[test]` with the same inputs/assertions
+// unless noted as an omission in STATUS.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_math_color_test.cc";
 pub const ORIGINAL_LINES: u32 = 227;

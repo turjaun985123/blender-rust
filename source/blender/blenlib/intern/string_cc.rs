@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/string.cc`.
-//!
-//! Upstream commit: 7d892b4e. Original names in doc comments. Owned
-//! `String` replaces malloc'd `char*`; fixed buffers are `&mut [u8]`,
-//! NUL-terminated and truncated exactly as upstream. Case-insensitive
-//! comparisons fold ASCII only (upstream `tolower` in the "C" locale).
-//!
-//! Omission (why `written-partial`): the printf family (`BLI_vsnprintf`,
-//! `BLI_snprintf`, `BLI_sprintfN`, `va_list` forms) does not interpret C
-//! format strings — Rust callers format with `format!` and pass the result
-//! to `snprintf`/`snprintf_rlen`/`sprintf_n_with_buffer` here, which keep
-//! the upstream truncation/return-value semantics.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/string.cc`.
+//
+// Upstream commit: 7d892b4e. Original names in doc comments. Owned
+// `String` replaces malloc'd `char*`; fixed buffers are `&mut [u8]`,
+// NUL-terminated and truncated exactly as upstream. Case-insensitive
+// comparisons fold ASCII only (upstream `tolower` in the "C" locale).
+//
+// Omission (why `written-partial`): the printf family (`BLI_vsnprintf`,
+// `BLI_snprintf`, `BLI_sprintfN`, `va_list` forms) does not interpret C
+// format strings — Rust callers format with `format!` and pass the result
+// to `snprintf`/`snprintf_rlen`/`sprintf_n_with_buffer` here, which keep
+// the upstream truncation/return-value semantics.
 
 use std::cmp::Ordering;
 use std::ops::Range;

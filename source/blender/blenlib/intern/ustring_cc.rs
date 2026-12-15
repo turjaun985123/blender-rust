@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/ustring.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/ustring.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/ustring.cc";
 pub const ORIGINAL_LINES: u32 = 67;
 pub const STATUS: &str = "written";
 
-//! Global interned-string table behind `UString`
-//! (`ustring_ensure_entry`, `UString::find`). Upstream uses a
-//! concurrent set reserved for 16384 entries; here a `RwLock` map
-//! from string to leaked `'static` entry gives the same guarantee:
-//! equal strings share one entry, so equality is pointer equality.
-//! The empty string uses a shared empty entry, skipping the table.
+// Global interned-string table behind `UString`
+// (`ustring_ensure_entry`, `UString::find`). Upstream uses a
+// concurrent set reserved for 16384 entries; here a `RwLock` map
+// from string to leaked `'static` entry gives the same guarantee:
+// equal strings share one entry, so equality is pointer equality.
+// The empty string uses a shared empty entry, skipping the table.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/dot_export.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Implementation of DOT graph building/export and socket-table labels.
-//! Omissions: indices instead of node/cluster pointers; deterministic
-//! xorshift instead of rand() for cluster background colours; attribute
-//! order is sorted (BTreeMap) instead of hash-map order.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/dot_export.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Implementation of DOT graph building/export and socket-table labels.
+// Omissions: indices instead of node/cluster pointers; deterministic
+// xorshift instead of rand() for cluster background colours; attribute
+// order is sorted (BTreeMap) instead of hash-map order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/dot_export.cc";
 pub const ORIGINAL_LINES: u32 = 331;

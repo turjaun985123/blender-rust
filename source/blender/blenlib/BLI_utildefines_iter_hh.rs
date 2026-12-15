@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_iter.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_iter.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_utildefines_iter.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 36;
 pub const STATUS: &str = "written";
 
 
-//! Looping helpers: evenly spaced sparse range iteration.
+// Looping helpers: evenly spaced sparse range iteration.
 
 /// Iterator over `dst` evenly spaced indices in `0..src`
 /// (upstream `BLI_FOREACH_SPARSE_RANGE`). `src` should be >= `dst`;

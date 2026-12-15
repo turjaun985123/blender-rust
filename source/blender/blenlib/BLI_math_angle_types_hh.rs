@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_angle_types.hh`
-//! (commit 7d892b4e). Free `cos`/`sin`/`tan` overloads become methods plus
-//! `cos_radian`/`cos_cartesian`/`cos_fraction` (Rust has no overloading).
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_angle_types.hh`
+// (commit 7d892b4e). Free `cos`/`sin`/`tan` overloads become methods plus
+// `cos_radian`/`cos_cartesian`/`cos_fraction` (Rust has no overloading).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_angle_types.hh";
 pub const ORIGINAL_LINES: u32 = 726;
 pub const STATUS: &str = "written";

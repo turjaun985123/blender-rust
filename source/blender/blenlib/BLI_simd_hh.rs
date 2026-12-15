@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_simd.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_simd.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_simd.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 201;
 pub const STATUS: &str = "written-partial";
 
 
-//! SIMD capability flags and flush-to-zero control.
-//! Omissions: sse2neon emulation and the aarch64 FPCR path (no stable
-//! intrinsic); on aarch64 the scoped guards are no-ops. x86_64 uses
-//! MXCSR via `core::arch` intrinsics.
+// SIMD capability flags and flush-to-zero control.
+// Omissions: sse2neon emulation and the aarch64 FPCR path (no stable
+// intrinsic); on aarch64 the scoped guards are no-ops. x86_64 uses
+// MXCSR via `core::arch` intrinsics.
 
 pub const BLI_HAVE_SSE2: i32 = if cfg!(target_feature = "sse2") { 1 } else { 0 };
 pub const BLI_HAVE_ARM_NEON: i32 = if cfg!(target_feature = "neon") { 1 } else { 0 };

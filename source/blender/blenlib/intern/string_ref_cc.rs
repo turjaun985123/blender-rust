@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/string_ref.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/string_ref.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/string_ref.cc";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written";
 
-//! The out-of-line `StringRefBase` pieces: stream output for
-//! `StringRef`/`StringRefNull` (here: `Display`) and the truncating
-//! copies into a fixed destination buffer (`MutableCStr`, here a
-//! `&mut [u8]` including room for the NUL terminator).
+// The out-of-line `StringRefBase` pieces: stream output for
+// `StringRef`/`StringRefNull` (here: `Display`) and the truncating
+// copies into a fixed destination buffer (`MutableCStr`, here a
+// `&mut [u8]` including room for the NUL terminator).
 
 use std::fmt;
 

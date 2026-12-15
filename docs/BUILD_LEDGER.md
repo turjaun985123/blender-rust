@@ -26,4 +26,5 @@ duplicate types do not collide during measurement and fixing.
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files w/ errors | Verdict |
 |---|---|---|---|---|---|---|---|
-| 2026-12-15 | (wiring) | (pending) | cargo check | baseline pending first run | | | measuring |
+| 2026-12-15 | 19febe80 | 49560328522 | cargo check | **1024 (baseline)** | 0 | 237 | failure — 1021× E0753 (`//!` inner doc comments mid-file), 3 other |
+| 2026-12-15 | (fix 1) | (pending) | cargo check | ? | | | mechanical: all 3,414 `//!` lines in 517 files converted to `//` |

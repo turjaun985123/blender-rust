@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_execution_mode.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_execution_mode.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_execution_mode.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 84;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Execution-mode tags controlling whether a function may run in
-//! parallel: compile-time tags (`Parallel`, `Serial`,
-//! `ParallelGrainSize`) plus the runtime [`Mode`] for non-generic code.
+// Execution-mode tags controlling whether a function may run in
+// parallel: compile-time tags (`Parallel`, `Serial`,
+// `ParallelGrainSize`) plus the runtime [`Mode`] for non-generic code.
 
 /// Potentially use multiple threads.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

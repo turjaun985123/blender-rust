@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_conversion.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_conversion.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_structure_of_array_conversion.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 74;
 pub const STATUS: &str = "written";
 
 
-//! AoS <-> SoA conversion declarations for 3x4-byte and 4x4-byte element
-//! types (float3/int3, float4/...). Optimized kernels live in
-//! `intern/structure_of_array_conversion.cc`; typed wrappers here work on
-//! slices of `[u32; 3]` / `[u32; 4]` (any 4-byte components, bit-cast).
+// AoS <-> SoA conversion declarations for 3x4-byte and 4x4-byte element
+// types (float3/int3, float4/...). Optimized kernels live in
+// `intern/structure_of_array_conversion.cc`; typed wrappers here work on
+// slices of `[u32; 3]` / `[u32; 4]` (any 4-byte components, bit-cast).
 
 pub fn aos_to_soa_3x4byte(src: &[[u32; 3]], a: &mut [u32], b: &mut [u32], c: &mut [u32]) {
     assert!(a.len() >= src.len() && b.len() >= src.len() && c.len() >= src.len());

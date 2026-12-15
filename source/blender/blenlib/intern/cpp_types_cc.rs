@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/cpp_types.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/cpp_types.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/cpp_types.cc";
@@ -9,11 +9,11 @@ pub const ORIGINAL_LINES: u32 = 64;
 pub const STATUS: &str = "written-partial";
 
 
-//! Registration of the basic types. Self-contained descriptor list:
-//! math/color types are represented by their component arrays (the
-//! dedicated math-type ports own the real types), quaternion carries
-//! the identity-default flag, and `String` gets the unique-hash
-//! specialisation (hash of its bytes).
+// Registration of the basic types. Self-contained descriptor list:
+// math/color types are represented by their component arrays (the
+// dedicated math-type ports own the real types), quaternion carries
+// the identity-default flag, and `String` gets the unique-hash
+// specialisation (hash of its bytes).
 
 use std::any::TypeId;
 use std::sync::OnceLock;

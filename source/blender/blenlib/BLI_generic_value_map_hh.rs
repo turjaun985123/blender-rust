@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_value_map.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_value_map.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_generic_value_map.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 115;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Map whose values have a runtime-known type (`GValueMap`). Values are
-//! allocated from a caller-owned bump allocator and destructed (not freed)
-//! when removed by dropping the map.
+// Map whose values have a runtime-known type (`GValueMap`). Values are
+// allocated from a caller-owned bump allocator and destructed (not freed)
+// when removed by dropping the map.
 
 /// Runtime type descriptor: the Rust stand-in for `CPPType`, defined locally
 /// so this file is self-contained. Function pointers operate on raw storage;

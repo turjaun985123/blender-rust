@@ -1,27 +1,27 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_inline.hh` (upstream commit
-//! 7d892b4e): preprocessor switches controlling forced inlining of the
-//! math headers.
-//!
-//! Upstream defines, for every supported platform:
-//! - `BLI_MATH_DO_INLINE 1` — math definitions are included inline in
-//!   headers rather than compiled once.
-//! - `MINLINE` — `inline __forceinline` on MSVC, plain `inline`
-//!   elsewhere.
-//! - `MALWAYS_INLINE` — `MINLINE` on MSVC,
-//!   `inline __attribute__((always_inline)) __attribute__((unused))`
-//!   elsewhere.
-//! - `BLI_MATH_GCC_WARN_PRAGMA 1` when compiling with GCC (push/pop
-//!   diagnostic pragma support).
-//!
-//! Rust has no preprocessor and no header/implementation split, so the
-//! mapping is: `MINLINE` becomes the `#[inline]` attribute,
-//! `MALWAYS_INLINE` becomes `#[inline(always)]` (the `unused`
-//! attribute has no counterpart need — unused private functions are a
-//! lint, not an error, and `pub` items are never warned on), and the
-//! two switches become the constants below. The GCC pragma switch has
-//! no Rust meaning beyond recording the upstream condition; it is
-//! `false` here because rustc is not GCC.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_inline.hh` (upstream commit
+// 7d892b4e): preprocessor switches controlling forced inlining of the
+// math headers.
+//
+// Upstream defines, for every supported platform:
+// - `BLI_MATH_DO_INLINE 1` — math definitions are included inline in
+//   headers rather than compiled once.
+// - `MINLINE` — `inline __forceinline` on MSVC, plain `inline`
+//   elsewhere.
+// - `MALWAYS_INLINE` — `MINLINE` on MSVC,
+//   `inline __attribute__((always_inline)) __attribute__((unused))`
+//   elsewhere.
+// - `BLI_MATH_GCC_WARN_PRAGMA 1` when compiling with GCC (push/pop
+//   diagnostic pragma support).
+//
+// Rust has no preprocessor and no header/implementation split, so the
+// mapping is: `MINLINE` becomes the `#[inline]` attribute,
+// `MALWAYS_INLINE` becomes `#[inline(always)]` (the `unused`
+// attribute has no counterpart need — unused private functions are a
+// lint, not an error, and `pub` items are never warned on), and the
+// two switches become the constants below. The GCC pragma switch has
+// no Rust meaning beyond recording the upstream condition; it is
+// `false` here because rustc is not GCC.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_inline.hh";

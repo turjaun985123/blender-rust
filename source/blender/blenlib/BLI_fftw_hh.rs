@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fftw.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! FFTW helpers (`blender::fftw`): optimal padded sizes for real-to-complex
-//! transforms, and float-FFTW initialisation.
-//! Omission: `initialize_float` does not call into FFTW/TBB (no FFI wired);
-//! upstream it is also a no-op when built without FFTW3, which is the
-//! behaviour preserved here. The size computation is complete (upstream
-//! defines it in `intern/fftw.cc`).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fftw.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// FFTW helpers (`blender::fftw`): optimal padded sizes for real-to-complex
+// transforms, and float-FFTW initialisation.
+// Omission: `initialize_float` does not call into FFTW/TBB (no FFI wired);
+// upstream it is also a no-op when built without FFTW3, which is the
+// behaviour preserved here. The size computation is complete (upstream
+// defines it in `intern/fftw.cc`).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fftw.hh";

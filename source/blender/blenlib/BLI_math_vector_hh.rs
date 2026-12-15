@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_vector.hh`
-//! (commit 7d892b4e), namespace `blender::math`. Overloads get suffixes
-//! (`min_span`, `clamp_scalar`, `cross2`/`cross3`, `orthogonal2`/`orthogonal3`).
-//! `isect_seg_seg` and `translate_points` are only declared upstream;
-//! the former is provided as its result type, the latter implemented plainly.
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_vector.hh`
+// (commit 7d892b4e), namespace `blender::math`. Overloads get suffixes
+// (`min_span`, `clamp_scalar`, `cross2`/`cross3`, `orthogonal2`/`orthogonal3`).
+// `isect_seg_seg` and `translate_points` are only declared upstream;
+// the former is provided as its result type, the latter implemented plainly.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_vector.hh";
 pub const ORIGINAL_LINES: u32 = 844;
 pub const STATUS: &str = "written-partial";

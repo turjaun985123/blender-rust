@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_unique_hash.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_unique_hash.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_unique_hash.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 75;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! 128-bit unique hash + byte collector. Omission: final digesting of the
-//! collected bytes into `UniqueHash` lives outside this header upstream;
-//! `finish` here uses two independent FNV-1a passes as a stand-in.
+// 128-bit unique hash + byte collector. Omission: final digesting of the
+// collected bytes into `UniqueHash` lives outside this header upstream;
+// `finish` here uses two independent FNV-1a passes as a stand-in.
 
 /// Hash uniquely identifying data; enough bits to make collisions
 /// practically impossible.

@@ -1,23 +1,23 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_mpq.hh` (upstream commit 7d892b4e).
-//!
-//! Upstream, when built `WITH_GMP`, this header pulls in GMP's C++
-//! interface (`gmpxx.h`) for the multi-precision rational type
-//! `mpq_class` — separate multi-precision integer numerator and
-//! denominator, reduced to lowest terms after each arithmetic
-//! operation, for places where exact arithmetic results matter — and
-//! registers it with the math type traits from `BLI_math_base.hh` via
-//! `template<> inline constexpr bool is_math_float_type<mpq_class> = true;`
-//! in namespace `blender::math`. Without GMP the header is empty.
-//!
-//! Here [`Mpq`] is a self-contained exact rational with the same
-//! contract (always reduced, positive denominator) and
-//! [`IsMathFloatType`] mirrors the `is_math_float_type` trait. The one
-//! genuine gap: upstream numerator/denominator are arbitrary
-//! precision, while [`Mpq`] is bounded by `i128`; operations that
-//! would overflow panic (checked variants return `None`) instead of
-//! growing. Binding real GMP is left for the wiring phase, hence
-//! `written-partial`.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_mpq.hh` (upstream commit 7d892b4e).
+//
+// Upstream, when built `WITH_GMP`, this header pulls in GMP's C++
+// interface (`gmpxx.h`) for the multi-precision rational type
+// `mpq_class` — separate multi-precision integer numerator and
+// denominator, reduced to lowest terms after each arithmetic
+// operation, for places where exact arithmetic results matter — and
+// registers it with the math type traits from `BLI_math_base.hh` via
+// `template<> inline constexpr bool is_math_float_type<mpq_class> = true;`
+// in namespace `blender::math`. Without GMP the header is empty.
+//
+// Here [`Mpq`] is a self-contained exact rational with the same
+// contract (always reduced, positive denominator) and
+// [`IsMathFloatType`] mirrors the `is_math_float_type` trait. The one
+// genuine gap: upstream numerator/denominator are arbitrary
+// precision, while [`Mpq`] is bounded by `i128`; operations that
+// would overflow panic (checked variants return `None`) instead of
+// growing. Binding real GMP is left for the wiring phase, hence
+// `written-partial`.
 
 use core::fmt;
 use core::ops::{Add, Div, Mul, Neg, Sub};

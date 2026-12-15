@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_offset_span.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_offset_span.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_offset_span.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 113;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! A span whose elements are widened and shifted by a constant offset on
-//! access, e.g. `i16` storage read back as `i64` indices.
+// A span whose elements are widened and shifted by a constant offset on
+// access, e.g. `i16` storage read back as `i64` indices.
 
 /// Conversion from a stored base value to the widened value type.
 pub trait OffsetValue<Base>: Copy {

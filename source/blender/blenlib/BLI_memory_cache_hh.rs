@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_cache.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_cache.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_memory_cache.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 80;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Global memory cache keyed by generic keys, evicting oldest entries when
-//! over an approximate size limit. Omission: eviction policy here is simple
-//! insertion-order; upstream policy details live in its .cc file.
+// Global memory cache keyed by generic keys, evicting oldest entries when
+// over an approximate size limit. Omission: eviction policy here is simple
+// insertion-order; upstream policy details live in its .cc file.
 use std::any::Any;
 use std::sync::{Arc, Mutex, OnceLock};
 

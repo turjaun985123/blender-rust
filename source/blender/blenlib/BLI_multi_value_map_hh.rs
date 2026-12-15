@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_multi_value_map.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_multi_value_map.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_multi_value_map.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 189;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Unordered map from a key to an ordered list of values (duplicates
-//! allowed). Unlike a multimap, each key is stored once.
+// Unordered map from a key to an ordered list of values (duplicates
+// allowed). Unlike a multimap, each key is stored once.
 
 use std::collections::HashMap;
 use std::hash::Hash;

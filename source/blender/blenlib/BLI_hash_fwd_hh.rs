@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_fwd.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_fwd.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_fwd.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 18;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Forward declaration of the default hash function (definition in the
-//! hash module); a working default is provided here.
+// Forward declaration of the default hash function (definition in the
+// hash module); a working default is provided here.
 use std::hash::{Hash, Hasher};
 
 /// Default hash of a value, optionally combined with extra arguments.

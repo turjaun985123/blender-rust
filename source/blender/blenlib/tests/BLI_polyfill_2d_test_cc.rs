@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_polyfill_2d_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! All 29 gtest cases ported with the same polygon inputs, flags and
-//! validity checks (simple / topology / winding / area / no-zero-area),
-//! each run over the 4 sign flips and re-checked after beautify, as
-//! upstream (`USE_COMBINATIONS_ALL` + `USE_BEAUTIFY`).
-//! Minimal local subject (marked): ear-clipping triangulation
-//! (non-zero-area ears preferred, vertex-in-ear and diagonal-crossing
-//! rejection, most-convex fallback) plus Delaunay-style edge-flip
-//! beautify, computed in f64 from the f32 inputs.
-//! Note: upstream `test_polyfill_template_main` builds reversed/cycled
-//! copies but passes the original polygon to the flip-sign helper;
-//! that behaviour is reproduced faithfully (marked at the call site).
-//! `polyfill_to_obj` is a no-op upstream without USE_OBJ_PREVIEW.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_polyfill_2d_test.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// All 29 gtest cases ported with the same polygon inputs, flags and
+// validity checks (simple / topology / winding / area / no-zero-area),
+// each run over the 4 sign flips and re-checked after beautify, as
+// upstream (`USE_COMBINATIONS_ALL` + `USE_BEAUTIFY`).
+// Minimal local subject (marked): ear-clipping triangulation
+// (non-zero-area ears preferred, vertex-in-ear and diagonal-crossing
+// rejection, most-convex fallback) plus Delaunay-style edge-flip
+// beautify, computed in f64 from the f32 inputs.
+// Note: upstream `test_polyfill_template_main` builds reversed/cycled
+// copies but passes the original polygon to the flip-sign helper;
+// that behaviour is reproduced faithfully (marked at the call site).
+// `polyfill_to_obj` is a no-op upstream without USE_OBJ_PREVIEW.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_polyfill_2d_test.cc";

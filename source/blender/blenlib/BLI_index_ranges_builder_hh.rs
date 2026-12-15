@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_index_ranges_builder.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_index_ranges_builder.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_index_ranges_builder.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 125;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Builds many index ranges in a fixed-capacity buffer. Indices/ranges are
-//! added in ascending order; consecutive ones are joined automatically.
+// Builds many index ranges in a fixed-capacity buffer. Indices/ranges are
+// added in ascending order; consecutive ones are joined automatically.
 
 /// Signed integer usable as a range bound (upstream requires a signed type).
 pub trait RangeInt: Copy + Ord + From<i8> + std::ops::Add<Output = Self> {

@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/list_sort_impl.h`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Non-recursive stable merge sort for singly linked lists (from Mono eglib).
-//! Upstream macro-template (node type, optional thunk/data field) becomes a
-//! generic payload + comparator closure. Only `next` links are maintained.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/list_sort_impl.h`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Non-recursive stable merge sort for singly linked lists (from Mono eglib).
+// Upstream macro-template (node type, optional thunk/data field) becomes a
+// generic payload + comparator closure. Only `next` links are maintained.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/list_sort_impl.h";
 pub const ORIGINAL_LINES: u32 = 318;

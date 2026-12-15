@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_subprocess.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_subprocess.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_subprocess.hh";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 157;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Subprocess creation and inter-process communication: spawning another
-//! instance of the current executable, POSIX shared memory, and named
-//! semaphores. Supported upstream on Windows and Linux only
-//! (`BLI_SUBPROCESS_SUPPORT`).
-//!
-//! Omissions: Windows handles are not implemented (Linux/POSIX only, via
-//! direct libc FFI declarations since no crates are available); on other
-//! platforms the types exist but creation fails. Shared memory/semaphores
-//! have no built-in synchronization, exactly as upstream warns.
+// Subprocess creation and inter-process communication: spawning another
+// instance of the current executable, POSIX shared memory, and named
+// semaphores. Supported upstream on Windows and Linux only
+// (`BLI_SUBPROCESS_SUPPORT`).
+//
+// Omissions: Windows handles are not implemented (Linux/POSIX only, via
+// direct libc FFI declarations since no crates are available); on other
+// platforms the types exist but creation fails. Shared memory/semaphores
+// have no built-in synchronization, exactly as upstream warns.
 
 /// Whether subprocess support exists on this platform.
 pub const BLI_SUBPROCESS_SUPPORT: bool = cfg!(any(windows, target_os = "linux"));

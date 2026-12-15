@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/blenlib/BLI_span.hh` (commit 7d892b4e).
-//! `blender::Span<T>` / `blender::MutableSpan<T>`: non-owning views. In Rust
-//! these wrap slices, so bounds and lifetimes are checked by the language
-//! instead of `BLI_assert`. Sizes are `usize` (upstream `int64_t`).
-//! Omitted: `Span::cast<NewT>()` byte reinterpretation (needs a bytemuck-like
-//! bound) and pointer-convertible constructor overloads (subsumed by slices).
+// Rust port of `source/blender/blenlib/BLI_span.hh` (commit 7d892b4e).
+// `blender::Span<T>` / `blender::MutableSpan<T>`: non-owning views. In Rust
+// these wrap slices, so bounds and lifetimes are checked by the language
+// instead of `BLI_assert`. Sizes are `usize` (upstream `int64_t`).
+// Omitted: `Span::cast<NewT>()` byte reinterpretation (needs a bytemuck-like
+// bound) and pointer-convertible constructor overloads (subsumed by slices).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_span.hh";

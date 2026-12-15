@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bytes_type_common.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bytes_type_common.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bytes_type_common.hh";
@@ -8,14 +8,14 @@ pub const ORIGINAL_LINES: u32 = 137;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Dispatch to code generated only for the common bytes-type layouts,
-//! limiting binary size; other types need a fallback. The callback
-//! receives the matched [`Layout`] (upstream: the bytes type itself).
-//!
-//! Omission: no compile-time type dispatch (Rust has no equivalent of
-//! the templated callback over generated types here); `CPPType` is a
-//! minimal descriptor and `typed` span reinterpretation is checked
-//! against layout instead of type identity.
+// Dispatch to code generated only for the common bytes-type layouts,
+// limiting binary size; other types need a fallback. The callback
+// receives the matched [`Layout`] (upstream: the bytes type itself).
+//
+// Omission: no compile-time type dispatch (Rust has no equivalent of
+// the templated callback over generated types here); `CPPType` is a
+// minimal descriptor and `typed` span reinterpretation is checked
+// against layout instead of type identity.
 
 /// Size + alignment (see `BLI_bytes_type.hh` port).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

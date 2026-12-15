@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_filelist.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_filelist.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_filelist.cc";
 pub const ORIGINAL_LINES: u32 = 372;
 pub const STATUS: &str = "written-partial";
 
-//! Directory listing (`BLI_filelist_dir_contents` and entry
-//! formatting). Entries always include `.` and, when a readable
-//! parent exists, `..`; sorting puts directories first, then
-//! regular files, then other types, `.`/`..` first, then natural
-//! case-insensitive name order. Omitted: owner name lookup via
-//! passwd database (uid is printed, as upstream's fallback) and
-//! exact `BLI_str_format_byte_unit` wording (same units/scale).
+// Directory listing (`BLI_filelist_dir_contents` and entry
+// formatting). Entries always include `.` and, when a readable
+// parent exists, `..`; sorting puts directories first, then
+// regular files, then other types, `.`/`..` first, then natural
+// case-insensitive name order. Omitted: owner name lookup via
+// passwd database (uid is printed, as upstream's fallback) and
+// exact `BLI_str_format_byte_unit` wording (same units/scale).
 
 use std::cmp::Ordering;
 use std::path::PathBuf;

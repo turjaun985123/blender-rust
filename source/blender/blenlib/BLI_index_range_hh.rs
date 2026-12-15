@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_index_range.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_index_range.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_index_range.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 373;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! `IndexRange`: an interval of non-negative integers `[start, start+size)`,
-//! used to reference consecutive array elements and to iterate indices.
+// `IndexRange`: an interval of non-negative integers `[start, start+size)`,
+// used to reference consecutive array elements and to iterate indices.
 
 use std::fmt;
 

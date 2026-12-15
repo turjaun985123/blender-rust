@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_pool.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_pool.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_pool.hh";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 88;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Pool allocator: fast allocation/deallocation of many same-type
-//! elements, compatible with non-movable types. Elements live in chunks
-//! (never moved), freed slots go on a LIFO free list for reuse.
-//! Upstream asserts all elements are destructed before the pool dies;
-//! here `Drop` destructs any remaining live elements instead of leaking
-//! or asserting, which is strictly safer.
+// Pool allocator: fast allocation/deallocation of many same-type
+// elements, compatible with non-movable types. Elements live in chunks
+// (never moved), freed slots go on a LIFO free list for reuse.
+// Upstream asserts all elements are destructed before the pool dies;
+// here `Drop` destructs any remaining live elements instead of leaking
+// or asserting, which is strictly safer.
 
 use std::mem::MaybeUninit;
 

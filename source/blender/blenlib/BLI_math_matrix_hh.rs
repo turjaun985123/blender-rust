@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_math_matrix.hh`
-//! (upstream commit 7d892b4e): `blender::math` matrix operations over
-//! `MatBase<T, NumCol, NumRow>` (column-major), plus the `projection` namespace.
-//!
-//! The matrix type itself lives upstream in `BLI_math_matrix_types.hh`; a minimal
-//! `Mat<T, C, R>` is defined here so this file is self-contained. Rotation input
-//! types (`QuaternionBase`, `EulerXYZBase`, `Euler3Base`, `AxisAngleBase`,
-//! `AngleRadianBase`) are represented as plain arrays / the `EulerOrder` enum.
-//! `interpolate` uses quaternion-slerp + scale-lerp decomposition, which matches
-//! the polar-decomposition result for rotation+scale matrices but is not bit-equal
-//! to upstream for sheared inputs. Everything else mirrors upstream semantics.
+// Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_math_matrix.hh`
+// (upstream commit 7d892b4e): `blender::math` matrix operations over
+// `MatBase<T, NumCol, NumRow>` (column-major), plus the `projection` namespace.
+//
+// The matrix type itself lives upstream in `BLI_math_matrix_types.hh`; a minimal
+// `Mat<T, C, R>` is defined here so this file is self-contained. Rotation input
+// types (`QuaternionBase`, `EulerXYZBase`, `Euler3Base`, `AxisAngleBase`,
+// `AngleRadianBase`) are represented as plain arrays / the `EulerOrder` enum.
+// `interpolate` uses quaternion-slerp + scale-lerp decomposition, which matches
+// the polar-decomposition result for rotation+scale matrices but is not bit-equal
+// to upstream for sheared inputs. Everything else mirrors upstream semantics.
 
 use std::ops::{Add, Div, Index, IndexMut, Mul, Neg, Sub};
 

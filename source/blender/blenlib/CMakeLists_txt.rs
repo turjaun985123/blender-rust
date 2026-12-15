@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/CMakeLists.txt`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Build definition as const data: include dirs, sources, libraries,
-//! conditional additions, header-only sources, gtest suite.
-//! Library target bf_blenlib, alias bf::blenlib.
+// Rust port of upstream Blender file `source/blender/blenlib/CMakeLists.txt`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Build definition as const data: include dirs, sources, libraries,
+// conditional additions, header-only sources, gtest suite.
+// Library target bf_blenlib, alias bf::blenlib.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 630;

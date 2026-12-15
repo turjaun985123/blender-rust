@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_noise_varray.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_noise_varray.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_noise_varray.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 102;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Batched noise evaluation over masked virtual arrays.
-//! Omission: upstream header only declares these; the exact Perlin/fractal
-//! implementation lives elsewhere, so a deterministic value-noise fractal
-//! with the same parameter shape is provided instead of bit-identical noise.
+// Batched noise evaluation over masked virtual arrays.
+// Omission: upstream header only declares these; the exact Perlin/fractal
+// implementation lives elsewhere, so a deterministic value-noise fractal
+// with the same parameter shape is provided instead of bit-identical noise.
 
 /// Minimal virtual array: either a span or a single repeated value.
 #[derive(Clone, Copy, Debug)]

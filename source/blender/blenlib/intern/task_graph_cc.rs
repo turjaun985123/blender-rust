@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/task_graph.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/task_graph.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/task_graph.cc";
@@ -9,15 +9,15 @@ pub const ORIGINAL_LINES: u32 = 151;
 pub const STATUS: &str = "written-partial";
 
 
-//! Task graph: forest of directed trees; pushing work on a node runs it
-//! and forwards execution along edges (a child with multiple parents runs
-//! once per parent). Upstream uses TBB flow graph `continue_node`s, with
-//! serial successor recursion when single-threaded. Here each push runs
-//! the node on a scoped thread tree: successors run in parallel after
-//! their parent, and `work_and_wait` joins everything pushed so far.
-//!
-//! Omissions: nodes are identified by index (upstream raw pointers);
-//! task data is owned by the node closure (free_func becomes drop).
+// Task graph: forest of directed trees; pushing work on a node runs it
+// and forwards execution along edges (a child with multiple parents runs
+// once per parent). Upstream uses TBB flow graph `continue_node`s, with
+// serial successor recursion when single-threaded. Here each push runs
+// the node on a scoped thread tree: successors run in parallel after
+// their parent, and `work_and_wait` joins everything pushed so far.
+//
+// Omissions: nodes are identified by index (upstream raw pointers);
+// task data is owned by the node closure (free_func becomes drop).
 
 use std::sync::{Arc, Mutex};
 

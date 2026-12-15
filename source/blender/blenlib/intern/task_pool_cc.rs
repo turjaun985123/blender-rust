@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/task_pool.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/task_pool.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/task_pool.cc";
@@ -9,16 +9,16 @@ pub const ORIGINAL_LINES: u32 = 478;
 pub const STATUS: &str = "written-partial";
 
 
-//! Task pool: tasks pushed to a pool run on scheduler threads (or a
-//! dedicated background thread, serially, suspended until wait, or inline
-//! with no threads). Upstream uses a TBB task group; here a shared work
-//! queue with worker threads spawned on demand. Priorities are recorded
-//! (TBB >= 2021 dropped task-group priorities upstream too).
-//!
-//! Task data ownership: a pushed closure owns its data; the upstream
-//! `free_taskdata`/`freedata` pair becomes drop of the closure after run.
-//! Worker-thread task callbacks receive a view pool sharing queue state
-//! but not the userdata cell; use captured `Arc`s for shared data.
+// Task pool: tasks pushed to a pool run on scheduler threads (or a
+// dedicated background thread, serially, suspended until wait, or inline
+// with no threads). Upstream uses a TBB task group; here a shared work
+// queue with worker threads spawned on demand. Priorities are recorded
+// (TBB >= 2021 dropped task-group priorities upstream too).
+//
+// Task data ownership: a pushed closure owns its data; the upstream
+// `free_taskdata`/`freedata` pair becomes drop of the closure after run.
+// Worker-thread task callbacks receive a view pool sharing queue state
+// but not the userdata cell; use captured `Arc`s for shared data.
 
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};

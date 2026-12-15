@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 295;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Default hash functions for blenlib hash tables. Hashes are `u64`;
-//! equal values (including heterogeneous lookup keys, e.g. `&str` for
-//! `String`) must hash equally. Integer hashes are trivial on purpose:
-//! the probing strategy takes all hash bits into account.
+// Default hash functions for blenlib hash tables. Hashes are `u64`;
+// equal values (including heterogeneous lookup keys, e.g. `&str` for
+// `String`) must hash equally. Integer hashes are trivial on purpose:
+// the probing strategy takes all hash bits into account.
 
 /// A type that knows its default hash (upstream: `hash()` member, or a
 /// `DefaultHash<T>` specialization).

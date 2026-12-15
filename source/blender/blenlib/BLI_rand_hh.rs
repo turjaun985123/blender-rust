@@ -1,4 +1,4 @@
-//! 48-bit LCG random generator (upstream `BLI_rand.hh`).
+// 48-bit LCG random generator (upstream `BLI_rand.hh`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_rand.hh";
 pub const ORIGINAL_LINES: u32 = 153;
 pub const STATUS: &str = "written-partial: seed_random hash-table byte approximated";

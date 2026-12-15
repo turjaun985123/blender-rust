@@ -1,8 +1,8 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/performance/BLI_kdtree_performance_test.cc`.
-//! Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
-//! gtest cases ported to Rust #[test] with same inputs/assertions.
-//! Subject is a self-contained minimal local implementation (marked
-//! `local subject`) where the real subject is not yet wired across files.
+// Port of upstream Blender file `source/blender/blenlib/tests/performance/BLI_kdtree_performance_test.cc`.
+// Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
+// gtest cases ported to Rust #[test] with same inputs/assertions.
+// Subject is a self-contained minimal local implementation (marked
+// `local subject`) where the real subject is not yet wired across files.
 Benchmarks ported as #[ignore] tests with the same workloads; local build is single-threaded so thread-count cells measure the same build.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/performance/BLI_kdtree_performance_test.cc";
 pub const ORIGINAL_LINES: u32 = 620;

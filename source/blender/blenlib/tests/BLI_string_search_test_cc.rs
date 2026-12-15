@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_string_search_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (string-search helpers, ported from
-//! `intern/string_search.cc`) below the header consts.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_string_search_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (string-search helpers, ported from
+// `intern/string_search.cc`) below the header consts.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_string_search_test.cc";

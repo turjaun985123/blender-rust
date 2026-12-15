@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/tempfile.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/tempfile.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/tempfile.cc";
 pub const ORIGINAL_LINES: u32 = 76;
 pub const STATUS: &str = "written";
 
-//! Temporary-directory resolution. Validation only checks the path
-//! is non-empty and an existing directory (writability is the
-//! caller's problem, per upstream's note); the result is made
-//! absolute with a trailing slash so it never depends on the CWD.
+// Temporary-directory resolution. Validation only checks the path
+// is non-empty and an existing directory (writability is the
+// caller's problem, per upstream's note); the result is made
+// absolute with a trailing slash so it never depends on the CWD.
 
 use std::path::{Path, PathBuf};
 

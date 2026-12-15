@@ -1,5 +1,5 @@
-//! Static KD-tree over f32 points (upstream `BLI_kdtree_new.hh`).
-//! Median-split tree with leaf buckets; queries prune by split plane.
+// Static KD-tree over f32 points (upstream `BLI_kdtree_new.hh`).
+// Median-split tree with leaf buckets; queries prune by split plane.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_kdtree_new.hh";
 pub const ORIGINAL_LINES: u32 = 708;
 pub const STATUS: &str = "written-partial: LinearAllocator/IndexMask ctors omitted (Vec-backed); query API covered";

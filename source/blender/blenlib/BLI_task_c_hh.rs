@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_task_c.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_task_c.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_task_c.hh";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 361;
 pub const STATUS: &str = "written-partial";
 
 
-//! C-style task API declarations: scheduler, task pool, parallel range /
-//! mempool, task graph, task isolation. Implementations live in
-//! `intern/task_scheduler.cc`, `task_pool.cc`, `task_range.cc`,
-//! `task_iterator.cc`, `task_graph.cc` ports; this header carries the
-//! shared types, constants, settings defaults and scheduler entry points.
-//!
-//! Omissions: raw-pointer callback signatures become closures in the
-//! implementation ports; pool/graph types are defined there, not here.
+// C-style task API declarations: scheduler, task pool, parallel range /
+// mempool, task graph, task isolation. Implementations live in
+// `intern/task_scheduler.cc`, `task_pool.cc`, `task_range.cc`,
+// `task_iterator.cc`, `task_graph.cc` ports; this header carries the
+// shared types, constants, settings defaults and scheduler entry points.
+//
+// Omissions: raw-pointer callback signatures become closures in the
+// implementation ports; pool/graph types are defined there, not here.
 
 use std::sync::atomic::{AtomicI32, Ordering};
 

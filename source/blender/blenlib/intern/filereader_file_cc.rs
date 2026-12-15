@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_file.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_file.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/filereader_file.cc";
 pub const ORIGINAL_LINES: u32 = 69;
 pub const STATUS: &str = "written";
 
-//! Raw file-descriptor reader (`BLI_filereader_new_file`): read /
-//! seek / close over an owned `File`, tracking `reader.offset`.
-//! Upstream takes ownership of the fd; here ownership is the `File`.
+// Raw file-descriptor reader (`BLI_filereader_new_file`): read /
+// seek / close over an owned `File`, tracking `reader.offset`.
+// Upstream takes ownership of the fd; here ownership is the `File`.
 
 use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};

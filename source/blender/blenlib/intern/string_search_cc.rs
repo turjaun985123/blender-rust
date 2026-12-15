@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/string_search.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/string_search.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/string_search.cc";
 pub const ORIGINAL_LINES: u32 = 612;
 pub const STATUS: &str = "written";
 
-//! Fuzzy search scoring (`blender::string_search`): normalized word
-//! extraction (menu-arrow `▸` separates groups), prefix /
-//! word-initials / fuzzy matching per query word, deprecated-item
-//! penalty, order penalty, and best-group length/weight/recency
-//! tie-breaking. Parallel scoring upstream is sequential here.
+// Fuzzy search scoring (`blender::string_search`): normalized word
+// extraction (menu-arrow `▸` separates groups), prefix /
+// word-initials / fuzzy matching per query word, deprecated-item
+// penalty, order penalty, and best-group length/weight/recency
+// tie-breaking. Parallel scoring upstream is sequential here.
 
 use std::collections::HashMap;
 

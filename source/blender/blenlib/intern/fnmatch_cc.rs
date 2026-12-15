@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/fnmatch.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/fnmatch.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/fnmatch.cc";
 pub const ORIGINAL_LINES: u32 = 237;
 pub const STATUS: &str = "written";
 
-//! glibc `fnmatch` (compiled only on Windows upstream; empty on
-//! POSIX). Pattern matching with `?`, `*`, `[...]` classes/ranges,
-//! backslash quoting and the `FNM_*` flags. Byte-oriented like the
-//! original (ASCII case folding).
+// glibc `fnmatch` (compiled only on Windows upstream; empty on
+// POSIX). Pattern matching with `?`, `*`, `[...]` classes/ranges,
+// backslash quoting and the `FNM_*` flags. Byte-oriented like the
+// original (ASCII case folding).
 
 pub const FNM_PATHNAME: i32 = 1 << 0;
 pub const FNM_NOESCAPE: i32 = 1 << 1;

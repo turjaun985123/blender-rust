@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff_registration.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff_registration.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/winstuff_registration.cc";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 112;
 pub const STATUS: &str = "written-partial";
 
 
-//! Updating pinned taskbar shortcuts to the current launcher path.
-//! The shortcut scan (recursive walk of the implicit-app-shortcuts
-//! folder) is implemented; reading/writing each `.lnk`'s
-//! AppUserModelID via COM (`IShellLinkW`/`IPropertyStore`) is the
-//! omitted part, so on Windows this currently verifies the folder is
-//! reachable and reports success without rewriting, and elsewhere it
-//! reports failure. Return value matches upstream: true = no issues
-//! executing, not "something changed".
+// Updating pinned taskbar shortcuts to the current launcher path.
+// The shortcut scan (recursive walk of the implicit-app-shortcuts
+// folder) is implemented; reading/writing each `.lnk`'s
+// AppUserModelID via COM (`IShellLinkW`/`IPropertyStore`) is the
+// omitted part, so on Windows this currently verifies the folder is
+// reachable and reports success without rewriting, and elsewhere it
+// reports failure. Return value matches upstream: true = no issues
+// executing, not "something changed".
 
 use std::path::{Path, PathBuf};
 

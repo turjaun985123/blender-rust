@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/astar.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/astar.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/astar.cc";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 230;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! A* solver implementation. Upstream keeps graph/solution data in two
-//! memory arenas and neighbor links in intrusive lists; here owned `Vec`s
-//! hold the same data and `void *custom_data` becomes generic parameters.
-//! The search itself follows upstream exactly, including duplicate heap
-//! entries for improved nodes, the `max_steps` skip, and
-//! `steps = g_steps[dst] + 1` on success (0 when source == destination).
+// A* solver implementation. Upstream keeps graph/solution data in two
+// memory arenas and neighbor links in intrusive lists; here owned `Vec`s
+// hold the same data and `void *custom_data` becomes generic parameters.
+// The search itself follows upstream exactly, including duplicate heap
+// entries for improved nodes, the `max_steps` skip, and
+// `steps = g_steps[dst] + 1` on success (0 when source == destination).
 
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fileops_types.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fileops_types.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fileops_types.hh";
 pub const ORIGINAL_LINES: u32 = 46;
 pub const STATUS: &str = "written";
 
-//! Directory-listing entry types (`direntry`, `dirlink`) and the
-//! fixed column widths used when formatting them. The C `struct stat`
-//! member becomes [`std::fs::Metadata`] (plus the raw mode bits).
+// Directory-listing entry types (`direntry`, `dirlink`) and the
+// fixed column widths used when formatting them. The C `struct stat`
+// member becomes [`std::fs::Metadata`] (plus the raw mode bits).
 
 use std::path::PathBuf;
 

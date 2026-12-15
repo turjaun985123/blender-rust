@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_filter.hh` (upstream commit
-//! 7d892b4e): the `blender::math::FilterKernel` enum and
-//! `filter_kernel_value` declaration.
-//!
-//! Upstream the header only declares the function (definition in
-//! `intern/math_filter.cc`); the body below follows that definition,
-//! including its fixed `1.6` kernel scale, so this unit is usable
-//! standalone. All kernels are even functions of `x`; `x` is documented
-//! upstream as ranging from -1 to 1, and values outside a kernel's
-//! support return `0.0` (the Gaussian tails off instead).
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_filter.hh` (upstream commit
+// 7d892b4e): the `blender::math::FilterKernel` enum and
+// `filter_kernel_value` declaration.
+//
+// Upstream the header only declares the function (definition in
+// `intern/math_filter.cc`); the body below follows that definition,
+// including its fixed `1.6` kernel scale, so this unit is usable
+// standalone. All kernels are even functions of `x`; `x` is documented
+// upstream as ranging from -1 to 1, and values outside a kernel's
+// support return `0.0` (the Gaussian tails off instead).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_filter.hh";

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_filereader.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_filereader.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_filereader.hh";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written";
 
-//! `FileReader`: a vtable of read/seek/close function pointers plus
-//! the current offset. In Rust that is a trait object; `seek` may be
-//! absent (gzip/zstd streaming readers), mirroring the null pointer.
+// `FileReader`: a vtable of read/seek/close function pointers plus
+// the current offset. In Rust that is a trait object; `seek` may be
+// absent (gzip/zstd streaming readers), mirroring the null pointer.
 
 use std::io::{self, Read, Seek, SeekFrom};
 

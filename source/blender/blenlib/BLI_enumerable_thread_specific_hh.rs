@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_enumerable_thread_specific.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_enumerable_thread_specific.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_enumerable_thread_specific.hh";
@@ -9,13 +9,13 @@ pub const ORIGINAL_LINES: u32 = 112;
 pub const STATUS: &str = "written-partial";
 
 
-//! Per-thread values enumerable from any thread (wrapper over TBB's
-//! `enumerable_thread_specific`, with a mutex+map fallback upstream).
-//! Rust version: values are boxed once per thread id and never move;
-//! iteration snapshots references under the lock.
-//!
-//! Omissions: `local()` returns a guard rather than `&mut T` (the value is
-//! behind a lock); no TBB fast path.
+// Per-thread values enumerable from any thread (wrapper over TBB's
+// `enumerable_thread_specific`, with a mutex+map fallback upstream).
+// Rust version: values are boxed once per thread id and never move;
+// iteration snapshots references under the lock.
+//
+// Omissions: `local()` returns a guard rather than `&mut T` (the value is
+// behind a lock); no TBB fast path.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_set_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! All 54 compiled gtest cases ported with the same inputs/assertions
-//! (`Benchmark` is `#if 0` upstream). Minimal local subject (marked):
-//! `Set` over `HashSet` with upstream add/lookup/remove semantics;
-//! custom hash/equality and intrusive-slot variants are modelled with
-//! wrapper key types; C++ exceptions become panics checked with
-//! `catch_unwind`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_set_test.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// All 54 compiled gtest cases ported with the same inputs/assertions
+// (`Benchmark` is `#if 0` upstream). Minimal local subject (marked):
+// `Set` over `HashSet` with upstream add/lookup/remove semantics;
+// custom hash/equality and intrusive-slot variants are modelled with
+// wrapper key types; C++ exceptions become panics checked with
+// `catch_unwind`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_set_test.cc";

@@ -1,5 +1,5 @@
-//! 2D convex hull + best-fit AABB angle (upstream `BLI_convexhull_2d.hh`;
-//! semantics from `intern/convexhull_2d.cc`).
+// 2D convex hull + best-fit AABB angle (upstream `BLI_convexhull_2d.hh`;
+// semantics from `intern/convexhull_2d.cc`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_convexhull_2d.hh";
 pub const ORIGINAL_LINES: u32 = 48;
 pub const STATUS: &str = "written";

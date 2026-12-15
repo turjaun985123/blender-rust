@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/ordered_edge.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! The translation unit contains only the stream-output operator for
-//! `OrderedEdge` (declared in `BLI_ordered_edge.hh`): it prints
-//! `OrderedEdge(v_low, v_high)`. The type is reproduced minimally here
-//! (order-normalised vertex pair) so the `Display` impl stands alone.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/ordered_edge.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// The translation unit contains only the stream-output operator for
+// `OrderedEdge` (declared in `BLI_ordered_edge.hh`): it prints
+// `OrderedEdge(v_low, v_high)`. The type is reproduced minimally here
+// (order-normalised vertex pair) so the `Display` impl stands alone.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/ordered_edge.cc";

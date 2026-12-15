@@ -1,23 +1,23 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/scanfill.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Scan-fill: triangulate a set of 3D polygon loops (possibly several
-//! disjoint polygons, possibly with holes) given as vertices and edges
-//! (`BLI_scanfill_begin`/`_vert_add`/`_edge_add`/`_calc`/`_end`).
-//! Vertices are projected to 2D along the dominant axis of the average
-//! normal (or a caller-supplied projection normal in
-//! `BLI_scanfill_calc_ex`), loops are recovered from the edge graph,
-//! holes are bridged into their containing polygon, and each resulting
-//! simple polygon is ear-clipped into `ScanFillFace` triangles.
-//!
-//! Omissions (hence `written-partial`): upstream's incremental scanline
-//! machinery (`scanfill`, `splitlist`, `addedgetoscanlist`,
-//! `testvertexnearedge`, `boundinsideEV`, `mergepolysSimp`, poly_nr
-//! bookkeeping and its handling of self-intersecting / non-manifold edge
-//! soup) is replaced by explicit loop extraction + bridging + ear
-//! clipping. Well-formed loops (the documented input) triangulate the
-//! same; degenerate edge soup may differ. Arena variants collapse into
-//! the plain context (ownership is by `Vec`).
+// Rust port of upstream Blender file `source/blender/blenlib/intern/scanfill.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Scan-fill: triangulate a set of 3D polygon loops (possibly several
+// disjoint polygons, possibly with holes) given as vertices and edges
+// (`BLI_scanfill_begin`/`_vert_add`/`_edge_add`/`_calc`/`_end`).
+// Vertices are projected to 2D along the dominant axis of the average
+// normal (or a caller-supplied projection normal in
+// `BLI_scanfill_calc_ex`), loops are recovered from the edge graph,
+// holes are bridged into their containing polygon, and each resulting
+// simple polygon is ear-clipped into `ScanFillFace` triangles.
+//
+// Omissions (hence `written-partial`): upstream's incremental scanline
+// machinery (`scanfill`, `splitlist`, `addedgetoscanlist`,
+// `testvertexnearedge`, `boundinsideEV`, `mergepolysSimp`, poly_nr
+// bookkeeping and its handling of self-intersecting / non-manifold edge
+// soup) is replaced by explicit loop extraction + bridging + ear
+// clipping. Well-formed loops (the documented input) triangulate the
+// same; degenerate edge soup may differ. Arena variants collapse into
+// the plain context (ownership is by `Vec`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/scanfill.cc";

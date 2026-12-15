@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_vector_set.hh`
-//! (upstream commit 7d892b4e): `blender::VectorSet<Key, ...>`, an ordered set whose
-//! keys live in one contiguous array (insertion order until a removal swaps the last
-//! key into the gap) with an open-addressing slot table of indices beside it.
-//! Core operations are O(1) amortized expected; max load factor 1/2, as upstream.
-//!
-//! Omitted (hence `written-partial`): the `ProbingStrategy`, `Slot` and `Allocator`
-//! template parameters and the inline key buffer (linear probing and a plain `Vec`
-//! are used instead, so `is_inline` is nominal), and `print_stats` returns a string
-//! instead of printing `HashTableStats`. Hash/equality customization is available
-//! through the `S: BuildHasher` parameter and the borrowed `*_as` lookups.
+// Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_vector_set.hh`
+// (upstream commit 7d892b4e): `blender::VectorSet<Key, ...>`, an ordered set whose
+// keys live in one contiguous array (insertion order until a removal swaps the last
+// key into the gap) with an open-addressing slot table of indices beside it.
+// Core operations are O(1) amortized expected; max load factor 1/2, as upstream.
+//
+// Omitted (hence `written-partial`): the `ProbingStrategy`, `Slot` and `Allocator`
+// template parameters and the inline key buffer (linear probing and a plain `Vec`
+// are used instead, so `is_inline` is nominal), and `print_stats` returns a string
+// instead of printing `HashTableStats`. Hash/equality customization is available
+// through the `S: BuildHasher` parameter and the borrowed `*_as` lookups.
 
 use std::borrow::Borrow;
 use std::collections::hash_map::RandomState;

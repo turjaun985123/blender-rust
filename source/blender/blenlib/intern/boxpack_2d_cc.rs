@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/boxpack_2d.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! 2D rectangle packing. Fixed-area packing is a faithful port. The
-//! unbounded packer keeps upstream's contract and scoring (largest first,
-//! minimise max(x+w, y+h) with a small bias, epsilon intersection test)
-//! but searches candidate corners of placed boxes instead of maintaining
-//! the free-quadrant vertex graph, so exact placements may differ.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/boxpack_2d.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// 2D rectangle packing. Fixed-area packing is a faithful port. The
+// unbounded packer keeps upstream's contract and scoring (largest first,
+// minimise max(x+w, y+h) with a small bias, epsilon intersection test)
+// but searches candidate corners of placed boxes instead of maintaining
+// the free-quadrant vertex graph, so exact placements may differ.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/boxpack_2d.cc";
 pub const ORIGINAL_LINES: u32 = 748;

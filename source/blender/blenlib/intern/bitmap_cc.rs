@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/bitmap.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/bitmap.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/bitmap.cc";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 29;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Variable-size bit-mask bulk operations (32-bit blocks).
+// Variable-size bit-mask bulk operations (32-bit blocks).
 pub type BliBitmap = u32;
 pub const BITMAP_POWER: u32 = 5;
 pub const BITMAP_MASK: usize = 31;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_vector_array.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_generic_vector_array.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_generic_vector_array.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 149;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Fixed number of dynamically growing vectors of a runtime-known type
-//! (`GVectorArray`), packed into one bump allocator instead of many
-//! separate allocations. Reallocated vector memory is not reused.
+// Fixed number of dynamically growing vectors of a runtime-known type
+// (`GVectorArray`), packed into one bump allocator instead of many
+// separate allocations. Reallocated vector memory is not reused.
 
 /// Runtime type descriptor: the Rust stand-in for `CPPType`, defined locally
 /// so this file is self-contained. Function pointers operate on raw storage;

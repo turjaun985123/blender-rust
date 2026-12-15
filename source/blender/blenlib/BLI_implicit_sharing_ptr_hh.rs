@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_implicit_sharing_ptr.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Smart pointer managing implicit sharing (embedded refcount upstream).
-//! Omissions: backed by Arc/Weak instead of an intrusive count, so weak
-//! pointers can be upgraded (upstream forbids it) and `release`/`get`
-//! expose Arc identity rather than a raw data pointer.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_implicit_sharing_ptr.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Smart pointer managing implicit sharing (embedded refcount upstream).
+// Omissions: backed by Arc/Weak instead of an intrusive count, so weak
+// pointers can be upgraded (upstream forbids it) and `release`/`get`
+// expose Arc identity rather than a raw data pointer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_implicit_sharing_ptr.hh";
 pub const ORIGINAL_LINES: u32 = 262;

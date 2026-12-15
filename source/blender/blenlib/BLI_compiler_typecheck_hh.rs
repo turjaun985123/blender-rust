@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_typecheck.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_typecheck.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_compiler_typecheck.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 682;
 pub const STATUS: &str = "written";
 
 
-//! Compile-time type checks. Upstream needs hundreds of lines of
-//! preprocessor overloads; Rust's type system does the work, so each
-//! check is a typed binding that fails to compile on mismatch and is
-//! a no-op at run time.
+// Compile-time type checks. Upstream needs hundreds of lines of
+// preprocessor overloads; Rust's type system does the work, so each
+// check is a typed binding that fails to compile on mismatch and is
+// a no-op at run time.
 
 use std::any::TypeId;
 

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_mm3.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_mm3.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_mm3.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 17;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! MurmurHash3 x86 32-bit (upstream declares; published algorithm).
+// MurmurHash3 x86 32-bit (upstream declares; published algorithm).
 
 pub fn bli_hash_mm3(data: &[u8], seed: u32) -> u32 {
     const C1: u32 = 0xcc9e_2d51;

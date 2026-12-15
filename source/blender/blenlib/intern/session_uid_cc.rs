@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/session_uid.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Session-unique UID generator: a process-global atomic counter starting
-//! at the "none" value (0), handing out pre-incremented values and
-//! skipping 0 again after wraparound overflow.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/session_uid.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Session-unique UID generator: a process-global atomic counter starting
+// at the "none" value (0), handing out pre-incremented values and
+// skipping 0 again after wraparound overflow.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/session_uid.cc";

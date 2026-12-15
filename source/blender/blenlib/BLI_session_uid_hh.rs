@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_session_uid.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Session UIDs: unique only within the current Blender session (not true
-//! UUIDs; upstream points at `BLI_uuid.hh` for those). This header declares
-//! the generator and pulls in the `SessionUID` type; both are provided
-//! here, with the generator implemented as in `intern/session_uid.cc`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_session_uid.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Session UIDs: unique only within the current Blender session (not true
+// UUIDs; upstream points at `BLI_uuid.hh` for those). This header declares
+// the generator and pulls in the `SessionUID` type; both are provided
+// here, with the generator implemented as in `intern/session_uid.cc`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_session_uid.hh";

@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenlib/intern/generic_virtual_array.cc`
-//! (commit 7d892b4e). Implementation side of `GVArray`: the `GVArrayImpl`
-//! virtual interface with default `get`/`materialize` behaviour, span and
-//! single-value impls, sliced impl, and `GVArraySpan`/`GMutableVArraySpan`
-//! materialisation. Elements are byte chunks with a runtime `TypeInfo`
-//! (see the header port for the `CPPType` stand-in rationale).
-//! Omitted: small-trivial single-value inline storage optimisation
-//! (`GVArrayImpl_For_SmallTrivialSingleValue`), `GArray` ownership impl
-//! (`GVArrayImpl_For_GArray`, folded into span impl), uninitialised-dst
-//! materialise variants (dst is always initialised in safe Rust).
+// Rust port of `source/blender/blenlib/intern/generic_virtual_array.cc`
+// (commit 7d892b4e). Implementation side of `GVArray`: the `GVArrayImpl`
+// virtual interface with default `get`/`materialize` behaviour, span and
+// single-value impls, sliced impl, and `GVArraySpan`/`GMutableVArraySpan`
+// materialisation. Elements are byte chunks with a runtime `TypeInfo`
+// (see the header port for the `CPPType` stand-in rationale).
+// Omitted: small-trivial single-value inline storage optimisation
+// (`GVArrayImpl_For_SmallTrivialSingleValue`), `GArray` ownership impl
+// (`GVArrayImpl_For_GArray`, folded into span impl), uninitialised-dst
+// materialise variants (dst is always initialised in safe Rust).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/generic_virtual_array.cc";

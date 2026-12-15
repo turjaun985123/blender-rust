@@ -1,4 +1,4 @@
-//! RNG implementation + Halton/Hammersley (upstream `intern/rand.cc`).
+// RNG implementation + Halton/Hammersley (upstream `intern/rand.cc`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/rand.cc";
 pub const ORIGINAL_LINES: u32 = 408;
 pub const STATUS: &str = "written-partial: seed_random hash-table byte approximated; threaded array Vec-backed";

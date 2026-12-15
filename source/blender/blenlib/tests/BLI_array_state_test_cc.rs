@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_array_state_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (ArrayState with sharing identity)
-//! below the header consts. Implicit-sharing info pointers are represented
-//! by small integer identities; the backing allocations stay alive in tests.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_array_state_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (ArrayState with sharing identity)
+// below the header consts. Implicit-sharing info pointers are represented
+// by small integer identities; the backing allocations stay alive in tests.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_array_state_test.cc";

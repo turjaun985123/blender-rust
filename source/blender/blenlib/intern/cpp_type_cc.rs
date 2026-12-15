@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/cpp_type.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/cpp_type.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/cpp_type.cc";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 34;
 pub const STATUS: &str = "written";
 
 
-//! `CPPType::to_string` / `print_or_default`, as free functions over a
-//! print callback (self-contained; see the `BLI_cpp_type` port).
+// `CPPType::to_string` / `print_or_default`, as free functions over a
+// print callback (self-contained; see the `BLI_cpp_type` port).
 
 /// Print `value` to a fresh string.
 ///

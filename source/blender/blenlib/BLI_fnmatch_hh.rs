@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fnmatch.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fnmatch.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fnmatch.hh";
 pub const ORIGINAL_LINES: u32 = 47;
 pub const STATUS: &str = "written";
 
-//! `fnmatch` flags. On POSIX upstream just includes `<fnmatch.h>`;
-//! on Windows it declares the glibc-compatible constants below and
-//! the implementation in `intern/fnmatch.cc` (ported there, where
-//! the matcher itself lives).
+// `fnmatch` flags. On POSIX upstream just includes `<fnmatch.h>`;
+// on Windows it declares the glibc-compatible constants below and
+// the implementation in `intern/fnmatch.cc` (ported there, where
+// the matcher itself lives).
 
 /// No wildcard can ever match `/`.
 pub const FNM_PATHNAME: i32 = 1 << 0;

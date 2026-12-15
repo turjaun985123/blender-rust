@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_binary_search.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_binary_search.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_binary_search.hh";
@@ -8,7 +8,7 @@ pub const ORIGINAL_LINES: u32 = 56;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Binary search by monotone predicate over a slice.
+// Binary search by monotone predicate over a slice.
 
 /// Index of the first element where `predicate` is true; the predicate
 /// must stay true for all following elements. Returns the length when

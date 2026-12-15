@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_boxpack_2d.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_boxpack_2d.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_boxpack_2d.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 74;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! 2D box packing: unbounded packing toward the lower-left origin, and
-//! packing into a fixed area (used for image tiles in GPU textures).
-//!
-//! Omissions: exact placement differs from upstream (skyline bottom-left
-//! here vs. upstream's vertex-based algorithm; guillotine free-rect
-//! splitting for the fixed-area variant vs. its rectpack2D-derived one),
-//! and `BoxPack::v` vertex pointers are not modeled.
+// 2D box packing: unbounded packing toward the lower-left origin, and
+// packing into a fixed area (used for image tiles in GPU textures).
+//
+// Omissions: exact placement differs from upstream (skyline bottom-left
+// here vs. upstream's vertex-based algorithm; guillotine free-rect
+// splitting for the fixed-area variant vs. its rectpack2D-derived one),
+// and `BoxPack::v` vertex pointers are not modeled.
 
 /// A box to pack (`BoxPack`); `x`/`y` are outputs, `w`/`h` inputs,
 /// `index` lets callers map back after sorting.

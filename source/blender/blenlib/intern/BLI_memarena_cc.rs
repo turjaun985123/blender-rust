@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_memarena.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_memarena.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_memarena.cc";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 251;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Memory arena (`BLI_memarena_*`): many small allocations freed all at
-//! once. Individual allocations are never freed during the arena's life.
+// Memory arena (`BLI_memarena_*`): many small allocations freed all at
+// once. Individual allocations are never freed during the arena's life.
 
 pub struct MemArena {
     bufs: Vec<Vec<u8>>,

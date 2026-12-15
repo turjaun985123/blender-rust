@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_dot_export_attribute_enums.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_dot_export_attribute_enums.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_dot_export_attribute_enums.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 112;
 pub const STATUS: &str = "written";
 
 
-//! Graphviz dot-export attribute enums and their string forms.
+// Graphviz dot-export attribute enums and their string forms.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum AttrRankdir { LeftToRight, TopToBottom }

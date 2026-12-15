@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/performance/BLI_map_performance_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Benchmark-style tests: every gtest case is a `#[test]` marked
-//! `#[ignore = "benchmark"]` with `Instant` timing loops (SCOPED_TIMER
-//! equivalent), so they are not run by a normal test pass.
-//! Omissions/substitutions (marked): the `words10k` corpus from
-//! BLI_resource_strings.h is not embedded; a deterministic synthetic
-//! corpus with the same word/sentence structure is generated instead.
-//! GHash/Map subjects are minimal local `HashMap`s with local hashers
-//! (default / murmur-style finalizer / identity no-hash); bucket-quality
-//! statistics printing is reduced to entry count. The upstream RNG is
-//! replaced by a full-period LCG (assertions only check that inserted
-//! keys look up to themselves; distinctness is preserved).
-//! `USE_BIG_TESTS` cases are ported and likewise ignored.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/performance/BLI_map_performance_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Benchmark-style tests: every gtest case is a `#[test]` marked
+// `#[ignore = "benchmark"]` with `Instant` timing loops (SCOPED_TIMER
+// equivalent), so they are not run by a normal test pass.
+// Omissions/substitutions (marked): the `words10k` corpus from
+// BLI_resource_strings.h is not embedded; a deterministic synthetic
+// corpus with the same word/sentence structure is generated instead.
+// GHash/Map subjects are minimal local `HashMap`s with local hashers
+// (default / murmur-style finalizer / identity no-hash); bucket-quality
+// statistics printing is reduced to entry count. The upstream RNG is
+// replaced by a full-period LCG (assertions only check that inserted
+// keys look up to themselves; distinctness is preserved).
+// `USE_BIG_TESTS` cases are ported and likewise ignored.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/performance/BLI_map_performance_test.cc";

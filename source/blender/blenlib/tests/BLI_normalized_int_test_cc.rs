@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_normalized_int_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (normalized-int vector types, with
-//! upstream per-component maxima and truncating conversion) below the
-//! header consts.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_normalized_int_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (normalized-int vector types, with
+// upstream per-component maxima and truncating conversion) below the
+// header consts.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_normalized_int_test.cc";

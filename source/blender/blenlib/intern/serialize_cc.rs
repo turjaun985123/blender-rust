@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/serialize.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Value <-> JSON conversion (upstream via nlohmann::ordered_json; here a
-//! self-contained writer/parser preserving key order, empty array/object
-//! distinction, and int-vs-double typing), Array/Dictionary append+lookup,
-//! JsonFormatter, and JSON file read/write.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/serialize.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Value <-> JSON conversion (upstream via nlohmann::ordered_json; here a
+// self-contained writer/parser preserving key order, empty array/object
+// distinction, and int-vs-double typing), Array/Dictionary append+lookup,
+// JsonFormatter, and JSON file read/write.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/serialize.cc";
 pub const ORIGINAL_LINES: u32 = 408;

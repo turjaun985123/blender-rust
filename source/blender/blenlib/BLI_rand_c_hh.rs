@@ -1,4 +1,4 @@
-//! C-style RNG API (upstream `BLI_rand_c.hh`; semantics from intern/rand.cc).
+// C-style RNG API (upstream `BLI_rand_c.hh`; semantics from intern/rand.cc).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_rand_c.hh";
 pub const ORIGINAL_LINES: u32 = 101;
 pub const STATUS: &str = "written-partial: seed_random hash-table byte approximated; threaded array Vec-backed";

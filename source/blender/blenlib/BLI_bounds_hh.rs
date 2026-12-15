@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bounds.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Axis-aligned bounds over scalars and fixed-size vectors. Omissions:
-//! parallel reduction, IndexMask/VArray overloads (slice/iterator forms
-//! provided), profiling scopes. Note upstream `is_empty` uses <=, so a
-//! zero-size bound counts as empty and `intersect` rejects touching boxes.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bounds.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Axis-aligned bounds over scalars and fixed-size vectors. Omissions:
+// parallel reduction, IndexMask/VArray overloads (slice/iterator forms
+// provided), profiling scopes. Note upstream `is_empty` uses <=, so a
+// zero-size bound counts as empty and `intersect` rejects touching boxes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bounds.hh";
 pub const ORIGINAL_LINES: u32 = 616;

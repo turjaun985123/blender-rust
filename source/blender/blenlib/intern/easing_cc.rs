@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/easing.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Robert Penner's easing equations: (time, begin, change, duration).
+// Rust port of upstream Blender file `source/blender/blenlib/intern/easing.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Robert Penner's easing equations: (time, begin, change, duration).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/easing.cc";
 pub const ORIGINAL_LINES: u32 = 365;

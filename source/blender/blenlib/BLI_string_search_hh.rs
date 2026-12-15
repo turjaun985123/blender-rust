@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_search.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_string_search.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_search.hh";
 pub const ORIGINAL_LINES: u32 = 144;
 pub const STATUS: &str = "written";
 
-//! Fuzzy string search declarations (`blender::string_search`):
-//! `SearchItem`, `RecentCache`, `MainWordsHeuristic`, `StringSearch`
-//! and the free helpers. Scoring implementation lives in
-//! `intern/string_search.cc`; this header port provides the types
-//! plus a working add/query built on the same word extraction and
-//! prefix/initials/fuzzy scoring shape.
+// Fuzzy string search declarations (`blender::string_search`):
+// `SearchItem`, `RecentCache`, `MainWordsHeuristic`, `StringSearch`
+// and the free helpers. Scoring implementation lives in
+// `intern/string_search.cc`; this header port provides the types
+// plus a working add/query built on the same word extraction and
+// prefix/initials/fuzzy scoring shape.
 
 use std::collections::HashMap;
 

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_heap_simple.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_heap_simple.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_heap_simple.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 46;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Simple min-heap: insert and pop-from-top only.
+// Simple min-heap: insert and pop-from-top only.
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 

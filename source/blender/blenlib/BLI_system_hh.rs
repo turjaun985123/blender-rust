@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_system.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_system.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_system.hh";
@@ -9,11 +9,11 @@ pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial";
 
 
-//! System queries declarations (implementation in `intern/system.cc`,
-//! Windows crash handling in `intern/system_win32.cc`).
-//!
-//! Omissions: `BLI_SYSTEM_PID_H` include-macro has no Rust equivalent;
-//! Windows-only exception dialog/message are declared in the win32 port.
+// System queries declarations (implementation in `intern/system.cc`,
+// Windows crash handling in `intern/system_win32.cc`).
+//
+// Omissions: `BLI_SYSTEM_PID_H` include-macro has no Rust equivalent;
+// Windows-only exception dialog/message are declared in the win32 port.
 
 use std::io::Write;
 

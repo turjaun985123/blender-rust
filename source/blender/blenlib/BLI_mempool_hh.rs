@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_mempool.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_mempool.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_mempool.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 125;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Fixed-size element pool (`BLI_mempool_*`): chunks of elements with an
-//! intrusive free list. Freeing does not protect against double frees.
-//! The implementation (in `BLI_mempool.cc` upstream) is included here so
-//! the header port is usable on its own.
+// Fixed-size element pool (`BLI_mempool_*`): chunks of elements with an
+// intrusive free list. Freeing does not protect against double frees.
+// The implementation (in `BLI_mempool.cc` upstream) is included here so
+// the header port is usable on its own.
 
 use std::collections::HashSet;
 

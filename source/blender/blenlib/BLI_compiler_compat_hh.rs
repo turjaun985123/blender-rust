@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_compat.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_compat.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_compiler_compat.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 70;
 pub const STATUS: &str = "written-partial";
 
 
-//! Cross-platform compiler compatibility shims. In Rust these collapse
-//! to native attributes; macros keep the upstream names usable.
-//! Omissions: `alloca` (no stable Rust equivalent; use a `Vec` or a
-//! fixed array) and `typeof` (type inference / generics instead).
+// Cross-platform compiler compatibility shims. In Rust these collapse
+// to native attributes; macros keep the upstream names usable.
+// Omissions: `alloca` (no stable Rust equivalent; use a `Vec` or a
+// fixed array) and `typeof` (type inference / generics instead).
 
 /// Identity helper behind upstream `typeof` (strips references there;
 /// here it simply pins the inferred type).

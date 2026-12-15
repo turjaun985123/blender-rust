@@ -1,4 +1,4 @@
-//! Hash/Perlin/Voronoi/Gabor noise (upstream `BLI_noise.hh`).
+// Hash/Perlin/Voronoi/Gabor noise (upstream `BLI_noise.hh`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_noise.hh";
 pub const ORIGINAL_LINES: u32 = 252;
 pub const STATUS: &str = "written-partial: 1D/2D/3D voronoi+gabor, fbm; 4D voronoi, fractal-voronoi and distorted variants omitted; hash differs from upstream tables";

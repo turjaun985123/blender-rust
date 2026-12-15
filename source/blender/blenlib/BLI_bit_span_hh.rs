@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/blenlib/BLI_bit_span.hh` (commit 7d892b4e).
-//! `blender::bits::BitSpan`/`MutableBitSpan` and bounded variants: views over
-//! packed bits (`BitInt` = `u64` here). A span is a word slice plus a bit
-//! range; bounded spans additionally guarantee the range fits the words so
-//! whole-word operations are safe. `set_all`/`reset_all`/`copy_from` mirror
-//! `intern/bit_span.cc` semantics including masking partial edge words.
+// Rust port of `source/blender/blenlib/BLI_bit_span.hh` (commit 7d892b4e).
+// `blender::bits::BitSpan`/`MutableBitSpan` and bounded variants: views over
+// packed bits (`BitInt` = `u64` here). A span is a word slice plus a bit
+// range; bounded spans additionally guarantee the range fits the words so
+// whole-word operations are safe. `set_all`/`reset_all`/`copy_from` mirror
+// `intern/bit_span.cc` semantics including masking partial edge words.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bit_span.hh";

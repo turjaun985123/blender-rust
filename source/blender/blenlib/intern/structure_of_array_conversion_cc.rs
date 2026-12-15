@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/structure_of_array_conversion.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/structure_of_array_conversion.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/structure_of_array_conversion.cc";
@@ -9,13 +9,13 @@ pub const ORIGINAL_LINES: u32 = 612;
 pub const STATUS: &str = "written-partial";
 
 
-//! AoS <-> SoA conversion for 3x4-byte and 4x4-byte elements. Upstream
-//! hand-writes SSE/AVX2 inline assembly (8/16-element blocks, runtime
-//! AVX2 dispatch) with a scalar tail; semantics are a plain transpose.
-//! This port does the transpose in unrolled blocks and lets the compiler
-//! vectorize.
-//!
-//! Omissions: no inline asm / explicit SIMD dispatch (performance only).
+// AoS <-> SoA conversion for 3x4-byte and 4x4-byte elements. Upstream
+// hand-writes SSE/AVX2 inline assembly (8/16-element blocks, runtime
+// AVX2 dispatch) with a scalar tail; semantics are a plain transpose.
+// This port does the transpose in unrolled blocks and lets the compiler
+// vectorize.
+//
+// Omissions: no inline asm / explicit SIMD dispatch (performance only).
 
 pub fn aos_to_soa_3x4byte(src: &[[u32; 3]], a: &mut [u32], b: &mut [u32], c: &mut [u32]) {
     assert!(a.len() >= src.len() && b.len() >= src.len() && c.len() >= src.len());

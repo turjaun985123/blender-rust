@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utf8_symbols.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utf8_symbols.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_utf8_symbols.hh";
 pub const ORIGINAL_LINES: u32 = 87;
 pub const STATUS: &str = "written";
 
-//! Named UTF-8 symbol strings used across the UI (degree sign,
-//! arrows, key glyphs, ...). Values are the exact upstream bytes.
+// Named UTF-8 symbol strings used across the UI (degree sign,
+// arrows, key glyphs, ...). Values are the exact upstream bytes.
 
 /// `BLI_STR_UTF8_DEGREE_SIGN`: U+00B0.
 pub const BLI_STR_UTF8_DEGREE_SIGN: &str = "°";

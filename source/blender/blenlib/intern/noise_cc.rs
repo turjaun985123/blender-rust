@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/noise.cc`
-//! (commit 7d892b4e). Write-only conversion: tests written, not run.
-//!
-//! Hash, Perlin (1D-4D, fBM and the multifractal family, distorted and
-//! colour variants), Voronoi (F1/F2/smooth-F1/distance-to-edge/n-sphere,
-//! fractal) and Gabor (2D/3D) noise, following `BLI_noise.hh`.
-//! Coordinates are `f32`, `[f32; 2]`, `[f32; 3]`, `[f32; 4]`
-//! (upstream `float`/`float2`/`float3`/`float4`); dimension-generic
-//! upstream templates become the [`NoiseCoord`] trait.
-//!
-//! Omissions (hence `written-partial`): the SoA `multi_eval` chunk
-//! evaluators (`perlin_*_multi`, `*_chunk`) that exist only to let
-//! C++ auto-vectorize; the `*_varray_*` entry points are provided as
-//! slice evaluators with identical per-element semantics (including
-//! detail/roughness clamping), just without SIMD chunking.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/noise.cc`
+// (commit 7d892b4e). Write-only conversion: tests written, not run.
+//
+// Hash, Perlin (1D-4D, fBM and the multifractal family, distorted and
+// colour variants), Voronoi (F1/F2/smooth-F1/distance-to-edge/n-sphere,
+// fractal) and Gabor (2D/3D) noise, following `BLI_noise.hh`.
+// Coordinates are `f32`, `[f32; 2]`, `[f32; 3]`, `[f32; 4]`
+// (upstream `float`/`float2`/`float3`/`float4`); dimension-generic
+// upstream templates become the [`NoiseCoord`] trait.
+//
+// Omissions (hence `written-partial`): the SoA `multi_eval` chunk
+// evaluators (`perlin_*_multi`, `*_chunk`) that exist only to let
+// C++ auto-vectorize; the `*_varray_*` entry points are provided as
+// slice evaluators with identical per-element semantics (including
+// detail/roughness clamping), just without SIMD chunking.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/noise.cc";

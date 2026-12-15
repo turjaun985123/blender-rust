@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_color.cc` (commit 7d892b4e).
-//! Matrices, where present, are column-major (`m[col][row]`) as upstream.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_color.cc` (commit 7d892b4e).
+// Matrices, where present, are column-major (`m[col][row]`) as upstream.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_color.cc";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";

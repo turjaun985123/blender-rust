@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_multi_eval.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Element-wise evaluation over parallel arrays, with parameters described
-//! by a compact string ("i" input, "o" output, "m" mutable, "#" SoA).
-//! Omissions: structure-of-arrays splitting, flatten/unroll compiler
-//! attributes (recorded but only unroll is honoured, as chunking), and the
-//! variadic template machinery (fixed-arity helpers instead).
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_multi_eval.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Element-wise evaluation over parallel arrays, with parameters described
+// by a compact string ("i" input, "o" output, "m" mutable, "#" SoA).
+// Omissions: structure-of-arrays splitting, flatten/unroll compiler
+// attributes (recorded but only unroll is honoured, as chunking), and the
+// variadic template machinery (fixed-arity helpers instead).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_multi_eval.hh";
 pub const ORIGINAL_LINES: u32 = 370;

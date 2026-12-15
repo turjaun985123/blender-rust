@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_cpp_type_make.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_cpp_type_make.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_cpp_type_make.hh";
@@ -9,15 +9,15 @@ pub const ORIGINAL_LINES: u32 = 514;
 pub const STATUS: &str = "written-partial";
 
 
-//! Building a run-time type descriptor for a concrete type: the
-//! per-operation callbacks (`cpp_type_util::*_cb` upstream) plus
-//! `make_cpp_type`, which fills size/alignment/capability fields and
-//! installs callbacks according to the requested flags.
-//! Deviations: Rust has no copy/move distinction for `Clone` types, so
-//! copy and move callbacks both clone (move then drops the source for
-//! relocate); triviality is approximated by `needs_drop`. The
-//! descriptor type is defined here so the file is self-contained; it
-//! mirrors the `BLI_cpp_type` port's fields for later unification.
+// Building a run-time type descriptor for a concrete type: the
+// per-operation callbacks (`cpp_type_util::*_cb` upstream) plus
+// `make_cpp_type`, which fills size/alignment/capability fields and
+// installs callbacks according to the requested flags.
+// Deviations: Rust has no copy/move distinction for `Clone` types, so
+// copy and move callbacks both clone (move then drops the source for
+// relocate); triviality is approximated by `needs_drop`. The
+// descriptor type is defined here so the file is self-contained; it
+// mirrors the `BLI_cpp_type` port's fields for later unification.
 
 use std::any::TypeId;
 use std::fmt::Debug;

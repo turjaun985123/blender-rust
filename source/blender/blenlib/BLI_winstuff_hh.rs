@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_winstuff.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_winstuff.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_winstuff.hh";
@@ -9,12 +9,12 @@ pub const ORIGINAL_LINES: u32 = 158;
 pub const STATUS: &str = "written-partial";
 
 
-//! Windows compatibility declarations. Types/constants are portable;
-//! the functions are declared with Rust signatures and implemented in
-//! the `intern/winstuff` port (real Win32 calls under
-//! `cfg(target_os = "windows")`, honest `false` elsewhere).
-//! Omissions: `opendir`/`readdir`/`closedir`/`dirname` C shim (use
-//! `std::fs::read_dir` / `Path::parent`); the `dirent` layout is kept.
+// Windows compatibility declarations. Types/constants are portable;
+// the functions are declared with Rust signatures and implemented in
+// the `intern/winstuff` port (real Win32 calls under
+// `cfg(target_os = "windows")`, honest `false` elsewhere).
+// Omissions: `opendir`/`readdir`/`closedir`/`dirname` C shim (use
+// `std::fs::read_dir` / `Path::parent`); the `dirent` layout is kept.
 
 pub const R_OK: i32 = 4;
 pub const W_OK: i32 = 2;

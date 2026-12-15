@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_quadric.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Quadric error metric: symmetric 4x4 form stored as its 10 unique
-//! coefficients, in double precision. The declared operations are
-//! implemented here (upstream defines them in `intern/quadric.cc`).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_quadric.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Quadric error metric: symmetric 4x4 form stored as its 10 unique
+// coefficients, in double precision. The declared operations are
+// implemented here (upstream defines them in `intern/quadric.cc`).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_quadric.hh";

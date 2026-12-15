@@ -1,4 +1,4 @@
-//! Legacy C noise API (upstream `BLI_noise_c.hh`; bases via Perlin/value/cell).
+// Legacy C noise API (upstream `BLI_noise_c.hh`; bases via Perlin/value/cell).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_noise_c.hh";
 pub const ORIGINAL_LINES: u32 = 138;
 pub const STATUS: &str = "written-partial: noise bases approximated (no upstream hash table/permutation); Musgrave family formulas covered";

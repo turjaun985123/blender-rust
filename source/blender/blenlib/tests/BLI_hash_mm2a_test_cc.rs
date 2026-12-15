@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_hash_mm2a_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (MurmurHash2A, ported from
-//! `intern/hash_mm2a.cc`, little-endian word loads as upstream on LE) below
-//! the header consts. Reference results are from the reference implementation
-//! (C++ code, CMurmurHash2A variant), as noted upstream.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_hash_mm2a_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (MurmurHash2A, ported from
+// `intern/hash_mm2a.cc`, little-endian word loads as upstream on LE) below
+// the header consts. Reference results are from the reference implementation
+// (C++ code, CMurmurHash2A variant), as noted upstream.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_hash_mm2a_test.cc";

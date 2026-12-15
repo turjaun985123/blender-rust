@@ -1,11 +1,11 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_virtual_array_test.cc`.
-//! Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
-//! gtest cases ported to Rust #[test] with same inputs/assertions.
-//! Subject is a self-contained minimal local implementation (marked
-//! `local subject`) where the real subject is not yet wired across files.
-//! Note: pointer-identity assertions in MutableArray/SpanRangeSpans are
-//! expressed via backing-storage identity where the local subject allows;
-//! MutableArray span identity is value-checked (see test).
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_virtual_array_test.cc`.
+// Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
+// gtest cases ported to Rust #[test] with same inputs/assertions.
+// Subject is a self-contained minimal local implementation (marked
+// `local subject`) where the real subject is not yet wired across files.
+// Note: pointer-identity assertions in MutableArray/SpanRangeSpans are
+// expressed via backing-storage identity where the local subject allows;
+// MutableArray span identity is value-checked (see test).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_virtual_array_test.cc";
 pub const ORIGINAL_LINES: u32 = 372;
 pub const STATUS: &str = "written";

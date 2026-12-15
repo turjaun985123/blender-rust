@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/timeit.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/timeit.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/timeit.cc";
@@ -8,7 +8,7 @@ pub const ORIGINAL_LINES: u32 = 123;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Duration formatting and scoped-timer reporting.
+// Duration formatting and scoped-timer reporting.
 
 use std::time::{Duration, Instant};
 

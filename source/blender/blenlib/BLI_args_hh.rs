@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_args.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_args.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_args.hh";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 72;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! General argument parsing with multiple passes: arguments are
-//! registered with short/long forms and a callback, then parsed in
-//! passes (pass -1 = valid in every pass). A callback receives the
-//! remaining argv starting at its argument and returns how many extra
-//! arguments it consumed (0 = normal, -1 = stop parsing).
-//!
-//! Omissions: exact upstream pass/skip semantics for other negative
-//! returns and doc-print formatting are reconstructed from the header;
-//! callbacks are boxed closures instead of function pointer + void data.
+// General argument parsing with multiple passes: arguments are
+// registered with short/long forms and a callback, then parsed in
+// passes (pass -1 = valid in every pass). A callback receives the
+// remaining argv starting at its argument and returns how many extra
+// arguments it consumed (0 = normal, -1 = stop parsing).
+//
+// Omissions: exact upstream pass/skip semantics for other negative
+// returns and doc-print formatting are reconstructed from the header;
+// callbacks are boxed closures instead of function pointer + void data.
 
 /// Argument callback: returns extra arguments consumed, or -1 to stop.
 pub type ArgCallback = Box<dyn FnMut(&[String]) -> i32>;

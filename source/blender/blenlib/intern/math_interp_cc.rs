@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_interp.cc`
-//! (commit 7d892b4e), namespace `blender::math`. Buffers are row-major RGBA
-//! (or `components`-channel) slices; coordinates are in texel space.
-//! Deviations: SSE paths replaced by scalar code with identical math; the
-//! 256-entry EWA weight table is evaluated from its defining formula.
+// Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_interp.cc`
+// (commit 7d892b4e), namespace `blender::math`. Buffers are row-major RGBA
+// (or `components`-channel) slices; coordinates are in texel space.
+// Deviations: SSE paths replaced by scalar code with identical math; the
+// 256-entry EWA weight table is evaluated from its defining formula.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_interp.cc";
 pub const ORIGINAL_LINES: u32 = 749;
 pub const STATUS: &str = "written";

@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenlib/tests/BLI_index_mask_test.cc`.
-//! Upstream commit: 7d892b4e.
-//! Status: written (written, unverified; no build run).
-//! `FromBitsBenchmark` is inside `#if 0` upstream and is not ported.
-//! The subject is a self-contained minimal local index-mask (sorted
-//! indices plus a segment view: contiguous runs form range segments,
-//! isolated indices in the same 16384 block gather into one segment),
-//! reimplemented from the behaviour the tests assert; no copied
-//! upstream code. Randomness uses a local deterministic generator, so
-//! fuzzy cases assert the same self-consistency properties on
-//! different (but deterministic) data.
+// Rust port of upstream Blender file
+// `source/blender/blenlib/tests/BLI_index_mask_test.cc`.
+// Upstream commit: 7d892b4e.
+// Status: written (written, unverified; no build run).
+// `FromBitsBenchmark` is inside `#if 0` upstream and is not ported.
+// The subject is a self-contained minimal local index-mask (sorted
+// indices plus a segment view: contiguous runs form range segments,
+// isolated indices in the same 16384 block gather into one segment),
+// reimplemented from the behaviour the tests assert; no copied
+// upstream code. Randomness uses a local deterministic generator, so
+// fuzzy cases assert the same self-consistency properties on
+// different (but deterministic) data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_index_mask_test.cc";
 pub const ORIGINAL_LINES: u32 = 1547;

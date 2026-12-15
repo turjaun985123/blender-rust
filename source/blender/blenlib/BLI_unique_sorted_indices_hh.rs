@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_unique_sorted_indices.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_unique_sorted_indices.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_unique_sorted_indices.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 169;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Helpers for sorted, duplicate-free index arrays used as masks:
-//! detecting consecutive runs that can be encoded as a range, slicing by
-//! content range, and splitting into range/span segments. Index values
-//! are generic over integer types convertible to `i64`.
+// Helpers for sorted, duplicate-free index arrays used as masks:
+// detecting consecutive runs that can be encoded as a range, slicing by
+// content range, and splitting into range/span segments. Index values
+// are generic over integer types convertible to `i64`.
 
 /// Consecutive index range (`IndexRange`: start + size).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

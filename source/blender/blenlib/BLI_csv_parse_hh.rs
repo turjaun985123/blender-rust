@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_csv_parse.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Omissions: chunked parallel entry point lives in intern/csv_parse_cc.rs;
-//! fields borrow the input buffer as byte slices instead of Span<char>.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_csv_parse.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Omissions: chunked parallel entry point lives in intern/csv_parse_cc.rs;
+// fields borrow the input buffer as byte slices instead of Span<char>.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_csv_parse.hh";
 pub const ORIGINAL_LINES: u32 = 247;

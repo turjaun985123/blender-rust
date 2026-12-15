@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_time.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_time.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_time.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 39;
 pub const STATUS: &str = "written";
 
 
-//! Platform-independent time functions (declarations; implementation in
-//! `intern/time.cc`). Monotonic seconds since a fixed point, plus sleeps.
+// Platform-independent time functions (declarations; implementation in
+// `intern/time.cc`). Monotonic seconds since a fixed point, plus sleeps.
 
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};

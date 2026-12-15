@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_concurrent_set.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_concurrent_set.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_concurrent_set.hh";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 199;
 pub const STATUS: &str = "written-partial";
 
 
-//! Concurrent set with stable key addresses: once added, a key is never
-//! relocated by growth. Upstream wraps `tbb::concurrent_unordered_set`
-//! with a mutex + individually heap-allocated keys fallback. Rust version:
-//! sharded maps from key to `Arc<Key>`, so returned references (via `Arc`)
-//! stay valid for the set's lifetime.
-//!
-//! Omissions: heterogeneous lookup (`lookup_key_or_add_as` with a
-//! different key type) is approximated by `Borrow`-based lookup only.
+// Concurrent set with stable key addresses: once added, a key is never
+// relocated by growth. Upstream wraps `tbb::concurrent_unordered_set`
+// with a mutex + individually heap-allocated keys fallback. Rust version:
+// sharded maps from key to `Arc<Key>`, so returned references (via `Arc`)
+// stay valid for the set's lifetime.
+//
+// Omissions: heterogeneous lookup (`lookup_key_or_add_as` with a
+// different key type) is approximated by `Borrow`-based lookup only.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

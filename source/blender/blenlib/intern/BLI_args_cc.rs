@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_args.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Multi-pass command-line argument parsing: arguments are registered per
-//! pass (pass -1 = wildcard), callbacks consume extra argv entries by
-//! returning how many, -1 stops the pass. Omissions: callbacks are boxed
-//! closures instead of function pointer + void* data; printf-style print
-//! function becomes a FnMut(&str).
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_args.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Multi-pass command-line argument parsing: arguments are registered per
+// pass (pass -1 = wildcard), callbacks consume extra argv entries by
+// returning how many, -1 stops the pass. Omissions: callbacks are boxed
+// closures instead of function pointer + void* data; printf-style print
+// function becomes a FnMut(&str).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_args.cc";
 pub const ORIGINAL_LINES: u32 = 385;

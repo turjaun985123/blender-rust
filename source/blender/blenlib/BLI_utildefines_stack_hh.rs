@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_stack.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_stack.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_utildefines_stack.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 90;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Fixed-capacity array stack (upstream `STACK_*` macros; caller owns the
-//! storage). Bounds are asserted, as in upstream debug builds.
+// Fixed-capacity array stack (upstream `STACK_*` macros; caller owns the
+// storage). Bounds are asserted, as in upstream debug builds.
 
 #[derive(Clone, Debug)]
 pub struct ArrayStack<T, const N: usize> {

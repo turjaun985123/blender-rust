@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_heap.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_heap.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_heap.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 383;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Min-heap / priority queue (`BLI_heap_*`). Nodes are stable handles:
-//! each knows its index in the heap tree, so values can be updated or
-//! removed in O(log n). Payloads are generic here instead of `void *`.
+// Min-heap / priority queue (`BLI_heap_*`). Nodes are stable handles:
+// each knows its index in the heap tree, so values can be updated or
+// removed in O(log n). Payloads are generic here instead of `void *`.
 
 /// Nodes per chunk when no reserve is given (~64 KiB of nodes).
 /// Node is (f32 value, u32 index, pointer) = 16 bytes upstream.

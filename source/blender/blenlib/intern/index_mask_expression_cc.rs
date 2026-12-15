@@ -1,20 +1,20 @@
-//! Conversion of `source/blender/blenlib/intern/index_mask_expression.cc`
-//! (with the `Expr`/`ExprBuilder` API of `BLI_index_mask_expression.hh`).
-//! Original: lazy set expressions over index masks — `AtomicExpr`,
-//! `UnionExpr`, `IntersectionExpr`, `DifferenceExpr` built by
-//! `ExprBuilder::merge/subtract/intersect` from terms (expression, mask or
-//! range), evaluated by `evaluate_expression`. Evaluation is two-phase:
-//! coarse segment classification (`CoarseSegment` full/unknown/copy,
-//! boundaries swept per operator) splits the domain, then short unknown
-//! segments (threshold 32) are evaluated exactly, choosing bit-wise or
-//! index-wise exact evaluation (`ExactEvalMode`) by estimated work.
-//! Rust: owned expression tree; evaluation computes the same set result
-//! with sorted-merge set operations per node (memoized by node index),
-//! plus a coarse full/unknown classification pass mirroring the original
-//! structure. Result semantics are identical.
-//! Omissions (written-partial): coarse-boundary sweep optimization and
-//! segment splitting, bit-vs-index exact-mode cost model, arena
-//! (`ResourceScope`) allocation of expressions, parallel evaluation.
+// Conversion of `source/blender/blenlib/intern/index_mask_expression.cc`
+// (with the `Expr`/`ExprBuilder` API of `BLI_index_mask_expression.hh`).
+// Original: lazy set expressions over index masks — `AtomicExpr`,
+// `UnionExpr`, `IntersectionExpr`, `DifferenceExpr` built by
+// `ExprBuilder::merge/subtract/intersect` from terms (expression, mask or
+// range), evaluated by `evaluate_expression`. Evaluation is two-phase:
+// coarse segment classification (`CoarseSegment` full/unknown/copy,
+// boundaries swept per operator) splits the domain, then short unknown
+// segments (threshold 32) are evaluated exactly, choosing bit-wise or
+// index-wise exact evaluation (`ExactEvalMode`) by estimated work.
+// Rust: owned expression tree; evaluation computes the same set result
+// with sorted-merge set operations per node (memoized by node index),
+// plus a coarse full/unknown classification pass mirroring the original
+// structure. Result semantics are identical.
+// Omissions (written-partial): coarse-boundary sweep optimization and
+// segment splitting, bit-vs-index exact-mode cost model, arena
+// (`ResourceScope`) allocation of expressions, parallel evaluation.
 
 use std::collections::BTreeSet;
 

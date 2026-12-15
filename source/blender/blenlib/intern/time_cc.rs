@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/time.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/time.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/time.cc";
@@ -9,11 +9,11 @@ pub const ORIGINAL_LINES: u32 = 108;
 pub const STATUS: &str = "written";
 
 
-//! Monotonic clock and sleeps. Upstream: `steady_clock` for now-seconds;
-//! Windows precise sleep via high-resolution waitable timer (fallback
-//! `Sleep(ceil(us/1000))` pre-Win10-1803), POSIX `sleep`/`usleep` and
-//! `std::this_thread::sleep_for`. `std::thread::sleep` covers all of these
-//! (it uses the high-resolution timer on Windows).
+// Monotonic clock and sleeps. Upstream: `steady_clock` for now-seconds;
+// Windows precise sleep via high-resolution waitable timer (fallback
+// `Sleep(ceil(us/1000))` pre-Win10-1803), POSIX `sleep`/`usleep` and
+// `std::this_thread::sleep_for`. `std::thread::sleep` covers all of these
+// (it uses the high-resolution timer on Windows).
 
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};

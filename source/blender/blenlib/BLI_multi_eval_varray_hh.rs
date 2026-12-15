@@ -1,14 +1,14 @@
-//! Rust port of `source/blender/blenlib/BLI_multi_eval_varray.hh`
-//! (commit 7d892b4e). `blender::multi_eval`: evaluate an element function
-//! over several virtual-array inputs (each span-backed, single-value, or
-//! computed) writing to output spans, with execution presets controlling
-//! devirtualisation/materialisation strategy upstream.
-//! This port keeps the preset types and the observable evaluation semantics
-//! (element-wise and chunked, full range or index mask); inputs are the
-//! `VArrayInput` enum (span / single / computed closure).
-//! Omitted: compile-time devirtualisation (`AllSpanOrSingle` codegen),
-//! SoA temporary storage, compiler flatten/unroll attributes, generic
-//! parameter-pack machinery beyond 3 inputs + 1 output.
+// Rust port of `source/blender/blenlib/BLI_multi_eval_varray.hh`
+// (commit 7d892b4e). `blender::multi_eval`: evaluate an element function
+// over several virtual-array inputs (each span-backed, single-value, or
+// computed) writing to output spans, with execution presets controlling
+// devirtualisation/materialisation strategy upstream.
+// This port keeps the preset types and the observable evaluation semantics
+// (element-wise and chunked, full range or index mask); inputs are the
+// `VArrayInput` enum (span / single / computed closure).
+// Omitted: compile-time devirtualisation (`AllSpanOrSingle` codegen),
+// SoA temporary storage, compiler flatten/unroll attributes, generic
+// parameter-pack machinery beyond 3 inputs + 1 output.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_multi_eval_varray.hh";

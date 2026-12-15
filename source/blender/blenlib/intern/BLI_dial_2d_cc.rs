@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_dial_2d.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_dial_2d.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_dial_2d.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 99;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Dial implementation: track pointer direction relative to the first
-//! direction past the threshold, unwrapping the ±π discontinuity by
-//! counting full rotations when the angle sign flips beyond ±π/2.
+// Dial implementation: track pointer direction relative to the first
+// direction past the threshold, unwrapping the ±π discontinuity by
+// counting full rotations when the angle sign flips beyond ±π/2.
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Dial {

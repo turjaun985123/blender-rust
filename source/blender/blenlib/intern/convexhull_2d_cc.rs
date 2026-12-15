@@ -1,6 +1,6 @@
-//! 2D convex hull (monotone chain) and minimum-area AABB fit
-//! (upstream `intern/convexhull_2d.cc`; upstream uses a sorted-stack hull
-//! plus an angle-iterator rotating calipers — same results, simpler method).
+// 2D convex hull (monotone chain) and minimum-area AABB fit
+// (upstream `intern/convexhull_2d.cc`; upstream uses a sorted-stack hull
+// plus an angle-iterator rotating calipers — same results, simpler method).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/convexhull_2d.cc";
 pub const ORIGINAL_LINES: u32 = 841;
 pub const STATUS: &str = "written";

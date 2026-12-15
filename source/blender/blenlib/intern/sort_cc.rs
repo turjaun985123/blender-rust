@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/sort.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/sort.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/sort.cc";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 173;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Re-entrant quicksort (`BLI_qsort_r`). Upstream is the FreeBSD
-//! Bentley-McIlroy qsort over raw bytes with a thunk comparator; this is
-//! the same algorithm over a typed slice: insertion sort below 7
-//! elements, median-of-3 pivot (with ninther sampling above 40),
-//! three-way partitioning that parks equal elements at both ends, an
-//! insertion-sort fallback when a partition makes no swaps, recursion on
-//! the smaller side and iteration on the larger. Not stable.
+// Re-entrant quicksort (`BLI_qsort_r`). Upstream is the FreeBSD
+// Bentley-McIlroy qsort over raw bytes with a thunk comparator; this is
+// the same algorithm over a typed slice: insertion sort below 7
+// elements, median-of-3 pivot (with ninther sampling above 40),
+// three-way partitioning that parks equal elements at both ends, an
+// insertion-sort fallback when a partition makes no swaps, recursion on
+// the smaller side and iteration on the larger. Not stable.
 
 use std::cmp::Ordering;
 

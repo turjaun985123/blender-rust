@@ -1,18 +1,18 @@
-//! Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_math_geom_c.hh`
-//! (upstream commit 7d892b4e): the C geometry API — normals/areas, planes,
-//! distances, closest points, intersections, clipping, interpolation weights,
-//! view/projection matrices, UV mapping helpers, tangents and axis utilities.
-//! (The header declares the API; implementations live upstream in
-//! `intern/math_geom.cc` / `math_geom_inline.cc`, reimplemented here from the
-//! documented semantics.) Matrices are column-major; planes are
-//! `[nx, ny, nz, d]` with `n·p + d = 0` on the plane. Out-parameters become
-//! return values; original names are kept.
-//!
-//! Omitted (hence `written-partial`): `dist_squared_to_projected_aabb*`
-//! (projected-space AABB distance), `isect_tri_tri_v3*` / `isect_tri_tri_v2`
-//! (triangle-triangle intersection), `isect_ray_tri_watertight_v3*`,
-//! `isect_sweeping_sphere_tri_v3`, and `vcloud_estimate_transform_v3`
-//! (point-cloud registration). Their precalc structs are still defined.
+// Rust equivalent of upstream Blender file `source/blender/blenlib/BLI_math_geom_c.hh`
+// (upstream commit 7d892b4e): the C geometry API — normals/areas, planes,
+// distances, closest points, intersections, clipping, interpolation weights,
+// view/projection matrices, UV mapping helpers, tangents and axis utilities.
+// (The header declares the API; implementations live upstream in
+// `intern/math_geom.cc` / `math_geom_inline.cc`, reimplemented here from the
+// documented semantics.) Matrices are column-major; planes are
+// `[nx, ny, nz, d]` with `n·p + d = 0` on the plane. Out-parameters become
+// return values; original names are kept.
+//
+// Omitted (hence `written-partial`): `dist_squared_to_projected_aabb*`
+// (projected-space AABB distance), `isect_tri_tri_v3*` / `isect_tri_tri_v2`
+// (triangle-triangle intersection), `isect_ray_tri_watertight_v3*`,
+// `isect_sweeping_sphere_tri_v3`, and `vcloud_estimate_transform_v3`
+// (point-cloud registration). Their precalc structs are still defined.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_geom_c.hh";

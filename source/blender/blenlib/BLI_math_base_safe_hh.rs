@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_base_safe.hh` (upstream commit
-//! 7d892b4e): safe alternatives to common math functions (`sqrt`,
-//! `powf`, ...), where "safe" means the output is not NaN if the input
-//! is not NaN.
-//!
-//! Upstream the header declares the functions in namespace `blender`
-//! and, when `BLI_MATH_DO_INLINE` is set, includes the definitions
-//! from `intern/math_base_safe_inline.cc`; the bodies below follow
-//! those definitions. (`safe_floored_modf` exists only in that inline
-//! file, not in this header, so it belongs to that conversion unit.)
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_base_safe.hh` (upstream commit
+// 7d892b4e): safe alternatives to common math functions (`sqrt`,
+// `powf`, ...), where "safe" means the output is not NaN if the input
+// is not NaN.
+//
+// Upstream the header declares the functions in namespace `blender`
+// and, when `BLI_MATH_DO_INLINE` is set, includes the definitions
+// from `intern/math_base_safe_inline.cc`; the bodies below follow
+// those definitions. (`safe_floored_modf` exists only in that inline
+// file, not in this header, so it belongs to that conversion unit.)
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_base_safe.hh";

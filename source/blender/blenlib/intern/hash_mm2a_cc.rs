@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/hash_mm2a.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/hash_mm2a.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/hash_mm2a.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 133;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! MurmurHash2A: fast 32-bit hash with good distribution. Not
-//! endian-agnostic (words are read in native order, as upstream), so
-//! hashes must not be stored in files.
+// MurmurHash2A: fast 32-bit hash with good distribution. Not
+// endian-agnostic (words are read in native order, as upstream), so
+// hashes must not be stored in files.
 
 pub const MM2A_M: u32 = 0x5bd1e995;
 

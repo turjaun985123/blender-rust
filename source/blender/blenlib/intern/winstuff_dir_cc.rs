@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff_dir.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/winstuff_dir.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/winstuff_dir.cc";
 pub const ORIGINAL_LINES: u32 = 149;
 pub const STATUS: &str = "written-partial";
 
-//! POSIX `opendir`/`readdir`/`closedir` emulation for Windows
-//! (`__dirstream` over `FindFirstFileW`/`FindNextFileW`, UTF-8
-//! names). `std::fs::read_dir` provides the same iteration on every
-//! platform, including non-ASCII names, so the port wraps it with
-//! the C-shaped API. Omitted: the raw Win32 handle/`WIN32_FIND_DATAW`
-//! layout and `d_ino`/`d_off`/`d_reclen` fields (always 0 upstream).
+// POSIX `opendir`/`readdir`/`closedir` emulation for Windows
+// (`__dirstream` over `FindFirstFileW`/`FindNextFileW`, UTF-8
+// names). `std::fs::read_dir` provides the same iteration on every
+// platform, including non-ASCII names, so the port wraps it with
+// the C-shaped API. Omitted: the raw Win32 handle/`WIN32_FIND_DATAW`
+// layout and `d_ino`/`d_off`/`d_reclen` fields (always 0 upstream).
 
 use std::fs::ReadDir;
 use std::path::Path;

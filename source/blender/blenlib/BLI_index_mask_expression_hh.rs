@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_index_mask_expression.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_index_mask_expression.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_index_mask_expression.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 98;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Index-mask set expressions: atomic masks combined by union,
-//! intersection and difference, built then evaluated to a sorted mask.
+// Index-mask set expressions: atomic masks combined by union,
+// intersection and difference, built then evaluated to a sorted mask.
 use std::collections::BTreeSet;
 
 /// An evaluated index mask: sorted unique indices.

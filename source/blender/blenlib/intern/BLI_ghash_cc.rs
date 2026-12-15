@@ -1,15 +1,15 @@
-//! Conversion of `source/blender/blenlib/intern/BLI_ghash.cc`.
-//! Original: C-style `GHash`/`GSet` — chained hash table over `void*`
-//! keys/values with caller hash/compare/free/copy callbacks, prime bucket
-//! counts (`hashsizes`), expand/contract, flags `GHASH_FLAG_ALLOW_DUPES` /
-//! `GHASH_FLAG_ALLOW_SHRINK`, iterators, `BLI_ghash_calc_quality`.
-//! Rust: generic `GHash<K, V>` / `GSet<K>` backed by `HashMap`/`HashSet`;
-//! callbacks become `Hash + Eq` bounds and ownership (free callbacks are
-//! `Drop`); `*_p` pointer-out APIs become `Option<&mut V>` / entry results.
-//! Omissions (written-partial): prime-size bucket table + chaining layout,
-//! duplicate keys under `ALLOW_DUPES` (debug-only upstream; insert asserts),
-//! exact `calc_quality` bucket-chain statistics (load-based approximation),
-//! `void*` type erasure.
+// Conversion of `source/blender/blenlib/intern/BLI_ghash.cc`.
+// Original: C-style `GHash`/`GSet` — chained hash table over `void*`
+// keys/values with caller hash/compare/free/copy callbacks, prime bucket
+// counts (`hashsizes`), expand/contract, flags `GHASH_FLAG_ALLOW_DUPES` /
+// `GHASH_FLAG_ALLOW_SHRINK`, iterators, `BLI_ghash_calc_quality`.
+// Rust: generic `GHash<K, V>` / `GSet<K>` backed by `HashMap`/`HashSet`;
+// callbacks become `Hash + Eq` bounds and ownership (free callbacks are
+// `Drop`); `*_p` pointer-out APIs become `Option<&mut V>` / entry results.
+// Omissions (written-partial): prime-size bucket table + chaining layout,
+// duplicate keys under `ALLOW_DUPES` (debug-only upstream; insert asserts),
+// exact `calc_quality` bucket-chain statistics (load-based approximation),
+// `void*` type erasure.
 
 use std::borrow::Borrow;
 use std::collections::hash_map::Entry;

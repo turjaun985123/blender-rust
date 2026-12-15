@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_gzip.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_gzip.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/filereader_gzip.cc";
 pub const ORIGINAL_LINES: u32 = 97;
 pub const STATUS: &str = "written-partial";
 
-//! Gzip reader (`BLI_filereader_new_gzip`, zlib `inflateInit2` with
-//! gzip wrapper, no seek). Without a compression crate this port
-//! implements the gzip container parsing and a DEFLATE (RFC 1951)
-//! decoder directly: stored, fixed-Huffman and dynamic-Huffman
-//! blocks. Omitted: streaming refill from a base reader (input is
-//! buffered whole), and CRC32 verification is reported, not fatal,
-//! matching upstream's ignore-errors read loop.
+// Gzip reader (`BLI_filereader_new_gzip`, zlib `inflateInit2` with
+// gzip wrapper, no seek). Without a compression crate this port
+// implements the gzip container parsing and a DEFLATE (RFC 1951)
+// decoder directly: stored, fixed-Huffman and dynamic-Huffman
+// blocks. Omitted: streaming refill from a base reader (input is
+// buffered whole), and CRC32 verification is reported, not fatal,
+// matching upstream's ignore-errors read loop.
 
 use std::io::{self, Read};
 

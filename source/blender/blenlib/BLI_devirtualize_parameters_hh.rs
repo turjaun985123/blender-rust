@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_devirtualize_parameters.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_devirtualize_parameters.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_devirtualize_parameters.hh";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 169;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Call a function with devirtualized parameters: each devirtualizer
-//! either calls the continuation with a concrete parameter (span, single
-//! value, ...) and returns its result, or declines and returns `None`
-//! (upstream: `false`). Nesting devirtualizers gives the exponential
-//! specialization trade-off described upstream, for 0..=7 parameters.
-//!
-//! Omission: Rust closures cannot be generic over the parameter type the
-//! way C++ lambdas are, so [`Devirtualizer::Param`] is an associated type
-//! fixed per devirtualizer instead of varying per call.
+// Call a function with devirtualized parameters: each devirtualizer
+// either calls the continuation with a concrete parameter (span, single
+// value, ...) and returns its result, or declines and returns `None`
+// (upstream: `false`). Nesting devirtualizers gives the exponential
+// specialization trade-off described upstream, for 0..=7 parameters.
+//
+// Omission: Rust closures cannot be generic over the parameter type the
+// way C++ lambdas are, so [`Devirtualizer::Param`] is an associated type
+// fixed per devirtualizer instead of varying per call.
 
 /// A parameter devirtualizer.
 pub trait Devirtualizer {

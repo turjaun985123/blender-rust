@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utils.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utils.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_utils.hh";
 pub const ORIGINAL_LINES: u32 = 541;
 pub const STATUS: &str = "written";
 
-//! String utilities: replace, split name/number, flip left/right
-//! names, unique names, joins. The variadic join macros
-//! (`BLI_string_join`, `..._joinN`, `..._by_sep_char*`, up to 10
-//! args) become slice functions plus `macro_rules` spellings.
+// String utilities: replace, split name/number, flip left/right
+// names, unique names, joins. The variadic join macros
+// (`BLI_string_join`, `..._joinN`, `..._by_sep_char*`, up to 10
+// args) become slice functions plus `macro_rules` spellings.
 
 /// `BLI_string_replaceN`: new string with all occurrences replaced.
 pub fn bli_string_replace_n(s: &str, substr_old: &str, substr_new: &str) -> String {

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/expr_pylike_eval.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Evaluator for a Python-expression subset over f64: literals, pi/True/
-//! False, + - * /, comparisons (chained), and/or/not, ternary if/else,
-//! min/max and math builtins. Compiled to a stack-machine opcode list with
-//! constant folding. Omission: FP exception flags (fenv) are approximated
-//! by inspecting operation inputs/results.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/expr_pylike_eval.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Evaluator for a Python-expression subset over f64: literals, pi/True/
+// False, + - * /, comparisons (chained), and/or/not, ternary if/else,
+// min/max and math builtins. Compiled to a stack-machine opcode list with
+// constant folding. Omission: FP exception flags (fenv) are approximated
+// by inspecting operation inputs/results.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/expr_pylike_eval.cc";
 pub const ORIGINAL_LINES: u32 = 1072;

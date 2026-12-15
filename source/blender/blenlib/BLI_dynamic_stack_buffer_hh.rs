@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_dynamic_stack_buffer.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_dynamic_stack_buffer.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_dynamic_stack_buffer.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 62;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Stack buffer with heap fallback for large sizes/alignments; safe in
-//! loops, freed automatically. Omission: inline/heap alignment is not
-//! guaranteed to `RESERVED_ALIGNMENT` (byte storage); size fallback matches.
+// Stack buffer with heap fallback for large sizes/alignments; safe in
+// loops, freed automatically. Omission: inline/heap alignment is not
+// guaranteed to `RESERVED_ALIGNMENT` (byte storage); size fallback matches.
 
 pub struct DynamicStackBuffer<const RESERVED_SIZE: usize = 64,
                               const RESERVED_ALIGNMENT: usize = 64> {

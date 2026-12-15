@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_any_derived.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_any_derived.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_any_derived.hh";
@@ -8,16 +8,16 @@ pub const ORIGINAL_LINES: u32 = 182;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Type-erased holder for a derived implementation of a base trait
-//! (`AnyDerived<Base, InlineBufferCapacity = 24>`), as used for virtual
-//! arrays. Storage modes mirror upstream: owned value, non-owning
-//! pointer, or shared pointer.
-//!
-//! Omissions: no small-buffer optimization (owned values are boxed, so
-//! `InlineBufferCapacity` is kept only as a const parameter), and the
-//! type is not `Clone` for the owned mode — upstream copies inline values
-//! and shares heap ones; use [`AnyDerived::try_clone`] which succeeds for
-//! the shared/non-owning modes and fails for owned values.
+// Type-erased holder for a derived implementation of a base trait
+// (`AnyDerived<Base, InlineBufferCapacity = 24>`), as used for virtual
+// arrays. Storage modes mirror upstream: owned value, non-owning
+// pointer, or shared pointer.
+//
+// Omissions: no small-buffer optimization (owned values are boxed, so
+// `InlineBufferCapacity` is kept only as a const parameter), and the
+// type is not `Clone` for the owned mode — upstream copies inline values
+// and shares heap ones; use [`AnyDerived::try_clone`] which succeeds for
+// the shared/non-owning modes and fails for owned values.
 
 use std::marker::PhantomData;
 use std::sync::Arc;

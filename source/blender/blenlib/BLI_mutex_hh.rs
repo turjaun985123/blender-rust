@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_mutex.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_mutex.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_mutex.hh";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 55;
 pub const STATUS: &str = "written-partial";
 
 
-//! The default Blender mutex. Upstream aliases `tbb::mutex` when TBB is
-//! present (1 byte, spin-then-block, unfair) and `std::mutex` otherwise.
-//! Rust approximation: a spin-then-yield lock over one atomic byte, with
-//! the same subset API (lock/try_lock/unlock via RAII guard). It is not
-//! usable with condition variables, exactly as upstream notes for TBB.
-//!
-//! Omissions: no exact TBB contention behaviour; guard is not `Send`
-//! across the lock the way `std::lock_guard` can be moved in C++.
+// The default Blender mutex. Upstream aliases `tbb::mutex` when TBB is
+// present (1 byte, spin-then-block, unfair) and `std::mutex` otherwise.
+// Rust approximation: a spin-then-yield lock over one atomic byte, with
+// the same subset API (lock/try_lock/unlock via RAII guard). It is not
+// usable with condition variables, exactly as upstream notes for TBB.
+//
+// Omissions: no exact TBB contention behaviour; guard is not `Send`
+// across the lock the way `std::lock_guard` can be moved in C++.
 
 use std::cell::UnsafeCell;
 use std::sync::atomic::{AtomicBool, Ordering};

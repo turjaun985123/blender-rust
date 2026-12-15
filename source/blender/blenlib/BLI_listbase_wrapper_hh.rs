@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase_wrapper.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase_wrapper.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_listbase_wrapper.hh";
 pub const ORIGINAL_LINES: u32 = 128;
 pub const STATUS: &str = "written";
 
-//! Typed wrapper over a `ListBase` (`ListBaseWrapperTemplate`,
-//! `ListBaseWrapper`/`ConstListBaseWrapper`, `listbase_to_vector`).
-//! Nodes carry `next`/`prev` links like DNA `Link`; the wrapper
-//! borrows the list and yields `&T` / `&mut T`.
+// Typed wrapper over a `ListBase` (`ListBaseWrapperTemplate`,
+// `ListBaseWrapper`/`ConstListBaseWrapper`, `listbase_to_vector`).
+// Nodes carry `next`/`prev` links like DNA `Link`; the wrapper
+// borrows the list and yields `&T` / `&mut T`.
 
 /// Intrusive doubly linked node (DNA `Link` + payload).
 #[derive(Debug)]

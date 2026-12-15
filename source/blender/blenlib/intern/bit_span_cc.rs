@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/bit_span.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/bit_span.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/bit_span.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 223;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Out-of-line bit-span operations: set/reset all, copy-from, printing,
-//! and the `RankedBitSpan` constructors (parallel upstream; sequential
-//! here with identical results).
+// Out-of-line bit-span operations: set/reset all, copy-from, printing,
+// and the `RankedBitSpan` constructors (parallel upstream; sequential
+// here with identical results).
 
 /// Bits are indexed LSB-first within each 64-bit integer; integers are in
 /// address order (see `BLI_bit_ref.hh`).

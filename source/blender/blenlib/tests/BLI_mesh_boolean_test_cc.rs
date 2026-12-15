@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenlib/tests/BLI_mesh_boolean_test.cc`.
-//! Upstream commit: 7d892b4e.
-//! Status: written (written, unverified; no build run).
-//! The subject is a self-contained minimal local exact-arithmetic
-//! mesh boolean: rational (i128 fraction) vertices, pairwise
-//! triangle intersection segments collected as constraints per face,
-//! constrained triangulation of each face, then classification of
-//! each subdivided triangle by sampling the generalized winding
-//! number on both sides. Polymesh output merges subdivided
-//! triangles of one original face across non-intersection edges
-//! into polygon loops (collinear loop vertices dissolved, holes
-//! emitted as additional faces). Derived from the behaviour the
-//! tests assert; no copied upstream code.
+// Rust port of upstream Blender file
+// `source/blender/blenlib/tests/BLI_mesh_boolean_test.cc`.
+// Upstream commit: 7d892b4e.
+// Status: written (written, unverified; no build run).
+// The subject is a self-contained minimal local exact-arithmetic
+// mesh boolean: rational (i128 fraction) vertices, pairwise
+// triangle intersection segments collected as constraints per face,
+// constrained triangulation of each face, then classification of
+// each subdivided triangle by sampling the generalized winding
+// number on both sides. Polymesh output merges subdivided
+// triangles of one original face across non-intersection edges
+// into polygon loops (collinear loop vertices dissolved, holes
+// emitted as additional faces). Derived from the behaviour the
+// tests assert; no copied upstream code.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_mesh_boolean_test.cc";
 pub const ORIGINAL_LINES: u32 = 963;

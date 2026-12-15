@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/listbase.cc`.
-//!
-//! Upstream commit: 7d892b4e. The intrusive doubly-linked `ListBase`/`Link`
-//! (first_/last_, next/prev) becomes an owning `ListBase<T>` backed by a
-//! `Vec<T>`: link identity is the index, `first`/`last` are the ends, and
-//! every upstream operation keeps its semantics (including failure cases
-//! returning `false`/`None`/`-1`). The `offset`-based finders
-//! (`BLI_findstring`, `BLI_findptr`, `BLI_listbase_bytes_find`, ...) take a
-//! closure extracting the compared field instead of a byte offset.
-//! `BLI_freelist`/`BLI_freelistN`/`BLI_freelinkN` are `clear`/`remove`
-//! (dropping owns the free). Sort is stable, like upstream's merge sort
-//! (`list_sort_impl.h`).
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/listbase.cc`.
+//
+// Upstream commit: 7d892b4e. The intrusive doubly-linked `ListBase`/`Link`
+// (first_/last_, next/prev) becomes an owning `ListBase<T>` backed by a
+// `Vec<T>`: link identity is the index, `first`/`last` are the ends, and
+// every upstream operation keeps its semantics (including failure cases
+// returning `false`/`None`/`-1`). The `offset`-based finders
+// (`BLI_findstring`, `BLI_findptr`, `BLI_listbase_bytes_find`, ...) take a
+// closure extracting the compared field instead of a byte offset.
+// `BLI_freelist`/`BLI_freelistN`/`BLI_freelinkN` are `clear`/`remove`
+// (dropping owns the free). Sort is stable, like upstream's merge sort
+// (`list_sort_impl.h`).
 
 use std::cmp::Ordering;
 

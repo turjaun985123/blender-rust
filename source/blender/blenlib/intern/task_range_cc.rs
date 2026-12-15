@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/task_range.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/task_range.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/task_range.cc";
@@ -8,18 +8,18 @@ pub const ORIGINAL_LINES: u32 = 538;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Parallel range/reduce/invoke implementation plus the C-style
-//! `BLI_task_parallel_range`. TBB approximated with scoped threads +
-//! atomic chunk stealing; arenas approximated by a thread cap; lazy
-//! hints have no scheduler to receive them here.
+// Parallel range/reduce/invoke implementation plus the C-style
+// `BLI_task_parallel_range`. TBB approximated with scoped threads +
+// atomic chunk stealing; arenas approximated by a thread cap; lazy
+// hints have no scheduler to receive them here.
 
-//! Parallel primitives over index ranges. Upstream wraps TBB
-//! (`parallel_for`/`parallel_reduce`/`parallel_invoke`, task arenas for
-//! thread limits, lazy-threading hints). This port uses scoped threads
-//! with grain-size chunking and an atomic work counter (work stealing in
-//! effect); thread-limit arenas are approximated by a thread-local cap
-//! honoured by nested calls. Semantics preserved: every index covered
-//! exactly once, grain size is approximate, small ranges run inline.
+// Parallel primitives over index ranges. Upstream wraps TBB
+// (`parallel_for`/`parallel_reduce`/`parallel_invoke`, task arenas for
+// thread limits, lazy-threading hints). This port uses scoped threads
+// with grain-size chunking and an atomic work counter (work stealing in
+// effect); thread-limit arenas are approximated by a thread-local cap
+// honoured by nested calls. Semantics preserved: every index covered
+// exactly once, grain size is approximate, small ranges run inline.
 
 use std::cell::Cell;
 use std::ops::Range;

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_string.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_string.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fixed_string.hh";
 pub const ORIGINAL_LINES: u32 = 32;
 pub const STATUS: &str = "written";
 
-//! Compile-time fixed-size string (upstream: `blender::FixedString<N>`),
-//! used as a non-type template argument, e.g. for `UString` literals.
-//! `N` includes the trailing NUL, exactly like the C++ array size.
+// Compile-time fixed-size string (upstream: `blender::FixedString<N>`),
+// used as a non-type template argument, e.g. for `UString` literals.
+// `N` includes the trailing NUL, exactly like the C++ array size.
 
 /// Fixed-size byte string including the terminating NUL (`FixedString`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

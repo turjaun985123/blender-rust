@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/threads.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/threads.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/threads.cc";
@@ -8,18 +8,18 @@ pub const ORIGINAL_LINES: u32 = 692;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Implementation of the threading primitives declared in
-//! `BLI_threads.hh` (see that port for the shared body; duplicated here
-//! so each mirrored file is standalone).
+// Implementation of the threading primitives declared in
+// `BLI_threads.hh` (see that port for the shared body; duplicated here
+// so each mirrored file is standalone).
 
-//! Threading primitives: global locks, mutex/spin/rw/ticket locks,
-//! conditions, and the priority thread work queue. Upstream is built on
-//! pthreads (+ TBB spin mutex); here on `std::sync`.
-//!
-//! The C API's manual lock/unlock pairs become guard-returning methods
-//! where Rust requires it; the global-lock and queue APIs keep their
-//! shape. Work pointers in the queue are owned boxes (`Box<dyn Any>`),
-//! replacing `void *`.
+// Threading primitives: global locks, mutex/spin/rw/ticket locks,
+// conditions, and the priority thread work queue. Upstream is built on
+// pthreads (+ TBB spin mutex); here on `std::sync`.
+//
+// The C API's manual lock/unlock pairs become guard-returning methods
+// where Rust requires it; the global-lock and queue APIs keep their
+// shape. Work pointers in the queue are owned boxes (`Box<dyn Any>`),
+// replacing `void *`.
 
 use std::any::Any;
 use std::collections::VecDeque;

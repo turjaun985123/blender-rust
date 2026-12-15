@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_md5.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_md5.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_md5.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 33;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! MD5 message digest (RFC 1321), little-endian digest byte order.
+// MD5 message digest (RFC 1321), little-endian digest byte order.
 use std::io::Read;
 
 const S: [u32; 64] = [

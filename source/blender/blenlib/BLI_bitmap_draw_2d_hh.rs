@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bitmap_draw_2d.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bitmap_draw_2d.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bitmap_draw_2d.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 55;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! 2D rasterisation callbacks (line/triangle/polygon spans).
-//! Omission: exact upstream edge rules live in `bitmap_draw_2d.cc`;
-//! standard Bresenham/scanline rules are used here.
+// 2D rasterisation callbacks (line/triangle/polygon spans).
+// Omission: exact upstream edge rules live in `bitmap_draw_2d.cc`;
+// standard Bresenham/scanline rules are used here.
 
 /// Plot a line from `p1` to `p2` inclusive; callback returning `false` stops.
 pub fn bli_bitmap_draw_2d_line_v2v2i(p1: [i32; 2], p2: [i32; 2],

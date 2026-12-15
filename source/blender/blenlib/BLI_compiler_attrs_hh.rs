@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_attrs.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_compiler_attrs.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_compiler_attrs.hh";
@@ -9,13 +9,13 @@ pub const ORIGINAL_LINES: u32 = 92;
 pub const STATUS: &str = "written-partial";
 
 
-//! Compiler attribute hints. Most map onto native Rust attributes;
-//! the macros below apply them, and the constants record the mapping.
-//! Omissions: `ATTR_NONNULL`/`ATTR_RETURNS_NONNULL`/`ATTR_MALLOC`/
-//! `ATTR_ALLOC_SIZE`/`ATTR_SENTINEL`/`ATTR_PRINTF_FORMAT` have no stable
-//! Rust equivalent (non-null is expressed with references/`NonNull`,
-//! format checking is built into `format_args!`); they are documented
-//! no-op item wrappers so call sites keep their annotation.
+// Compiler attribute hints. Most map onto native Rust attributes;
+// the macros below apply them, and the constants record the mapping.
+// Omissions: `ATTR_NONNULL`/`ATTR_RETURNS_NONNULL`/`ATTR_MALLOC`/
+// `ATTR_ALLOC_SIZE`/`ATTR_SENTINEL`/`ATTR_PRINTF_FORMAT` have no stable
+// Rust equivalent (non-null is expressed with references/`NonNull`,
+// format checking is built into `format_args!`); they are documented
+// no-op item wrappers so call sites keep their annotation.
 
 /// `ATTR_WARN_UNUSED_RESULT` -> `#[must_use]`.
 #[macro_export]

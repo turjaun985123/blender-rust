@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_any.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Type-safe container for one copyable value of any type (like std::any).
-//! Omissions: no inline small-buffer storage (always boxed), no
-//! ExtraInfo/ExtraData template parameters, no uninitialized allocate().
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_any.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Type-safe container for one copyable value of any type (like std::any).
+// Omissions: no inline small-buffer storage (always boxed), no
+// ExtraInfo/ExtraData template parameters, no uninitialized allocate().
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_any.hh";
 pub const ORIGINAL_LINES: u32 = 408;

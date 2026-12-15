@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenlib/BLI_ghash.hh` (commit 7d892b4e).
-//! Declaration header for the C-style `GHash`/`GSet` (void-pointer keys and
-//! values with hash/compare/free/copy callbacks). The Rust port is typed:
-//! `GHash<K, V>` and `GSet<K>` over `HashMap`/`HashSet`, with callback-based
-//! ownership replaced by `Drop`/`Clone`. Function names below map to the
-//! `BLI_ghash_*` / `BLI_gset_*` / `BLI_ghashutil_*` originals.
-//! Omitted: raw-pointer ABI, iterator invalidation rules (borrow checker
-//! covers them), bucket-quality introspection (`BLI_ghash_calc_quality*`,
-//! internal-API only), and exact upstream hash values for the util hashes
-//! (murmur variants use a documented FNV-1a substitute — values differ).
+// Rust port of `source/blender/blenlib/BLI_ghash.hh` (commit 7d892b4e).
+// Declaration header for the C-style `GHash`/`GSet` (void-pointer keys and
+// values with hash/compare/free/copy callbacks). The Rust port is typed:
+// `GHash<K, V>` and `GSet<K>` over `HashMap`/`HashSet`, with callback-based
+// ownership replaced by `Drop`/`Clone`. Function names below map to the
+// `BLI_ghash_*` / `BLI_gset_*` / `BLI_ghashutil_*` originals.
+// Omitted: raw-pointer ABI, iterator invalidation rules (borrow checker
+// covers them), bucket-quality introspection (`BLI_ghash_calc_quality*`,
+// internal-API only), and exact upstream hash values for the util hashes
+// (murmur variants use a documented FNV-1a substitute — values differ).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_ghash.hh";

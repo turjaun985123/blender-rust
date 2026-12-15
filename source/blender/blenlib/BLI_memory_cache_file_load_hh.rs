@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_cache_file_load.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_cache_file_load.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_memory_cache_file_load.hh";
 pub const ORIGINAL_LINES: u32 = 38;
 pub const STATUS: &str = "written-partial";
 
-//! File-backed memory-cache loading (upstream:
-//! `blender::memory_cache::get_loaded<T>` / `get_loaded_base`).
-//! The real cache, generic keys and mtime invalidation live in
-//! `intern/memory_cache_file_load.cc` (ported there); this header
-//! port provides the typed wrapper shape over a minimal in-process
-//! cache keyed by (loader key, file paths, mtimes). Omitted: sharing
-//! the global `memory_cache` registry / `CachedValue` downcast.
+// File-backed memory-cache loading (upstream:
+// `blender::memory_cache::get_loaded<T>` / `get_loaded_base`).
+// The real cache, generic keys and mtime invalidation live in
+// `intern/memory_cache_file_load.cc` (ported there); this header
+// port provides the typed wrapper shape over a minimal in-process
+// cache keyed by (loader key, file paths, mtimes). Omitted: sharing
+// the global `memory_cache` registry / `CachedValue` downcast.
 
 use std::any::Any;
 use std::collections::HashMap;

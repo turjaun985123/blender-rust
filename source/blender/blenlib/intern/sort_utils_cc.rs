@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/sort_utils.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/sort_utils.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/sort_utils.cc";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written";
 
 
-//! qsort comparators reading the leading sort value of each element.
+// qsort comparators reading the leading sort value of each element.
 
 #[derive(Debug, Clone, Copy)]
 pub struct SortAnyByFloat { pub sort_value: f32 }

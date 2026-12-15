@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_implicit_sharing.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Copy-on-write sharing info: strong count 1 = mutable, >1 = shared,
-//! 0 = expired; weak users keep only the info alive; a version counter
-//! detects mutation. Omissions: deletion is via Arc drop instead of the
-//! virtual delete_self/delete_data_only protocol; trivial-array helpers
-//! operate on Vec<T> instead of raw allocations.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_implicit_sharing.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Copy-on-write sharing info: strong count 1 = mutable, >1 = shared,
+// 0 = expired; weak users keep only the info alive; a version counter
+// detects mutation. Omissions: deletion is via Arc drop instead of the
+// virtual delete_self/delete_data_only protocol; trivial-array helpers
+// operate on Vec<T> instead of raw allocations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_implicit_sharing.hh";
 pub const ORIGINAL_LINES: u32 = 337;

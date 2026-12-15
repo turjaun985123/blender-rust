@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_compression.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_compression.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_compression.hh";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 43;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Lossless-compression preprocessing: transpose an array of fixed-size
-//! items into per-byte streams, delta-encoding each stream, so smoothly
-//! varying data compresses better with a general-purpose compressor.
-//! Implementation is in the `intern/compression.cc` port; provided here
-//! too so the header port stands alone.
+// Lossless-compression preprocessing: transpose an array of fixed-size
+// items into per-byte streams, delta-encoding each stream, so smoothly
+// varying data compresses better with a general-purpose compressor.
+// Implementation is in the `intern/compression.cc` port; provided here
+// too so the header port stands alone.
 
 /// Transform `src` (items_num * item_size bytes) into `dst`.
 pub fn filter_transpose_delta(src: &[u8], dst: &mut [u8], items_num: usize, item_size: usize) {

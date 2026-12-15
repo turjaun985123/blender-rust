@@ -1,10 +1,10 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_string_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: written.
-//! Self-contained: module wiring is absent, so a minimal local subject
-//! implementation sufficient for these tests lives below, clearly marked.
-//! Every gtest case from the original is ported as a Rust #[test] with the
-//! same inputs and assertions.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_string_test.cc`.
+//
+// Upstream commit: 7d892b4e. Status: written.
+// Self-contained: module wiring is absent, so a minimal local subject
+// implementation sufficient for these tests lives below, clearly marked.
+// Every gtest case from the original is ported as a Rust #[test] with the
+// same inputs and assertions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_string_test.cc";

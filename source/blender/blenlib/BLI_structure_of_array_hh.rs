@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_structure_of_array.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 109;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Structure-of-arrays component traits. Omission: C++ type-sequence
-//! metaprogramming (`soa_type_sequence_t`/`soa_component_t`) has no direct
-//! Rust equivalent; associated `Components` types carry the same information.
+// Structure-of-arrays component traits. Omission: C++ type-sequence
+// metaprogramming (`soa_type_sequence_t`/`soa_component_t`) has no direct
+// Rust equivalent; associated `Components` types carry the same information.
 
 /// A trivial type decomposable into SoA components (e.g. `[f32; 3]` -> 3).
 pub trait SoaType: Copy {

@@ -1,4 +1,4 @@
-//! Triangulation beautify (upstream `intern/polyfill_2d_beautify.cc`).
+// Triangulation beautify (upstream `intern/polyfill_2d_beautify.cc`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/polyfill_2d_beautify.cc";
 pub const ORIGINAL_LINES: u32 = 489;
 pub const STATUS: &str = "written-partial: cost heap replaced by best-first scan; same flip criterion and degenerate rules";

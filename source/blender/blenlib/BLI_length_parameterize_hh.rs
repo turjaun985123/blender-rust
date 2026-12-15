@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_length_parameterize.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_length_parameterize.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_length_parameterize.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 189;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Arc-length parameterization of point sequences (curves): accumulate
-//! segment lengths, find the segment/factor for a sample length, and
-//! interpolate values. `math::distance`/`math::interpolate` become the
-//! [`LengthValue`] trait, implemented for scalars and 2/3/4-vectors.
-//! The `sample_uniform*`/`sample_at_lengths` functions declared here are
-//! implemented in the `intern/length_parameterize.cc` port and also
-//! provided below (serially; upstream parallelizes over samples).
+// Arc-length parameterization of point sequences (curves): accumulate
+// segment lengths, find the segment/factor for a sample length, and
+// interpolate values. `math::distance`/`math::interpolate` become the
+// [`LengthValue`] trait, implemented for scalars and 2/3/4-vectors.
+// The `sample_uniform*`/`sample_at_lengths` functions declared here are
+// implemented in the `intern/length_parameterize.cc` port and also
+// provided below (serially; upstream parallelizes over samples).
 
 /// Values that can be measured and interpolated along a sequence.
 pub trait LengthValue: Copy {

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/compression.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/compression.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/compression.cc";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 44;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Transpose+delta filter implementation (see the header port).
-//! Byte arithmetic wraps, as in the C++ `uint8_t` code.
+// Transpose+delta filter implementation (see the header port).
+// Byte arithmetic wraps, as in the C++ `uint8_t` code.
 
 /// Output is first byte of all items (delta-coded), then second, etc.
 pub fn filter_transpose_delta(src: &[u8], dst: &mut [u8], items_num: usize, item_size: usize) {

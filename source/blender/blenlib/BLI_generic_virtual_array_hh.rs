@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenlib/BLI_generic_virtual_array.hh`
-//! (commit 7d892b4e). `blender::GVArray`/`GVMutableArray`: type-erased
-//! virtual arrays (span-backed, single-value, or computed per index) where
-//! the element type is known only at runtime via `CPPType`. Here the runtime
-//! type is described by `TypeInfo` (name, size, alignment, `TypeId`) and
-//! elements travel as byte chunks; typed accessors reinterpret via
-//! `bytemuck`-free `read_unaligned` for `Copy` types.
-//! Omitted: `CPPType` integration, `VArray<T>` interop templates
-//! (`GVArrayImpl_For_VArray` etc.), `AnyDerived` small-buffer impl storage
-//! (boxed instead), implicit-sharing ownership.
+// Rust port of `source/blender/blenlib/BLI_generic_virtual_array.hh`
+// (commit 7d892b4e). `blender::GVArray`/`GVMutableArray`: type-erased
+// virtual arrays (span-backed, single-value, or computed per index) where
+// the element type is known only at runtime via `CPPType`. Here the runtime
+// type is described by `TypeInfo` (name, size, alignment, `TypeId`) and
+// elements travel as byte chunks; typed accessors reinterpret via
+// `bytemuck`-free `read_unaligned` for `Copy` types.
+// Omitted: `CPPType` integration, `VArray<T>` interop templates
+// (`GVArrayImpl_For_VArray` etc.), `AnyDerived` small-buffer impl storage
+// (boxed instead), implicit-sharing ownership.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_generic_virtual_array.hh";

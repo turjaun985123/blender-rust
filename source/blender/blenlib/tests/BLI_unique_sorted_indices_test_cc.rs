@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_unique_sorted_indices_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (unique-sorted-indices helpers) below the header consts.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_unique_sorted_indices_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (unique-sorted-indices helpers) below the header consts.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_unique_sorted_indices_test.cc";

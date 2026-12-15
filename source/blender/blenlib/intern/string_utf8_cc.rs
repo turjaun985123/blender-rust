@@ -1,21 +1,21 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/string_utf8.cc`.
-//!
-//! Upstream commit: 7d892b4e. Functions work on byte slices (invalid UTF-8
-//! is a first-class input upstream, so `&str` would be wrong); invalid
-//! bytes count as one character / are copied as-is where upstream does so.
-//! Decoding follows RFC 3629 (overlong forms, surrogates and values above
-//! U+10FFFF are errors), matching `utf8_char_size_checked`/`utf8_char_decode`.
-//!
-//! Omissions (why `written-partial`):
-//! - `BLI_snprintf_utf8` family does not interpret C format strings;
-//!   `snprintf_utf8`/`snprintf_utf8_rlen` take pre-formatted text and keep
-//!   the truncation semantics (never splitting a character).
-//! - `BLI_wcwidth_or_error` approximates Markus Kuhn's `mk_wcwidth` table
-//!   with the standard combining/wide ranges instead of the exact table.
-//! - UTF32 case conversion uses Rust's Unicode case mapping restricted to
-//!   single-char results (multi-char mappings like ß->SS stay unchanged,
-//!   as upstream) instead of upstream's hand-written range tables.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/string_utf8.cc`.
+//
+// Upstream commit: 7d892b4e. Functions work on byte slices (invalid UTF-8
+// is a first-class input upstream, so `&str` would be wrong); invalid
+// bytes count as one character / are copied as-is where upstream does so.
+// Decoding follows RFC 3629 (overlong forms, surrogates and values above
+// U+10FFFF are errors), matching `utf8_char_size_checked`/`utf8_char_decode`.
+//
+// Omissions (why `written-partial`):
+// - `BLI_snprintf_utf8` family does not interpret C format strings;
+//   `snprintf_utf8`/`snprintf_utf8_rlen` take pre-formatted text and keep
+//   the truncation semantics (never splitting a character).
+// - `BLI_wcwidth_or_error` approximates Markus Kuhn's `mk_wcwidth` table
+//   with the standard combining/wide ranges instead of the exact table.
+// - UTF32 case conversion uses Rust's Unicode case mapping restricted to
+//   single-char results (multi-char mappings like ß->SS stay unchanged,
+//   as upstream) instead of upstream's hand-written range tables.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/string_utf8.cc";

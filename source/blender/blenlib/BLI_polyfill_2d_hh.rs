@@ -1,4 +1,4 @@
-//! Polygon triangulation declaration (upstream `BLI_polyfill_2d.hh`; ear-clipping impl).
+// Polygon triangulation declaration (upstream `BLI_polyfill_2d.hh`; ear-clipping impl).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_polyfill_2d.hh";
 pub const ORIGINAL_LINES: u32 = 66;
 pub const STATUS: &str = "written";

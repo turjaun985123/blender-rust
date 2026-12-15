@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_linklist.hh";
 pub const ORIGINAL_LINES: u32 = 94;
 pub const STATUS: &str = "written";
 
-//! Singly linked list of payload pointers (`LinkNode`,
-//! `LinkNodePair`, `BLI_linklist_*` declarations). Implementation
-//! is in `intern/BLI_linklist.cc`; this header port provides the
-//! same operations over an owned node chain. Arena/mempool/alloca
-//! variants collapse into the plain ones (ownership is uniform).
+// Singly linked list of payload pointers (`LinkNode`,
+// `LinkNodePair`, `BLI_linklist_*` declarations). Implementation
+// is in `intern/BLI_linklist.cc`; this header port provides the
+// same operations over an owned node chain. Arena/mempool/alloca
+// variants collapse into the plain ones (ownership is uniform).
 
 /// One node (`LinkNode`): payload plus next pointer.
 #[derive(Debug)]

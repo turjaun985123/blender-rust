@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/performance/CMakeLists.txt` (commit 7d892b4e).
-//! Write-only conversion: the CMake data is represented as const data; the
-//! test below checks it matches the upstream file. No build is performed.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/performance/CMakeLists.txt` (commit 7d892b4e).
+// Write-only conversion: the CMake data is represented as const data; the
+// test below checks it matches the upstream file. No build is performed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/performance/CMakeLists.txt";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/system_win32.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/system_win32.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/system_win32.cc";
@@ -9,15 +9,15 @@ pub const ORIGINAL_LINES: u32 = 707;
 pub const STATUS: &str = "written-partial";
 
 
-//! Windows crash reporting: exception description/record formatting,
-//! stack/module/thread traces, symbol loading, OS info, and the crash
-//! dialog (restart / report bug / view log / close).
-//!
-//! Omissions: all Win32/DbgHelp calls (StackWalk64, SymFromAddr,
-//! Toolhelp snapshots, TaskDialogIndirect, ShellExecuteW, GetVersionEx)
-//! have no std equivalent; the formatting, code tables, URL building and
-//! dialog decision logic are ported as pure functions over plain data
-//! that a platform layer would fill from those APIs.
+// Windows crash reporting: exception description/record formatting,
+// stack/module/thread traces, symbol loading, OS info, and the crash
+// dialog (restart / report bug / view log / close).
+//
+// Omissions: all Win32/DbgHelp calls (StackWalk64, SymFromAddr,
+// Toolhelp snapshots, TaskDialogIndirect, ShellExecuteW, GetVersionEx)
+// have no std equivalent; the formatting, code tables, URL building and
+// dialog decision logic are ported as pure functions over plain data
+// that a platform layer would fill from those APIs.
 
 use std::fmt::Write as _;
 

@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_probing_strategies.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Probing strategies for open-addressing hash tables. Each yields a sequence
-//! of hash values from an initial hash; `linear_steps` bounds consecutive
-//! slots tried between jumps. Every strategy eventually yields every `u64`.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_probing_strategies.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Probing strategies for open-addressing hash tables. Each yields a sequence
+// of hash values from an initial hash; `linear_steps` bounds consecutive
+// slots tried between jumps. Every strategy eventually yields every `u64`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_probing_strategies.hh";
 pub const ORIGINAL_LINES: u32 = 232;

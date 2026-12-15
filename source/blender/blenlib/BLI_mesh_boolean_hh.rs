@@ -1,4 +1,4 @@
-//! Mesh boolean interface (upstream `BLI_mesh_boolean.hh`, WITH_GMP).
+// Mesh boolean interface (upstream `BLI_mesh_boolean.hh`, WITH_GMP).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_mesh_boolean.hh";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial: face-classification boolean (centroid inside test); intersecting faces are not split (exact CDT/GMP path in intern/mesh_boolean.cc omitted)";

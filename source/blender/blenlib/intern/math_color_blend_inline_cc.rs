@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender
-//! `source/blender/blenlib/intern/math_color_blend_inline.cc` (commit 7d892b4e).
-//! Byte colors are straight-alpha; float colors are pre-multiplied alpha.
-//! Where upstream leaves `dst[3]` untouched, the returned alpha is `src1[3]`.
+// Rust equivalent of upstream Blender
+// `source/blender/blenlib/intern/math_color_blend_inline.cc` (commit 7d892b4e).
+// Byte colors are straight-alpha; float colors are pre-multiplied alpha.
+// Where upstream leaves `dst[3]` untouched, the returned alpha is `src1[3]`.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_color_blend_inline.cc";
 pub const ORIGINAL_LINES: u32 = 1139;
 pub const STATUS: &str = "written";

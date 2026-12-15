@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/task_scheduler.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/task_scheduler.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/task_scheduler.cc";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 125;
 pub const STATUS: &str = "written-partial";
 
 
-//! Task scheduler initialization: thread-count override (TBB
-//! `global_control::max_allowed_parallelism` upstream), flush-denormals
-//! observer, and task isolation entry point.
-//!
-//! Omissions: no TBB arena, so isolation only blocks lazy-threading hints
-//! and records depth; flush-to-zero is set on the calling thread via
-//! MXCSR on x86_64 and remembered for worker threads to apply — std
-//! threads spawned elsewhere do not automatically inherit it.
+// Task scheduler initialization: thread-count override (TBB
+// `global_control::max_allowed_parallelism` upstream), flush-denormals
+// observer, and task isolation entry point.
+//
+// Omissions: no TBB arena, so isolation only blocks lazy-threading hints
+// and records depth; flush-to-zero is set on the calling thread via
+// MXCSR on x86_64 and remembered for worker threads to apply — std
+// threads spawned elsewhere do not automatically inherit it.
 
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicUsize, Ordering};
 

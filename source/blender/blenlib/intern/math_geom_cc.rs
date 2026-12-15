@@ -1,20 +1,20 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/math_geom.cc`.
-//!
-//! Upstream commit: 7d892b4e. Column-major matrices (`m[col][row]`),
-//! planes as `[nx, ny, nz, d]` with `n . p + d = 0`. Out-parameters become
-//! return values (tuples where upstream writes several results).
-//!
-//! Partial-port notes (why STATUS is not plain "written"):
-//! - `isect_ray_tri_watertight_v3*` is provided as a Möller–Trumbore test
-//!   with the same hit/distance contract, not the watertight shear
-//!   formulation, so edge-adjacent rays may differ in the last ulp.
-//! - Omitted: `isect_sweeping_sphere_tri_v3`, `vcloud_estimate_transform_v3`,
-//!   `geodesic_distance_propagate_across_triangle`, the projected-AABB
-//!   distance precalc pair (`dist_squared_to_projected_aabb*`), and the
-//!   exact integer/epsilon return-code variants of the segment/line
-//!   intersection family (the boolean/point forms are covered).
-//! - `interp_weights_poly_*` uses mean-value coordinates computed in `f64`
-//!   without upstream's precision-rescaling pass.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/math_geom.cc`.
+//
+// Upstream commit: 7d892b4e. Column-major matrices (`m[col][row]`),
+// planes as `[nx, ny, nz, d]` with `n . p + d = 0`. Out-parameters become
+// return values (tuples where upstream writes several results).
+//
+// Partial-port notes (why STATUS is not plain "written"):
+// - `isect_ray_tri_watertight_v3*` is provided as a Möller–Trumbore test
+//   with the same hit/distance contract, not the watertight shear
+//   formulation, so edge-adjacent rays may differ in the last ulp.
+// - Omitted: `isect_sweeping_sphere_tri_v3`, `vcloud_estimate_transform_v3`,
+//   `geodesic_distance_propagate_across_triangle`, the projected-AABB
+//   distance precalc pair (`dist_squared_to_projected_aabb*`), and the
+//   exact integer/epsilon return-code variants of the segment/line
+//   intersection family (the boolean/point forms are covered).
+// - `interp_weights_poly_*` uses mean-value coordinates computed in `f64`
+//   without upstream's precision-rescaling pass.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_geom.cc";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_rect.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_rect.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_rect.hh";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 220;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Axis-aligned rectangles `rcti`/`rctf` and the `BLI_rct*` operations
-//! declared in the header, as methods plus free-function wrappers.
-//!
-//! Omissions/uncertainties: the definitions live in `intern/rect.cc`,
-//! which is not part of this batch, so exact boundary conventions are
-//! reconstructed from the declarations: point/axis intersection treats
-//! max as exclusive (UI convention), segment/circle tests are inclusive,
-//! and `pad_y`/`clamp` corner priority may differ in edge cases.
-//! `print_rct*` returns a `String` instead of printing.
+// Axis-aligned rectangles `rcti`/`rctf` and the `BLI_rct*` operations
+// declared in the header, as methods plus free-function wrappers.
+//
+// Omissions/uncertainties: the definitions live in `intern/rect.cc`,
+// which is not part of this batch, so exact boundary conventions are
+// reconstructed from the declarations: point/axis intersection treats
+// max as exclusive (UI convention), segment/circle tests are inclusive,
+// and `pad_y`/`clamp` corner priority may differ in edge cases.
+// `print_rct*` returns a `String` instead of printing.
 
 /// Integer rectangle (`rcti`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

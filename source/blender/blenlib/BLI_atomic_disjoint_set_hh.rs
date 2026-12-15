@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_atomic_disjoint_set.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_atomic_disjoint_set.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_atomic_disjoint_set.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 159;
 pub const STATUS: &str = "written";
 
 
-//! Thread-safe disjoint set (union-find), after Anderson & Woll's
-//! wait-free parallel union-find. Each item packs parent+rank into one
-//! atomic word so it updates atomically (upstream `std::atomic<Item>`).
+// Thread-safe disjoint set (union-find), after Anderson & Woll's
+// wait-free parallel union-find. Each item packs parent+rank into one
+// atomic word so it updates atomically (upstream `std::atomic<Item>`).
 
 use std::sync::atomic::{AtomicU64, Ordering};
 

@@ -1,18 +1,18 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/path_utils.cc`.
-//!
-//! Upstream commit: 7d892b4e. Original names in doc comments. Paths are
-//! `String`/`&str` (Blender paths are UTF-8); fixed `FILE_MAX` buffers
-//! become owned strings, with `*_into` buffer forms where upstream
-//! truncation is observable. Blender semantics preserved throughout:
-//! `//` = blend-file-relative, only `/` separates on Unix (both on
-//! Windows), `BLI_path_slash_find`/`_rfind` always accept both slashes.
-//!
-//! Omissions (why `written-partial`): Windows-only behaviour that needs
-//! Win32 APIs (`BLI_windows_get_default_root_dir` fallbacks in
-//! `BLI_path_abs`/`BLI_path_rel`, UTF-16 conversion in
-//! `BLI_path_normalize_unc`) is implemented in portable string form;
-//! `BLI_path_program_extensions_add_win32` uses `PATHEXT` on all platforms.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/path_utils.cc`.
+//
+// Upstream commit: 7d892b4e. Original names in doc comments. Paths are
+// `String`/`&str` (Blender paths are UTF-8); fixed `FILE_MAX` buffers
+// become owned strings, with `*_into` buffer forms where upstream
+// truncation is observable. Blender semantics preserved throughout:
+// `//` = blend-file-relative, only `/` separates on Unix (both on
+// Windows), `BLI_path_slash_find`/`_rfind` always accept both slashes.
+//
+// Omissions (why `written-partial`): Windows-only behaviour that needs
+// Win32 APIs (`BLI_windows_get_default_root_dir` fallbacks in
+// `BLI_path_abs`/`BLI_path_rel`, UTF-16 conversion in
+// `BLI_path_normalize_unc`) is implemented in portable string form;
+// `BLI_path_program_extensions_add_win32` uses `PATHEXT` on all platforms.
 
 use std::cmp::Ordering;
 use std::path::Path;

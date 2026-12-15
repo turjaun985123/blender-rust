@@ -1,28 +1,28 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/mesh_intersect.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Exact-arithmetic mesh intersection (`blender::meshintersect`): given a
-//! triangle mesh, subdivide triangles along their intersection segments
-//! with other triangles so the result is intersection-free
-//! (`trimesh_self_intersect`, `trimesh_nary_intersect`), plus polygon
-//! triangulation (`triangulate_polymesh`). Vertices/faces live in an
-//! `IMeshArena` that de-duplicates vertices by coordinate; faces carry
-//! `orig` indices back to the caller's mesh and `is_intersect` edge flags.
-//!
-//! Omissions (hence `written-partial`): upstream computes in exact
-//! rational arithmetic (GMP `mpq3`, filtered predicates, canonical exact
-//! planes), finds candidate pairs with a BVH (`TriOverlaps`), clusters
-//! coplanar triangles (`CoplanarCluster`) and re-triangulates each
-//! subdivided triangle with a constrained Delaunay triangulation
-//! (`CDT_data`, `do_cdt`). This port uses `f64` with an epsilon
-//! predicate, brute-force pair testing with bounding-box rejection, and
-//! subdivides by recursively clipping a triangle polygon against the
-//! other triangle's plane (extra cuts along plane extensions, same
-//! intersection-free guarantee for non-coplanar pairs). Coplanar
-//! overlapping triangles are passed through unsubdivided (upstream
-//! duplicates the overlap region), and exactness/robustness on
-//! near-degenerate input is weaker. Perf counters and OBJ debug output
-//! are omitted.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/mesh_intersect.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Exact-arithmetic mesh intersection (`blender::meshintersect`): given a
+// triangle mesh, subdivide triangles along their intersection segments
+// with other triangles so the result is intersection-free
+// (`trimesh_self_intersect`, `trimesh_nary_intersect`), plus polygon
+// triangulation (`triangulate_polymesh`). Vertices/faces live in an
+// `IMeshArena` that de-duplicates vertices by coordinate; faces carry
+// `orig` indices back to the caller's mesh and `is_intersect` edge flags.
+//
+// Omissions (hence `written-partial`): upstream computes in exact
+// rational arithmetic (GMP `mpq3`, filtered predicates, canonical exact
+// planes), finds candidate pairs with a BVH (`TriOverlaps`), clusters
+// coplanar triangles (`CoplanarCluster`) and re-triangulates each
+// subdivided triangle with a constrained Delaunay triangulation
+// (`CDT_data`, `do_cdt`). This port uses `f64` with an epsilon
+// predicate, brute-force pair testing with bounding-box rejection, and
+// subdivides by recursively clipping a triangle polygon against the
+// other triangle's plane (extra cuts along plane extensions, same
+// intersection-free guarantee for non-coplanar pairs). Coplanar
+// overlapping triangles are passed through unsubdivided (upstream
+// duplicates the overlap region), and exactness/robustness on
+// near-degenerate input is weaker. Perf counters and OBJ debug output
+// are omitted.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/mesh_intersect.cc";

@@ -1,22 +1,22 @@
-//! Rust equivalent of upstream Blender file
-//! `source/blender/blenlib/intern/math_boolean.cc` (upstream commit 7d892b4e):
-//! Shewchuk-style robust geometric predicates in `blender::robust_pred`
-//! (`orient2d`, `orient3d`, `incircle`, `insphere`, plus `*_fast` variants),
-//! and the exact rational (`mpq2`/`mpq3`) overloads used by the boolean solver.
-//!
-//! Implementation note: instead of porting the floating-point expansion
-//! arithmetic (`fast_expansion_sum_zeroelim`, `scale_expansion_zeroelim`,
-//! `estimate`, the `*adapt` stages and `exactinit`'s error bounds), the sign is
-//! computed exactly with arbitrary-precision integer arithmetic. Every finite
-//! `f64` is a dyadic rational `mantissa * 2^exp`; aligning exponents turns each
-//! predicate determinant into an exact integer determinant whose sign is the
-//! robust result. This is slower than the adaptive filter but always exact,
-//! including for subnormals. Non-finite inputs have no meaningful sign and
-//! yield `0` (the C++ is undefined there).
-//!
-//! Omitted (hence `written-partial`): the expansion-arithmetic internals named
-//! above and `exactinit`/`RobustInitCaller` as stateful machinery (a no-op
-//! `exactinit` is kept for API parity). All public predicates are covered.
+// Rust equivalent of upstream Blender file
+// `source/blender/blenlib/intern/math_boolean.cc` (upstream commit 7d892b4e):
+// Shewchuk-style robust geometric predicates in `blender::robust_pred`
+// (`orient2d`, `orient3d`, `incircle`, `insphere`, plus `*_fast` variants),
+// and the exact rational (`mpq2`/`mpq3`) overloads used by the boolean solver.
+//
+// Implementation note: instead of porting the floating-point expansion
+// arithmetic (`fast_expansion_sum_zeroelim`, `scale_expansion_zeroelim`,
+// `estimate`, the `*adapt` stages and `exactinit`'s error bounds), the sign is
+// computed exactly with arbitrary-precision integer arithmetic. Every finite
+// `f64` is a dyadic rational `mantissa * 2^exp`; aligning exponents turns each
+// predicate determinant into an exact integer determinant whose sign is the
+// robust result. This is slower than the adaptive filter but always exact,
+// including for subnormals. Non-finite inputs have no meaningful sign and
+// yield `0` (the C++ is undefined there).
+//
+// Omitted (hence `written-partial`): the expansion-arithmetic internals named
+// above and `exactinit`/`RobustInitCaller` as stateful machinery (a no-op
+// `exactinit` is kept for API parity). All public predicates are covered.
 
 use std::cmp::Ordering;
 

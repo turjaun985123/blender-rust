@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_memblock.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_memblock.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_memblock.cc";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 182;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Dead-simple fast allocator for many same-size elements: elements are
-//! bump-allocated from zero-initialized 32-byte-aligned chunks, never
-//! moved, and only released wholesale by clear/destroy. This mirrors the
-//! upstream bookkeeping (`elem_next`, `elem_last`, chunk list growth in
-//! steps of 16) including its clear-time free-callback range.
+// Dead-simple fast allocator for many same-size elements: elements are
+// bump-allocated from zero-initialized 32-byte-aligned chunks, never
+// moved, and only released wholesale by clear/destroy. This mirrors the
+// upstream bookkeeping (`elem_next`, `elem_last`, chunk list growth in
+// steps of 16) including its clear-time free-callback range.
 
 use std::alloc::{alloc_zeroed, dealloc, Layout};
 

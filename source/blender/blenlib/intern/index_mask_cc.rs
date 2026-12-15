@@ -1,21 +1,21 @@
-//! Conversion of `source/blender/blenlib/intern/index_mask.cc`.
-//! Original: out-of-line `IndexMask` implementation — slicing/shifting,
-//! `from_segments` (+ `consolidate_index_mask_segments`), constructors
-//! `from_indices/bits/bools(_inverse)/ranges/grouped_indices/union/
-//! difference/intersection/initializers/predicate/batch_predicate`,
-//! `complement`, `to_indices`, `set_bits/to_bits/to_bools`, `to_ranges
-//! (_invert)`, `find(_larger/smaller_equal)`, `contains`, `from_repeating`,
-//! `from_every_nth`, `foreach_segment_zipped`, equality, `from_group_ids`,
-//! `foreach_group_with_indices`, `random_mask`, `build_reverse_map`,
-//! static index array/mask helpers, stream output.
-//! Rust: owning sorted-unique `Vec<i64>` mask (the header conversion in
-//! `BLI_index_mask_hh.rs` carries the segment view API; this file is
-//! self-contained as modules are not yet wired). Parallel segment
-//! collection (`ParallelSegmentsCollector`) becomes serial construction.
-//! Omissions (written-partial): segment/allocator storage layout, parallel
-//! construction and foreach, batch-predicate bit-parallel fast paths
-//! (semantics via per-index predicate), `VArray`/`BitSpan` typed overloads
-//! (slice equivalents), upstream RNG stream for `random_mask` (seeded LCG).
+// Conversion of `source/blender/blenlib/intern/index_mask.cc`.
+// Original: out-of-line `IndexMask` implementation — slicing/shifting,
+// `from_segments` (+ `consolidate_index_mask_segments`), constructors
+// `from_indices/bits/bools(_inverse)/ranges/grouped_indices/union/
+// difference/intersection/initializers/predicate/batch_predicate`,
+// `complement`, `to_indices`, `set_bits/to_bits/to_bools`, `to_ranges
+// (_invert)`, `find(_larger/smaller_equal)`, `contains`, `from_repeating`,
+// `from_every_nth`, `foreach_segment_zipped`, equality, `from_group_ids`,
+// `foreach_group_with_indices`, `random_mask`, `build_reverse_map`,
+// static index array/mask helpers, stream output.
+// Rust: owning sorted-unique `Vec<i64>` mask (the header conversion in
+// `BLI_index_mask_hh.rs` carries the segment view API; this file is
+// self-contained as modules are not yet wired). Parallel segment
+// collection (`ParallelSegmentsCollector`) becomes serial construction.
+// Omissions (written-partial): segment/allocator storage layout, parallel
+// construction and foreach, batch-predicate bit-parallel fast paths
+// (semantics via per-index predicate), `VArray`/`BitSpan` typed overloads
+// (slice equivalents), upstream RNG stream for `random_mask` (seeded LCG).
 
 use std::collections::BTreeSet;
 

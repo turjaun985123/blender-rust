@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/quadric.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/quadric.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/quadric.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 163;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Quadric error metrics: a symmetric 4x4 form stored as 10 doubles,
-//! used for mesh simplification. Internal math is `f64` for precision
-//! even where callers use floats, as upstream notes.
+// Quadric error metrics: a symmetric 4x4 form stored as 10 doubles,
+// used for mesh simplification. Internal math is `f64` for precision
+// even where callers use floats, as upstream notes.
 
 /// Quadric coefficients for plane `(a, b, c, d)` outer products.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

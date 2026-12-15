@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenlib/tests/BLI_mesh_intersect_test.cc`.
-//! Upstream commit: 7d892b4e.
-//! Status: written (written, unverified; no build run).
-//! The subject is a self-contained minimal local exact-arithmetic
-//! triangle-mesh intersection: rational (i128 fraction) vertices,
-//! pairwise triangle intersection segments collected as constraints
-//! per face, then constrained triangulation of each face (point
-//! insertion, constraint edge flips, Delaunay flips). It was derived
-//! from the behaviour the tests assert; no copied upstream code.
-//! Polygon triangulation is a fan (only face counts are asserted).
-//! The perf cases are behind `DO_PERF_TESTS 0` upstream; they are
-//! ported as ignored benchmark-style tests with timing loops.
+// Rust port of upstream Blender file
+// `source/blender/blenlib/tests/BLI_mesh_intersect_test.cc`.
+// Upstream commit: 7d892b4e.
+// Status: written (written, unverified; no build run).
+// The subject is a self-contained minimal local exact-arithmetic
+// triangle-mesh intersection: rational (i128 fraction) vertices,
+// pairwise triangle intersection segments collected as constraints
+// per face, then constrained triangulation of each face (point
+// insertion, constraint edge flips, Delaunay flips). It was derived
+// from the behaviour the tests assert; no copied upstream code.
+// Polygon triangulation is a fan (only face counts are asserted).
+// The perf cases are behind `DO_PERF_TESTS 0` upstream; they are
+// ported as ignored benchmark-style tests with timing loops.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_mesh_intersect_test.cc";
 pub const ORIGINAL_LINES: u32 = 1279;

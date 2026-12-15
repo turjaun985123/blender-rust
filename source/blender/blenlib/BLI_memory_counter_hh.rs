@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_counter.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_memory_counter.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_memory_counter.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 70;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Memory counting that avoids double-counting shared data.
+// Memory counting that avoids double-counting shared data.
 use std::collections::HashSet;
 use std::rc::{Rc, Weak};
 

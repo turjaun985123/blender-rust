@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_allocator.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_allocator.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_allocator.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 135;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Allocators used by blenlib containers. The interface is deliberately
-//! minimal: allocate raw bytes with an alignment, deallocate by pointer.
-//! Upstream's guarded allocator (`MEM_*`) is represented by the system
-//! allocator here; the raw allocator keeps its offset-header scheme.
+// Allocators used by blenlib containers. The interface is deliberately
+// minimal: allocate raw bytes with an alignment, deallocate by pointer.
+// Upstream's guarded allocator (`MEM_*`) is represented by the system
+// allocator here; the raw allocator keeps its offset-header scheme.
 
 use std::alloc::{alloc, alloc_zeroed, dealloc, Layout};
 use std::ptr::NonNull;

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_heap.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_heap.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_heap.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 79;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Min-heap / priority queue with stable node handles supporting removal
-//! and value updates (upstream `Heap`/`HeapNode`, pointer payload typed).
+// Min-heap / priority queue with stable node handles supporting removal
+// and value updates (upstream `Heap`/`HeapNode`, pointer payload typed).
 
 /// Stable handle to a heap node (recycled slots bump the generation).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_color.cc`
-//! (commit 7d892b4e). Out-pointer APIs return tuples/arrays; `*_compat` variants
-//! take and return the previous HSV/HSL value. SIMD sRGB paths are scalar
-//! equivalents (exact `powf` instead of the fast approximations).
+// Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_color.cc`
+// (commit 7d892b4e). Out-pointer APIs return tuples/arrays; `*_compat` variants
+// take and return the previous HSV/HSL value. SIMD sRGB paths are scalar
+// equivalents (exact `powf` instead of the fast approximations).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_color.cc";
 pub const ORIGINAL_LINES: u32 = 1016;
 pub const STATUS: &str = "written";

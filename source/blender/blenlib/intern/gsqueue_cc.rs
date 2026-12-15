@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/gsqueue.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/gsqueue.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/gsqueue.cc";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 172;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Generic structure queue (`BLI_gsqueue_*`): FIFO of fixed-size elements
-//! in 64 KiB chunks (at least 32 elements per chunk), chunks reused.
+// Generic structure queue (`BLI_gsqueue_*`): FIFO of fixed-size elements
+// in 64 KiB chunks (at least 32 elements per chunk), chunks reused.
 
 use std::collections::VecDeque;
 

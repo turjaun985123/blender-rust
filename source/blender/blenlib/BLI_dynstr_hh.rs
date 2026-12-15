@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_dynstr.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_dynstr.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_dynstr.hh";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 106;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Dynamically sized string builder ADT: append pieces, then flatten to
-//! one string. This header port provides the type and the `BLI_dynstr_*`
-//! free functions; the chunk-list implementation is in the
-//! `intern/BLI_dynstr.cc` port. `printf`-style `appendf` becomes
-//! `format_args!`-based [`DynStr::append_fmt`].
+// Dynamically sized string builder ADT: append pieces, then flatten to
+// one string. This header port provides the type and the `BLI_dynstr_*`
+// free functions; the chunk-list implementation is in the
+// `intern/BLI_dynstr.cc` port. `printf`-style `appendf` becomes
+// `format_args!`-based [`DynStr::append_fmt`].
 
 use std::fmt::Write as _;
 

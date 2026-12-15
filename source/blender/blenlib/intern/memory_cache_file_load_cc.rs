@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/memory_cache_file_load.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/memory_cache_file_load.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/memory_cache_file_load.cc";
 pub const ORIGINAL_LINES: u32 = 147;
 pub const STATUS: &str = "written-partial";
 
-//! File-mtime-aware cache loading (`memory_cache::get_loaded_base`):
-//! a `LoadFileKey` (paths + loader key) is cached; before lookup,
-//! file modification times are compared against a global stat map
-//! and entries referencing changed files are invalidated.
-//! Omitted: integration with the global `memory_cache` registry and
-//! `GenericKey` polymorphism — loader identity is a string key and
-//! values are `Arc<dyn Any>` downcast on retrieval.
+// File-mtime-aware cache loading (`memory_cache::get_loaded_base`):
+// a `LoadFileKey` (paths + loader key) is cached; before lookup,
+// file modification times are compared against a global stat map
+// and entries referencing changed files are invalidated.
+// Omitted: integration with the global `memory_cache` registry and
+// `GenericKey` polymorphism — loader identity is a string key and
+// values are `Arc<dyn Any>` downcast on retrieval.
 
 use std::any::Any;
 use std::collections::{HashMap, HashSet};

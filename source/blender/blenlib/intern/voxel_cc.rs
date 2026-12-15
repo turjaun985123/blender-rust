@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/voxel.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/voxel.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/voxel.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 87;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Voxel grid sampling: trilinear interpolation over a dense float grid
-//! with coordinates in [0, 1] mapped to voxel centers, clamped at the
-//! borders.
+// Voxel grid sampling: trilinear interpolation over a dense float grid
+// with coordinates in [0, 1] mapped to voxel centers, clamped at the
+// borders.
 
 /// Flat index of voxel (x, y, z) (`BLI_VOXEL_INDEX`).
 pub fn voxel_index(x: usize, y: usize, z: usize, res: [usize; 3]) -> usize {

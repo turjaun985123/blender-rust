@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_math_rotation_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! 36 of 37 gtest cases ported with the same inputs/assertions.
-//! Omission: `DualQuaternionFromMatrix` — the exact dual-quaternion
-//! extraction from (mat, basemat) could not be reproduced from the
-//! test data alone, so that case is not ported rather than faked.
-//! Minimal local subject (marked): quaternion / axis-angle / Euler /
-//! Cartesian-basis / dual-quaternion math in f64 (inputs are the
-//! upstream f32 values). Where upstream cross-checks a legacy C
-//! function against the C++ one (tracking, axis conversion, dual-quat
-//! transform), both sides share the local core implementation.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_math_rotation_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// 36 of 37 gtest cases ported with the same inputs/assertions.
+// Omission: `DualQuaternionFromMatrix` — the exact dual-quaternion
+// extraction from (mat, basemat) could not be reproduced from the
+// test data alone, so that case is not ported rather than faked.
+// Minimal local subject (marked): quaternion / axis-angle / Euler /
+// Cartesian-basis / dual-quaternion math in f64 (inputs are the
+// upstream f32 values). Where upstream cross-checks a legacy C
+// function against the C++ one (tracking, axis conversion, dual-quat
+// transform), both sides share the local core implementation.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_math_rotation_test.cc";

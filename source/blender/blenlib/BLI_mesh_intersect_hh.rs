@@ -1,4 +1,4 @@
-//! Exact-mesh intersection types (upstream `BLI_mesh_intersect.hh`).
+// Exact-mesh intersection types (upstream `BLI_mesh_intersect.hh`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_mesh_intersect.hh";
 pub const ORIGINAL_LINES: u32 = 411;
 pub const STATUS: &str = "written-partial: f64 coords instead of GMP mpq exact; intersect algorithms (intern/mesh_intersect.cc) reduced to bbox candidates + fan triangulation";

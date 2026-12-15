@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_time_utildefines.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_time_utildefines.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_time_utildefines.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 115;
 pub const STATUS: &str = "written-partial";
 
 
-//! Timing/benchmark utility macros, as Rust macros + a small accumulator
-//! type. Omissions: `AT` (file:line) printing is approximated with
-//! `file!():line!()` at the macro call site; averaged statics are explicit; macros assume this module is
-//! reachable as `crate::bli_time_utildefines_hh`.
+// Timing/benchmark utility macros, as Rust macros + a small accumulator
+// type. Omissions: `AT` (file:line) printing is approximated with
+// `file!():line!()` at the macro call site; averaged statics are explicit; macros assume this module is
+// reachable as `crate::bli_time_utildefines_hh`.
 
 use std::sync::OnceLock;
 use std::time::Instant;

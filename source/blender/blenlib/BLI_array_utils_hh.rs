@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/blenlib/BLI_array_utils.hh` (commit 7d892b4e).
-//! `blender::array_utils`: copy/scatter/gather between spans, group-wise
-//! copies via offset indices, boolean utilities, index counting and ID
-//! compaction. Execution is serial here; upstream `exec_mode` parallelism
-//! only changes scheduling, not results (grain-size helper kept).
-//! Omitted: `GVArray`/`GSpan` type-erased overloads and `IndexMask` types
-//! (masks are `&[i32]` index lists), `bytes_type` copy-type optimisation.
+// Rust port of `source/blender/blenlib/BLI_array_utils.hh` (commit 7d892b4e).
+// `blender::array_utils`: copy/scatter/gather between spans, group-wise
+// copies via offset indices, boolean utilities, index counting and ID
+// compaction. Execution is serial here; upstream `exec_mode` parallelism
+// only changes scheduling, not results (grain-size helper kept).
+// Omitted: `GVArray`/`GSpan` type-erased overloads and `IndexMask` types
+// (masks are `&[i32]` index lists), `bytes_type` copy-type optimisation.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_array_utils.hh";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_compute_context.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_compute_context.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_compute_context.hh";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 174;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Compute contexts identify where a value was computed (e.g. a geometry
-//! nodes socket inside nested node groups). Each context links to its
-//! parent and hashes to a fixed-size [`ComputeContextHash`] combining the
-//! whole path, computed lazily.
-//!
-//! Omissions: hashing uses a local 128-bit mixer instead of XXH3-128, so
-//! hash values differ from upstream (the `.cc` port has the same note);
-//! subclassing becomes a label + hash-input closure stored in the node,
-//! and parents are shared via `Rc` instead of raw pointers.
+// Compute contexts identify where a value was computed (e.g. a geometry
+// nodes socket inside nested node groups). Each context links to its
+// parent and hashes to a fixed-size [`ComputeContextHash`] combining the
+// whole path, computed lazily.
+//
+// Omissions: hashing uses a local 128-bit mixer instead of XXH3-128, so
+// hash values differ from upstream (the `.cc` port has the same note);
+// subclassing becomes a label + hash-input closure stored in the node,
+// and parents are shared via `Rc` instead of raw pointers.
 
 use std::cell::OnceCell;
 use std::fmt;

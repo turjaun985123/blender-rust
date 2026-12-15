@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_offset_indices.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_offset_indices.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_offset_indices.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 293;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! `OffsetIndices`: a wrapper over increasing offsets encoding consecutive
-//! ranges (group `i` is `[offsets[i], offsets[i+1])`), plus the free
-//! functions declared in the header. Mask arguments are represented as
-//! sorted index slices (the `IndexMask` content).
+// `OffsetIndices`: a wrapper over increasing offsets encoding consecutive
+// ranges (group `i` is `[offsets[i], offsets[i+1])`), plus the free
+// functions declared in the header. Mask arguments are represented as
+// sorted index slices (the `IndexMask` content).
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct IndexRange { pub start: i64, pub size: i64 }

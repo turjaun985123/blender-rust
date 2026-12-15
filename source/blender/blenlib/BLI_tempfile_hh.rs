@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_tempfile.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_tempfile.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_tempfile.hh";
 pub const ORIGINAL_LINES: u32 = 35;
 pub const STATUS: &str = "written";
 
-//! Temporary-directory lookup. The implementations live in
-//! `intern/tempfile.cc`; this header only declares them, so the Rust
-//! port provides the same two entry points (see that file's port for
-//! the shared logic notes).
+// Temporary-directory lookup. The implementations live in
+// `intern/tempfile.cc`; this header only declares them, so the Rust
+// port provides the same two entry points (see that file's port for
+// the shared logic notes).
 
 use std::path::PathBuf;
 

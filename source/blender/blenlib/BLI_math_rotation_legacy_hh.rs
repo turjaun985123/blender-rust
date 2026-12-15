@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/BLI_math_rotation_legacy.hh` (upstream
-//! commit 7d892b4e): the two legacy axis-rotation helpers in namespace
-//! `blender::math`.
-//!
-//! Upstream the header only declares them (definitions live in
-//! `intern/math_rotation.cc`, built on the axis-angle matrix code);
-//! the bodies below implement the same rotations directly with
-//! Rodrigues' formula, which is the same rotation the upstream
-//! matrix path computes. `float3` (from `BLI_math_vector_types.hh`, a
-//! sibling conversion unit) is a local array alias until the tree is
-//! wired into modules.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/BLI_math_rotation_legacy.hh` (upstream
+// commit 7d892b4e): the two legacy axis-rotation helpers in namespace
+// `blender::math`.
+//
+// Upstream the header only declares them (definitions live in
+// `intern/math_rotation.cc`, built on the axis-angle matrix code);
+// the bodies below implement the same rotations directly with
+// Rodrigues' formula, which is the same rotation the upstream
+// matrix path computes. `float3` (from `BLI_math_vector_types.hh`, a
+// sibling conversion unit) is a local array alias until the tree is
+// wired into modules.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_rotation_legacy.hh";

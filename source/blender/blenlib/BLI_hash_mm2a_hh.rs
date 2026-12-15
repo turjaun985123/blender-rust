@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_mm2a.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_mm2a.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_mm2a.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 35;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! MurmurHash2A incremental hashing (upstream declares; algorithm is the
-//! published MurmurHash2A construction).
+// MurmurHash2A incremental hashing (upstream declares; algorithm is the
+// published MurmurHash2A construction).
 const M: u32 = 0x5bd1_e995;
 const R: u32 = 24;
 

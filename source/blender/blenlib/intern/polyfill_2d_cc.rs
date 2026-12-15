@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/polyfill_2d.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Ear-clipping triangulation of a simple (convex or concave) 2D polygon
-//! (`BLI_polyfill_calc`). Each remaining vertex is classified by the sign
-//! of its corner triangle; a convex vertex whose ear triangle contains no
-//! other remaining vertex is cut off, emitting one triangle, until three
-//! vertices remain. Output triangles are clockwise (upstream contract),
-//! `coords_num - 2` of them, with valid indices even for degenerate input.
-//!
-//! Omissions (hence `written-partial`): upstream accelerates the
-//! point-in-ear test with a 2D KD-tree (`KDTree2D`, `kdtree2d_isect_tri`,
-//! node removal as ears are cut) and caches per-vertex sign/ear state
-//! (`PolyIndex` flags, `pf_ear_tip_find` heuristics); this port tests ears
-//! by direct scan, O(n^2), with identical results on simple polygons. The
-//! arena variant (`BLI_polyfill_calc_arena`) collapses into the same call.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/polyfill_2d.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Ear-clipping triangulation of a simple (convex or concave) 2D polygon
+// (`BLI_polyfill_calc`). Each remaining vertex is classified by the sign
+// of its corner triangle; a convex vertex whose ear triangle contains no
+// other remaining vertex is cut off, emitting one triangle, until three
+// vertices remain. Output triangles are clockwise (upstream contract),
+// `coords_num - 2` of them, with valid indices even for degenerate input.
+//
+// Omissions (hence `written-partial`): upstream accelerates the
+// point-in-ear test with a 2D KD-tree (`KDTree2D`, `kdtree2d_isect_tri`,
+// node removal as ears are cut) and caches per-vertex sign/ear state
+// (`PolyIndex` flags, `pf_ear_tip_find` heuristics); this port tests ears
+// by direct scan, O(n^2), with identical results on simple polygons. The
+// arena variant (`BLI_polyfill_calc_arena`) collapses into the same call.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/polyfill_2d.cc";

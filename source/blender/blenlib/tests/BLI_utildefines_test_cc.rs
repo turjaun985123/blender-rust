@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_utildefines_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (ARRAY_SIZE / BOUNDED_ARRAY_TYPE_SIZE
-//! as const generics) below the header consts. Upstream `static_assert`s
-//! become const assertions.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_utildefines_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (ARRAY_SIZE / BOUNDED_ARRAY_TYPE_SIZE
+// as const generics) below the header consts. Upstream `static_assert`s
+// become const assertions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_utildefines_test.cc";

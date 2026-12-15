@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_winstuff_com.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_winstuff_com.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_winstuff_com.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 42;
 pub const STATUS: &str = "written-partial";
 
 
-//! COM initialisation RAII wrapper. On Windows this calls
-//! `CoInitializeEx`/`CoUninitialize`; elsewhere it reports failure
-//! (`E_FAIL`) and does nothing, so callers take their error path.
+// COM initialisation RAII wrapper. On Windows this calls
+// `CoInitializeEx`/`CoUninitialize`; elsewhere it reports failure
+// (`E_FAIL`) and does nothing, so callers take their error path.
 
 pub type HResult = i32;
 pub const S_OK: HResult = 0;

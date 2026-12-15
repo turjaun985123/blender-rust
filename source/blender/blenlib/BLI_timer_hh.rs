@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_timer.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_timer.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_timer.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 46;
 pub const STATUS: &str = "written";
 
 
-//! Timer registry declarations (implementation in `intern/BLI_timer.cc`).
-//! A callback returns < 0 to be removed, or >= 0 to run again after that
-//! many seconds.
+// Timer registry declarations (implementation in `intern/BLI_timer.cc`).
+// A callback returns < 0 to be removed, or >= 0 to run again after that
+// many seconds.
 
 /// Timer callback: `(uuid, user_data) -> next interval in seconds`.
 /// In Rust the user data is owned by the registry entry (see the `.cc`

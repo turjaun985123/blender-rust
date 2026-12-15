@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_concurrent_map.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_concurrent_map.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_concurrent_map.hh";
@@ -9,15 +9,15 @@ pub const ORIGINAL_LINES: u32 = 198;
 pub const STATUS: &str = "written-partial";
 
 
-//! Concurrent hash map: add/remove/lookup from many threads, access via
-//! accessors so one writer (or many readers) hold a value at a time.
-//! Upstream wraps `tbb::concurrent_hash_map` with a mutex+set fallback.
-//! Rust version: sharded `RwLock<HashMap>`; accessors own an `Arc` to the
-//! value cell, so removal waits for no one but the cell outlives removal
-//! (documented divergence).
-//!
-//! Omissions: no iteration (as upstream); accessor holds a cloned `Arc`
-//! instead of locking a bucket for its whole lifetime.
+// Concurrent hash map: add/remove/lookup from many threads, access via
+// accessors so one writer (or many readers) hold a value at a time.
+// Upstream wraps `tbb::concurrent_hash_map` with a mutex+set fallback.
+// Rust version: sharded `RwLock<HashMap>`; accessors own an `Arc` to the
+// value cell, so removal waits for no one but the cell outlives removal
+// (documented divergence).
+//
+// Omissions: no iteration (as upstream); accessor holds a cloned `Arc`
+// instead of locking a bucket for its whole lifetime.
 
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hash, Hasher};

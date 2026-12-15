@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_strict_flags.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! The original is only C/C++ compiler pragmas; Rust has no per-file pragma
-//! equivalent, so the flag sets are preserved as data for build tooling.
-//! Omission: including this module does not itself change compiler diagnostics;
-//! a build script / lint table must apply the equivalent rustc lints.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_strict_flags.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// The original is only C/C++ compiler pragmas; Rust has no per-file pragma
+// equivalent, so the flag sets are preserved as data for build tooling.
+// Omission: including this module does not itself change compiler diagnostics;
+// a build script / lint table must apply the equivalent rustc lints.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_strict_flags.hh";

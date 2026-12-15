@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_group_vector.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_group_vector.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bit_group_vector.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 166;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Fixed number of bits per element, laid out so each group is a bounded
-//! span (groups never straddle integers awkwardly): group size is aligned
-//! to a power of two below 64, to a multiple of 64 above.
+// Fixed number of bits per element, laid out so each group is a bounded
+// span (groups never straddle integers awkwardly): group size is aligned
+// to a power of two below 64, to a multiple of 64 above.
 
 /// Bits are indexed LSB-first within each 64-bit integer; integers are in
 /// address order (see `BLI_bit_ref.hh`).

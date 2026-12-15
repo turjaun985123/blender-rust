@@ -1,4 +1,4 @@
-//! UUID type (upstream `BLI_uuid.hh`, fields from DNA `bUUID`).
+// UUID type (upstream `BLI_uuid.hh`, fields from DNA `bUUID`).
 use std::fmt;
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_uuid.hh";
 pub const ORIGINAL_LINES: u32 = 94;

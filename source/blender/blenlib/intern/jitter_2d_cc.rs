@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/jitter_2d.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/jitter_2d.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/jitter_2d.cc";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 176;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Jitter offset table generation: points in the unit square are relaxed
-//! away from each other (considering the 3x3 toroidal neighborhood) so
-//! sampling patterns look blue-noise-ish, then centered on (0, 0).
-//!
-//! Omission: the initial scatter uses a local xorshift RNG seeded like
-//! upstream (`31415926 + num`) instead of `BLI_rng`, so the exact table
-//! differs from upstream while the relaxation math is faithful.
+// Jitter offset table generation: points in the unit square are relaxed
+// away from each other (considering the 3x3 toroidal neighborhood) so
+// sampling patterns look blue-noise-ish, then centered on (0, 0).
+//
+// Omission: the initial scatter uses a local xorshift RNG seeded like
+// upstream (`31415926 + num`) instead of `BLI_rng`, so the exact table
+// differs from upstream while the relaxation math is faithful.
 
 /// Small deterministic RNG standing in for `BLI_rng` (see module note).
 struct Rng(u64);

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/generic_virtual_vector_array.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/generic_virtual_vector_array.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/generic_virtual_vector_array.cc";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 59;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Adapters exposing vector arrays as virtual arrays and vice versa.
-//! Omission: upstream is type-erased (`GVArray`/`GSpan`); typed equivalents.
+// Adapters exposing vector arrays as virtual arrays and vice versa.
+// Omission: upstream is type-erased (`GVArray`/`GSpan`); typed equivalents.
 
 /// Read-only virtual vector array (see virtual-vector-array module).
 pub trait VVectorArray<T> {

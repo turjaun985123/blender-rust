@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_map_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! All 52 compiled gtest cases ported with the same inputs/assertions
-//! (`Benchmark` is `#if 0` upstream), plus the `get_default_hash`
-//! static asserts as a test. Minimal local subject (marked): `Map`
-//! over `HashMap` with upstream add/lookup/pop semantics; C++
-//! exceptions become panics checked with `catch_unwind`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_map_test.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// All 52 compiled gtest cases ported with the same inputs/assertions
+// (`Benchmark` is `#if 0` upstream), plus the `get_default_hash`
+// static asserts as a test. Minimal local subject (marked): `Map`
+// over `HashMap` with upstream add/lookup/pop semantics; C++
+// exceptions become panics checked with `catch_unwind`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_map_test.cc";

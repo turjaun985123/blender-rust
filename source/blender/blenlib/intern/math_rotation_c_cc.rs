@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream Blender file
-//! `source/blender/blenlib/intern/math_rotation_c.cc` (upstream commit 7d892b4e):
-//! the C rotation API — quaternions, axis-angle, XYZ and arbitrary-order Eulers,
-//! dual quaternions, track-axis helpers and angle utilities.
-//!
-//! Conventions match upstream: quaternions are `(w, x, y, z)`, matrices are
-//! column-major (`m[col][row]`), Euler XYZ means `R = Rz * Ry * Rx`, and Euler
-//! order codes follow `eEulerRotationOrders` (1=XYZ .. 6=ZYX, 0=XYZ default).
-//! Functions return values instead of writing through out-parameters; original
-//! names are kept. All public functions of the original are implemented.
+// Rust equivalent of upstream Blender file
+// `source/blender/blenlib/intern/math_rotation_c.cc` (upstream commit 7d892b4e):
+// the C rotation API — quaternions, axis-angle, XYZ and arbitrary-order Eulers,
+// dual quaternions, track-axis helpers and angle utilities.
+//
+// Conventions match upstream: quaternions are `(w, x, y, z)`, matrices are
+// column-major (`m[col][row]`), Euler XYZ means `R = Rz * Ry * Rx`, and Euler
+// order codes follow `eEulerRotationOrders` (1=XYZ .. 6=ZYX, 0=XYZ default).
+// Functions return values instead of writing through out-parameters; original
+// names are kept. All public functions of the original are implemented.
 
 use std::f32::consts::PI;
 

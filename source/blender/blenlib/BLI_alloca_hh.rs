@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_alloca.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream defines `BLI_array_alloca(arr, realsize)`: stack-allocate an
-//! array of `realsize` elements of `arr`'s element type via `alloca`.
-//! Safe Rust has no alloca; the idiomatic equivalents are a fixed-size
-//! stack array for compile-time sizes and a small-buffer type that stays
-//! on the stack up to a capacity and spills to the heap beyond it.
-//! Omission: true dynamic stack allocation (and its no-failure-check,
-//! lifetime-to-function-exit semantics) is not reproduced; large requests
-//! heap-allocate instead of overflowing the stack.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_alloca.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream defines `BLI_array_alloca(arr, realsize)`: stack-allocate an
+// array of `realsize` elements of `arr`'s element type via `alloca`.
+// Safe Rust has no alloca; the idiomatic equivalents are a fixed-size
+// stack array for compile-time sizes and a small-buffer type that stays
+// on the stack up to a capacity and spills to the heap beyond it.
+// Omission: true dynamic stack allocation (and its no-failure-check,
+// lifetime-to-function-exit semantics) is not reproduced; large requests
+// heap-allocate instead of overflowing the stack.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_alloca.hh";

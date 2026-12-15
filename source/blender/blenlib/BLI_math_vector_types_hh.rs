@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_vector_types.hh` (commit 7d892b4e).
-//! Omissions: C++ anonymous-union swizzle *fields* (methods instead), implicit pointer
-//! conversion, UniqueHashBytes integration, and Blender's exact `get_default_hash`
-//! values (deterministic mixing is provided); SoA is `fetch_soa_component` only.
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_vector_types.hh` (commit 7d892b4e).
+// Omissions: C++ anonymous-union swizzle *fields* (methods instead), implicit pointer
+// conversion, UniqueHashBytes integration, and Blender's exact `get_default_hash`
+// values (deterministic mixing is provided); SoA is `fetch_soa_component` only.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_vector_types.hh";
 pub const ORIGINAL_LINES: u32 = 815;
 pub const STATUS: &str = "written-partial";

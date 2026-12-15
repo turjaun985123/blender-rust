@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/csv_parse.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Omissions: chunks are processed sequentially, not in parallel (same
-//! results and malformed-chunk fallback); fields borrow the input buffer.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/csv_parse.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Omissions: chunks are processed sequentially, not in parallel (same
+// results and malformed-chunk fallback); fields borrow the input buffer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/csv_parse.cc";
 pub const ORIGINAL_LINES: u32 = 322;

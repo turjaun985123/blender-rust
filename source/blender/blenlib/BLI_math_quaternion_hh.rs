@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_quaternion.hh`
-//! (commit 7d892b4e), namespace `blender::math`. Quaternion order is (w, x, y, z).
-//! Omissions: `to_dual_quaternion` scale extraction (orthonormal path only),
-//! crazy-space matrix output, and non-XYZ Euler orders (`to_euler` is XYZ).
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_math_quaternion.hh`
+// (commit 7d892b4e), namespace `blender::math`. Quaternion order is (w, x, y, z).
+// Omissions: `to_dual_quaternion` scale extraction (orthonormal path only),
+// crazy-space matrix output, and non-XYZ Euler orders (`to_euler` is XYZ).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_quaternion.hh";
 pub const ORIGINAL_LINES: u32 = 709;
 pub const STATUS: &str = "written-partial";

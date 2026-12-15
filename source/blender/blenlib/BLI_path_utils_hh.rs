@@ -1,13 +1,13 @@
-//! Rust conversion of upstream Blender file `source/blender/blenlib/BLI_path_utils.hh`.
-//!
-//! Upstream commit: 7d892b4e. The header declares the `BLI_path_*` API
-//! (implemented in `intern/path_utils.cc`, mirrored in
-//! `intern/path_utils_cc.rs`) and owns: the native separator constants,
-//! `BLI_path_slash_is_native_compat`, the variadic `BLI_path_join` overloads
-//! (forwarding to `BLI_path_join_array`), the `BLI_path_cmp`/`BLI_path_ncmp`
-//! aliases and the `FILENAME_*` macros. Those are implemented here.
-//! Blender path semantics preserved: `//` is the blend-file-relative prefix,
-//! and on Unix only `/` is a separator (on Windows both `/` and `\` are).
+// Rust conversion of upstream Blender file `source/blender/blenlib/BLI_path_utils.hh`.
+//
+// Upstream commit: 7d892b4e. The header declares the `BLI_path_*` API
+// (implemented in `intern/path_utils.cc`, mirrored in
+// `intern/path_utils_cc.rs`) and owns: the native separator constants,
+// `BLI_path_slash_is_native_compat`, the variadic `BLI_path_join` overloads
+// (forwarding to `BLI_path_join_array`), the `BLI_path_cmp`/`BLI_path_ncmp`
+// aliases and the `FILENAME_*` macros. Those are implemented here.
+// Blender path semantics preserved: `//` is the blend-file-relative prefix,
+// and on Unix only `/` is a separator (on Windows both `/` and `\` are).
 
 use std::cmp::Ordering;
 

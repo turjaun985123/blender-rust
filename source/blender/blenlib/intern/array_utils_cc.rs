@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/blenlib/intern/array_utils.cc` (7d892b4e).
-//! Byte-erased (`void*` + `type_size`) implementations behind
-//! `BLI_array_utils.hh`: copy/gather of groups, shifts, index counting,
-//! ID compaction, boolean scans. Typed Rust equivalents live in the header
-//! port; this file keeps the byte-level entry points on `&[u8]` chunks.
-//! Omitted: parallel/atomic/thread-local counting strategies (serial result
-//! is identical), `GVArray`/`IndexMask` object overloads (index lists used).
+// Rust port of `source/blender/blenlib/intern/array_utils.cc` (7d892b4e).
+// Byte-erased (`void*` + `type_size`) implementations behind
+// `BLI_array_utils.hh`: copy/gather of groups, shifts, index counting,
+// ID compaction, boolean scans. Typed Rust equivalents live in the header
+// port; this file keeps the byte-level entry points on `&[u8]` chunks.
+// Omitted: parallel/atomic/thread-local counting strategies (serial result
+// is identical), `GVArray`/`IndexMask` object overloads (index lists used).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/array_utils.cc";

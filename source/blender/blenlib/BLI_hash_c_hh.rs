@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_c.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_hash_c.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_hash_c.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 110;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Jenkins Lookup3-style integer hashing plus small helpers.
+// Jenkins Lookup3-style integer hashing plus small helpers.
 
 #[inline]
 fn final_mix(mut a: u32, mut b: u32, mut c: u32) -> u32 {

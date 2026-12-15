@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/rct.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Rectangle (rcti/rctf) operations: intersection, union, init/sanitize,
-//! transform, translate/resize/pad/scale, clamp, compare, conversion,
-//! rotation expansion and segment clamping. The int/float pairs share one
-//! generic implementation; float-only functions are on Rect<f32>.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/rct.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Rectangle (rcti/rctf) operations: intersection, union, init/sanitize,
+// transform, translate/resize/pad/scale, clamp, compare, conversion,
+// rotation expansion and segment clamping. The int/float pairs share one
+// generic implementation; float-only functions are on Rect<f32>.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/rct.cc";
 pub const ORIGINAL_LINES: u32 = 1221;

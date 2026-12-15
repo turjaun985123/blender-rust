@@ -1,22 +1,22 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/fileops_c.cc`.
-//!
-//! Upstream commit: 7d892b4e. Original names in doc comments; `std::fs`
-//! replaces the POSIX/Win32 pairs. Return conventions follow upstream:
-//! `0` success, non-zero/`-1` failure for the `int`-returning functions.
-//! Symbolic links are not followed by recursive operations, as upstream.
-//!
-//! Omissions (why `written-partial`):
-//! - `BLI_file_zstd_from_mem_at_pos`/`BLI_file_unzstd_to_mem_at_pos` and
-//!   `BLI_gzopen` need zstd/zlib, which std does not provide: they return
-//!   `io::ErrorKind::Unsupported`.
-//! - Windows shell operations (`BLI_file_external_operation_*`,
-//!   recycle-bin `delete_soft`, `BLI_get_short_name`) have no std
-//!   equivalent; non-Windows upstream returns `false` for external
-//!   operations, and that is kept. `BLI_delete_soft` uses `gio trash` /
-//!   `kioclient5` on Linux like upstream.
-//! - Copying special files (devices/FIFOs/sockets via `mknod`) and
-//!   ownership (`chown`) are not reproduced; permissions are.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/fileops_c.cc`.
+//
+// Upstream commit: 7d892b4e. Original names in doc comments; `std::fs`
+// replaces the POSIX/Win32 pairs. Return conventions follow upstream:
+// `0` success, non-zero/`-1` failure for the `int`-returning functions.
+// Symbolic links are not followed by recursive operations, as upstream.
+//
+// Omissions (why `written-partial`):
+// - `BLI_file_zstd_from_mem_at_pos`/`BLI_file_unzstd_to_mem_at_pos` and
+//   `BLI_gzopen` need zstd/zlib, which std does not provide: they return
+//   `io::ErrorKind::Unsupported`.
+// - Windows shell operations (`BLI_file_external_operation_*`,
+//   recycle-bin `delete_soft`, `BLI_get_short_name`) have no std
+//   equivalent; non-Windows upstream returns `false` for external
+//   operations, and that is kept. `BLI_delete_soft` uses `gio trash` /
+//   `kioclient5` on Linux like upstream.
+// - Copying special files (devices/FIFOs/sockets via `mknod`) and
+//   ownership (`chown`) are not reproduced; permissions are.
 
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom, Write};

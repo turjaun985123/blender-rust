@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_parameter_pack_utils.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_parameter_pack_utils.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_parameter_pack_utils.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 130;
 pub const STATUS: &str = "written";
 
 
-//! Compile-time value/type sequences (upstream parameter-pack utilities),
-//! expressed with const generics and fixed-size arrays.
+// Compile-time value/type sequences (upstream parameter-pack utilities),
+// expressed with const generics and fixed-size arrays.
 
 use std::marker::PhantomData;
 

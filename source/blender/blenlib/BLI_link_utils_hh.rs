@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_link_utils.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_link_utils.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_link_utils.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 56;
 pub const STATUS: &str = "written";
 
 
-//! Single linked-list utilities for nodes carrying their own `next`
-//! pointer (upstream `BLI_LINKS_*` macros), as safe owning lists.
+// Single linked-list utilities for nodes carrying their own `next`
+// pointer (upstream `BLI_LINKS_*` macros), as safe owning lists.
 
 /// Node with an intrusive `next` link.
 pub trait LinkNode: Sized {

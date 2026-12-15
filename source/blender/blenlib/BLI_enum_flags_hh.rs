@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_enum_flags.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_enum_flags.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_enum_flags.hh";
@@ -9,11 +9,11 @@ pub const ORIGINAL_LINES: u32 = 88;
 pub const STATUS: &str = "written";
 
 
-//! Bit-flag operators for enum-like types. Implement `EnumFlags` (or use
-//! `enum_operators!` on a `#[repr(u64)]` enum with a `from_bits`
-//! constructor) to get `|`, `&`, `~` (via `BitwiseNotEnumValue`, so
-//! masking cannot manufacture invalid enum values), `|=`, `&=`, `^=`,
-//! plus `flag_is_set` / `flag_update`.
+// Bit-flag operators for enum-like types. Implement `EnumFlags` (or use
+// `enum_operators!` on a `#[repr(u64)]` enum with a `from_bits`
+// constructor) to get `|`, `&`, `~` (via `BitwiseNotEnumValue`, so
+// masking cannot manufacture invalid enum values), `|=`, `&=`, `^=`,
+// plus `flag_is_set` / `flag_update`.
 
 use std::marker::PhantomData;
 use std::ops::{BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXorAssign, Not};

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_lazy_threading.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_lazy_threading.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_lazy_threading.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 96;
 pub const STATUS: &str = "written";
 
 
-//! Lazy threading: work stays on one thread until a task signals it is
-//! about to run long, letting schedulers move waiting tasks elsewhere.
-//! Receivers form a thread-local stack; isolation pushes a fresh list so
-//! hints do not propagate through task isolation (deadlock avoidance).
+// Lazy threading: work stays on one thread until a task signals it is
+// about to run long, letting schedulers move waiting tasks elsewhere.
+// Receivers form a thread-local stack; isolation pushes a fresh list so
+// hints do not propagate through task isolation (deadlock avoidance).
 
 use std::cell::RefCell;
 use std::rc::Rc;

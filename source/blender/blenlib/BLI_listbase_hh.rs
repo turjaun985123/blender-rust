@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_listbase.hh";
 pub const ORIGINAL_LINES: u32 = 405;
 pub const STATUS: &str = "written-partial";
 
-//! Doubly linked `ListBase` operations (`BLI_addtail`, `BLI_remlink`,
-//! find/insert/move/sort/rotate/...). Upstream nodes are intrusive
-//! `Link`s and several lookups read a string/pointer at a byte
-//! offset inside the node; here payloads are owned and offset
-//! lookups take an extractor closure. Omitted: raw byte-offset
-//! access and circular-iteration macros (iterator equivalents given).
+// Doubly linked `ListBase` operations (`BLI_addtail`, `BLI_remlink`,
+// find/insert/move/sort/rotate/...). Upstream nodes are intrusive
+// `Link`s and several lookups read a string/pointer at a byte
+// offset inside the node; here payloads are owned and offset
+// lookups take an extractor closure. Omitted: raw byte-offset
+// access and circular-iteration macros (iterator equivalents given).
 
 use std::cmp::Ordering;
 

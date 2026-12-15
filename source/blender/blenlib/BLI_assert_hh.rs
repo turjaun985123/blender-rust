@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_assert.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_assert.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_assert.hh";
@@ -9,10 +9,10 @@ pub const ORIGINAL_LINES: u32 = 100;
 pub const STATUS: &str = "written";
 
 
-//! Assertion macros. Debug builds print position (and backtrace hook)
-//! then abort only when `with_assert_abort` behaviour is requested via
-//! `BLI_ASSERT_ABORT` env at run time; release builds are no-ops,
-//! matching upstream `NDEBUG` / `WITH_ASSERT_ABORT` semantics loosely.
+// Assertion macros. Debug builds print position (and backtrace hook)
+// then abort only when `with_assert_abort` behaviour is requested via
+// `BLI_ASSERT_ABORT` env at run time; release builds are no-ops,
+// matching upstream `NDEBUG` / `WITH_ASSERT_ABORT` semantics loosely.
 
 pub fn bli_assert_print_pos(file: &str, line: u32, function: &str, id: &str) {
     eprintln!("BLI_assert failed: {file}:{line}, {function}(), at '{id}'");

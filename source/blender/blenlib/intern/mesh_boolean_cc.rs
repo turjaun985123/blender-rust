@@ -1,56 +1,56 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenlib/intern/mesh_boolean.cc` (commit 7d892b4e).
-//! Write-only conversion: tests written, not run.
-//!
-//! Exact-arithmetic mesh boolean (`BLI_mesh_boolean.hh`):
-//! `boolean_mesh` / `boolean_trimesh` over `nshapes` input shapes
-//! (intersect / union / difference), with faces keeping `orig`
-//! back-references to the input.
-//!
-//! What is implemented for real:
-//! - Arbitrary-precision rational arithmetic ([`Rational`], the
-//!   `mpq_class` role) with exact conversion from `f64`; all
-//!   intersection points, plane signs and subdivision splits are
-//!   computed exactly, and vertices are deduplicated on exact
-//!   coordinates (`IMeshArena::add_or_find_vert`).
-//! - Triangle/triangle intersection segments (including coplanar
-//!   overlap boundaries), subdivision of each input triangle by
-//!   inserting segment endpoints and splitting along segment lines,
-//!   per-subtriangle winding numbers per shape, and extraction by
-//!   the upstream [`apply_bool_op`] winding rule (keep a triangle
-//!   iff output-volume membership differs across it, flipping as
-//!   needed). This is the same mathematical core as upstream's
-//!   patch/cell winding propagation, evaluated directly.
-//! - [`TriMeshTopology`], [`find_patches`], [`is_pwn`], [`Patch`],
-//!   [`Cell`] winding bookkeeping, polymesh triangulation and
-//!   dissolve-back-to-polygons (`polymesh_from_trimesh_with_dissolve`
-//!   in simplified form).
-//!
-//! Omissions / divergences (hence `written-partial`):
-//! - The upstream cell-graph machinery (`find_cells`,
-//!   `sort_tris_around_edge`, `find_ambient_cell`,
-//!   `finish_patch_cell_graph`, zero-volume cell extraction) and the
-//!   separate raycast fallback for non-PWN input
-//!   (`raycast_tris_boolean` / `raycast_patches_boolean`) are replaced
-//!   by generalized-winding-number classification, which handles
-//!   both cases uniformly but is evaluated in `f64` at points offset
-//!   from each subtriangle; inputs with features thinner than that
-//!   offset (relative 1e-7 of the bounding diagonal) can misclassify
-//!   where upstream exact propagation would not.
-//! - Subdivision splits along segment *lines*, so output can contain
-//!   T-junctions and is not guaranteed piecewise-manifold (PWN) or
-//!   conforming across original edges, unlike upstream.
-//! - Coincident/zero-volume triangle stacks are deduplicated only
-//!   when geometrically identical with the same shape and orientation;
-//!   upstream's full stack semantics are not reproduced.
-//! - `hole_tolerant` is accepted; both modes use winding
-//!   classification (upstream uses it to pick raycast granularity).
-//! - Dissolve merges only coplanar output triangles sharing an
-//!   original face into one polygon when their union is a single
-//!   simple loop; upstream's general face merging is not reproduced.
-//! - Debug OBJ dumping (`write_obj_cell_patch`, `dump_test_spec`)
-//!   is not ported. Pairwise intersection search is quadratic
-//!   (bounding-box culled), no BVH.
+// Rust port of upstream Blender file
+// `source/blender/blenlib/intern/mesh_boolean.cc` (commit 7d892b4e).
+// Write-only conversion: tests written, not run.
+//
+// Exact-arithmetic mesh boolean (`BLI_mesh_boolean.hh`):
+// `boolean_mesh` / `boolean_trimesh` over `nshapes` input shapes
+// (intersect / union / difference), with faces keeping `orig`
+// back-references to the input.
+//
+// What is implemented for real:
+// - Arbitrary-precision rational arithmetic ([`Rational`], the
+//   `mpq_class` role) with exact conversion from `f64`; all
+//   intersection points, plane signs and subdivision splits are
+//   computed exactly, and vertices are deduplicated on exact
+//   coordinates (`IMeshArena::add_or_find_vert`).
+// - Triangle/triangle intersection segments (including coplanar
+//   overlap boundaries), subdivision of each input triangle by
+//   inserting segment endpoints and splitting along segment lines,
+//   per-subtriangle winding numbers per shape, and extraction by
+//   the upstream [`apply_bool_op`] winding rule (keep a triangle
+//   iff output-volume membership differs across it, flipping as
+//   needed). This is the same mathematical core as upstream's
+//   patch/cell winding propagation, evaluated directly.
+// - [`TriMeshTopology`], [`find_patches`], [`is_pwn`], [`Patch`],
+//   [`Cell`] winding bookkeeping, polymesh triangulation and
+//   dissolve-back-to-polygons (`polymesh_from_trimesh_with_dissolve`
+//   in simplified form).
+//
+// Omissions / divergences (hence `written-partial`):
+// - The upstream cell-graph machinery (`find_cells`,
+//   `sort_tris_around_edge`, `find_ambient_cell`,
+//   `finish_patch_cell_graph`, zero-volume cell extraction) and the
+//   separate raycast fallback for non-PWN input
+//   (`raycast_tris_boolean` / `raycast_patches_boolean`) are replaced
+//   by generalized-winding-number classification, which handles
+//   both cases uniformly but is evaluated in `f64` at points offset
+//   from each subtriangle; inputs with features thinner than that
+//   offset (relative 1e-7 of the bounding diagonal) can misclassify
+//   where upstream exact propagation would not.
+// - Subdivision splits along segment *lines*, so output can contain
+//   T-junctions and is not guaranteed piecewise-manifold (PWN) or
+//   conforming across original edges, unlike upstream.
+// - Coincident/zero-volume triangle stacks are deduplicated only
+//   when geometrically identical with the same shape and orientation;
+//   upstream's full stack semantics are not reproduced.
+// - `hole_tolerant` is accepted; both modes use winding
+//   classification (upstream uses it to pick raycast granularity).
+// - Dissolve merges only coplanar output triangles sharing an
+//   original face into one polygon when their union is a single
+//   simple loop; upstream's general face merging is not reproduced.
+// - Debug OBJ dumping (`write_obj_cell_patch`, `dump_test_spec`)
+//   is not ported. Pairwise intersection search is quadratic
+//   (bounding-box culled), no BVH.
 
 use std::collections::{HashMap, HashSet};
 use std::cmp::Ordering;

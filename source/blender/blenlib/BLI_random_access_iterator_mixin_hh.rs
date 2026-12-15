@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_random_access_iterator_mixin.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_random_access_iterator_mixin.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_random_access_iterator_mixin.hh";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 137;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Boilerplate-free random-access iteration. Upstream is a CRTP mixin over an
-//! `iter_prop()` position (pointer or index); in Rust the same contract is a
-//! trait: implementors expose their position, and get stepping, offsetting,
-//! difference and ordering. Full `Iterator`/`DoubleEndedIterator` adapters
-//! are provided on top of a dereference closure-free design: implementors
-//! also yield their item by value (as Blender's bit/index iterators do).
+// Boilerplate-free random-access iteration. Upstream is a CRTP mixin over an
+// `iter_prop()` position (pointer or index); in Rust the same contract is a
+// trait: implementors expose their position, and get stepping, offsetting,
+// difference and ordering. Full `Iterator`/`DoubleEndedIterator` adapters
+// are provided on top of a dereference closure-free design: implementors
+// also yield their item by value (as Blender's bit/index iterators do).
 
 use std::cmp::Ordering;
 

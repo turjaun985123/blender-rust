@@ -1,12 +1,12 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_path_utils_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: written.
-//! Self-contained: module wiring is absent, so a minimal local subject
-//! implementation sufficient for these tests lives below, clearly marked.
-//! Every gtest case from the original is ported as a Rust test function with
-//! the same inputs and assertions. The native separator is `/`; cases the
-//! original only compiles on Windows are ported against explicitly named
-//! Windows-variant subject functions so no case is dropped.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_path_utils_test.cc`.
+//
+// Upstream commit: 7d892b4e. Status: written.
+// Self-contained: module wiring is absent, so a minimal local subject
+// implementation sufficient for these tests lives below, clearly marked.
+// Every gtest case from the original is ported as a Rust test function with
+// the same inputs and assertions. The native separator is `/`; cases the
+// original only compiles on Windows are ported against explicitly named
+// Windows-variant subject functions so no case is dropped.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_path_utils_test.cc";

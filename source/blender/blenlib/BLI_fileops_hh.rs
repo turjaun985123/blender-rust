@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fileops.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fileops.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fileops.hh";
 pub const ORIGINAL_LINES: u32 = 455;
 pub const STATUS: &str = "written-partial";
 
-//! File operations (`BLI_exists`, copy/move/delete, stat, file-list,
-//! read-as-memory, gzip/zstd magic, `blender::fstream`).
-//! Return conventions follow upstream: 0 = success for int-returning
-//! ops. Omitted: `BLI_gzopen` handle type (use the gzip reader
-//! port), zstd compress/decompress to memory (no zstd codec in this
-//! port; magic checks included), Windows short names / external
-//! shell operations (reported unsupported), `FILE*`/`fd` forms
-//! (std `File` equivalents given).
+// File operations (`BLI_exists`, copy/move/delete, stat, file-list,
+// read-as-memory, gzip/zstd magic, `blender::fstream`).
+// Return conventions follow upstream: 0 = success for int-returning
+// ops. Omitted: `BLI_gzopen` handle type (use the gzip reader
+// port), zstd compress/decompress to memory (no zstd codec in this
+// port; magic checks included), Windows short names / external
+// shell operations (reported unsupported), `FILE*`/`fd` forms
+// (std `File` equivalents given).
 
 use std::fs::{File, Metadata, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom, Write};

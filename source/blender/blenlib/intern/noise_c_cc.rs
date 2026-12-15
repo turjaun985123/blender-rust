@@ -1,21 +1,21 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/noise_c.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Classic procedural noise bases and the Musgrave fractal combiners:
-//! original Blender gradient noise (`orgBlenderNoise`), original and
-//! improved Perlin (`orgPerlinNoise`, `newPerlin`), Voronoi/Worley feature
-//! distances (`BLI_noise_voronoi`, `voronoi_F1`..`F4`, `F1F2`, `Cr`, and
-//! signed variants), cell noise (`BLI_noise_cell`), generic noise /
-//! turbulence dispatch on `noisebasis`, and the `BLI_noise_mg_*` family
-//! (fBm, multi-fractal, hetero/hybrid/ridged terrain, variable
-//! lacunarity).
-//!
-//! Omissions (hence `written-partial`): upstream's literal hash tables
-//! (`BLI_noise_hash_uchar_512`, `hashpntf`, `hashvectf`, Perlin's
-//! permutation/gradient tables) are replaced by a deterministic integer
-//! hash, so values are statistically equivalent but not bit-identical to
-//! upstream for the same coordinates. Algorithms, ranges and dispatch
-//! semantics are preserved.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/noise_c.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Classic procedural noise bases and the Musgrave fractal combiners:
+// original Blender gradient noise (`orgBlenderNoise`), original and
+// improved Perlin (`orgPerlinNoise`, `newPerlin`), Voronoi/Worley feature
+// distances (`BLI_noise_voronoi`, `voronoi_F1`..`F4`, `F1F2`, `Cr`, and
+// signed variants), cell noise (`BLI_noise_cell`), generic noise /
+// turbulence dispatch on `noisebasis`, and the `BLI_noise_mg_*` family
+// (fBm, multi-fractal, hetero/hybrid/ridged terrain, variable
+// lacunarity).
+//
+// Omissions (hence `written-partial`): upstream's literal hash tables
+// (`BLI_noise_hash_uchar_512`, `hashpntf`, `hashvectf`, Perlin's
+// permutation/gradient tables) are replaced by a deterministic integer
+// hash, so values are statistically equivalent but not bit-identical to
+// upstream for the same coordinates. Algorithms, ranges and dispatch
+// semantics are preserved.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/noise_c.cc";

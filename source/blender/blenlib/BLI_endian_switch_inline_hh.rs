@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_endian_switch_inline.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_endian_switch_inline.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_endian_switch_inline.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 83;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! In-place byte-order swapping for 16/32/64-bit integers and floats,
-//! via `swap_bytes` (the `__builtin_bswap*` equivalent).
+// In-place byte-order swapping for 16/32/64-bit integers and floats,
+// via `swap_bytes` (the `__builtin_bswap*` equivalent).
 
 pub fn bli_endian_switch_uint16(val: &mut u16) {
     *val = val.swap_bytes();

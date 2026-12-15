@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_expr_pylike_eval.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_expr_pylike_eval.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_expr_pylike_eval.hh";
@@ -8,19 +8,19 @@ pub const ORIGINAL_LINES: u32 = 61;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Python-like expression parsing/evaluation for driver expressions:
-//! parse once with named parameters, evaluate many times.
-//!
-//! Supported: numbers, parameters, `+ - * / // % **`, unary `+ - not`,
-//! comparisons, `and`/`or`, ternary `a if cond else b`, parentheses,
-//! constants `pi`/`e`/`tau`/`True`/`False`, and common math functions
-//! (sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, sqrt,
-//! exp, log, log10, abs/fabs, floor, ceil, round, min, max, clamp,
-//! radians, degrees, pow, fmod).
-//!
-//! Omission: the full upstream grammar (in `intern/expr_pylike_eval.cc`,
-//! not in this batch) — e.g. attribute access, indexing, and the exact
-//! error-status mapping for every failure mode — is not covered.
+// Python-like expression parsing/evaluation for driver expressions:
+// parse once with named parameters, evaluate many times.
+//
+// Supported: numbers, parameters, `+ - * / // % **`, unary `+ - not`,
+// comparisons, `and`/`or`, ternary `a if cond else b`, parentheses,
+// constants `pi`/`e`/`tau`/`True`/`False`, and common math functions
+// (sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, sqrt,
+// exp, log, log10, abs/fabs, floor, ceil, round, min, max, clamp,
+// radians, degrees, pow, fmod).
+//
+// Omission: the full upstream grammar (in `intern/expr_pylike_eval.cc`,
+// not in this batch) — e.g. attribute access, indexing, and the exact
+// error-status mapping for every failure mode — is not covered.
 
 use std::collections::HashMap;
 

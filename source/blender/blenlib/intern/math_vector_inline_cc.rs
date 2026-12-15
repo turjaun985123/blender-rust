@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender
-//! `source/blender/blenlib/intern/math_vector_inline.cc` (commit 7d892b4e).
-//! C out-parameters become `&mut [T; N]`; aliasing restrictions upstream
-//! (e.g. cross product output distinct from inputs) are enforced by borrowing.
+// Rust equivalent of upstream Blender
+// `source/blender/blenlib/intern/math_vector_inline.cc` (commit 7d892b4e).
+// C out-parameters become `&mut [T; N]`; aliasing restrictions upstream
+// (e.g. cross product output distinct from inputs) are enforced by borrowing.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_vector_inline.cc";
 pub const ORIGINAL_LINES: u32 = 1103;
 pub const STATUS: &str = "written";

@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/string_cursor_utf8.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/string_cursor_utf8.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/string_cursor_utf8.cc";
 pub const ORIGINAL_LINES: u32 = 430;
 pub const STATUS: &str = "written";
 
-//! Cursor movement over UTF-8/UTF-32 text: single steps skip
-//! zero-width characters; jumps stop at delimiter-category changes
-//! (`cursor_delim_type_unicode`); bounds expand to the surrounding
-//! word, hugging the lower-priority category at boundaries.
+// Cursor movement over UTF-8/UTF-32 text: single steps skip
+// zero-width characters; jumps stop at delimiter-category changes
+// (`cursor_delim_type_unicode`); bounds expand to the surrounding
+// word, hugging the lower-priority category at boundaries.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]

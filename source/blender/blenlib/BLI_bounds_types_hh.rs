@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bounds_types.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bounds_types.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bounds_types.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 82;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! `Bounds<T>`: min/max pair with the rectangle-like operations declared
-//! in the header (definitions live in `BLI_bounds.hh`, not this batch).
-//! Implemented for scalars and float/int vectors via [`BoundsValue`].
-//!
-//! Omission: exact semantics are reconstructed from the declarations and
-//! their `BLI_rct*` counterparts; segment intersection uses the slab
-//! method with inclusive bounds.
+// `Bounds<T>`: min/max pair with the rectangle-like operations declared
+// in the header (definitions live in `BLI_bounds.hh`, not this batch).
+// Implemented for scalars and float/int vectors via [`BoundsValue`].
+//
+// Omission: exact semantics are reconstructed from the declarations and
+// their `BLI_rct*` counterparts; segment intersection uses the slab
+// method with inclusive bounds.
 
 /// Component-wise operations bounds need.
 pub trait BoundsValue: Copy {

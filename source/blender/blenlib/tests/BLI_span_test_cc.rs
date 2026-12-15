@@ -1,10 +1,10 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_span_test.cc`.
-//! Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
-//! gtest cases ported to Rust #[test] with same inputs/assertions.
-//! Subject is a self-contained minimal local implementation (marked
-//! `local subject`) where the real subject is not yet wired across files.
-//! Omissions: negative is_convertible static_asserts in ImplicitConversions
-//! have no Rust equivalent (positive conversions are tested).
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_span_test.cc`.
+// Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
+// gtest cases ported to Rust #[test] with same inputs/assertions.
+// Subject is a self-contained minimal local implementation (marked
+// `local subject`) where the real subject is not yet wired across files.
+// Omissions: negative is_convertible static_asserts in ImplicitConversions
+// have no Rust equivalent (positive conversions are tested).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_span_test.cc";
 pub const ORIGINAL_LINES: u32 = 455;
 pub const STATUS: &str = "written-partial";

@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/math_basis_types.cc` (upstream commit
-//! 7d892b4e): stream output (`operator<<`) for `blender::math::Axis`,
-//! `blender::math::AxisSigned` and `blender::math::CartesianBasis`,
-//! expressed as [`core::fmt::Display`] impls.
-//!
-//! The axis types themselves are declared in `BLI_math_basis_types.hh`
-//! (a sibling conversion unit); minimal local copies of the value sets
-//! are defined here so this file stands alone until the tree is wired
-//! into modules, at which point they should be replaced by the shared
-//! types. The upstream `default:` branches ("Invalid Axis" /
-//! "Invalid AxisSigned", guarded by an unreachable-assert) have no Rust
-//! counterpart: the enums below cannot hold an invalid value.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/math_basis_types.cc` (upstream commit
+// 7d892b4e): stream output (`operator<<`) for `blender::math::Axis`,
+// `blender::math::AxisSigned` and `blender::math::CartesianBasis`,
+// expressed as [`core::fmt::Display`] impls.
+//
+// The axis types themselves are declared in `BLI_math_basis_types.hh`
+// (a sibling conversion unit); minimal local copies of the value sets
+// are defined here so this file stands alone until the tree is wired
+// into modules, at which point they should be replaced by the shared
+// types. The upstream `default:` branches ("Invalid Axis" /
+// "Invalid AxisSigned", guarded by an unreachable-assert) have no Rust
+// counterpart: the enums below cannot hold an invalid value.
 
 use core::fmt;
 

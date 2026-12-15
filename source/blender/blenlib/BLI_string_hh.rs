@@ -1,12 +1,12 @@
-//! Rust conversion of upstream Blender file `source/blender/blenlib/BLI_string.hh`.
-//!
-//! Upstream commit: 7d892b4e. This header is mostly declarations (implemented
-//! in `intern/string.cc`, mirrored in `intern/string_cc.rs`) plus buffer-size
-//! constants, the `STRNCPY`/`STRNLEN`/`STR_ELEM` helpers and the string-size
-//! debug hooks. Those header-owned pieces are implemented here; the declared
-//! `BLI_*` functions are listed in the module docs of the `.cc` conversion.
-//! Printf-style declarations (`BLI_snprintf`, `BLI_sprintfN`, ...) have no
-//! Rust equivalent: callers use `format!`/`write!` (see `snprintf_into`).
+// Rust conversion of upstream Blender file `source/blender/blenlib/BLI_string.hh`.
+//
+// Upstream commit: 7d892b4e. This header is mostly declarations (implemented
+// in `intern/string.cc`, mirrored in `intern/string_cc.rs`) plus buffer-size
+// constants, the `STRNCPY`/`STRNLEN`/`STR_ELEM` helpers and the string-size
+// debug hooks. Those header-owned pieces are implemented here; the declared
+// `BLI_*` functions are listed in the module docs of the `.cc` conversion.
+// Printf-style declarations (`BLI_snprintf`, `BLI_sprintfN`, ...) have no
+// Rust equivalent: callers use `format!`/`write!` (see `snprintf_into`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string.hh";

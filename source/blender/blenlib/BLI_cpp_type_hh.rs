@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_cpp_type.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_cpp_type.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_cpp_type.hh";
@@ -9,17 +9,17 @@ pub const ORIGINAL_LINES: u32 = 821;
 pub const STATUS: &str = "written-partial";
 
 
-//! Run-time type descriptor (`CPPType`): one registered instance per
-//! type, identified by `TypeId`, carrying size/alignment, capability
-//! flags, and function pointers for generic construction, copying,
-//! moving, relocation, filling, printing, equality and hashing over
-//! raw buffers. Index-mask variants take `&[i64]` indices (the
-//! `IndexMask` port is a separate file); compressed variants gather
-//! into a gap-free destination. Registration/get live here; building a
-//! descriptor for a concrete type is the `BLI_cpp_type_make` port.
-//! Omissions: `base_type`/`generic_type` links (no Rust equivalent of
-//! the C++ nested-type convention) and `to_static_type`'s callback
-//! array (replaced by `TypeId` matching in `is`/`is_any`).
+// Run-time type descriptor (`CPPType`): one registered instance per
+// type, identified by `TypeId`, carrying size/alignment, capability
+// flags, and function pointers for generic construction, copying,
+// moving, relocation, filling, printing, equality and hashing over
+// raw buffers. Index-mask variants take `&[i64]` indices (the
+// `IndexMask` port is a separate file); compressed variants gather
+// into a gap-free destination. Registration/get live here; building a
+// descriptor for a concrete type is the `BLI_cpp_type_make` port.
+// Omissions: `base_type`/`generic_type` links (no Rust equivalent of
+// the C++ nested-type convention) and `to_static_type`'s callback
+// array (replaced by `TypeId` matching in `is`/`is_any`).
 
 use std::any::TypeId;
 use std::collections::HashMap;

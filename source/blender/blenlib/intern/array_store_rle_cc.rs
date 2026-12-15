@@ -1,12 +1,12 @@
-//! Rust port of `source/blender/blenlib/intern/array_store_rle.cc`
-//! (commit 7d892b4e). Run-length encoding used by the array store.
-//! Wire format (identical to upstream, native-endian `usize` heads):
-//! - span: `span_size: usize` (non-zero) + `value: u8`, repeated span_size;
-//! - literal: `0: usize` + `len: usize` + `len` raw bytes;
-//! - terminator: two zero `usize`s.
-//! Runs of at least `RLE_SKIP_THRESHOLD` (16) equal bytes become spans;
-//! shorter runs are folded into literals. `extra_size` prefix bytes are
-//! reserved before the encoded data, as upstream.
+// Rust port of `source/blender/blenlib/intern/array_store_rle.cc`
+// (commit 7d892b4e). Run-length encoding used by the array store.
+// Wire format (identical to upstream, native-endian `usize` heads):
+// - span: `span_size: usize` (non-zero) + `value: u8`, repeated span_size;
+// - literal: `0: usize` + `len: usize` + `len` raw bytes;
+// - terminator: two zero `usize`s.
+// Runs of at least `RLE_SKIP_THRESHOLD` (16) equal bytes become spans;
+// shorter runs are folded into literals. `extra_size` prefix bytes are
+// reserved before the encoded data, as upstream.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/array_store_rle.cc";

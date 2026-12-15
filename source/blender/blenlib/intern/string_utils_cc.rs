@@ -1,11 +1,11 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/string_utils.cc`.
-//!
-//! Upstream commit: 7d892b4e. Original names in doc comments. Owned
-//! `String`/`&str` replace `char*`/`MutableCStr` where the upstream function
-//! allocated; fixed-buffer forms keep `&mut [u8]` with NUL termination and
-//! truncation, matching upstream. `BLI_uniquename`'s `ListBase`+offset
-//! becomes a slice of existing names plus the index being renamed.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/string_utils.cc`.
+//
+// Upstream commit: 7d892b4e. Original names in doc comments. Owned
+// `String`/`&str` replace `char*`/`MutableCStr` where the upstream function
+// allocated; fixed-buffer forms keep `&mut [u8]` with NUL termination and
+// truncation, matching upstream. `BLI_uniquename`'s `ListBase`+offset
+// becomes a slice of existing names plus the index being renamed.
 
 use std::ops::Range;
 

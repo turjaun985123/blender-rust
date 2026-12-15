@@ -1,4 +1,4 @@
-//! Triangulation beautify declarations (upstream `BLI_polyfill_2d_beautify.hh`).
+// Triangulation beautify declarations (upstream `BLI_polyfill_2d_beautify.hh`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_polyfill_2d_beautify.hh";
 pub const ORIGINAL_LINES: u32 = 65;
 pub const STATUS: &str = "written-partial: heap/arena replaced by scan; same flip criterion";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_endian_switch.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_endian_switch.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_endian_switch.hh";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 44;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Byte-order swapping declarations: single values (inline header) and
-//! arrays (`.cc`). Both are implemented here; slices replace the
-//! pointer+size pairs, so negative sizes are unrepresentable.
+// Byte-order swapping declarations: single values (inline header) and
+// arrays (`.cc`). Both are implemented here; slices replace the
+// pointer+size pairs, so negative sizes are unrepresentable.
 
 pub fn bli_endian_switch_int16(val: &mut i16) {
     *val = val.swap_bytes();

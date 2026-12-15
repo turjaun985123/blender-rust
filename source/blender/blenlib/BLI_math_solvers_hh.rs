@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_math_solvers.hh` (commit 7d892b4e).
-//! Matrices, where present, are column-major (`m[col][row]`) as upstream.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_math_solvers.hh` (commit 7d892b4e).
+// Matrices, where present, are column-major (`m[col][row]`) as upstream.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_solvers.hh";
 pub const ORIGINAL_LINES: u32 = 113;
 pub const STATUS: &str = "written";

@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/blenlib/intern/storage.cc` (7d892b4e).
-//! Low-level file operations: working directory, home dir, file size /
-//! attributes / existence, reading files as memory or lines, mtime compare.
-//! Implemented on `std::fs` (portable); upstream platform branches collapse.
-//! Omitted: Windows attribute mapping beyond readonly/hidden-by-name,
-//! macOS alias resolution (`BLI_file_alias_target` handles symlinks only),
-//! `BLI_dir_free_space` (needs statvfs; returns `None`), raw `FILE*`/`fd`
-//! seek/tell wrappers (use `std::io::Seek`).
+// Rust port of `source/blender/blenlib/intern/storage.cc` (7d892b4e).
+// Low-level file operations: working directory, home dir, file size /
+// attributes / existence, reading files as memory or lines, mtime compare.
+// Implemented on `std::fs` (portable); upstream platform branches collapse.
+// Omitted: Windows attribute mapping beyond readonly/hidden-by-name,
+// macOS alias resolution (`BLI_file_alias_target` handles symlinks only),
+// `BLI_dir_free_space` (needs statvfs; returns `None`), raw `FILE*`/`fd`
+// seek/tell wrappers (use `std::io::Seek`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/storage.cc";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_astar.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_astar.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_astar.hh";
@@ -8,11 +8,11 @@ pub const ORIGINAL_LINES: u32 = 152;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! A* shortest-path graph types. The upstream `void *custom_data` fields
-//! become generic parameters (`N` per node, `L` per link, `S` per solution);
-//! the arena/listbase storage becomes plain `Vec`s. The solver itself lives
-//! in the `intern/astar.cc` port; the same algorithm is provided here as
-//! [`AStarGraph::solve`] so this header port is usable on its own.
+// A* shortest-path graph types. The upstream `void *custom_data` fields
+// become generic parameters (`N` per node, `L` per link, `S` per solution);
+// the arena/listbase storage becomes plain `Vec`s. The solver itself lives
+// in the `intern/astar.cc` port; the same algorithm is provided here as
+// [`AStarGraph::solve`] so this header port is usable on its own.
 
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;

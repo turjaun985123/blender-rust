@@ -1,15 +1,15 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_delaunay_2d_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: written.
-//!
-//! The module wiring of the mirrored tree is not in place yet, so this file
-//! is self-contained: `subject` holds a minimal local implementation of the
-//! constrained Delaunay triangulation routine that the tests exercise, and
-//! `tests` holds the ported test cases. The subject implementation is an
-//! independent implementation written for these tests (exact rational
-//! predicates, arrangement splitting of constraint segments, Bowyer-Watson
-//! Delaunay triangulation, constraint insertion by edge flipping, and the
-//! output filtering modes), not a line-by-line translation of the original.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_delaunay_2d_test.cc`.
+//
+// Upstream commit: 7d892b4e. Status: written.
+//
+// The module wiring of the mirrored tree is not in place yet, so this file
+// is self-contained: `subject` holds a minimal local implementation of the
+// constrained Delaunay triangulation routine that the tests exercise, and
+// `tests` holds the ported test cases. The subject implementation is an
+// independent implementation written for these tests (exact rational
+// predicates, arrangement splitting of constraint segments, Bowyer-Watson
+// Delaunay triangulation, constraint insertion by edge flipping, and the
+// output filtering modes), not a line-by-line translation of the original.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_delaunay_2d_test.cc";

@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/fileops_apple.mm` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/fileops_apple.mm` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/fileops_apple.mm";
 pub const ORIGINAL_LINES: u32 = 37;
 pub const STATUS: &str = "written-partial";
 
-//! macOS soft-delete (`BLI_delete_soft` via `NSFileManager
-//! trashItemAtURL`). Without Objective-C interop crates, the macOS
-//! path shells out to the system `osascript`/Finder trash is avoided;
-//! instead this port moves the item into `~/.Trash` (the same folder
-//! Finder uses), uniquifying the name. Omitted: exact Cocoa error
-//! reporting and `resultingItemURL` semantics; on non-macOS this
-//! returns the upstream-style failure. Path must be absolute
-//! (upstream asserts `!BLI_path_is_rel`).
+// macOS soft-delete (`BLI_delete_soft` via `NSFileManager
+// trashItemAtURL`). Without Objective-C interop crates, the macOS
+// path shells out to the system `osascript`/Finder trash is avoided;
+// instead this port moves the item into `~/.Trash` (the same folder
+// Finder uses), uniquifying the name. Omitted: exact Cocoa error
+// reporting and `resultingItemURL` semantics; on non-macOS this
+// returns the upstream-style failure. Path must be absolute
+// (upstream asserts `!BLI_path_is_rel`).
 
 use std::path::{Path, PathBuf};
 

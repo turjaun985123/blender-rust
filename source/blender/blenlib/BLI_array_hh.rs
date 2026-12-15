@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenlib/BLI_array.hh` (commit 7d892b4e).
-//! `blender::Array<T, InlineBufferCapacity, Allocator>`: fixed-size owning
-//! array with small-buffer optimisation. Rust version keeps up to `N`
-//! elements inline (`[MaybeUninit<T>; N]`) and spills to `Vec<T>`. The single
-//! `unsafe` surface is reading/dropping the first `len` inline slots, which
-//! are initialised by construction and never exposed beyond `len`.
-//! Omitted: custom `Allocator` parameter and `NoInitialization` construction
-//! (uninitialised elements have no safe Rust equivalent); `clear_without_destruct`
-//! is provided as `clear_without_drop` via `mem::forget` semantics on elements
-//! only where the caller accepts leaking them — see its docs.
+// Rust port of `source/blender/blenlib/BLI_array.hh` (commit 7d892b4e).
+// `blender::Array<T, InlineBufferCapacity, Allocator>`: fixed-size owning
+// array with small-buffer optimisation. Rust version keeps up to `N`
+// elements inline (`[MaybeUninit<T>; N]`) and spills to `Vec<T>`. The single
+// `unsafe` surface is reading/dropping the first `len` inline slots, which
+// are initialised by construction and never exposed beyond `len`.
+// Omitted: custom `Allocator` parameter and `NoInitialization` construction
+// (uninitialised elements have no safe Rust equivalent); `clear_without_destruct`
+// is provided as `clear_without_drop` via `mem::forget` semantics on elements
+// only where the caller accepts leaking them — see its docs.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_array.hh";

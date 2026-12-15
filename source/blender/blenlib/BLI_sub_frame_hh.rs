@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_sub_frame.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_sub_frame.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_sub_frame.hh";
@@ -8,8 +8,8 @@ pub const ORIGINAL_LINES: u32 = 94;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Integer frame number plus a subframe fraction in [0, 1), so frame
-//! times keep precision that a single float would lose at large frames.
+// Integer frame number plus a subframe fraction in [0, 1), so frame
+// times keep precision that a single float would lose at large frames.
 
 use std::cmp::Ordering;
 use std::hash::{Hash, Hasher};

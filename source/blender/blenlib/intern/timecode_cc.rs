@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/timecode.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/timecode.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/timecode.cc";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 202;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Timecode string formatting implementation (all styles, brevity
-//! levels, negative times). Buffer+length C API becomes `String`.
+// Timecode string formatting implementation (all styles, brevity
+// levels, negative times). Buffer+length C API becomes `String`.
 
-//! Timecode string formatting declarations (implementation in
-//! `intern/timecode.cc`). Styles mirror `eTimecodeStyles` in
-//! `DNA_userdef_types.h`.
+// Timecode string formatting declarations (implementation in
+// `intern/timecode.cc`). Styles mirror `eTimecodeStyles` in
+// `DNA_userdef_types.h`.
 
 /// `eTimecodeStyles` values.
 pub mod timecode_style {

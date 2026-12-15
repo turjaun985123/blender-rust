@@ -1,8 +1,8 @@
-//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_expr_pylike_eval_test.cc`.
-//! Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
-//! gtest cases ported to Rust #[test] with same inputs/assertions.
-//! Subject is a self-contained minimal local implementation (marked
-//! `local subject`) where the real subject is not yet wired across files.
+// Port of upstream Blender file `source/blender/blenlib/tests/BLI_expr_pylike_eval_test.cc`.
+// Upstream commit: 7d892b4e. Write-only, unverified (no cargo/CI run).
+// gtest cases ported to Rust #[test] with same inputs/assertions.
+// Subject is a self-contained minimal local implementation (marked
+// `local subject`) where the real subject is not yet wired across files.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_expr_pylike_eval_test.cc";
 pub const ORIGINAL_LINES: u32 = 370;

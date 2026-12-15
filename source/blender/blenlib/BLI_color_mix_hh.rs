@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/BLI_color_mix.hh`
-//! (commit 7d892b4e), namespace `blender::color`.
-//! Omissions/deviations: computation is done in `f32` blend units for both traits, so
-//! byte results may differ by 1 from upstream integer `divide_round_i` paths;
-//! `get_luminance` uses Rec.709 coefficients instead of IMB colormanagement;
-//! upstream `mix_saturation` leaving alpha 0 is preserved.
+// Rust equivalent of upstream Blender `source/blender/blenlib/BLI_color_mix.hh`
+// (commit 7d892b4e), namespace `blender::color`.
+// Omissions/deviations: computation is done in `f32` blend units for both traits, so
+// byte results may differ by 1 from upstream integer `divide_round_i` paths;
+// `get_luminance` uses Rec.709 coefficients instead of IMB colormanagement;
+// upstream `mix_saturation` leaving alpha 0 is preserved.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_color_mix.hh";
 pub const ORIGINAL_LINES: u32 = 1064;
 pub const STATUS: &str = "written-partial";

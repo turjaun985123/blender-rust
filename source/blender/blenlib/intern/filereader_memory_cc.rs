@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_memory.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_memory.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/filereader_memory.cc";
 pub const ORIGINAL_LINES: u32 = 135;
 pub const STATUS: &str = "written-partial";
 
-//! Memory- and mmap-backed readers (`BLI_filereader_new_memory`,
-//! `BLI_filereader_new_mmap`). The memory reader borrows a slice;
-//! the mmap reader loads the file through `std::fs` (no mmap crate),
-//! which preserves read/seek semantics. Omitted: true memory
-//! mapping (page-fault loading, shared pages).
+// Memory- and mmap-backed readers (`BLI_filereader_new_memory`,
+// `BLI_filereader_new_mmap`). The memory reader borrows a slice;
+// the mmap reader loads the file through `std::fs` (no mmap crate),
+// which preserves read/seek semantics. Omitted: true memory
+// mapping (page-fault loading, shared pages).
 
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::Path;

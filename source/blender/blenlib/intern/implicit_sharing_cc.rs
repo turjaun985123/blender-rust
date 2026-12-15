@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/implicit_sharing.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/implicit_sharing.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/implicit_sharing.cc";
@@ -8,15 +8,15 @@ pub const ORIGINAL_LINES: u32 = 120;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Implicit sharing for trivial data: shared arrays are copied only when
-//! made mutable or resized while shared (copy-on-write). Upstream uses a
-//! ref-counted `ImplicitSharingInfo` with a MEM-allocator deleter; here
-//! the sharing info is an `Arc` with an atomic user count and a
-//! "mutable ensured" flag, and data is an owned byte buffer.
-//!
-//! Omission: raw pointer/alignment API (`make_trivial_data_mutable_impl`
-//! over `void *`) becomes a safe [`SharedBytes`] value type; alignment
-//! beyond `u8` is not preserved.
+// Implicit sharing for trivial data: shared arrays are copied only when
+// made mutable or resized while shared (copy-on-write). Upstream uses a
+// ref-counted `ImplicitSharingInfo` with a MEM-allocator deleter; here
+// the sharing info is an `Arc` with an atomic user count and a
+// "mutable ensured" flag, and data is an owned byte buffer.
+//
+// Omission: raw pointer/alignment API (`make_trivial_data_mutable_impl`
+// over `void *`) becomes a safe [`SharedBytes`] value type; alignment
+// beyond `u8` is not preserved.
 
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;

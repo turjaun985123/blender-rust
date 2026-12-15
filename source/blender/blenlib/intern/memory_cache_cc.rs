@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/memory_cache.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/memory_cache.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/memory_cache.cc";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 279;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Global memory cache with approximate size limit and LRU-style
-//! eviction by logical last-use time. Values are computed outside the
-//! lock, so concurrent misses may compute more than once; the first
-//! inserted value wins.
+// Global memory cache with approximate size limit and LRU-style
+// eviction by logical last-use time. Values are computed outside the
+// lock, so concurrent misses may compute more than once; the first
+// inserted value wins.
 
 use std::any::Any;
 use std::collections::HashMap;

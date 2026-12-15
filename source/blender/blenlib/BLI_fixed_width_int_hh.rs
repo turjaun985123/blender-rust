@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_width_int.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_width_int.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fixed_width_int.hh";
@@ -9,12 +9,12 @@ pub const ORIGINAL_LINES: u32 = 573;
 pub const STATUS: &str = "written-partial";
 
 
-//! Fixed-width multi-limb integers (`UIntF`/`IntF`), little-endian
-//! limbs. Deviation: limb width is fixed to `u32` (upstream templates
-//! over u8/u16/u32/u64); the named aliases keep the same total widths,
-//! so values and arithmetic are identical. String conversion lives in
-//! the `BLI_fixed_width_int_str` port. Wrapping arithmetic throughout,
-//! as upstream.
+// Fixed-width multi-limb integers (`UIntF`/`IntF`), little-endian
+// limbs. Deviation: limb width is fixed to `u32` (upstream templates
+// over u8/u16/u32/u64); the named aliases keep the same total widths,
+// so values and arithmetic are identical. String conversion lives in
+// the `BLI_fixed_width_int_str` port. Wrapping arithmetic throughout,
+// as upstream.
 
 use std::cmp::Ordering;
 use std::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign};

@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_subprocess.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Re-launch the current executable as a subprocess (arguments restricted
-//! to alphanumerics, '_' and '-'), plus named shared memory and a named
-//! semaphore for IPC. Omissions: Windows job-object/file-mapping backend;
-//! Linux shared memory is a /dev/shm file accessed through byte read/write
-//! methods instead of a mapped pointer, and the semaphore is a spin-locked
-//! counter file instead of a POSIX named semaphore.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_subprocess.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Re-launch the current executable as a subprocess (arguments restricted
+// to alphanumerics, '_' and '-'), plus named shared memory and a named
+// semaphore for IPC. Omissions: Windows job-object/file-mapping backend;
+// Linux shared memory is a /dev/shm file accessed through byte read/write
+// methods instead of a mapped pointer, and the semaphore is a spin-locked
+// counter file instead of a POSIX named semaphore.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_subprocess.cc";
 pub const ORIGINAL_LINES: u32 = 463;

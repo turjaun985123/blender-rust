@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist_stack.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_linklist_stack.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_linklist_stack.hh";
 pub const ORIGINAL_LINES: u32 = 171;
 pub const STATUS: &str = "written";
 
-//! Pointer stacks built on `LinkNode`: the mempool-backed
-//! `BLI_LINKSTACK_*` macros and the alloca-backed `BLI_SMALLSTACK_*`
-//! macros (free-list node reuse). Both become typed stacks here;
-//! `SmallStack` keeps the node free-list so pops/pushes reuse nodes.
+// Pointer stacks built on `LinkNode`: the mempool-backed
+// `BLI_LINKSTACK_*` macros and the alloca-backed `BLI_SMALLSTACK_*`
+// macros (free-list node reuse). Both become typed stacks here;
+// `SmallStack` keeps the node free-list so pops/pushes reuse nodes.
 
 struct Node<T> {
     link: Option<T>,

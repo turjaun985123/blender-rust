@@ -1,22 +1,22 @@
-//! Conversion of `source/blender/blenlib/intern/array_store.cc`.
-//! Original: `BArrayStore` — deduplicating storage for many similar byte
-//! arrays (undo states). Data is split into chunks of `chunk_count`
-//! elements of `stride` bytes; identical chunks (`BChunk`, ref-counted,
-//! found via a rolling-hash table `BTableRef`/`hash_accum`) are shared
-//! between states (`BArrayState` -> `BChunkList` of `BChunkRef`s). Adding a
-//! state with a reference state merges against it
-//! (`bchunk_list_from_data_merge`), reusing unchanged chunk runs and
-//! trimming common prefix/suffix. API: `BLI_array_store_create/destroy/
-//! clear`, `calc_size_expanded/compacted_get`, `state_add/remove`,
-//! `state_size_get`, `state_data_get(_alloc)`, `is_valid`.
-//! Rust: chunks interned in a `HashMap<Vec<u8>, ChunkId>` with refcounts;
-//! states are handles (`BArrayState` id) into the store. Chunk-boundary
-//! search uses exact chunk hashing plus reference-run reuse, which yields
-//! the same expanded data and deduplication for aligned changes.
-//! Omissions (written-partial): rolling-hash search for chunks at unaligned
-//! offsets (`hash_accum`, `USE_HASH_TABLE_ACCUMULATE`), chunk merging/
-//! splitting heuristics (`USE_MERGE_CHUNKS`, min/max chunk sizes, trim
-//! lengths), mempool allocation, RLE (separate file `array_store_rle.cc`).
+// Conversion of `source/blender/blenlib/intern/array_store.cc`.
+// Original: `BArrayStore` — deduplicating storage for many similar byte
+// arrays (undo states). Data is split into chunks of `chunk_count`
+// elements of `stride` bytes; identical chunks (`BChunk`, ref-counted,
+// found via a rolling-hash table `BTableRef`/`hash_accum`) are shared
+// between states (`BArrayState` -> `BChunkList` of `BChunkRef`s). Adding a
+// state with a reference state merges against it
+// (`bchunk_list_from_data_merge`), reusing unchanged chunk runs and
+// trimming common prefix/suffix. API: `BLI_array_store_create/destroy/
+// clear`, `calc_size_expanded/compacted_get`, `state_add/remove`,
+// `state_size_get`, `state_data_get(_alloc)`, `is_valid`.
+// Rust: chunks interned in a `HashMap<Vec<u8>, ChunkId>` with refcounts;
+// states are handles (`BArrayState` id) into the store. Chunk-boundary
+// search uses exact chunk hashing plus reference-run reuse, which yields
+// the same expanded data and deduplication for aligned changes.
+// Omissions (written-partial): rolling-hash search for chunks at unaligned
+// offsets (`hash_accum`, `USE_HASH_TABLE_ACCUMULATE`), chunk merging/
+// splitting heuristics (`USE_MERGE_CHUNKS`, min/max chunk sizes, trim
+// lengths), mempool allocation, RLE (separate file `array_store_rle.cc`).
 
 use std::collections::HashMap;
 use std::rc::Rc;

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_virtual_array_range_spans.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_virtual_array_range_spans.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_virtual_array_range_spans.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 66;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Access a virtual array through bounded spans without materialising a
-//! single-value array in full. Omission: resource-scope ownership is
-//! modelled by owning the materialised/chunk buffers directly.
+// Access a virtual array through bounded spans without materialising a
+// single-value array in full. Omission: resource-scope ownership is
+// modelled by owning the materialised/chunk buffers directly.
 
 /// Minimal virtual-array input: span, single value, or computed values.
 pub enum VArrayInput<T> { Span(Vec<T>), Single(T), Computed(Vec<T>) }

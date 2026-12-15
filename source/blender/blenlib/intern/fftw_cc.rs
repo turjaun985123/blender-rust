@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/fftw.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/fftw.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/fftw.cc";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 98;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! FFTW helpers: choosing transform sizes FFTW handles well, and
-//! initializing FFTW's threading.
-//!
-//! Omission: without the FFTW library/crate, `initialize_float` is a
-//! no-op (as it is upstream in non-FFTW builds) and the TBB parallel
-//! loop callback for FFTW is not registered. The size computation is
-//! complete.
+// FFTW helpers: choosing transform sizes FFTW handles well, and
+// initializing FFTW's threading.
+//
+// Omission: without the FFTW library/crate, `initialize_float` is a
+// no-op (as it is upstream in non-FFTW builds) and the TBB parallel
+// loop callback for FFTW is not registered. The size computation is
+// complete.
 
 /// Whether FFTW support is compiled in (never, in this port).
 pub const WITH_FFTW3: bool = false;

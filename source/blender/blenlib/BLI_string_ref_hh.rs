@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/blenlib/BLI_string_ref.hh`.
-//!
-//! Upstream commit: 7d892b4e. Original names are kept in doc comments.
-//! `StringRef`/`StringRefNull`/`StringRefBase` become borrowed byte-slice
-//! wrappers; lifetimes replace the C++ "do not outlive the owner" contract.
-//! Byte semantics are preserved (paths may be non-UTF8); `as_str` is the
-//! checked UTF-8 view. Sizes are `i64` as upstream, `not_found == -1`.
+// Rust conversion of upstream Blender file `source/blender/blenlib/BLI_string_ref.hh`.
+//
+// Upstream commit: 7d892b4e. Original names are kept in doc comments.
+// `StringRef`/`StringRefNull`/`StringRefBase` become borrowed byte-slice
+// wrappers; lifetimes replace the C++ "do not outlive the owner" contract.
+// Byte semantics are preserved (paths may be non-UTF8); `as_str` is the
+// checked UTF-8 view. Sizes are `i64` as upstream, `not_found == -1`.
 
 use std::cmp::Ordering;
 use std::ffi::CStr;

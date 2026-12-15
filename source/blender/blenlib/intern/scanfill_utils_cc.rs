@@ -1,4 +1,4 @@
-//! Scan-fill self-intersection preprocessing + OBJ dump (upstream `intern/scanfill_utils.cc`).
+// Scan-fill self-intersection preprocessing + OBJ dump (upstream `intern/scanfill_utils.cc`).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/scanfill_utils.cc";
 pub const ORIGINAL_LINES: u32 = 463;
 pub const STATUS: &str = "written-partial: pairwise edge splitting (upstream hash-accelerated); same resulting topology";

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/endian_switch.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/endian_switch.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/endian_switch.cc";
@@ -8,9 +8,9 @@ pub const ORIGINAL_LINES: u32 = 94;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Array forms of the endian switch: swap every element in place.
-//! Upstream takes pointer + `int size` and does nothing for size <= 0;
-//! slices make the empty case the only no-op.
+// Array forms of the endian switch: swap every element in place.
+// Upstream takes pointer + `int size` and does nothing for size <= 0;
+// slices make the empty case the only no-op.
 
 macro_rules! array_fn {
     ($name:ident, $t:ty) => {

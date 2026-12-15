@@ -1,21 +1,21 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_kdopbvh.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! k-DOP bounding volume hierarchy (`BLI_bvhtree_*`). Each leaf wraps a
-//! point set (vertex/edge/face) in a discrete oriented polytope: slabs
-//! along a subset of 13 axes (6=OBB/AABB axes only, 8, 14, 18, 26=full
-//! k-DOP), inflated by epsilon. `balance` builds an implicit tree of
-//! arity `tree_type` by recursively splitting leaves at the median along
-//! the largest-extent axis and joining child hulls. Queries: overlap
-//! between trees (and self-overlap), plane intersection, nearest point,
-//! ray cast (single/all), range query, nearest-projected.
-//!
-//! Omissions (hence `written-partial`): threaded overlap traversal,
-//! skip-links, the watertight ray precalc (`IsectRayPrecalc`), optimal-
-//! order heap nearest search, and upstream's exact implicit-tree node
-//! layout / intro-sort partition are not reproduced; traversal here is
-//! recursive over an explicit node arena with the same query semantics.
-//! Callbacks are closures instead of function-pointer + userdata.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_kdopbvh.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// k-DOP bounding volume hierarchy (`BLI_bvhtree_*`). Each leaf wraps a
+// point set (vertex/edge/face) in a discrete oriented polytope: slabs
+// along a subset of 13 axes (6=OBB/AABB axes only, 8, 14, 18, 26=full
+// k-DOP), inflated by epsilon. `balance` builds an implicit tree of
+// arity `tree_type` by recursively splitting leaves at the median along
+// the largest-extent axis and joining child hulls. Queries: overlap
+// between trees (and self-overlap), plane intersection, nearest point,
+// ray cast (single/all), range query, nearest-projected.
+//
+// Omissions (hence `written-partial`): threaded overlap traversal,
+// skip-links, the watertight ray precalc (`IsectRayPrecalc`), optimal-
+// order heap nearest search, and upstream's exact implicit-tree node
+// layout / intro-sort partition are not reproduced; traversal here is
+// recursive over an explicit node arena with the same query semantics.
+// Callbacks are closures instead of function-pointer + userdata.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_kdopbvh.cc";

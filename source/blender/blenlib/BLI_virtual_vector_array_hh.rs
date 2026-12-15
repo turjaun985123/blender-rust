@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_virtual_vector_array.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_virtual_vector_array.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_virtual_vector_array.hh";
@@ -9,7 +9,7 @@ pub const ORIGINAL_LINES: u32 = 83;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Read-only virtual array of vectors of differing sizes.
+// Read-only virtual array of vectors of differing sizes.
 
 pub trait VVectorArray<T> {
     fn size(&self) -> i64;

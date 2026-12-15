@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_assert.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_assert.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_assert.cc";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 52;
 pub const STATUS: &str = "written";
 
 
-//! Helper functions for the assert header: position/extra/unreachable
-//! printing, backtrace, and abort. Kept self-contained (the header port
-//! has its own copies for macro use).
+// Helper functions for the assert header: position/extra/unreachable
+// printing, backtrace, and abort. Kept self-contained (the header port
+// has its own copies for macro use).
 
 pub fn bli_assert_print_pos(file: &str, line: i32, function: &str, id: &str) {
     eprintln!("BLI_assert failed: {file}:{line}, {function}(), at '{id}'");

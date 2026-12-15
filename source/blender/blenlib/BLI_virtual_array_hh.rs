@@ -1,19 +1,19 @@
-//! Conversion of `source/blender/blenlib/BLI_virtual_array.hh`.
-//! Original: `blender::VArray<T>` / `VMutableArray<T>` over polymorphic
-//! `VArrayImpl<T>`/`VMutableArrayImpl<T>`: span, single-value, function,
-//! derived-span and container implementations; `CommonVArrayInfo` fast-path
-//! tag; `materialize(_compressed)` into spans (optionally masked);
-//! `VArraySpan`/`MutableVArraySpan` materializing views; `SingleAsSpan`,
-//! `VArrayRef`, devirtualization helpers.
-//! Rust: trait objects (`Arc<dyn VArrayImpl>`) with lifetimes for borrowed
-//! spans; interior mutability (`RefCell`) for mutable impls so `set` takes
-//! `&self` like upstream const-ness. Masked materialize takes `&[i64]`
-//! indices (the `IndexMask` of `BLI_index_mask.hh` is not importable here).
-//! Omissions (written-partial): `GVArray`/`GVMutableArray` conversion
-//! (`try_assign_GVArray`), raw-pointer `CommonVArrayInfo::data` (replaced by
-//! typed accessors), `single_ref` tag, parallel materialization,
-//! uninitialized-destination materialize (safe slices only),
-//! `print_mutable_varray_span_warning` diagnostic.
+// Conversion of `source/blender/blenlib/BLI_virtual_array.hh`.
+// Original: `blender::VArray<T>` / `VMutableArray<T>` over polymorphic
+// `VArrayImpl<T>`/`VMutableArrayImpl<T>`: span, single-value, function,
+// derived-span and container implementations; `CommonVArrayInfo` fast-path
+// tag; `materialize(_compressed)` into spans (optionally masked);
+// `VArraySpan`/`MutableVArraySpan` materializing views; `SingleAsSpan`,
+// `VArrayRef`, devirtualization helpers.
+// Rust: trait objects (`Arc<dyn VArrayImpl>`) with lifetimes for borrowed
+// spans; interior mutability (`RefCell`) for mutable impls so `set` takes
+// `&self` like upstream const-ness. Masked materialize takes `&[i64]`
+// indices (the `IndexMask` of `BLI_index_mask.hh` is not importable here).
+// Omissions (written-partial): `GVArray`/`GVMutableArray` conversion
+// (`try_assign_GVArray`), raw-pointer `CommonVArrayInfo::data` (replaced by
+// typed accessors), `single_ref` tag, parallel materialization,
+// uninitialized-destination materialize (safe slices only),
+// `print_mutable_varray_span_warning` diagnostic.
 
 use std::cell::RefCell;
 use std::sync::Arc;

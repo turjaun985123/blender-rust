@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/cache_mutex.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/cache_mutex.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/cache_mutex.cc";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written";
 
 
-//! `CacheMutex::ensure_impl`: double-checked locking around cache
-//! computation, run under task isolation because the computation may itself
-//! use multi-threading while the mutex is held.
+// `CacheMutex::ensure_impl`: double-checked locking around cache
+// computation, run under task isolation because the computation may itself
+// use multi-threading while the mutex is held.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;

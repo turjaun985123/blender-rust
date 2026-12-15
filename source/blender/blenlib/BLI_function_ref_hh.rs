@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_function_ref.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_function_ref.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_function_ref.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 165;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Non-owning reference to a callable with a fixed signature
-//! (`FunctionRef<Ret(Params...)>`), cheap to copy and pass by value.
-//! Rust lifetimes make the upstream dangling-reference hazard a compile
-//! error instead of UB. Parameters are passed as a tuple type `Args`
-//! (e.g. `FunctionRef<(i32, f32), bool>`); single-argument and nullary
-//! aliases are provided. A falsy callable (null function pointer, empty
-//! `std::function`) becomes an empty reference via [`FunctionRef::from_option`].
+// Non-owning reference to a callable with a fixed signature
+// (`FunctionRef<Ret(Params...)>`), cheap to copy and pass by value.
+// Rust lifetimes make the upstream dangling-reference hazard a compile
+// error instead of UB. Parameters are passed as a tuple type `Args`
+// (e.g. `FunctionRef<(i32, f32), bool>`); single-argument and nullary
+// aliases are provided. A falsy callable (null function pointer, empty
+// `std::function`) becomes an empty reference via [`FunctionRef::from_option`].
 
 /// Non-owning callable reference; empty when constructed from `None`.
 #[derive(Clone, Copy)]

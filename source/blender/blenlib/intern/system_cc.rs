@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/system.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/system.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/system.cc";
@@ -8,16 +8,16 @@ pub const ORIGINAL_LINES: u32 = 290;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! CPU feature/brand queries (CPUID), backtrace, hostname, addressable
-//! memory, max-open-files. Omissions: execinfo backtrace symbols become
-//! `std::backtrace`; ARM64-Windows registry brand string; raising
-//! RLIMIT_NOFILE (no libc) — limit is checked and reported instead.
+// CPU feature/brand queries (CPUID), backtrace, hostname, addressable
+// memory, max-open-files. Omissions: execinfo backtrace symbols become
+// `std::backtrace`; ARM64-Windows registry brand string; raising
+// RLIMIT_NOFILE (no libc) — limit is checked and reported instead.
 
-//! System queries declarations (implementation in `intern/system.cc`,
-//! Windows crash handling in `intern/system_win32.cc`).
-//!
-//! Omissions: `BLI_SYSTEM_PID_H` include-macro has no Rust equivalent;
-//! Windows-only exception dialog/message are declared in the win32 port.
+// System queries declarations (implementation in `intern/system.cc`,
+// Windows crash handling in `intern/system_win32.cc`).
+//
+// Omissions: `BLI_SYSTEM_PID_H` include-macro has no Rust equivalent;
+// Windows-only exception dialog/message are declared in the win32 port.
 
 use std::io::Write;
 

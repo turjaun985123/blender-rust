@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/fileops.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/fileops.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/fileops.cc";
 pub const ORIGINAL_LINES: u32 = 39;
 pub const STATUS: &str = "written";
 
-//! `blender::fstream`: an `std::fstream` that opens UTF-8 paths on
-//! Windows via UTF-16. Rust `std::fs` already handles Unicode paths
-//! natively on every platform, so the port is a thin wrapper pairing
-//! a read/write `File` with the open mode semantics of
-//! `ios_base::openmode` (default `in | out`, no truncation).
+// `blender::fstream`: an `std::fstream` that opens UTF-8 paths on
+// Windows via UTF-16. Rust `std::fs` already handles Unicode paths
+// natively on every platform, so the port is a thin wrapper pairing
+// a read/write `File` with the open mode semantics of
+// `ios_base::openmode` (default `in | out`, no truncation).
 
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Seek, Write};

@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_zstd.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/filereader_zstd.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/filereader_zstd.cc";
 pub const ORIGINAL_LINES: u32 = 330;
 pub const STATUS: &str = "written-partial";
 
-//! Zstd reader (`BLI_filereader_new_zstd`): seekable when the file
-//! carries a zstd seek table (skippable frame at the end), streaming
-//! otherwise. Without a zstd crate this port implements the seek
-//! table parsing/validation, frame lookup, seek and read plumbing
-//! exactly, plus frame decoding for raw and RLE blocks.
-//! Omitted: FSE/Huffman compressed-block decoding (the common case
-//! for real .blend files) — such frames read as errors, so this is
-//! NOT a drop-in replacement until a decoder is added.
+// Zstd reader (`BLI_filereader_new_zstd`): seekable when the file
+// carries a zstd seek table (skippable frame at the end), streaming
+// otherwise. Without a zstd crate this port implements the seek
+// table parsing/validation, frame lookup, seek and read plumbing
+// exactly, plus frame decoding for raw and RLE blocks.
+// Omitted: FSE/Huffman compressed-block decoding (the common case
+// for real .blend files) — such frames read as errors, so this is
+// NOT a drop-in replacement until a decoder is added.
 
 use std::io::{self, Read, Seek, SeekFrom};
 

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/task_iterator.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/task_iterator.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/task_iterator.cc";
@@ -9,13 +9,13 @@ pub const ORIGINAL_LINES: u32 = 160;
 pub const STATUS: &str = "written-partial";
 
 
-//! Parallel iteration over mempool items: `threads + 2` tasks pull items
-//! from a thread-safe iterator. Here items are a slice of item handles
-//! claimed via an atomic counter (the mempool itself is another file);
-//! per-task firstprivate chunks follow the same init/reduce/free pattern.
-//!
-//! Omissions: `BLI_mempool` internals and the alloca chunk array; items
-//! are borrowed references instead of `MempoolIterData *`.
+// Parallel iteration over mempool items: `threads + 2` tasks pull items
+// from a thread-safe iterator. Here items are a slice of item handles
+// claimed via an atomic counter (the mempool itself is another file);
+// per-task firstprivate chunks follow the same init/reduce/free pattern.
+//
+// Omissions: `BLI_mempool` internals and the alloca chunk array; items
+// are borrowed references instead of `MempoolIterData *`.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

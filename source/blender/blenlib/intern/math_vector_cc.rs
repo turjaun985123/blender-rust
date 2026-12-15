@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_vector.cc`
-//! (commit 7d892b4e). Out-parameters become `&mut [f32; N]` / slices.
+// Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_vector.cc`
+// (commit 7d892b4e). Out-parameters become `&mut [f32; N]` / slices.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_vector.cc";
 pub const ORIGINAL_LINES: u32 = 1034;
 pub const STATUS: &str = "written";

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_lasso_2d.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Lasso selection geometry over integer 2D coordinates: bounding box,
-//! point-in-polygon, and edge-inside tests. Declared operations are
-//! implemented here (upstream defines them in `intern/lasso_2d.cc`, using
-//! its integer point/segment intersection helpers, reimplemented below).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_lasso_2d.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Lasso selection geometry over integer 2D coordinates: bounding box,
+// point-in-polygon, and edge-inside tests. Declared operations are
+// implemented here (upstream defines them in `intern/lasso_2d.cc`, using
+// its integer point/segment intersection helpers, reimplemented below).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_lasso_2d.hh";

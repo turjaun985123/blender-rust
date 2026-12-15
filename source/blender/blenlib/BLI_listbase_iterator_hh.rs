@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase_iterator.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_listbase_iterator.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_listbase_iterator.hh";
 pub const ORIGINAL_LINES: u32 = 330;
 pub const STATUS: &str = "written";
 
-//! Iterators over intrusive `ListBase` chains: forward
-//! (`ListBaseTIterator`), enumerate, mutable (caches next so the
-//! current node may be removed), backward, and mutable-backward,
-//! each with its wrapper. Nodes are `Link`-shaped: next/prev links
-//! plus payload. Raw-pointer iterators mirror upstream exactly;
-//! safe slice-like iteration is available via `ListBase::iter`.
+// Iterators over intrusive `ListBase` chains: forward
+// (`ListBaseTIterator`), enumerate, mutable (caches next so the
+// current node may be removed), backward, and mutable-backward,
+// each with its wrapper. Nodes are `Link`-shaped: next/prev links
+// plus payload. Raw-pointer iterators mirror upstream exactly;
+// safe slice-like iteration is available via `ListBase::iter`.
 
 use std::marker::PhantomData;
 

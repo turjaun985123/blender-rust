@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_dynstr.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_dynstr.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_dynstr.cc";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 182;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Implementation of the dynamic string ADT. Upstream keeps a linked list
-//! of heap (or memarena) chunks, each a NUL-terminated copy of one append;
-//! here the chunks are owned byte vectors with the same observable
-//! behavior: appends are copied, `curlen` tracks the total, flattening
-//! concatenates in order, and the memarena variant only changes how
-//! `clear` releases storage (a no-op distinction with owned chunks).
-//! `vsprintf`-based formatting becomes `format_args!`.
+// Implementation of the dynamic string ADT. Upstream keeps a linked list
+// of heap (or memarena) chunks, each a NUL-terminated copy of one append;
+// here the chunks are owned byte vectors with the same observable
+// behavior: appends are copied, `curlen` tracks the total, flattening
+// concatenates in order, and the memarena variant only changes how
+// `clear` releases storage (a no-op distinction with owned chunks).
+// `vsprintf`-based formatting becomes `format_args!`.
 
 /// One appended piece (`DynStrElem`).
 #[derive(Clone, Debug)]

@@ -1,12 +1,12 @@
-//! Conversion of `source/blender/blenlib/BLI_map.hh`.
-//! Original: `blender::Map<Key, Value, ...>`, open-addressing hash map
-//! (load factor 1/2, inline buffer, custom hash/equality/probing).
-//! Rust: `std::collections::HashMap`-backed; semantics/API shape preserved,
-//! iteration order unspecified as upstream.
-//! Omissions (written-partial): slot probing/`ProbingStrategy`, inline
-//! buffer, custom Hash/IsEqual beyond `BuildHasher`, allocator parameter,
-//! exact `removed_amount`/`count_collisions` (no tombstones; report 0),
-//! `print_stats`, exact slot `size_per_element` (approximated).
+// Conversion of `source/blender/blenlib/BLI_map.hh`.
+// Original: `blender::Map<Key, Value, ...>`, open-addressing hash map
+// (load factor 1/2, inline buffer, custom hash/equality/probing).
+// Rust: `std::collections::HashMap`-backed; semantics/API shape preserved,
+// iteration order unspecified as upstream.
+// Omissions (written-partial): slot probing/`ProbingStrategy`, inline
+// buffer, custom Hash/IsEqual beyond `BuildHasher`, allocator parameter,
+// exact `removed_amount`/`count_collisions` (no tombstones; report 0),
+// `print_stats`, exact slot `size_per_element` (approximated).
 
 use std::borrow::Borrow;
 use std::collections::hash_map::{self, Entry, RandomState};

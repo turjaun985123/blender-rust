@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_sort.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_sort.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_sort.hh";
@@ -8,13 +8,13 @@ pub const ORIGINAL_LINES: u32 = 56;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Sorting entry points: re-entrant quicksort with a context-carrying
-//! comparator (`BLI_qsort_r`, implemented in the `intern/sort.cc` port)
-//! and `parallel_sort`.
-//!
-//! Omission: with TBB upstream `parallel_sort` is `tbb::parallel_sort`;
-//! without it (and here) it is a plain serial sort, which is the same
-//! fallback upstream uses in non-TBB builds.
+// Sorting entry points: re-entrant quicksort with a context-carrying
+// comparator (`BLI_qsort_r`, implemented in the `intern/sort.cc` port)
+// and `parallel_sort`.
+//
+// Omission: with TBB upstream `parallel_sort` is `tbb::parallel_sort`;
+// without it (and here) it is a plain serial sort, which is the same
+// fallback upstream uses in non-TBB builds.
 
 use std::cmp::Ordering;
 

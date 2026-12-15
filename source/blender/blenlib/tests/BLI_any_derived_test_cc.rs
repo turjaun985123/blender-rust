@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_any_derived_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (AnyDerived over a trait object)
-//! below the header consts. Note: upstream `AnyDerived<const Base>` const-ness
-//! is represented by the `ConstBase` marker type parameter; this minimal
-//! subject does not enforce read-only access, but every assertion is ported.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_any_derived_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (AnyDerived over a trait object)
+// below the header consts. Note: upstream `AnyDerived<const Base>` const-ness
+// is represented by the `ConstBase` marker type parameter; this minimal
+// subject does not enforce read-only access, but every assertion is ported.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_any_derived_test.cc";

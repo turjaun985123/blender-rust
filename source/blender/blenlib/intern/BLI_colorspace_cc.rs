@@ -1,17 +1,17 @@
-//! Rust conversion of upstream Blender file
-//! `source/blender/blenlib/intern/BLI_colorspace.cc` (upstream commit
-//! 7d892b4e): definitions and default values of the
-//! `blender::colorspace` globals declared in `BLI_colorspace.hh`.
-//!
-//! Upstream these are plain mutable globals, initialized later by color
-//! management from the OpenColorIO config; until then scene linear
-//! defaults to Rec.709 (identity Rec.709 matrices,
-//! `scene_linear_is_rec709 = true`, all other matrices zero, Rec.709
-//! luma coefficients). Here the same state lives behind a [`Mutex`] so
-//! the defaults and the later re-initialization are both expressible
-//! without `unsafe`. The [`Colorspace`] struct mirrors the one in the
-//! `BLI_colorspace.hh` conversion; the two should merge when the tree
-//! is wired into modules.
+// Rust conversion of upstream Blender file
+// `source/blender/blenlib/intern/BLI_colorspace.cc` (upstream commit
+// 7d892b4e): definitions and default values of the
+// `blender::colorspace` globals declared in `BLI_colorspace.hh`.
+//
+// Upstream these are plain mutable globals, initialized later by color
+// management from the OpenColorIO config; until then scene linear
+// defaults to Rec.709 (identity Rec.709 matrices,
+// `scene_linear_is_rec709 = true`, all other matrices zero, Rec.709
+// luma coefficients). Here the same state lives behind a [`Mutex`] so
+// the defaults and the later re-initialization are both expressible
+// without `unsafe`. The [`Colorspace`] struct mirrors the one in the
+// `BLI_colorspace.hh` conversion; the two should merge when the tree
+// is wired into modules.
 
 use std::sync::{Mutex, MutexGuard};
 

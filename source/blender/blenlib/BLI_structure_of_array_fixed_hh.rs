@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_fixed.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_structure_of_array_fixed.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_structure_of_array_fixed.hh";
@@ -8,12 +8,12 @@ pub const ORIGINAL_LINES: u32 = 114;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! `FixedSoaArray`: the SoA counterpart of a fixed-size array. E.g.
-//! `FixedSoaArray<[f32;3], 4>` stores XXXXYYYYZZZZ while still allowing
-//! access as `[f32; 3]` values.
-//!
-//! Partial: homogeneous components plus a 2-component heterogeneous
-//! variant; arbitrary struct component sequences are not covered.
+// `FixedSoaArray`: the SoA counterpart of a fixed-size array. E.g.
+// `FixedSoaArray<[f32;3], 4>` stores XXXXYYYYZZZZ while still allowing
+// access as `[f32; 3]` values.
+//
+// Partial: homogeneous components plus a 2-component heterogeneous
+// variant; arbitrary struct component sequences are not covered.
 
 /// A value split into `N` homogeneous components (see
 /// `BLI_structure_of_array_pointer.hh`).

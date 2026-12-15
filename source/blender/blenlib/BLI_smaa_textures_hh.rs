@@ -1,5 +1,5 @@
-//! SMAA lookup-texture dimensions (upstream `BLI_smaa_textures.hh`).
-//! The byte tables themselves live in `intern/smaa_textures.cc`, not here.
+// SMAA lookup-texture dimensions (upstream `BLI_smaa_textures.hh`).
+// The byte tables themselves live in `intern/smaa_textures.cc`, not here.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_smaa_textures.hh";
 pub const ORIGINAL_LINES: u32 = 41;
 pub const STATUS: &str = "written-partial: dimensions only; area/search texture bytes are defined in intern/smaa_textures.cc (not in this batch)";

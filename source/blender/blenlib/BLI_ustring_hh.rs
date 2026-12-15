@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_ustring.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_ustring.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_ustring.hh";
 pub const ORIGINAL_LINES: u32 = 212;
 pub const STATUS: &str = "written";
 
-//! Interned unique strings (`UString`, `detail::UStringEntry`):
-//! equal strings share one global entry, so equality and hashing
-//! are pointer/cached-hash operations. The table implementation is
-//! in `intern/ustring.cc`; this header port is self-contained.
-//! The `_ustr` literal operator becomes the `ustr!` macro /
-//! `UString::from_static` (cached once per call site via the table).
+// Interned unique strings (`UString`, `detail::UStringEntry`):
+// equal strings share one global entry, so equality and hashing
+// are pointer/cached-hash operations. The table implementation is
+// in `intern/ustring.cc`; this header port is self-contained.
+// The `_ustr` literal operator becomes the `ustr!` macro /
+// `UString::from_static` (cached once per call site via the table).
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

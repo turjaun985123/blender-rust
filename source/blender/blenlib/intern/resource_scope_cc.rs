@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/resource_scope.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/resource_scope.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/resource_scope.cc";
 pub const ORIGINAL_LINES: u32 = 92;
 pub const STATUS: &str = "written-partial";
 
-//! `ResourceScope` construction/destruction: owns a linear allocator
-//! (optionally placed in a caller buffer) and frees every registered
-//! resource in reverse order on destruction. The header port
-//! (`BLI_resource_scope.hh`) carries the full API; this file provides
-//! the owning scope itself. Omitted: placement of the allocator
-//! inside a caller buffer and `CPPType`-driven destruction (no
-//! runtime type registry in this port) — buffers are accepted and
-//! used as the initial arena chunk instead.
+// `ResourceScope` construction/destruction: owns a linear allocator
+// (optionally placed in a caller buffer) and frees every registered
+// resource in reverse order on destruction. The header port
+// (`BLI_resource_scope.hh`) carries the full API; this file provides
+// the owning scope itself. Omitted: placement of the allocator
+// inside a caller buffer and `CPPType`-driven destruction (no
+// runtime type registry in this port) — buffers are accepted and
+// used as the initial arena chunk instead.
 
 use std::sync::Arc;
 

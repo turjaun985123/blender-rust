@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/radial_tiling_wrapper.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream this translation unit only defines the
-//! `ADAPT_TO_GEOMETRY_NODES` macro flag and includes
-//! `radial_tiling_shared.hh` (the rounded-polygon / radial-tiling math,
-//! shared verbatim with the GPU/OSL/SVM implementations), then undefines
-//! the flag. There is no code of its own.
-//! Omission: the shared implementation (~1189 lines, not part of this
-//! batch) is not ported here; only the adaptation flag and the one
-//! self-contained entry point (`calculate_out_segment_id`, an angle-sector
-//! computation) are provided. `calculate_out_variables` remains to be
-//! ported from the shared file.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/radial_tiling_wrapper.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream this translation unit only defines the
+// `ADAPT_TO_GEOMETRY_NODES` macro flag and includes
+// `radial_tiling_shared.hh` (the rounded-polygon / radial-tiling math,
+// shared verbatim with the GPU/OSL/SVM implementations), then undefines
+// the flag. There is no code of its own.
+// Omission: the shared implementation (~1189 lines, not part of this
+// batch) is not ported here; only the adaptation flag and the one
+// self-contained entry point (`calculate_out_segment_id`, an angle-sector
+// computation) are provided. `calculate_out_variables` remains to be
+// ported from the shared file.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/radial_tiling_wrapper.cc";

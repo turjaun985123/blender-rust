@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_width_int_str.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_fixed_width_int_str.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_fixed_width_int_str.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 79;
 pub const STATUS: &str = "written";
 
 
-//! String conversion for fixed-width integers (upstream uses GMP;
-//! this is a self-contained base conversion over u32 limbs,
-//! little-endian, matching the `fixed_width_int` port's layout).
+// String conversion for fixed-width integers (upstream uses GMP;
+// this is a self-contained base conversion over u32 limbs,
+// little-endian, matching the `fixed_width_int` port's layout).
 
 /// Parse `text` in `base` (2..=36) into little-endian u32 limbs.
 /// Overflow wraps, as upstream's fixed-size extraction does.

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_linklist.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_linklist.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_linklist.cc";
 pub const ORIGINAL_LINES: u32 = 344;
 pub const STATUS: &str = "written";
 
-//! Singly linked list implementation (`BLI_linklist_*`). Arena,
-//! mempool and alloca node sources collapse into owned boxes;
-//! sort is the same stable merge-sort semantics via `sort_by`.
+// Singly linked list implementation (`BLI_linklist_*`). Arena,
+// mempool and alloca node sources collapse into owned boxes;
+// sort is the same stable merge-sort semantics via `sort_by`.
 
 /// Node (`LinkNode`).
 #[derive(Debug)]

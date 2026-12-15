@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_array_utils_c.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_array_utils_c.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_array_utils_c.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 69;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Generic array iteration utilities. Omission: exact upstream span/spiral
-//! traversal order is defined in `array_utils_c.cc` (not in this batch);
-//! behaviour here follows the documented contract.
+// Generic array iteration utilities. Omission: exact upstream span/spiral
+// traversal order is defined in `array_utils_c.cc` (not in this batch);
+// behaviour here follows the documented contract.
 
 /// Iterate contiguous runs of items passing `test_fn`.
 /// `span_step` starts as `[len, len]`; each call advances to the next run

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_math_bits_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (bit helpers) below the header consts.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_math_bits_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (bit helpers) below the header consts.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_math_bits_test.cc";

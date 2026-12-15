@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/bit_bool_conversion.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/bit_bool_conversion.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/bit_bool_conversion.cc";
@@ -9,14 +9,14 @@ pub const ORIGINAL_LINES: u32 = 95;
 pub const STATUS: &str = "written-partial";
 
 
-//! Bool bytes -> packed bits, OR-ed into the destination. Upstream
-//! processes 16 bytes at once with SSE2 (`cmpeq` + `movemask`) when the
-//! overshoot allowance permits; here 16-byte chunks are folded scalar-ly
-//! into a `u16` mask with the same semantics (including overshoot reads
-//! within the provided slices and cross-word bit insertion).
-//!
-//! Omissions: no SIMD intrinsics; overshoot beyond slice bounds is not
-//! read (callers must include overshoot elements in the slices).
+// Bool bytes -> packed bits, OR-ed into the destination. Upstream
+// processes 16 bytes at once with SSE2 (`cmpeq` + `movemask`) when the
+// overshoot allowance permits; here 16-byte chunks are folded scalar-ly
+// into a `u16` mask with the same semantics (including overshoot reads
+// within the provided slices and cross-word bit insertion).
+//
+// Omissions: no SIMD intrinsics; overshoot beyond slice bounds is not
+// read (callers must include overshoot elements in the slices).
 
 /// Mutable packed-bit view: words + first-bit offset + logical length.
 #[derive(Debug)]

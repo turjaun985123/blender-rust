@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bytes_type.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bytes_type.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bytes_type.hh";
@@ -8,16 +8,16 @@ pub const ORIGINAL_LINES: u32 = 92;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! "Bytes types": trivial types with the same size/alignment as an
-//! original type, so move-only code (copy/gather/fill) can be generated
-//! once per layout instead of once per type. Scalars are used where size
-//! equals alignment; otherwise arrays of the largest unsigned integer
-//! the alignment allows.
-//!
-//! Omission: Rust has no type-level size/alignment computation or
-//! specialization, so `BytesType<T>`/`to_copy_type<T>` become the
-//! [`Layout`] value plus concrete aligned storage types and a runtime
-//! [`bytes_type_for`] classification.
+// "Bytes types": trivial types with the same size/alignment as an
+// original type, so move-only code (copy/gather/fill) can be generated
+// once per layout instead of once per type. Scalars are used where size
+// equals alignment; otherwise arrays of the largest unsigned integer
+// the alignment allows.
+//
+// Omission: Rust has no type-level size/alignment computation or
+// specialization, so `BytesType<T>`/`to_copy_type<T>` become the
+// [`Layout`] value plus concrete aligned storage types and a runtime
+// [`bytes_type_for`] classification.
 
 /// Size + alignment of a type; all that matters for its bytes type.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

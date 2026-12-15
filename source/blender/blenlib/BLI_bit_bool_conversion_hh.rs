@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_bool_conversion.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_bool_conversion.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bit_bool_conversion.hh";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";
 
 
-//! Declaration of bool-to-bit conversion (implementation in
-//! `intern/bit_bool_conversion.cc`).
+// Declaration of bool-to-bit conversion (implementation in
+// `intern/bit_bool_conversion.cc`).
 
 /// A mutable view over packed bits: `words` plus the bit offset of the
 /// first logical bit (upstream `MutableBitSpan`).

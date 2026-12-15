@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/array_utils_c.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/array_utils_c.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/array_utils_c.cc";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 214;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! C array iteration helpers: span iteration over runs of matching
-//! elements, and spiral-square search. Elements are byte slices of
-//! `stride`/`elem_size` bytes; the test closure replaces
-//! `test_fn(item, user_data)`.
+// C array iteration helpers: span iteration over runs of matching
+// elements, and spiral-square search. Elements are byte slices of
+// `stride`/`elem_size` bytes; the test closure replaces
+// `test_fn(item, user_data)`.
 
 /// Find the next span of consecutive elements passing `test_fn`.
 /// `span_step` is the in/out state: initialize to `[arr_len, arr_len]`.

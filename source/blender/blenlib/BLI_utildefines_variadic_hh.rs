@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_variadic.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_utildefines_variadic.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_utildefines_variadic.hh";
@@ -9,9 +9,9 @@ pub const ORIGINAL_LINES: u32 = 36;
 pub const STATUS: &str = "written";
 
 
-//! Variadic macro helpers. Rust `macro_rules` repetitions replace the
-//! C preprocessor argument-counting trick; the count macro is kept for
-//! callers that need an arity as an expression (upstream cap: 64 args).
+// Variadic macro helpers. Rust `macro_rules` repetitions replace the
+// C preprocessor argument-counting trick; the count macro is kept for
+// callers that need an arity as an expression (upstream cap: 64 args).
 
 /// Number of token-tree arguments, as a `usize` expression.
 #[macro_export]

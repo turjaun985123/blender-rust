@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_serialize.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Serialization value model: string/int/double/bool/enum/array/dictionary/
-//! null, with a Formatter interface and a JSON formatter. The class
-//! hierarchy becomes one enum; shared_ptr<Value> becomes Rc<Value> where
-//! sharing matters (dictionary/array append returns a handle upstream).
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_serialize.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Serialization value model: string/int/double/bool/enum/array/dictionary/
+// null, with a Formatter interface and a JSON formatter. The class
+// hierarchy becomes one enum; shared_ptr<Value> becomes Rc<Value> where
+// sharing matters (dictionary/array append returns a handle upstream).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_serialize.hh";
 pub const ORIGINAL_LINES: u32 = 328;

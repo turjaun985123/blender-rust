@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_cursor_utf8.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_string_cursor_utf8.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_cursor_utf8.hh";
 pub const ORIGINAL_LINES: u32 = 66;
 pub const STATUS: &str = "written";
 
-//! Text-cursor stepping declarations. Implementations are in
-//! `intern/string_cursor_utf8.cc` (ported there in full); this header
-//! port carries the enums and a byte-offset cursor over `&str`
-//! implementing the same single-step semantics (skip zero-width).
+// Text-cursor stepping declarations. Implementations are in
+// `intern/string_cursor_utf8.cc` (ported there in full); this header
+// port carries the enums and a byte-offset cursor over `&str`
+// implementing the same single-step semantics (skip zero-width).
 
 /// How far a cursor jump goes (`eStrCursorJumpType`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

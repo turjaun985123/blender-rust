@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_linklist_lockfree.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_linklist_lockfree.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_linklist_lockfree.cc";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";
 
-//! Valois lock-free queue implementation (`BLI_linklist_lockfree_*`):
-//! dummy head node, CAS append at the tail, helping advance a stale
-//! tail. Same algorithm as upstream, over `AtomicPtr`; payloads are
-//! boxed nodes freed by `free`/`clear` (upstream: caller callback).
+// Valois lock-free queue implementation (`BLI_linklist_lockfree_*`):
+// dummy head node, CAS append at the tail, helping advance a stale
+// tail. Same algorithm as upstream, over `AtomicPtr`; payloads are
+// boxed nodes freed by `free`/`clear` (upstream: caller callback).
 
 use std::sync::atomic::{AtomicPtr, Ordering};
 

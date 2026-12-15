@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utf8.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_string_utf8.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_string_utf8.hh";
 pub const ORIGINAL_LINES: u32 = 408;
 pub const STATUS: &str = "written-partial";
 
-//! UTF-8 utilities (`BLI_strncpy_utf8`, invalid-byte handling,
-//! unicode conversion, width, partition, offset/column mapping).
-//! Byte-slice based so invalid UTF-8 can be represented like the C
-//! API. Omitted: printf-style `BLI_snprintf_utf8`/`vsnprintf`
-//! (format into a `String`, then `strncpy_utf8_rlen`), and exact
-//! `mk_wcwidth` tables (common wide/zero/control ranges covered).
+// UTF-8 utilities (`BLI_strncpy_utf8`, invalid-byte handling,
+// unicode conversion, width, partition, offset/column mapping).
+// Byte-slice based so invalid UTF-8 can be represented like the C
+// API. Omitted: printf-style `BLI_snprintf_utf8`/`vsnprintf`
+// (format into a `String`, then `strncpy_utf8_rlen`), and exact
+// `mk_wcwidth` tables (common wide/zero/control ranges covered).
 
 pub const BLI_UTF8_MAX: usize = 4;
 pub const BLI_UTF8_WIDTH_MAX: i32 = 2;

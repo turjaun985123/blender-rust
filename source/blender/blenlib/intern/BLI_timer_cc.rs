@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_timer.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/BLI_timer.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/BLI_timer.cc";
@@ -9,13 +9,13 @@ pub const ORIGINAL_LINES: u32 = 149;
 pub const STATUS: &str = "written-partial";
 
 
-//! Global timer registry: register callbacks with a first interval;
-//! `execute` runs due callbacks, rescheduling by their return value
-//! (< 0 removes). Unregister/free tag for removal and clear user data;
-//! file load drops non-persistent timers.
-//!
-//! Omissions: user data is owned by the entry (`Box<dyn Any>`, dropped on
-//! removal = `user_data_free`); not thread-safe, as upstream (main thread).
+// Global timer registry: register callbacks with a first interval;
+// `execute` runs due callbacks, rescheduling by their return value
+// (< 0 removes). Unregister/free tag for removal and clear user data;
+// file load drops non-persistent timers.
+//
+// Omissions: user data is owned by the entry (`Box<dyn Any>`, dropped on
+// removal = `user_data_free`); not thread-safe, as upstream (main thread).
 
 use std::any::Any;
 use std::sync::OnceLock;

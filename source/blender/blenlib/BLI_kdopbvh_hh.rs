@@ -1,8 +1,8 @@
-//! BVH over element AABBs (upstream `BLI_kdopbvh.hh`).
-//! Upstream nodes store k-DOP slabs; here each node stores an AABB plus
-//! the 13-axis ranges are exposed as constants. Queries traverse the tree
-//! and invoke callbacks for candidate elements (caller does exact tests,
-//! matching upstream callback contract).
+// BVH over element AABBs (upstream `BLI_kdopbvh.hh`).
+// Upstream nodes store k-DOP slabs; here each node stores an AABB plus
+// the 13-axis ranges are exposed as constants. Queries traverse the tree
+// and invoke callbacks for candidate elements (caller does exact tests,
+// matching upstream callback contract).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_kdopbvh.hh";
 pub const ORIGINAL_LINES: u32 = 368;
 pub const STATUS: &str = "written-partial: AABB nodes instead of k-DOP slabs; projected-nearest approximated; no threading";

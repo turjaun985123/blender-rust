@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_array_store_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Minimal local subject (marked): a chunk-deduplicating array store.
-//! A state is split into `stride * chunk_count`-byte chunks; when a
-//! reference state is given, a chunk whose bytes match a chunk already
-//! in the store reuses that entry, otherwise a new entry is created
-//! (no intra-state dedup without a reference, matching the compacted
-//! sizes asserted upstream). RLE subject: literal/run segments with
-//! 16-byte headers, sized to match the upstream encoded-length asserts.
-//! Omissions/substitutions (marked): `words10k` corpus not embedded
-//! (deterministic synthetic corpus, same word/sentence structure);
-//! upstream RNG replaced by an LCG; `PlainTextFiles` is `#if 0`
-//! upstream (needs external files) and is not ported. All other
-//! 44 gtest cases are ported with the same inputs/assertions.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_array_store_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Minimal local subject (marked): a chunk-deduplicating array store.
+// A state is split into `stride * chunk_count`-byte chunks; when a
+// reference state is given, a chunk whose bytes match a chunk already
+// in the store reuses that entry, otherwise a new entry is created
+// (no intra-state dedup without a reference, matching the compacted
+// sizes asserted upstream). RLE subject: literal/run segments with
+// 16-byte headers, sized to match the upstream encoded-length asserts.
+// Omissions/substitutions (marked): `words10k` corpus not embedded
+// (deterministic synthetic corpus, same word/sentence structure);
+// upstream RNG replaced by an LCG; `PlainTextFiles` is `#if 0`
+// upstream (needs external files) and is not ported. All other
+// 44 gtest cases are ported with the same inputs/assertions.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_array_store_test.cc";

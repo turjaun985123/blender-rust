@@ -1,4 +1,4 @@
-//! Scan-fill triangulation (upstream `BLI_scanfill.hh`; ear-clip + hole bridging).
+// Scan-fill triangulation (upstream `BLI_scanfill.hh`; ear-clip + hole bridging).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_scanfill.hh";
 pub const ORIGINAL_LINES: u32 = 124;
 pub const STATUS: &str = "written-partial: REMOVE_DOUBLES merging omitted; arena is Vec-backed";

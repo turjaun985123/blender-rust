@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_matrix.cc`
-//! (commit 7d892b4e), namespace `blender::math`. Matrices are column-major
-//! `[[T; N]; N]` (`mat[col][row]`); quaternions are `[w, x, y, z]`.
-//! Eigen is replaced by Gaussian elimination and a one-sided Jacobi SVD;
-//! explicit template instantiations become generics. Threading is omitted
-//! (transform loops are sequential, same results).
+// Rust equivalent of upstream Blender `source/blender/blenlib/intern/math_matrix.cc`
+// (commit 7d892b4e), namespace `blender::math`. Matrices are column-major
+// `[[T; N]; N]` (`mat[col][row]`); quaternions are `[w, x, y, z]`.
+// Eigen is replaced by Gaussian elimination and a one-sided Jacobi SVD;
+// explicit template instantiations become generics. Threading is omitted
+// (transform loops are sequential, same results).
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/math_matrix.cc";
 pub const ORIGINAL_LINES: u32 = 698;
 pub const STATUS: &str = "written";

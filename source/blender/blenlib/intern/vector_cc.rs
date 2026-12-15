@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/intern/vector.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/intern/vector.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/intern/vector.cc";
@@ -9,8 +9,8 @@ pub const ORIGINAL_LINES: u32 = 34;
 /// Conversion status of this file.
 pub const STATUS: &str = "written-partial";
 
-//! Vector statistics printing. Omission: byte-unit formatting reproduced
-//! locally instead of via the string module.
+// Vector statistics printing. Omission: byte-unit formatting reproduced
+// locally instead of via the string module.
 
 pub fn format_byte_unit(bytes: i64) -> String {
     const UNITS: [&str; 5] = ["B", "KB", "MB", "GB", "TB"];

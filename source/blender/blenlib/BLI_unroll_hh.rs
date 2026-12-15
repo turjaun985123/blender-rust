@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_unroll.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Compile-time loop unrolling: call a closure once per index `0..N` with
-//! `N` known at compile time, so small fixed-size math loops have explicit,
-//! predictable code generation with no loop branching. In Rust a const
-//! generic plus `#[inline(always)]` gives the same guarantee; the closure
-//! receives each index in order.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_unroll.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Compile-time loop unrolling: call a closure once per index `0..N` with
+// `N` known at compile time, so small fixed-size math loops have explicit,
+// predictable code generation with no loop branching. In Rust a const
+// generic plus `#[inline(always)]` gives the same guarantee; the closure
+// receives each index in order.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_unroll.hh";

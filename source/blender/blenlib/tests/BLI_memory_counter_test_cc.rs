@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_memory_counter_test.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//! Self-contained minimal local subject (MemoryCounter with shared-identity
-//! deduplication) below the header consts. Implicit-sharing info pointers
-//! are represented by small integer identities; allocations stay alive.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_memory_counter_test.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+// Self-contained minimal local subject (MemoryCounter with shared-identity
+// deduplication) below the header consts. Implicit-sharing info pointers
+// are represented by small integer identities; allocations stay alive.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_memory_counter_test.cc";

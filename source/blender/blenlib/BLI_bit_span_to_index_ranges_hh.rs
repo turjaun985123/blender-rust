@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_span_to_index_ranges.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
+// Rust port of upstream Blender file `source/blender/blenlib/BLI_bit_span_to_index_ranges.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bit_span_to_index_ranges.hh";
@@ -8,10 +8,10 @@ pub const ORIGINAL_LINES: u32 = 155;
 /// Conversion status of this file.
 pub const STATUS: &str = "written";
 
-//! Extract index ranges of set bits: `00111011` -> `[2,5), [6,8)`.
-//! Whole integers are processed at once; runs of ones are found by
-//! trailing-zero scans. (Upstream also has an SSE fast path for skipping
-//! all-zero/all-one 128-bit groups; the scalar path here is equivalent.)
+// Extract index ranges of set bits: `00111011` -> `[2,5), [6,8)`.
+// Whole integers are processed at once; runs of ones are found by
+// trailing-zero scans. (Upstream also has an SSE fast path for skipping
+// all-zero/all-one 128-bit groups; the scalar path here is equivalent.)
 
 /// Bits are indexed LSB-first within each 64-bit integer; integers are in
 /// address order (see `BLI_bit_ref.hh`).

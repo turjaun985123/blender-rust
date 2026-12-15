@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_vector_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! 81 of 82 compiled gtest cases ported with the same inputs/assertions
-//! (`ListBaseConstructor` is commented out upstream).
-//! Omission: `TrivialTypeSizeConstructor` (placement-new over
-//! uninitialised memory; no safe Rust equivalent).
-//! Minimal local subject (marked): small-buffer `Vector<T, INLINE>`
-//! with inline/heap storage distinction, move-stealing for heap
-//! storage and element-wise move-construction for inline storage.
-//! C++ exceptions become panics checked with `catch_unwind`;
-//! copy/move construction is modelled with a local trait so the
-//! mock/exception-thrower cases keep their meaning.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenlib/tests/BLI_vector_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// 81 of 82 compiled gtest cases ported with the same inputs/assertions
+// (`ListBaseConstructor` is commented out upstream).
+// Omission: `TrivialTypeSizeConstructor` (placement-new over
+// uninitialised memory; no safe Rust equivalent).
+// Minimal local subject (marked): small-buffer `Vector<T, INLINE>`
+// with inline/heap storage distinction, move-stealing for heap
+// storage and element-wise move-construction for inline storage.
+// C++ exceptions become panics checked with `catch_unwind`;
+// copy/move construction is modelled with a local trait so the
+// mock/exception-thrower cases keep their meaning.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_vector_test.cc";
