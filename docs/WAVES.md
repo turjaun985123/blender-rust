@@ -28,4 +28,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/depsgraph (Wave 6) | 7 | 18 | 104 | 7,346 | DG3 cmake/headers/builder |
 
-Cumulative: 592 written + 992 written-partial + 10198 stub = 11,782.
+| source/blender/geometry (Wave 7) | 25 | 6 | 94 | 5,621 | GEO1 uv/volume/tests/xpbd |
+
+Cumulative: 617 written + 997 written-partial + 10168 stub = 11,782.
