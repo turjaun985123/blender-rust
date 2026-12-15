@@ -38,4 +38,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/animrig (Wave 9) | 8 | 14 | 31 | 8,486 | ANIM1 animdata/bone-collections/evaluation/keyframing/nla/pose |
 
-Cumulative: 864 written + 1106 written-partial + 9812 stub = 11,782.
+| source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
+
+Cumulative: 869 written + 1116 written-partial + 9797 stub = 11,782.
