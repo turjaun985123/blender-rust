@@ -1,19 +1,33 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/builder/pipeline_all_objects.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! All-objects pipeline: every object in the layer, visible or not.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_all_objects.h";
+pub const ORIGINAL_LINES: usize = 27;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 27;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BuilderKind { Default, AllObjects }
+impl BuilderKind {
+    pub fn need_pull_base_into_graph(self, base_visible: bool) -> bool {
+        match self { BuilderKind::AllObjects => true, BuilderKind::Default => base_visible }
+    }
+}
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] AllObjectsBuilderPipeline
+#[derive(Clone, Debug)]
+pub struct AllObjectsBuilderPipeline { pub graph: u64, pub scene: u64, pub view_layer: u64 }
+impl AllObjectsBuilderPipeline {
+    pub fn new(graph: u64, scene: u64, view_layer: u64) -> Self {
+        Self { graph, scene, view_layer }
+    }
+    pub fn construct_node_builder(&self) -> BuilderKind { BuilderKind::AllObjects }
+    pub fn construct_relation_builder(&self) -> BuilderKind { BuilderKind::AllObjects }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn hidden_bases_accepted() {
+        let p = AllObjectsBuilderPipeline::new(1, 2, 3);
+        assert!(p.construct_node_builder().need_pull_base_into_graph(false));
+        assert!(p.construct_relation_builder().need_pull_base_into_graph(false));
+        assert!(!BuilderKind::Default.need_pull_base_into_graph(false));
+    }
+}

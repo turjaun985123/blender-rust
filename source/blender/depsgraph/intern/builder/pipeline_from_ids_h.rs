@@ -1,19 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/builder/pipeline_from_ids.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! From-IDs pipeline declaration: graph built from a given ID set; bases
+//! whose objects are outside the set are ignored entirely.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/builder/pipeline_from_ids.h";
+pub const ORIGINAL_LINES: usize = 39;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 39;
+use std::collections::HashSet;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] FromIDsBuilderPipeline
+#[derive(Clone, Debug)]
+pub struct FromIDsBuilderPipeline {
+    pub graph: u64, pub scene: u64, pub view_layer: u64,
+    pub ids: Vec<u64>,
+}
+impl FromIDsBuilderPipeline {
+    pub fn new(graph: u64, scene: u64, view_layer: u64, ids: Vec<u64>) -> Self {
+        Self { graph, scene, view_layer, ids }
+    }
+    pub fn id_set(&self) -> HashSet<u64> { self.ids.iter().copied().collect() }
+    /// A base enters only when its object is in the set and the default
+    /// visibility rule also accepts it.
+    pub fn need_pull_base_into_graph(&self, object_id: u64, default_accepts: bool) -> bool {
+        self.ids.contains(&object_id) && default_accepts
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn filter_requires_membership() {
+        let p = FromIDsBuilderPipeline::new(1, 2, 3, vec![10, 11]);
+        assert!(p.need_pull_base_into_graph(10, true));
+        assert!(!p.need_pull_base_into_graph(12, true));
+        assert!(!p.need_pull_base_into_graph(10, false));
+    }
+}

@@ -26,7 +26,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/modifiers (Wave 8) | 2 | 5 | 102 | 5,306 | MOD1 wireframe + lineart |
 
-| source/blender/depsgraph (Wave 6) | 57 | 32 | 40 | 18,108 | DG3 cmake/headers/builder, DG1 node/eval/query/tag/light/physics |
+| source/blender/depsgraph (Wave 6) | 84 | 45 | 0 | 26,076 | DG3 cmake/headers/builder, DG1 node/eval/query/tag/light/physics, DG2 builder-relations/pipeline/debug |
 
 | source/blender/geometry (Wave 7) | 25 | 6 | 94 | 5,621 | GEO1 uv/volume/tests/xpbd |
 
@@ -44,4 +44,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
 
-Cumulative: 881 written + 1158 written-partial + 9743 stub = 11,782.
+Cumulative: 908 written + 1173 written-partial + 9701 stub = 11,782.
