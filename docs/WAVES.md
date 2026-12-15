@@ -40,4 +40,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
 
-Cumulative: 869 written + 1116 written-partial + 9797 stub = 11,782.
+| source/blender/editors (Wave 13) | 0 | 3 | 1247 | 2,312 | ED1 uvedit select/smart-stitch/unwrap |
+
+Cumulative: 869 written + 1127 written-partial + 9786 stub = 11,782.
