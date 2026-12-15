@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/libmv/libmv/base/map.h`.
+//! Ordered map alias (std::map stand-in) with pair helper.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust conversion of upstream Blender file `intern/libmv/libmv/base/map.h`
+//! (commit 7d892b4e). Self-contained stand-ins; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/libmv/libmv/base/map.h";
@@ -12,7 +10,14 @@ pub const ORIGINAL_PATH: &str = "intern/libmv/libmv/base/map.h";
 pub const ORIGINAL_LINES: u32 = 34;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] libmv
+use std::collections::BTreeMap;
+pub type Map<K,V>=BTreeMap<K,V>;
+pub fn make_pair<K,V>(k:K,v:V)->(K,V){(k,v)}
+pub fn get_or_insert<K:Ord,V>(map:&mut Map<K,V>,key:K,default:V)->&mut V{
+ map.entry(key).or_insert(default)}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn ordered(){let mut m=Map::new();m.insert(make_pair(2,"b").0,"b");
+  m.insert(1,"a");assert_eq!(m.keys().copied().collect::<Vec<_>>(),vec![1,2]);
+  assert_eq!(*get_or_insert(&mut m,3,"c"),"c");}}

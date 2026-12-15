@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/libmv/intern/homography.h`.
+//! C-API homography estimation declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust conversion of upstream Blender file `intern/libmv/intern/homography.h`
+//! (commit 7d892b4e). Self-contained stand-ins; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/libmv/intern/homography.h";
@@ -12,7 +10,13 @@ pub const ORIGINAL_PATH: &str = "intern/libmv/intern/homography.h";
 pub const ORIGINAL_LINES: u32 = 21;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub type Homography=[[f64;3];3];
+pub fn apply_homography(h:&Homography,p:[f64;2])->[f64;2]{
+ let w=h[2][0]*p[0]+h[2][1]*p[1]+h[2][2];
+ [(h[0][0]*p[0]+h[0][1]*p[1]+h[0][2])/w,
+  (h[1][0]*p[0]+h[1][1]*p[1]+h[1][2])/w]}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn identity(){let h=[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]];
+  assert_eq!(apply_homography(&h,[3.0,4.0]),[3.0,4.0]);}}

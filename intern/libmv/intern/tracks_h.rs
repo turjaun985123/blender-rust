@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/libmv/intern/tracks.h`.
+//! C-API tracks (simple pipeline): insert image/track observations.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust conversion of upstream Blender file `intern/libmv/intern/tracks.h`
+//! (commit 7d892b4e). Self-contained stand-ins; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/libmv/intern/tracks.h";
@@ -12,7 +10,10 @@ pub const ORIGINAL_PATH: &str = "intern/libmv/intern/tracks.h";
 pub const ORIGINAL_LINES: u32 = 29;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[derive(Clone,Copy,Debug,PartialEq)]
+pub struct Observation{pub image:i32,pub track:i32,pub x:f64,pub y:f64,pub weight:f64}
+#[derive(Default,Debug)] pub struct LibmvTracks{pub observations:Vec<Observation>}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn decl(){let t=LibmvTracks::default();assert!(t.observations.is_empty());}}

@@ -1,9 +1,7 @@
-//! Scaffold stub for upstream Blender file `intern/libmv/intern/logging.cc`.
+//! Logging init/debug/verbosity state (glog/gflags stand-in).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust conversion of upstream Blender file `intern/libmv/intern/logging.cc`
+//! (commit 7d892b4e). Self-contained stand-ins; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/libmv/intern/logging.cc";
@@ -12,10 +10,26 @@ pub const ORIGINAL_PATH: &str = "intern/libmv/intern/logging.cc";
 pub const ORIGINAL_LINES: u32 = 47;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] is_verbosity_set
-// - [ ] libmv_initLogging
-// - [ ] libmv_startDebugLogging
-// - [ ] libmv_setLoggingVerbosity
+use std::sync::atomic::{AtomicBool,AtomicI32,Ordering};
+static INITIALISED:AtomicBool=AtomicBool::new(false);
+static VERBOSITY:AtomicI32=AtomicI32::new(0);
+static VERBOSITY_SET:AtomicBool=AtomicBool::new(false);
+static PROGRAM:std::sync::Mutex<String>=std::sync::Mutex::new(String::new());
+pub fn is_verbosity_set()->bool{VERBOSITY_SET.load(Ordering::SeqCst)}
+pub fn init_logging(argv0:&str){
+ if let Ok(mut p)=PROGRAM.lock(){*p=argv0.to_string();}
+ INITIALISED.store(true,Ordering::SeqCst);
+ if !is_verbosity_set(){VERBOSITY.store(0,Ordering::SeqCst);}}
+pub fn start_debug_logging(){set_logging_verbosity(3);}
+pub fn set_logging_verbosity(verbosity:i32){
+ VERBOSITY.store(verbosity,Ordering::SeqCst);
+ VERBOSITY_SET.store(true,Ordering::SeqCst);}
+pub fn verbosity()->i32{VERBOSITY.load(Ordering::SeqCst)}
+pub fn is_initialised()->bool{INITIALISED.load(Ordering::SeqCst)}
+pub fn should_log(level:i32)->bool{is_initialised()&&level<=verbosity()}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn state(){init_logging("blender");assert!(is_initialised());
+  set_logging_verbosity(2);assert_eq!(verbosity(),2);assert!(should_log(1));
+  assert!(!should_log(5));start_debug_logging();assert_eq!(verbosity(),3);}}
