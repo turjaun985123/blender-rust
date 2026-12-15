@@ -1,18 +1,268 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/RNA_enum_items.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Registry of every shared RNA enum item table identifier, in declaration order.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_enum_items.hh";
+pub const ORIGINAL_LINES: usize = 308;
+pub const STATUS: &str = "written-partial: item tables themselves live in rna_enum.cc and editor files, not this registry header; only the declared identifiers and their makesrna/runtime split are ported";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 308;
+/// Naming convention every registered table follows.
+pub fn follows_naming_convention(id: &str) -> bool {
+    id.starts_with("rna_enum_") && id.ends_with("_items") && id.len() > "rna_enum__items".len()
+}
+/// Tables visible to the makesrna preprocessor.
+pub const MAKESRNA_ENUM_ITEMS: &[&str] = &[
+    "rna_enum_dummy_NULL_items",
+    "rna_enum_dummy_DEFAULT_items",
+    "rna_enum_id_type_items",
+    "rna_enum_object_mode_items",
+    "rna_enum_workspace_object_mode_items",
+    "rna_enum_object_empty_drawtype_items",
+    "rna_enum_object_gpencil_type_items",
+    "rna_enum_metaelem_type_items",
+    "rna_enum_color_space_convert_default_items",
+    "rna_enum_color_space_interop_id_default_items",
+    "rna_enum_proportional_falloff_items",
+    "rna_enum_proportional_falloff_curve_only_items",
+    "rna_enum_snap_source_items",
+    "rna_enum_snap_element_items",
+    "rna_enum_snap_animation_element_items",
+    "rna_enum_curve_fit_method_items",
+    "rna_enum_mesh_select_mode_items",
+    "rna_enum_mesh_select_mode_uv_items",
+    "rna_enum_mesh_delimit_mode_items",
+    "rna_enum_mesh_walk_delimit_edge_loop_items",
+    "rna_enum_mesh_walk_delimit_edge_ring_items",
+    "rna_enum_mesh_walk_delimit_face_loop_items",
+    "rna_enum_space_graph_mode_items",
+    "rna_enum_space_file_browse_mode_items",
+    "rna_enum_space_sequencer_view_type_items",
+    "rna_enum_space_type_items",
+    "rna_enum_space_image_mode_items",
+    "rna_enum_space_image_mode_all_items",
+    "rna_enum_space_action_mode_items",
+    "rna_enum_fileselect_params_sort_items",
+    "rna_enum_asset_access_items",
+    "rna_enum_region_type_items",
+    "rna_enum_region_panel_category_items",
+    "rna_enum_object_modifier_type_items",
+    "rna_enum_constraint_type_items",
+    "rna_enum_boidrule_type_items",
+    "rna_enum_strip_modifier_type_items",
+    "rna_enum_strip_video_modifier_type_items",
+    "rna_enum_strip_sound_modifier_type_items",
+    "rna_enum_strip_scale_method_items",
+    "rna_enum_strip_overlap_mode_items",
+    "rna_enum_object_shaderfx_type_items",
+    "rna_enum_modifier_triangulate_quad_method_items",
+    "rna_enum_modifier_triangulate_ngon_method_items",
+    "rna_enum_modifier_shrinkwrap_mode_items",
+    "rna_enum_shrinkwrap_type_items",
+    "rna_enum_shrinkwrap_face_cull_items",
+    "rna_enum_node_warning_type_items",
+    "rna_enum_image_type_all_items",
+    "rna_enum_image_color_mode_items",
+    "rna_enum_image_color_depth_items",
+    "rna_enum_image_generated_type_items",
+    "rna_enum_normal_space_items",
+    "rna_enum_normal_swizzle_items",
+    "rna_enum_bake_save_mode_items",
+    "rna_enum_bake_margin_type_items",
+    "rna_enum_bake_target_items",
+    "rna_enum_views_format_items",
+    "rna_enum_views_format_multilayer_items",
+    "rna_enum_views_format_multiview_items",
+    "rna_enum_stereo3d_display_items",
+    "rna_enum_stereo3d_anaglyph_type_items",
+    "rna_enum_stereo3d_interlace_type_items",
+    "rna_enum_exr_codec_items",
+    "rna_enum_color_sets_items",
+    "rna_enum_beztriple_keyframe_type_items",
+    "rna_enum_beztriple_interpolation_mode_items",
+    "rna_enum_beztriple_interpolation_easing_items",
+    "rna_enum_fcurve_auto_smoothing_items",
+    "rna_enum_keyframe_handle_type_items",
+    "rna_enum_driver_target_rotation_mode_items",
+    "rna_enum_keyingset_path_grouping_items",
+    "rna_enum_keying_flag_items",
+    "rna_enum_keying_flag_api_items",
+    "rna_enum_fmodifier_type_items",
+    "rna_enum_motionpath_bake_location_items",
+    "rna_enum_motionpath_display_type_items",
+    "rna_enum_motionpath_range_items",
+    "rna_enum_event_value_items",
+    "rna_enum_event_direction_items",
+    "rna_enum_event_type_items",
+    "rna_enum_event_type_mask_items",
+    "rna_enum_operator_type_flag_items",
+    "rna_enum_operator_return_items",
+    "rna_enum_operator_property_tag_items",
+    "rna_enum_shared_automasking_flag_items",
+    "rna_enum_brush_sculpt_brush_type_items",
+    "rna_enum_brush_vertex_brush_type_items",
+    "rna_enum_brush_weight_brush_type_items",
+    "rna_enum_brush_gpencil_types_items",
+    "rna_enum_brush_gpencil_vertex_types_items",
+    "rna_enum_brush_gpencil_sculpt_types_items",
+    "rna_enum_brush_gpencil_weight_types_items",
+    "rna_enum_brush_curves_sculpt_brush_type_items",
+    "rna_enum_brush_image_brush_type_items",
+    "rna_enum_brush_curve_preset_items",
+    "rna_enum_grease_pencil_selectmode_items",
+    "rna_enum_stroke_depth_order_items",
+    "rna_enum_axis_xy_items",
+    "rna_enum_axis_xyz_items",
+    "rna_enum_axis_flag_xyz_items",
+    "rna_enum_symmetrize_direction_items",
+    "rna_enum_texture_type_items",
+    "rna_enum_light_type_items",
+    "rna_enum_lightprobes_type_items",
+    "rna_enum_unpack_method_items",
+    "rna_enum_object_type_items",
+    "rna_enum_object_rotation_mode_items",
+    "rna_enum_object_type_curve_items",
+    "rna_enum_rigidbody_object_type_items",
+    "rna_enum_rigidbody_object_shape_items",
+    "rna_enum_rigidbody_constraint_type_items",
+    "rna_enum_object_axis_items",
+    "rna_enum_object_axis_flip_items",
+    "rna_enum_bake_pass_type_items",
+    "rna_enum_bake_pass_filter_type_items",
+    "rna_enum_keymap_propvalue_items",
+    "rna_enum_operator_context_items",
+    "rna_enum_wm_report_items",
+    "rna_enum_wm_job_type_items",
+    "rna_enum_property_type_items",
+    "rna_enum_property_subtype_items",
+    "rna_enum_property_subtype_string_items",
+    "rna_enum_property_subtype_number_items",
+    "rna_enum_property_subtype_number_array_items",
+    "rna_enum_property_unit_items",
+    "rna_enum_property_flag_items",
+    "rna_enum_property_flag_enum_items",
+    "rna_enum_property_override_flag_items",
+    "rna_enum_property_override_flag_collection_items",
+    "rna_enum_property_string_search_flag_items",
+    "rna_enum_shading_type_items",
+    "rna_enum_navigation_mode_items",
+    "rna_enum_node_socket_in_out_items",
+    "rna_enum_node_socket_type_items",
+    "rna_enum_socket_closure_type_items",
+    "rna_enum_node_tree_interface_item_type_items",
+    "rna_enum_node_socket_structure_type_items",
+    "rna_enum_node_math_items",
+    "rna_enum_mapping_type_items",
+    "rna_enum_node_vec_math_items",
+    "rna_enum_node_boolean_math_items",
+    "rna_enum_node_compare_operation_items",
+    "rna_enum_node_integer_math_items",
+    "rna_enum_node_float_to_int_items",
+    "rna_enum_node_map_range_items",
+    "rna_enum_node_clamp_items",
+    "rna_enum_node_compositor_extension_items",
+    "rna_enum_node_compositor_interpolation_items",
+    "rna_enum_ramp_blend_items",
+    "rna_enum_prop_dynamicpaint_type_items",
+    "rna_enum_clip_editor_mode_items",
+    "rna_enum_icon_items",
+    "rna_enum_uilist_layout_type_items",
+    "rna_enum_linestyle_color_modifier_type_items",
+    "rna_enum_linestyle_alpha_modifier_type_items",
+    "rna_enum_linestyle_thickness_modifier_type_items",
+    "rna_enum_linestyle_geometry_modifier_type_items",
+    "rna_enum_window_cursor_items",
+    "rna_enum_dt_method_vertex_items",
+    "rna_enum_dt_method_edge_items",
+    "rna_enum_dt_method_loop_items",
+    "rna_enum_dt_method_poly_items",
+    "rna_enum_dt_mix_mode_items",
+    "rna_enum_dt_layers_select_src_items",
+    "rna_enum_dt_layers_select_dst_items",
+    "rna_enum_context_mode_items",
+    "rna_enum_preference_section_items",
+    "rna_enum_attribute_type_items",
+    "rna_enum_attrtype_items",
+    "rna_enum_attr_storage_type_items",
+    "rna_enum_color_attribute_type_items",
+    "rna_enum_attribute_type_with_auto_items",
+    "rna_enum_attribute_domain_items",
+    "rna_enum_attribute_domain_edge_face_items",
+    "rna_enum_attribute_domain_only_mesh_items",
+    "rna_enum_attribute_domain_only_mesh_no_edge_items",
+    "rna_enum_attribute_domain_only_mesh_no_corner_items",
+    "rna_enum_attribute_domain_point_face_curve_items",
+    "rna_enum_attribute_domain_point_edge_face_curve_items",
+    "rna_enum_attribute_curves_domain_items",
+    "rna_enum_color_attribute_domain_items",
+    "rna_enum_attribute_domain_without_corner_items",
+    "rna_enum_attribute_domain_with_auto_items",
+    "rna_enum_geometry_component_type_items",
+    "rna_enum_node_combsep_color_items",
+    "rna_enum_node_socket_data_type_items",
+    "rna_enum_node_grease_pencil_stroke_type_items",
+    "rna_enum_node_grease_pencil_merge_mode_items",
+    "rna_enum_node_geometry_curve_handle_side_items",
+    "rna_enum_node_geometry_mesh_circle_fill_type_items",
+    "rna_enum_volume_grid_data_type_items",
+    "rna_enum_collection_color_items",
+    "rna_enum_strip_color_items",
+    "rna_enum_subdivision_uv_smooth_items",
+    "rna_enum_subdivision_boundary_smooth_items",
+    "rna_enum_transform_orientation_items",
+    "rna_enum_velocity_unit_items",
+    "rna_enum_curves_type_items",
+    "rna_enum_curves_handle_type_items",
+    "rna_enum_curve_normal_mode_items",
+    "rna_enum_geometry_nodes_gizmo_color_items",
+    "rna_enum_geometry_nodes_linear_gizmo_draw_style_items",
+    "rna_enum_asset_import_method_items",
+    "rna_enum_pointcloud_type_items",
+    "rna_enum_project_variable_type_items",
+    "rna_enum_project_variable_string_subtype_items",
+];
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Tables only available in the runtime build (editors / Python side).
+pub const RUNTIME_ONLY_ENUM_ITEMS: &[&str] = &[
+    "rna_enum_particle_edit_hair_brush_items",
+    "rna_enum_particle_edit_disconnected_hair_brush_items",
+    "rna_enum_keyframe_paste_offset_items",
+    "rna_enum_keyframe_paste_offset_value_items",
+    "rna_enum_keyframe_paste_merge_items",
+    "rna_enum_transform_pivot_full_items",
+    "rna_enum_transform_mode_type_items",
+    "rna_enum_nla_mode_extend_items",
+    "rna_enum_nla_mode_blend_items",
+    "rna_enum_keyblock_type_items",
+    "rna_enum_asset_library_type_items",
+    "rna_enum_file_path_foreach_flag_items",
+];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+
+/// Every registered identifier, makesrna-visible first.
+pub fn all_enum_items() -> impl Iterator<Item = &'static str> {
+    MAKESRNA_ENUM_ITEMS.iter().chain(RUNTIME_ONLY_ENUM_ITEMS.iter()).copied()
+}
+pub fn is_registered(id: &str) -> bool { all_enum_items().any(|x| x == id) }
+pub fn is_makesrna_visible(id: &str) -> bool { MAKESRNA_ENUM_ITEMS.contains(&id) }
+/// Registry sanity check mirroring the generator: convention plus no duplicates.
+pub fn registry_errors() -> Vec<String> {
+    let mut errors = Vec::new();
+    let mut seen: Vec<&str> = Vec::new();
+    for id in all_enum_items() {
+        if !follows_naming_convention(id) { errors.push(format!("bad enum name: {id}")); }
+        if seen.contains(&id) { errors.push(format!("duplicate enum: {id}")); }
+        seen.push(id);
+    }
+    errors
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn registry_is_well_formed() {
+        assert!(registry_errors().is_empty());
+        assert!(is_makesrna_visible("rna_enum_object_mode_items"));
+        assert!(!is_makesrna_visible("rna_enum_nla_mode_extend_items"));
+        assert!(is_registered("rna_enum_nla_mode_extend_items"));
+        assert!(!follows_naming_convention("object_mode"));
+    }
+}

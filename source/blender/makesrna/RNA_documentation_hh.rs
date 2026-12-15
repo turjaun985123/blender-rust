@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/RNA_documentation.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Documentation page anchor for the RNA module; no code is declared upstream.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_documentation.hh";
+pub const ORIGINAL_LINES: usize = 11;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 11;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Doxygen group this header belongs to.
+pub const DOXYGEN_GROUP: &str = "RNA";
+/// Doxygen page identifier.
+pub const DOXYGEN_PAGE: &str = "makesrna";
+/// Section identifier on that page.
+pub const DOXYGEN_SECTION: &str = "aboutmakesrna";
+/// One-line summary of the module role, in our own words.
+pub const MODULE_SUMMARY: &str =
+    "RNA defines and provides the access API to Blender data, encapsulating DNA.";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn anchors_are_stable() {
+        assert_eq!(DOXYGEN_PAGE, "makesrna");
+        assert!(MODULE_SUMMARY.contains("DNA"));
+    }
+}
