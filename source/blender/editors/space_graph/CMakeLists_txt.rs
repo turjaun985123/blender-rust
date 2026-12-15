@@ -1,18 +1,55 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_graph/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of Blender `space_graph/CMakeLists.txt`: build
+//! description of the Graph Editor library, as data.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_graph/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 49;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const LIBRARY_NAME: &str = "bf_editor_space_graph";
+pub const INCLUDE_DIRS: &[&str] = &["../include", "../../makesrna"];
+pub const SOURCES: &[&str] = &[
+    "graph_buttons.cc",
+    "graph_draw.cc",
+    "graph_edit.cc",
+    "graph_ops.cc",
+    "graph_query.cc",
+    "graph_select.cc",
+    "graph_slider_ops.cc",
+    "graph_utils.cc",
+    "graph_view.cc",
+    "space_graph.cc",
+    "graph_intern.hh",
+];
+pub const LINK_LIBRARIES: &[&str] = &[
+    "bf::blenkernel",
+    "bf::blenlib",
+    "bf::blenfont",
+    "bf::blenloader",
+    "bf::blentranslation",
+    "bf::depsgraph",
+    "bf::dna",
+    "bf::gpu",
+    "bf::intern::guardedalloc",
+    "bf::animrig",
+    "bf::windowmanager",
+    "bf::dependencies::optional::audaspace",
+];
+/// RNA prototypes must be generated before this library builds.
+pub const DEPENDS_ON: &[&str] = &["bf_rna"];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub fn is_source(file: &str) -> bool {
+    SOURCES.contains(&file)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn manifest() {
+        assert_eq!(SOURCES.len(), 11);
+        assert!(is_source("graph_draw.cc"));
+        assert!(!is_source("graph_draw.rs"));
+        assert!(LINK_LIBRARIES.contains(&"bf::animrig"));
+        assert_eq!(DEPENDS_ON, ["bf_rna"]);
+    }
+}
