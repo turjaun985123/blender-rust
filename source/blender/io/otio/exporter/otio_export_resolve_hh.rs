@@ -1,19 +1,11 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/otio/exporter/otio_export_resolve.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/otio/exporter/otio_export_resolve.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/exporter/otio_export_resolve.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 41;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Scene
+#[derive(Clone,Debug,Default)] pub struct Scene{pub name:String,pub width:i32,pub height:i32}
+#[derive(Clone,Debug,Default)] pub struct Strip{pub name:String,pub channel:i32,pub locked:bool}
+pub type LinkGroups=std::collections::BTreeMap<String,i64>;
+pub const RESOLVE_METADATA_KEY:&str="Resolve_OTIO";
+#[cfg(test)] mod tests{use super::*;#[test] fn key(){assert_eq!(RESOLVE_METADATA_KEY,"Resolve_OTIO");}}

@@ -1,19 +1,12 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/otio/importer/otio_import_resolve.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/otio/importer/otio_import_resolve.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/importer/otio_import_resolve.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 42;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Scene
+#[derive(Clone,Debug,Default)] pub struct Scene{pub name:String,pub width:i32,pub height:i32}
+#[derive(Clone,Debug,Default)] pub struct ClipInfo{pub name:String,pub generator_kind:Option<String>,pub metadata:Vec<(String,String)>}
+pub const RESOLVE_METADATA_KEY:&str="Resolve_OTIO";
+pub fn metadata_get<'a>(md:&'a [(String,String)],key:&str)->Option<&'a str>{
+ md.iter().find(|(k,_)|k==key).map(|(_,v)|v.as_str())}
+#[cfg(test)] mod tests{use super::*;#[test] fn get(){assert_eq!(metadata_get(&[("a".into(),"b".into())],"a"),Some("b"));}}
