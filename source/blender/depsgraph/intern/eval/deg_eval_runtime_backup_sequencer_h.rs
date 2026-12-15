@@ -1,22 +1,73 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sequencer.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sequencer.h` (write-only phase).
+//! Self-contained: neighbour types are duplicated locally; module wiring
+//! and deduplication belong to a later phase. No upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sequencer.h";
+pub const ORIGINAL_LINES: usize = 39;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 39;
+use std::collections::HashMap;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type SoundHandle = u64;
+pub type SessionUid = u64;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Scene
-// - [ ] deg
-// - [ ] Depsgraph
-// - [ ] SequencerBackup
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Strip {
+    pub session_uid: SessionUid,
+    pub scene_sound: Option<SoundHandle>,
+    pub sound_time_stretch: Option<SoundHandle>,
+    pub sound_time_stretch_fps: f32,
+}
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Scene {
+    /// `None` when the scene has no sequencer editing data.
+    pub strips: Option<Vec<Strip>>,
+    pub removed_scene_sounds: Vec<SoundHandle>,
+}
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct StripBackup {
+    pub scene_sound: Option<SoundHandle>,
+    pub sound_time_stretch: Option<SoundHandle>,
+    pub sound_time_stretch_fps: f32,
+}
+impl StripBackup {
+    pub fn init_from_strip(&mut self, strip: &mut Strip) {
+        self.scene_sound = strip.scene_sound.take();
+        self.sound_time_stretch = strip.sound_time_stretch.take();
+        self.sound_time_stretch_fps = strip.sound_time_stretch_fps;
+        strip.sound_time_stretch_fps = 0.0;
+    }
+    pub fn restore_to_strip(&mut self, strip: &mut Strip) {
+        strip.scene_sound = self.scene_sound;
+        strip.sound_time_stretch = self.sound_time_stretch;
+        strip.sound_time_stretch_fps = self.sound_time_stretch_fps;
+        *self = Self::default();
+    }
+    pub fn is_empty(&self) -> bool {
+        self.scene_sound.is_none() && self.sound_time_stretch.is_none()
+    }
+}
+
+/// Sequencer backup: per-strip backups keyed by session UID.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SequencerBackup {
+    pub graph_id: u64,
+    pub strips_backup: HashMap<SessionUid, StripBackup>,
+}
+impl SequencerBackup {
+    pub fn new(graph_id: u64) -> Self {
+        Self { graph_id, strips_backup: HashMap::new() }
+    }
+    pub fn is_empty(&self) -> bool { self.strips_backup.is_empty() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn empty_by_default() {
+        let backup = SequencerBackup::new(3);
+        assert_eq!(backup.graph_id, 3);
+        assert!(backup.is_empty());
+    }
+}

@@ -1,22 +1,54 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sound.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sound.h` (write-only phase).
+//! Self-contained: neighbour types are duplicated locally; module wiring
+//! and deduplication belong to a later phase. No upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_sound.h";
+pub const ORIGINAL_LINES: usize = 37;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 37;
+pub type SoundHandle = u64;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Sound {
+    pub cache: Option<SoundHandle>,
+    pub playback_handle: Option<SoundHandle>,
+    pub waveform: Option<Vec<f32>>,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] bSound
-// - [ ] deg
-// - [ ] Depsgraph
-// - [ ] SoundBackup
+/// Sound runtime backup: cache, playback handle and waveform.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SoundBackup {
+    pub cache: Option<SoundHandle>,
+    pub playback_handle: Option<SoundHandle>,
+    pub waveform: Option<Vec<f32>>,
+}
+impl SoundBackup {
+    pub fn new() -> Self {
+        let mut backup = Self::default();
+        backup.reset();
+        backup
+    }
+    pub fn reset(&mut self) {
+        self.cache = None;
+        self.waveform = None;
+        self.playback_handle = None;
+    }
+    pub fn is_empty(&self) -> bool {
+        self.cache.is_none() && self.playback_handle.is_none() && self.waveform.is_none()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn reset_clears_all() {
+        let mut backup = SoundBackup {
+            cache: Some(1),
+            playback_handle: Some(2),
+            waveform: Some(vec![0.5]),
+        };
+        backup.reset();
+        assert!(backup.is_empty());
+    }
+}

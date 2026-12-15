@@ -1,19 +1,48 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_modifier.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_modifier.cc` (write-only phase).
+//! Self-contained: neighbour types are duplicated locally; module wiring
+//! and deduplication belong to a later phase. No upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_modifier.cc";
+pub const ORIGINAL_LINES: usize = 20;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 20;
+pub type RuntimeHandle = u64;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModifierData {
+    pub persistent_uid: u64,
+    pub modifier_type: i32,
+    pub runtime: Option<RuntimeHandle>,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ModifierDataBackup
+/// Constructed from a modifier: records its type and runtime pointer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ModifierDataBackup {
+    pub modifier_type: i32,
+    pub runtime: Option<RuntimeHandle>,
+}
+impl ModifierDataBackup {
+    pub fn from_modifier(modifier_data: &ModifierData) -> Self {
+        Self {
+            modifier_type: modifier_data.modifier_type,
+            runtime: modifier_data.runtime,
+        }
+    }
+    /// Restore into a (possibly new) modifier instance.
+    pub fn restore_to(&self, modifier_data: &mut ModifierData) {
+        modifier_data.runtime = self.runtime;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn round_trip() {
+        let modifier = ModifierData { persistent_uid: 1, modifier_type: 40, runtime: Some(3) };
+        let backup = ModifierDataBackup::from_modifier(&modifier);
+        let mut fresh = ModifierData { persistent_uid: 1, modifier_type: 40, runtime: None };
+        backup.restore_to(&mut fresh);
+        assert_eq!(fresh.runtime, Some(3));
+    }
+}

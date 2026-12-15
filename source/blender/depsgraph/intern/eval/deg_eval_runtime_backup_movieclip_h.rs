@@ -1,24 +1,46 @@
-//! Scaffold stub for upstream Blender file `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_movieclip.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender `source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_movieclip.h` (write-only phase).
+//! Self-contained: neighbour types are duplicated locally; module wiring
+//! and deduplication belong to a later phase. No upstream code copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/depsgraph/intern/eval/deg_eval_runtime_backup_movieclip.h";
+pub const ORIGINAL_LINES: usize = 36;
+pub const STATUS: &str = "written";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 36;
+pub type AnimHandle = u64;
+pub type CacheHandle = u64;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct MovieClip {
+    pub anim: Option<AnimHandle>,
+    pub cache: Option<CacheHandle>,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] MovieClip
-// - [ ] MovieClipCache
-// - [ ] MovieReader
-// - [ ] deg
-// - [ ] Depsgraph
-// - [ ] MovieClipBackup
+/// Movie clip runtime backup: reader and cache handles.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct MovieClipBackup {
+    pub anim: Option<AnimHandle>,
+    pub cache: Option<CacheHandle>,
+}
+impl MovieClipBackup {
+    pub fn new() -> Self {
+        let mut backup = Self::default();
+        backup.reset();
+        backup
+    }
+    pub fn reset(&mut self) {
+        self.anim = None;
+        self.cache = None;
+    }
+    pub fn is_empty(&self) -> bool { self.anim.is_none() && self.cache.is_none() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn reset_clears() {
+        let mut backup = MovieClipBackup { anim: Some(1), cache: Some(2) };
+        backup.reset();
+        assert!(backup.is_empty());
+    }
+}
