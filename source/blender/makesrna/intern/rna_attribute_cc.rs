@@ -1,5 +1,5 @@
-//! RNA definitions and accessors for geometry attributes and attribute groups.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// RNA definitions and accessors for geometry attributes and attribute groups.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_attribute.cc";
 pub const ORIGINAL_LINES: usize = 2246;

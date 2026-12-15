@@ -1,8 +1,8 @@
-//! RNA definitions and accessors for Pose, PoseBone, IKParam and Itasc.
-//!
-//! Property/function metadata and enum items are tabulated below; channel
-//! rotation conversion, constraint list operations, editability checks,
-//! custom-shape handling and IK update clamping run over a local model.
+// RNA definitions and accessors for Pose, PoseBone, IKParam and Itasc.
+//
+// Property/function metadata and enum items are tabulated below; channel
+// rotation conversion, constraint list operations, editability checks,
+// custom-shape handling and IK update clamping run over a local model.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_pose.cc";

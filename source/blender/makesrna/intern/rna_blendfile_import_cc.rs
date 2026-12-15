@@ -1,5 +1,5 @@
-//! Read-only RNA surface for blendfile link/append import context.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// Read-only RNA surface for blendfile link/append import context.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_blendfile_import.cc";
 pub const ORIGINAL_LINES: usize = 534;

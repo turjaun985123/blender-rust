@@ -6,8 +6,8 @@
    (writers dropped the underscore; 596 of the baseline errors).
 2. `field: Default::default()` where the field type is `[T; N]`, N > 32
    (no Default impl for large arrays) -> `core::array::from_fn(|_| ...)`.
-3. Remove `Clone`/`PartialEq`/`Eq` from derives of structs whose body
-   contains `c_void` (Box<c_void> is neither Clone nor PartialEq).
+Derive removal for c_void structs was tried and cascaded; manual
+Clone/PartialEq impls (tools/fix_dna_clone_eq.py) replace it.
 
 Usage: fix_dna_mechanical.py <mirror_dir>
 """
@@ -43,22 +43,6 @@ def fix_file(path):
 
     text = re.sub(r"(?m)^(\s*)(?:r#)?(\w+): Default::default\(\),$", repl_default, text)
 
-    # derives on structs containing c_void
-    def repl_derive(m):
-        derive, between, body = m.group(1), m.group(2), m.group(3)
-        if "c_void" not in body:
-            return m.group(0)
-        traits = [t.strip() for t in derive.split(",")]
-        traits = [t for t in traits if t not in ("Clone", "PartialEq", "Eq")]
-        if not traits:
-            return between + body
-        return f"#[derive({', '.join(traits)})]" + between + body
-
-    text = re.sub(
-        r"#\[derive\(([^)]*)\)\]((?:\s|//[^\n]*\n|#\[[^\]]*\]\n)*pub struct \w+(?:<[^>]*>)?\s*\{)([^}]*\})",
-        repl_derive,
-        text,
-    )
     if text != orig:
         open(path, "w", encoding="utf-8").write(text)
         return 1

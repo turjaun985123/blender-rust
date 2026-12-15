@@ -1,16 +1,16 @@
-//! Rust port of Blender's RNA definitions for ID data-blocks, libraries,
-//! library overrides, previews and ID-property groups.
-//!
-//! The upstream file has two halves: enum tables that are always compiled,
-//! and (under `RNA_RUNTIME`) accessor callbacks plus the `RNA_def_ID`
-//! registration routine. This port keeps both halves over local stand-in
-//! types: exact enum/flag values, the full struct/property/function
-//! metadata surface, and real get/set/update logic for name handling,
-//! editability, fake/extra users, override bookkeeping, material slots,
-//! preview pixels and library version/archive queries. Operations that
-//! need the live kernel (depsgraph, asset system, liboverride resync,
-//! Python) are modelled as guarded state transitions and named in
-//! [`STATUS`].
+// Rust port of Blender's RNA definitions for ID data-blocks, libraries,
+// library overrides, previews and ID-property groups.
+//
+// The upstream file has two halves: enum tables that are always compiled,
+// and (under `RNA_RUNTIME`) accessor callbacks plus the `RNA_def_ID`
+// registration routine. This port keeps both halves over local stand-in
+// types: exact enum/flag values, the full struct/property/function
+// metadata surface, and real get/set/update logic for name handling,
+// editability, fake/extra users, override bookkeeping, material slots,
+// preview pixels and library version/archive queries. Operations that
+// need the live kernel (depsgraph, asset system, liboverride resync,
+// Python) are modelled as guarded state transitions and named in
+// [`STATUS`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_ID.cc";
 pub const ORIGINAL_LINES: u32 = 2866;

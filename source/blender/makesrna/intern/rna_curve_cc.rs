@@ -1,10 +1,10 @@
-//! RNA legacy `Curve`/`Spline` types: bezier and NURBS splines, text
-//! curves, bevel/taper objects and texture-space handling.
-//!
-//! Accessors, range callbacks, path building, spline collection
-//! editing and text selection state are implemented over local models.
-//! Handle/knot recalculation and type conversion are recorded as
-//! pending-work flags instead of running the BKE solvers.
+// RNA legacy `Curve`/`Spline` types: bezier and NURBS splines, text
+// curves, bevel/taper objects and texture-space handling.
+//
+// Accessors, range callbacks, path building, spline collection
+// editing and text selection state are implemented over local models.
+// Handle/knot recalculation and type conversion are recorded as
+// pending-work flags instead of running the BKE solvers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curve.cc";
 pub const ORIGINAL_LINES: usize = 2193;

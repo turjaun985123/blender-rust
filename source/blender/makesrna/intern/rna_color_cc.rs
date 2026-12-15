@@ -1,9 +1,9 @@
-//! RNA color types: curve mappings, color ramps, scopes, and the
-//! color-managed display/view/colorspace settings.
-//!
-//! Accessors, range callbacks, path resolution, ramp evaluation and
-//! the name-indexed color-management enums are implemented over local
-//! models. Dynamic OCIO item lists become caller-supplied registries.
+// RNA color types: curve mappings, color ramps, scopes, and the
+// color-managed display/view/colorspace settings.
+//
+// Accessors, range callbacks, path resolution, ramp evaluation and
+// the name-indexed color-management enums are implemented over local
+// models. Dynamic OCIO item lists become caller-supplied registries.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_color.cc";
 pub const ORIGINAL_LINES: usize = 1638;

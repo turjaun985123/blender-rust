@@ -1,6 +1,6 @@
-//! Annotation (legacy Grease Pencil data) RNA: layers, frames, strokes and
-//! stroke points, their property definitions, collection APIs and the
-//! add/remove/copy/active-layer behaviour over stand-in DNA structs.
+// Annotation (legacy Grease Pencil data) RNA: layers, frames, strokes and
+// stroke points, their property definitions, collection APIs and the
+// add/remove/copy/active-layer behaviour over stand-in DNA structs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_annotations.cc";
 pub const ORIGINAL_LINES: usize = 839;

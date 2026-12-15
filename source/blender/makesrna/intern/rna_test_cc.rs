@@ -1,14 +1,14 @@
-//! Rust port of upstream `source/blender/makesrna/intern/rna_test.cc` (RNA definitions).
-//!
-//! The upstream file has two halves: runtime accessor/update callbacks
-//! (compiled with RNA_RUNTIME) and the builder calls that declare structs,
-//! properties, enum tables and functions. This port carries the full
-//! declaration surface as static tables plus a validating local value
-//! store (`Instance`) implementing get/set semantics: kind checks, hard
-//! range rejection, enum membership (by identifier or numeric value),
-//! fixed array lengths, read-only custom-getter properties, parent-chain
-//! property inheritance and update-callback recording. Neighbour types
-//! are duplicated locally; module wiring is a later phase.
+// Rust port of upstream `source/blender/makesrna/intern/rna_test.cc` (RNA definitions).
+//
+// The upstream file has two halves: runtime accessor/update callbacks
+// (compiled with RNA_RUNTIME) and the builder calls that declare structs,
+// properties, enum tables and functions. This port carries the full
+// declaration surface as static tables plus a validating local value
+// store (`Instance`) implementing get/set semantics: kind checks, hard
+// range rejection, enum membership (by identifier or numeric value),
+// fixed array lengths, read-only custom-getter properties, parent-chain
+// property inheritance and update-callback recording. Neighbour types
+// are duplicated locally; module wiring is a later phase.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_test.cc";
 pub const ORIGINAL_LINES: usize = 183;

@@ -1,8 +1,8 @@
-//! Tests for parsed RNA paths and path-rename key generation.
-//!
-//! The parser under test is duplicated locally so this file is
-//! self-contained; the cases cover members, indices, keys, multi-item
-//! paths, equality, ordering and rename/infix generation.
+// Tests for parsed RNA paths and path-rename key generation.
+//
+// The parser under test is duplicated locally so this file is
+// self-contained; the cases cover members, indices, keys, multi-item
+// paths, equality, ordering and rename/infix generation.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_path_test.cc";

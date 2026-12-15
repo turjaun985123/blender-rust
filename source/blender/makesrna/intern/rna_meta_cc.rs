@@ -1,20 +1,20 @@
-//! Rust port of the RNA definitions for metaballs: the `MetaElement`,
-//! `MetaBallElements` and `MetaBall` structs, their property metadata,
-//! and the runtime callbacks behind them (texture-space accessors,
-//! update/redraw notifiers, element collection new/remove/clear,
-//! edit-mode query and element path construction).
-//!
-//! Behaviour is implemented over local stand-in DNA types. Element
-//! creation reproduces the kernel defaults per element type; the
-//! update callback reproduces the family property copy (same basis
-//! name, resolution/threshold/update-method pushed to siblings) that
-//! the kernel performs for metaballs with users, and the importer
-//! shortcut of skipping all tagging when the data-block has no users.
-//! Depsgraph tags and window-manager notifiers are recorded on the
-//! stand-in rather than delivered; material slots, animation data and
-//! the `transform`/`update_gpu_tag` functions (registered from
-//! `rna_meta_api.cc`) are metadata-only here. Omissions are named in
-//! [`STATUS`].
+// Rust port of the RNA definitions for metaballs: the `MetaElement`,
+// `MetaBallElements` and `MetaBall` structs, their property metadata,
+// and the runtime callbacks behind them (texture-space accessors,
+// update/redraw notifiers, element collection new/remove/clear,
+// edit-mode query and element path construction).
+//
+// Behaviour is implemented over local stand-in DNA types. Element
+// creation reproduces the kernel defaults per element type; the
+// update callback reproduces the family property copy (same basis
+// name, resolution/threshold/update-method pushed to siblings) that
+// the kernel performs for metaballs with users, and the importer
+// shortcut of skipping all tagging when the data-block has no users.
+// Depsgraph tags and window-manager notifiers are recorded on the
+// stand-in rather than delivered; material slots, animation data and
+// the `transform`/`update_gpu_tag` functions (registered from
+// `rna_meta_api.cc`) are metadata-only here. Omissions are named in
+// [`STATUS`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_meta.cc";
 pub const ORIGINAL_LINES: u32 = 451;

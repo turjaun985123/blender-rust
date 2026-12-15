@@ -1,11 +1,11 @@
-//! RNA function definitions for F-Curves: conversion between keyframes and
-//! sampled points, plus baking keys at a fixed interval.
-//!
-//! The local model stores keys and samples explicitly so the three
-//! operations have observable behaviour without the animation runtime.
-//! Evaluation between keys is linear in this stand-in; the real curve
-//! evaluator (Bezier handles, extrapolation, modifiers) is the named
-//! omission in `STATUS`.
+// RNA function definitions for F-Curves: conversion between keyframes and
+// sampled points, plus baking keys at a fixed interval.
+//
+// The local model stores keys and samples explicitly so the three
+// operations have observable behaviour without the animation runtime.
+// Evaluation between keys is linear in this stand-in; the real curve
+// evaluator (Bezier handles, extrapolation, modifiers) is the named
+// omission in `STATUS`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_fcurve_api.cc";
 pub const ORIGINAL_LINES: usize = 165;

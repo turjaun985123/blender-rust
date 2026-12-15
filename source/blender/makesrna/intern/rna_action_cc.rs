@@ -1,8 +1,8 @@
-//! Layered Action RNA: Action/Slot/Layer/Strip/Channelbag/Group structs,
-//! DopeSheet filter settings, pose markers, frame-range logic and the
-//! collection APIs (slots/layers/strips/channelbags/F-Curves/groups),
-//! modelled over stand-in animrig data. Layer influence/mix_mode are
-//! disabled upstream (#if 0) and kept as a disabled table here too.
+// Layered Action RNA: Action/Slot/Layer/Strip/Channelbag/Group structs,
+// DopeSheet filter settings, pose markers, frame-range logic and the
+// collection APIs (slots/layers/strips/channelbags/F-Curves/groups),
+// modelled over stand-in animrig data. Layer influence/mix_mode are
+// disabled upstream (#if 0) and kept as a disabled table here too.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_action.cc";
 pub const ORIGINAL_LINES: usize = 2582;

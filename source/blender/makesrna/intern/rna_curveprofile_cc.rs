@@ -1,9 +1,9 @@
-//! RNA `CurveProfile` / `CurveProfilePoint`: bevel profile path editing.
-//!
-//! Flag setters, selected-handle propagation, point add/remove and the
-//! length-portion evaluation are implemented over a local point list.
-//! The sampled segment table is rebuilt as a polyline through the
-//! control points; upstream samples the Bezier segments instead.
+// RNA `CurveProfile` / `CurveProfilePoint`: bevel profile path editing.
+//
+// Flag setters, selected-handle propagation, point add/remove and the
+// length-portion evaluation are implemented over a local point list.
+// The sampled segment table is rebuilt as a polyline through the
+// control points; upstream samples the Bezier segments instead.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curveprofile.cc";
 pub const ORIGINAL_LINES: usize = 297;

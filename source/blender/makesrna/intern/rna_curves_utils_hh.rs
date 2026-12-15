@@ -1,10 +1,10 @@
-//! Shared declarations for the CurvesGeometry RNA editing operations.
-//!
-//! Upstream this header only declares five functions (implemented in
-//! `rna_curves_api.cc`) so other RNA files can reuse them. The port keeps
-//! that split: the operation surface is a trait over a local geometry
-//! model, a report sink stands in for `ReportList`, and the concrete
-//! behaviour lives with the curves API conversion.
+// Shared declarations for the CurvesGeometry RNA editing operations.
+//
+// Upstream this header only declares five functions (implemented in
+// `rna_curves_api.cc`) so other RNA files can reuse them. The port keeps
+// that split: the operation surface is a trait over a local geometry
+// model, a report sink stands in for `ReportList`, and the concrete
+// behaviour lives with the curves API conversion.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curves_utils.hh";
 pub const ORIGINAL_LINES: usize = 53;

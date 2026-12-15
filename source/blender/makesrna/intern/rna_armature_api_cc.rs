@@ -1,9 +1,9 @@
-//! Armature API functions: EditBone.align_roll, Bone.evaluate_envelope,
-//! Bone.convert_local_to_pose, MatrixFromAxisRoll / AxisRollFromMatrix and
-//! BoneCollection assign/unassign, with their RNA definitions. Matrix math
-//! is implemented locally (row-major 3x3/4x4); full inherit-scale parent
-//! transform semantics of BKE_bone_parent_transform are approximated by
-//! the plain matrix composition and named as an omission.
+// Armature API functions: EditBone.align_roll, Bone.evaluate_envelope,
+// Bone.convert_local_to_pose, MatrixFromAxisRoll / AxisRollFromMatrix and
+// BoneCollection assign/unassign, with their RNA definitions. Matrix math
+// is implemented locally (row-major 3x3/4x4); full inherit-scale parent
+// transform semantics of BKE_bone_parent_transform are approximated by
+// the plain matrix composition and named as an omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_armature_api.cc";
 pub const ORIGINAL_LINES: usize = 324;

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/makesrna/intern/rna_xr.cc`.
-//!
-//! XR action maps (maps, items, bindings, user/component paths), session settings and state, location-scouting viewfinder state, and XR event data.
-//!
-//! Upstream commit: 7d892b4e. Write-only conversion phase: this file is
-//! self-contained, neighbouring types are duplicated locally, and module
-//! wiring/deduplication happens in a later phase.
+// Rust port of upstream Blender file `source/blender/makesrna/intern/rna_xr.cc`.
+//
+// XR action maps (maps, items, bindings, user/component paths), session settings and state, location-scouting viewfinder state, and XR event data.
+//
+// Upstream commit: 7d892b4e. Write-only conversion phase: this file is
+// self-contained, neighbouring types are duplicated locally, and module
+// wiring/deduplication happens in a later phase.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_xr.cc";

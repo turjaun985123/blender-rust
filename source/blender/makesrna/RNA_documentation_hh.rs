@@ -1,4 +1,4 @@
-//! Documentation page anchor for the RNA module; no code is declared upstream.
+// Documentation page anchor for the RNA module; no code is declared upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_documentation.hh";
 pub const ORIGINAL_LINES: usize = 11;

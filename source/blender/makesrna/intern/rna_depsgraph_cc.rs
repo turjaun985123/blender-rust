@@ -1,11 +1,11 @@
-//! RNA surface for the dependency graph: evaluated object instances,
-//! update records, collections over IDs/objects/instances/updates, and
-//! the debug/update functions.
-//!
-//! Local stand-ins hold evaluated data explicitly. The real depsgraph
-//! evaluation, dupli generation and graphviz/gnuplot emitters are the
-//! named omissions; iterator ping-pong semantics (previous item stays
-//! readable after advancing) are reproduced.
+// RNA surface for the dependency graph: evaluated object instances,
+// update records, collections over IDs/objects/instances/updates, and
+// the debug/update functions.
+//
+// Local stand-ins hold evaluated data explicitly. The real depsgraph
+// evaluation, dupli generation and graphviz/gnuplot emitters are the
+// named omissions; iterator ping-pong semantics (previous item stays
+// readable after advancing) are reproduced.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_depsgraph.cc";
 pub const ORIGINAL_LINES: usize = 864;

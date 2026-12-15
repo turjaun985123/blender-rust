@@ -1,8 +1,8 @@
-//! Core node-tree RNA: Node/NodeTree/NodeLink/socket structs, item-array
-//! definition helpers, common node definitions, and the runtime callbacks
-//! for registration, tree/node/link/socket manipulation and accessors,
-//! ported over local stand-in types. Enum tables carry header-resolved
-//! values; property/function metadata keeps the full builder chain.
+// Core node-tree RNA: Node/NodeTree/NodeLink/socket structs, item-array
+// definition helpers, common node definitions, and the runtime callbacks
+// for registration, tree/node/link/socket manipulation and accessors,
+// ported over local stand-in types. Enum tables carry header-resolved
+// values; property/function metadata keeps the full builder chain.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodetree.cc";
 pub const ORIGINAL_LINES: usize = 5111;

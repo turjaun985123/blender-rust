@@ -1,15 +1,15 @@
-//! RNA definition of `Mask` and its layer/spline/point sub-structs.
-//!
-//! Ports all struct, property and collection-function metadata (enum
-//! tables with DNA-verified values, ranges, SDNA fields and flag bits,
-//! update callbacks) plus the accessor logic over a local mask model:
-//! active layer/spline/point handling, handle coordinates and types
-//! (including the aligned-stick fixup), frame-range clamping, layer
-//! rename with uniqueness, and the layers/splines/points collection
-//! add/remove/clear functions with their error reports. Movie-clip
-//! tracking parent evaluation, exact BKE auto-handle calculation,
-//! layer-shape animation bookkeeping and DEG/WM notifications are
-//! modelled or recorded rather than performed live.
+// RNA definition of `Mask` and its layer/spline/point sub-structs.
+//
+// Ports all struct, property and collection-function metadata (enum
+// tables with DNA-verified values, ranges, SDNA fields and flag bits,
+// update callbacks) plus the accessor logic over a local mask model:
+// active layer/spline/point handling, handle coordinates and types
+// (including the aligned-stick fixup), frame-range clamping, layer
+// rename with uniqueness, and the layers/splines/points collection
+// add/remove/clear functions with their error reports. Movie-clip
+// tracking parent evaluation, exact BKE auto-handle calculation,
+// layer-shape animation bookkeeping and DEG/WM notifications are
+// modelled or recorded rather than performed live.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_mask.cc";
 pub const ORIGINAL_LINES: u32 = 1209;

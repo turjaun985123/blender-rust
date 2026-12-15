@@ -1,10 +1,10 @@
-//! RNA functions on `Curve` and `Spline` (`RNA_api_curve[_nurb]`).
-//!
-//! Transform, material-index validation, spline length and the NURBS
-//! validity message are implemented over a local spline model. Length
-//! uses polygonal approximation of the sampled spline, as documented
-//! upstream; exact BKE evaluation (knots, bevel, shape keys) is not
-//! reproduced.
+// RNA functions on `Curve` and `Spline` (`RNA_api_curve[_nurb]`).
+//
+// Transform, material-index validation, spline length and the NURBS
+// validity message are implemented over a local spline model. Length
+// uses polygonal approximation of the sampled spline, as documented
+// upstream; exact BKE evaluation (knots, bevel, shape keys) is not
+// reproduced.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curve_api.cc";
 pub const ORIGINAL_LINES: usize = 137;

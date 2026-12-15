@@ -1,10 +1,10 @@
-//! RNA API registration for `Material`.
-//!
-//! The upstream translation unit is intentionally empty in both its
-//! runtime and definition halves: the registration entry point exists so
-//! `RNA_def_material` can call it unconditionally, but it adds no
-//! functions or parameters to the material struct. This port keeps that
-//! exact behaviour over a local stand-in for the struct builder.
+// RNA API registration for `Material`.
+//
+// The upstream translation unit is intentionally empty in both its
+// runtime and definition halves: the registration entry point exists so
+// `RNA_def_material` can call it unconditionally, but it adds no
+// functions or parameters to the material struct. This port keeps that
+// exact behaviour over a local stand-in for the struct builder.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_material_api.cc";
 pub const ORIGINAL_LINES: u32 = 27;

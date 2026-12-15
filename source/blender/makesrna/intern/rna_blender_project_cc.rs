@@ -1,5 +1,5 @@
-//! RNA definitions and accessors for Blender projects and project variables.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// RNA definitions and accessors for Blender projects and project variables.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_blender_project.cc";
 pub const ORIGINAL_LINES: usize = 1080;

@@ -1,11 +1,11 @@
-//! Geometry-node RNA definitions and runtime callbacks.
-//!
-//! Port of the upstream file: every `define(...)` registration, every
-//! property/function the def functions add (identifier, kind, SDNA field,
-//! label, description, enum table, ranges, defaults, update and accessor
-//! callbacks, full builder chain), the enum tables defined in the file
-//! with values resolved from the DNA/RNA headers, and the runtime item
-//! callbacks / menu-socket proxies over local stand-in types.
+// Geometry-node RNA definitions and runtime callbacks.
+//
+// Port of the upstream file: every `define(...)` registration, every
+// property/function the def functions add (identifier, kind, SDNA field,
+// label, description, enum table, ranges, defaults, update and accessor
+// callbacks, full builder chain), the enum tables defined in the file
+// with values resolved from the DNA/RNA headers, and the runtime item
+// callbacks / menu-socket proxies over local stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodes_geometry.cc";
 pub const ORIGINAL_LINES: usize = 1932;

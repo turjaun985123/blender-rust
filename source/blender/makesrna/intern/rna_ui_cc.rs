@@ -1,7 +1,7 @@
-//! RNA surface for UI types: UILayout, Panel, UIList, Header, Menu,
-//! AssetShelf, FileHandler and the layout/textbox state structs.
-//! Property/function/enum definitions are data tables; registration,
-//! refinement, UIList filtering and layout accessors run on local models.
+// RNA surface for UI types: UILayout, Panel, UIList, Header, Menu,
+// AssetShelf, FileHandler and the layout/textbox state structs.
+// Property/function/enum definitions are data tables; registration,
+// refinement, UIList filtering and layout accessors run on local models.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_ui.cc";
 pub const ORIGINAL_LINES: usize = 2674;

@@ -1,9 +1,9 @@
-//! RNA `Context` struct: read-only window-manager and data accessors.
-//!
-//! Every property is a getter over the live `bContext`; here the context
-//! is a local model holding optional handles (names/ids) for each slot,
-//! and the getters reproduce the upstream resolution rules, including the
-//! sequencer tool-settings special case and the view-3D-only region data.
+// RNA `Context` struct: read-only window-manager and data accessors.
+//
+// Every property is a getter over the live `bContext`; here the context
+// is a local model holding optional handles (names/ids) for each slot,
+// and the getters reproduce the upstream resolution rules, including the
+// sequencer tool-settings special case and the view-3D-only region data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_context.cc";
 pub const ORIGINAL_LINES: usize = 367;

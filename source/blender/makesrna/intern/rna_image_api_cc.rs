@@ -1,14 +1,14 @@
-//! Image RNA API functions (save, pack, unpack, reload, scale, GPU texture), ported from
-//! `source/blender/makesrna/intern/rna_image_api.cc` (upstream commit 7d892b4e).
-//!
-//! The registration tables below carry the struct/property/function/enum
-//! definitions of the original file: identifiers, labels, descriptions,
-//! SDNA backing, ranges, defaults, update callbacks and accessor names,
-//! with enum values resolved against the DNA/RNA headers. Scoped enum
-//! tables that share a local name upstream are suffixed (`name#2`, ...).
-//! The model section implements the accessor, update and collection
-//! behaviour of the runtime half over local stand-in DNA structs.
-//! Write-only phase: this file is not yet module-wired or compiled.
+// Image RNA API functions (save, pack, unpack, reload, scale, GPU texture), ported from
+// `source/blender/makesrna/intern/rna_image_api.cc` (upstream commit 7d892b4e).
+//
+// The registration tables below carry the struct/property/function/enum
+// definitions of the original file: identifiers, labels, descriptions,
+// SDNA backing, ranges, defaults, update callbacks and accessor names,
+// with enum values resolved against the DNA/RNA headers. Scoped enum
+// tables that share a local name upstream are suffixed (`name#2`, ...).
+// The model section implements the accessor, update and collection
+// behaviour of the runtime half over local stand-in DNA structs.
+// Write-only phase: this file is not yet module-wired or compiled.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_image_api.cc";

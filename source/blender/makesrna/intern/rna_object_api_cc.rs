@@ -1,8 +1,8 @@
-//! Object RNA API functions: definitions (33 functions with parameters,
-//! ranges, defaults and enum tables) plus the runtime callbacks —
-//! view-layer select/hide/visibility/local-view, matrix space conversion
-//! with validation, shape-key list operations, crazy-space displacement,
-//! and ray-cast / closest-point over a triangle mesh.
+// Object RNA API functions: definitions (33 functions with parameters,
+// ranges, defaults and enum tables) plus the runtime callbacks —
+// view-layer select/hide/visibility/local-view, matrix space conversion
+// with validation, shape-key list operations, crazy-space displacement,
+// and ray-cast / closest-point over a triangle mesh.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_object_api.cc";
 pub const ORIGINAL_LINES: usize = 1381;

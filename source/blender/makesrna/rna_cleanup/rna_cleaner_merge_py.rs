@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/makesrna/rna_cleanup/rna_cleaner_merge.py`.
-//!
-//! Merge tool for RNA cleanup work files: matches entries between two files, takes comment and target name from the incoming file, and reports lost entries.
-//!
-//! Upstream commit: 7d892b4e. Write-only conversion phase: this file is
-//! self-contained, neighbouring types are duplicated locally, and module
-//! wiring/deduplication happens in a later phase.
+// Rust port of upstream Blender file `source/blender/makesrna/rna_cleanup/rna_cleaner_merge.py`.
+//
+// Merge tool for RNA cleanup work files: matches entries between two files, takes comment and target name from the incoming file, and reports lost entries.
+//
+// Upstream commit: 7d892b4e. Write-only conversion phase: this file is
+// self-contained, neighbouring types are duplicated locally, and module
+// wiring/deduplication happens in a later phase.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/rna_cleanup/rna_cleaner_merge.py";

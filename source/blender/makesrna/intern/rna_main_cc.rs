@@ -1,13 +1,13 @@
-//! RNA definition of `BlendData` (`bpy.data`) and `BlendFileColorspace`.
-//!
-//! Ports the struct/property metadata (including the full table of
-//! data-block collections), the OCIO config-source enum with verified
-//! values, and the accessor logic over a local `Main` stand-in:
-//! autopack flag, saved/dirty state, filepath, file version triple,
-//! colorspace queries and the `all_ids` iterator. Live-kernel pieces
-//! (real OpenColorIO config lookup, window-manager saved flag, project
-//! callback, per-collection `RNA_def_main_*` function registration from
-//! rna_main_api) are modelled as fields / named references.
+// RNA definition of `BlendData` (`bpy.data`) and `BlendFileColorspace`.
+//
+// Ports the struct/property metadata (including the full table of
+// data-block collections), the OCIO config-source enum with verified
+// values, and the accessor logic over a local `Main` stand-in:
+// autopack flag, saved/dirty state, filepath, file version triple,
+// colorspace queries and the `all_ids` iterator. Live-kernel pieces
+// (real OpenColorIO config lookup, window-manager saved flag, project
+// callback, per-collection `RNA_def_main_*` function registration from
+// rna_main_api) are modelled as fields / named references.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_main.cc";
 pub const ORIGINAL_LINES: u32 = 740;

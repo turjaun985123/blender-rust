@@ -1,9 +1,9 @@
-//! RNA data-path parsing, resolution and generation.
-//!
-//! Parsed-path representation, tokenizers, ordering, append/back helpers,
-//! resolution over a local struct/property tree, ID-property path search,
-//! embedded-ID prefix handling, Python-style path formatting and rename-key
-//! generation are implemented here.
+// RNA data-path parsing, resolution and generation.
+//
+// Parsed-path representation, tokenizers, ordering, append/back helpers,
+// resolution over a local struct/property tree, ID-property path search,
+// embedded-ID prefix handling, Python-style path formatting and rename-key
+// generation are implemented here.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_path.cc";

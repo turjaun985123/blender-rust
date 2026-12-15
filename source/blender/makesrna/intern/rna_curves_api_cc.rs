@@ -1,9 +1,9 @@
-//! RNA editing functions on the `Curves` data-block and the shared
-//! `CurvesGeometry` helpers behind them.
-//!
-//! Validation order and error messages match upstream exactly. The
-//! local geometry carries positions, radii and curve types; other
-//! attributes are not propagated through resize/reorder here.
+// RNA editing functions on the `Curves` data-block and the shared
+// `CurvesGeometry` helpers behind them.
+//
+// Validation order and error messages match upstream exactly. The
+// local geometry carries positions, radii and curve types; other
+// attributes are not propagated through resize/reorder here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curves_api.cc";
 pub const ORIGINAL_LINES: usize = 368;

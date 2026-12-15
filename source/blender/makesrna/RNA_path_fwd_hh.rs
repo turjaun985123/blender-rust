@@ -1,4 +1,4 @@
-//! Forward-declaration surface for parsed RNA paths: the item variant and a borrowed slice alias.
+// Forward-declaration surface for parsed RNA paths: the item variant and a borrowed slice alias.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_path_fwd.hh";
 pub const ORIGINAL_LINES: usize = 33;

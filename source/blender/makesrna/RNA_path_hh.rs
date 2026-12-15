@@ -1,6 +1,6 @@
-//! RNA paths: parsed representation (`a.b[0]["key"]`), string conversion,
-//! sub-path checks, and resolution against a local value tree that stands
-//! in for PointerRNA/PropertyRNA data.
+// RNA paths: parsed representation (`a.b[0]["key"]`), string conversion,
+// sub-path checks, and resolution against a local value tree that stands
+// in for PointerRNA/PropertyRNA data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_path.hh";
 pub const ORIGINAL_LINES: usize = 510;

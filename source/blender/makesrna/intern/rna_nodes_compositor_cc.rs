@@ -1,14 +1,14 @@
-//! Compositor node RNA definitions — Rust port of the upstream makesrna file.
-//!
-//! Registers every compositor node struct on the CompositorNode base, with the extra properties of the image, render-layers, file-output, color, cryptomatte and tracking nodes, plus the file-output item collection structs.
-//!
-//! The definition surface below (structs, properties, enum item tables,
-//! ranges, defaults, flags and update callbacks) mirrors the upstream
-//! builder calls in registration order; helper definitions that upstream
-//! expands into many structs are expanded here as well. Enum and flag
-//! values were resolved against the DNA/RNA headers in the source tree.
-//! Runtime accessor/update logic follows the definitions, implemented
-//! over local stand-in DNA records.
+// Compositor node RNA definitions — Rust port of the upstream makesrna file.
+//
+// Registers every compositor node struct on the CompositorNode base, with the extra properties of the image, render-layers, file-output, color, cryptomatte and tracking nodes, plus the file-output item collection structs.
+//
+// The definition surface below (structs, properties, enum item tables,
+// ranges, defaults, flags and update callbacks) mirrors the upstream
+// builder calls in registration order; helper definitions that upstream
+// expands into many structs are expanded here as well. Enum and flag
+// values were resolved against the DNA/RNA headers in the source tree.
+// Runtime accessor/update logic follows the definitions, implemented
+// over local stand-in DNA records.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodes_compositor.cc";

@@ -1,9 +1,9 @@
-//! Port of `source/blender/makesrna/intern/rna_screen_utils.hh`.
-//!
-//! The header only declares the panel-category helpers shared between the
-//! screen RNA definitions and other RNA files (guarded by `RNA_RUNTIME`).
-//! The declarations are modelled here over a local region stand-in with the
-//! same semantics as their definitions in `rna_screen.cc`.
+// Port of `source/blender/makesrna/intern/rna_screen_utils.hh`.
+//
+// The header only declares the panel-category helpers shared between the
+// screen RNA definitions and other RNA files (guarded by `RNA_RUNTIME`).
+// The declarations are modelled here over a local region stand-in with the
+// same semantics as their definitions in `rna_screen.cc`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_screen_utils.hh";
 pub const ORIGINAL_LINES: usize = 24;

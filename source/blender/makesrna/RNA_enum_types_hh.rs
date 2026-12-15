@@ -1,7 +1,7 @@
-//! Dynamic enum item providers: ID-list enums (actions, collections,
-//! images, scenes, clips, masks), node tree/socket type mapping,
-//! transform orientations, attribute domains and 64-bit ID filters.
-//! Library data is supplied as local named-ID lists.
+// Dynamic enum item providers: ID-list enums (actions, collections,
+// images, scenes, clips, masks), node tree/socket type mapping,
+// transform orientations, attribute domains and 64-bit ID filters.
+// Library data is supplied as local named-ID lists.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_enum_types.hh";
 pub const ORIGINAL_LINES: usize = 135;

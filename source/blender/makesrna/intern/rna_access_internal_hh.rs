@@ -1,8 +1,8 @@
-//! Internal RNA access helper declarations, modelled over stand-in types.
-//! Bodies live in rna_access.cc upstream; this header's contracts are:
-//! definition-vs-data pointer checks, IDProperty lookup/touch, resolving a
-//! property to either its RNA definition or a custom IDProperty, and finding
-//! which property owns a nested struct.
+// Internal RNA access helper declarations, modelled over stand-in types.
+// Bodies live in rna_access.cc upstream; this header's contracts are:
+// definition-vs-data pointer checks, IDProperty lookup/touch, resolving a
+// property to either its RNA definition or a custom IDProperty, and finding
+// which property owns a nested struct.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_access_internal.hh";
 pub const ORIGINAL_LINES: usize = 51;

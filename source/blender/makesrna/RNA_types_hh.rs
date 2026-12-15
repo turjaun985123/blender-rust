@@ -1,8 +1,8 @@
-//! Core RNA type vocabulary: pointers, property/struct/function flags,
-//! subtypes and units, enum items, callback shapes and iterators.
-//! Upstream only forward-declares Struct/Property/Function/BlenderRNA
-//! (layouts are internal), so those are identifier stand-ins here;
-//! everything this header defines carries exact numeric values.
+// Core RNA type vocabulary: pointers, property/struct/function flags,
+// subtypes and units, enum items, callback shapes and iterators.
+// Upstream only forward-declares Struct/Property/Function/BlenderRNA
+// (layouts are internal), so those are identifier stand-ins here;
+// everything this header defines carries exact numeric values.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_types.hh";
 pub const ORIGINAL_LINES: usize = 1195;

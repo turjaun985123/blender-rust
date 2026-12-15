@@ -1,8 +1,8 @@
-//! RNA definitions and accessors for Point and PointCloud.
-//!
-//! Property/function metadata and enum items are tabulated below; point
-//! location/radius/index access, resize, type validation and update
-//! behaviour run over a local PointCloud model.
+// RNA definitions and accessors for Point and PointCloud.
+//
+// Property/function metadata and enum items are tabulated below; point
+// location/radius/index access, resize, type validation and update
+// behaviour run over a local PointCloud model.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_pointcloud.cc";

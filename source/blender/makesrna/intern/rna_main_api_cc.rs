@@ -1,20 +1,20 @@
-//! RNA API for `BlendData` collections (`bpy.data.<collection>.new/
-//! remove/tag/load/...`) and `BlendData.pack_linked_ids_hierarchy`.
-//!
-//! Ports all 39 collection struct definitions and their 114 function
-//! definitions (parameters, defaults, ranges, enum item sources,
-//! report/context flags) plus the runtime behaviour over a local
-//! `Main` model: name validation and uniquification, ID creation for
-//! every collection (with the per-type side effects upstream performs,
-//! such as default shader node trees, image generation parameters and
-//! fake-user handling), ID removal rules (outside-main and embedded
-//! rejection, volume light-probe bake guard, unlink vs zero-user
-//! paths), scene removal replacement rules, object creation from
-//! data-blocks, mesh-from-object type gating, load functions with
-//! check-existing reuse and error reports, tag functions, linked-ID
-//! packing and dynamic-override rename path fixing. Actual BKE
-//! data-block construction, file loading, depsgraph evaluation and
-//! WM notifications are modelled or recorded.
+// RNA API for `BlendData` collections (`bpy.data.<collection>.new/
+// remove/tag/load/...`) and `BlendData.pack_linked_ids_hierarchy`.
+//
+// Ports all 39 collection struct definitions and their 114 function
+// definitions (parameters, defaults, ranges, enum item sources,
+// report/context flags) plus the runtime behaviour over a local
+// `Main` model: name validation and uniquification, ID creation for
+// every collection (with the per-type side effects upstream performs,
+// such as default shader node trees, image generation parameters and
+// fake-user handling), ID removal rules (outside-main and embedded
+// rejection, volume light-probe bake guard, unlink vs zero-user
+// paths), scene removal replacement rules, object creation from
+// data-blocks, mesh-from-object type gating, load functions with
+// check-existing reuse and error reports, tag functions, linked-ID
+// packing and dynamic-override rename path fixing. Actual BKE
+// data-block construction, file loading, depsgraph evaluation and
+// WM notifications are modelled or recorded.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_main_api.cc";
 pub const ORIGINAL_LINES: u32 = 2833;

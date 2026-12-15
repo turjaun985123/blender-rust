@@ -1,7 +1,7 @@
-//! Animation API functions: KeyingSet.refresh, AnimData NLA tweak time
-//! conversion and fix_paths_rename_all, with their RNA definitions.
-//! Context validation and NLA remapping are modelled over stand-ins;
-//! path renaming implements the infix substitution over F-Curve paths.
+// Animation API functions: KeyingSet.refresh, AnimData NLA tweak time
+// conversion and fix_paths_rename_all, with their RNA definitions.
+// Context validation and NLA remapping are modelled over stand-ins;
+// path renaming implements the infix substitution over F-Curve paths.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_animation_api.cc";
 pub const ORIGINAL_LINES: usize = 131;

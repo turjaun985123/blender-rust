@@ -1,6 +1,6 @@
-//! Build definition for the makesrna generator executable and the bf_rna
-//! library: source lists, include paths, feature defines, generated-file
-//! naming and link libraries, with the conditional logic as functions.
+// Build definition for the makesrna generator executable and the bf_rna
+// library: source lists, include paths, feature defines, generated-file
+// naming and link libraries, with the conditional logic as functions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/CMakeLists.txt";
 pub const ORIGINAL_LINES: usize = 509;

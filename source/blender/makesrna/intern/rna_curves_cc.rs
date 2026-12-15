@@ -1,10 +1,10 @@
-//! RNA `Curves` data-block: curve slices, points, and direct access to
-//! the built-in position/offset/normal data.
-//!
-//! Index/lookup/path logic and the radius attribute accessors are
-//! implemented over a local geometry. Normals are computed with a
-//! simple tangent frame; the upstream minimum-twist/Z-up/free modes
-//! need the evaluated curve data.
+// RNA `Curves` data-block: curve slices, points, and direct access to
+// the built-in position/offset/normal data.
+//
+// Index/lookup/path logic and the radius attribute accessors are
+// implemented over a local geometry. Normals are computed with a
+// simple tangent frame; the upstream minimum-twist/Z-up/free modes
+// need the evaluated curve data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_curves.cc";
 pub const ORIGINAL_LINES: usize = 573;

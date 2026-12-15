@@ -1,13 +1,13 @@
-//! RNA surface for dynamic paint: canvas surfaces, canvas settings and
-//! brush settings, with the update callbacks that reset surfaces, keep
-//! names unique, coerce incompatible format/type pairs and tag the
-//! owner for geometry re-evaluation.
-//!
-//! Numeric/string/pointer properties live in typed maps keyed by RNA
-//! identifier and are range-checked against the property definitions
-//! below; flag-backed booleans toggle the real DNA flag bits. The paint
-//! simulation, point cache and image-sequence output are the named
-//! omissions.
+// RNA surface for dynamic paint: canvas surfaces, canvas settings and
+// brush settings, with the update callbacks that reset surfaces, keep
+// names unique, coerce incompatible format/type pairs and tag the
+// owner for geometry re-evaluation.
+//
+// Numeric/string/pointer properties live in typed maps keyed by RNA
+// identifier and are range-checked against the property definitions
+// below; flag-backed booleans toggle the real DNA flag bits. The paint
+// simulation, point cache and image-sequence output are the named
+// omissions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_dynamicpaint.cc";
 pub const ORIGINAL_LINES: usize = 1044;

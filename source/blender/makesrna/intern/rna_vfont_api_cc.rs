@@ -1,5 +1,5 @@
-//! VectorFont API functions: pack and unpack (with the shared
-//! unpack-method enum), including the not-packed / not-editable guards.
+// VectorFont API functions: pack and unpack (with the shared
+// unpack-method enum), including the not-packed / not-editable guards.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_vfont_api.cc";
 pub const ORIGINAL_LINES: usize = 72;

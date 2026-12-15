@@ -1,5 +1,5 @@
-//! RNA definitions and accessors for boid rules, states and settings.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// RNA definitions and accessors for boid rules, states and settings.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_boid.cc";
 pub const ORIGINAL_LINES: usize = 711;

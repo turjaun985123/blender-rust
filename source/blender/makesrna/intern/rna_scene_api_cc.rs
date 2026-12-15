@@ -1,8 +1,8 @@
-//! RNA functions added to Scene and SceneRender.
-//!
-//! Function/parameter metadata is tabulated below; frame setting, UV-edit
-//! aspect, frame-path construction, ray casting over a local triangle
-//! soup and sequence-editor lifecycle are implemented over a local model.
+// RNA functions added to Scene and SceneRender.
+//
+// Function/parameter metadata is tabulated below; frame setting, UV-edit
+// aspect, frame-path construction, ray casting over a local triangle
+// soup and sequence-editor lifecycle are implemented over a local model.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_scene_api.cc";

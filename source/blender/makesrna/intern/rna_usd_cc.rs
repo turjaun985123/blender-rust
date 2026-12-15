@@ -1,6 +1,6 @@
-//! RNA surface for USD hooks: the registerable USDHook struct with
-//! bl_idname/bl_label/bl_description, plus register/unregister/refine
-//! behaviour over a local registry model.
+// RNA surface for USD hooks: the registerable USDHook struct with
+// bl_idname/bl_label/bl_description, plus register/unregister/refine
+// behaviour over a local registry model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_usd.cc";
 pub const ORIGINAL_LINES: usize = 171;

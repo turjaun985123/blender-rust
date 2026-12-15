@@ -1,14 +1,14 @@
-//! RNA API functions for `Mesh` (`bpy.data.meshes[...]` methods).
-//!
-//! Ports the function definitions (names, descriptions, parameters,
-//! ranges, defaults) and the runtime behaviour over a local mesh model:
-//! sharp-edge derivation from face angles, UV tangent computation,
-//! corner triangulation, smooth groups (plain and bitflag), custom split
-//! normals, matrix transform, face flipping, edge recalculation,
-//! selection counting, geometry clearing and validation. Effects that
-//! need the live kernel (depsgraph tagging, window-manager notifiers,
-//! GPU batch cache, edit-mesh split, geometry comparison internals) are
-//! recorded as counters/flags on the model instead of being performed.
+// RNA API functions for `Mesh` (`bpy.data.meshes[...]` methods).
+//
+// Ports the function definitions (names, descriptions, parameters,
+// ranges, defaults) and the runtime behaviour over a local mesh model:
+// sharp-edge derivation from face angles, UV tangent computation,
+// corner triangulation, smooth groups (plain and bitflag), custom split
+// normals, matrix transform, face flipping, edge recalculation,
+// selection counting, geometry clearing and validation. Effects that
+// need the live kernel (depsgraph tagging, window-manager notifiers,
+// GPU batch cache, edit-mesh split, geometry comparison internals) are
+// recorded as counters/flags on the model instead of being performed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_mesh_api.cc";
 pub const ORIGINAL_LINES: u32 = 427;

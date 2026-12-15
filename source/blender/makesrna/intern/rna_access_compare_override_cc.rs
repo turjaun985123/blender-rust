@@ -1,11 +1,11 @@
-//! RNA property comparison and library-override engine, modelled over a
-//! generic property-value tree: overridable/comparable checks, equality
-//! with unset modes, copy, diff -> override operations (replace/add/
-//! subtract/multiply, collection insert/remove), store of second operands,
-//! apply (incl. differential ops and ID-pointer skipping), struct matching
-//! with create/restore, collection sub-item lookup by name/index/ID, and
-//! override status reporting. Real Main/ID graph walking, embedded-ID
-//! owner resolution and resync tagging need the full runtime (omissions).
+// RNA property comparison and library-override engine, modelled over a
+// generic property-value tree: overridable/comparable checks, equality
+// with unset modes, copy, diff -> override operations (replace/add/
+// subtract/multiply, collection insert/remove), store of second operands,
+// apply (incl. differential ops and ID-pointer skipping), struct matching
+// with create/restore, collection sub-item lookup by name/index/ID, and
+// override status reporting. Real Main/ID graph walking, embedded-ID
+// owner resolution and resync tagging need the full runtime (omissions).
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_access_compare_override.cc";
 pub const ORIGINAL_LINES: usize = 2002;

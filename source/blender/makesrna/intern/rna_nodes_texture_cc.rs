@@ -1,10 +1,10 @@
-//! Texture-node RNA definitions.
-//!
-//! Definition-only upstream file: all 36 node registrations and the
-//! properties its def functions add, with ranges, defaults, SDNA fields
-//! and update callbacks. Shared def functions (group/math/mix/curve/time/
-//! color-ramp) are declared in the common header and defined in
-//! rna_nodetree.cc; registrations here reference them by name.
+// Texture-node RNA definitions.
+//
+// Definition-only upstream file: all 36 node registrations and the
+// properties its def functions add, with ranges, defaults, SDNA fields
+// and update callbacks. Shared def functions (group/math/mix/curve/time/
+// color-ramp) are declared in the common header and defined in
+// rna_nodetree.cc; registrations here reference them by name.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodes_texture.cc";
 pub const ORIGINAL_LINES: usize = 168;

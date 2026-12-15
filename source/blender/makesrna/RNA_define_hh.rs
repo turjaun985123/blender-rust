@@ -1,7 +1,7 @@
-//! Definition-time RNA surface: creating/freeing the type registry,
-//! definition-mode switches, dynamic enum helpers, identifier rules and
-//! shared default values. Global upstream state is an explicit
-//! `DefineState` value here so behaviour stays testable.
+// Definition-time RNA surface: creating/freeing the type registry,
+// definition-mode switches, dynamic enum helpers, identifier rules and
+// shared default values. Global upstream state is an explicit
+// `DefineState` value here so behaviour stays testable.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_define.hh";
 pub const ORIGINAL_LINES: usize = 118;

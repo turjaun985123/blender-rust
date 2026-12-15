@@ -1,4 +1,4 @@
-//! Build entry point: the makesrna directory only delegates to its intern subdirectory.
+// Build entry point: the makesrna directory only delegates to its intern subdirectory.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/CMakeLists.txt";
 pub const ORIGINAL_LINES: usize = 5;

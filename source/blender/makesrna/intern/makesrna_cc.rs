@@ -1,10 +1,10 @@
-//! The makesrna generator: walks RNA definitions in process order,
-//! sanity-checks and auto-types them, then emits generated C++
-//! (prototypes, property/function data, register functions) per file,
-//! replacing outputs only when their content changed.
-//!
-//! Definitions are local stand-ins; emission produces the same shapes
-//! (names, ordering, static data) for the modelled fields.
+// The makesrna generator: walks RNA definitions in process order,
+// sanity-checks and auto-types them, then emits generated C++
+// (prototypes, property/function data, register functions) per file,
+// replacing outputs only when their content changed.
+//
+// Definitions are local stand-ins; emission produces the same shapes
+// (names, ordering, static data) for the modelled fields.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/makesrna.cc";
 pub const ORIGINAL_LINES: usize = 4509;

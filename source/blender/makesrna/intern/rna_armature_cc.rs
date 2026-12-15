@@ -1,5 +1,5 @@
-//! RNA definitions and accessors for armatures, bones, edit bones and bone collections.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// RNA definitions and accessors for armatures, bones, edit bones and bone collections.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_armature.cc";
 pub const ORIGINAL_LINES: usize = 2449;

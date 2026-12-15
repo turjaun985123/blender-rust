@@ -1,14 +1,14 @@
-//! Modifier RNA definitions — Rust port of the upstream makesrna file.
-//!
-//! Registers the base Modifier struct and every concrete modifier struct (mesh, curve, physics, geometry-nodes and grease-pencil families), with their properties, enum tables, panel-open flags and the shared grease-pencil influence filters expanded inline.
-//!
-//! The definition surface below (structs, properties, enum item tables,
-//! ranges, defaults, flags and update callbacks) mirrors the upstream
-//! builder calls in registration order; helper definitions that upstream
-//! expands into many structs are expanded here as well. Enum and flag
-//! values were resolved against the DNA/RNA headers in the source tree.
-//! Runtime accessor/update logic follows the definitions, implemented
-//! over local stand-in DNA records.
+// Modifier RNA definitions — Rust port of the upstream makesrna file.
+//
+// Registers the base Modifier struct and every concrete modifier struct (mesh, curve, physics, geometry-nodes and grease-pencil families), with their properties, enum tables, panel-open flags and the shared grease-pencil influence filters expanded inline.
+//
+// The definition surface below (structs, properties, enum item tables,
+// ranges, defaults, flags and update callbacks) mirrors the upstream
+// builder calls in registration order; helper definitions that upstream
+// expands into many structs are expanded here as well. Enum and flag
+// values were resolved against the DNA/RNA headers in the source tree.
+// Runtime accessor/update logic follows the definitions, implemented
+// over local stand-in DNA records.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_modifier.cc";

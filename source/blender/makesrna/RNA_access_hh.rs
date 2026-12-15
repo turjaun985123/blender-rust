@@ -1,7 +1,7 @@
-//! Runtime RNA access surface: struct/property metadata queries, typed
-//! get/set with clamping and defaults, collections, function parameters,
-//! string forms, comparison and library-override status. Data lives in a
-//! local `Data` model standing in for DNA structs behind PointerRNA.
+// Runtime RNA access surface: struct/property metadata queries, typed
+// get/set with clamping and defaults, collections, function parameters,
+// string forms, comparison and library-override status. Data lives in a
+// local `Data` model standing in for DNA structs behind PointerRNA.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_access.hh";
 pub const ORIGINAL_LINES: usize = 1294;

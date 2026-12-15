@@ -1,11 +1,11 @@
-//! RNA surface for dynamic overrides: rules that replace property values
-//! of a target data-block at evaluation time, their target filters, and
-//! the per-property override/original value storage.
-//!
-//! The local model keeps values in ordered maps keyed by RNA path, so
-//! add/remove/reset/apply/update-from-target have real effects. The
-//! runtime-generated RNA structs and depsgraph tagging of the real
-//! system are the named omissions; tags are recorded as events here.
+// RNA surface for dynamic overrides: rules that replace property values
+// of a target data-block at evaluation time, their target filters, and
+// the per-property override/original value storage.
+//
+// The local model keeps values in ordered maps keyed by RNA path, so
+// add/remove/reset/apply/update-from-target have real effects. The
+// runtime-generated RNA structs and depsgraph tagging of the real
+// system are the named omissions; tags are recorded as events here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_dynamic_override.cc";
 pub const ORIGINAL_LINES: usize = 779;

@@ -1,6 +1,6 @@
-//! Port of the generator utility tests: empty, unscoped and scoped
-//! struct forward-declaration sets with their exact expected output.
-//! The utility under test is duplicated locally (self-contained file).
+// Port of the generator utility tests: empty, unscoped and scoped
+// struct forward-declaration sets with their exact expected output.
+// The utility under test is duplicated locally (self-contained file).
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/makesrna_test.cc";
 pub const ORIGINAL_LINES: usize = 95;

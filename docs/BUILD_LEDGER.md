@@ -55,3 +55,11 @@ Wired 2026-12-15 after blenlib green. Pre-wiring: 1,136 `//!` lines and 83 mid-f
 | 2026-12-15 | 86464260 | 49578105712 | cargo check | 393 | 60 | 47 | failure — semantic layer: matches! patterns, const flag OR, C++ float suffix/value-init leaks, enum aliases, Clone field drops |
 | 2026-12-15 | a37f73fa | 49579731578 | cargo check | 7 | 45 | 4 | failure — last layer: conflicting PartialEq, const OR, ptr eq, vec arity; test-compile 18/6 incl. UI_SCALE_FAC macros |
 | 2026-12-15 | e3ff975a | 49580297656 | cargo check | 4 | 45 | 2 | failure — match/&& precedence in generated eq; SolidLight col/spec arity |
+| 2026-12-15 | 7416fba5 | 49580880743 | cargo check + test | 0 | 52/104 | 0 | **success — makesdna GREEN: check 0, tests 273+7=280 passed** |
+
+## makesrna (142 files, source/blender/makesrna)
+
+Wired 2026-12-15 after makesdna green. Pre-wiring: 963 `//!`/`#![` lines converted to comments. Isolated crate `crates/makesrna` (rna_modifier_cc.rs 1.3 MB data-heavy file inside).
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/makesrna/intern/rna_wm_gizmo.cc`.
-//!
-//! Gizmo and GizmoGroup RNA types: colour/matrix/flag/state accessors, group membership, and script class registration validation.
-//!
-//! Upstream commit: 7d892b4e. Write-only conversion phase: this file is
-//! self-contained, neighbouring types are duplicated locally, and module
-//! wiring/deduplication happens in a later phase.
+// Rust port of upstream Blender file `source/blender/makesrna/intern/rna_wm_gizmo.cc`.
+//
+// Gizmo and GizmoGroup RNA types: colour/matrix/flag/state accessors, group membership, and script class registration validation.
+//
+// Upstream commit: 7d892b4e. Write-only conversion phase: this file is
+// self-contained, neighbouring types are duplicated locally, and module
+// wiring/deduplication happens in a later phase.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_wm_gizmo.cc";

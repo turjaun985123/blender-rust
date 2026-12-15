@@ -1,26 +1,26 @@
-//! Rust port of the RNA definitions for meshes: the `Mesh` struct and
-//! its satellite structs (`MeshVertex`, `MeshEdge`, `MeshLoop`,
-//! `MeshPolygon`, `MeshLoopTriangle`, UV/color/skin layers, the
-//! collection structs), the shared delimit/remesh enum tables, and the
-//! runtime callbacks behind them.
-//!
-//! Behaviour is implemented over a local stand-in mesh model: explicit
-//! position/edge/face-offset/corner arrays plus a typed attribute
-//! store, which is how the upstream accessors actually reach the data
-//! (selection/hide/sharp/seam/material-index are boolean/int
-//! attributes with well-known names; UV and byte-color layers are
-//! corner-domain attributes; skin data is point-domain attributes).
-//! Index/lookup/path callbacks, geometry queries (face/triangle
-//! normal, centre, area, flip), texspace computation, layer
-//! active/default/clone/stencil bookkeeping with its index quirks,
-//! pin-layer naming, layer creation/removal, collection growth,
-//! material override replacement and the update callbacks' edit-flag
-//! logic are all real. Depsgraph tags, window-manager notifiers and
-//! batch-cache dirtying are recorded on the stand-in. Things that need
-//! the live kernel — BMesh edit-mode data, exact split-normal/tangent
-//! solving, tessellation, attribute storage internals, the
-//! attributes/animdata/API surfaces defined in other files — are
-//! modelled or named in [`STATUS`].
+// Rust port of the RNA definitions for meshes: the `Mesh` struct and
+// its satellite structs (`MeshVertex`, `MeshEdge`, `MeshLoop`,
+// `MeshPolygon`, `MeshLoopTriangle`, UV/color/skin layers, the
+// collection structs), the shared delimit/remesh enum tables, and the
+// runtime callbacks behind them.
+//
+// Behaviour is implemented over a local stand-in mesh model: explicit
+// position/edge/face-offset/corner arrays plus a typed attribute
+// store, which is how the upstream accessors actually reach the data
+// (selection/hide/sharp/seam/material-index are boolean/int
+// attributes with well-known names; UV and byte-color layers are
+// corner-domain attributes; skin data is point-domain attributes).
+// Index/lookup/path callbacks, geometry queries (face/triangle
+// normal, centre, area, flip), texspace computation, layer
+// active/default/clone/stencil bookkeeping with its index quirks,
+// pin-layer naming, layer creation/removal, collection growth,
+// material override replacement and the update callbacks' edit-flag
+// logic are all real. Depsgraph tags, window-manager notifiers and
+// batch-cache dirtying are recorded on the stand-in. Things that need
+// the live kernel — BMesh edit-mode data, exact split-normal/tangent
+// solving, tessellation, attribute storage internals, the
+// attributes/animdata/API surfaces defined in other files — are
+// modelled or named in [`STATUS`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 3352;

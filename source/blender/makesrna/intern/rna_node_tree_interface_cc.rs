@@ -1,14 +1,14 @@
-//! Node tree interface RNA definitions — Rust port of the upstream makesrna file.
-//!
-//! Registers the interface item/socket/panel structs, the interface itself with its items API, and every interface socket subtype struct.
-//!
-//! The definition surface below (structs, properties, enum item tables,
-//! ranges, defaults, flags and update callbacks) mirrors the upstream
-//! builder calls in registration order; helper definitions that upstream
-//! expands into many structs are expanded here as well. Enum and flag
-//! values were resolved against the DNA/RNA headers in the source tree.
-//! Runtime accessor/update logic follows the definitions, implemented
-//! over local stand-in DNA records.
+// Node tree interface RNA definitions — Rust port of the upstream makesrna file.
+//
+// Registers the interface item/socket/panel structs, the interface itself with its items API, and every interface socket subtype struct.
+//
+// The definition surface below (structs, properties, enum item tables,
+// ranges, defaults, flags and update callbacks) mirrors the upstream
+// builder calls in registration order; helper definitions that upstream
+// expands into many structs are expanded here as well. Enum and flag
+// values were resolved against the DNA/RNA headers in the source tree.
+// Runtime accessor/update logic follows the definitions, implemented
+// over local stand-in DNA records.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_node_tree_interface.cc";

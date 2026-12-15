@@ -1,8 +1,8 @@
-//! Action API surface: `flip_with_pose` function definition and its guard.
-//! The actual pose flipping (mirroring F-Curve values around X using the
-//! armature pose, in BKE_action) needs the real animrig data, so the local
-//! model implements the type check, report, notifier and a channel mirror
-//! over stand-in curves.
+// Action API surface: `flip_with_pose` function definition and its guard.
+// The actual pose flipping (mirroring F-Curve values around X using the
+// armature pose, in BKE_action) needs the real animrig data, so the local
+// model implements the type check, report, notifier and a channel mirror
+// over stand-in curves.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_action_api.cc";
 pub const ORIGINAL_LINES: usize = 62;

@@ -1,5 +1,5 @@
-//! RNA definitions and accessors for asset metadata, tags, libraries and representations.
-//! Self-contained port: local stand-in types replace the real RNA runtime.
+// RNA definitions and accessors for asset metadata, tags, libraries and representations.
+// Self-contained port: local stand-in types replace the real RNA runtime.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_asset.cc";
 pub const ORIGINAL_LINES: usize = 893;

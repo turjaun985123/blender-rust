@@ -1,11 +1,11 @@
-//! RNA constraints: the `Constraint` base struct, every concrete
-//! constraint type, and multi-target (`ArmatureConstraint`) targets.
-//!
-//! Type refinement, name uniquification, RNA paths, space item
-//! selection, and the special setters (IK type, deprecated use-offset,
-//! action mix mode, shrinkwrap face culling, camera/depth polls) are
-//! implemented over local models. Per-type property definitions for
-//! all 29 constraint structs are in the tables below.
+// RNA constraints: the `Constraint` base struct, every concrete
+// constraint type, and multi-target (`ArmatureConstraint`) targets.
+//
+// Type refinement, name uniquification, RNA paths, space item
+// selection, and the special setters (IK type, deprecated use-offset,
+// action mix mode, shrinkwrap face culling, camera/depth polls) are
+// implemented over local models. Per-type property definitions for
+// all 29 constraint structs are in the tables below.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_constraint.cc";
 pub const ORIGINAL_LINES: usize = 4044;

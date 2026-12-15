@@ -1,6 +1,6 @@
-//! Declaration surface for the generator utilities: one function that
-//! writes sorted, namespace-grouped struct forward declarations.
-//! The implementation is duplicated locally so this file is self-contained.
+// Declaration surface for the generator utilities: one function that
+// writes sorted, namespace-grouped struct forward declarations.
+// The implementation is duplicated locally so this file is self-contained.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/makesrna_utils.hh";
 pub const ORIGINAL_LINES: usize = 20;

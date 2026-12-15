@@ -1,14 +1,14 @@
-//! Rust port of Blender's scene RNA definitions (`rna_scene.cc`).
-//!
-//! Two layers, mirroring the original file:
-//! * the definition surface: every struct, property, function and enum
-//!   table the file registers, with identifiers, labels, descriptions,
-//!   SDNA bindings, ranges, defaults, callbacks and update hooks; and
-//! * the runtime accessors: get/set/update behaviour implemented over
-//!   local stand-in DNA structs (`SceneModel` and friends). Depsgraph
-//!   tags and window notifiers, which have no meaning without the real
-//!   RNA runtime, are recorded in an event log on the model so callers
-//!   (and tests) can observe exactly what the original would have tagged.
+// Rust port of Blender's scene RNA definitions (`rna_scene.cc`).
+//
+// Two layers, mirroring the original file:
+// * the definition surface: every struct, property, function and enum
+//   table the file registers, with identifiers, labels, descriptions,
+//   SDNA bindings, ranges, defaults, callbacks and update hooks; and
+// * the runtime accessors: get/set/update behaviour implemented over
+//   local stand-in DNA structs (`SceneModel` and friends). Depsgraph
+//   tags and window notifiers, which have no meaning without the real
+//   RNA runtime, are recorded in an event log on the model so callers
+//   (and tests) can observe exactly what the original would have tagged.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_scene.cc";

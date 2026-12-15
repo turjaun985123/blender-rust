@@ -1,5 +1,5 @@
-//! RNA surface for the VectorFont data-block: filepath (not editable
-//! for the built-in font) and packed_file, with the reload update.
+// RNA surface for the VectorFont data-block: filepath (not editable
+// for the built-in font) and packed_file, with the reload update.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_vfont.cc";
 pub const ORIGINAL_LINES: usize = 80;

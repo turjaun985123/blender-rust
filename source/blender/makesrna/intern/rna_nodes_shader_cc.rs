@@ -1,10 +1,10 @@
-//! Shader-node RNA definitions and runtime callbacks.
-//!
-//! Port of the upstream file: all node registrations, property metadata
-//! with full builder chains, the enum tables defined in the file with
-//! header-resolved values, and the runtime callbacks (mix/attribute/
-//! vector-transform item filters, IES/script mode setters, script bytecode
-//! accessors, active-output setter) over local stand-in types.
+// Shader-node RNA definitions and runtime callbacks.
+//
+// Port of the upstream file: all node registrations, property metadata
+// with full builder chains, the enum tables defined in the file with
+// header-resolved values, and the runtime callbacks (mix/attribute/
+// vector-transform item filters, IES/script mode setters, script bytecode
+// accessors, active-output setter) over local stand-in types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodes_shader.cc";
 pub const ORIGINAL_LINES: usize = 2198;

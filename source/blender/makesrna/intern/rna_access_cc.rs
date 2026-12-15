@@ -1,15 +1,15 @@
-//! Rust port of Blender's RNA runtime access layer.
-//!
-//! Upstream `rna_access.cc` is the generic engine behind every RNA
-//! property: pointer creation/refinement, struct/property lookup,
-//! typed get/set with clamping and defaults, enum resolution,
-//! collections and iterators, ID-property backing, function parameter
-//! lists, stringification and reset-to-default. This port implements
-//! that engine over a local registry + value-store model (no SDNA
-//! offsets): properties carry their metadata and defaults, instances
-//! hold typed values, and every accessor family from upstream has a
-//! counterpart with the same observable behaviour on that model.
-//! Kernel-coupled effects are named in [`STATUS`].
+// Rust port of Blender's RNA runtime access layer.
+//
+// Upstream `rna_access.cc` is the generic engine behind every RNA
+// property: pointer creation/refinement, struct/property lookup,
+// typed get/set with clamping and defaults, enum resolution,
+// collections and iterators, ID-property backing, function parameter
+// lists, stringification and reset-to-default. This port implements
+// that engine over a local registry + value-store model (no SDNA
+// offsets): properties carry their metadata and defaults, instances
+// hold typed values, and every accessor family from upstream has a
+// counterpart with the same observable behaviour on that model.
+// Kernel-coupled effects are named in [`STATUS`].
 
 use std::collections::BTreeMap;
 

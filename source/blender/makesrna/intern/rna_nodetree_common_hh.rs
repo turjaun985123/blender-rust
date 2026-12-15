@@ -1,7 +1,7 @@
-//! Shared node RNA header: runtime/definition declarations as data, plus
-//! the item-array templates (remove/clear/move/active/name/new and the
-//! socket/structure-type item filters) as generic functions over a local
-//! item-array model.
+// Shared node RNA header: runtime/definition declarations as data, plus
+// the item-array templates (remove/clear/move/active/name/new and the
+// socket/structure-type item filters) as generic functions over a local
+// item-array model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_nodetree_common.hh";
 pub const ORIGINAL_LINES: usize = 309;

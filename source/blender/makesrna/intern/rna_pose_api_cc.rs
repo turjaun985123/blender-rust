@@ -1,8 +1,8 @@
-//! RNA functions added to Pose and PoseBone.
-//!
-//! Function/parameter metadata is tabulated below; envelope evaluation,
-//! B-Bone segment lookup, pose apply/blend and backup lifecycle are
-//! implemented over a local model.
+// RNA functions added to Pose and PoseBone.
+//
+// Function/parameter metadata is tabulated below; envelope evaluation,
+// B-Bone segment lookup, pose apply/blend and backup lifecycle are
+// implemented over a local model.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_pose_api.cc";

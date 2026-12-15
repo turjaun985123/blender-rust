@@ -1,6 +1,6 @@
-//! Forward-declaration writer used by the generator: sorts struct names
-//! (unscoped first, then by namespace, case-insensitive within a group)
-//! and emits grouped `struct X;` lines with namespace wrappers.
+// Forward-declaration writer used by the generator: sorts struct names
+// (unscoped first, then by namespace, case-insensitive within a group)
+// and emits grouped `struct X;` lines with namespace wrappers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/makesrna_utils.cc";
 pub const ORIGINAL_LINES: usize = 68;

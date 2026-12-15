@@ -1,4 +1,4 @@
-//! Registry of every shared RNA enum item table identifier, in declaration order.
+// Registry of every shared RNA enum item table identifier, in declaration order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_enum_items.hh";
 pub const ORIGINAL_LINES: usize = 308;

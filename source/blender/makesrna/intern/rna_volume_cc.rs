@@ -1,6 +1,6 @@
-//! RNA surface for Volume data-blocks: grids collection, display and
-//! render settings, sequence and velocity-grid properties, with grid
-//! accessors and load/unload/save behaviour on a local model.
+// RNA surface for Volume data-blocks: grids collection, display and
+// render settings, sequence and velocity-grid properties, with grid
+// accessors and load/unload/save behaviour on a local model.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_volume.cc";
 pub const ORIGINAL_LINES: usize = 736;

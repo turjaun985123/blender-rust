@@ -1,9 +1,9 @@
-//! Fluent builders used to define RNA structs, functions and properties.
-//! Each builder owns the definition it is shaping; `StructBuilder` and
-//! `FunctionBuilder` accept finished property builders, and also offer
-//! closure forms that configure-and-attach in one call. Callback names
-//! (the string form upstream passes to the generator) and callback
-//! identifiers are both recorded.
+// Fluent builders used to define RNA structs, functions and properties.
+// Each builder owns the definition it is shaping; `StructBuilder` and
+// `FunctionBuilder` accept finished property builders, and also offer
+// closure forms that configure-and-attach in one call. Callback names
+// (the string form upstream passes to the generator) and callback
+// identifiers are both recorded.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/RNA_builder.hh";
 pub const ORIGINAL_LINES: usize = 1073;

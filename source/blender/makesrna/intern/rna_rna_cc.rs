@@ -1,9 +1,9 @@
-//! RNA definitions for the RNA meta-types themselves.
-//!
-//! Struct/Property/Function/EnumPropertyItem/BlenderRNA metadata and enum
-//! tables are tabulated below; accessor logic, inheritance property and
-//! function iteration, and library-override diff/store/apply are
-//! implemented over local models.
+// RNA definitions for the RNA meta-types themselves.
+//
+// Struct/Property/Function/EnumPropertyItem/BlenderRNA metadata and enum
+// tables are tabulated below; accessor logic, inheritance property and
+// function iteration, and library-override diff/store/apply are
+// implemented over local models.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_rna.cc";

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/makesrna/rna_cleanup/rna_cleaner.py`.
-//!
-//! RNA API cleanup helper: parses property rename work files, checks boolean naming conventions, sorts entries, and writes editable text/Python outputs plus the compact rna_api.py.
-//!
-//! Upstream commit: 7d892b4e. Write-only conversion phase: this file is
-//! self-contained, neighbouring types are duplicated locally, and module
-//! wiring/deduplication happens in a later phase.
+// Rust port of upstream Blender file `source/blender/makesrna/rna_cleanup/rna_cleaner.py`.
+//
+// RNA API cleanup helper: parses property rename work files, checks boolean naming conventions, sorts entries, and writes editable text/Python outputs plus the compact rna_api.py.
+//
+// Upstream commit: 7d892b4e. Write-only conversion phase: this file is
+// self-contained, neighbouring types are duplicated locally, and module
+// wiring/deduplication happens in a later phase.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/rna_cleanup/rna_cleaner.py";

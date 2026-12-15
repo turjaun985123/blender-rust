@@ -1,8 +1,8 @@
-//! RNA definitions for light probes (plane, sphere, volume).
-//!
-//! Port of the upstream makesrna file: struct/property/function
-//! definitions as data tables, plus the runtime accessor behaviour
-//! implemented over local stand-in DNA structs.
+// RNA definitions for light probes (plane, sphere, volume).
+//
+// Port of the upstream makesrna file: struct/property/function
+// definitions as data tables, plus the runtime accessor behaviour
+// implemented over local stand-in DNA structs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_lightprobe.cc";
 pub const ORIGINAL_LINES: usize = 470;

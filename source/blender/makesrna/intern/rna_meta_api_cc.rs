@@ -1,18 +1,18 @@
-//! Rust port of the RNA function API attached to the `MetaBall` struct:
-//! `transform(matrix)` and `update_gpu_tag()`.
-//!
-//! Upstream this file is split by `RNA_RUNTIME`: the runtime half holds
-//! the two callbacks, the other half registers them on the struct built
-//! in `rna_meta.cc`. Both halves are ported here over local stand-in DNA
-//! types. The matrix maths the transform callback delegates to
-//! (`BKE_mball_transform` and the `BLI_math` helpers behind it) is
-//! implemented for real: element centres are moved by the full 4x4,
-//! element orientations are premultiplied by the matrix rotation, the
-//! radius scales by the matrix scale and the dimension parameters scale
-//! by that scale (or its square root for ellipsoids, whose stored sizes
-//! are squared). Depsgraph tagging is recorded on the stand-in instead
-//! of reaching a live depsgraph; that is the only omission, named in
-//! [`STATUS`].
+// Rust port of the RNA function API attached to the `MetaBall` struct:
+// `transform(matrix)` and `update_gpu_tag()`.
+//
+// Upstream this file is split by `RNA_RUNTIME`: the runtime half holds
+// the two callbacks, the other half registers them on the struct built
+// in `rna_meta.cc`. Both halves are ported here over local stand-in DNA
+// types. The matrix maths the transform callback delegates to
+// (`BKE_mball_transform` and the `BLI_math` helpers behind it) is
+// implemented for real: element centres are moved by the full 4x4,
+// element orientations are premultiplied by the matrix rotation, the
+// radius scales by the matrix scale and the dimension parameters scale
+// by that scale (or its square root for ellipsoids, whose stored sizes
+// are squared). Depsgraph tagging is recorded on the stand-in instead
+// of reaching a live depsgraph; that is the only omission, named in
+// [`STATUS`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_meta_api.cc";
 pub const ORIGINAL_LINES: u32 = 60;

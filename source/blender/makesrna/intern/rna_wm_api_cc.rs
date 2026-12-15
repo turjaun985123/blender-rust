@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/makesrna/intern/rna_wm_api.cc`.
-//!
-//! Window-manager API functions attached to Window, Windows, WindowManager, Operator, Macro, KeyConfig/KeyMap/KeyMapItem collections and friends: cursor and event simulation, timers, progress, popups, keymap/keyconfig editing, gizmo-group ensure/unlink, asset-library loading status.
-//!
-//! Upstream commit: 7d892b4e. Write-only conversion phase: this file is
-//! self-contained, neighbouring types are duplicated locally, and module
-//! wiring/deduplication happens in a later phase.
+// Rust port of upstream Blender file `source/blender/makesrna/intern/rna_wm_api.cc`.
+//
+// Window-manager API functions attached to Window, Windows, WindowManager, Operator, Macro, KeyConfig/KeyMap/KeyMapItem collections and friends: cursor and event simulation, timers, progress, popups, keymap/keyconfig editing, gizmo-group ensure/unlink, asset-library loading status.
+//
+// Upstream commit: 7d892b4e. Write-only conversion phase: this file is
+// self-contained, neighbouring types are duplicated locally, and module
+// wiring/deduplication happens in a later phase.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_wm_api.cc";

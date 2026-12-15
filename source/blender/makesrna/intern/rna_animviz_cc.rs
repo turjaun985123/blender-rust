@@ -1,5 +1,5 @@
-//! Animation visualization RNA: motion-path settings, cached path points,
-//! enum tables and the frame-range setters with their clamping rules.
+// Animation visualization RNA: motion-path settings, cached path points,
+// enum tables and the frame-range setters with their clamping rules.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_animviz.cc";
 pub const ORIGINAL_LINES: usize = 388;

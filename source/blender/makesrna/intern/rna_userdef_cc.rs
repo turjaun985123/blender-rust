@@ -1,8 +1,8 @@
-//! RNA surface for user preferences: themes, view/edit/input/system
-//! settings, file paths, asset libraries, extension repositories,
-//! add-ons, studio lights and experimental flags. Definitions are data
-//! tables; update callbacks and the asset-library/extension-repo/add-on
-//! setters run on local stand-in state.
+// RNA surface for user preferences: themes, view/edit/input/system
+// settings, file paths, asset libraries, extension repositories,
+// add-ons, studio lights and experimental flags. Definitions are data
+// tables; update callbacks and the asset-library/extension-repo/add-on
+// setters run on local stand-in state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_userdef.cc";
 pub const ORIGINAL_LINES: usize = 7793;

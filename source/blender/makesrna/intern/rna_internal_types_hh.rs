@@ -1,8 +1,8 @@
-//! RNA definitions for the internal RNA runtime types.
-//!
-//! Port of the upstream makesrna file: struct/property/function
-//! definitions as data tables, plus the runtime accessor behaviour
-//! implemented over local stand-in DNA structs.
+// RNA definitions for the internal RNA runtime types.
+//
+// Port of the upstream makesrna file: struct/property/function
+// definitions as data tables, plus the runtime accessor behaviour
+// implemented over local stand-in DNA structs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_internal_types.hh";
 pub const ORIGINAL_LINES: usize = 836;

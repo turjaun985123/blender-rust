@@ -1,8 +1,8 @@
-//! Shared Action Slot access declarations (bodies in rna_animation.cc).
-//! Modelled here as working slot assignment over stand-in Action/AnimData:
-//! lookup by handle, assignment by slot or handle with validation and
-//! slot-name bookkeeping, suitable-slot iteration, and the library-override
-//! diff rule for slot handles.
+// Shared Action Slot access declarations (bodies in rna_animation.cc).
+// Modelled here as working slot assignment over stand-in Action/AnimData:
+// lookup by handle, assignment by slot or handle with validation and
+// slot-name bookkeeping, suitable-slot iteration, and the library-override
+// diff rule for slot handles.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_action_tools.hh";
 pub const ORIGINAL_LINES: usize = 81;

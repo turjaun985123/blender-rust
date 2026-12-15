@@ -1,17 +1,17 @@
-//! RNA definition of `Material`, `MaterialGPencilStyle`,
-//! `MaterialLineArt` and `TexPaintSlot`, plus the shared MTex
-//! texture-slot collection definition.
-//!
-//! Ports every struct/property/function definition (enum tables with
-//! DNA-verified values, ranges, defaults, SDNA fields and flag bits,
-//! deprecations, update callbacks) and the accessor logic over local
-//! stand-ins: legacy blend-method/render-method synchronisation,
-//! transparent-shadow legacy sync, deprecated `use_nodes`, grease
-//! pencil style setters that lazily create image users / gradients,
-//! stroke/fill visibility thresholds, texpaint slot name/icon/UV
-//! accessors, and MTex slot add/create/clear with its error reports.
-//! Node-tree/active-texture synchronisation, preview rendering and
-//! DEG/WM notification are recorded rather than performed live.
+// RNA definition of `Material`, `MaterialGPencilStyle`,
+// `MaterialLineArt` and `TexPaintSlot`, plus the shared MTex
+// texture-slot collection definition.
+//
+// Ports every struct/property/function definition (enum tables with
+// DNA-verified values, ranges, defaults, SDNA fields and flag bits,
+// deprecations, update callbacks) and the accessor logic over local
+// stand-ins: legacy blend-method/render-method synchronisation,
+// transparent-shadow legacy sync, deprecated `use_nodes`, grease
+// pencil style setters that lazily create image users / gradients,
+// stroke/fill visibility thresholds, texpaint slot name/icon/UV
+// accessors, and MTex slot add/create/clear with its error reports.
+// Node-tree/active-texture synchronisation, preview rendering and
+// DEG/WM notification are recorded rather than performed live.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_material.cc";
 pub const ORIGINAL_LINES: u32 = 1540;

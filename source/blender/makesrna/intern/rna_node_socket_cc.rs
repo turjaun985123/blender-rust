@@ -1,14 +1,14 @@
-//! Node socket RNA definitions — Rust port of the upstream makesrna file.
-//!
-//! Registers NodeSocket, NodeSocketStandard and every static socket subtype struct generated from the subtype table (float/int/vector/bool/color/string/menu and ID-pointer families, in their dimension and subtype variants).
-//!
-//! The definition surface below (structs, properties, enum item tables,
-//! ranges, defaults, flags and update callbacks) mirrors the upstream
-//! builder calls in registration order; helper definitions that upstream
-//! expands into many structs are expanded here as well. Enum and flag
-//! values were resolved against the DNA/RNA headers in the source tree.
-//! Runtime accessor/update logic follows the definitions, implemented
-//! over local stand-in DNA records.
+// Node socket RNA definitions — Rust port of the upstream makesrna file.
+//
+// Registers NodeSocket, NodeSocketStandard and every static socket subtype struct generated from the subtype table (float/int/vector/bool/color/string/menu and ID-pointer families, in their dimension and subtype variants).
+//
+// The definition surface below (structs, properties, enum item tables,
+// ranges, defaults, flags and update callbacks) mirrors the upstream
+// builder calls in registration order; helper definitions that upstream
+// expands into many structs are expanded here as well. Enum and flag
+// values were resolved against the DNA/RNA headers in the source tree.
+// Runtime accessor/update logic follows the definitions, implemented
+// over local stand-in DNA records.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_node_socket.cc";

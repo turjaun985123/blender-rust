@@ -1,9 +1,9 @@
-//! RNA access to the generated DNA member-default table.
-//!
-//! The upstream header only declares the table; the table itself is
-//! generated from the C++ default member initializers of each DNA struct
-//! and lives in a generated translation unit. This port keeps that shape:
-//! a borrowed, type-erased table plus typed lookup helpers over it.
+// RNA access to the generated DNA member-default table.
+//
+// The upstream header only declares the table; the table itself is
+// generated from the C++ default member initializers of each DNA struct
+// and lives in a generated translation unit. This port keeps that shape:
+// a borrowed, type-erased table plus typed lookup helpers over it.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_defaults.hh";
 pub const ORIGINAL_LINES: usize = 20;

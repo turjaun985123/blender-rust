@@ -1,7 +1,7 @@
-//! RNA definitions and accessors for rigid-body world, object and constraint.
-//!
-//! Property metadata and enum items are tabulated below; setters update
-//! local DNA stand-ins and record the physics calls the host would make.
+// RNA definitions and accessors for rigid-body world, object and constraint.
+//
+// Property metadata and enum items are tabulated below; setters update
+// local DNA stand-ins and record the physics calls the host would make.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_rigidbody.cc";

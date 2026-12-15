@@ -1,8 +1,8 @@
-//! RNA definitions and accessors for render engines and results.
-//!
-//! Property/function metadata and enum items are tabulated below; engine
-//! registration, callback dispatch, settings/camera helpers and render
-//! pass/result access run over a local model.
+// RNA definitions and accessors for render engines and results.
+//
+// Property/function metadata and enum items are tabulated below; engine
+// registration, callback dispatch, settings/camera helpers and render
+// pass/result access run over a local model.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_render.cc";

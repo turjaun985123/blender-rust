@@ -1,9 +1,9 @@
-//! Rust port of the RNA definitions and accessors in the original file.
-//! Property and enum tables below carry the identifiers, labels, ranges,
-//! defaults, SDNA bindings and callback names declared upstream; the
-//! hand-written section implements the accessor behaviour over local
-//! stand-in data types (the real RNA runtime, depsgraph and Python
-//! layers are named in STATUS where they are not reproduced).
+// Rust port of the RNA definitions and accessors in the original file.
+// Property and enum tables below carry the identifiers, labels, ranges,
+// defaults, SDNA bindings and callback names declared upstream; the
+// hand-written section implements the accessor behaviour over local
+// stand-in data types (the real RNA runtime, depsgraph and Python
+// layers are named in STATUS where they are not reproduced).
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_camera.cc";
 pub const ORIGINAL_LINES: u32 = 1194;

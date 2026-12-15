@@ -1,8 +1,8 @@
-//! Port of `source/blender/makesrna/intern/rna_sculpt_paint.cc`.
-//!
-//! Struct/property/function definitions and enum tables are transcribed
-//! from the upstream builder calls; runtime accessors are implemented
-//! over local stand-in types in the second half of the file.
+// Port of `source/blender/makesrna/intern/rna_sculpt_paint.cc`.
+//
+// Struct/property/function definitions and enum tables are transcribed
+// from the upstream builder calls; runtime accessors are implemented
+// over local stand-in types in the second half of the file.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_sculpt_paint.cc";
 pub const ORIGINAL_LINES: usize = 2183;

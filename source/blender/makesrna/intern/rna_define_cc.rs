@@ -1,14 +1,14 @@
-//! The RNA definition system: the registry of structs, properties and
-//! functions, the builder API used by every `rna_*.cc` definition file,
-//! identifier validation, DNA member lookup for SDNA mapping, parameter
-//! sizing and runtime property removal.
-//!
-//! This is a self-contained model: definitions are owned values in a
-//! [`BlenderRna`] registry instead of intrusive lists of heap objects,
-//! and callback references are stored by name (as they are in the
-//! non-runtime makesrna pass). The named omissions are the parts that
-//! need the generated DNA default tables, the Python type objects, or
-//! the C code generator that consumes these definitions.
+// The RNA definition system: the registry of structs, properties and
+// functions, the builder API used by every `rna_*.cc` definition file,
+// identifier validation, DNA member lookup for SDNA mapping, parameter
+// sizing and runtime property removal.
+//
+// This is a self-contained model: definitions are owned values in a
+// [`BlenderRna`] registry instead of intrusive lists of heap objects,
+// and callback references are stored by name (as they are in the
+// non-runtime makesrna pass). The named omissions are the parts that
+// need the generated DNA default tables, the Python type objects, or
+// the C code generator that consumes these definitions.
 
 use std::collections::BTreeMap;
 

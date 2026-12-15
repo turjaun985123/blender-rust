@@ -1,7 +1,7 @@
-//! Animation RNA: AnimData (action/slot assignment, NLA tracks, drivers),
-//! KeyingSet/KeyingSetPath/KeyingSetInfo definitions and collection APIs,
-//! keying-flag properties, enum tables and override-apply helpers,
-//! modelled over stand-in DNA structs.
+// Animation RNA: AnimData (action/slot assignment, NLA tracks, drivers),
+// KeyingSet/KeyingSetPath/KeyingSetInfo definitions and collection APIs,
+// keying-flag properties, enum tables and override-apply helpers,
+// modelled over stand-in DNA structs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_animation.cc";
 pub const ORIGINAL_LINES: usize = 1831;
