@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_geometry_nodes_closure.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_geometry_nodes_closure.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_geometry_nodes_closure.hh";
 pub const ORIGINAL_LINES: u32 = 155;
 pub const STATUS: &str = "written-partial: lazy-function/resource-scope internals and from_multi_function omitted";

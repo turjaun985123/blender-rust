@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/dependencies.cc` (upstream
-//! 7d892b4e). Evaluation dependencies gathered from a node tree: ID and
-//! object dependencies from socket defaults and node data, own-transform
-//! / active-camera / scene-render-params / time flags, recursing into
-//! node groups. IDs, sockets and nodes are stand-in records; the
-//! gathering rules and node-type tables mirror upstream.
+// Rust port of `source/blender/nodes/intern/dependencies.cc` (upstream
+// 7d892b4e). Evaluation dependencies gathered from a node tree: ID and
+// object dependencies from socket defaults and node data, own-transform
+// / active-camera / scene-render-params / time flags, recursing into
+// node groups. IDs, sockets and nodes are stand-in records; the
+// gathering rules and node-type tables mirror upstream.
 
 use std::collections::BTreeMap;
 

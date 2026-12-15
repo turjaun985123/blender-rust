@@ -1,8 +1,8 @@
-//! Index Switch item accessor (untyped items).
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Index Switch item accessor (untyped items).
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/include/NOD_geo_index_switch.hh";
 pub const ORIGINAL_LINES: u32 = 58;

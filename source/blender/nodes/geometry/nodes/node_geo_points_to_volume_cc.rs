@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_points_to_volume.cc` (upstream 7d892b4e).
-//! Points to Volume: fog sphere around every point.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_points_to_volume.cc` (upstream 7d892b4e).
+// Points to Volume: fog sphere around every point.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_points_to_volume.cc";
 pub const ORIGINAL_LINES: u32 = 212;

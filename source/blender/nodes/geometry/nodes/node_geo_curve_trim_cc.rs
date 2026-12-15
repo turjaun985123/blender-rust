@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_trim.cc`.
-//!
-//! Node: Trim Curve (`GeometryNodeTrimCurve`) — Shorten curves by removing portions at the start or end
-//! Original functions covered: node_declare, node_layout, node_init, node_gather_link_searches, trim_curves, geometry_set_curve_trim, node_geo_exec, node_rna, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_trim.cc`.
+//
+// Node: Trim Curve (`GeometryNodeTrimCurve`) — Shorten curves by removing portions at the start or end
+// Original functions covered: node_declare, node_layout, node_init, node_gather_link_searches, trim_curves, geometry_set_curve_trim, node_geo_exec, node_rna, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_trim.cc";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_tool_set_face_set.cc` (upstream 7d892b4e).
-//! Set Face Set (tool): write sculpt face set values on selected faces.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_tool_set_face_set.cc` (upstream 7d892b4e).
+// Set Face Set (tool): write sculpt face set values on selected faces.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_tool_set_face_set.cc";
 pub const ORIGINAL_LINES: u32 = 78;

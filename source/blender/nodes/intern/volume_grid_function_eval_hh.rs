@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/volume_grid_function_eval.hh`: declaration of the volume-grid multi-function entry point.
+// Rust port of `source/blender/nodes/intern/volume_grid_function_eval.hh`: declaration of the volume-grid multi-function entry point.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/volume_grid_function_eval.hh";
 pub const ORIGINAL_LINES: u32 = 34;

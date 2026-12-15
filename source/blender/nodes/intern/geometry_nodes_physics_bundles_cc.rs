@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_physics_bundles.cc`
-//! (upstream 7d892b4e). Flat bundle type declarations for physics bundles:
-//! socket name/type/default/min/subtype/structure per bundle, in order.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_physics_bundles.cc`
+// (upstream 7d892b4e). Flat bundle type declarations for physics bundles:
+// socket name/type/default/min/subtype/structure per bundle, in order.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_physics_bundles.cc";

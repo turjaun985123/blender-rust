@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/trace_values.cc`: tracing values through groups, bundles, closures and zones.
+// Rust port of `source/blender/nodes/intern/trace_values.cc`: tracing values through groups, bundles, closures and zones.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/trace_values.cc";
 pub const ORIGINAL_LINES: u32 = 806;

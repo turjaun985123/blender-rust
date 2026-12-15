@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_multi_function.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_multi_function.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_multi_function.hh";
 pub const ORIGINAL_LINES: u32 = 168;
 pub const STATUS: &str = "written-partial: building multi-functions for all tree nodes omitted, builder/lookup kept";

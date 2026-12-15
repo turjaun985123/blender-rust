@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_cube.cc`.
-//!
-//! Node: Cube (`GeometryNodeMeshCube`) — Generate a cuboid mesh with variable side lengths and subdivisions
-//! Original functions covered: create_cube_mesh, create_cuboid_mesh, create_grid_mesh, create_line_mesh, node_declare, node_geo_exec, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_cube.cc`.
+//
+// Node: Cube (`GeometryNodeMeshCube`) — Generate a cuboid mesh with variable side lengths and subdivisions
+// Original functions covered: create_cube_mesh, create_cuboid_mesh, create_grid_mesh, create_line_mesh, node_declare, node_geo_exec, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_cube.cc";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_curve_normal.cc` (upstream 7d892b4e).
-//! Set Curve Normal: per-curve normal mode (Minimum Twist/Z Up/Free) plus free normal field.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_curve_normal.cc` (upstream 7d892b4e).
+// Set Curve Normal: per-curve normal mode (Minimum Twist/Z Up/Free) plus free normal field.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_curve_normal.cc";
 pub const ORIGINAL_LINES: u32 = 132;

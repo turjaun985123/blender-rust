@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/nodes/intern/bundle_type.cc` (upstream
-//! 7d892b4e). Flat/nested bundle types and their global registry. Socket
-//! declarations are stand-ins (name + socket-type id); registry semantics
-//! mirror upstream: a name may map to several types, single-flat lookup
-//! only succeeds for exactly one flat type.
+// Rust port of `source/blender/nodes/intern/bundle_type.cc` (upstream
+// 7d892b4e). Flat/nested bundle types and their global registry. Socket
+// declarations are stand-ins (name + socket-type id); registry semantics
+// mirror upstream: a name may map to several types, single-flat lookup
+// only succeeds for exactly one flat type.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};

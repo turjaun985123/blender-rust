@@ -1,8 +1,8 @@
-//! Geometry node utilities implementation.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Geometry node utilities implementation.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/node_geometry_util.cc";
 pub const ORIGINAL_LINES: u32 = 170;

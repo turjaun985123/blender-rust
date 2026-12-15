@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_corners_of_edge.cc` (upstream 7d892b4e).
-//! Corners of Edge: corners attached to an edge, weight-sorted.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_corners_of_edge.cc` (upstream 7d892b4e).
+// Corners of Edge: corners attached to an edge, weight-sorted.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_topology_corners_of_edge.cc";
 pub const ORIGINAL_LINES: u32 = 213;

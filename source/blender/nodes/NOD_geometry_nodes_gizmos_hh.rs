@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_geometry_nodes_gizmos.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_geometry_nodes_gizmos.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_geometry_nodes_gizmos.hh";
 pub const ORIGINAL_LINES: u32 = 146;
 pub const STATUS: &str = "written-partial: editor scanning, compute contexts and back-propagation omitted, propagation tables kept";

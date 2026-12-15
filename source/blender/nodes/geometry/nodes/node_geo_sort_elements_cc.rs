@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_sort_elements.cc` (upstream 7d892b4e).
-//! Sort Elements: reorder selected elements within groups by sort weight, per domain.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_sort_elements.cc` (upstream 7d892b4e).
+// Sort Elements: reorder selected elements within groups by sort weight, per domain.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_sort_elements.cc";
 pub const ORIGINAL_LINES: u32 = 191;

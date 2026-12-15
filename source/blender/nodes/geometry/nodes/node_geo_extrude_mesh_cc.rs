@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_extrude_mesh.cc`.
-//!
-//! Node: Extrude Mesh (`GeometryNodeExtrudeMesh`) — Generate new vertices, edges, or faces from selected elements and move them based on an offset while keeping them connected by their boundary
-//! Original functions covered: expand_mesh, extrude_individual_mesh_faces, extrude_mesh_edges, extrude_mesh_face_regions, extrude_mesh_vertices, fill_quad_consistent_direction, gather_attributes, gather_vert_attributes, is_empty_domain, mix_groups_or_default, node_declare, node_geo_exec, node_init, node_layout.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_extrude_mesh.cc`.
+//
+// Node: Extrude Mesh (`GeometryNodeExtrudeMesh`) — Generate new vertices, edges, or faces from selected elements and move them based on an offset while keeping them connected by their boundary
+// Original functions covered: expand_mesh, extrude_individual_mesh_faces, extrude_mesh_edges, extrude_mesh_face_regions, extrude_mesh_vertices, fill_quad_consistent_direction, gather_attributes, gather_vert_attributes, is_empty_domain, mix_groups_or_default, node_declare, node_geo_exec, node_init, node_layout.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_extrude_mesh.cc";

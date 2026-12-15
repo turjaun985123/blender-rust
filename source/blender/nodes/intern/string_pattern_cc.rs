@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/string_pattern.cc`: exact / single-wildcard string patterns.
+// Rust port of `source/blender/nodes/intern/string_pattern.cc`: exact / single-wildcard string patterns.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/string_pattern.cc";
 pub const ORIGINAL_LINES: u32 = 63;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/socket_items_name_util.cc`: short/valid variable names for socket items.
+// Rust port of `source/blender/nodes/intern/socket_items_name_util.cc`: short/valid variable names for socket items.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/socket_items_name_util.cc";
 pub const ORIGINAL_LINES: u32 = 66;
 pub const STATUS: &str = "written";

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/shader_nodes_inline.cc`: inlining shader node groups/zones into a flat tree.
+// Rust port of `source/blender/nodes/intern/shader_nodes_inline.cc`: inlining shader node groups/zones into a flat tree.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/shader_nodes_inline.cc";
 pub const ORIGINAL_LINES: u32 = 2977;
 pub const STATUS: &str = "written-partial: full group/zone/closure/bundle inlining over DNA trees represented by a value-propagation inliner model; constant folding, error messages and layout rules implemented";

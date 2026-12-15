@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_gizmo_transform.cc`.
-//!
-//! Node: Transform Gizmo (`GeometryNodeGizmoTransform`) — Show a transform gizmo in the viewport
-//! Original functions covered: node_declare, node_init, node_layout_ex, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_gizmo_transform.cc`.
+//
+// Node: Transform Gizmo (`GeometryNodeGizmoTransform`) — Show a transform gizmo in the viewport
+// Original functions covered: node_declare, node_init, node_layout_ex, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_gizmo_transform.cc";

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_spline_parameter.cc`.
-//!
-//! Node: Spline Parameter (`GeometryNodeSplineParameter`) — Retrieve how far along each spline a control point is
-//! Original functions covered: node_declare, accumulated_lengths_curve_domain, calculate_curve_parameters, calculate_point_lengths, convert_lengths_to_factors, calculate_point_parameters, get_values_for_context, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_spline_parameter.cc`.
+//
+// Node: Spline Parameter (`GeometryNodeSplineParameter`) — Retrieve how far along each spline a control point is
+// Original functions covered: node_declare, accumulated_lengths_curve_domain, calculate_curve_parameters, calculate_point_lengths, convert_lengths_to_factors, calculate_point_parameters, get_values_for_context, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_spline_parameter.cc";

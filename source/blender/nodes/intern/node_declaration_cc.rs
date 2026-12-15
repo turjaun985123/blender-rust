@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_declaration.cc`: node declaration builder, panels, relations, implicit inputs.
+// Rust port of `source/blender/nodes/intern/node_declaration.cc`: node declaration builder, panels, relations, implicit inputs.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_declaration.cc";
 pub const ORIGINAL_LINES: u32 = 1224;
 pub const STATUS: &str = "written-partial: DNA socket/panel/UI drawing represented by declaration records; builder, matching, relations and implicit-input tables implemented";

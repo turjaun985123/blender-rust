@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/nodes/intern/node_common.h` (upstream 7d892b4e).
-//! Declarations for node-group label/poll, reroute update and group description,
-//! over local stand-ins (implementation lives in the `node_common_cc` port).
+// Rust port of `source/blender/nodes/intern/node_common.h` (upstream 7d892b4e).
+// Declarations for node-group label/poll, reroute update and group description,
+// over local stand-ins (implementation lives in the `node_common_cc` port).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_common.h";
 pub const ORIGINAL_LINES: u32 = 31;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/group_nodes.h`: group node parser declarations.
+// Rust port of `source/blender/nodes/shader/materialx/group_nodes.h`: group node parser declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/group_nodes.h";
 pub const ORIGINAL_LINES: u32 = 54;

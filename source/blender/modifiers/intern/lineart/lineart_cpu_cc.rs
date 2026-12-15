@@ -1339,8 +1339,7 @@ pub fn lineart_triangle_intersect_math(
         return None;
     }
 
-    let mut points: Vec<[f64; 3]> = Vec::new();
-    let mut collect = |hit: Option<[f64; 3]>| {
+    fn collect(points: &mut Vec<[f64; 3]>, hit: Option<[f64; 3]>) {
         if let Some(hit) = hit {
             // Upstream rejects a repeat of the point already found.
             let duplicate = points.iter().any(|p| {
@@ -1352,25 +1351,22 @@ pub fn lineart_triangle_intersect_math(
                 points.push(hit);
             }
         }
-    };
+    }
+    let mut points: Vec<[f64; 3]> = Vec::new();
     for i in 0..3 {
-        collect(lineart_triangle_2v_intersection_math(
-            pa[i],
-            pa[(i + 1) % 3],
-            tri_b,
-            tb.gn,
-        ));
+        collect(
+            &mut points,
+            lineart_triangle_2v_intersection_math(pa[i], pa[(i + 1) % 3], tri_b, tb.gn),
+        );
         if points.len() == 2 {
             return Some((points[0], points[1]));
         }
     }
     for i in 0..3 {
-        collect(lineart_triangle_2v_intersection_math(
-            pb[i],
-            pb[(i + 1) % 3],
-            tri_a,
-            ta.gn,
-        ));
+        collect(
+            &mut points,
+            lineart_triangle_2v_intersection_math(pb[i], pb[(i + 1) % 3], tri_a, ta.gn),
+        );
         if points.len() == 2 {
             return Some((points[0], points[1]));
         }

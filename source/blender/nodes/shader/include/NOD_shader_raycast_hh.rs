@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/include/NOD_shader_raycast.hh`: sample-attribute socket-item accessor for the raycast shader node.
+// Rust port of `source/blender/nodes/shader/include/NOD_shader_raycast.hh`: sample-attribute socket-item accessor for the raycast shader node.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/include/NOD_shader_raycast.hh";
 pub const ORIGINAL_LINES: u32 = 105;

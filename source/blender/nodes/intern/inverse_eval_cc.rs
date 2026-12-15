@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/inverse_eval.cc` (upstream 7d892b4e).
-//! Inverse evaluation: propagate editable-element masks and new socket values
-//! upstream to editable targets (input sockets, value nodes, modifier inputs),
-//! then write them back through RNA paths with soft-range clamping.
+// Rust port of `source/blender/nodes/intern/inverse_eval.cc` (upstream 7d892b4e).
+// Inverse evaluation: propagate editable-element masks and new socket values
+// upstream to editable targets (input sockets, value nodes, modifier inputs),
+// then write them back through RNA paths with soft-range clamping.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/inverse_eval.cc";
 pub const ORIGINAL_LINES: u32 = 816;

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_srna.cc` (upstream 7d892b4e).
-//! Generated RNA structure for geometry-nodes modifier properties: input-type
-//! enum items, inputs/outputs/panels struct shapes and RNA path formatting,
-//! over stand-ins for RNA/IDProperty data.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_srna.cc` (upstream 7d892b4e).
+// Generated RNA structure for geometry-nodes modifier properties: input-type
+// enum items, inputs/outputs/panels struct shapes and RNA path formatting,
+// over stand-ins for RNA/IDProperty data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_srna.cc";
 pub const ORIGINAL_LINES: u32 = 261;

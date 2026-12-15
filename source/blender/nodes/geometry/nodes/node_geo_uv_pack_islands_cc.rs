@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_uv_pack_islands.cc` (upstream 7d892b4e).
-//! Pack UV Islands: shelf-pack UV islands into bounds with margin, optional rotation.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_uv_pack_islands.cc` (upstream 7d892b4e).
+// Pack UV Islands: shelf-pack UV islands into bounds with margin, optional rotation.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_uv_pack_islands.cc";
 pub const ORIGINAL_LINES: u32 = 249;

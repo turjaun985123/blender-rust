@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_primitive_line.cc`.
-//!
-//! Node: Curve Line (`GeometryNodeCurvePrimitiveLine`) — Generate a poly spline line with two points
-//! Original functions covered: node_declare, node_layout, node_init, create_point_line_curve, create_direction_line_curve, node_geo_exec, node_rna, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_primitive_line.cc`.
+//
+// Node: Curve Line (`GeometryNodeCurvePrimitiveLine`) — Generate a poly spline line with two points
+// Original functions covered: node_declare, node_layout, node_init, create_point_line_curve, create_direction_line_curve, node_geo_exec, node_rna, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_primitive_line.cc";

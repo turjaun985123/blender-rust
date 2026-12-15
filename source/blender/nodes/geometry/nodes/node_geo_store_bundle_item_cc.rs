@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_store_bundle_item.cc` (upstream 7d892b4e).
-//! Store Bundle Item: store a typed item into a bundle at a slash path.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_store_bundle_item.cc` (upstream 7d892b4e).
+// Store Bundle Item: store a typed item into a bundle at a slash path.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_store_bundle_item.cc";
 pub const ORIGINAL_LINES: u32 = 206;

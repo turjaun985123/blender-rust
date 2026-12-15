@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_caller_ui.cc`
-//! (upstream 7d892b4e). Caller UI for geometry node groups (modifier and
-//! operator redo): input property drawing per socket type, attribute /
-//! layer search, warnings panel, output-attributes, bake and named-
-//! attributes panels. Layout is a stand-in plan; type tables, panel
-//! names, operators and visibility rules mirror upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_caller_ui.cc`
+// (upstream 7d892b4e). Caller UI for geometry node groups (modifier and
+// operator redo): input property drawing per socket type, attribute /
+// layer search, warnings panel, output-attributes, bake and named-
+// attributes panels. Layout is a stand-in plan; type tables, panel
+// names, operators and visibility rules mirror upstream.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_caller_ui.cc";

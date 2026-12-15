@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_repeat_zone.cc`
-//! (upstream 7d892b4e). Repeat-zone lazy function: unrolls the body once per
-//! iteration into a graph, chains main items, ORs border-link usages, and
-//! provides per-iteration compute contexts / side-effect nodes. Graph model
-//! is a stand-in; the wiring/index arithmetic mirrors upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_repeat_zone.cc`
+// (upstream 7d892b4e). Repeat-zone lazy function: unrolls the body once per
+// iteration into a graph, chains main items, ORs border-link usages, and
+// provides per-iteration compute contexts / side-effect nodes. Graph model
+// is a stand-in; the wiring/index arithmetic mirrors upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_repeat_zone.cc";
 pub const ORIGINAL_LINES: u32 = 433;

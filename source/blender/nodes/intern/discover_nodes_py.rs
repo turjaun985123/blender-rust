@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/nodes/intern/discover_nodes.py` (upstream
-//! 7d892b4e). Build-time code generator: scans node sources for
-//! `NOD_REGISTER_NODE(name)` invocations (tracking the enclosing C++
-//! namespace) and emits a `.cc` file declaring and calling each
-//! `<name>_discover()` function. Scanning/generation is ported directly;
-//! file IO mirrors the script, including only rewriting changed output
-//! and the makefile-workaround touch.
+// Rust port of `source/blender/nodes/intern/discover_nodes.py` (upstream
+// 7d892b4e). Build-time code generator: scans node sources for
+// `NOD_REGISTER_NODE(name)` invocations (tracking the enclosing C++
+// namespace) and emits a `.cc` file declaring and calling each
+// `<name>_discover()` function. Scanning/generation is ported directly;
+// file IO mirrors the script, including only rewriting changed output
+// and the makefile-workaround touch.
 
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_is_viewport.cc`.
-//!
-//! Node: Is Viewport (`GeometryNodeIsViewport`) — Retrieve whether the nodes are being evaluated for the viewport rather than the final render
-//! Original functions covered: get_compositor_operation, node_declare, node_geo_exec, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_is_viewport.cc`.
+//
+// Node: Is Viewport (`GeometryNodeIsViewport`) — Retrieve whether the nodes are being evaluated for the viewport rather than the final render
+// Original functions covered: get_compositor_operation, node_declare, node_geo_exec, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_is_viewport.cc";

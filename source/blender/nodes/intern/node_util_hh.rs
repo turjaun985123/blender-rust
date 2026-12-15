@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_util.hh`: node utility declarations (storage, labels, socket values).
+// Rust port of `source/blender/nodes/intern/node_util.hh`: node utility declarations (storage, labels, socket values).
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_util.hh";
 pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written-partial: declarations over stand-in node/socket records; implementations live in node_util_cc";

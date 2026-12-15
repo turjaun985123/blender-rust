@@ -1,8 +1,8 @@
-//! Cube Grid Topology: voxel grid bounds/resolution validation.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Cube Grid Topology: voxel grid bounds/resolution validation.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_cube_grid_topology.cc";
 pub const ORIGINAL_LINES: u32 = 133;

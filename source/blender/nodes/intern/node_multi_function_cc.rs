@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_multi_function.cc`: building per-node multi-functions for a tree.
+// Rust port of `source/blender/nodes/intern/node_multi_function.cc`: building per-node multi-functions for a tree.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_multi_function.cc";
 pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written-partial: multi-function bodies and shared-tree lifetime represented by builder callbacks returning function ids";

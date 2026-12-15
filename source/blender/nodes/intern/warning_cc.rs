@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/warning.cc`: node warning type helpers.
+// Rust port of `source/blender/nodes/intern/warning.cc`: node warning type helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/warning.cc";
 pub const ORIGINAL_LINES: u32 = 91;

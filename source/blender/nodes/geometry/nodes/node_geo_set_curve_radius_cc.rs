@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_curve_radius.cc` (upstream 7d892b4e).
-//! Set Curve Radius: radius field (default 0.005, min 0) on curve/grease-pencil points.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_curve_radius.cc` (upstream 7d892b4e).
+// Set Curve Radius: radius field (default 0.005, min 0) on curve/grease-pencil points.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_curve_radius.cc";
 pub const ORIGINAL_LINES: u32 = 92;

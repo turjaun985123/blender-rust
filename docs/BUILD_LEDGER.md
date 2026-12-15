@@ -130,3 +130,11 @@ Wired 2026-12-15 after geometry green. Isolated crate `crates/animrig`.
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | c8aca8e2 | 49600400133 | cargo check + test | modifiers check 2, animrig check 1; test-compile modifiers 4, animrig 16 | 0 | 2/1 | baselines — tiny; deref/borrow/match-arms/test-shadow |
 | 2026-12-15 | 91c0ec1e | 49601986548 | cargo check + test | check 0/0; modifiers tests 259 pass/10 fail, animrig 211 pass/6 fail, bmesh 1 flaky fail (fills_two_disconnected_loops, was green twice) | 0 | 0 | failure — test failures only; earlier modules stay green except bmesh flake |
+| 2026-12-15 | 5cfdb453 | 49603311647 | cargo check + test | animrig GREEN 29+188=217, bmesh green again 219+162; modifiers check 2 errors/1 file (closure borrow lineart_cpu), test-compile 4 | 0 | 1 | failure — modifiers compile only |
+
+## nodes (738 files, source/blender/nodes)
+
+Wired 2026-12-15 after animrig green (modifiers borrow fix in same push). Isolated crate `crates/nodes`.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

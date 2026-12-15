@@ -1,7 +1,7 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/NOD_value_elem_eval.hh`.
-//!
-//! Value-element evaluation parameters modelled over local stand-ins; no upstream code copied. Self-contained: this file does not depend on sibling
-//! conversions; external systems are modelled with local stand-ins.
+// Rust conversion of upstream Blender file `source/blender/nodes/NOD_value_elem_eval.hh`.
+//
+// Value-element evaluation parameters modelled over local stand-ins; no upstream code copied. Self-contained: this file does not depend on sibling
+// conversions; external systems are modelled with local stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_value_elem_eval.hh";

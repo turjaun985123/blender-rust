@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_rna_define.cc`: RNA property builders for node enum/bool properties.
+// Rust port of `source/blender/nodes/intern/node_rna_define.cc`: RNA property builders for node enum/bool properties.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_rna_define.cc";
 pub const ORIGINAL_LINES: u32 = 74;
 pub const STATUS: &str = "written-partial: RNA runtime represented by property-definition records; update callbacks named, not invoked";

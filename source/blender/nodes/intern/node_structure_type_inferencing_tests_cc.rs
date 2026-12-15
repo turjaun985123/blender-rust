@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_structure_type_inferencing_tests.cc`: structure-type inference tests.
+// Rust port of `source/blender/nodes/intern/node_structure_type_inferencing_tests.cc`: structure-type inference tests.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_structure_type_inferencing_tests.cc";
 pub const ORIGINAL_LINES: u32 = 82;
 pub const STATUS: &str = "written-partial: gtest fixture over stand-in switch/field inference model";

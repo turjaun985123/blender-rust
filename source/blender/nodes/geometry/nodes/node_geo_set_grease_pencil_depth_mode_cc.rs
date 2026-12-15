@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_grease_pencil_depth_mode.cc` (upstream 7d892b4e).
-//! Set Grease Pencil Depth: 2D layer order vs 3D location depth order flag.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_grease_pencil_depth_mode.cc` (upstream 7d892b4e).
+// Set Grease Pencil Depth: 2D layer order vs 3D location depth order flag.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_grease_pencil_depth_mode.cc";
 pub const ORIGINAL_LINES: u32 = 76;

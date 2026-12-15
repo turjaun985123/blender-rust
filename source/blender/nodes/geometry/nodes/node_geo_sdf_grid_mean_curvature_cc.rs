@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_sdf_grid_mean_curvature.cc` (upstream 7d892b4e).
-//! SDF Grid Mean Curvature: mean-curvature flow smoothing of the SDF.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_sdf_grid_mean_curvature.cc` (upstream 7d892b4e).
+// SDF Grid Mean Curvature: mean-curvature flow smoothing of the SDF.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_sdf_grid_mean_curvature.cc";
 pub const ORIGINAL_LINES: u32 = 78;

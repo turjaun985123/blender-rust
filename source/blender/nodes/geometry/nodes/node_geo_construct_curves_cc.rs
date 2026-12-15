@@ -1,8 +1,8 @@
-//! Construct Curves from positions and curve offsets.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Construct Curves from positions and curve offsets.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_construct_curves.cc";
 pub const ORIGINAL_LINES: u32 = 187;

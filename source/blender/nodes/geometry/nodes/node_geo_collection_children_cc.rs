@@ -1,8 +1,8 @@
-//! Collection Children: direct or recursive child collections/objects.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Collection Children: direct or recursive child collections/objects.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_collection_children.cc";
 pub const ORIGINAL_LINES: u32 = 115;

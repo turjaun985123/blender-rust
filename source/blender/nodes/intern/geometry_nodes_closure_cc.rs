@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_closure.cc`
-//! (upstream 7d892b4e). Closure signatures (from closure-output /
-//! evaluate-closure / closure-to-list nodes and builtins), linked
-//! signature merging, and the multi-function-backed closure lazy
-//! function layout. Node storage is a stand-in item list; merging rules
-//! (type conflict -> none, structure conflict -> Dynamic) and the
-//! usage-socket layout mirror upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_closure.cc`
+// (upstream 7d892b4e). Closure signatures (from closure-output /
+// evaluate-closure / closure-to-list nodes and builtins), linked
+// signature merging, and the multi-function-backed closure lazy
+// function layout. Node storage is a stand-in item list; merging rules
+// (type conflict -> none, structure conflict -> Dynamic) and the
+// usage-socket layout mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_closure.cc";
 pub const ORIGINAL_LINES: u32 = 372;

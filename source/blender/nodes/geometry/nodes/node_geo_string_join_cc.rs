@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_string_join.cc` (upstream 7d892b4e).
-//! Join Strings: delimiter joined over a multi-input list of strings.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_string_join.cc` (upstream 7d892b4e).
+// Join Strings: delimiter joined over a multi-input list of strings.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_string_join.cc";
 pub const ORIGINAL_LINES: u32 = 51;

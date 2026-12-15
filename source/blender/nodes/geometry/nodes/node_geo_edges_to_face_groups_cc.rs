@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_edges_to_face_groups.cc`.
-//!
-//! Node: Edges to Face Groups (`GeometryNodeEdgesToFaceGroups`) — Group faces into regions surrounded by the selected boundary edges
-//! Original functions covered: node_declare, join_indices, get_values_for_context, geo_node_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_edges_to_face_groups.cc`.
+//
+// Node: Edges to Face Groups (`GeometryNodeEdgesToFaceGroups`) — Group faces into regions surrounded by the selected boundary edges
+// Original functions covered: node_declare, join_indices, get_values_for_context, geo_node_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_edges_to_face_groups.cc";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_face_of_corner.cc` (upstream 7d892b4e).
-//! Face of Corner: face index and index-in-face for each corner.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_face_of_corner.cc` (upstream 7d892b4e).
+// Face of Corner: face index and index-in-face for each corner.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_topology_face_of_corner.cc";
 pub const ORIGINAL_LINES: u32 = 129;

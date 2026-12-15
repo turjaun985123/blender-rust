@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/node_shader_util.cc`: shader node polls, GPU stack conversion and execution.
+// Rust port of `source/blender/nodes/shader/node_shader_util.cc`: shader node polls, GPU stack conversion and execution.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/node_shader_util.cc";
 pub const ORIGINAL_LINES: u32 = 629;

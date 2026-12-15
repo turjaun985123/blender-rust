@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_tree_defaults.cc`: default shader/compositor node trees.
+// Rust port of `source/blender/nodes/intern/node_tree_defaults.cc`: default shader/compositor node trees.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_tree_defaults.cc";
 pub const ORIGINAL_LINES: u32 = 143;
 pub const STATUS: &str = "written-partial: ID/material/world datablocks represented by tree-spec records";

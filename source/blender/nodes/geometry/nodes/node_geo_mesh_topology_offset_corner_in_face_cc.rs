@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_offset_corner_in_face.cc` (upstream 7d892b4e).
-//! Offset Corner in Face: corner shifted within its face loop.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_topology_offset_corner_in_face.cc` (upstream 7d892b4e).
+// Offset Corner in Face: corner shifted within its face loop.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_topology_offset_corner_in_face.cc";
 pub const ORIGINAL_LINES: u32 = 123;

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_normal.cc`.
-//!
-//! Node: Normal (`GeometryNodeInputNormal`) — Retrieve a unit length vector indicating the direction pointing away from the geometry at each element
-//! Original functions covered: node_declare, node_geo_exec, node_layout_ex, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_normal.cc`.
+//
+// Node: Normal (`GeometryNodeInputNormal`) — Retrieve a unit length vector indicating the direction pointing away from the geometry at each element
+// Original functions covered: node_declare, node_geo_exec, node_layout_ex, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_input_normal.cc";

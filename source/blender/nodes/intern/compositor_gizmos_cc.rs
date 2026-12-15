@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/compositor_gizmos.cc`
-//! (upstream 7d892b4e). Viewport/backdrop gizmos for compositor nodes
-//! (box/ellipse mask, crop, glare, corner pin, split, viewer backdrop,
-//! translate, transform, scale): visibility polls, matrix-space math,
-//! and socket-value <-> gizmo conversions. Gizmo objects are stand-in
-//! records; constants and conversion arithmetic mirror upstream.
+// Rust port of `source/blender/nodes/intern/compositor_gizmos.cc`
+// (upstream 7d892b4e). Viewport/backdrop gizmos for compositor nodes
+// (box/ellipse mask, crop, glare, corner pin, split, viewer backdrop,
+// translate, transform, scale): visibility polls, matrix-space math,
+// and socket-value <-> gizmo conversions. Gizmo objects are stand-in
+// records; constants and conversion arithmetic mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/compositor_gizmos.cc";
 pub const ORIGINAL_LINES: u32 = 2114;

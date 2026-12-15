@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/math_functions.cc` (upstream 7d892b4e).
-//! Float / compare / float3 math operation info tables (title, shader name,
-//! multi-function registry name), clamp wrapper and math-node builder logic.
-//! Operation codes verified against DNA_node_types.h enums.
+// Rust port of `source/blender/nodes/intern/math_functions.cc` (upstream 7d892b4e).
+// Float / compare / float3 math operation info tables (title, shader name,
+// multi-function registry name), clamp wrapper and math-node builder logic.
+// Operation codes verified against DNA_node_types.h enums.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/math_functions.cc";
 pub const ORIGINAL_LINES: u32 = 285;

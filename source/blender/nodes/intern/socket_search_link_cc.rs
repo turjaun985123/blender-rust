@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/socket_search_link.cc`: link-drag search operations from declarations.
+// Rust port of `source/blender/nodes/intern/socket_search_link.cc`: link-drag search operations from declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/socket_search_link.cc";
 pub const ORIGINAL_LINES: u32 = 210;
 pub const STATUS: &str = "written-partial: UI search menu and node creation represented by operation records";

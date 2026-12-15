@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_merge_layers.cc`.
-//!
-//! Node: Merge Layers (`GeometryNodeMergeLayers`) — Join groups of Grease Pencil layers into one
-//! Original functions covered: build_groups_from_indices, get_layers_map_by_id, node_declare, node_geo_exec, node_init, node_register, node_register_type, node_type_storage.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_merge_layers.cc`.
+//
+// Node: Merge Layers (`GeometryNodeMergeLayers`) — Join groups of Grease Pencil layers into one
+// Original functions covered: build_groups_from_indices, get_layers_map_by_id, node_declare, node_geo_exec, node_init, node_register, node_register_type, node_type_storage.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_merge_layers.cc";

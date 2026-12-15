@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_curve_tilt.cc`.
-//!
-//! Node: Curve Tilt (`GeometryNodeInputCurveTilt`) — Retrieve the angle at each control point used to twist the curve's normal around its tangent
-//! Original functions covered: node_declare, node_geo_exec, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_curve_tilt.cc`.
+//
+// Node: Curve Tilt (`GeometryNodeInputCurveTilt`) — Retrieve the angle at each control point used to twist the curve's normal around its tangent
+// Original functions covered: node_declare, node_geo_exec, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_input_curve_tilt.cc";

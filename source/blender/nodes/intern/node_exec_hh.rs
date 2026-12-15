@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_exec.hh`: legacy node-tree execution data structures.
+// Rust port of `source/blender/nodes/intern/node_exec.hh`: legacy node-tree execution data structures.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_exec.hh";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written";

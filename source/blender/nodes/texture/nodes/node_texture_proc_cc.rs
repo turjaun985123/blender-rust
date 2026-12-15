@@ -1,9 +1,9 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/texture/nodes/node_texture_proc.cc`.
-//!
-//! Self-contained equivalent: node declaration table (sockets verified
-//! against the original declaration), properties/enums, and the node's
-//! logic as pure functions over local stand-in types. Renderer/GPU
-//! integration is represented by stand-in inputs where noted in STATUS.
+// Rust conversion of upstream Blender file `source/blender/nodes/texture/nodes/node_texture_proc.cc`.
+//
+// Self-contained equivalent: node declaration table (sockets verified
+// against the original declaration), properties/enums, and the node's
+// logic as pure functions over local stand-in types. Renderer/GPU
+// integration is represented by stand-in inputs where noted in STATUS.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/texture/nodes/node_texture_proc.cc";
 pub const ORIGINAL_LINES: u32 = 283;

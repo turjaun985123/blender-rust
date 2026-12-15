@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_exec.cc`: legacy socket-stack execution setup/teardown.
+// Rust port of `source/blender/nodes/intern/node_exec.cc`: legacy socket-stack execution setup/teardown.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_exec.cc";
 pub const ORIGINAL_LINES: u32 = 307;
 pub const STATUS: &str = "written-partial: DNA nodes/zones represented by socket/node summaries; stack-index and code-gen ordering logic implemented";

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/material.h`: MaterialX export parameters and entry point declaration.
+// Rust port of `source/blender/nodes/shader/materialx/material.h`: MaterialX export parameters and entry point declaration.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/material.h";
 pub const ORIGINAL_LINES: u32 = 35;

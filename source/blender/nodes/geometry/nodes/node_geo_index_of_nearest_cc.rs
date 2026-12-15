@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_index_of_nearest.cc`.
-//!
-//! Node: Index of Nearest (`GeometryNodeIndexOfNearest`) — 
-//! Original functions covered: find_nearest_non_self, find_neighbors, get_values_for_context, node_declare, node_geo_exec, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_index_of_nearest.cc`.
+//
+// Node: Index of Nearest (`GeometryNodeIndexOfNearest`) — 
+// Original functions covered: find_nearest_non_self, find_neighbors, get_values_for_context, node_declare, node_geo_exec, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_index_of_nearest.cc";

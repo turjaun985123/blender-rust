@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_subdivide.cc` (upstream 7d892b4e).
-//! Subdivide Mesh: Catmull-Clark level over stand-in quad mesh.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_subdivide.cc` (upstream 7d892b4e).
+// Subdivide Mesh: Catmull-Clark level over stand-in quad mesh.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_subdivide.cc";
 pub const ORIGINAL_LINES: u32 = 105;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/sync_sockets.cc`: synchronizing bundle/closure node sockets with linked signatures.
+// Rust port of `source/blender/nodes/intern/sync_sockets.cc`: synchronizing bundle/closure node sockets with linked signatures.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/sync_sockets.cc";
 pub const ORIGINAL_LINES: u32 = 816;

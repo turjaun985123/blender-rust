@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_filter_list.cc`.
-//!
-//! Node: Filter List (`GeometryNodeFilterList`) — Remove items from a list
-//! Original functions covered: node_declare, node_gather_link_searches, node_geo_exec, node_layout, node_register, node_rna, output_lists.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_filter_list.cc`.
+//
+// Node: Filter List (`GeometryNodeFilterList`) — Remove items from a list
+// Original functions covered: node_declare, node_gather_link_searches, node_geo_exec, node_layout, node_register, node_rna, output_lists.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_filter_list.cc";

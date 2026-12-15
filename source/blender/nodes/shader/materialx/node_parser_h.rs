@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_parser.h`: node parser base declarations and MaterialX macro shape.
+// Rust port of `source/blender/nodes/shader/materialx/node_parser.h`: node parser base declarations and MaterialX macro shape.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_parser.h";
 pub const ORIGINAL_LINES: u32 = 123;

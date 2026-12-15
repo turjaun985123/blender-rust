@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_scale_elements.cc` (upstream 7d892b4e).
-//! Scale Elements: scale face/edge islands about their centres.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_scale_elements.cc` (upstream 7d892b4e).
+// Scale Elements: scale face/edge islands about their centres.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_scale_elements.cc";
 pub const ORIGINAL_LINES: u32 = 508;

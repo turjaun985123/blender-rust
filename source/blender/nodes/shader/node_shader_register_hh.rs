@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/node_shader_register.hh`: shader node registration declarations.
+// Rust port of `source/blender/nodes/shader/node_shader_register.hh`: shader node registration declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/node_shader_register.hh";
 pub const ORIGINAL_LINES: u32 = 126;

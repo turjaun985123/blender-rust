@@ -1,8 +1,8 @@
-//! Bundle item accessors (combine/separate) and name validation.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Bundle item accessors (combine/separate) and name validation.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/include/NOD_geo_bundle.hh";
 pub const ORIGINAL_LINES: u32 = 176;

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_dual_mesh.cc`.
-//!
-//! Node: Dual Mesh (`GeometryNodeDualMesh`) — Convert Faces into vertices and vertices into faces
-//! Original functions covered: node_declare, get_edge_type_with_added_neighbor, get_vertex_type_with_added_neighbor, calc_boundaries, calc_dual_mesh, accumulate_counts_to_offsets, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_dual_mesh.cc`.
+//
+// Node: Dual Mesh (`GeometryNodeDualMesh`) — Convert Faces into vertices and vertices into faces
+// Original functions covered: node_declare, get_edge_type_with_added_neighbor, get_vertex_type_with_added_neighbor, calc_boundaries, calc_dual_mesh, accumulate_counts_to_offsets, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_dual_mesh.cc";

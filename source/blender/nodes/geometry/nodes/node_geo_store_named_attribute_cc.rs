@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_store_named_attribute.cc` (upstream 7d892b4e).
-//! Store Named Attribute: typed field stored by name on a domain, masked by selection.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_store_named_attribute.cc` (upstream 7d892b4e).
+// Store Named Attribute: typed field stored by name on a domain, masked by selection.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_store_named_attribute.cc";
 pub const ORIGINAL_LINES: u32 = 282;

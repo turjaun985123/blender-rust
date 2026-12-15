@@ -1,8 +1,8 @@
-//! Field to Grid item accessor (grid-capable types only).
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Field to Grid item accessor (grid-capable types only).
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/include/NOD_geo_field_to_grid.hh";
 pub const ORIGINAL_LINES: u32 = 95;

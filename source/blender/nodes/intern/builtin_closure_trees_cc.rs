@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/builtin_closure_trees.cc`
-//! (upstream 7d892b4e). Builds tiny closure node trees wrapping a builtin
-//! curve/ramp node: Closure Input -> builtin node -> Closure Output, with
-//! output-node items from the builtin closure signature. The tree is a
-//! stand-in record of nodes/items/links; the idname and value-input-index
-//! table mirrors upstream exactly.
+// Rust port of `source/blender/nodes/intern/builtin_closure_trees.cc`
+// (upstream 7d892b4e). Builds tiny closure node trees wrapping a builtin
+// curve/ramp node: Closure Input -> builtin node -> Closure Output, with
+// output-node items from the builtin closure signature. The tree is a
+// stand-in record of nodes/items/links; the idname and value-input-index
+// table mirrors upstream exactly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/builtin_closure_trees.cc";
 pub const ORIGINAL_LINES: u32 = 146;

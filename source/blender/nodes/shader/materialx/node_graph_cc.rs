@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_graph.cc`: unique MaterialX node naming.
+// Rust port of `source/blender/nodes/shader/materialx/node_graph.cc`: unique MaterialX node naming.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_graph.cc";
 pub const ORIGINAL_LINES: u32 = 178;

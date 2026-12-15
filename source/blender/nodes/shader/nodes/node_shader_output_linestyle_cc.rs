@@ -1,9 +1,9 @@
-//! Rust equivalent of upstream Blender file `source/blender/nodes/shader/nodes/node_shader_output_linestyle.cc`.
-//!
-//! Node declaration/registration tables plus the node logic that is
-//! expressible as pure functions over local stand-in types. GPU and
-//! MaterialX translation are recorded as plans (kernel/node names,
-//! material flags, consumed inputs) rather than host calls.
+// Rust equivalent of upstream Blender file `source/blender/nodes/shader/nodes/node_shader_output_linestyle.cc`.
+//
+// Node declaration/registration tables plus the node logic that is
+// expressible as pure functions over local stand-in types. GPU and
+// MaterialX translation are recorded as plans (kernel/node names,
+// material flags, consumed inputs) rather than host calls.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/nodes/node_shader_output_linestyle.cc";
 pub const ORIGINAL_LINES: u32 = 69;

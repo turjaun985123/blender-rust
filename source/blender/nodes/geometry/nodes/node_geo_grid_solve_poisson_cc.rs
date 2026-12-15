@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_solve_poisson.cc`.
-//!
-//! Node: Grid Solve Poisson (`GeometryNodeGridSolvePoisson`) — Solve the Poisson equation for a scalar field. Computes a grid whose Laplacian equals the input scalar grid.
-//! Original functions covered: all_values_finite, is_uniform_scale, node_declare, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_solve_poisson.cc`.
+//
+// Node: Grid Solve Poisson (`GeometryNodeGridSolvePoisson`) — Solve the Poisson equation for a scalar field. Computes a grid whose Laplacian equals the input scalar grid.
+// Original functions covered: all_values_finite, is_uniform_scale, node_declare, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_grid_solve_poisson.cc";

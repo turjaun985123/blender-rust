@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_interpolate_curves.cc`.
-//!
-//! Node: Interpolate Curves (`GeometryNodeInterpolateCurves`) — Generate new curves on points by interpolating between existing curves
-//! Original functions covered: build_kdtrees_for_root_positions, compute_point_counts_per_child, compute_points_per_curve_by_group, find_neighbor_guides, generate_interpolated_curves, interpolate_curve_attributes, interpolate_curve_shapes, node_declare, node_geo_exec, node_register, node_register_type, parameterize_guide_curves, store_output_attributes.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_interpolate_curves.cc`.
+//
+// Node: Interpolate Curves (`GeometryNodeInterpolateCurves`) — Generate new curves on points by interpolating between existing curves
+// Original functions covered: build_kdtrees_for_root_positions, compute_point_counts_per_child, compute_points_per_curve_by_group, find_neighbor_guides, generate_interpolated_curves, interpolate_curve_attributes, interpolate_curve_shapes, node_declare, node_geo_exec, node_register, node_register_type, parameterize_guide_curves, store_output_attributes.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_interpolate_curves.cc";

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_topology_points_of_curve.cc`.
-//!
-//! Node: Points of Curve (`GeometryNodePointsOfCurve`) — Retrieve a point index within a curve
-//! Original functions covered: node_declare, use_start_point_special_case, get_values_for_context, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_topology_points_of_curve.cc`.
+//
+// Node: Points of Curve (`GeometryNodePointsOfCurve`) — Retrieve a point index within a curve
+// Original functions covered: node_declare, use_start_point_special_case, get_values_for_context, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_topology_points_of_curve.cc";

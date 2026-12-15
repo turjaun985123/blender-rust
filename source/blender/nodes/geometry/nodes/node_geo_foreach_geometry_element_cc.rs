@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc`.
-//!
-//! Node: For Each Geometry Element Input (`GeometryNodeForeachGeometryElementInput`) — Input data for the for each geometry element zone
-//! Original functions covered: node_blend_read, node_blend_write, node_copy_storage, node_declare, node_extra_info, node_free_storage, node_gather_link_searches, node_init, node_insert_link, node_label, node_layout, node_layout_ex, node_operators, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc`.
+//
+// Node: For Each Geometry Element Input (`GeometryNodeForeachGeometryElementInput`) — Input data for the for each geometry element zone
+// Original functions covered: node_blend_read, node_blend_write, node_copy_storage, node_declare, node_extra_info, node_free_storage, node_gather_link_searches, node_init, node_insert_link, node_label, node_layout, node_layout_ex, node_operators, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_foreach_geometry_element.cc";

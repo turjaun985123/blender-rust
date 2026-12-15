@@ -1,7 +1,7 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/composite/node_composite_util.cc`.
-//!
-//! Compositor node type base/poll helpers modelled over local stand-ins; no upstream code copied. Self-contained: this file does not depend on sibling
-//! conversions; external systems are modelled with local stand-ins.
+// Rust conversion of upstream Blender file `source/blender/nodes/composite/node_composite_util.cc`.
+//
+// Compositor node type base/poll helpers modelled over local stand-ins; no upstream code copied. Self-contained: this file does not depend on sibling
+// conversions; external systems are modelled with local stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/composite/node_composite_util.cc";

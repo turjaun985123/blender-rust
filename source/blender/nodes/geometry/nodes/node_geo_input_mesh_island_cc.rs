@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_mesh_island.cc`.
-//!
-//! Node: Mesh Island (`GeometryNodeInputMeshIsland`) — Retrieve information about separate connected regions in a mesh
-//! Original functions covered: get_values_for_context, node_declare, node_geo_exec, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_mesh_island.cc`.
+//
+// Node: Mesh Island (`GeometryNodeInputMeshIsland`) — Retrieve information about separate connected regions in a mesh
+// Original functions covered: get_values_for_context, node_declare, node_geo_exec, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_input_mesh_island.cc";

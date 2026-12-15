@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_bundle.cc`
-//! (upstream 7d892b4e). Bundle: ordered key/value map with nested-bundle
-//! paths (`a/b/c`), bundle signatures and linked-signature merging.
-//! Values are stand-ins (scalar/string/nested bundle/internal); key
-//! validation, path splitting, add/override/remove and merge rules
-//! mirror upstream, including structure-type conflict -> Dynamic.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_bundle.cc`
+// (upstream 7d892b4e). Bundle: ordered key/value map with nested-bundle
+// paths (`a/b/c`), bundle signatures and linked-signature merging.
+// Values are stand-ins (scalar/string/nested bundle/internal); key
+// validation, path splitting, add/override/remove and merge rules
+// mirror upstream, including structure-type conflict -> Dynamic.
 
 use std::collections::BTreeMap;
 use std::sync::Arc;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_socket_declarations.cc`: per-type socket declarations (build/matches/can-connect).
+// Rust port of `source/blender/nodes/intern/node_socket_declarations.cc`: per-type socket declarations (build/matches/can-connect).
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_socket_declarations.cc";
 pub const ORIGINAL_LINES: u32 = 1241;
 pub const STATUS: &str = "written-partial: DNA socket storage represented by built-socket records; defaults, matching and connect tables implemented";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_gizmos.cc` (upstream 7d892b4e).
-//! Gizmo propagation: which gizmo inputs reach which editable targets, which
-//! gizmos are active in editors/modifiers, and applying gizmo changes via
-//! inverse evaluation. Tree/context data are stand-ins.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_gizmos.cc` (upstream 7d892b4e).
+// Gizmo propagation: which gizmo inputs reach which editable targets, which
+// gizmos are active in editors/modifiers, and applying gizmo changes via
+// inverse evaluation. Tree/context data are stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_gizmos.cc";
 pub const ORIGINAL_LINES: u32 = 582;

@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_execute.cc`
-//! (upstream 7d892b4e). Entry point for executing a geometry node tree
-//! on a geometry (modifier/operator path): prepare lazy-function
-//! inputs/outputs, run, store named output attributes, strip anonymous
-//! attributes. Geometry/fields are stand-ins; attribute-toggle rules,
-//! output-attribute selection and the parameter layout mirror upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_execute.cc`
+// (upstream 7d892b4e). Entry point for executing a geometry node tree
+// on a geometry (modifier/operator path): prepare lazy-function
+// inputs/outputs, run, store named output attributes, strip anonymous
+// attributes. Geometry/fields are stand-ins; attribute-toggle rules,
+// output-attribute selection and the parameter layout mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_execute.cc";
 pub const ORIGINAL_LINES: u32 = 402;

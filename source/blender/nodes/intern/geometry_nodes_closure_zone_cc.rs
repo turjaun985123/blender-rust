@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_closure_zone.cc`
-//! (upstream 7d892b4e). Closure zone (captures border links, builds the
-//! closure graph) and evaluate-closure node (name-based input/output
-//! mapping, implicit conversion or default fallback, compatibility
-//! warnings, recursion guard, pass-through when no closure). Graph and
-//! values are stand-ins; mapping/warning logic mirrors upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_closure_zone.cc`
+// (upstream 7d892b4e). Closure zone (captures border links, builds the
+// closure graph) and evaluate-closure node (name-based input/output
+// mapping, implicit conversion or default fallback, compatibility
+// warnings, recursion guard, pass-through when no closure). Graph and
+// values are stand-ins; mapping/warning logic mirrors upstream.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_closure_zone.cc";

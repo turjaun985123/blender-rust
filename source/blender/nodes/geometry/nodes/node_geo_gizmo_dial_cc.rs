@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_gizmo_dial.cc`.
-//!
-//! Node: Dial Gizmo (`GeometryNodeGizmoDial`) — Show a dial gizmo in the viewport for a value
-//! Original functions covered: node_declare, node_init, node_layout, node_register, node_rna.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_gizmo_dial.cc`.
+//
+// Node: Dial Gizmo (`GeometryNodeGizmoDial`) — Show a dial gizmo in the viewport for a value
+// Original functions covered: node_declare, node_init, node_layout, node_register, node_rna.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_gizmo_dial.cc";

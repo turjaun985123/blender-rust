@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_mesh_face_is_planar.cc`.
-//!
-//! Node: Is Face Planar (`GeometryNodeInputMeshFaceIsPlanar`) — Retrieve whether all triangles in a face are on the same plane, i.e. whether they have the same normal
-//! Original functions covered: get_values_for_context, node_declare, node_register, node_register_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_input_mesh_face_is_planar.cc`.
+//
+// Node: Is Face Planar (`GeometryNodeInputMeshFaceIsPlanar`) — Retrieve whether all triangles in a face are on the same plane, i.e. whether they have the same normal
+// Original functions covered: get_values_for_context, node_declare, node_register, node_register_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_input_mesh_face_is_planar.cc";

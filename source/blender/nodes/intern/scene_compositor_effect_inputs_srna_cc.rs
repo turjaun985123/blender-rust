@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/scene_compositor_effect_inputs_srna.cc`: generated RNA for scene compositor effect inputs/panels.
+// Rust port of `source/blender/nodes/intern/scene_compositor_effect_inputs_srna.cc`: generated RNA for scene compositor effect inputs/panels.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/scene_compositor_effect_inputs_srna.cc";
 pub const ORIGINAL_LINES: u32 = 124;
 pub const STATUS: &str = "written-partial: generated RNA structs represented as definition records";

@@ -1,8 +1,8 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/composite/nodes/node_composite_keying_screen.cc`.
-//!
-//! Node definition (socket/property tables) plus execution logic over
-//! local stand-in types; no upstream code copied. Self-contained: this
-//! file does not depend on sibling conversions.
+// Rust conversion of upstream Blender file `source/blender/nodes/composite/nodes/node_composite_keying_screen.cc`.
+//
+// Node definition (socket/property tables) plus execution logic over
+// local stand-in types; no upstream code copied. Self-contained: this
+// file does not depend on sibling conversions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/composite/nodes/node_composite_keying_screen.cc";

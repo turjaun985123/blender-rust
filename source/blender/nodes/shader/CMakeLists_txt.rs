@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/CMakeLists.txt`: build description of the bf_nodes_shader library as data.
+// Rust port of `source/blender/nodes/shader/CMakeLists.txt`: build description of the bf_nodes_shader library as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 180;

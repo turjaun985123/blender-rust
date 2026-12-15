@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_distribute_points_on_faces.cc`.
-//!
-//! Node: Distribute Points on Faces (`GeometryNodeDistributePointsOnFaces`) — Generate points spread out on the surface of a mesh
-//! Original functions covered: node_declare, node_layout, node_layout_ex, normal_to_rotation, calc_tri_point_offsets, accumulate_counts_to_offsets, sample_bary_coords, accumulated_task_sizes, sample_point_attribute, sample_corner_attribute, sample_face_attribute, sample_point_normals, sample_corner_normals, calc_full_density_factors_with_selection, create_points_random, create_points_poisson_disk, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_distribute_points_on_faces.cc`.
+//
+// Node: Distribute Points on Faces (`GeometryNodeDistributePointsOnFaces`) — Generate points spread out on the surface of a mesh
+// Original functions covered: node_declare, node_layout, node_layout_ex, normal_to_rotation, calc_tri_point_offsets, accumulate_counts_to_offsets, sample_bary_coords, accumulated_task_sizes, sample_point_attribute, sample_corner_attribute, sample_face_attribute, sample_point_normals, sample_corner_normals, calc_full_density_factors_with_selection, create_points_random, create_points_poisson_disk, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_distribute_points_on_faces.cc";

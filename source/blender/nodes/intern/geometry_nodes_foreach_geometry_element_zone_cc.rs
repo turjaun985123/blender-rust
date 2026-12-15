@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_foreach_geometry_element_zone.cc`
-//! (upstream 7d892b4e). For-each-geometry-element zone: component discovery,
-//! per-element body unrolling, index/input wiring, and the reduce step
-//! (main items written back as attributes, generation items joined).
-//! Geometry/attribute data are stand-ins; index arithmetic mirrors upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_foreach_geometry_element_zone.cc`
+// (upstream 7d892b4e). For-each-geometry-element zone: component discovery,
+// per-element body unrolling, index/input wiring, and the reduce step
+// (main items written back as attributes, generation items joined).
+// Geometry/attribute data are stand-ins; index arithmetic mirrors upstream.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_foreach_geometry_element_zone.cc";

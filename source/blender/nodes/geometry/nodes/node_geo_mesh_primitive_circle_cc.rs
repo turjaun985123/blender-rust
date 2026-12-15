@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_circle.cc`.
-//!
-//! Node: Mesh Circle (`GeometryNodeMeshCircle`) — Generate a circular ring of edges
-//! Original functions covered: circle_corner_total, circle_edge_total, circle_face_total, circle_vert_total, create_circle_mesh, node_declare, node_geo_exec, node_init, node_layout, node_register, node_register_type, node_rna, node_type_storage.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_circle.cc`.
+//
+// Node: Mesh Circle (`GeometryNodeMeshCircle`) — Generate a circular ring of edges
+// Original functions covered: circle_corner_total, circle_edge_total, circle_face_total, circle_vert_total, create_circle_mesh, node_declare, node_geo_exec, node_init, node_layout, node_register, node_register_type, node_rna, node_type_storage.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_primitive_circle.cc";

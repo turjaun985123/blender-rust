@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_set_handle_type.cc`.
-//!
-//! Node: Set Handle Type (`GeometryNodeCurveSetHandles`) — Set the handle type for the control points of a Bézier curve
-//! Original functions covered: node_declare, node_layout, node_init, handle_type_from_input_type, set_handle_type, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_set_handle_type.cc`.
+//
+// Node: Set Handle Type (`GeometryNodeCurveSetHandles`) — Set the handle type for the control points of a Bézier curve
+// Original functions covered: node_declare, node_layout, node_init, handle_type_from_input_type, set_handle_type, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_set_handle_type.cc";

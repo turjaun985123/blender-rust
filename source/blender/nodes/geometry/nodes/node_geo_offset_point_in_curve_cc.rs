@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_offset_point_in_curve.cc` (upstream 7d892b4e).
-//! Offset Point in Curve: shift control-point index within its spline.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_offset_point_in_curve.cc` (upstream 7d892b4e).
+// Offset Point in Curve: shift control-point index within its spline.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_offset_point_in_curve.cc";
 pub const ORIGINAL_LINES: u32 = 190;

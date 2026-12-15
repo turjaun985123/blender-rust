@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_viewport_transform.cc` (upstream 7d892b4e).
-//! Viewport Transform (tool): projection/view matrices and orthographic flag of the 3D viewport.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_viewport_transform.cc` (upstream 7d892b4e).
+// Viewport Transform (tool): projection/view matrices and orthographic flag of the 3D viewport.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_viewport_transform.cc";
 pub const ORIGINAL_LINES: u32 = 52;

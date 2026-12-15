@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_geometry_bundle.cc` (upstream 7d892b4e).
-//! Set Geometry Bundle: replace the bundle attached to a geometry set.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_geometry_bundle.cc` (upstream 7d892b4e).
+// Set Geometry Bundle: replace the bundle attached to a geometry set.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_geometry_bundle.cc";
 pub const ORIGINAL_LINES: u32 = 44;

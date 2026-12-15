@@ -173,3 +173,30 @@ jobs:
       - name: cargo test animrig intern modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py animrig-test-intern -- test --release --manifest-path crates/animrig/Cargo.toml -- --nocapture intern__
+  nodes:
+    name: nodes check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check nodes (error-counted)
+        run: python3 -u tools/ci_check.py nodes-check -- check --manifest-path crates/nodes/Cargo.toml
+      - name: cargo test nodes root+intern modules
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-root -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture --skip composite__ --skip function__ --skip geometry__ --skip shader__ --skip texture__
+      - name: cargo test nodes composite modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-composite -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture composite__
+      - name: cargo test nodes function modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-function -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture function__
+      - name: cargo test nodes geometry modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-geometry -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture geometry__
+      - name: cargo test nodes shader modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-shader -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture shader__
+      - name: cargo test nodes texture modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py nodes-test-texture -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture texture__

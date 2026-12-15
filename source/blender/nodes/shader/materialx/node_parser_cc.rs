@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_parser.cc`: base MaterialX node parsing over tree records.
+// Rust port of `source/blender/nodes/shader/materialx/node_parser.cc`: base MaterialX node parsing over tree records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_parser.cc";
 pub const ORIGINAL_LINES: u32 = 260;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_item.h`: MaterialX node-item abstraction declarations.
+// Rust port of `source/blender/nodes/shader/materialx/node_item.h`: MaterialX node-item abstraction declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_item.h";
 pub const ORIGINAL_LINES: u32 = 161;

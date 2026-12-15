@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_median.cc`.
-//!
-//! Node: Grid Median (`GeometryNodeGridMedian`) — Apply median (box) filter smoothing to a voxel. The median value from surrounding voxels in a box-shape defined by the radius replaces the voxel value.
-//! Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_init, node_layout, node_register, node_rna.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_median.cc`.
+//
+// Node: Grid Median (`GeometryNodeGridMedian`) — Apply median (box) filter smoothing to a voxel. The median value from surrounding voxels in a box-shape defined by the radius replaces the voxel value.
+// Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_init, node_layout, node_register, node_rna.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_grid_median.cc";

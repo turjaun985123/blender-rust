@@ -1,8 +1,8 @@
-//! Capture Attribute item accessor (attribute data types only, no string).
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Capture Attribute item accessor (attribute data types only, no string).
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/include/NOD_geo_capture_attribute.hh";
 pub const ORIGINAL_LINES: u32 = 105;

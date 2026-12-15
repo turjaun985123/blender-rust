@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/node_caller_ui.cc` (upstream 7d892b4e).
-//! Caller-UI layout logic: interface panel visibility/activity recursion,
-//! panel draw planning (header toggle, skip-first, inactive header), and
-//! built-in closure value drawing decisions, over layout stand-ins.
+// Rust port of `source/blender/nodes/intern/node_caller_ui.cc` (upstream 7d892b4e).
+// Caller-UI layout logic: interface panel visibility/activity recursion,
+// panel draw planning (header toggle, skip-first, inactive header), and
+// built-in closure value drawing decisions, over layout stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_caller_ui.cc";
 pub const ORIGINAL_LINES: u32 = 295;

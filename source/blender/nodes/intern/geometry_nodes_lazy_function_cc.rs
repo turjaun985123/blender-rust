@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_lazy_function.cc`
-//! (upstream 7d892b4e). Lazy-function wrappers for geometry nodes and the
-//! graph builder: node/multi-input/reroute/undefined/conversion/muted/
-//! multi-function/implicit/viewer/gizmo/usage/group/zone wrappers, socket
-//! usage inference helpers, reference sets, zone wrapper layout, logging and
-//! side-effect providers, and graph-build eligibility. Executor/graph data
-//! are stand-ins; names, ordering and decision logic mirror upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_lazy_function.cc`
+// (upstream 7d892b4e). Lazy-function wrappers for geometry nodes and the
+// graph builder: node/multi-input/reroute/undefined/conversion/muted/
+// multi-function/implicit/viewer/gizmo/usage/group/zone wrappers, socket
+// usage inference helpers, reference sets, zone wrapper layout, logging and
+// side-effect providers, and graph-build eligibility. Executor/graph data
+// are stand-ins; names, ordering and decision logic mirror upstream.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_lazy_function.cc";

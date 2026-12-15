@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_iterator_tests.cc`: FOREACH_NODETREE iterator tests.
+// Rust port of `source/blender/nodes/intern/node_iterator_tests.cc`: FOREACH_NODETREE iterator tests.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_iterator_tests.cc";
 pub const ORIGINAL_LINES: u32 = 234;
 pub const STATUS: &str = "written-partial: gtest fixture over stand-in Main/ID iteration model";

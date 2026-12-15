@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_to_points.cc`.
-//!
-//! Node: Curve to Points (`GeometryNodeCurveToPoints`) — Generate a point cloud by sampling positions along curves
-//! Original functions covered: node_declare, node_layout, node_init, fill_rotation_attribute, copy_curve_domain_attributes, curves_to_points, copy_attributes, layer_pointclouds_to_instances, node_geo_exec, node_rna, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_to_points.cc`.
+//
+// Node: Curve to Points (`GeometryNodeCurveToPoints`) — Generate a point cloud by sampling positions along curves
+// Original functions covered: node_declare, node_layout, node_init, fill_rotation_attribute, copy_curve_domain_attributes, curves_to_points, copy_attributes, layer_pointclouds_to_instances, node_geo_exec, node_rna, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_to_points.cc";

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/node_shader_tree.cc`: shader tree type, output selection and GPU preparation.
+// Rust port of `source/blender/nodes/shader/node_shader_tree.cc`: shader tree type, output selection and GPU preparation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/node_shader_tree.cc";
 pub const ORIGINAL_LINES: u32 = 1279;

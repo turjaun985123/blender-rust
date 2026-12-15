@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/partial_eval.cc`: upstream/downstream partial evaluation scheduling.
+// Rust port of `source/blender/nodes/intern/partial_eval.cc`: upstream/downstream partial evaluation scheduling.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/partial_eval.cc";
 pub const ORIGINAL_LINES: u32 = 432;
 pub const STATUS: &str = "written-partial: compute contexts/node trees represented by context paths and link summaries; priority scheduling implemented";

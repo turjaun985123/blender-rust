@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/nodes/intern/compositor_nodes_srna.cc`
-//! (upstream 7d892b4e). Generated RNA for compositor node-group inputs
-//! on sequencer strip modifiers/effects: input-type enum items, RNA
-//! path construction, and the inputs/panels struct layout. RNA objects
-//! are stand-in records; names, labels and path formats mirror upstream.
+// Rust port of `source/blender/nodes/intern/compositor_nodes_srna.cc`
+// (upstream 7d892b4e). Generated RNA for compositor node-group inputs
+// on sequencer strip modifiers/effects: input-type enum items, RNA
+// path construction, and the inputs/panels struct layout. RNA objects
+// are stand-in records; names, labels and path formats mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/compositor_nodes_srna.cc";
 pub const ORIGINAL_LINES: u32 = 239;

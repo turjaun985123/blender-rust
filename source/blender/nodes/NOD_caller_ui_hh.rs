@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_caller_ui.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_caller_ui.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_caller_ui.hh";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial: actual UI layout drawing omitted, visibility/active/draw-plan logic kept";

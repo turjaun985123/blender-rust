@@ -1,8 +1,8 @@
-//! Blur Attribute: iterative neighbor averaging with weight.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Blur Attribute: iterative neighbor averaging with weight.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_blur_attribute.cc";
 pub const ORIGINAL_LINES: u32 = 560;

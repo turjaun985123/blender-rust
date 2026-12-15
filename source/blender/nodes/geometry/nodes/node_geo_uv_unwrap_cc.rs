@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_uv_unwrap.cc` (upstream 7d892b4e).
-//! UV Unwrap: angle-based / minimum-stretch (SLIM) unwrap of selected faces with seams.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_uv_unwrap.cc` (upstream 7d892b4e).
+// UV Unwrap: angle-based / minimum-stretch (SLIM) unwrap of selected faces with seams.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_uv_unwrap.cc";
 pub const ORIGINAL_LINES: u32 = 267;

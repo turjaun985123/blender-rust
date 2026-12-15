@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_duplicate_elements.cc`.
-//!
-//! Node: Duplicate Elements (`GeometryNodeDuplicateElements`) — Generate an arbitrary number copies of each selected input element
-//! Original functions covered: node_declare, node_init, node_layout, accumulate_counts_to_offsets, copy_hashed_ids, threaded_id_offset_copy, create_duplicate_index_attribute, copy_stable_id_point, copy_curve_attributes_without_id, copy_stable_id_curves, copy_face_attributes_without_id, copy_stable_id_faces, copy_edge_attributes_without_id, copy_attributes_from_other_domains, copy_stable_id_edges, node_geo_exec, node_rna, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_duplicate_elements.cc`.
+//
+// Node: Duplicate Elements (`GeometryNodeDuplicateElements`) — Generate an arbitrary number copies of each selected input element
+// Original functions covered: node_declare, node_init, node_layout, accumulate_counts_to_offsets, copy_hashed_ids, threaded_id_offset_copy, create_duplicate_index_attribute, copy_stable_id_point, copy_curve_attributes_without_id, copy_stable_id_curves, copy_face_attributes_without_id, copy_stable_id_faces, copy_edge_attributes_without_id, copy_attributes_from_other_domains, copy_stable_id_edges, node_geo_exec, node_rna, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_duplicate_elements.cc";

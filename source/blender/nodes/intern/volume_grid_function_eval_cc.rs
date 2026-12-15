@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/volume_grid_function_eval.cc`: multi-function execution over volume grids.
+// Rust port of `source/blender/nodes/intern/volume_grid_function_eval.cc`: multi-function execution over volume grids.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/volume_grid_function_eval.cc";
 pub const ORIGINAL_LINES: u32 = 93;

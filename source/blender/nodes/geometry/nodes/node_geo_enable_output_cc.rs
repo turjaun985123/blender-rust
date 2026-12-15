@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_enable_output.cc`.
-//!
-//! Node: Enable Output (`NodeEnableOutput`) — Either pass through the input value or output the fallback value
-//! Original functions covered: is_linked_to_group_output, node_declare, node_extra_info, node_init, node_layout, node_register, node_rna.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_enable_output.cc`.
+//
+// Node: Enable Output (`NodeEnableOutput`) — Either pass through the input value or output the fallback value
+// Original functions covered: is_linked_to_group_output, node_declare, node_extra_info, node_init, node_layout, node_register, node_rna.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_enable_output.cc";

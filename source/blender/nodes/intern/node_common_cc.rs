@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/node_common.cc` (upstream 7d892b4e).
-//! Common node types: group (label/class/poll/declare), frame, reroute
-//! (incl. tree-wide type propagation), implicit conversion, group input/output
-//! and comment, over stand-in node/tree/socket models.
+// Rust port of `source/blender/nodes/intern/node_common.cc` (upstream 7d892b4e).
+// Common node types: group (label/class/poll/declare), frame, reroute
+// (incl. tree-wide type propagation), implicit conversion, group input/output
+// and comment, over stand-in node/tree/socket models.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_common.cc";
 pub const ORIGINAL_LINES: u32 = 1291;

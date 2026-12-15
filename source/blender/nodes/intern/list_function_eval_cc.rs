@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/list_function_eval.cc` (upstream 7d892b4e).
-//! List field context, sample-index, repeated-list creation and executing a
-//! multi-function over list/single/field socket values (broadcasting lists by
-//! repetition, per-element fallback for complex element types).
+// Rust port of `source/blender/nodes/intern/list_function_eval.cc` (upstream 7d892b4e).
+// List field context, sample-index, repeated-list creation and executing a
+// multi-function over list/single/field socket values (broadcasting lists by
+// repetition, per-element fallback for complex element types).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/list_function_eval.cc";
 pub const ORIGINAL_LINES: u32 = 332;

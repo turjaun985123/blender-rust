@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_transform_geometry.cc` (upstream 7d892b4e).
-//! Transform Geometry: components (translation/rotation/scale) or matrix mode applied to all components.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_transform_geometry.cc` (upstream 7d892b4e).
+// Transform Geometry: components (translation/rotation/scale) or matrix mode applied to all components.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_transform_geometry.cc";
 pub const ORIGINAL_LINES: u32 = 122;

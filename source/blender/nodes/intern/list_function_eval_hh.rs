@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/nodes/intern/list_function_eval.hh` (upstream 7d892b4e).
-//! Declarations: list field context, sample-index function, list multi-function
-//! execution and field-to-list evaluation. Bodies are in `list_function_eval_cc`.
+// Rust port of `source/blender/nodes/intern/list_function_eval.hh` (upstream 7d892b4e).
+// Declarations: list field context, sample-index function, list multi-function
+// execution and field-to-list evaluation. Bodies are in `list_function_eval_cc`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/list_function_eval.hh";
 pub const ORIGINAL_LINES: u32 = 47;

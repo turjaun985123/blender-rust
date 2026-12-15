@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/compositor_nodes_caller_ui.cc`
-//! (upstream 7d892b4e). Caller UI for compositor node groups on
-//! sequencer strip modifiers/effects: which group inputs are drawn and
-//! how, automatic (supplied) inputs, mask-input settings, and group
-//! shape error messages. Layout drawing is a stand-in plan; socket-type
-//! tables, visibility/active rules and messages mirror upstream.
+// Rust port of `source/blender/nodes/intern/compositor_nodes_caller_ui.cc`
+// (upstream 7d892b4e). Caller UI for compositor node groups on
+// sequencer strip modifiers/effects: which group inputs are drawn and
+// how, automatic (supplied) inputs, mask-input settings, and group
+// shape error messages. Layout drawing is a stand-in plan; socket-type
+// tables, visibility/active rules and messages mirror upstream.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/compositor_nodes_caller_ui.cc";

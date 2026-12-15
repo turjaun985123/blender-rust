@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_bundle_type_fwd.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_bundle_type_fwd.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_bundle_type_fwd.hh";
 pub const ORIGINAL_LINES: u32 = 21;
 pub const STATUS: &str = "written";

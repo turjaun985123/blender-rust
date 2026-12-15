@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_graph.h`: MaterialX graph wrapper declarations.
+// Rust port of `source/blender/nodes/shader/materialx/node_graph.h`: MaterialX graph wrapper declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_graph.h";
 pub const ORIGINAL_LINES: u32 = 71;

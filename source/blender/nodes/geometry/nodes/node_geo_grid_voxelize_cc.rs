@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_voxelize.cc`.
-//!
-//! Node: Voxelize Grid (`GeometryNodeGridVoxelize`) — Remove sparseness from a volume grid by making the active tiles into voxels
-//! Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_geo_exec_with_missing_openvdb, node_init, node_layout, node_register, node_register_type, node_rna, node_type_for_socket_type.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_voxelize.cc`.
+//
+// Node: Voxelize Grid (`GeometryNodeGridVoxelize`) — Remove sparseness from a volume grid by making the active tiles into voxels
+// Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_geo_exec_with_missing_openvdb, node_init, node_layout, node_register, node_register_type, node_rna, node_type_for_socket_type.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_grid_voxelize.cc";

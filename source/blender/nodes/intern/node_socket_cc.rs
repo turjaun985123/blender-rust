@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_socket.cc`: socket refresh/verification and standard socket type registration.
+// Rust port of `source/blender/nodes/intern/node_socket.cc`: socket refresh/verification and standard socket type registration.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_socket.cc";
 pub const ORIGINAL_LINES: u32 = 2915;
 pub const STATUS: &str = "written-partial: RNA struct generation, ID datablocks and animation remapping represented by type-definition records; refresh/verify logic and registration table implemented";

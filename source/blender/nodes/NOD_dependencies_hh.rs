@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_dependencies.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_dependencies.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_dependencies.hh";
 pub const ORIGINAL_LINES: u32 = 93;
 pub const STATUS: &str = "written-partial: recursive tree gathering in .cc omitted, merge/add logic kept";

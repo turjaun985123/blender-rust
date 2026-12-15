@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/socket_value_inference.cc`: static socket value inference.
+// Rust port of `source/blender/nodes/intern/socket_value_inference.cc`: static socket value inference.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/socket_value_inference.cc";
 pub const ORIGINAL_LINES: u32 = 1092;

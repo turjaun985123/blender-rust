@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_mesh_normal.cc` (upstream 7d892b4e).
-//! Set Mesh Normal: sharpness mode (edge/face sharp + remove custom) or free custom normals.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_mesh_normal.cc` (upstream 7d892b4e).
+// Set Mesh Normal: sharpness mode (edge/face sharp + remove custom) or free custom normals.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_mesh_normal.cc";
 pub const ORIGINAL_LINES: u32 = 241;

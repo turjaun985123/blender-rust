@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_util.cc`: storage hooks, socket labels, math availability, default values.
+// Rust port of `source/blender/nodes/intern/node_util.cc`: storage hooks, socket labels, math availability, default values.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_util.cc";
 pub const ORIGINAL_LINES: u32 = 295;
 pub const STATUS: &str = "written-partial: RNA default_value access and curve-mapping storage represented by typed stand-ins; rotation Euler/quaternion conversion implemented";

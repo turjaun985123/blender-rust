@@ -1,8 +1,8 @@
-//! Capture Attribute: evaluate fields on a domain and store as attributes.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Capture Attribute: evaluate fields on a domain and store as attributes.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_attribute_capture.cc";
 pub const ORIGINAL_LINES: u32 = 339;

@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/group_nodes.cc`: group input/output MaterialX parsing.
+// Rust port of `source/blender/nodes/shader/materialx/group_nodes.cc`: group input/output MaterialX parsing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/group_nodes.cc";
 pub const ORIGINAL_LINES: u32 = 162;

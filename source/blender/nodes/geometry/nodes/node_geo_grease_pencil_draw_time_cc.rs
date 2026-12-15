@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grease_pencil_draw_time.cc`.
-//!
-//! Node: Grease Pencil Draw Time (`GeometryNodeGreasePencilDrawTime`) — Retrieve information as to when a Grease Pencil curve was drawn
-//! Original functions covered: node_declare, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grease_pencil_draw_time.cc`.
+//
+// Node: Grease Pencil Draw Time (`GeometryNodeGreasePencilDrawTime`) — Retrieve information as to when a Grease Pencil curve was drawn
+// Original functions covered: node_declare, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_grease_pencil_draw_time.cc";

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_to_mesh.cc`.
-//!
-//! Node: Curve to Mesh (`GeometryNodeCurveToMesh`) — 
-//! Original functions covered: node_declare, curve_to_mesh, grease_pencil_to_mesh, copy_attributes, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_to_mesh.cc`.
+//
+// Node: Curve to Mesh (`GeometryNodeCurveToMesh`) — 
+// Original functions covered: node_declare, curve_to_mesh, grease_pencil_to_mesh, copy_attributes, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_to_mesh.cc";

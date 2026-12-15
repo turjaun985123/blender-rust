@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_material.cc` (upstream 7d892b4e).
-//! Set Material: assign material to selected faces/curves, extending material slots.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_set_material.cc` (upstream 7d892b4e).
+// Set Material: assign material to selected faces/curves, extending material slots.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_set_material.cc";
 pub const ORIGINAL_LINES: u32 = 207;

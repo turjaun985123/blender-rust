@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_subdivide.cc`.
-//!
-//! Node: Subdivide Curve (`GeometryNodeSubdivideCurve`) — Dividing each curve segment into a specified number of pieces
-//! Original functions covered: node_declare, subdivide_curves, subdivide_grease_pencil_curves, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_curve_subdivide.cc`.
+//
+// Node: Subdivide Curve (`GeometryNodeSubdivideCurve`) — Dividing each curve segment into a specified number of pieces
+// Original functions covered: node_declare, subdivide_curves, subdivide_grease_pencil_curves, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_curve_subdivide.cc";

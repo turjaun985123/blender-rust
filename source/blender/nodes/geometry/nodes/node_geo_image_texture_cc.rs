@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_image_texture.cc`.
-//!
-//! Node: Image Texture (`GeometryNodeImageTexture`) — Sample values from an image texture
-//! Original functions covered: node_declare, node_geo_exec, node_init, node_layout, node_register, node_register_type, node_type_storage.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_image_texture.cc`.
+//
+// Node: Image Texture (`GeometryNodeImageTexture`) — Sample values from an image texture
+// Original functions covered: node_declare, node_geo_exec, node_init, node_layout, node_register, node_register_type, node_type_storage.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_image_texture.cc";

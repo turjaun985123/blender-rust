@@ -1,8 +1,8 @@
-//! Closure input/output and evaluate-closure item accessors.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Closure input/output and evaluate-closure item accessors.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/include/NOD_geo_closure.hh";
 pub const ORIGINAL_LINES: u32 = 325;

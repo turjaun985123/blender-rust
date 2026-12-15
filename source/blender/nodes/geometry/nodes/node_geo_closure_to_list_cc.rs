@@ -1,8 +1,8 @@
-//! Closure to List: evaluate closure per index into lists.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Closure to List: evaluate closure per index into lists.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_closure_to_list.cc";
 pub const ORIGINAL_LINES: u32 = 309;

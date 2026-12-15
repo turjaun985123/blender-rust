@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/nodes/shader/nodes/node_shader_background.cc` (Blender shader node definition).
-//! Socket/property tables and the node's GPU/MaterialX decision logic are
-//! expressed over local stand-in records; no GPU or MaterialX runtime is linked.
+// Rust port of `source/blender/nodes/shader/nodes/node_shader_background.cc` (Blender shader node definition).
+// Socket/property tables and the node's GPU/MaterialX decision logic are
+// expressed over local stand-in records; no GPU or MaterialX runtime is linked.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/nodes/node_shader_background.cc";
 pub const ORIGINAL_LINES: u32 = 68;

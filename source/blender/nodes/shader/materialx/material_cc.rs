@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/material.cc`: material export to MaterialX.
+// Rust port of `source/blender/nodes/shader/materialx/material.cc`: material export to MaterialX.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/material.cc";
 pub const ORIGINAL_LINES: u32 = 95;

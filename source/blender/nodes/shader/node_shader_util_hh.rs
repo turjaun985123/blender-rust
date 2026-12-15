@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/node_shader_util.hh`: shader node utility declarations.
+// Rust port of `source/blender/nodes/shader/node_shader_util.hh`: shader node utility declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/node_shader_util.hh";
 pub const ORIGINAL_LINES: u32 = 101;

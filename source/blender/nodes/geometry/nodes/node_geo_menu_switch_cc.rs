@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_menu_switch.cc`.
-//!
-//! Node: Menu Switch (`GeometryNodeMenuSwitch`) — Select from multiple inputs by name
-//! Original functions covered: get_compositor_operation, get_menu_switch_node_boolean_outputs_lazy_function, get_menu_switch_node_lazy_function, get_menu_switch_node_socket_usage_lazy_function, node_blend_read, node_blend_write, node_copy_storage, node_declare, node_free_storage, node_gather_link_searches, node_init, node_insert_link, node_internally_linked_input, node_layout, node_layout_ex, node_operators, node_register_type, node_rna, node_storage, node_type_storage.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_menu_switch.cc`.
+//
+// Node: Menu Switch (`GeometryNodeMenuSwitch`) — Select from multiple inputs by name
+// Original functions covered: get_compositor_operation, get_menu_switch_node_boolean_outputs_lazy_function, get_menu_switch_node_lazy_function, get_menu_switch_node_socket_usage_lazy_function, node_blend_read, node_blend_write, node_copy_storage, node_declare, node_free_storage, node_gather_link_searches, node_init, node_insert_link, node_internally_linked_input, node_layout, node_layout_ex, node_operators, node_register_type, node_rna, node_storage, node_type_storage.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_menu_switch.cc";

@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_list_get_item.cc`.
-//!
-//! Node: Get List Item (`GeometryNodeListGetItem`) — Retrieve a value from a list
-//! Original functions covered: get_single_item, get_socket_value_item, node_declare, node_gather_link_searches, node_geo_exec, node_init, node_layout, node_layout_ex, node_register, node_register_type, node_rna, node_storage, node_type_storage.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_list_get_item.cc`.
+//
+// Node: Get List Item (`GeometryNodeListGetItem`) — Retrieve a value from a list
+// Original functions covered: get_single_item, get_socket_value_item, node_declare, node_gather_link_searches, node_geo_exec, node_init, node_layout, node_layout_ex, node_register, node_register_type, node_rna, node_storage, node_type_storage.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_list_get_item.cc";

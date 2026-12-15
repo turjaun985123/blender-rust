@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_eval_log.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_eval_log.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_eval_log.hh";
 pub const ORIGINAL_LINES: u32 = 547;
 pub const STATUS: &str = "written-partial: allocator/thread-local storage, geometry/image log construction and warning propagation omitted";

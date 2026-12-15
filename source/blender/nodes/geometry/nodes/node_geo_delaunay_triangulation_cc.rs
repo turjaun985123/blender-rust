@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_delaunay_triangulation.cc`.
-//!
-//! Node: Delaunay Triangulation (`GeometryNodeDelaunayTriangulation`) — 
-//! Original functions covered: node_declare, get_cdt_output_type, accumulate_counts_to_offsets, group_point_mask, gather_2d_positions, calc_group_triangulation, calc_triangulations, accumulated_task_sizes, node_geo_exec, layer_field_context, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_delaunay_triangulation.cc`.
+//
+// Node: Delaunay Triangulation (`GeometryNodeDelaunayTriangulation`) — 
+// Original functions covered: node_declare, get_cdt_output_type, accumulate_counts_to_offsets, group_point_mask, gather_2d_positions, calc_group_triangulation, calc_triangulations, accumulated_task_sizes, node_geo_exec, layer_field_context, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_delaunay_triangulation.cc";

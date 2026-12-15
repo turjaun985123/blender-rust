@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/value_elem.cc`: element-variant lookup/conversion between socket types.
+// Rust port of `source/blender/nodes/intern/value_elem.cc`: element-variant lookup/conversion between socket types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/value_elem.cc";
 pub const ORIGINAL_LINES: u32 = 104;

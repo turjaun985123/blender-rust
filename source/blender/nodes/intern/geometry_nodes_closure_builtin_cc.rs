@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_closure_builtin.cc`
-//! (upstream 7d892b4e). Multi-functions backing builtin closures (float /
-//! vector / RGB curves, color ramp), each copying its curve/ramp data so
-//! closure lifetime is decoupled from the source. Evaluation is over
-//! stand-in piecewise-linear tables; signatures, zero defaults and the
-//! RGB alpha pass-through mirror upstream.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_closure_builtin.cc`
+// (upstream 7d892b4e). Multi-functions backing builtin closures (float /
+// vector / RGB curves, color ramp), each copying its curve/ramp data so
+// closure lifetime is decoupled from the source. Evaluation is over
+// stand-in piecewise-linear tables; signatures, zero defaults and the
+// RGB alpha pass-through mirror upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/geometry_nodes_closure_builtin.cc";
 pub const ORIGINAL_LINES: u32 = 237;

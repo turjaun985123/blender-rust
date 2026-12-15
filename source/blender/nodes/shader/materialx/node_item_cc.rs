@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/shader/materialx/node_item.cc`: MaterialX item arithmetic, conversion and node creation over expression records.
+// Rust port of `source/blender/nodes/shader/materialx/node_item.cc`: MaterialX item arithmetic, conversion and node creation over expression records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/shader/materialx/node_item.cc";
 pub const ORIGINAL_LINES: u32 = 1169;

@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/nodes/intern/eval_log.cc` (upstream
-//! 7d892b4e). Evaluation log: per-socket value logs (geometry/field/
-//! grid/bundle/closure/list/image/string), node warnings with
-//! propagation, execution times, viewer logs, used named attributes,
-//! debug messages, gizmo nodes, layer names and image previews, reduced
-//! from tree loggers into tree logs. Values are stand-in records; the
-//! reduction rules mirror upstream.
+// Rust port of `source/blender/nodes/intern/eval_log.cc` (upstream
+// 7d892b4e). Evaluation log: per-socket value logs (geometry/field/
+// grid/bundle/closure/list/image/string), node warnings with
+// propagation, execution times, viewer logs, used named attributes,
+// debug messages, gizmo nodes, layer names and image previews, reduced
+// from tree loggers into tree logs. Values are stand-in records; the
+// reduction rules mirror upstream.
 
 use std::collections::BTreeMap;
 

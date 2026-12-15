@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_to_points.cc` (upstream 7d892b4e).
-//! Mesh to Points: point cloud from vertices/edges/faces/corners with position+radius fields.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_mesh_to_points.cc` (upstream 7d892b4e).
+// Mesh to Points: point cloud from vertices/edges/faces/corners with position+radius fields.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_mesh_to_points.cc";
 pub const ORIGINAL_LINES: u32 = 289;

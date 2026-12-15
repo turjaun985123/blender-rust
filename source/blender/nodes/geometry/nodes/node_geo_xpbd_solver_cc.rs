@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_xpbd_solver.cc`
-//! (upstream 7d892b4e). XPBD Solver node (experimental): declaration,
-//! world/solver-data bundle types, and the solver step over particle
-//! stand-ins — inertial update, distance/pin/damping constraint solve
-//! with compliance and lambda accumulation, velocity update, residual
-//! error. Mesh colliders, rods, rotations and BVH contact gathering are
-//! represented as data records; the particle core mirrors upstream
-//! constants and substep/iteration structure.
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_xpbd_solver.cc`
+// (upstream 7d892b4e). XPBD Solver node (experimental): declaration,
+// world/solver-data bundle types, and the solver step over particle
+// stand-ins — inertial update, distance/pin/damping constraint solve
+// with compliance and lambda accumulation, velocity update, residual
+// error. Mesh colliders, rods, rotations and BVH contact gathering are
+// represented as data records; the particle core mirrors upstream
+// constants and substep/iteration structure.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/geometry/nodes/node_geo_xpbd_solver.cc";

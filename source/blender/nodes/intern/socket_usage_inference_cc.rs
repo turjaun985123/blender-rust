@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/socket_usage_inference.cc`: which sockets are used / visible / disabled.
+// Rust port of `source/blender/nodes/intern/socket_usage_inference.cc`: which sockets are used / visible / disabled.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/socket_usage_inference.cc";
 pub const ORIGINAL_LINES: u32 = 1171;

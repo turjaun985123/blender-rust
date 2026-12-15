@@ -1,8 +1,8 @@
-//! Accumulate Field: grouped prefix/suffix/total accumulation.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Accumulate Field: grouped prefix/suffix/total accumulation.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_accumulate_field.cc";
 pub const ORIGINAL_LINES: u32 = 453;

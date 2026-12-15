@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_math_functions.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_math_functions.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_math_functions.hh";
 pub const ORIGINAL_LINES: u32 = 42;
 pub const STATUS: &str = "written-partial: operation info tables in .cc omitted, common operations kept";

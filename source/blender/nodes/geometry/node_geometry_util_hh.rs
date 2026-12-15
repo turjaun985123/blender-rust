@@ -1,8 +1,8 @@
-//! Geometry node utility declarations: poll, type base, enum filters, OpenVDB errors.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Geometry node utility declarations: poll, type base, enum filters, OpenVDB errors.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/node_geometry_util.hh";
 pub const ORIGINAL_LINES: u32 = 79;

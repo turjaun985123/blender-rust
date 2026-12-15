@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_geometry_exec.cc`: geometry node execution params checks/logging.
+// Rust port of `source/blender/nodes/intern/node_geometry_exec.cc`: geometry node execution params checks/logging.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_geometry_exec.cc";
 pub const ORIGINAL_LINES: u32 = 264;
 pub const STATUS: &str = "written-partial: GeometrySet/eval-log/depsgraph represented by component summaries and warning log";

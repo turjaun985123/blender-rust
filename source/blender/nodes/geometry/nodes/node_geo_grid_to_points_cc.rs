@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_to_points.cc`.
-//!
-//! Node: Grid to Points (`GeometryNodeGridToPoints`) — Generate a point cloud from a volume grid's active voxels
-//! Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_init, node_layout, node_register, node_rna, process_internal_node, process_leaf_node, process_tree.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_grid_to_points.cc`.
+//
+// Node: Grid to Points (`GeometryNodeGridToPoints`) — Generate a point cloud from a volume grid's active voxels
+// Original functions covered: node_declare, node_gather_link_search_ops, node_geo_exec, node_init, node_layout, node_register, node_rna, process_internal_node, process_leaf_node, process_tree.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_grid_to_points.cc";

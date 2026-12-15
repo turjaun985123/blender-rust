@@ -1,10 +1,10 @@
-//! Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_geometry_to_instance.cc`.
-//!
-//! Node: Geometry to Instance (`GeometryNodeGeometryToInstance`) — Convert each input geometry into an instance, which can be much faster than the Join Geometry node when the inputs are large
-//! Original functions covered: node_declare, node_geo_exec, node_register.
-//! Sockets/properties below transcribe the original declaration;
-//! execution runs over the stand-in geometry/context types in this
-//! file (self-contained, not yet module-wired).
+// Rust conversion of upstream Blender file `source/blender/nodes/geometry/nodes/node_geo_geometry_to_instance.cc`.
+//
+// Node: Geometry to Instance (`GeometryNodeGeometryToInstance`) — Convert each input geometry into an instance, which can be much faster than the Join Geometry node when the inputs are large
+// Original functions covered: node_declare, node_geo_exec, node_register.
+// Sockets/properties below transcribe the original declaration;
+// execution runs over the stand-in geometry/context types in this
+// file (self-contained, not yet module-wired).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_geometry_to_instance.cc";

@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/nodes/NOD_inverse_eval_run.hh` (upstream 7d892b4e).
-//! Node definitions / execution logic over local stand-in types; no copied C++.
+// Rust mirror of `source/blender/nodes/NOD_inverse_eval_run.hh` (upstream 7d892b4e).
+// Node definitions / execution logic over local stand-in types; no copied C++.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/NOD_inverse_eval_run.hh";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written-partial: modifier/object update and eval-log lookup reduced to stand-ins";

@@ -1,8 +1,8 @@
-//! Attribute Statistic: mean/median/sum/min/max/range/stddev/variance.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Attribute Statistic: mean/median/sum/min/max/range/stddev/variance.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_attribute_statistic.cc";
 pub const ORIGINAL_LINES: u32 = 390;

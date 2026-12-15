@@ -1,8 +1,8 @@
-//! Bone Info: pose/rest transforms and bone properties by name.
-//!
-//! Self-contained Rust model over stand-in geometry/value types: socket and
-//! property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
-//! No upstream code is copied.
+// Bone Info: pose/rest transforms and bone properties by name.
+//
+// Self-contained Rust model over stand-in geometry/value types: socket and
+// property tables plus execution logic not needing real BKE/DNA/depsgraph/UI.
+// No upstream code is copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_bone_info.cc";
 pub const ORIGINAL_LINES: u32 = 409;

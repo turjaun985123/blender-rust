@@ -1,4 +1,4 @@
-//! Rust port of `source/blender/nodes/intern/node_register.cc`: registering undefined/zone/socket/tree/node types.
+// Rust port of `source/blender/nodes/intern/node_register.cc`: registering undefined/zone/socket/tree/node types.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/intern/node_register.cc";
 pub const ORIGINAL_LINES: u32 = 186;
 pub const STATUS: &str = "written-partial: global type registries represented by an ordered registration log";

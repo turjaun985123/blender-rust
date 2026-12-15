@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/intern/geometry_nodes_bundle_tests.cc`
-//! (upstream 7d892b4e). The nine upstream BundleTest cases, ported as
-//! Rust tests over a self-contained bundle stand-in implementing the
-//! same path/add/override/remove/conversion semantics they assert.
+// Rust port of `source/blender/nodes/intern/geometry_nodes_bundle_tests.cc`
+// (upstream 7d892b4e). The nine upstream BundleTest cases, ported as
+// Rust tests over a self-contained bundle stand-in implementing the
+// same path/add/override/remove/conversion semantics they assert.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/nodes/intern/geometry_nodes_bundle_tests.cc";

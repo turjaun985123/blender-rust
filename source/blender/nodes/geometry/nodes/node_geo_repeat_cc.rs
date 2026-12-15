@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/nodes/geometry/nodes/node_geo_repeat.cc` (upstream 7d892b4e).
-//! Repeat zone: iterate a node group body N times carrying item state.
-//! Node/socket/property definition tables plus execution logic over
-//! stand-in geometry/value types (no upstream code copied).
+// Rust port of `source/blender/nodes/geometry/nodes/node_geo_repeat.cc` (upstream 7d892b4e).
+// Repeat zone: iterate a node group body N times carrying item state.
+// Node/socket/property definition tables plus execution logic over
+// stand-in geometry/value types (no upstream code copied).
 
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/geometry/nodes/node_geo_repeat.cc";
 pub const ORIGINAL_LINES: u32 = 373;
