@@ -1,0 +1,21 @@
+# Wave 1 — blenlib code writing ledger
+
+Standing orders (user, 2026-12-15): "no build untill write 100% of codes" +
+"but push continuous". Write-only: no build, no CI, zero CI runs until 100%
+of code is written. Everything here is **written, unverified**.
+
+Scope: `source/blender/blenlib` — 517 files, 206,166 original lines
+(manifest count; upstream Blender main 7d892b4e). Partitioned into 25
+thematic batches (~10k original lines each): math 1–5, containers-memory
+6–9, string-path-file 10–11, threading-time-system 12, spatial-geometry
+13–16, platform-core 17, misc 18–20, tests 21–25.
+
+Status meanings: `written` = public API + core logic implemented in Rust;
+`written-partial` = implemented with named omissions in the file;
+`stub` = scaffold only. Template/generic filler counts zero.
+
+| Batch | Area | Files | Written | Partial | Rust lines | Commit |
+|---|---|---|---|---|---|---|
+| 5 | math (small) | 9 | 7 | 2 | 1,298 | (this commit) |
+
+Cumulative: 7 written + 2 written-partial of 517; 508 stub remaining.
