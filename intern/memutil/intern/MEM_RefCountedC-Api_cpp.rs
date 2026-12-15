@@ -1,20 +1,132 @@
-//! Scaffold stub for upstream Blender file `intern/memutil/intern/MEM_RefCountedC-Api.cpp`.
+//! Conversion of upstream Blender file `intern/memutil/intern/MEM_RefCountedC-Api.cpp`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The three C functions forwarding to `MEM_RefCounted`'s methods, each
+//! null-tolerant: a null shared-object pointer yields 0. The counter type
+//! is duplicated here in miniature (each converted file is
+//! self-contained); `Option<&mut MemRefCounted>` plays the role of the
+//! possibly-null `MEM_TRefCountedObjectPtr`, and self-destruction at zero
+//! is modelled by an optional callback plus a destroyed flag.
 
-/// Path of the original file in the upstream Blender repository.
+#![allow(non_snake_case)]
+
 pub const ORIGINAL_PATH: &str = "intern/memutil/intern/MEM_RefCountedC-Api.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 25;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Miniature of `MEM_RefCounted`: count starts at 1, self-destructs
+/// (callback fires, object inert) when the count reaches zero.
+pub struct MemRefCounted {
+    ref_count: i32,
+    on_destroy: Option<Box<dyn FnOnce()>>,
+    destroyed: bool,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] MEM_RefCountedGetRef
-// - [ ] MEM_RefCountedIncRef
-// - [ ] MEM_RefCountedDecRef
+impl std::fmt::Debug for MemRefCounted {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MemRefCounted")
+            .field("ref_count", &self.ref_count)
+            .field("destroyed", &self.destroyed)
+            .finish_non_exhaustive()
+    }
+}
+
+impl Default for MemRefCounted {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl MemRefCounted {
+    pub fn new() -> Self {
+        Self {
+            ref_count: 1,
+            on_destroy: None,
+            destroyed: false,
+        }
+    }
+
+    pub fn with_on_destroy<F: FnOnce() + 'static>(on_destroy: F) -> Self {
+        Self {
+            ref_count: 1,
+            on_destroy: Some(Box::new(on_destroy)),
+            destroyed: false,
+        }
+    }
+
+    pub fn get_ref(&self) -> i32 {
+        self.ref_count
+    }
+
+    pub fn inc_ref(&mut self) -> i32 {
+        if self.destroyed {
+            return 0;
+        }
+        self.ref_count += 1;
+        self.ref_count
+    }
+
+    pub fn dec_ref(&mut self) -> i32 {
+        if self.destroyed {
+            return 0;
+        }
+        self.ref_count -= 1;
+        if self.ref_count == 0 {
+            self.destroyed = true;
+            if let Some(on_destroy) = self.on_destroy.take() {
+                on_destroy();
+            }
+            return 0;
+        }
+        self.ref_count
+    }
+
+    pub fn is_destroyed(&self) -> bool {
+        self.destroyed
+    }
+}
+
+/// `MEM_RefCountedGetRef`: reference count, or 0 for a null pointer.
+pub fn MEM_RefCountedGetRef(shared: Option<&MemRefCounted>) -> i32 {
+    shared.map_or(0, |obj| obj.get_ref())
+}
+
+/// `MEM_RefCountedIncRef`: increment and return the new count, or 0 for
+/// a null pointer.
+pub fn MEM_RefCountedIncRef(shared: Option<&mut MemRefCounted>) -> i32 {
+    shared.map_or(0, |obj| obj.inc_ref())
+}
+
+/// `MEM_RefCountedDecRef`: decrement (destroying at zero) and return the
+/// new count, or 0 for a null pointer.
+pub fn MEM_RefCountedDecRef(shared: Option<&mut MemRefCounted>) -> i32 {
+    shared.map_or(0, |obj| obj.dec_ref())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+    use std::rc::Rc;
+
+    #[test]
+    fn null_pointer_yields_zero() {
+        assert_eq!(MEM_RefCountedGetRef(None), 0);
+        assert_eq!(MEM_RefCountedIncRef(None), 0);
+        assert_eq!(MEM_RefCountedDecRef(None), 0);
+    }
+
+    #[test]
+    fn forwards_to_counter_methods() {
+        let fired = Rc::new(Cell::new(false));
+        let flag = Rc::clone(&fired);
+        let mut obj = MemRefCounted::with_on_destroy(move || flag.set(true));
+        assert_eq!(MEM_RefCountedGetRef(Some(&obj)), 1);
+        assert_eq!(MEM_RefCountedIncRef(Some(&mut obj)), 2);
+        assert_eq!(MEM_RefCountedDecRef(Some(&mut obj)), 1);
+        assert!(!fired.get());
+        assert_eq!(MEM_RefCountedDecRef(Some(&mut obj)), 0);
+        assert!(fired.get());
+        assert!(obj.is_destroyed());
+        assert_eq!(MEM_RefCountedGetRef(Some(&obj)), 0);
+    }
+}

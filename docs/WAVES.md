@@ -92,4 +92,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/slim (Wave 23) | 19 | 3 | 0 | 3,741 | intern/slim |
 
-Cumulative: 3788 written + 4547 written-partial + 3445 stub = 11,782.
+| intern/memutil (Wave 23) | 7 | 3 | 0 | 2,684 | intern/memutil |
+
+Cumulative: 3795 written + 4550 written-partial + 3435 stub = 11,782.
