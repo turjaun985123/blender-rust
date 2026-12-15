@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_camera.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_camera.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_camera.cc";
 pub const ORIGINAL_LINES: u32 = 132;
 pub const STATUS: &str = "written-partial: pxr UsdGeomCamera authoring, evaluated scene/render settings access, sparse value writer";

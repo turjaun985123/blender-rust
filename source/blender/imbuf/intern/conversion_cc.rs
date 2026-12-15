@@ -1,5 +1,5 @@
-//! Byte<->float pixel buffer conversion, grayscale, saturation.
-//! OCIO colorspace conversion is behind [`ColorProcessor`].
+// Byte<->float pixel buffer conversion, grayscale, saturation.
+// OCIO colorspace conversion is behind [`ColorProcessor`].
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/conversion.cc";
 pub const ORIGINAL_LINES: u32 = 452;
 pub const STATUS: &str = "written-partial: OCIO ColormanageProcessor behind ColorProcessor trait; threading::parallel_for is sequential";

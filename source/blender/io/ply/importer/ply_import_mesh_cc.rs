@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/importer/ply_import_mesh.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/importer/ply_import_mesh.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/importer/ply_import_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 195;
 pub const STATUS: &str = "written-partial: mesh datablock replaced by stand-in; validation/merge logic real";

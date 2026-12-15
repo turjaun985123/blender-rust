@@ -1,4 +1,4 @@
-//! SPZ file headers: magic, flags, packed (v2/v3) and NGSP (v4) header layouts.
+// SPZ file headers: magic, flags, packed (v2/v3) and NGSP (v4) header layouts.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_header.hh";
 pub const ORIGINAL_LINES: u32 = 53;

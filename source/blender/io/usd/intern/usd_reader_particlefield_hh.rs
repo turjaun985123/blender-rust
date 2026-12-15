@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_particlefield.hh`: 3D
-//! Gaussian-splat particle-field reader declaration.
+// Rust counterpart of upstream `usd_reader_particlefield.hh`: 3D
+// Gaussian-splat particle-field reader declaration.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_particlefield.hh";
 pub const ORIGINAL_LINES: u32 = 45;

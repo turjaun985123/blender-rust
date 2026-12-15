@@ -1,8 +1,8 @@
-//! Jump flooding: nearest seed texel for every pixel. Implementation: CPU passes plus GPU dispatch plans.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Jump flooding: nearest seed texel for every pixel. Implementation: CPU passes plus GPU dispatch plans.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/intern/jump_flooding.cc";
 pub const ORIGINAL_LINES: u32 = 148;

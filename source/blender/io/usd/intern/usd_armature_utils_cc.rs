@@ -1,4 +1,4 @@
-//! Armature USD utilities: fcurve creation/sampling, recursive bone visiting, deform-bone map with parents, joint path building, pose joints, armature modifier queries.
+// Armature USD utilities: fcurve creation/sampling, recursive bone visiting, deform-bone map with parents, joint path building, pose joints, armature modifier queries.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_armature_utils.cc";
 pub const ORIGINAL_LINES: u32 = 216;

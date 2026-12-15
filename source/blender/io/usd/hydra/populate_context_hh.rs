@@ -1,4 +1,4 @@
-//! Populate context: object identity, caches, path naming scheme and emit bookkeeping for one populate update.
+// Populate context: object identity, caches, path naming scheme and emit bookkeeping for one populate update.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/populate_context.hh";
 pub const ORIGINAL_LINES: u32 = 158;

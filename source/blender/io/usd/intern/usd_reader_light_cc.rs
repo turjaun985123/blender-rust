@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_light.cc`: converts UsdLux
-//! disk/rect/sphere/distant lights to Blender lights.
+// Rust counterpart of upstream `usd_reader_light.cc`: converts UsdLux
+// disk/rect/sphere/distant lights to Blender lights.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_light.cc";
 pub const ORIGINAL_LINES: u32 = 254;

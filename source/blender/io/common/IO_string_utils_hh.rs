@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_string_utils.hh`.
-//! Text parsing utilities used by importers; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_string_utils.hh`.
+// Text parsing utilities used by importers; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_string_utils.hh";
 pub const ORIGINAL_LINES: u32 = 118;
 pub const STATUS: &str = "written-partial: pointer-pair API expressed as byte-slice offsets (see string_utils.cc)";

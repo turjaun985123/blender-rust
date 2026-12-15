@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/source_processor_test.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/source_processor_test.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/source_processor_test.cc";
 pub const ORIGINAL_LINES: u32 = 26;
 pub const STATUS: &str = "written";

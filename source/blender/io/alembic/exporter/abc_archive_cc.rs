@@ -1,13 +1,13 @@
-//! Rust mirror of upstream Blender
-//! `source/blender/io/alembic/exporter/abc_archive.cc`.
-//!
-//! The original builds the Alembic `OArchive` for export: archive metadata
-//! (application, user description, Blender version, FPS, date), shutter
-//! sampling / time-sampling construction for transforms and shapes, the
-//! merged set of frames to export, and the archive bounding-box property.
-//! All of that logic is implemented here over stand-ins; actually opening
-//! the Ogawa archive file through the external Alembic library is the named
-//! omission in [`STATUS`].
+// Rust mirror of upstream Blender
+// `source/blender/io/alembic/exporter/abc_archive.cc`.
+//
+// The original builds the Alembic `OArchive` for export: archive metadata
+// (application, user description, Blender version, FPS, date), shutter
+// sampling / time-sampling construction for transforms and shapes, the
+// merged set of frames to export, and the archive bounding-box property.
+// All of that logic is implemented here over stand-ins; actually opening
+// the Ogawa archive file through the external Alembic library is the named
+// omission in [`STATUS`].
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_archive.cc";

@@ -1,7 +1,7 @@
-//! OpenEXR single/multi-layer read/write: compression mapping, DWA
-//! quality, half conversion, metadata filtering, chromaticities,
-//! channel-name parsing into layers/passes/views, ppm/fps, windows.
-//! Codec file I/O is behind [`ExrProvider`].
+// OpenEXR single/multi-layer read/write: compression mapping, DWA
+// quality, half conversion, metadata filtering, chromaticities,
+// channel-name parsing into layers/passes/views, ppm/fps, windows.
+// Codec file I/O is behind [`ExrProvider`].
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/openexr/openexr_api.cpp";
 pub const ORIGINAL_LINES: u32 = 2767;
 pub const STATUS: &str = "written-partial: OpenEXR/Imath library I/O behind ExrProvider trait; compression/half/metadata/channel-parsing/colorspace logic ported";

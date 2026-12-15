@@ -1,15 +1,15 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/colormanagement.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/colormanagement.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/colormanagement.cc";
 pub const ORIGINAL_LINES: u32 = 4322;
 pub const STATUS: &str = "written-partial: OCIO config parsing/processor, GPU GLSL draw, ICC profile generation and Main working-space conversion behind OcioProcessorProvider trait; config/display/view/look tables, role resolution, validation, matrices, CICP, blackbody/wavelength implemented";
 
-//! Color management implementation: config tables (colorspaces, displays,
-//! views, looks), role resolution, settings validation, transform
-//! processors, CICP/interop mapping, working-space handling, filepath
-//! rules, whitepoint, blackbody and wavelength color tables.
+// Color management implementation: config tables (colorspaces, displays,
+// views, looks), role resolution, settings validation, transform
+// processors, CICP/interop mapping, working-space handling, filepath
+// rules, whitepoint, blackbody and wavelength color tables.
 
 pub const BCM_CONFIG_FILE: &str = "config.ocio";
 pub const MAX_COLORSPACE_NAME: usize = 64;

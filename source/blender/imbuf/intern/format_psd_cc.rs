@@ -1,4 +1,4 @@
-//! PSD load-only via OpenImageIO.
+// PSD load-only via OpenImageIO.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_psd.cc";
 pub const ORIGINAL_LINES: u32 = 43;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait";

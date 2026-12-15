@@ -1,13 +1,13 @@
-//! Rust mirror of upstream Blender `source/blender/io/alembic/ABC_alembic.h`.
-//!
-//! The original is the public Alembic C++ API header (`namespace blender`):
-//! forward-declared DNA/cache types, the export/import/read parameter
-//! structs, and the `ABC_*` entry points implemented in
-//! `intern/alembic_capi.cc` and `exporter/abc_export_capi.cc` on top of the
-//! external Alembic library. Here the parameter structs are real data with
-//! the original field order, the opaque types are stand-ins, and the entry
-//! points form the [`AlembicBackend`] trait a real Alembic binding would
-//! implement; no Alembic library is linked.
+// Rust mirror of upstream Blender `source/blender/io/alembic/ABC_alembic.h`.
+//
+// The original is the public Alembic C++ API header (`namespace blender`):
+// forward-declared DNA/cache types, the export/import/read parameter
+// structs, and the `ABC_*` entry points implemented in
+// `intern/alembic_capi.cc` and `exporter/abc_export_capi.cc` on top of the
+// external Alembic library. Here the parameter structs are real data with
+// the original field order, the opaque types are stand-ins, and the entry
+// points form the [`AlembicBackend`] trait a real Alembic binding would
+// implement; no Alembic library is linked.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/ABC_alembic.h";

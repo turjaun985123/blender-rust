@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io_export_pdf.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io_export_pdf.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/grease_pencil/intern/grease_pencil_io_export_pdf.cc";
 pub const ORIGINAL_LINES: u32 = 361;
 pub const STATUS: &str = "written-partial: libharu replaced by minimal PDF text generation; scene traversal stand-in";

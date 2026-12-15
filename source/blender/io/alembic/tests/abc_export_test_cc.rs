@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/tests/abc_export_test.cc`.
-//! Test cases preserved; archive/scene/depsgraph replaced by a
-//! stand-in implementing the same frame-sampling computation.
-//! Tests written, not run.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/tests/abc_export_test.cc`.
+// Test cases preserved; archive/scene/depsgraph replaced by a
+// stand-in implementing the same frame-sampling computation.
+// Tests written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/tests/abc_export_test.cc";
 pub const ORIGINAL_LINES: u32 = 162;
 pub const STATUS: &str = "written-partial: Alembic archive writing behind stand-in frame sampler; time-sample cases preserved";

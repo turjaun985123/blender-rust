@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/cache/final_image_cache.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
-//! cache logic is ported, job/threading/GPU work is modelled as state.
-//! Omissions: ImBuf as record; implementation in final_image_cache_cc port.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/cache/final_image_cache.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+// cache logic is ported, job/threading/GPU work is modelled as state.
+// Omissions: ImBuf as record; implementation in final_image_cache_cc port.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/cache/final_image_cache.hh";
 pub const ORIGINAL_LINES: u32 = 56;

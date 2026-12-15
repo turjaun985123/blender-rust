@@ -156,3 +156,11 @@ Wired 2026-12-15 after nodes green. Isolated crates `crates/draw` (564 modules; 
 | 2026-12-16 | 6b615d14 | 49612593203 | cargo check + test | draw check 0, tests 1030 pass/23 fail; gpu check 0, root+intern green, backends 378/380 then timeout — 2 hanging gl_state tests | 19 | 0 | failure |
 | 2026-12-16 | 427f3a35 | 49614100155 | cargo check + test | draw 1052 pass/1 fail; gpu backends GREEN 380 (hang fixed), shader_tool 236/16, shaders 1016/5 | 19 | 0 | failure |
 | 2026-12-16 | cbee4997 | 49615077230 | cargo check + test | draw GREEN 7+638+408=1053 (+lut 1); gpu shader_tool 248/4, shaders 1018/3 (4 distinct files) | 19 | 0 | failure — gpu shader_tool only |
+| 2026-12-16 | f95840f2 | 49616218181 | cargo check + test | 0 | 19/5 | 0 | **success — draw GREEN 1053+lut1, gpu GREEN 71+135+380+252+1021=1859; 13 modules green** |
+
+## compositor (375) + sequencer (97) + io (350) + imbuf (156)
+
+Wired 2026-12-16 after draw+gpu green. Isolated crates per module.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

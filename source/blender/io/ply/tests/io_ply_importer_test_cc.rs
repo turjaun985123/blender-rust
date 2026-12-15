@@ -1,4 +1,4 @@
-//! PLY importer buffer-refill test: a deliberately tiny read buffer over wireframe-cube PLY data, checking the edge list for ASCII and binary variants.
+// PLY importer buffer-refill test: a deliberately tiny read buffer over wireframe-cube PLY data, checking the edge list for ASCII and binary variants.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/tests/io_ply_importer_test.cc";
 pub const ORIGINAL_LINES: u32 = 77;

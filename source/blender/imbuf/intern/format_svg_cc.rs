@@ -1,5 +1,5 @@
-//! SVG thumbnail rasterization only; full ImBuf loading deliberately
-//! unsupported (would need resolution options, see upstream #109567).
+// SVG thumbnail rasterization only; full ImBuf loading deliberately
+// unsupported (would need resolution options, see upstream #109567).
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_svg.cc";
 pub const ORIGINAL_LINES: u32 = 67;
 pub const STATUS: &str = "written-partial: SVG parser/rasterizer behind SvgProvider trait; thumbnail scaling/flip ported";

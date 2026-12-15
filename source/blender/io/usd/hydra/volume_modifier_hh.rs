@@ -1,4 +1,4 @@
-//! Fluid-modifier volume fields interface: gas-domain lookup and VDB cache resolution.
+// Fluid-modifier volume fields interface: gas-domain lookup and VDB cache resolution.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/volume_modifier.hh";
 pub const ORIGINAL_LINES: u32 = 44;

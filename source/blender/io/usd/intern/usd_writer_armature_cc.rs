@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_armature.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_armature.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_armature.cc";
 pub const ORIGINAL_LINES: u32 = 229;
 pub const STATUS: &str = "written-partial: pxr UsdSkel skeleton/animation authoring and transform decomposition, pose-channel access, action lookup";

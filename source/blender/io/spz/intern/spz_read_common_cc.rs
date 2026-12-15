@@ -1,4 +1,4 @@
-//! SPZ axis conversion RUB to Blender RFU, including analytic SH band rotation matrices for R_x(+pi/2), bands 1..4.
+// SPZ axis conversion RUB to Blender RFU, including analytic SH band rotation matrices for R_x(+pi/2), bands 1..4.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read_common.cc";
 pub const ORIGINAL_LINES: u32 = 149;

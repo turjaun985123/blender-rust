@@ -1,4 +1,4 @@
-//! Hydra material building interface.
+// Hydra material building interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/material.hh";
 pub const ORIGINAL_LINES: u32 = 19;

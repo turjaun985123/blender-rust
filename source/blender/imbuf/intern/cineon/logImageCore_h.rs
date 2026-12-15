@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logImageCore.h` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logImageCore.h` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/logImageCore.h";
 pub const ORIGINAL_LINES: u32 = 164;
 pub const STATUS: &str = "written";
 
-//! Log-image core types: elements, file state, transfer/descriptor enums,
-//! endian swapping and quantization helpers.
+// Log-image core types: elements, file state, transfer/descriptor enums,
+// endian swapping and quantization helpers.
 
 #[cfg(windows)]
 pub const PATHSEP_CHAR: char = '\\';

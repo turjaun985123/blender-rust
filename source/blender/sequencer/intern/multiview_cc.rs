@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/multiview.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/multiview.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/multiview.cc";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";
 
-//! Multi-view (stereo) filename helpers.
+// Multi-view (stereo) filename helpers.
 
 // eImageFormat_ViewsFormat values (DNA_image_types.h order).
 pub const R_IMF_VIEWS_INDIVIDUAL: u32 = 0;

@@ -1,10 +1,10 @@
-//! Rust mirror of upstream Blender `source/blender/io/alembic/CMakeLists.txt`.
-//!
-//! The original declares the `bf_io_alembic` library: include directories,
-//! the source/header list (intern readers, exporter writers, public header),
-//! link libraries, and a gtest suite gated on `WITH_GTESTS`. This module
-//! encodes those lists as data with small query helpers; actually invoking
-//! CMake / compiling is out of scope for a data mirror.
+// Rust mirror of upstream Blender `source/blender/io/alembic/CMakeLists.txt`.
+//
+// The original declares the `bf_io_alembic` library: include directories,
+// the source/header list (intern readers, exporter writers, public header),
+// link libraries, and a gtest suite gated on `WITH_GTESTS`. This module
+// encodes those lists as data with small query helpers; actually invoking
+// CMake / compiling is out of scope for a data mirror.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/CMakeLists.txt";

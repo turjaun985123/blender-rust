@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/movie/tests/ffmpeg_cpu_flags.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/movie/tests/ffmpeg_cpu_flags.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/tests/ffmpeg_cpu_flags.cc";
 pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written-partial: flags come from a supplied mask, no libavutil call";

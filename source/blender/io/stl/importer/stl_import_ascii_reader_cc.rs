@@ -1,4 +1,4 @@
-//! ASCII STL reader: token scanner over the file text, facet normals and vertex triples feeding the mesh helper.
+// ASCII STL reader: token scanner over the file text, facet normals and vertex triples feeding the mesh helper.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_ascii_reader.cc";
 pub const ORIGINAL_LINES: u32 = 159;

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_export_capi.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_export_capi.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_export_capi.cc";
 pub const ORIGINAL_LINES: u32 = 268;
 pub const STATUS: &str = "written-partial: depsgraph, window-manager job and archive creation behind AbcExportProvider trait; job flow, frame loop and cancellation preserved";

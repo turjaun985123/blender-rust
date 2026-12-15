@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_fallback_config.cc";
 pub const ORIGINAL_LINES: u32 = 105;
 pub const STATUS: &str = "written-partial: fallback config represented as data, not OCIO YAML text";

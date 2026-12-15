@@ -1,9 +1,9 @@
-//! Rust counterpart of upstream `usd_colorspace_utils.cc`.
-//!
-//! The OCIO color-management calls are modeled by a small registry of
-//! named colorspaces, each with an interop ID and a to-scene-linear
-//! transform. The decision logic (when to convert, which token wins,
-//! which role name to assign) follows the upstream implementation.
+// Rust counterpart of upstream `usd_colorspace_utils.cc`.
+//
+// The OCIO color-management calls are modeled by a small registry of
+// named colorspaces, each with an interop ID and a to-scene-linear
+// transform. The decision logic (when to convert, which token wins,
+// which role name to assign) follows the upstream implementation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_colorspace_utils.cc";
 pub const ORIGINAL_LINES: u32 = 189;

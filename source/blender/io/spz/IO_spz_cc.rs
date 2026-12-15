@@ -1,4 +1,4 @@
-//! SPZ import entry points delegating to the importer.
+// SPZ import entry points delegating to the importer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/IO_spz.cc";
 pub const ORIGINAL_LINES: u32 = 25;

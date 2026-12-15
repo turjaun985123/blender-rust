@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/object_identifier_test.cc`.
-//! Test cases preserved with stand-in identifier/persistent-id types.
-//! Tests written, not run.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/object_identifier_test.cc`.
+// Test cases preserved with stand-in identifier/persistent-id types.
+// Tests written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/object_identifier_test.cc";
 pub const ORIGINAL_LINES: u32 = 209;
 pub const STATUS: &str = "written";

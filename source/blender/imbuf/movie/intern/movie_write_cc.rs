@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/movie/intern/movie_write.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/movie/intern/movie_write.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_write.cc";
 pub const ORIGINAL_LINES: u32 = 2395;
 pub const STATUS: &str = "written-partial: FFmpeg encode/mux/hw-encode replaced by validated plan + packet sink; audio mixing delegated";

@@ -1,10 +1,10 @@
-//! Rust counterpart of upstream `usd_instancing_utils.hh`: declaration of
-//! the scene-graph-instancing prototype rewrite.
-//!
-//! The rewrite turns defined prototype prims into abstract (`class`)
-//! prototypes: instances that referenced `/root/proto_001/Plane_0` are
-//! repointed at a copy under `/root/prototypes/Plane_0`, and the original
-//! prototype prim itself becomes an instance of that copy.
+// Rust counterpart of upstream `usd_instancing_utils.hh`: declaration of
+// the scene-graph-instancing prototype rewrite.
+//
+// The rewrite turns defined prototype prims into abstract (`class`)
+// prototypes: instances that referenced `/root/proto_001/Plane_0` are
+// repointed at a copy under `/root/prototypes/Plane_0`, and the original
+// prototype prim itself becomes an instance of that copy.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_instancing_utils.hh";
 pub const ORIGINAL_LINES: u32 = 87;

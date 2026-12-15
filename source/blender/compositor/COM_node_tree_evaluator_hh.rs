@@ -1,8 +1,8 @@
-//! Node tree evaluator: scheduling, pixel compile units, zones.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Node tree evaluator: scheduling, pixel compile units, zones.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_node_tree_evaluator.hh";
 pub const ORIGINAL_LINES: u32 = 324;

@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logmemfile.h` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logmemfile.h` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/logmemfile.h";
 pub const ORIGINAL_LINES: u32 = 27;
 pub const STATUS: &str = "written";
 
-//! Memory-file IO for log images: reading is from memory, writing to a
-//! file (here: an in-memory sink with the same cursor semantics).
+// Memory-file IO for log images: reading is from memory, writing to a
+// file (here: an in-memory sink with the same cursor semantics).
 
 #[derive(Clone, Debug, Default)]
 pub struct LogMemFile {

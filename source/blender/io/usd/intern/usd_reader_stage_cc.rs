@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_stage.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_stage.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_stage.cc";
 pub const ORIGINAL_LINES: u32 = 1010;
 pub const STATUS: &str = "written-partial: pxr stage traversal/prim typing, BKE collections/objects/modifiers, material reader and hook invocation";

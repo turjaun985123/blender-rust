@@ -1,4 +1,4 @@
-//! STL file writer interface: ASCII or binary triangle sink.
+// STL file writer interface: ASCII or binary triangle sink.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/exporter/stl_export_writer.hh";
 pub const ORIGINAL_LINES: u32 = 30;

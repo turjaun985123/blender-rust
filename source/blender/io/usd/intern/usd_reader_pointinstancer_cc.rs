@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_reader_pointinstancer.cc`: point
-//! instancer import into a point cloud plus an "Instances" geometry
-//! node group (Instance on Points over a Collection Info).
+// Rust counterpart of upstream `usd_reader_pointinstancer.cc`: point
+// instancer import into a point cloud plus an "Instances" geometry
+// node group (Instance on Points over a Collection Info).
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_pointinstancer.cc";
 pub const ORIGINAL_LINES: u32 = 342;

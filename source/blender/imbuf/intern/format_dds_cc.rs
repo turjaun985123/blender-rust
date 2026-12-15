@@ -1,4 +1,4 @@
-//! DDS via OpenImageIO, plus DXT1/3/5 compressed-data vertical flip.
+// DDS via OpenImageIO, plus DXT1/3/5 compressed-data vertical flip.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_dds.cc";
 pub const ORIGINAL_LINES: u32 = 374;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait; DXT flip and header parsing ported";

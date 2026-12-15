@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/otio/exporter/otio_export.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/otio/exporter/otio_export.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/exporter/otio_export.cc";
 pub const ORIGINAL_LINES: u32 = 629;
 pub const STATUS: &str = "written-partial: sequencer strip traversal replaced by stand-in strips; OTIO JSON generation real";

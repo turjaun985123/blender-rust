@@ -1,6 +1,6 @@
-//! Image-type detection from file headers, plus the known image /
-//! movie / audio extension lists. Header sniffing implements the
-//! magic-byte checks of the individual format loaders.
+// Image-type detection from file headers, plus the known image /
+// movie / audio extension lists. Header sniffing implements the
+// magic-byte checks of the individual format loaders.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/util.cc";
 pub const ORIGINAL_LINES: u32 = 190;

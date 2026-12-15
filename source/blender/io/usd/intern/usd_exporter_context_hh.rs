@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_exporter_context.hh`: state bundle
-//! handed to every USD writer during export.
+// Rust counterpart of upstream `usd_exporter_context.hh`: state bundle
+// handed to every USD writer during export.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_exporter_context.hh";
 pub const ORIGINAL_LINES: u32 = 48;

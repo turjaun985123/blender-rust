@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_hierarchy_iterator.cc`: decides
-//! which writers each hierarchy node gets, point-instancer prototype
-//! bookkeeping, and skel export mappings.
+// Rust counterpart of upstream `usd_hierarchy_iterator.cc`: decides
+// which writers each hierarchy node gets, point-instancer prototype
+// bookkeeping, and skel export mappings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_hierarchy_iterator.cc";
 pub const ORIGINAL_LINES: u32 = 504;

@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/IMB_filetype.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/IMB_filetype.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/IMB_filetype.hh";
 pub const ORIGINAL_LINES: u32 = 379;
 pub const STATUS: &str = "written-partial: format codecs behind ImFileType handler fn pointers supplied by caller; registry, extensions, capabilities and magic sniffers implemented";
 
-//! Generic file-type registry: per-format handlers, capabilities,
-//! extensions, and magic-number sniffing.
+// Generic file-type registry: per-format handlers, capabilities,
+// extensions, and magic-number sniffing.
 
 pub const IM_FTYPE_FLOAT: i32 = 1;
 pub const IM_MAX_SPACE: usize = 64;

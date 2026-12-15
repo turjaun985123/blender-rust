@@ -1,4 +1,4 @@
-//! Blend-shape USD utilities interface: temp weights primvar, shape-key queries, blend-shape creation, skeleton ensuring and animation remapping.
+// Blend-shape USD utilities interface: temp weights primvar, shape-key queries, blend-shape creation, skeleton ensuring and animation remapping.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_blend_shape_utils.hh";
 pub const ORIGINAL_LINES: u32 = 106;

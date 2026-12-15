@@ -1,15 +1,15 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cache.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cache.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cache.cc";
 pub const ORIGINAL_LINES: u32 = 616;
 pub const STATUS: &str = "written-partial: global MEM_CacheLimiter modeled as per-cache byte limit with priority eviction; visual segment points computed on demand";
 
-//! ImBuf cache: keyed store with a memory limiter. Items carry priority
-//! data; when the limit is exceeded, lowest-priority destroyable items are
-//! evicted first. Dirty/persistent buffers are never destroyed by the
-//! limiter, and persistent buffers count as zero size.
+// ImBuf cache: keyed store with a memory limiter. Items carry priority
+// data; when the limit is exceeded, lowest-priority destroyable items are
+// evicted first. Dirty/persistent buffers are never destroyed by the
+// limiter, and persistent buffers count as zero size.
 use std::collections::HashMap;
 use std::hash::Hash;
 

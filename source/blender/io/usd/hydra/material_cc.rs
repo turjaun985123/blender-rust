@@ -1,4 +1,4 @@
-//! Hydra material building: node/network data sources from surface, volume and displacement terminals, published under every render context plus universal; MaterialX with preview-surface fallback.
+// Hydra material building: node/network data sources from surface, volume and displacement terminals, published under every render context plus universal; MaterialX with preview-surface fallback.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/material.cc";
 pub const ORIGINAL_LINES: u32 = 237;

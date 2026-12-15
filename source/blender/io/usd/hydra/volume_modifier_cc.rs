@@ -1,4 +1,4 @@
-//! Fluid modifier volumes: evaluated gas-domain lookup, OpenVDB cache file naming per frame, grid field descriptors and geometry transform from domain scale and texspace.
+// Fluid modifier volumes: evaluated gas-domain lookup, OpenVDB cache file naming per frame, grid field descriptors and geometry transform from domain scale and texspace.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/volume_modifier.cc";
 pub const ORIGINAL_LINES: u32 = 102;

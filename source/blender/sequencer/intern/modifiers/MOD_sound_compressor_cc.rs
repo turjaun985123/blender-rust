@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_compressor.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_compressor.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/modifiers/MOD_sound_compressor.cc";
 pub const ORIGINAL_LINES: u32 = 66;
 pub const STATUS: &str = "written-partial: panel drawing modelled as a property plan; audio DSP lives outside this file upstream too (apply is null)";
 
-//! Sound compressor modifier: data defaults and panel layout.
-//! Upstream has no apply callback here; audio processing is elsewhere.
+// Sound compressor modifier: data defaults and panel layout.
+// Upstream has no apply callback here; audio processing is elsewhere.
 
 pub const SEQ_MODIFIER_TYPE_COMPRESSOR: u32 = 12;
 

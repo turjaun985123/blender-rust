@@ -1,4 +1,4 @@
-//! Hydra image caching interface.
+// Hydra image caching interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/image.hh";
 pub const ORIGINAL_LINES: u32 = 21;

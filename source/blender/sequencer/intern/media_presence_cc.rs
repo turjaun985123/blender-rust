@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/media_presence.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/media_presence.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/media_presence.cc";
 pub const ORIGINAL_LINES: u32 = 185;
 pub const STATUS: &str = "written-partial: filesystem existence checks modelled as a caller-supplied predicate; path absolutization modelled as join with blend dir";
 
-//! Cache of "is this strip's media missing on disk" answers.
+// Cache of "is this strip's media missing on disk" answers.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

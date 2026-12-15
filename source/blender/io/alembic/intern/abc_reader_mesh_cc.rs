@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_mesh.cc`.
-//! Self-contained stand-in records; no copied upstream code. Alembic face
-//! winding is clockwise (RenderMan convention), so loops are reversed on read.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_mesh.cc`.
+// Self-contained stand-in records; no copied upstream code. Alembic face
+// winding is clockwise (RenderMan convention), so loops are reversed on read.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 1366;
 pub const STATUS: &str = "written-partial: Alembic IPolyMeshSchema/ISubDSchema/IFaceSet/geom-params behind AbcMeshDataProvider trait; mesh validate/edge calc/customdata/velocity/material creation behind provider hooks; all sample logic, topology, crease and subdiv mapping implemented over stand-in records";

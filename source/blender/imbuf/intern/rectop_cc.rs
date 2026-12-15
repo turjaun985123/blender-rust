@@ -1,5 +1,5 @@
-//! Rectangle operations: blending, cropping, clipping and filling.
-//! Self-contained port; `ImBuf` is a local pixel-buffer record.
+// Rectangle operations: blending, cropping, clipping and filling.
+// Self-contained port; `ImBuf` is a local pixel-buffer record.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/rectop.cc";
 pub const ORIGINAL_LINES: u32 = 1329;

@@ -1,5 +1,5 @@
-//! ImBuf string metadata (IDProperty group upstream) with copy-on-write
-//! implicit sharing.
+// ImBuf string metadata (IDProperty group upstream) with copy-on-write
+// implicit sharing.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/metadata.cc";
 pub const ORIGINAL_LINES: u32 = 150;
 pub const STATUS: &str = "written-partial: IDProperty group represented as ordered string map; non-string properties modelled by Property enum";

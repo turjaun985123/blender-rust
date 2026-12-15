@@ -1,5 +1,5 @@
-//! Internal movie reader state: stream/codec records, double-buffered
-//! decoded frames, proxy slots and colours-space bookkeeping.
+// Internal movie reader state: stream/codec records, double-buffered
+// decoded frames, proxy slots and colours-space bookkeeping.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_read.hh";
 pub const ORIGINAL_LINES: u32 = 102;

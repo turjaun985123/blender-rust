@@ -1,4 +1,4 @@
-//! STL exporter interface: context entry and per-frame export.
+// STL exporter interface: context entry and per-frame export.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/exporter/stl_export.hh";
 pub const ORIGINAL_LINES: u32 = 25;

@@ -1,4 +1,4 @@
-//! Mesh Hydra emission: per-material submeshes with vertex remapping, face/point/corner normals, st UVs, right-handed topology, geometry caching and prototype emission.
+// Mesh Hydra emission: per-material submeshes with vertex remapping, face/point/corner normals, st UVs, right-handed topology, geometry caching and prototype emission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/mesh.cc";
 pub const ORIGINAL_LINES: u32 = 401;

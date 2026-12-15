@@ -1,5 +1,5 @@
-//! Image loading entry points: probe file types, resolve colorspace and
-//! alpha handling, thumbnails.
+// Image loading entry points: probe file types, resolve colorspace and
+// alpha handling, thumbnails.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/readimage.cc";
 pub const ORIGINAL_LINES: u32 = 281;
 pub const STATUS: &str = "written-partial: OCIO colorspace lookup/file-rules/linearize and mmap behind provider traits; file-type probing via loader callbacks";

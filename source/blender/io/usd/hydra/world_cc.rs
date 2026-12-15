@@ -1,4 +1,4 @@
-//! World dome light: scene-world image/color conversion or lookdev studiolight, cached emission skipping unchanged inputs.
+// World dome light: scene-world image/color conversion or lookdev studiolight, cached emission skipping unchanged inputs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/world.cc";
 pub const ORIGINAL_LINES: u32 = 143;

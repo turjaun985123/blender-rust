@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_light_convert.hh`: dome-light data
-//! record and world-material conversion declarations.
+// Rust counterpart of upstream `usd_light_convert.hh`: dome-light data
+// record and world-material conversion declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_light_convert.hh";
 pub const ORIGINAL_LINES: u32 = 50;

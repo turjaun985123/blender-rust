@@ -1,4 +1,4 @@
-//! Build definition for bf_io_usd: platform defines, intern sources, WITH_HYDRA sources, libraries and tests.
+// Build definition for bf_io_usd: platform defines, intern sources, WITH_HYDRA sources, libraries and tests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 247;

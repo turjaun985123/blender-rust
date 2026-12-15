@@ -1,8 +1,8 @@
-//! Denoised auxiliary pass declaration.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// Denoised auxiliary pass declaration.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/derived_resources/COM_denoised_auxiliary_pass.hh";
 pub const ORIGINAL_LINES: u32 = 91;

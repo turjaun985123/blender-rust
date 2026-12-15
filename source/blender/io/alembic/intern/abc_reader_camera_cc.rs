@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_camera.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_camera.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_camera.cc";
 pub const ORIGINAL_LINES: u32 = 202;
 pub const STATUS: &str = "written-partial: Alembic ICameraSchema sample and FCurve creation behind AbcCameraReaderProvider trait; sample conversion and keyframing helper preserved";

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/alembic_capi.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/alembic_capi.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/alembic_capi.cc";
 pub const ORIGINAL_LINES: u32 = 997;
 pub const STATUS: &str = "written-partial: Alembic library, reader subclasses, keyframing and window-manager jobs behind AlembicProvider trait; archive walking, import job flow and cache-reader entry points preserved";

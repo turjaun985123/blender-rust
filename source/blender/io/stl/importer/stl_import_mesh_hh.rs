@@ -1,4 +1,4 @@
-//! STL mesh helper interface: unordered triangle identity/hash and the merging helper.
+// STL mesh helper interface: unordered triangle identity/hash and the merging helper.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_mesh.hh";
 pub const ORIGINAL_LINES: u32 = 73;

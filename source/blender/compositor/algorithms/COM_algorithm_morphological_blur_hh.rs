@@ -1,8 +1,8 @@
-//! Morphological blur: dilate/erode with a soft kernel.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Morphological blur: dilate/erode with a soft kernel.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/COM_algorithm_morphological_blur.hh";
 pub const ORIGINAL_LINES: u32 = 40;

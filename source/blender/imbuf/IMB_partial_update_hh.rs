@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_partial_update.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_partial_update.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_partial_update.hh";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written";
 
-//! Partial-update tracking: the image is split into 256x256 chunks; changes
-//! are organized in globally-numbered changesets so consumers can ask what
-//! changed since the changeset they last saw.
+// Partial-update tracking: the image is split into 256x256 chunks; changes
+// are organized in globally-numbered changesets so consumers can ask what
+// changed since the changeset they last saw.
 use std::sync::atomic::{AtomicI64, Ordering};
 
 pub type ChangesetId = i64;

@@ -1,4 +1,4 @@
-//! SPZ reader dispatch: sniff the magic, rewind, route to the NGSP or gzip reader, report unrecognized formats.
+// SPZ reader dispatch: sniff the magic, rewind, route to the NGSP or gzip reader, report unrecognized formats.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read.cc";
 pub const ORIGINAL_LINES: u32 = 80;

@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_instancing_utils.cc`: rewrites
-//! scene-graph instancing prototypes into abstract class prims.
+// Rust counterpart of upstream `usd_instancing_utils.cc`: rewrites
+// scene-graph instancing prototypes into abstract class prims.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_instancing_utils.cc";
 pub const ORIGINAL_LINES: u32 = 191;

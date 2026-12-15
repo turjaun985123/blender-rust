@@ -1,8 +1,8 @@
-//! Per-result derived resource containers (denoised auxiliary passes).
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Per-result derived resource containers (denoised auxiliary passes).
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_derived_resources.hh";
 pub const ORIGINAL_LINES: u32 = 38;

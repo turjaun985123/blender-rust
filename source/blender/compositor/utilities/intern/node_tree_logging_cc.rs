@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/intern/node_tree_logging.cc`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! Logs compositor results into the node-tree evaluation log:
-//! image domain info, closure/bundle structure, or single values.
-//! Omission: eval-log allocator/`destruct_ptr` and bundle-item
-//! resolution are local stand-ins.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/intern/node_tree_logging.cc`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// Logs compositor results into the node-tree evaluation log:
+// image domain info, closure/bundle structure, or single values.
+// Omission: eval-log allocator/`destruct_ptr` and bundle-item
+// resolution are local stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/intern/node_tree_logging.cc";

@@ -1,6 +1,6 @@
-//! FFmpeg version-compatibility helpers, modelled over plain records:
-//! timestamp fallback, buffer alignment, display-matrix rotation and
-//! supported-config queries.
+// FFmpeg version-compatibility helpers, modelled over plain records:
+// timestamp fallback, buffer alignment, display-matrix rotation and
+// supported-config queries.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/ffmpeg_compat.h";
 pub const ORIGINAL_LINES: u32 = 111;

@@ -1,4 +1,4 @@
-//! Attribute conversion utilities: layout-compatible types, value converters, sparse attribute setting and primvar copy templates.
+// Attribute conversion utilities: layout-compatible types, value converters, sparse attribute setting and primvar copy templates.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_attribute_utils.hh";
 pub const ORIGINAL_LINES: u32 = 354;

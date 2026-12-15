@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/OCIO_scope.hh` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/OCIO_scope.hh` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/OCIO_scope.hh";
 pub const ORIGINAL_LINES: u32 = 48;
 pub const STATUS: &str = "written";

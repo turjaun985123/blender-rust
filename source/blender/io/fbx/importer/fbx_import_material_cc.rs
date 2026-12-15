@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_material.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_material.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/importer/fbx_import_material.cc";
 pub const ORIGINAL_LINES: u32 = 617;
 pub const STATUS: &str = "written-partial: ufbx material/texture records and Blender node-tree/image storage replaced by stand-in records behind MaterialProvider trait; BSDF parameter and texture-slot logic preserved";

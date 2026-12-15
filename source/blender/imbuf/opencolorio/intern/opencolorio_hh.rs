@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/opencolorio.hh` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/opencolorio.hh` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/opencolorio.hh";
 pub const ORIGINAL_LINES: u32 = 16;
 pub const STATUS: &str = "written-partial: MSVC warning pragmas and OCIO namespace alias have no Rust counterpart";

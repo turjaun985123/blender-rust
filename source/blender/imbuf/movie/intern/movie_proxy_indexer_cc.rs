@@ -1,7 +1,7 @@
-//! Movie proxy building: BL_proxy directory layout, H.264 proxy
-//! encoder setup (GOP 10, quality-mapped CRF), decode-performance
-//! assessment to skip unneeded proxies, and the builder lifecycle.
-//! Decoding/encoding sit behind a provider trait.
+// Movie proxy building: BL_proxy directory layout, H.264 proxy
+// encoder setup (GOP 10, quality-mapped CRF), decode-performance
+// assessment to skip unneeded proxies, and the builder lifecycle.
+// Decoding/encoding sit behind a provider trait.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_proxy_indexer.cc";
 pub const ORIGINAL_LINES: u32 = 963;

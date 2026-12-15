@@ -1,4 +1,4 @@
-//! WebP via OpenImageIO; thumbnails via libwebp scaled decode.
+// WebP via OpenImageIO; thumbnails via libwebp scaled decode.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_webp.cc";
 pub const ORIGINAL_LINES: u32 = 175;
 pub const STATUS: &str = "written-partial: OIIO codec and libwebp thumbnail decode behind provider traits; thumbnail scaling math ported";

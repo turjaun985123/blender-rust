@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_file_buffer_binary.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_file_buffer_binary.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/exporter/ply_file_buffer_binary.hh";
 pub const ORIGINAL_LINES: u32 = 36;
 pub const STATUS: &str = "written";

@@ -1,8 +1,8 @@
-//! Movie utilities: FFmpeg log capture, stream classification,
-//! movie-file probing, bottom-field deinterlacing, codec id mapping,
-//! output presets, codec capability tables, hardware-encoder
-//! selection and output-settings validation. FFmpeg itself is
-//! modelled through provider records.
+// Movie utilities: FFmpeg log capture, stream classification,
+// movie-file probing, bottom-field deinterlacing, codec id mapping,
+// output presets, codec capability tables, hardware-encoder
+// selection and output-settings validation. FFmpeg itself is
+// modelled through provider records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_util.cc";
 pub const ORIGINAL_LINES: u32 = 920;

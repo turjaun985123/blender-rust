@@ -1,4 +1,4 @@
-//! Hydra scene index: emitted geometry/object/material records and the retained-index wrapper with populate/clear.
+// Hydra scene index: emitted geometry/object/material records and the retained-index wrapper with populate/clear.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/scene_index.hh";
 pub const ORIGINAL_LINES: u32 = 155;

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/tests/IMB_transform_test.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/tests/IMB_transform_test.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/tests/IMB_transform_test.cc";
 pub const ORIGINAL_LINES: u32 = 161;
 pub const STATUS: &str = "written-partial: cubic filters approximated by bilinear weights";

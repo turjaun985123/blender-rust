@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_display_processor.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_display_processor.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_display_processor.cc";
 pub const ORIGINAL_LINES: u32 = 570;
 pub const STATUS: &str = "written-partial: OCIO transform graph represented as ordered steps; white-balance matrix supplied by caller";

@@ -1,4 +1,4 @@
-//! Camera delegate: overlay of ID custom properties over the free-camera data source, sync and dirty notification.
+// Camera delegate: overlay of ID custom properties over the free-camera data source, sync and dirty notification.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/camera_delegate.cc";
 pub const ORIGINAL_LINES: u32 = 103;

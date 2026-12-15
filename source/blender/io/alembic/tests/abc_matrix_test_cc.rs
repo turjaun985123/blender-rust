@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/tests/abc_matrix_test.cc`.
-//! Test cases preserved; axis-conversion helpers included as a
-//! stand-in copy. Tests written, not run.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/tests/abc_matrix_test.cc`.
+// Test cases preserved; axis-conversion helpers included as a
+// stand-in copy. Tests written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/tests/abc_matrix_test.cc";
 pub const ORIGINAL_LINES: u32 = 292;
 pub const STATUS: &str = "written";

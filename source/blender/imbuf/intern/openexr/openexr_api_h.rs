@@ -1,4 +1,4 @@
-//! OpenEXR entry-point declarations.
+// OpenEXR entry-point declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/openexr/openexr_api.h";
 pub const ORIGINAL_LINES: u32 = 41;
 pub const STATUS: &str = "written-partial: declarations as provider trait; implementation in openexr_api_cpp";

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/dupli_persistent_id.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/dupli_persistent_id.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/dupli_persistent_id.cc";
 pub const ORIGINAL_LINES: u32 = 126;
 pub const STATUS: &str = "written";

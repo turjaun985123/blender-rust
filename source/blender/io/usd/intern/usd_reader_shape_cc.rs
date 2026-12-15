@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_shape.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_shape.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_shape.cc";
 pub const ORIGINAL_LINES: u32 = 337;
 pub const STATUS: &str = "written-partial: UsdImaging gprim adapters tessellation, BKE mesh allocation/edge calc, generic primvar conversion";

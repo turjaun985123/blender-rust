@@ -1,6 +1,6 @@
-//! Stereo 3D packing/unpacking: anaglyph, interlace, side-by-side and
-//! top-bottom, for float and byte buffers. The pixel shuffling is done
-//! once over f32 samples; byte buffers convert losslessly through it.
+// Stereo 3D packing/unpacking: anaglyph, interlace, side-by-side and
+// top-bottom, for float and byte buffers. The pixel shuffling is done
+// once over f32 samples; byte buffers convert losslessly through it.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/stereoimbuf.cc";
 pub const ORIGINAL_LINES: u32 = 1249;

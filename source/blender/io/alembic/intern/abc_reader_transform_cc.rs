@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_transform.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_transform.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_transform.cc";
 pub const ORIGINAL_LINES: u32 = 66;
 pub const STATUS: &str = "written-partial: Alembic IXform schema matching and object creation behind AbcEmptyReaderProvider trait; reader flow preserved";

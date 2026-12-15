@@ -1,16 +1,16 @@
-//! Rust equivalent of upstream `source/blender/imbuf/CMakeLists.txt` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/CMakeLists.txt` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 148;
 pub const STATUS: &str = "written";
 
-//! Build description of the `bf_imbuf` library, as data: subdirectories,
-//! include paths, sources, link libraries, and the conditional additions
-//! for optional image formats, Windows, and the gtest suite. A resolver
-//! turns a feature set into the effective source/library/include lists,
-//! mirroring what the CMake lists would contain for that configuration.
+// Build description of the `bf_imbuf` library, as data: subdirectories,
+// include paths, sources, link libraries, and the conditional additions
+// for optional image formats, Windows, and the gtest suite. A resolver
+// turns a feature set into the effective source/library/include lists,
+// mirroring what the CMake lists would contain for that configuration.
 
 pub const LIBRARY_NAME: &str = "bf_imbuf";
 /// Alias target created for the library (`bf::imbuf`).

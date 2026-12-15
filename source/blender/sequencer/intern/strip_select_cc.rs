@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_select.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_select.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_select.cc";
 pub const ORIGINAL_LINES: u32 = 81;
 pub const STATUS: &str = "written";
@@ -91,7 +91,7 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Active-strip selection queries over an editing's current strip list.
+// Active-strip selection queries over an editing's current strip list.
 #[derive(Clone,Debug,Default)]
 pub struct Editing{pub strips:Vec<Strip>,pub channels:Vec<Channel>,pub act_strip:Option<usize>}
 impl Editing{pub fn current_strips(&self)->&[Strip]{&self.strips}}

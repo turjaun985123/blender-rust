@@ -1,12 +1,12 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_svg.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_svg.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_svg.hh";
 pub const ORIGINAL_LINES: u32 = 74;
 pub const STATUS: &str = "written-partial: ThorVG rasterization behind SvgRasterizerProvider trait; document size parsing (width/height/viewBox at 96 DPI) implemented";
 
-//! Parsed SVG document for rasterization (ThorVG wrapper upstream).
+// Parsed SVG document for rasterization (ThorVG wrapper upstream).
 
 /// Rasterizer backend (ThorVG upstream). Implementations paint straight
 /// (not premultiplied) RGBA bytes, scaled/shifted as requested; a parsed

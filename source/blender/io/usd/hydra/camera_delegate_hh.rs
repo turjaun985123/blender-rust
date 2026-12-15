@@ -1,4 +1,4 @@
-//! Camera delegate interface: retained scene index camera prim with free-camera and ID-property data sources.
+// Camera delegate interface: retained scene index camera prim with free-camera and ID-property data sources.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/camera_delegate.hh";
 pub const ORIGINAL_LINES: u32 = 43;

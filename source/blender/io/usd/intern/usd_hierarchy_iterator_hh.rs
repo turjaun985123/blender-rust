@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_hierarchy_iterator.hh`: declaration
-//! of the export hierarchy iterator over stand-in records.
+// Rust counterpart of upstream `usd_hierarchy_iterator.hh`: declaration
+// of the export hierarchy iterator over stand-in records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_hierarchy_iterator.hh";
 pub const ORIGINAL_LINES: u32 = 96;

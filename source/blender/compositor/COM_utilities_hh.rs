@@ -1,8 +1,8 @@
-//! Compositor utilities: socket types, descriptors, dispatch sizing, previews.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Compositor utilities: socket types, descriptors, dispatch sizing, previews.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_utilities.hh";
 pub const ORIGINAL_LINES: u32 = 83;

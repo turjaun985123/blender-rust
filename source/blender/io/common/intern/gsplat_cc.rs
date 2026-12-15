@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/gsplat.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/gsplat.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/gsplat.cc";
 pub const ORIGINAL_LINES: u32 = 68;
 pub const STATUS: &str = "written-partial: point-cloud attribute creation replaced by owned stand-in buffers named as upstream";

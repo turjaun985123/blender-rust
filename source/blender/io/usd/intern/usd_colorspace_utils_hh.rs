@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_colorspace_utils.hh`: declarations
-//! for scene-linear tagging and imported-color/texture conversion.
+// Rust counterpart of upstream `usd_colorspace_utils.hh`: declarations
+// for scene-linear tagging and imported-color/texture conversion.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_colorspace_utils.hh";
 pub const ORIGINAL_LINES: u32 = 45;

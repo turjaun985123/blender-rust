@@ -1,4 +1,4 @@
-//! OpenImageIO global initialization.
+// OpenImageIO global initialization.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/oiio/openimageio_api.cpp";
 pub const ORIGINAL_LINES: u32 = 40;
 pub const STATUS: &str = "written-partial: OIIO::attribute/openimageio_version behind OiioGlobalProvider trait";

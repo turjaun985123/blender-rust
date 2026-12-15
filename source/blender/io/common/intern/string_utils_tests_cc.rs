@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/string_utils_tests.cc`.
-//! Test cases preserved; the parsing helpers under test are included
-//! as a stand-in copy of string_utils.cc. Tests written, not run.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/string_utils_tests.cc`.
+// Test cases preserved; the parsing helpers under test are included
+// as a stand-in copy of string_utils.cc. Tests written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/string_utils_tests.cc";
 pub const ORIGINAL_LINES: u32 = 139;
 pub const STATUS: &str = "written";

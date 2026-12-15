@@ -1,4 +1,4 @@
-//! STL writer: solid/endsolid ASCII framing, binary header with placeholder triangle count patched on close.
+// STL writer: solid/endsolid ASCII framing, binary header with placeholder triangle count patched on close.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/exporter/stl_export_writer.cc";
 pub const ORIGINAL_LINES: u32 = 88;

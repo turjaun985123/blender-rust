@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_capi_export.cc`: the export entry
-//! points — stage setup, hierarchy iteration, USDZ packaging, image
-//! cache and point-instancer prototype handling.
+// Rust counterpart of upstream `usd_capi_export.cc`: the export entry
+// points — stage setup, hierarchy iteration, USDZ packaging, image
+// cache and point-instancer prototype handling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_capi_export.cc";
 pub const ORIGINAL_LINES: u32 = 934;

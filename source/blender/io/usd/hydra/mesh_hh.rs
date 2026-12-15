@@ -1,4 +1,4 @@
-//! Mesh Hydra emission interface.
+// Mesh Hydra emission interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/mesh.hh";
 pub const ORIGINAL_LINES: u32 = 24;

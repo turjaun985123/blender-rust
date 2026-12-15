@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf_types.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf_types.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_imbuf_types.hh";
 pub const ORIGINAL_LINES: u32 = 371;
 pub const STATUS: &str = "written-partial: GPU texture handle and implicit-sharing internals modeled as opaque ids / Arc; extension tables are the common subset";
 
-//! Core image-buffer types: `ImBuf`, its byte/float/GPU storage, format
-//! options and metadata. Pixel storage is `Arc<Vec<..>>` (implicit sharing:
-//! clone shares, `*_for_write` copy-on-writes via `Arc::make_mut`).
+// Core image-buffer types: `ImBuf`, its byte/float/GPU storage, format
+// options and metadata. Pixel storage is `Arc<Vec<..>>` (implicit sharing:
+// clone shares, `*_for_write` copy-on-writes via `Arc::make_mut`).
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::Arc;
 

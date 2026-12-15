@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/IO_ply.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/IO_ply.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/IO_ply.cc";
 pub const ORIGINAL_LINES: u32 = 61;
 pub const STATUS: &str = "written-partial: dispatch/timing with stand-in backend";

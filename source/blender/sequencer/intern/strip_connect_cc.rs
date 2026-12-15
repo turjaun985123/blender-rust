@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_connect.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_connect.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_connect.cc";
 pub const ORIGINAL_LINES: u32 = 162;
 pub const STATUS: &str = "written";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! One-way strip connections: pairs that must move/select together. Each
-//! connection is stored on both strips pointing at each other.
+// One-way strip connections: pairs that must move/select together. Each
+// connection is stored on both strips pointing at each other.
 use std::collections::HashSet;
 pub fn connections_duplicate(src:&Strip)->Vec<usize>{src.connections.clone()}
 fn connection_remove(strip:&mut Strip,other:usize){strip.connections.retain(|&c|c!=other);}

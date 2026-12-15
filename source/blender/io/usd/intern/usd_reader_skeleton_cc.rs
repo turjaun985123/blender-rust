@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_skeleton.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_skeleton.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_skeleton.cc";
 pub const ORIGINAL_LINES: u32 = 35;
 pub const STATUS: &str = "written-partial: BKE armature/object creation, import_skeleton bone building, xform read";

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/intern/libocio/libocio_cpu_processor.cc";
 pub const ORIGINAL_LINES: u32 = 107;
 pub const STATUS: &str = "written-partial: OCIO apply replaced by closure over pixels";

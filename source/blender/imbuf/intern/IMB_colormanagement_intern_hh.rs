@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/IMB_colormanagement_intern.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/IMB_colormanagement_intern.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/IMB_colormanagement_intern.hh";
 pub const ORIGINAL_LINES: u32 = 47;
 pub const STATUS: &str = "written-partial: OCIO config behind OcioConfigProvider trait; role/default-space logic implemented";
 
-//! Internal color-management declarations: init/exit, config reload,
-//! colorspace lookup by name/role, default-space assignment.
+// Internal color-management declarations: init/exit, config reload,
+// colorspace lookup by name/role, default-space assignment.
 
 pub const MAX_COLORSPACE_NAME: usize = 64;
 

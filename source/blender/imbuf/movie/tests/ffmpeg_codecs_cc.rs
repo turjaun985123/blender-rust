@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/movie/tests/ffmpeg_codecs.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/movie/tests/ffmpeg_codecs.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/tests/ffmpeg_codecs.cc";
 pub const ORIGINAL_LINES: u32 = 176;
 pub const STATUS: &str = "written-partial: encoder probing is a local registry, no libavcodec link";

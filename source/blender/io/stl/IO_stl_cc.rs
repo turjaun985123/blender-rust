@@ -1,4 +1,4 @@
-//! STL entry points delegating to importer/exporter, with scoped-timer labels.
+// STL entry points delegating to importer/exporter, with scoped-timer labels.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/IO_stl.cc";
 pub const ORIGINAL_LINES: u32 = 34;

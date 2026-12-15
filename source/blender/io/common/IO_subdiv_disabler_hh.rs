@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_subdiv_disabler.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_subdiv_disabler.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_subdiv_disabler.hh";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written-partial: depsgraph/modifier/object types replaced by stand-in records (see subdiv_disabler.cc)";

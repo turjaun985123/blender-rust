@@ -1,4 +1,4 @@
-//! SPZ importer interface: scene import and point-cloud-only import.
+// SPZ importer interface: scene import and point-cloud-only import.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/importer/spz_import.hh";
 pub const ORIGINAL_LINES: u32 = 25;

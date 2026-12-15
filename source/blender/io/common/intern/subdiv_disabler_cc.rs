@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/subdiv_disabler.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/subdiv_disabler.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/subdiv_disabler.cc";
 pub const ORIGINAL_LINES: u32 = 124;
 pub const STATUS: &str = "written-partial: depsgraph/scene/view-layer access behind SubdivSceneProvider trait; modifier flag logic preserved";

@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/string_utils.cc`.
-//! Self-contained; no copied upstream code. Upstream parses via the
-//! bundled fast_float library; here a small scanner reproduces its
-//! observable behaviour (leading '+', optional whitespace skipping,
-//! invalid/out-of-range detection, consumed-length reporting).
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/string_utils.cc`.
+// Self-contained; no copied upstream code. Upstream parses via the
+// bundled fast_float library; here a small scanner reproduces its
+// observable behaviour (leading '+', optional whitespace skipping,
+// invalid/out-of-range detection, consumed-length reporting).
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/string_utils.cc";
 pub const ORIGINAL_LINES: u32 = 153;
 pub const STATUS: &str = "written-partial: fast_float replaced by local scanner with same success/remainder semantics";

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_equalizer.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_equalizer.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/modifiers/MOD_sound_equalizer.cc";
 pub const ORIGINAL_LINES: u32 = 104;
 pub const STATUS: &str = "written-partial: panel drawing modelled as a layout plan; curve-mapping blend IO modelled as record lists (init/free/copy live in sound.cc upstream)";
 
-//! Sound equalizer modifier: per-band curve graphics, panel, blend IO plan.
-//! Init/free/copy callbacks are defined in sound.cc upstream, not here.
+// Sound equalizer modifier: per-band curve graphics, panel, blend IO plan.
+// Init/free/copy callbacks are defined in sound.cc upstream, not here.
 
 pub const SEQ_MODIFIER_TYPE_SOUND_EQUALIZER: u32 = 8;
 

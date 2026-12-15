@@ -1,8 +1,8 @@
-//! Shader operation: links node inputs, generates shader code, binds resources.
-//!
-//! Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
-//! (upstream commit 7d892b4e). Written, not yet verified: this program
-//! writes all code before any build is allowed.
+// Shader operation: links node inputs, generates shader code, binds resources.
+//
+// Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
+// (upstream commit 7d892b4e). Written, not yet verified: this program
+// writes all code before any build is allowed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/intern/shader_operation.cc";

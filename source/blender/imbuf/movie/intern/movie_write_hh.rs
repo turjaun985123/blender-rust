@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/movie/intern/movie_write.hh` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/movie/intern/movie_write.hh` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_write.hh";
 pub const ORIGINAL_LINES: u32 = 136;
 pub const STATUS: &str = "written-partial: FFmpeg/Audaspace handles are opaque local stand-ins";

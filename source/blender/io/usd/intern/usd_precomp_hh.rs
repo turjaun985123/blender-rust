@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_precomp.hh`: the precompiled-header
-//! include list. Rust has no PCH, so the list is kept as inspectable data.
+// Rust counterpart of upstream `usd_precomp.hh`: the precompiled-header
+// include list. Rust has no PCH, so the list is kept as inspectable data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_precomp.hh";
 pub const ORIGINAL_LINES: u32 = 13;

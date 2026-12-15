@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/render.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/render.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/render.cc";
 pub const ORIGINAL_LINES: u32 = 2347;
 pub const STATUS: &str = "written-partial: GPU/compositor, movie/image/scene/mask source rendering and cache omitted; strip-stack compositing, blend modes, transform/crop preprocess and recursion logic implemented on owned RGBA buffers";
@@ -91,9 +91,9 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Sequencer rendering core: render data, strip stack compositing with
-//! blend modes and early-outs, transform/crop preprocessing, color-space
-//! tagging, multiview naming and missing-media placeholder.
+// Sequencer rendering core: render data, strip stack compositing with
+// blend modes and early-outs, transform/crop preprocessing, color-space
+// tagging, multiview naming and missing-media placeholder.
 use std::collections::HashSet;
 #[derive(Clone,Debug,PartialEq)]
 pub struct Image{pub width:i32,pub height:i32,pub channels:usize,pub pixels:Vec<f32>,

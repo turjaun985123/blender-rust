@@ -1,4 +1,4 @@
-//! USD-file-based scene index interface (testing path): temp stage export plus imaging scene-index chain.
+// USD-file-based scene index interface (testing path): temp stage export plus imaging scene-index chain.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/usd_scene_index.hh";
 pub const ORIGINAL_LINES: u32 = 44;

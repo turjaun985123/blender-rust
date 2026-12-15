@@ -1,5 +1,5 @@
-//! JPEG 2000 via OpenJPEG: header check, component upsampling,
-//! precision conversion, cinema presets, quality->rate mapping.
+// JPEG 2000 via OpenJPEG: header check, component upsampling,
+// precision conversion, cinema presets, quality->rate mapping.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_jp2.cc";
 pub const ORIGINAL_LINES: u32 = 1378;
 pub const STATUS: &str = "written-partial: OpenJPEG codec/stream behind Jp2Provider trait; header/precision/cinema/rate logic ported";

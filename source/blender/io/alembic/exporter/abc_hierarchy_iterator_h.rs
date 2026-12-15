@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_hierarchy_iterator.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_hierarchy_iterator.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_hierarchy_iterator.h";
 pub const ORIGINAL_LINES: u32 = 84;
 pub const STATUS: &str = "written-partial: Alembic OObject and depsgraph behind AbcHierarchyProvider trait; iterator declaration and writer-kind dispatch preserved";

@@ -1,8 +1,8 @@
-//! Render context: file outputs with views, passes, meta-data.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Render context: file outputs with views, passes, meta-data.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_render_context.hh";
 pub const ORIGINAL_LINES: u32 = 133;

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_archive.h`.
-//! Self-contained stand-in records; no copied upstream code. The Alembic
-//! output archive itself lives behind [`AlembicArchiveProvider`].
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_archive.h`.
+// Self-contained stand-in records; no copied upstream code. The Alembic
+// output archive itself lives behind [`AlembicArchiveProvider`].
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_archive.h";
 pub const ORIGINAL_LINES: u32 = 71;
 pub const STATUS: &str = "written-partial: Alembic OArchive/OBox3dProperty and ofstream behind AlembicArchiveProvider trait; frame-set and subset logic preserved";

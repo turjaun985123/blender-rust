@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_volume.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_reader_volume.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_volume.cc";
 pub const ORIGINAL_LINES: u32 = 81;
 pub const STATUS: &str = "written-partial: pxr UsdVol field/filepath sampling, BKE volume/object creation, blendfile-relative path conversion";

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_mesh.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_mesh.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 922;
 pub const STATUS: &str = "written-partial: pxr UsdGeomMesh/subset authoring, BMesh triangulation, evaluated-mesh/modifier access, generic attribute and UV primvar authoring, skel binding authoring";

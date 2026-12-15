@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/otio/importer/otio_import_resolve.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/otio/importer/otio_import_resolve.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/importer/otio_import_resolve.cc";
 pub const ORIGINAL_LINES: u32 = 374;
 pub const STATUS: &str = "written-partial: Resolve metadata records instead of OTIO objects; parameter/keyframe/fade logic real";

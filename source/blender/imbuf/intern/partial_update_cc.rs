@@ -1,5 +1,5 @@
-//! Partial-update tracking: 256x256 dirty chunks, changeset history
-//! (max 4), global changeset IDs, region coalescing.
+// Partial-update tracking: 256x256 dirty chunks, changeset history
+// (max 4), global changeset IDs, region coalescing.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/partial_update.cc";
 pub const ORIGINAL_LINES: u32 = 476;
 pub const STATUS: &str = "written-partial: tracker owned by value instead of ImBuf pointer+mutex; GPU texture presence is a flag";

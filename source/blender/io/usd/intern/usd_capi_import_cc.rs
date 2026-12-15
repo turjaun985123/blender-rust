@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_capi_import.cc`: the import entry
-//! points — stage opening, reader collection, object creation, and the
-//! cache-reader handle API used by the mesh-sequence modifier.
+// Rust counterpart of upstream `usd_capi_import.cc`: the import entry
+// points — stage opening, reader collection, object creation, and the
+// cache-reader handle API used by the mesh-sequence modifier.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_capi_import.cc";
 pub const ORIGINAL_LINES: u32 = 709;

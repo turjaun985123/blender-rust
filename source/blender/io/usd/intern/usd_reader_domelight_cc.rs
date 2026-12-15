@@ -1,7 +1,7 @@
-//! Rust counterpart of upstream `usd_reader_domelight.cc`: reads dome
-//! light attributes (modern and legacy names) into the data record the
-//! world-material conversion consumes. Time-varying dome lights are not
-//! supported upstream; values are read at time 0.
+// Rust counterpart of upstream `usd_reader_domelight.cc`: reads dome
+// light attributes (modern and legacy names) into the data record the
+// world-material conversion consumes. Time-varying dome lights are not
+// supported upstream; values are read at time 0.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_domelight.cc";
 pub const ORIGINAL_LINES: u32 = 124;

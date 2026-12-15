@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_light.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_light.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_light.cc";
 pub const ORIGINAL_LINES: u32 = 186;
 pub const STATUS: &str = "written-partial: pxr UsdLux prim authoring, colorspace application, extent authoring";

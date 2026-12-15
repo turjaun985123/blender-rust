@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_validate.hh`.
-//! Validation utilities for importers; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_validate.hh`.
+// Validation utilities for importers; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_validate.hh";
 pub const ORIGINAL_LINES: u32 = 30;
 pub const STATUS: &str = "written";

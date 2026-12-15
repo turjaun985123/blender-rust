@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineonlib.h` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineonlib.h` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/cineonlib.h";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written";
 
-//! Cineon file-format header definitions and (de)serialization.
-//! The main header is exactly 2048 bytes: file 192 + image 520 +
-//! origination 312 + film 1024.
+// Cineon file-format header definitions and (de)serialization.
+// The main header is exactly 2048 bytes: file 192 + image 520 +
+// origination 312 + film 1024.
 
 pub const CINEON_FILE_MAGIC: u32 = 0x802A_5FD7;
 pub const CINEON_UNDEFINED_U8: u8 = 0xFF;

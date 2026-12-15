@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_instance.hh`: converts a USD
-//! instanced prim into a Blender collection-instance empty.
+// Rust counterpart of upstream `usd_reader_instance.hh`: converts a USD
+// instanced prim into a Blender collection-instance empty.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_instance.hh";
 pub const ORIGINAL_LINES: u32 = 50;

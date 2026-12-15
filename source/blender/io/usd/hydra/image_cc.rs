@@ -1,4 +1,4 @@
-//! Hydra image caching: generated/packed/unsupported images are written or unpacked into the image cache; supported files pass through.
+// Hydra image caching: generated/packed/unsupported images are written or unpacked into the image cache; supported files pass through.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/image.cc";
 pub const ORIGINAL_LINES: u32 = 109;

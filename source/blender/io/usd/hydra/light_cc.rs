@@ -1,4 +1,4 @@
-//! Hydra light emission: prim type by light shape, parameter conversion (sizes, cone, intensity), object and per-dupli emission.
+// Hydra light emission: prim type by light shape, parameter conversion (sizes, cone, intensity), object and per-dupli emission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/light.cc";
 pub const ORIGINAL_LINES: u32 = 170;

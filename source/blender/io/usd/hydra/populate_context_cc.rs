@@ -1,4 +1,4 @@
-//! Populate context implementation: geometry-sharing key rules, prim path naming, emit/dirty bookkeeping, material cache, instancer prototypes and gprim composition.
+// Populate context implementation: geometry-sharing key rules, prim path naming, emit/dirty bookkeeping, material cache, instancer prototypes and gprim composition.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/populate_context.cc";
 pub const ORIGINAL_LINES: u32 = 261;

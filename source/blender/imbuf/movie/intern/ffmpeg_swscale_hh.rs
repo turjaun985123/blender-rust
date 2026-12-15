@@ -1,6 +1,6 @@
-//! Interface for the libswscale context cache: get a context for a
-//! size/format/range/colorspace combination, release it back to the
-//! pool, and shut the cache down.
+// Interface for the libswscale context cache: get a context for a
+// size/format/range/colorspace combination, release it back to the
+// pool, and shut the cache down.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/ffmpeg_swscale.hh";
 pub const ORIGINAL_LINES: u32 = 50;

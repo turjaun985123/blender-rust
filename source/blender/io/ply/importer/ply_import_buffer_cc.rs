@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/importer/ply_import_buffer.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/importer/ply_import_buffer.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/importer/ply_import_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 151;
 pub const STATUS: &str = "written-partial: chunked FILE reads replaced by in-memory byte slice with same line/bytes interface";

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/io/usd/usd.hh` (write-only conversion).
-//! Self-contained: local stand-in types model the scene/format data;
-//! parsing/serialization logic is expressed as pure functions.
+// Rust equivalent of upstream `source/blender/io/usd/usd.hh` (write-only conversion).
+// Self-contained: local stand-in types model the scene/format data;
+// parsing/serialization logic is expressed as pure functions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/usd.hh";
 pub const ORIGINAL_LINES: u32 = 278;

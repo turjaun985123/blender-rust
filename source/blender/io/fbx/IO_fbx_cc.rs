@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/IO_fbx.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/IO_fbx.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/IO_fbx.cc";
 pub const ORIGINAL_LINES: u32 = 44;
 pub const STATUS: &str = "written-partial: Blender context access and importer_main behind FbxImportProvider trait; timing report preserved";

@@ -1,4 +1,4 @@
-//! ASCII STL reader interface with the format grammar.
+// ASCII STL reader interface with the format grammar.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_ascii_reader.hh";
 pub const ORIGINAL_LINES: u32 = 36;

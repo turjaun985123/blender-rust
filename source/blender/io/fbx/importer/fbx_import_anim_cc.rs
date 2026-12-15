@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_anim.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_anim.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/importer/fbx_import_anim.cc";
 pub const ORIGINAL_LINES: u32 = 959;
 pub const STATUS: &str = "written-partial: ufbx animation evaluation and Blender action/slot/FCurve storage replaced by stand-in records behind AnimProvider trait; property conversion, transform curve baking and action assembly logic preserved";

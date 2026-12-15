@@ -1,8 +1,8 @@
-//! Single-input, single-output operation convenience layer.
-//!
-//! Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
-//! (upstream commit 7d892b4e). Written, not yet verified: this program
-//! writes all code before any build is allowed.
+// Single-input, single-output operation convenience layer.
+//
+// Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
+// (upstream commit 7d892b4e). Written, not yet verified: this program
+// writes all code before any build is allowed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/intern/simple_operation.cc";

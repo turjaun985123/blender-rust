@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/intern/oidn.cc`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! OpenImageDenoise device selection (preference routing, LUID then
-//! UUID matching against the active GPU context) and buffer
-//! creation. Omission: OIDN/GPU-platform FFI is replaced by
-//! caller-supplied device enumeration data.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/intern/oidn.cc`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// OpenImageDenoise device selection (preference routing, LUID then
+// UUID matching against the active GPU context) and buffer
+// creation. Omission: OIDN/GPU-platform FFI is replaced by
+// caller-supplied device enumeration data.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/intern/oidn.cc";

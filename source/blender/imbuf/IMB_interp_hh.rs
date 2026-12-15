@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_interp.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_interp.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_interp.hh";
 pub const ORIGINAL_LINES: u32 = 141;
 pub const STATUS: &str = "written";
 
-//! Pixel sampling over RGBA buffers: nearest / bilinear / cubic B-spline /
-//! cubic Mitchell, with border (clamp), wrap, and transparent-border modes.
-//! Coordinates are pixel-space (u, v); pixel centers sit at integers.
+// Pixel sampling over RGBA buffers: nearest / bilinear / cubic B-spline /
+// cubic Mitchell, with border (clamp), wrap, and transparent-border modes.
+// Coordinates are pixel-space (u, v); pixel centers sit at integers.
 
 fn clampi(v: i32, hi: i32) -> usize { v.clamp(0, hi.max(0)) as usize }
 fn wrapi(v: i32, n: i32) -> usize { v.rem_euclid(n.max(1)) as usize }

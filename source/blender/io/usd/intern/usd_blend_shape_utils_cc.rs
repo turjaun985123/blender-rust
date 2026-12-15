@@ -1,4 +1,4 @@
-//! Blend shapes: offsets from basis, joint index/weight primvars, dummy skeleton with copied weight samples, multi-mesh weight merging with unique names, basis mesh extraction.
+// Blend shapes: offsets from basis, joint index/weight primvars, dummy skeleton with copied weight samples, multi-mesh weight merging with unique names, basis mesh extraction.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_blend_shape_utils.cc";
 pub const ORIGINAL_LINES: u32 = 461;

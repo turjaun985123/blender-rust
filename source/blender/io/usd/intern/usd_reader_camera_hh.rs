@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_camera.hh`: camera reader
-//! declaration over stand-in attribute records.
+// Rust counterpart of upstream `usd_reader_camera.hh`: camera reader
+// declaration over stand-in attribute records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_camera.hh";
 pub const ORIGINAL_LINES: u32 = 43;

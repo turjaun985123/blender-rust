@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_mesh.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_mesh.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_mesh.h";
 pub const ORIGINAL_LINES: u32 = 79;
 pub const STATUS: &str = "written-partial: Alembic IPolyMeshSchema/ISubDSchema behind AbcMeshReaderProvider trait; mesh and subdiv reader declarations preserved";

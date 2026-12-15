@@ -1,12 +1,12 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf_enums.h` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf_enums.h` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_imbuf_enums.h";
 pub const ORIGINAL_LINES: u32 = 120;
 pub const STATUS: &str = "written";
 
-//! Image-buffer flags and file-type enumerations (verified values).
+// Image-buffer flags and file-type enumerations (verified values).
 
 pub const IM_MAX_SPACE: usize = 64;
 

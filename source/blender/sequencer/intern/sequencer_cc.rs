@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/sequencer.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/sequencer.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/sequencer.cc";
 pub const ORIGINAL_LINES: u32 = 1398;
 pub const STATUS: &str = "written-partial: blend-file IO, depsgraph evaluation and ID user counting omitted; allocation, editing/meta-stack, duplication, tool settings and eval bookkeeping implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Core sequencer data management: strip allocation/freeing, editing and
-//! meta-stack handling, duplication, tool settings and strip evaluation.
+// Core sequencer data management: strip allocation/freeing, editing and
+// meta-stack handling, duplication, tool settings and strip evaluation.
 #[derive(Clone,Debug,PartialEq)]
 pub struct ToolSettings{pub fit_method:i32,pub snap_mode:i16,pub snap_flag:i16,
  pub snap_distance:i32,pub overlap_mode:i32,pub ripple_flag:i32,pub pivot_point:i32}

@@ -1,4 +1,4 @@
-//! World dome-light emission interface with input caching.
+// World dome-light emission interface with input caching.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/world.hh";
 pub const ORIGINAL_LINES: u32 = 73;

@@ -1,8 +1,8 @@
-//! Fog glow frequency-domain kernel.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// Fog glow frequency-domain kernel.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/cached_resources/intern/fog_glow_kernel.cc";
 pub const ORIGINAL_LINES: u32 = 184;

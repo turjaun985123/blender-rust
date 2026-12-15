@@ -1,8 +1,8 @@
-//! Group/zone input node: shares parent operation inputs to its outputs.
-//!
-//! Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
-//! (upstream commit 7d892b4e). Written, not yet verified: this program
-//! writes all code before any build is allowed.
+// Group/zone input node: shares parent operation inputs to its outputs.
+//
+// Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
+// (upstream commit 7d892b4e). Written, not yet verified: this program
+// writes all code before any build is allowed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/intern/node_tree_input_node_operation.cc";

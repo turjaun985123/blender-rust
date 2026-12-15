@@ -1,8 +1,8 @@
-//! SMAA precomputed texture creation.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// SMAA precomputed texture creation.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/cached_resources/intern/smaa_precomputed_textures.cc";
 pub const ORIGINAL_LINES: u32 = 138;

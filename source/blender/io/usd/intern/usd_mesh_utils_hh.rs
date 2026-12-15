@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_mesh_utils.hh`: declaration of the
-//! generic mesh-primvar reader over stand-in primvar/mesh records.
+// Rust counterpart of upstream `usd_mesh_utils.hh`: declaration of the
+// generic mesh-primvar reader over stand-in primvar/mesh records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_mesh_utils.hh";
 pub const ORIGINAL_LINES: u32 = 19;

@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_imbuf.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_imbuf.hh";
 pub const ORIGINAL_LINES: u32 = 717;
 pub const STATUS: &str = "written-partial: file IO, GPU textures and stereo behind ImBufIoProvider/GpuTextureProvider traits; buffer ops (blend/copy/crop/flip/rotate/scale/convert) implemented";
 
-//! Public ImBuf API: load/save dispatch, allocation entry points, rect
-//! operations, scaling, alpha handling, transforms, stereo dimensions.
+// Public ImBuf API: load/save dispatch, allocation entry points, rect
+// operations, scaling, alpha handling, transforms, stereo dimensions.
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct ImBufFlags(pub u32);

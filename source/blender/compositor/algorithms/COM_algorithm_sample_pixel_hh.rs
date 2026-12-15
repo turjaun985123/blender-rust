@@ -1,8 +1,8 @@
-//! Sample a single pixel with interpolation and extension modes.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Sample a single pixel with interpolation and extension modes.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/COM_algorithm_sample_pixel.hh";
 pub const ORIGINAL_LINES: u32 = 22;

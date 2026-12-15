@@ -1,4 +1,4 @@
-//! Curves and hair Hydra emission: linear basis-curves topology, points/widths/st primvars, material resolution, geometry caching, hair radius shaping and UVs.
+// Curves and hair Hydra emission: linear basis-curves topology, points/widths/st primvars, material resolution, geometry caching, hair radius shaping and UVs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/curves.cc";
 pub const ORIGINAL_LINES: u32 = 368;

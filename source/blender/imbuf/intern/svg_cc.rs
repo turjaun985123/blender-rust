@@ -1,7 +1,7 @@
-//! SVG image handle: parse intrinsic size, rasterize into an RGBA
-//! buffer with scale/offset. Upstream delegates to ThorVG; here the
-//! document model and transform are real, and rasterization covers
-//! solid-filled rect/circle elements (paths/text/gradients omitted).
+// SVG image handle: parse intrinsic size, rasterize into an RGBA
+// buffer with scale/offset. Upstream delegates to ThorVG; here the
+// document model and transform are real, and rasterization covers
+// solid-filled rect/circle elements (paths/text/gradients omitted).
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/svg.cc";
 pub const ORIGINAL_LINES: u32 = 142;

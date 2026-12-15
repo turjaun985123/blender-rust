@@ -1,4 +1,4 @@
-//! Instancer data-source builders interface.
+// Instancer data-source builders interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/instancer.hh";
 pub const ORIGINAL_LINES: u32 = 26;

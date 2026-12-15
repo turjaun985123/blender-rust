@@ -1,6 +1,6 @@
-//! Font thumbnails and previews. Glyph rendering sits behind a
-//! provider trait; sizing/layout math and the cache-version hash are
-//! ported directly.
+// Font thumbnails and previews. Glyph rendering sits behind a
+// provider trait; sizing/layout math and the cache-version hash are
+// ported directly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/thumbs_font.cc";
 pub const ORIGINAL_LINES: u32 = 96;

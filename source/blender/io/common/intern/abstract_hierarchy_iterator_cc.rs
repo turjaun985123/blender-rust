@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/abstract_hierarchy_iterator.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/abstract_hierarchy_iterator.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/abstract_hierarchy_iterator.cc";
 pub const ORIGINAL_LINES: u32 = 862;
 pub const STATUS: &str = "written-partial: depsgraph iteration, duplilist generation and visibility evaluation replaced by stand-in scene records; graph construction/pruning/paths/writer logic preserved";

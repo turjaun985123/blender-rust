@@ -1,5 +1,5 @@
-//! JPEG via libjpeg: magic check, memory source, NeoGeo APP1 quality,
-//! COM stamp metadata, EXIF embedded thumbnail, JFIF density, save.
+// JPEG via libjpeg: magic check, memory source, NeoGeo APP1 quality,
+// COM stamp metadata, EXIF embedded thumbnail, JFIF density, save.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_jpeg.cc";
 pub const ORIGINAL_LINES: u32 = 875;
 pub const STATUS: &str = "written-partial: libjpeg encode/decode behind JpegProvider trait; marker/metadata/density/scanline conversion ported";

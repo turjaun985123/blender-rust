@@ -1,4 +1,4 @@
-//! AVIF (HEIF) via OpenImageIO, with encoder padding workaround.
+// AVIF (HEIF) via OpenImageIO, with encoder padding workaround.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_avif.cc";
 pub const ORIGINAL_LINES: u32 = 170;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait; padding workaround produces padded copy in WriteContext";

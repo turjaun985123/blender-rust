@@ -1,11 +1,11 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_abstract_hierarchy_iterator.h`.
-//! Export hierarchy iteration for whole-hierarchy formats (USD,
-//! Alembic). Self-contained stand-in records; no copied upstream code.
-//!
-//! The iterator distinguishes the Blender object hierarchy (an object
-//! can have both a duplicator and a parent) from the export hierarchy
-//! (exactly one export-parent per object). It decides nothing about
-//! *what* to export; selection is left to concrete subclasses.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_abstract_hierarchy_iterator.h`.
+// Export hierarchy iteration for whole-hierarchy formats (USD,
+// Alembic). Self-contained stand-in records; no copied upstream code.
+//
+// The iterator distinguishes the Blender object hierarchy (an object
+// can have both a duplicator and a parent) from the export hierarchy
+// (exactly one export-parent per object). It decides nothing about
+// *what* to export; selection is left to concrete subclasses.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_abstract_hierarchy_iterator.h";
 pub const ORIGINAL_LINES: u32 = 404;
 pub const STATUS: &str = "written-partial: depsgraph/object/particle types replaced by stand-in ids and records; subclassing expressed as traits";

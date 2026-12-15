@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_retiming.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_retiming.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_retiming.cc";
 pub const ORIGINAL_LINES: u32 = 1379;
 pub const STATUS: &str = "written-partial: arc-segment tangent geometry approximated by smoothstep blend; key management, freeze/transition, speed and selection logic implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Retiming keys: evaluation, freeze frames, speed transitions, key
-//! add/remove/move, speed get/set and key selection.
+// Retiming keys: evaluation, freeze frames, speed transitions, key
+// add/remove/move, speed get/set and key selection.
 pub const SEQ_SPEED_TRANSITION_IN:u32=1<<0; pub const SEQ_SPEED_TRANSITION_OUT:u32=1<<1;
 pub const SEQ_FREEZE_FRAME_IN:u32=1<<2; pub const SEQ_FREEZE_FRAME_OUT:u32=1<<3;
 pub const SEQ_KEY_SELECTED:u32=1<<4;

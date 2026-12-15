@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/utils.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/utils.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/utils.cc";
 pub const ORIGINAL_LINES: u32 = 444;
 pub const STATUS: &str = "written-partial: ID-property storage and movie-reader FFI omitted; naming, lookup and metadata logic implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Strip naming uniqueness, seqbase lookup, topmost strip, alpha mode from
-//! extension, validity and image-fit scale helpers.
+// Strip naming uniqueness, seqbase lookup, topmost strip, alpha mode from
+// extension, validity and image-fit scale helpers.
 use std::collections::HashSet;
 pub fn sequencer_strip_generates_image(strip:&Strip)->bool{strip.ty.generates_image()}
 pub fn get_default_stripname_by_type(ty:StripType)->&'static str{use StripType::*;

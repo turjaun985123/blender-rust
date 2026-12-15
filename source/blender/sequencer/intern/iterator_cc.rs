@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/iterator.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/iterator.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/iterator.cc";
 pub const ORIGINAL_LINES: u32 = 280;
 pub const STATUS: &str = "written";
 
-//! Strip iteration and rendered-strip queries over stand-in strips.
+// Strip iteration and rendered-strip queries over stand-in strips.
 
 pub const STRIP_TYPE_META: u32 = 1;
 pub const STRIP_TYPE_SOUND: u32 = 4;

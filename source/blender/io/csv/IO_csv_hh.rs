@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/csv/IO_csv.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/csv/IO_csv.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/csv/IO_csv.hh";
 pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written-partial: point-cloud/report types replaced by stand-in records (see csv_reader.cc)";

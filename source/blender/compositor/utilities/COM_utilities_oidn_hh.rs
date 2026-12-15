@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_oidn.hh`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! OpenImageDenoise device/buffer creation interface. Omission:
-//! OIDN handles are local stand-ins; no OIDN FFI. Guarded upstream
-//! by `WITH_OPENIMAGEDENOISE`.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_oidn.hh`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// OpenImageDenoise device/buffer creation interface. Omission:
+// OIDN handles are local stand-ins; no OIDN FFI. Guarded upstream
+// by `WITH_OPENIMAGEDENOISE`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/COM_utilities_oidn.hh";

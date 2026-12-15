@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/prefetch.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/prefetch.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/prefetch.hh";
 pub const ORIGINAL_LINES: u32 = 32;
 pub const STATUS: &str = "written";
 
-//! Declarations for the prefetch job (see prefetch_cc).
+// Declarations for the prefetch job (see prefetch_cc).
 
 pub const SEQ_CACHE_PREFETCH_ENABLE: u32 = 1 << 10;
 

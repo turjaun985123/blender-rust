@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_reader_mesh.cc`: mesh import —
-//! faces, normals, UVs, creases, velocities, primvars, material face
-//! sets, subdivision settings and skeleton binding queries.
+// Rust counterpart of upstream `usd_reader_mesh.cc`: mesh import —
+// faces, normals, UVs, creases, velocities, primvars, material face
+// sets, subdivision settings and skeleton binding queries.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 1117;

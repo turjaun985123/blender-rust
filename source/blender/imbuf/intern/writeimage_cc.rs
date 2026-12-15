@@ -1,6 +1,6 @@
-//! Image saving dispatch: pick the file type registered for the
-//! buffer, make sure a byte buffer exists for byte formats, then call
-//! the format's save / save-to-buffer callback (provider trait here).
+// Image saving dispatch: pick the file type registered for the
+// buffer, make sure a byte buffer exists for byte formats, then call
+// the format's save / save-to-buffer callback (provider trait here).
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/writeimage.cc";
 pub const ORIGINAL_LINES: u32 = 84;

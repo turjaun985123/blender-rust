@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_abstract.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_abstract.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_abstract.cc";
 pub const ORIGINAL_LINES: u32 = 143;
 pub const STATUS: &str = "written-partial: Alembic visibility property and object boundbox behind AbcAbstractWriterProvider trait; write gating and bbox axis conversion preserved";

@@ -1,4 +1,4 @@
-//! STL exporter golden-file tests: all-tris, all-quads, non-uniform scale and positioned cubes compared against golden ASCII STL.
+// STL exporter golden-file tests: all-tris, all-quads, non-uniform scale and positioned cubes compared against golden ASCII STL.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/tests/stl_exporter_tests.cc";
 pub const ORIGINAL_LINES: u32 = 122;

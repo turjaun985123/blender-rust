@@ -1,4 +1,4 @@
-//! Instancer prim data source: topology with prototypes and per-prototype indices, instance-transforms primvar, identity reset xform; instancedBy binding.
+// Instancer prim data source: topology with prototypes and per-prototype indices, instance-transforms primvar, identity reset xform; instancedBy binding.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/instancer.cc";
 pub const ORIGINAL_LINES: u32 = 82;

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_attribute.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_attribute.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_attribute.h";
 pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written-partial: Alembic TypedGeomParams behind AttributeParamProvider trait; param-map bookkeeping and exported type set preserved";

@@ -1,4 +1,4 @@
-//! Radiance HDR via OpenImageIO.
+// Radiance HDR via OpenImageIO.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_hdr.cc";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait; IMB_byte_from_float is a flag on result";

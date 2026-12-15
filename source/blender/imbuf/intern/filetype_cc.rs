@@ -1,5 +1,5 @@
-//! Registry of supported image file types (load/save capabilities,
-//! extensions, default save colorspace role), in upstream probe order.
+// Registry of supported image file types (load/save capabilities,
+// extensions, default save colorspace role), in upstream probe order.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/filetype.cc";
 pub const ORIGINAL_LINES: u32 = 406;
 pub const STATUS: &str = "written-partial: handler function pointers represented by capability/has_* flags; feature-gated types (cineon/openjpeg/webp) always listed with feature name";

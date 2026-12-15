@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/CMakeLists.txt`.
-//! Build description mirrored as data; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/CMakeLists.txt`.
+// Build description mirrored as data; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 51;
 pub const STATUS: &str = "written";

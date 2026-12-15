@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/otio/exporter/otio_export_resolve.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/otio/exporter/otio_export_resolve.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/exporter/otio_export_resolve.cc";
 pub const ORIGINAL_LINES: u32 = 324;
 pub const STATUS: &str = "written-partial: RNA effect traversal replaced by parameter records; Resolve metadata generation real";

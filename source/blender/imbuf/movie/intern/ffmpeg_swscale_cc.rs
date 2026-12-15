@@ -1,7 +1,7 @@
-//! libswscale context cache. Creating contexts is expensive, so up
-//! to 32 are pooled keyed by every creation parameter; the oldest
-//! unused entry is evicted when the pool grows past the cap. The
-//! context itself is a parameter record (no libswscale calls).
+// libswscale context cache. Creating contexts is expensive, so up
+// to 32 are pooled keyed by every creation parameter; the oldest
+// unused entry is evicted when the pool grows past the cap. The
+// context itself is a parameter record (no libswscale calls).
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/ffmpeg_swscale.cc";
 pub const ORIGINAL_LINES: u32 = 249;

@@ -1,7 +1,7 @@
-//! GPU texture creation from image buffers: format selection,
-//! grayscale handling, upload conversion (premultiply / straighten),
-//! size limiting, partial updates and mipmap chunk tracking. The GPU
-//! texture itself is a plain record holding the uploaded samples.
+// GPU texture creation from image buffers: format selection,
+// grayscale handling, upload conversion (premultiply / straighten),
+// size limiting, partial updates and mipmap chunk tracking. The GPU
+// texture itself is a plain record holding the uploaded samples.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/util_gpu.cc";
 pub const ORIGINAL_LINES: u32 = 884;

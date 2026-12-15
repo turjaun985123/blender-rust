@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_edit.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_edit.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_edit.cc";
 pub const ORIGINAL_LINES: u32 = 587;
 pub const STATUS: &str = "written-partial: animation-data duplication on split and report strings simplified; swap/mute/move/split/gap logic implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Editing operations: swap, mute propagation, removal, move to meta,
-//! split (with hold offsets) and gap removal.
+// Editing operations: swap, mute propagation, removal, move to meta,
+// split (with hold offsets) and gap removal.
 pub fn edit_strip_swap(a:&mut Strip,b:&mut Strip)->Result<(),&'static str>{
  if a.locked()||b.locked(){return Err("locked strip");}
  std::mem::swap(&mut a.channel,&mut b.channel);

@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_echo.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_echo.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/modifiers/MOD_sound_echo.cc";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written-partial: panel drawing modelled as a property plan; audio DSP lives outside this file upstream too (apply is null)";
 
-//! Sound echo modifier: data defaults and panel layout.
+// Sound echo modifier: data defaults and panel layout.
 
 pub const SEQ_MODIFIER_TYPE_ECHO: u32 = 11;
 

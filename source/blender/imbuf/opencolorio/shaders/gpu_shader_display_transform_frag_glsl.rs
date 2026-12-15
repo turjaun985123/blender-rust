@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_frag.glsl` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_frag.glsl` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/opencolorio/shaders/gpu_shader_display_transform_frag.glsl";
 pub const ORIGINAL_LINES: u32 = 230;
 pub const STATUS: &str = "written-partial: OCIO to-scene-linear/to-display supplied as closures; texture sampling is caller data";

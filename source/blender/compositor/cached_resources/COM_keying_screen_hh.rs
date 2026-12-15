@@ -1,8 +1,8 @@
-//! Keying screen resource declaration.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// Keying screen resource declaration.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/cached_resources/COM_keying_screen.hh";
 pub const ORIGINAL_LINES: u32 = 94;

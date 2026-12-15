@@ -1,8 +1,8 @@
-//! Realizes an input result onto a target domain (resampling with transform).
-//!
-//! Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
-//! (upstream commit 7d892b4e). Written, not yet verified: this program
-//! writes all code before any build is allowed.
+// Realizes an input result onto a target domain (resampling with transform).
+//
+// Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
+// (upstream commit 7d892b4e). Written, not yet verified: this program
+// writes all code before any build is allowed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/intern/realize_on_domain_operation.cc";

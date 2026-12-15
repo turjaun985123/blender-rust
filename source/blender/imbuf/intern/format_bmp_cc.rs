@@ -1,4 +1,4 @@
-//! BMP via OpenImageIO.
+// BMP via OpenImageIO.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_bmp.cc";
 pub const ORIGINAL_LINES: u32 = 65;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait";

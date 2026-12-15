@@ -1,5 +1,5 @@
-//! FFmpeg container-type and preset enumerations used by movie
-//! output settings. Values are stored in files, so they are fixed.
+// FFmpeg container-type and preset enumerations used by movie
+// output settings. Values are stored in files, so they are fixed.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/MOV_enums.hh";
 pub const ORIGINAL_LINES: u32 = 38;

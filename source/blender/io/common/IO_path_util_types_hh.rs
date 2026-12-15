@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_path_util_types.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_path_util_types.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_path_util_types.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";

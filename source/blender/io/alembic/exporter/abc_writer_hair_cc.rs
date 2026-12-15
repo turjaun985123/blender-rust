@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_hair.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_hair.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_hair.cc";
 pub const ORIGINAL_LINES: u32 = 333;
 pub const STATUS: &str = "written-partial: Alembic OCurves sample write and particle path caches behind AbcHairProvider trait; parent/child selection, UV/normal lookup and axis conversion preserved";

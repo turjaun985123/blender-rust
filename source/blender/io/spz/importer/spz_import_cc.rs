@@ -1,4 +1,4 @@
-//! SPZ importer: reads the file, names object/data from the file basename, links into the active editable collection, selects it and tags depsgraph updates.
+// SPZ importer: reads the file, names object/data from the file basename, links into the active editable collection, selects it and tags depsgraph updates.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/importer/spz_import.cc";
 pub const ORIGINAL_LINES: u32 = 87;

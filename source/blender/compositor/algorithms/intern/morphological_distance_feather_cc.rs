@@ -1,8 +1,8 @@
-//! Morphological distance feather: soft falloff from a mask edge. Implementation: CPU passes plus GPU dispatch plans.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Morphological distance feather: soft falloff from a mask edge. Implementation: CPU passes plus GPU dispatch plans.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/intern/morphological_distance_feather.cc";
 pub const ORIGINAL_LINES: u32 = 309;

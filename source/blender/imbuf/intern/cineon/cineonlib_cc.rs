@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineonlib.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineonlib.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/cineonlib.cc";
 pub const ORIGINAL_LINES: u32 = 399;
 pub const STATUS: &str = "written-partial: creation writes header to an in-memory sink instead of a FILE; date/time fields caller-supplied";
 
-//! Cineon open/create: header parsing with undefined-field defaults,
-//! reference black/white scaling, and 10-bit RGB header generation.
+// Cineon open/create: header parsing with undefined-field defaults,
+// reference black/white scaling, and 10-bit RGB header generation.
 
 pub const CINEON_FILE_MAGIC: u32 = 0x802A_5FD7;
 pub const CINEON_UNDEFINED_U32: u32 = 0xFFFF_FFFF;

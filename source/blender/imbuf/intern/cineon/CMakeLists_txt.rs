@@ -1,12 +1,12 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/CMakeLists.txt` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/CMakeLists.txt` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 36;
 pub const STATUS: &str = "written";
 
-//! Build description of the cineon library, as data.
+// Build description of the cineon library, as data.
 
 pub const LIBRARY_NAME: &str = "bf_imbuf_cineon";
 pub const INCLUDE_DIRS: &[&str] = &[".", "..", "../.."];

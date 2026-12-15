@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_mball.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_mball.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_mball.h";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written-partial: metaball tessellation/mesh evaluation behind AbcMetaballProvider trait; writer declaration preserved";

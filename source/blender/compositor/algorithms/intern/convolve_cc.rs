@@ -1,8 +1,8 @@
-//! FFT convolution of an image with a kernel (CPU spatial equivalent). Implementation: CPU passes plus GPU dispatch plans.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// FFT convolution of an image with a kernel (CPU spatial equivalent). Implementation: CPU passes plus GPU dispatch plans.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/intern/convolve.cc";
 pub const ORIGINAL_LINES: u32 = 287;

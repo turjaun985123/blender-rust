@@ -1,4 +1,4 @@
-//! Shared SPZ attribute decoders: 24-bit fixed positions, alphas, DC colors, log scales, v2/v3 rotations and SH coefficients.
+// Shared SPZ attribute decoders: 24-bit fixed positions, alphas, DC colors, log scales, v2/v3 rotations and SH coefficients.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read_common.hh";
 pub const ORIGINAL_LINES: u32 = 245;

@@ -1,4 +1,4 @@
-//! Hydra light emission interface.
+// Hydra light emission interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/light.hh";
 pub const ORIGINAL_LINES: u32 = 35;

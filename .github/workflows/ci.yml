@@ -255,3 +255,81 @@ jobs:
       - name: cargo test gpu shaders+tests modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py gpu-test-shaders -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture shaders__ tests__
+  compositor:
+    name: compositor check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check compositor (error-counted)
+        run: python3 -u tools/ci_check.py compositor-check -- check --manifest-path crates/compositor/Cargo.toml
+      - name: cargo test compositor root modules
+        run: timeout 8m python3 -u tools/ci_check.py compositor-test-root -- test --release --manifest-path crates/compositor/Cargo.toml -- --nocapture --skip algorithms__ --skip cached_resources__ --skip derived_resources__ --skip intern__ --skip shaders__ --skip utilities__
+      - name: cargo test compositor algorithms modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py compositor-test-algorithms -- test --release --manifest-path crates/compositor/Cargo.toml -- --nocapture algorithms__
+      - name: cargo test compositor cached modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py compositor-test-cached -- test --release --manifest-path crates/compositor/Cargo.toml -- --nocapture cached_resources__ derived_resources__
+      - name: cargo test compositor intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py compositor-test-intern -- test --release --manifest-path crates/compositor/Cargo.toml -- --nocapture intern__
+      - name: cargo test compositor shaders modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py compositor-test-shaders -- test --release --manifest-path crates/compositor/Cargo.toml -- --nocapture shaders__ utilities__
+  sequencer:
+    name: sequencer check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check sequencer (error-counted)
+        run: python3 -u tools/ci_check.py sequencer-check -- check --manifest-path crates/sequencer/Cargo.toml
+      - name: cargo test sequencer root modules
+        run: timeout 8m python3 -u tools/ci_check.py sequencer-test-root -- test --release --manifest-path crates/sequencer/Cargo.toml -- --nocapture --skip intern__
+      - name: cargo test sequencer intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py sequencer-test-intern -- test --release --manifest-path crates/sequencer/Cargo.toml -- --nocapture intern__
+  io:
+    name: io check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check io (error-counted)
+        run: python3 -u tools/ci_check.py io-check -- check --manifest-path crates/io/Cargo.toml
+      - name: cargo test io root modules
+        run: timeout 8m python3 -u tools/ci_check.py io-test-root -- test --release --manifest-path crates/io/Cargo.toml -- --nocapture --skip alembic__ --skip common__ --skip csv__ --skip fbx__ --skip grease_pencil__ --skip otio__ --skip ply__ --skip spz__ --skip stl__ --skip usd__ --skip wavefront_obj__
+      - name: cargo test io alembic-usd modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py io-test-alembic-usd -- test --release --manifest-path crates/io/Cargo.toml -- --nocapture alembic__ usd__
+      - name: cargo test io common-csv-fbx modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py io-test-common-csv-fbx -- test --release --manifest-path crates/io/Cargo.toml -- --nocapture common__ csv__ fbx__
+      - name: cargo test io rest modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py io-test-rest -- test --release --manifest-path crates/io/Cargo.toml -- --nocapture grease_pencil__ otio__ ply__ spz__ stl__ wavefront_obj__
+  imbuf:
+    name: imbuf check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check imbuf (error-counted)
+        run: python3 -u tools/ci_check.py imbuf-check -- check --manifest-path crates/imbuf/Cargo.toml
+      - name: cargo test imbuf root modules
+        run: timeout 8m python3 -u tools/ci_check.py imbuf-test-root -- test --release --manifest-path crates/imbuf/Cargo.toml -- --nocapture --skip intern__ --skip movie__ --skip opencolorio__ --skip tests__
+      - name: cargo test imbuf intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py imbuf-test-intern -- test --release --manifest-path crates/imbuf/Cargo.toml -- --nocapture intern__
+      - name: cargo test imbuf movie-ocio-tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py imbuf-test-movie-ocio-tests -- test --release --manifest-path crates/imbuf/Cargo.toml -- --nocapture movie__ opencolorio__ tests__

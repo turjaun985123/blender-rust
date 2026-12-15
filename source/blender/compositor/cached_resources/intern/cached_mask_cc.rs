@@ -1,8 +1,8 @@
-//! Cached mask rasterization.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// Cached mask rasterization.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/cached_resources/intern/cached_mask.cc";
 pub const ORIGINAL_LINES: u32 = 233;

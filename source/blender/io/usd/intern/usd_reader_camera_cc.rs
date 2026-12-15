@@ -1,8 +1,8 @@
-//! Rust counterpart of upstream `usd_reader_camera.cc`: converts
-//! `UsdGeomCamera` attributes (including animation) to a Blender camera.
-//!
-//! USD camera apertures/focal length are in tenths of a world unit, so
-//! millimeter values scale by `100 * stage_meters_per_unit`.
+// Rust counterpart of upstream `usd_reader_camera.cc`: converts
+// `UsdGeomCamera` attributes (including animation) to a Blender camera.
+//
+// USD camera apertures/focal length are in tenths of a world unit, so
+// millimeter values scale by `100 * stage_meters_per_unit`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_camera.cc";
 pub const ORIGINAL_LINES: u32 = 349;

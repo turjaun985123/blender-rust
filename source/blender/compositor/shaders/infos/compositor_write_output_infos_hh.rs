@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/compositor/shaders/infos/compositor_write_output_infos.hh`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! Shader create-info descriptors: every `GPU_SHADER_CREATE_INFO`
-//! block in the original becomes one `ShaderCreateInfo` entry with
-//! its workgroup size, inherited infos, defines, compute source /
-//! function, static-compilation flag and resource bindings
-//! (samplers, images, buffers, push constants, shared memory).
+// Rust port of upstream Blender file `source/blender/compositor/shaders/infos/compositor_write_output_infos.hh`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// Shader create-info descriptors: every `GPU_SHADER_CREATE_INFO`
+// block in the original becomes one `ShaderCreateInfo` entry with
+// its workgroup size, inherited infos, defines, compute source /
+// function, static-compilation flag and resource bindings
+// (samplers, images, buffers, push constants, shared memory).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/shaders/infos/compositor_write_output_infos.hh";

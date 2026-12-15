@@ -1,4 +1,4 @@
-//! ImBuf module init/exit and secondary GPU context lifecycle.
+// ImBuf module init/exit and secondary GPU context lifecycle.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/module.cc";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial: GPU secondary context behind GpuContextProvider trait; main-thread assert is a flag";

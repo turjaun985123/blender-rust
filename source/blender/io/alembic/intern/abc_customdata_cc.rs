@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_customdata.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_customdata.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_customdata.cc";
 pub const ORIGINAL_LINES: u32 = 623;
 pub const STATUS: &str = "written-partial: Alembic geom-param properties behind CustomDataProvider trait; UV packing/reversal, color, velocity, orco and color-attribute selection logic preserved";

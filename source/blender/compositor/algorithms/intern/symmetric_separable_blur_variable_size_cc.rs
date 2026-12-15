@@ -1,8 +1,8 @@
-//! Variable-radius symmetric separable blur.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! GPU work is represented as dispatch plans; CPU paths operate on
-//! plain image-buffer stand-ins defined in this module.
+// Variable-radius symmetric separable blur.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// GPU work is represented as dispatch plans; CPU paths operate on
+// plain image-buffer stand-ins defined in this module.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/intern/symmetric_separable_blur_variable_size.cc";
 pub const ORIGINAL_LINES: u32 = 251;

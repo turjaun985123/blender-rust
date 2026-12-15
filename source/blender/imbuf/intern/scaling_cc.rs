@@ -1,7 +1,7 @@
-//! Image scaling: nearest, bilinear and box filters over byte/float
-//! buffers. Box scaling is separable (horizontal then vertical pass),
-//! each pass averaging the source span a destination pixel covers,
-//! which makes it behave like bilinear when upscaling.
+// Image scaling: nearest, bilinear and box filters over byte/float
+// buffers. Box scaling is separable (horizontal then vertical pass),
+// each pass averaging the source span a destination pixel covers,
+// which makes it behave like bilinear when upscaling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/scaling.cc";
 pub const ORIGINAL_LINES: u32 = 602;

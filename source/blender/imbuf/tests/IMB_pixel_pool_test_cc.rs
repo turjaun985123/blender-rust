@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/tests/IMB_pixel_pool_test.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/tests/IMB_pixel_pool_test.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/tests/IMB_pixel_pool_test.cc";
 pub const ORIGINAL_LINES: u32 = 301;
 pub const STATUS: &str = "written-partial: pool modeled with owned buffers and IDs instead of raw addresses";

@@ -1,4 +1,4 @@
-//! Targa via OpenImageIO.
+// Targa via OpenImageIO.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/format_targa.cc";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written-partial: OIIO codec behind OiioProvider trait";

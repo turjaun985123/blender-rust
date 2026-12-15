@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_material.cc`: converts
-//! UsdPreviewSurface networks to Blender Principled node trees.
+// Rust counterpart of upstream `usd_reader_material.cc`: converts
+// UsdPreviewSurface networks to Blender Principled node trees.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_material.cc";
 pub const ORIGINAL_LINES: u32 = 1512;

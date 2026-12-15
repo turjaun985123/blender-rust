@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_curve.hh`: curve reader
-//! declarations over stand-in curve records.
+// Rust counterpart of upstream `usd_reader_curve.hh`: curve reader
+// declarations over stand-in curve records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_curve.hh";
 pub const ORIGINAL_LINES: u32 = 75;

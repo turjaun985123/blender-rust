@@ -1,6 +1,6 @@
-//! Public movie-reading interface: opening, frame decoding, stream
-//! queries and proxy building. Declared here as a trait over local
-//! stand-in records; the FFmpeg implementation lives in movie_read.
+// Public movie-reading interface: opening, frame decoding, stream
+// queries and proxy building. Declared here as a trait over local
+// stand-in records; the FFmpeg implementation lives in movie_read.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/MOV_read.hh";
 pub const ORIGINAL_LINES: u32 = 196;

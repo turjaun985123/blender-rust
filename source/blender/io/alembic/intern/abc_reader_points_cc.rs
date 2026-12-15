@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_points.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_points.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_points.cc";
 pub const ORIGINAL_LINES: u32 = 339;
 pub const STATUS: &str = "written-partial: Alembic IPointsSchema sample and arb geom params behind AbcPointsReaderProvider trait; widths, velocity and attribute conversion preserved";

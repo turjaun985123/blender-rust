@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/sound.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/sound.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/sound.cc";
 pub const ORIGINAL_LINES: u32 = 581;
 pub const STATUS: &str = "written-partial: Audaspace sound graph omitted; length/bounds/pitch and equalizer/pitch/echo/compressor parameter logic implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Sound strip length/bounds updates, pitch, and sound-modifier parameters
-//! (equalizer graphs, pitch, echo, compressor) with parameter hashing.
+// Sound strip length/bounds updates, pitch, and sound-modifier parameters
+// (equalizer graphs, pitch, echo, compressor) with parameter hashing.
 pub const MODIFIER_EQUALIZER:i32=1; pub const MODIFIER_PITCH:i32=2;
 pub const MODIFIER_ECHO:i32=3; pub const MODIFIER_COMPRESSOR:i32=4;
 #[derive(Clone,Debug,PartialEq)]

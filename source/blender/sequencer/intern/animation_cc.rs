@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/animation.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
-//! cache logic is ported, job/threading/GPU work is modelled as state.
-//! Omissions: animrig channelbag/action storage as stand-in FCurve lists; depsgraph tagging omitted.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/animation.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+// cache logic is ported, job/threading/GPU work is modelled as state.
+// Omissions: animrig channelbag/action storage as stand-in FCurve lists; depsgraph tagging omitted.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/animation.cc";
 pub const ORIGINAL_LINES: u32 = 203;

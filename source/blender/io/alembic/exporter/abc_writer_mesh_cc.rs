@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_mesh.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_mesh.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 739;
 pub const STATUS: &str = "written-partial: Alembic OPolyMesh/OSubD/OFaceSet writes, triangulation and crease sharpness behind AbcMeshProvider trait; topology, normals, face sets and subdiv boundary mapping preserved";

@@ -1,7 +1,7 @@
-//! Freedesktop thumbnail cache: URI escaping, MD5 thumb names, cache
-//! directories, creation/management with fail thumbs and staleness
-//! checks, plus per-path locking. Image/movie/font loading and PNG
-//! saving sit behind a provider trait.
+// Freedesktop thumbnail cache: URI escaping, MD5 thumb names, cache
+// directories, creation/management with fail thumbs and staleness
+// checks, plus per-path locking. Image/movie/font loading and PNG
+// saving sit behind a provider trait.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/thumbs.cc";
 pub const ORIGINAL_LINES: u32 = 842;

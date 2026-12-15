@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/allocimbuf.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/allocimbuf.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/allocimbuf.cc";
 pub const ORIGINAL_LINES: u32 = 532;
 pub const STATUS: &str = "written-partial: pixel pool is limit accounting only (no pooled reuse); GPU host-buffer readback behind GpuReadbackProvider trait";
 
-//! ImBuf allocation: overflow-checked pixel buffers, copy-on-write sharing,
-//! reference counting, duplication, size accounting, channel-mode rules.
+// ImBuf allocation: overflow-checked pixel buffers, copy-on-write sharing,
+// reference counting, duplication, size accounting, channel-mode rules.
 use std::sync::atomic::{AtomicI64, AtomicUsize, Ordering};
 use std::sync::Arc;
 

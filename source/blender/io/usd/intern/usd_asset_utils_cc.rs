@@ -1,4 +1,4 @@
-//! USD asset utilities: UDIM tile copying, resolver-backed copy/import with collision modes, export textures dir, import heuristics, source-path property, relative-path computation and path absolutizing.
+// USD asset utilities: UDIM tile copying, resolver-backed copy/import with collision modes, export textures dir, import heuristics, source-path property, relative-path computation and path absolutizing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_asset_utils.cc";
 pub const ORIGINAL_LINES: u32 = 652;

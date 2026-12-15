@@ -1,6 +1,6 @@
-//! Loading thumbnails embedded in .blend files: either the preview of
-//! one data-block (group + id) or the whole-file thumbnail. The blend
-//! file reader itself is modelled as a provider trait.
+// Loading thumbnails embedded in .blend files: either the preview of
+// one data-block (group + id) or the whole-file thumbnail. The blend
+// file reader itself is modelled as a provider trait.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/thumbs_blend.cc";
 pub const ORIGINAL_LINES: u32 = 71;

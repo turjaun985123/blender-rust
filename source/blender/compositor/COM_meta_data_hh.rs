@@ -1,8 +1,8 @@
-//! Result meta-data incl. Cryptomatte fields.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Result meta-data incl. Cryptomatte fields.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_meta_data.hh";
 pub const ORIGINAL_LINES: u32 = 63;

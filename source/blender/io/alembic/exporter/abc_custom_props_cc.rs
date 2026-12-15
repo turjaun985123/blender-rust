@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_custom_props.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_custom_props.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_custom_props.cc";
 pub const ORIGINAL_LINES: u32 = 297;
 pub const STATUS: &str = "written-partial: Alembic typed array properties behind CustomPropsProvider trait; ID property dispatch, flattening and axis conversion preserved";

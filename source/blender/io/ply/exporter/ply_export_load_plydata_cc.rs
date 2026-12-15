@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_export_load_plydata.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_export_load_plydata.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/exporter/ply_export_load_plydata.cc";
 pub const ORIGINAL_LINES: u32 = 477;
 pub const STATUS: &str = "written-partial: depsgraph/mesh evaluation replaced by stand-in mesh records";

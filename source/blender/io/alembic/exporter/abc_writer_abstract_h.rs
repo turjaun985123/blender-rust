@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_abstract.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_abstract.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_abstract.h";
 pub const ORIGINAL_LINES: u32 = 108;
 pub const STATUS: &str = "written-partial: Alembic OObject/OCompoundProperty/OCharProperty behind AbcWriterProvider trait; writer state and virtual surface preserved as trait";

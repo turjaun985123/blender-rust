@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_hook.hh`: declarations for invoking
-//! registered USD import/export hook classes.
+// Rust counterpart of upstream `usd_hook.hh`: declarations for invoking
+// registered USD import/export hook classes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_hook.hh";
 pub const ORIGINAL_LINES: u32 = 60;

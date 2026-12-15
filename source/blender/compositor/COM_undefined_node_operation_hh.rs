@@ -1,8 +1,8 @@
-//! Undefined node: outputs default values, warns once.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Undefined node: outputs default values, warns once.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_undefined_node_operation.hh";
 pub const ORIGINAL_LINES: u32 = 16;

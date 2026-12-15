@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/imbuf/tests/IMB_svg_test.cc` (write-only conversion).
-//! Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
+// Rust equivalent of upstream `source/blender/imbuf/tests/IMB_svg_test.cc` (write-only conversion).
+// Self-contained stand-ins replace Blender/FFmpeg/OpenColorIO/GPU types.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/tests/IMB_svg_test.cc";
 pub const ORIGINAL_LINES: u32 = 51;
 pub const STATUS: &str = "written-partial: global operator-new failure modeled with a counting handler";

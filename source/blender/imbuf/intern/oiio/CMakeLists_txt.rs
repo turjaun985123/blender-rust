@@ -1,4 +1,4 @@
-//! Build description for `bf_imbuf_openimageio`, as data.
+// Build description for `bf_imbuf_openimageio`, as data.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/oiio/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 34;
 pub const STATUS: &str = "written";

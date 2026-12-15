@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io_import_svg.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io_import_svg.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/grease_pencil/intern/grease_pencil_io_import_svg.cc";
 pub const ORIGINAL_LINES: u32 = 719;
 pub const STATUS: &str = "written-partial: full SVG DOM/nanosvg replaced by subset parser (path/rect/circle/line/polyline, transforms, gradients averaged)";

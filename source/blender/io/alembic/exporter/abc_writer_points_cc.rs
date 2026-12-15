@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_points.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_points.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_points.cc";
 pub const ORIGINAL_LINES: u32 = 263;
 pub const STATUS: &str = "written-partial: Alembic OPoints sample writes and particle simulation state behind AbcPointsProvider trait; filtering, ids and width logic preserved";

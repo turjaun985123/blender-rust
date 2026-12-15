@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_instance.cc`: collection
-//! instance creation for USD instanced prims.
+// Rust counterpart of upstream `usd_reader_instance.cc`: collection
+// instance creation for USD instanced prims.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_instance.cc";
 pub const ORIGINAL_LINES: u32 = 44;

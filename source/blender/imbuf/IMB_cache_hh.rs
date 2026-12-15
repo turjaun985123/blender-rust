@@ -1,17 +1,17 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_cache.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_cache.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_cache.hh";
 pub const ORIGINAL_LINES: u32 = 67;
 pub const STATUS: &str = "written-partial: declaration header modeled with a working in-memory cache; void* userkeys become a generic key type, priority_data an opaque i64, and the global memory limiter lives in intern/cache.cc";
 
-//! Cache system for movie data: stores `ImBuf`s only, providing a unified
-//! cache for movie clips, the sequencer and other movie-related areas.
-//! This header-equivalent declares the callback types and the cache API;
-//! a self-contained in-memory implementation backs the declarations so the
-//! semantics (cached-empty placeholders, cleanup, frame segments,
-//! iteration) are executable and testable.
+// Cache system for movie data: stores `ImBuf`s only, providing a unified
+// cache for movie clips, the sequencer and other movie-related areas.
+// This header-equivalent declares the callback types and the cache API;
+// a self-contained in-memory implementation backs the declarations so the
+// semantics (cached-empty placeholders, cleanup, frame segments,
+// iteration) are executable and testable.
 
 use std::collections::HashMap;
 use std::hash::Hash;

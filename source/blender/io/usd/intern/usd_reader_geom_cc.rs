@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_geom.cc`: cache and subdiv
-//! modifier creation for geometry readers.
+// Rust counterpart of upstream `usd_reader_geom.cc`: cache and subdiv
+// modifier creation for geometry readers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_geom.cc";
 pub const ORIGINAL_LINES: u32 = 48;

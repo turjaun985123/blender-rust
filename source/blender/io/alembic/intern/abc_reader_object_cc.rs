@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_object.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_object.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_object.cc";
 pub const ORIGINAL_LINES: u32 = 425;
 pub const STATUS: &str = "written-partial: Alembic IXform/visibility properties and constraint/modifier creation behind AbcObjectReaderProvider trait; naming, matrix, visibility and keyframing logic preserved";

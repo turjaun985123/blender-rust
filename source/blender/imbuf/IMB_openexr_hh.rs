@@ -1,12 +1,12 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_openexr.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_openexr.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_openexr.hh";
 pub const ORIGINAL_LINES: u32 = 157;
 pub const STATUS: &str = "written-partial: OpenEXR codec behind ExrProvider trait; handle/pass/view bookkeeping and name limits implemented";
 
-//! Multi-layer OpenEXR read/write handles.
+// Multi-layer OpenEXR read/write handles.
 
 pub const EXR_LAY_MAXNAME: usize = 64;
 pub const EXR_PASS_MAXNAME: usize = 64;

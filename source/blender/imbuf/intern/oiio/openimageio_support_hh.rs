@@ -1,4 +1,4 @@
-//! OIIO read/write contexts and entry-point declarations.
+// OIIO read/write contexts and entry-point declarations.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/oiio/openimageio_support.hh";
 pub const ORIGINAL_LINES: u32 = 116;
 pub const STATUS: &str = "written-partial: OIIO ImageSpec/image_span represented by ImageSpec/ImageSpan structs; codec calls behind provider trait in support_cc";

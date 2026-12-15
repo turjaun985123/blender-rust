@@ -1,4 +1,4 @@
-//! Column filter, mask extend/clear, edge-extend filter, premultiply.
+// Column filter, mask extend/clear, edge-extend filter, premultiply.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/filter.cc";
 pub const ORIGINAL_LINES: u32 = 459;
 pub const STATUS: &str = "written";

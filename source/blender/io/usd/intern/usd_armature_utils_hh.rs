@@ -1,4 +1,4 @@
-//! Armature USD utilities interface: bone-length primvar token, fcurve helpers, bone visiting/naming, joint paths, deform map.
+// Armature USD utilities interface: bone-length primvar token, fcurve helpers, bone visiting/naming, joint paths, deform map.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_armature_utils.hh";
 pub const ORIGINAL_LINES: u32 = 146;

@@ -1,4 +1,4 @@
-//! Build definition for the bf_io_stl library and its exporter test suite.
+// Build definition for the bf_io_stl library and its exporter test suite.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 73;

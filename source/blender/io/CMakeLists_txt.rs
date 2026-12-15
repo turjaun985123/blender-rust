@@ -1,9 +1,9 @@
-//! Rust mirror of upstream Blender `source/blender/io/CMakeLists.txt`.
-//!
-//! The original is a pure CMake subdirectory list: `common` and `csv` are
-//! always added, every other format subdirectory is gated on a `WITH_*`
-//! build option. This module encodes that table as data plus the selection
-//! logic, so the gating can be exercised without CMake.
+// Rust mirror of upstream Blender `source/blender/io/CMakeLists.txt`.
+//
+// The original is a pure CMake subdirectory list: `common` and `csv` are
+// always added, every other format subdirectory is gated on a `WITH_*`
+// build option. This module encodes that table as data plus the selection
+// logic, so the gating can be exercised without CMake.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/io/CMakeLists.txt";

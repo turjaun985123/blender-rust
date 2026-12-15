@@ -1,4 +1,4 @@
-//! SPZ reader interface: format-dispatching entry plus gzip (v2/v3) and NGSP (v4) readers.
+// SPZ reader interface: format-dispatching entry plus gzip (v2/v3) and NGSP (v4) readers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read.hh";
 pub const ORIGINAL_LINES: u32 = 35;

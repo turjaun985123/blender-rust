@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_util.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_util.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_util.h";
 pub const ORIGINAL_LINES: u32 = 129;
 pub const STATUS: &str = "written-partial: Alembic compound property access behind AbcUtilProvider trait; constants, name/matrix helpers and boundary enums preserved";

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_node_tree_logging.hh`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! Node-tree evaluation logging interface. Omission: eval-log and
-//! allocator types are local stand-ins.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_node_tree_logging.hh`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// Node-tree evaluation logging interface. Omission: eval-log and
+// allocator types are local stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/COM_utilities_node_tree_logging.hh";

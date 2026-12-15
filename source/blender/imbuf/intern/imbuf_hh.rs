@@ -1,4 +1,4 @@
-//! Internal imbuf header: platform includes and default DPI.
+// Internal imbuf header: platform includes and default DPI.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/imbuf.hh";
 pub const ORIGINAL_LINES: u32 = 26;
 pub const STATUS: &str = "written";

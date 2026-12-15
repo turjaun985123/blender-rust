@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_curve.cc`: basis-curves
-//! import (poly, Bezier, B-spline, Catmull-Rom) into curves geometry.
+// Rust counterpart of upstream `usd_reader_curve.cc`: basis-curves
+// import (poly, Bezier, B-spline, Catmull-Rom) into curves geometry.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_curve.cc";
 pub const ORIGINAL_LINES: u32 = 413;

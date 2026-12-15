@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_light.hh`: light reader
-//! declaration over stand-in light records.
+// Rust counterpart of upstream `usd_reader_light.hh`: light reader
+// declaration over stand-in light records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_light.hh";
 pub const ORIGINAL_LINES: u32 = 31;

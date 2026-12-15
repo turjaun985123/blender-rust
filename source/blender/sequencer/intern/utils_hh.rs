@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/utils.hh` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/utils.hh` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/utils.hh";
 pub const ORIGINAL_LINES: u32 = 30;
 pub const STATUS: &str = "written";
@@ -91,7 +91,7 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Internal utility declarations: image generation test and movie metadata.
+// Internal utility declarations: image generation test and movie metadata.
 /// Whether a strip type produces an image (everything except sound).
 pub fn sequencer_strip_generates_image(strip:&Strip)->bool{strip.ty.generates_image()}
 /// Owned movie-reader stand-in; dropping it closes the reader, mirroring the

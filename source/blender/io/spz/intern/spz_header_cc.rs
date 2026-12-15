@@ -1,4 +1,4 @@
-//! SPZ header validation with the upstream error messages and version ranges.
+// SPZ header validation with the upstream error messages and version ranges.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_header.cc";
 pub const ORIGINAL_LINES: u32 = 61;

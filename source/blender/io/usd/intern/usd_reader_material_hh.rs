@@ -1,12 +1,12 @@
-//! Rust counterpart of upstream `usd_reader_material.hh`: material
-//! reader declarations, node-placement context and lookup helpers.
-//!
-//! Conversion summary (upstream behavior): `UsdPreviewSurface` becomes a
-//! Principled BSDF, `UsdUVTexture` an image texture (plus normal map when
-//! feeding a Normal socket), `UsdPrimvarReader_float2` a UV Map node and
-//! other primvar readers an Attribute node. Arbitrary primvar readers in
-//! other roles and `UsdTransform2d` scale/bias beyond the mapping node are
-//! only partially supported upstream.
+// Rust counterpart of upstream `usd_reader_material.hh`: material
+// reader declarations, node-placement context and lookup helpers.
+//
+// Conversion summary (upstream behavior): `UsdPreviewSurface` becomes a
+// Principled BSDF, `UsdUVTexture` an image texture (plus normal map when
+// feeding a Normal socket), `UsdPrimvarReader_float2` a UV Map node and
+// other primvar readers an Attribute node. Arbitrary primvar readers in
+// other roles and `UsdTransform2d` scale/bias beyond the mapping node are
+// only partially supported upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_material.hh";
 pub const ORIGINAL_LINES: u32 = 238;

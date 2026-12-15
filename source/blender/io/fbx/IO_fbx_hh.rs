@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/IO_fbx.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/IO_fbx.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/IO_fbx.hh";
 pub const ORIGINAL_LINES: u32 = 63;
 pub const STATUS: &str = "written-partial: context/report types replaced by stand-in ids (see IO_fbx.cc)";

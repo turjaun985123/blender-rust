@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_util.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_util.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_util.cc";
 pub const ORIGINAL_LINES: u32 = 215;
 pub const STATUS: &str = "written-partial: Alembic compound property traversal behind AbcUtilProvider trait; name sanitizing, interpolation settings and reader dispatch preserved";

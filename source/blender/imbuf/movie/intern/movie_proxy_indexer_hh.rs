@@ -1,5 +1,5 @@
-//! Internal declaration: open (or reuse) the proxy reader for a
-//! requested preview size.
+// Internal declaration: open (or reuse) the proxy reader for a
+// requested preview size.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_proxy_indexer.hh";
 pub const ORIGINAL_LINES: u32 = 19;

@@ -1,9 +1,9 @@
-//! Rust counterpart of upstream `usd_light_convert.cc`: converts between
-//! the Blender world material and a USD dome light, both directions.
-//!
-//! Rotation matrices are plain 3x3 records; Euler decomposition uses the
-//! convention R = Rx * Ry * Rz for XYZ order (and the mirrored product
-//! for ZYX), matching how the angles are consumed here.
+// Rust counterpart of upstream `usd_light_convert.cc`: converts between
+// the Blender world material and a USD dome light, both directions.
+//
+// Rotation matrices are plain 3x3 records; Euler decomposition uses the
+// convention R = Rx * Ry * Rz for XYZ order (and the mirrored product
+// for ZYX), matching how the angles are consumed here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_light_convert.cc";
 pub const ORIGINAL_LINES: u32 = 489;

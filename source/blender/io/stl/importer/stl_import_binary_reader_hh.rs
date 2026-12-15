@@ -1,4 +1,4 @@
-//! Binary STL reader interface with the 80+4+50n byte layout.
+// Binary STL reader interface with the 80+4+50n byte layout.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_binary_reader.hh";
 pub const ORIGINAL_LINES: u32 = 33;

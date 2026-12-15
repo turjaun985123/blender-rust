@@ -1,5 +1,5 @@
-//! Pixel-pool allocation interface. A fresh sharing identity per
-//! allocation, even on reuse, so weak refs cannot confuse reused memory.
+// Pixel-pool allocation interface. A fresh sharing identity per
+// allocation, even on reuse, so weak refs cannot confuse reused memory.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/pixel_pool.hh";
 pub const ORIGINAL_LINES: u32 = 26;
 pub const STATUS: &str = "written-partial: allocation in pixel_pool_cc; sharing identity is a generation counter";

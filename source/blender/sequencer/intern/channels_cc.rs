@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/channels.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/channels.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/channels.cc";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written";
 
-//! Timeline channel list handling.
+// Timeline channel list handling.
 
 pub const MAX_CHANNELS: i32 = 128;
 pub const SEQ_CHANNEL_NONE: u32 = 0;

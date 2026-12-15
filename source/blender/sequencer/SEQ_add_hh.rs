@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/SEQ_add.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
-//! cache logic is ported, job/threading/GPU work is modelled as state.
-//! Omissions: file/movie/sound probing, ID creation and multiview path resolution are state fields, not I/O.
+// Rust port of upstream Blender file `source/blender/sequencer/SEQ_add.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+// cache logic is ported, job/threading/GPU work is modelled as state.
+// Omissions: file/movie/sound probing, ID creation and multiview path resolution are state fields, not I/O.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/SEQ_add.hh";
 pub const ORIGINAL_LINES: u32 = 141;

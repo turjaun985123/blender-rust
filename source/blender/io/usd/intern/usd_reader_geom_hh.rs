@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_geom.hh`: base geometry
-//! reader declaration (cache/subdiv modifier helpers).
+// Rust counterpart of upstream `usd_reader_geom.hh`: base geometry
+// reader declaration (cache/subdiv modifier helpers).
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_geom.hh";
 pub const ORIGINAL_LINES: u32 = 44;

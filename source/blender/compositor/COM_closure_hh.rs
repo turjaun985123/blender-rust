@@ -1,8 +1,8 @@
-//! Closure value: zone plus captured results and compute context.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Closure value: zone plus captured results and compute context.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_closure.hh";
 pub const ORIGINAL_LINES: u32 = 67;

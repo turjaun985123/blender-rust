@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/otio/importer/otio_import.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/otio/importer/otio_import.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/importer/otio_import.cc";
 pub const ORIGINAL_LINES: u32 = 609;
 pub const STATUS: &str = "written-partial: OTIO library replaced by subset JSON extraction; sequencer placement stand-in";

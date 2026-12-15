@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_nurbs.cc`: NURBS curves
-//! import, including cyclic de-duplication and knot-mode classification.
+// Rust counterpart of upstream `usd_reader_nurbs.cc`: NURBS curves
+// import, including cyclic de-duplication and knot-mode classification.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_nurbs.cc";
 pub const ORIGINAL_LINES: u32 = 476;

@@ -1,4 +1,4 @@
-//! Public STL interface: import/export parameters with upstream defaults.
+// Public STL interface: import/export parameters with upstream defaults.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/IO_stl.hh";
 pub const ORIGINAL_LINES: u32 = 60;

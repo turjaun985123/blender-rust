@@ -1,4 +1,4 @@
-//! Volume Hydra emission interface.
+// Volume Hydra emission interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/volume.hh";
 pub const ORIGINAL_LINES: u32 = 26;

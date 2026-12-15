@@ -1,8 +1,8 @@
-//! Shader node: GPU node stacks for inputs/outputs, material compilation plan.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Shader node: GPU node stacks for inputs/outputs, material compilation plan.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/COM_shader_node.hh";
 pub const ORIGINAL_LINES: u32 = 63;

@@ -1,8 +1,8 @@
-//! Pad an image to a larger size (zero or extend). Implementation: CPU passes plus GPU dispatch plans.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Pad an image to a larger size (zero or extend). Implementation: CPU passes plus GPU dispatch plans.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/intern/pad.cc";
 pub const ORIGINAL_LINES: u32 = 137;

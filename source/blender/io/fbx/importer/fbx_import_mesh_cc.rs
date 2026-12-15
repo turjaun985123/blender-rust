@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_mesh.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_mesh.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/importer/fbx_import_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 852;
 pub const STATUS: &str = "written-partial: ufbx mesh/skin/blend records and Blender mesh/object storage replaced by stand-in records behind MeshProvider trait; bind-pose correction, attribute import and modifier setup logic preserved";

@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_mesh_utils.cc`: generic mesh
-//! primvar conversion, including the face display-color special case.
+// Rust counterpart of upstream `usd_mesh_utils.cc`: generic mesh
+// primvar conversion, including the face display-color special case.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_mesh_utils.cc";
 pub const ORIGINAL_LINES: u32 = 149;

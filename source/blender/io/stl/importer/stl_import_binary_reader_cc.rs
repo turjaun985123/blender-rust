@@ -1,4 +1,4 @@
-//! Binary STL reader: header/count validation, chunked triangle reads into the mesh helper.
+// Binary STL reader: header/count validation, chunked triangle reads into the mesh helper.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_binary_reader.cc";
 pub const ORIGINAL_LINES: u32 = 62;

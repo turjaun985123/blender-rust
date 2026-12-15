@@ -1,7 +1,7 @@
-//! Audio side of movie writing: allocating the audio stream (channel
-//! layout, per-codec bitrate caps, sample-format/rate negotiation),
-//! opening the mixdown, and writing audio frames as video time
-//! advances. Encoding/mixdown sit behind a provider trait.
+// Audio side of movie writing: allocating the audio stream (channel
+// layout, per-codec bitrate caps, sample-format/rate negotiation),
+// opening the mixdown, and writing audio frames as video time
+// advances. Encoding/mixdown sit behind a provider trait.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_write_audio.cc";
 pub const ORIGINAL_LINES: u32 = 489;

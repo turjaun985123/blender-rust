@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_time.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_time.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_time.cc";
 pub const ORIGINAL_LINES: u32 = 706;
 pub const STATUS: &str = "written-partial: movieclip/sound FFI for source fps and depsgraph sound moves omitted; frame/handle/gap/slip math implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Strip timing: frame-index mapping, handles, meta range, effect range,
-//! gaps, slip, boundbox and next/previous edit search.
+// Strip timing: frame-index mapping, handles, meta range, effect range,
+// gaps, slip, boundbox and next/previous edit search.
 pub fn strip_retiming_evaluate(strip:&Strip,frame_index:f32)->f32{
  let keys=&strip.retiming_keys;if keys.is_empty(){return frame_index;}
  let x=frame_index as f64;

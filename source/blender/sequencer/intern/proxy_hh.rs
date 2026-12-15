@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/proxy.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/proxy.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/proxy.hh";
 pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written";
 
-//! Declarations for proxy fetch/build helpers (see proxy_cc).
+// Declarations for proxy fetch/build helpers (see proxy_cc).
 
 /// FILE_MAXDIR (768) * 2 + FILE_MAXFILE (256) upstream.
 pub const PROXY_MAXFILE: usize = 2 * 768 + 256;

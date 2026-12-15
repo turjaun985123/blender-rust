@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/SEQ_modifiertypes.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
-//! cache logic is ported, job/threading/GPU work is modelled as state.
-//! Omissions: extern type-info symbols as name table.
+// Rust port of upstream Blender file `source/blender/sequencer/SEQ_modifiertypes.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+// cache logic is ported, job/threading/GPU work is modelled as state.
+// Omissions: extern type-info symbols as name table.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/SEQ_modifiertypes.hh";
 pub const ORIGINAL_LINES: u32 = 31;

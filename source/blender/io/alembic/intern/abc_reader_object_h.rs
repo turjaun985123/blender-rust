@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_object.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_object.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_object.h";
 pub const ORIGINAL_LINES: u32 = 195;
 pub const STATUS: &str = "written-partial: Alembic IObject/IXformSchema and cache-file modifier behind AbcObjectReaderProvider trait; settings, reader state and virtual surface preserved";

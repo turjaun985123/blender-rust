@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineon_dpx.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/cineon_dpx.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/cineon_dpx.cc";
 pub const ORIGINAL_LINES: u32 = 163;
 pub const STATUS: &str = "written-partial: DPX shares the Cineon log path as upstream (no separate DPX header); ImBuf modeled locally";
 
-//! Cineon/DPX load/save glue: float RGBA <-> 10-bit log, with vertical
-//! flip (Cineon rows are top-first, ImBuf rows bottom-first).
+// Cineon/DPX load/save glue: float RGBA <-> 10-bit log, with vertical
+// flip (Cineon rows are top-first, ImBuf rows bottom-first).
 
 pub const CINEON_FILE_MAGIC: u32 = 0x802A_5FD7;
 pub const CINEON_UNDEFINED_U32: u32 = 0xFFFF_FFFF;

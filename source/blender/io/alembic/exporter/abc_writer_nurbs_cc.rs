@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_nurbs.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_nurbs.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_nurbs.cc";
 pub const ORIGINAL_LINES: u32 = 185;
 pub const STATUS: &str = "written-partial: Alembic ONuPatch sample/bool property writes behind AbcNurbsProvider trait; knot extrapolation, naming and flag properties preserved";

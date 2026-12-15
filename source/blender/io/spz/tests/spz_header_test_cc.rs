@@ -1,4 +1,4 @@
-//! SPZ header validation tests for both header layouts: magic, version, point count, SH degree, fractional bits, flags, stream count and TOC offset.
+// SPZ header validation tests for both header layouts: magic, version, point count, SH degree, fractional bits, flags, stream count and TOC offset.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/tests/spz_header_test.cc";
 pub const ORIGINAL_LINES: u32 = 275;

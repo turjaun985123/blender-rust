@@ -1,5 +1,5 @@
-//! Public movie-writing interface: begin/append/end plus output
-//! filepath derivation from render settings.
+// Public movie-writing interface: begin/append/end plus output
+// filepath derivation from render settings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/MOV_write.hh";
 pub const ORIGINAL_LINES: u32 = 57;

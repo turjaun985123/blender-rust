@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_lookup.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_lookup.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_lookup.cc";
 pub const ORIGINAL_LINES: u32 = 235;
 pub const STATUS: &str = "written-partial: compositor node-group keys represented by id; lazy rebuild invalidation modelled explicitly";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Lookup indices over an editing: by name, scene, compositor group, parent
-//! meta, consuming effects and channel owner. Rebuilt lazily when dirty.
+// Lookup indices over an editing: by name, scene, compositor group, parent
+// meta, consuming effects and channel owner. Rebuilt lazily when dirty.
 use std::collections::HashMap;
 #[derive(Clone,Debug,Default)]
 pub struct StripLookup{pub by_name:HashMap<String,usize>,pub by_scene:HashMap<usize,Vec<usize>>,

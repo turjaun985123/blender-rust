@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/compositor/shaders/compositor_z_combine_from_mask_depth.glsl`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! Shader module: the GLSL source is embedded verbatim in
-//! `SHADER_SOURCE` (the form a GPU backend consumes), together with
-//! its stage, create-info name(s), includes, preprocessor defines,
-//! function signatures, texture/image identifiers it references,
-//! shared-memory declarations and numeric host-side constants.
+// Rust port of upstream Blender file `source/blender/compositor/shaders/compositor_z_combine_from_mask_depth.glsl`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// Shader module: the GLSL source is embedded verbatim in
+// `SHADER_SOURCE` (the form a GPU backend consumes), together with
+// its stage, create-info name(s), includes, preprocessor defines,
+// function signatures, texture/image identifiers it references,
+// shared-memory declarations and numeric host-side constants.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/shaders/compositor_z_combine_from_mask_depth.glsl";

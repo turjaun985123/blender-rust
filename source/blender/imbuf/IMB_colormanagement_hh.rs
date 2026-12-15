@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_colormanagement.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_colormanagement.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_colormanagement.hh";
 pub const ORIGINAL_LINES: u32 = 683;
 pub const STATUS: &str = "written-partial: OCIO processor/GPU GLSL behind OcioProcessorProvider trait; settings, matrices, luminance and transfer math implemented";
 
-//! Color-management public API: display/view/colorspace settings, config
-//! source, processors, scene-linear conversion matrices, luminance.
+// Color-management public API: display/view/colorspace settings, config
+// source, processors, scene-linear conversion matrices, luminance.
 
 pub const BCM_CONFIG_FILE: &str = "config.ocio";
 pub const MAX_COLORSPACE_NAME: usize = 64;

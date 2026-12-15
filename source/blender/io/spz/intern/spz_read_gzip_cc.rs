@@ -1,4 +1,4 @@
-//! SPZ v2/v3 reader: streamed gzip decompression feeding header check then position/alpha/color/scale/rotation/SH decoders in file order.
+// SPZ v2/v3 reader: streamed gzip decompression feeding header check then position/alpha/color/scale/rotation/SH decoders in file order.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read_gzip.cc";
 pub const ORIGINAL_LINES: u32 = 190;

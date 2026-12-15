@@ -1,5 +1,5 @@
-//! Public movie utility interface: global init/exit, movie-file
-//! probing, codec capability queries and output-settings validation.
+// Public movie utility interface: global init/exit, movie-file
+// probing, codec capability queries and output-settings validation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/MOV_util.hh";
 pub const ORIGINAL_LINES: u32 = 64;

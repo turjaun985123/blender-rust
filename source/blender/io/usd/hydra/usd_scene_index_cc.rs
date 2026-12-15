@@ -1,4 +1,4 @@
-//! USD scene index: exports the depsgraph to a temp USDC stage with instancing and MaterialX/preview-surface selection, then inserts the imaging scene-index chain.
+// USD scene index: exports the depsgraph to a temp USDC stage with instancing and MaterialX/preview-surface selection, then inserts the imaging scene-index chain.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/usd_scene_index.cc";
 pub const ORIGINAL_LINES: u32 = 106;

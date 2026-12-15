@@ -1,8 +1,8 @@
-//! Compute shader `compositor_downsampled_gaussian_filter.bsl.hh`: embedded source, descriptors and CPU reference.
-//!
-//! Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
-//! (upstream commit 7d892b4e). Written, not yet verified: this program
-//! writes all code before any build is allowed.
+// Compute shader `compositor_downsampled_gaussian_filter.bsl.hh`: embedded source, descriptors and CPU reference.
+//
+// Ported from the upstream Blender file named by [`ORIGINAL_PATH`]
+// (upstream commit 7d892b4e). Written, not yet verified: this program
+// writes all code before any build is allowed.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/shaders/compositor_downsampled_gaussian_filter.bsl.hh";

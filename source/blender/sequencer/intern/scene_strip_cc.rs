@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/scene_strip.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/scene_strip.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/scene_strip.cc";
 pub const ORIGINAL_LINES: u32 = 99;
 pub const STATUS: &str = "written-partial: depsgraph/scene evaluation and annotation handling omitted; strip query and range math implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Scene-strip time synchronisation: pick the topmost visible scene strip at
-//! the current frame and derive the playback range from it.
+// Scene-strip time synchronisation: pick the topmost visible scene strip at
+// the current frame and derive the playback range from it.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub struct ScenePlaybackRange{pub start_frame:i32,pub end_frame:i32}
 pub fn render_is_muted(channels:&[Channel],strip:&Strip)->bool{

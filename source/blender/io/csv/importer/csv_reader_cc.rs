@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/csv/importer/csv_reader.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/csv/importer/csv_reader.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/csv/importer/csv_reader.cc";
 pub const ORIGINAL_LINES: u32 = 363;
 pub const STATUS: &str = "written-partial: BLI csv parser, threading and point-cloud attributes replaced by local parser and stand-in attribute buffers; column type inference preserved";

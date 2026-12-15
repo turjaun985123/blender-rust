@@ -1,4 +1,4 @@
-//! Orthogonal rotation (90/180/270) and axis flips over pixel buffers.
+// Orthogonal rotation (90/180/270) and axis flips over pixel buffers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/rotate.cc";
 pub const ORIGINAL_LINES: u32 = 186;

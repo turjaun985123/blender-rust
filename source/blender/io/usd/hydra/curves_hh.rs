@@ -1,4 +1,4 @@
-//! Curves/hair Hydra emission interface.
+// Curves/hair Hydra emission interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/curves.hh";
 pub const ORIGINAL_LINES: u32 = 28;

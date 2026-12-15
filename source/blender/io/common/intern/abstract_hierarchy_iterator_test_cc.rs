@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/abstract_hierarchy_iterator_test.cc`.
-//! Test cases and expected writer maps preserved. Blendfile loading
-//! and depsgraph creation are replaced by fixtures carrying the same
-//! expected maps, plus a recording-writer harness exercising the
-//! subset semantics. Tests written, not run.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/abstract_hierarchy_iterator_test.cc`.
+// Test cases and expected writer maps preserved. Blendfile loading
+// and depsgraph creation are replaced by fixtures carrying the same
+// expected maps, plus a recording-writer harness exercising the
+// subset semantics. Tests written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/abstract_hierarchy_iterator_test.cc";
 pub const ORIGINAL_LINES: u32 = 348;
 pub const STATUS: &str = "written-partial: blendfile/depsgraph fixtures replaced by expected-map fixtures; recording writer and subset cases preserved";

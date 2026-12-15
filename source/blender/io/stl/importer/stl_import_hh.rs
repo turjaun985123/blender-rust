@@ -1,4 +1,4 @@
-//! STL importer interface: file read, context import and test-friendly overload.
+// STL importer interface: file read, context import and test-friendly overload.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import.hh";
 pub const ORIGINAL_LINES: u32 = 39;

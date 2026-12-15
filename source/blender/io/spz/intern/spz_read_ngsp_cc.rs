@@ -1,4 +1,4 @@
-//! SPZ v4 NGSP reader: uncompressed header, TOC of stream sizes, six zstd attribute streams decoded in order, axis conversion.
+// SPZ v4 NGSP reader: uncompressed header, TOC of stream sizes, six zstd attribute streams decoded in order, axis conversion.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/intern/spz_read_ngsp.cc";
 pub const ORIGINAL_LINES: u32 = 345;

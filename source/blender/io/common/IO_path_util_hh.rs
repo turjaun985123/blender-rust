@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_path_util.hh`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/IO_path_util.hh`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_path_util.hh";
 pub const ORIGINAL_LINES: u32 = 36;
 pub const STATUS: &str = "written-partial: path operations implemented on strings in path_util.cc stand-in";

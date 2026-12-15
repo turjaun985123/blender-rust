@@ -1,4 +1,4 @@
-//! Volume Hydra emission: field bindings, volume and openvdbAsset prims for volume datablocks and fluid modifiers, per-dupli volumes.
+// Volume Hydra emission: field bindings, volume and openvdbAsset prims for volume datablocks and fluid modifiers, per-dupli volumes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/volume.cc";
 pub const ORIGINAL_LINES: u32 = 197;

@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logmemfile.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logmemfile.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/logmemfile.cc";
 pub const ORIGINAL_LINES: u32 = 89;
 pub const STATUS: &str = "written";
 
-//! Cursor-based read/write/seek over a memory buffer, with endian-aware
-//! scalar reads. Return convention upstream: 0 = OK, nonzero = error;
-//! here `bool`/`Option` carry the same information.
+// Cursor-based read/write/seek over a memory buffer, with endian-aware
+// scalar reads. Return convention upstream: 0 = OK, nonzero = error;
+// here `bool`/`Option` carry the same information.
 
 #[derive(Clone, Debug, Default)]
 pub struct LogMemFile {

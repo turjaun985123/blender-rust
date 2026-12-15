@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/compositor.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/compositor.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/compositor.cc";
 pub const ORIGINAL_LINES: u32 = 419;

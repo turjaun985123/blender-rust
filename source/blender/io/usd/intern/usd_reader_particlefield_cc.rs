@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_reader_particlefield.cc`: imports
-//! `UsdVolParticleField3DGaussianSplat` into a GSplat point cloud.
-//! Attributes may be float- or half-backed; values arrive widened.
+// Rust counterpart of upstream `usd_reader_particlefield.cc`: imports
+// `UsdVolParticleField3DGaussianSplat` into a GSplat point cloud.
+// Attributes may be float- or half-backed; values arrive widened.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_particlefield.cc";
 pub const ORIGINAL_LINES: u32 = 262;

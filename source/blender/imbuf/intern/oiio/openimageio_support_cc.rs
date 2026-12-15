@@ -1,6 +1,6 @@
-//! OIIO-backed generic image read/write: channel expansion to RGBA,
-//! colorspace/ppm/metadata transfer, write channel remapping, specs.
-//! Actual codec I/O is behind [`OiioProvider`].
+// OIIO-backed generic image read/write: channel expansion to RGBA,
+// colorspace/ppm/metadata transfer, write channel remapping, specs.
+// Actual codec I/O is behind [`OiioProvider`].
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/oiio/openimageio_support.cc";
 pub const ORIGINAL_LINES: u32 = 587;
 pub const STATUS: &str = "written-partial: OIIO ImageInput/ImageOutput/ImageBufAlgo behind OiioProvider trait; channel remap/luminance/ppm/metadata logic ported";

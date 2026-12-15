@@ -1,7 +1,7 @@
-//! Rust counterpart of upstream `usd_hook.cc`: hook registry, context
-//! records handed to hooks, and the invokers for each hook function.
-//! Python callbacks are modeled as Rust closures returning
-//! `Result<bool, String>`; an `Err` stands in for a Python exception.
+// Rust counterpart of upstream `usd_hook.cc`: hook registry, context
+// records handed to hooks, and the invokers for each hook function.
+// Python callbacks are modeled as Rust closures returning
+// `Result<bool, String>`; an `Err` stands in for a Python exception.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_hook.cc";
 pub const ORIGINAL_LINES: u32 = 684;

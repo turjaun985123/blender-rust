@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_curves.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_curves.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_curves.h";
 pub const ORIGINAL_LINES: u32 = 45;
 pub const STATUS: &str = "written-partial: Alembic ICurvesSchema behind AbcCurveReaderProvider trait; reader declaration preserved";

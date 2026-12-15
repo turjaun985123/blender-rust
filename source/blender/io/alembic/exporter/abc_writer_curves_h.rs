@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_curves.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_curves.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_curves.h";
 pub const ORIGINAL_LINES: u32 = 54;
 pub const STATUS: &str = "written-partial: Alembic OCurves/OCurvesSchema behind AbcCurvesProvider trait; curve and curve-mesh writer declarations preserved";

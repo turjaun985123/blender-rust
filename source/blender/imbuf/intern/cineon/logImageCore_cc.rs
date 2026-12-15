@@ -1,14 +1,14 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logImageCore.cc` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/cineon/logImageCore.cc` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/cineon/logImageCore.cc";
 pub const ORIGINAL_LINES: u32 = 923;
 pub const STATUS: &str = "written";
 
-//! Log-image core: packed sample extraction (1/8/10/12/16-bit), 10-bit
-//! packing, and log<->linear / sRGB conversion LUTs with the film
-//! reference black/white/gamma model (negative gamma 0.6, display 1.7).
+// Log-image core: packed sample extraction (1/8/10/12/16-bit), 10-bit
+// packing, and log<->linear / sRGB conversion LUTs with the film
+// reference black/white/gamma model (negative gamma 0.6, display 1.7).
 
 pub const CINEON_FILE_MAGIC: u32 = 0x802A_5FD7;
 

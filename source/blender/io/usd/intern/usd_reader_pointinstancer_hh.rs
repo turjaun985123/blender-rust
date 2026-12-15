@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_reader_pointinstancer.hh`: wraps
-//! `UsdGeomPointInstancer`, producing a point-cloud object plus a
-//! geometry-nodes instancing setup.
+// Rust counterpart of upstream `usd_reader_pointinstancer.hh`: wraps
+// `UsdGeomPointInstancer`, producing a point-cloud object plus a
+// geometry-nodes instancing setup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_pointinstancer.hh";
 pub const ORIGINAL_LINES: u32 = 64;

@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_pitch.cc` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/runtime types; no module wiring.
+// Rust port of upstream Blender file `source/blender/sequencer/intern/modifiers/MOD_sound_pitch.cc` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/runtime types; no module wiring.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/modifiers/MOD_sound_pitch.cc";
 pub const ORIGINAL_LINES: u32 = 74;
 pub const STATUS: &str = "written-partial: panel drawing modelled as a property plan; audio DSP lives outside this file upstream too (apply is null)";
 
-//! Sound pitch modifier: data defaults and mode-dependent panel layout.
+// Sound pitch modifier: data defaults and mode-dependent panel layout.
 
 pub const SEQ_MODIFIER_TYPE_PITCH: u32 = 10;
 pub const PITCH_MODE_SEMITONES: u32 = 0;

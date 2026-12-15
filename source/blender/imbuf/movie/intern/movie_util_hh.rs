@@ -1,6 +1,6 @@
-//! Internal movie utility declarations: deinterlacing, stream
-//! classification, codec capability queries and hardware-encoder
-//! lookup, over plain FFmpeg stand-in records.
+// Internal movie utility declarations: deinterlacing, stream
+// classification, codec capability queries and hardware-encoder
+// lookup, over plain FFmpeg stand-in records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_util.hh";
 pub const ORIGINAL_LINES: u32 = 91;

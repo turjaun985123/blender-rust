@@ -1,4 +1,4 @@
-//! Build definition for the bf_io_spz library and its header test suite.
+// Build definition for the bf_io_spz library and its header test suite.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 55;

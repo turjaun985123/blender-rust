@@ -1,4 +1,4 @@
-//! STL mesh helper: vertex/triangle deduplication, degenerate and duplicate removal, mesh assembly with custom facet normals.
+// STL mesh helper: vertex/triangle deduplication, degenerate and duplicate removal, mesh assembly with custom facet normals.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 96;

@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_export.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/ply/exporter/ply_export.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/exporter/ply_export.cc";
 pub const ORIGINAL_LINES: u32 = 111;
 pub const STATUS: &str = "written-partial: scene/collection lookup replaced by stand-in mesh; file writing real";

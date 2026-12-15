@@ -1,4 +1,4 @@
-//! Gaussian-splat PLY import tests: deterministic in-memory splat data, SH channel-major layout conversion and coefficient-count band handling.
+// Gaussian-splat PLY import tests: deterministic in-memory splat data, SH channel-major layout conversion and coefficient-count band handling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/tests/io_ply_import_gsplat_test.cc";
 pub const ORIGINAL_LINES: u32 = 326;

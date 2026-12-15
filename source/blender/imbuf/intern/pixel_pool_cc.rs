@@ -1,5 +1,5 @@
-//! Pool of large pixel allocations: exact-size/alignment reuse, FIFO
-//! eviction over a byte limit, minimum pooled size 8 MiB.
+// Pool of large pixel allocations: exact-size/alignment reuse, FIFO
+// eviction over a byte limit, minimum pooled size 8 MiB.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/pixel_pool.cc";
 pub const ORIGINAL_LINES: u32 = 201;
 pub const STATUS: &str = "written-partial: aligned guarded allocation represented by Vec<u8> (alignment recorded, not enforced); implicit sharing via generation + explicit release";

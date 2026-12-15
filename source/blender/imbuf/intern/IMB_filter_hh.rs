@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/intern/IMB_filter.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/intern/IMB_filter.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/IMB_filter.hh";
 pub const ORIGINAL_LINES: u32 = 26;
 pub const STATUS: &str = "written";
 
-//! Alpha premultiply / unpremultiply over raw rects (declarations upstream;
-//! the arithmetic itself is implemented here).
+// Alpha premultiply / unpremultiply over raw rects (declarations upstream;
+// the arithmetic itself is implemented here).
 
 /// Color mode values (DNA ImColorMode): bits per pixel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]

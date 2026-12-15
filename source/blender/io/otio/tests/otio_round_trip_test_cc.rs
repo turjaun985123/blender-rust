@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/otio/tests/otio_round_trip_test.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/otio/tests/otio_round_trip_test.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/otio/tests/otio_round_trip_test.cc";
 pub const ORIGINAL_LINES: u32 = 910;
 pub const STATUS: &str = "written-partial: gtest scene fixtures replaced by stand-in round-trip cases";

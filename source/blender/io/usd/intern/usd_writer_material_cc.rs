@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_material.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_writer_material.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_writer_material.cc";
 pub const ORIGINAL_LINES: u32 = 1769;
 pub const STATUS: &str = "written-partial: pxr UsdShade shader authoring, MaterialX document conversion, texture file copy/write (packed/in-memory/tiled), node-tree traversal of real bNode graphs, colorspace tagging";

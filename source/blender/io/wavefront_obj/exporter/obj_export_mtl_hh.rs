@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/io/wavefront_obj/exporter/obj_export_mtl.hh` (write-only conversion).
-//! Self-contained: local stand-in types model the scene/format data;
-//! parsing/serialization logic is expressed as pure functions.
+// Rust equivalent of upstream `source/blender/io/wavefront_obj/exporter/obj_export_mtl.hh` (write-only conversion).
+// Self-contained: local stand-in types model the scene/format data;
+// parsing/serialization logic is expressed as pure functions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/wavefront_obj/exporter/obj_export_mtl.hh";
 pub const ORIGINAL_LINES: u32 = 91;

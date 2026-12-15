@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/common/intern/mesh_utils.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/common/intern/mesh_utils.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/intern/mesh_utils.cc";
 pub const ORIGINAL_LINES: u32 = 55;
 pub const STATUS: &str = "written-partial: evaluated/pre-modified mesh lookup and curve conversion behind MeshCoerceProvider trait";

@@ -1,4 +1,4 @@
-//! Binary STL record layout: packed triangle, 80-byte header, 50-byte stride.
+// Binary STL record layout: packed triangle, 80-byte header, 50-byte stride.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/intern/stl_data.hh";
 pub const ORIGINAL_LINES: u32 = 27;

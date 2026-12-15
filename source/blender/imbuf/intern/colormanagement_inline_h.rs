@@ -1,5 +1,5 @@
-//! Inline color-space conversions. Matrices/luma are populated from the
-//! OCIO config upstream; here carried explicitly in [`Colorspace`].
+// Inline color-space conversions. Matrices/luma are populated from the
+// OCIO config upstream; here carried explicitly in [`Colorspace`].
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/colormanagement_inline.h";
 pub const ORIGINAL_LINES: u32 = 119;
 pub const STATUS: &str = "written-partial: OCIO-populated global matrices/luma carried in Colorspace struct instead of globals";

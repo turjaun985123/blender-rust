@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_keyframing.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_keyframing.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_keyframing.h";
 pub const ORIGINAL_LINES: u32 = 86;
 pub const STATUS: &str = "written-partial: Alembic ISampleSelector and animrig action/channelbag behind KeyframingProvider trait; helper declaration preserved";

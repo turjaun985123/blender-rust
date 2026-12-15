@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/grease_pencil/intern/grease_pencil_io.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/grease_pencil/intern/grease_pencil_io.cc";
 pub const ORIGINAL_LINES: u32 = 649;
 pub const STATUS: &str = "written-partial: scene/depsgraph/camera evaluation and curve resampling replaced by stand-in records";

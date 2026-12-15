@@ -1,4 +1,4 @@
-//! Hydra utilities: transform conversion, uninitialized resize note, container builder over stand-in data sources.
+// Hydra utilities: transform conversion, uninitialized resize note, container builder over stand-in data sources.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/util.hh";
 pub const ORIGINAL_LINES: u32 = 70;

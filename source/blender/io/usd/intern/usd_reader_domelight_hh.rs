@@ -1,6 +1,6 @@
-//! Rust counterpart of upstream `usd_reader_domelight.hh`: dome-light
-//! reader declaration. Until Blender has dome-light objects, the reader
-//! writes straight into the scene world material.
+// Rust counterpart of upstream `usd_reader_domelight.hh`: dome-light
+// reader declaration. Until Blender has dome-light objects, the reader
+// writes straight into the scene world material.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_domelight.hh";
 pub const ORIGINAL_LINES: u32 = 42;

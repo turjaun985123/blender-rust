@@ -1,8 +1,8 @@
-//! Movie reading: lazy initialisation, stream/frame-count probing,
-//! PTS-based seeking with keyframe scan and a double-buffered backup
-//! frame, float-planar conversion, rotation/deinterlace postprocess
-//! and preview/metadata queries. Demuxing/decoding is a provider
-//! that yields decoded frames with timestamps.
+// Movie reading: lazy initialisation, stream/frame-count probing,
+// PTS-based seeking with keyframe scan and a double-buffered backup
+// frame, float-planar conversion, rotation/deinterlace postprocess
+// and preview/metadata queries. Demuxing/decoding is a provider
+// that yields decoded frames with timestamps.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/intern/movie_read.cc";
 pub const ORIGINAL_LINES: u32 = 1636;

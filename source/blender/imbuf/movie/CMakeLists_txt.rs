@@ -1,6 +1,6 @@
-//! Build description for the imbuf movie library, modelled as data:
-//! sources, include directories, linked libraries and the conditional
-//! swscale / test additions.
+// Build description for the imbuf movie library, modelled as data:
+// sources, include directories, linked libraries and the conditional
+// swscale / test additions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/movie/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 67;

@@ -1,4 +1,4 @@
-//! STL importer: ASCII/binary detection by expected file size, mesh validation hook, scene linking, axis/scale object transform and depsgraph tags.
+// STL importer: ASCII/binary detection by expected file size, mesh validation hook, scene linking, axis/scale object transform and depsgraph tags.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/importer/stl_import.cc";
 pub const ORIGINAL_LINES: u32 = 177;

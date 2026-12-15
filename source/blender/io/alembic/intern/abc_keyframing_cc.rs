@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_keyframing.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_keyframing.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_keyframing.cc";
 pub const ORIGINAL_LINES: u32 = 113;
 pub const STATUS: &str = "written-partial: animrig action/channelbag and FCurve storage behind KeyframingProvider trait; frame loop and sample writing preserved";

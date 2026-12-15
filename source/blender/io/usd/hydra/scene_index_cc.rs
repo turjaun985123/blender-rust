@@ -1,4 +1,4 @@
-//! Hydra scene index populate: recalc-driven cache invalidation, cached-object reuse and transform-only overlay updates, dupli instancing with per-dupli lights/volumes, instancer/world/material emission, prim add/remove/dirty diffing and clear.
+// Hydra scene index populate: recalc-driven cache invalidation, cached-object reuse and transform-only overlay updates, dupli instancing with per-dupli lights/volumes, instancer/world/material emission, prim add/remove/dirty diffing and clear.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/hydra/scene_index.cc";
 pub const ORIGINAL_LINES: u32 = 387;

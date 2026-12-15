@@ -1,4 +1,4 @@
-//! Attribute type mapping between Blender and USD, and typed primvar copy dispatch in both directions including face-varying reversal and constant interpolation.
+// Attribute type mapping between Blender and USD, and typed primvar copy dispatch in both directions including face-varying reversal and constant interpolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_attribute_utils.cc";
 pub const ORIGINAL_LINES: u32 = 225;

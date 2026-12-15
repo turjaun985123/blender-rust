@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_archive.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_archive.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_archive.cc";
 pub const ORIGINAL_LINES: u32 = 173;
 pub const STATUS: &str = "written-partial: Alembic Ogawa/layer archive opening behind ArchiveReaderProvider trait; sequence merging, HDF5 detection and version check preserved";

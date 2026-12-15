@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_relations.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_relations.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_relations.cc";
 pub const ORIGINAL_LINES: u32 = 479;
 pub const STATUS: &str = "written-partial: preview-cache storage and depsgraph tagging omitted; invalidation ranges, recursion checks and uid logic implemented";
@@ -91,7 +91,7 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Cache invalidation relations, scene-recursion checks and session UIDs.
+// Cache invalidation relations, scene-recursion checks and session UIDs.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub enum CacheCleanup{All,Unused,FinalOnly}
 pub const CACHE_STORE_RAW:u32=1<<0; pub const CACHE_STORE_FINAL_OUT:u32=1<<3;

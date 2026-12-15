@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/sequencer/SEQ_time.hh` (commit 7d892b4e).
-//! Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
-//! cache logic is ported, job/threading/GPU work is modelled as state.
-//! Omissions: keyframe slipping omitted; frame-index/boundbox/edit-point logic ported.
+// Rust port of upstream Blender file `source/blender/sequencer/SEQ_time.hh` (commit 7d892b4e).
+// Self-contained stand-ins replace DNA/ID/GPU/audio types; strip and
+// cache logic is ported, job/threading/GPU work is modelled as state.
+// Omissions: keyframe slipping omitted; frame-index/boundbox/edit-point logic ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/SEQ_time.hh";
 pub const ORIGINAL_LINES: u32 = 64;

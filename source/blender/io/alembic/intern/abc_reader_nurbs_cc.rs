@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_nurbs.cc`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/intern/abc_reader_nurbs.cc`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/intern/abc_reader_nurbs.cc";
 pub const ORIGINAL_LINES: u32 = 241;
 pub const STATUS: &str = "written-partial: Alembic INuPatchSchema samples behind AbcNurbsReaderProvider trait; patch collection, knot trimming and flag reading preserved";

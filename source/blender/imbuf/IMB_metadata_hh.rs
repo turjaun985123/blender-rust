@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_metadata.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_metadata.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_metadata.hh";
 pub const ORIGINAL_LINES: u32 = 64;
 pub const STATUS: &str = "written";
 
-//! Image metadata: ordered key/value string pairs (the "metadata" IDProperty
-//! group upstream; a plain ordered map here).
+// Image metadata: ordered key/value string pairs (the "metadata" IDProperty
+// group upstream; a plain ordered map here).
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ImBufMetadataFields { fields: Vec<(String, String)> }

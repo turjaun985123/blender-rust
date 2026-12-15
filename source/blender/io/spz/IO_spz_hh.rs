@@ -1,4 +1,4 @@
-//! Public SPZ import interface: import parameters and entry points.
+// Public SPZ import interface: import parameters and entry points.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/spz/IO_spz.hh";
 pub const ORIGINAL_LINES: u32 = 29;

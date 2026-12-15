@@ -1,4 +1,4 @@
-//! Build description for `bf_imbuf_openexr`, as data.
+// Build description for `bf_imbuf_openexr`, as data.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/openexr/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written";

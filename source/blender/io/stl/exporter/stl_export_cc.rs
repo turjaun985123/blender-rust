@@ -1,4 +1,4 @@
-//! STL exporter: object iteration with selection/batch handling, axis conversion, mirrored winding reversal, triangle normals; collection/render depsgraph selection and scene-unit scale.
+// STL exporter: object iteration with selection/batch handling, axis conversion, mirrored winding reversal, triangle normals; collection/render depsgraph selection and scene-unit scale.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/stl/exporter/stl_export.cc";
 pub const ORIGINAL_LINES: u32 = 216;

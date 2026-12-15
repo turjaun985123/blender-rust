@@ -1,13 +1,13 @@
-//! Rust equivalent of upstream `source/blender/imbuf/IMB_thumbs.hh` (Blender 7d892b4e), written from
-//! scratch; no upstream code copied. Self-contained: cross-module types are
-//! duplicated locally until module wiring/dedup.
+// Rust equivalent of upstream `source/blender/imbuf/IMB_thumbs.hh` (Blender 7d892b4e), written from
+// scratch; no upstream code copied. Self-contained: cross-module types are
+// duplicated locally until module wiring/dedup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/IMB_thumbs.hh";
 pub const ORIGINAL_LINES: u32 = 150;
 pub const STATUS: &str = "written-partial: thumbnail generation/IO behind ThumbProvider trait; sizes, cancellation, hashing and path rules implemented (hash is FNV-1a hex, not the spec MD5)";
 
-//! Thumbnail creation/retrieval per the freedesktop Thumbnail Management
-//! Standard (except the direct source, which bypasses the standard).
+// Thumbnail creation/retrieval per the freedesktop Thumbnail Management
+// Standard (except the direct source, which bypasses the standard).
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;

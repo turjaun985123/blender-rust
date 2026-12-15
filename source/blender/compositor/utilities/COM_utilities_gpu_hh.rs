@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_gpu.hh`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! RAII GPU-texture reference. Omission: real GPU texture
-//! refcounting (`GPU_texture_ref`/`GPU_texture_free`) is modelled
-//! by a local stand-in handle with an explicit reference count.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_gpu.hh`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// RAII GPU-texture reference. Omission: real GPU texture
+// refcounting (`GPU_texture_ref`/`GPU_texture_free`) is modelled
+// by a local stand-in handle with an explicit reference count.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/COM_utilities_gpu.hh";

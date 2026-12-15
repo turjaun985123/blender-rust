@@ -1,4 +1,4 @@
-//! Alpha-under compositing onto a solid background color.
+// Alpha-under compositing onto a solid background color.
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/imageprocess.cc";
 pub const ORIGINAL_LINES: u32 = 64;
 pub const STATUS: &str = "written";

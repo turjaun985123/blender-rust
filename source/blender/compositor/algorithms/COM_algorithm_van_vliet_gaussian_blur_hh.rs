@@ -1,8 +1,8 @@
-//! Van Vliet recursive Gaussian blur.
-//!
-//! Self-contained Rust equivalent of the upstream compositor file.
-//! CPU paths operate on plain stand-ins defined in this module;
-//! GPU work is represented as dispatch/binding plans.
+// Van Vliet recursive Gaussian blur.
+//
+// Self-contained Rust equivalent of the upstream compositor file.
+// CPU paths operate on plain stand-ins defined in this module;
+// GPU work is represented as dispatch/binding plans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/algorithms/COM_algorithm_van_vliet_gaussian_blur.hh";
 pub const ORIGINAL_LINES: u32 = 42;

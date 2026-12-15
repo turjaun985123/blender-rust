@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_transform.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_transform.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_transform.cc";
 pub const ORIGINAL_LINES: u32 = 978;
 pub const STATUS: &str = "written-partial: full ripple/overwrite operator integration simplified to range math; overlap, shuffle, translate and image-transform geometry implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Transform overlap handling: translate, shuffle, ripple ranges, overwrite
-//! trim/split decisions, and image transform geometry (origin, matrix, quad).
+// Transform overlap handling: translate, shuffle, ripple ranges, overwrite
+// trim/split decisions, and image transform geometry (origin, matrix, quad).
 pub fn transform_single_image_check(strip:&Strip)->bool{
  strip.ty==StripType::Image&&strip.elems.len()<=1}
 pub fn transform_is_locked(channels:&[Channel],strip:&Strip)->bool{

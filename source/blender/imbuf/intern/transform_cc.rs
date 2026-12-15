@@ -1,7 +1,7 @@
-//! Affine transform of an image onto another: the matrix maps
-//! destination pixel space to source pixel space. Filters: nearest,
-//! bilinear, cubic B-spline, cubic Mitchell, and a supersampling box
-//! filter. Modes: regular, crop-source (with edge AA), wrap-repeat.
+// Affine transform of an image onto another: the matrix maps
+// destination pixel space to source pixel space. Filters: nearest,
+// bilinear, cubic B-spline, cubic Mitchell, and a supersampling box
+// filter. Modes: regular, crop-source (with edge AA), wrap-repeat.
 
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/transform.cc";
 pub const ORIGINAL_LINES: u32 = 514;

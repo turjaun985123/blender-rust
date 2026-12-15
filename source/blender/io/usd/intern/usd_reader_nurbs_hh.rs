@@ -1,5 +1,5 @@
-//! Rust counterpart of upstream `usd_reader_nurbs.hh`: NURBS curves
-//! reader declaration.
+// Rust counterpart of upstream `usd_reader_nurbs.hh`: NURBS curves
+// reader declaration.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_reader_nurbs.hh";
 pub const ORIGINAL_LINES: u32 = 49;

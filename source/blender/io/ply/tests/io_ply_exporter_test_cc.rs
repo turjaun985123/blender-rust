@@ -1,4 +1,4 @@
-//! PLY exporter tests: header/vertex/face/normal/color/typed-attribute writing, custom-attribute merging and loaded-cube data checks over stand-in PlyData records.
+// PLY exporter tests: header/vertex/face/normal/color/typed-attribute writing, custom-attribute merging and loaded-cube data checks over stand-in PlyData records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/io/ply/tests/io_ply_exporter_test.cc";
 pub const ORIGINAL_LINES: u32 = 800;

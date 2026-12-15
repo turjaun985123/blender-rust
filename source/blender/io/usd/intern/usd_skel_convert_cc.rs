@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/io/usd/intern/usd_skel_convert.cc` (USD io).
-//! Self-contained stand-ins replace pxr/Blender types; logic is pure.
+// Rust equivalent of upstream `source/blender/io/usd/intern/usd_skel_convert.cc` (USD io).
+// Self-contained stand-ins replace pxr/Blender types; logic is pure.
 pub const ORIGINAL_PATH: &str = "source/blender/io/usd/intern/usd_skel_convert.cc";
 pub const ORIGINAL_LINES: u32 = 1434;
 pub const STATUS: &str = "written-partial: pxr UsdSkel queries, BKE armature/edit-bone/shape-key/deform-group creation, FCurve/action authoring, stage prim authoring in chasers";

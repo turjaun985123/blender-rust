@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_diagonals.hh`.
-//! Upstream commit: 7d892b4e. Written, unverified (no build run).
-//! Diagonal/anti-diagonal indexing arithmetic for summed-area-table
-//! style passes, reimplemented directly from the original formulas.
+// Rust port of upstream Blender file `source/blender/compositor/utilities/COM_utilities_diagonals.hh`.
+// Upstream commit: 7d892b4e. Written, unverified (no build run).
+// Diagonal/anti-diagonal indexing arithmetic for summed-area-table
+// style passes, reimplemented directly from the original formulas.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/utilities/COM_utilities_diagonals.hh";

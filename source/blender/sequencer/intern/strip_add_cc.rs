@@ -1,6 +1,6 @@
-//! Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_add.cc` (commit 7d892b4e).
-//! Self-contained stand-in types; no upstream code copied.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender file `source/blender/sequencer/intern/strip_add.cc` (commit 7d892b4e).
+// Self-contained stand-in types; no upstream code copied.
+// #![allow(dead_code)]
 pub const ORIGINAL_PATH: &str = "source/blender/sequencer/intern/strip_add.cc";
 pub const ORIGINAL_LINES: u32 = 687;
 pub const STATUS: &str = "written-partial: file loading, ID creation and thumbnail/proxy jobs omitted; strip construction and reload bookkeeping implemented";
@@ -91,8 +91,8 @@ impl Channel{pub fn new(index:i32)->Self{Self{index,name:String::new(),flag:0}}
 pub fn find_strip<'a>(strips:&'a [Strip],id:usize)->Option<&'a Strip>{strips.iter().find(|s|s.id==id)}
 pub fn find_strip_mut<'a>(strips:&'a mut [Strip],id:usize)->Option<&'a mut Strip>{strips.iter_mut().find(|s|s.id==id)}
 
-//! Strip creation from load data: scene/movieclip/mask/effect/image/sound/
-//! meta/movie strips, naming, view transform defaults and reload handling.
+// Strip creation from load data: scene/movieclip/mask/effect/image/sound/
+// meta/movie strips, naming, view transform defaults and reload handling.
 #[derive(Clone,Debug)]
 pub struct LoadData{pub name:String,pub filepath:String,pub dirpath:String,
  pub start_frame:i32,pub channel:i32,pub length:i32,pub files:Vec<String>,

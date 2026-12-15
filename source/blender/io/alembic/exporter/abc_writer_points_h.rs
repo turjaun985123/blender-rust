@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_points.h`.
-//! Self-contained stand-in records; no copied upstream code.
+// Rust equivalent of upstream Blender file `source/blender/io/alembic/exporter/abc_writer_points.h`.
+// Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/alembic/exporter/abc_writer_points.h";
 pub const ORIGINAL_LINES: u32 = 59;
 pub const STATUS: &str = "written-partial: Alembic OPoints/OPointsSchema behind AbcPointsProvider trait; particle and point-cloud writer declarations preserved";
