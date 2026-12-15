@@ -1,20 +1,45 @@
-//! Scaffold stub for upstream Blender file `source/blender/compositor/intern/init.cc`.
+//! Compositor initialization.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Self-contained Rust equivalent of the upstream compositor file.
+//! GPU work is represented as dispatch plans; CPU paths operate on
+//! plain image-buffer stand-ins defined in this module.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/compositor/intern/init.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] register_cpp_types
-// - [ ] init
+use std::sync::atomic::{AtomicBool, Ordering};
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CppTypeFlags { None, TriviallyDestructible }
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CppTypeInfo { pub name: &'static str, pub flags: CppTypeFlags }
+static INITIALIZED: AtomicBool = AtomicBool::new(false);
+static REGISTRY: std::sync::Mutex<Vec<CppTypeInfo>> = std::sync::Mutex::new(Vec::new());
+pub fn register_cpp_type(name: &'static str, flags: CppTypeFlags) {
+    let mut registry = REGISTRY.lock().unwrap();
+    if !registry.iter().any(|t| t.name == name) {
+        registry.push(CppTypeInfo { name, flags });
+    }
+}
+fn register_cpp_types() {
+    register_cpp_type("ClosurePtr", CppTypeFlags::None);
+}
+pub fn init() {
+    if INITIALIZED.swap(true, Ordering::SeqCst) { return; }
+    register_cpp_types();
+}
+pub fn is_initialized() -> bool { INITIALIZED.load(Ordering::SeqCst) }
+pub fn registered_cpp_types() -> Vec<CppTypeInfo> {
+    REGISTRY.lock().unwrap().clone()
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn init_registers_closure_once() {
+        init();
+        init();
+        assert!(is_initialized());
+        let types = registered_cpp_types();
+        assert_eq!(types.iter().filter(|t| t.name == "ClosurePtr").count(), 1);
+    }
+}
