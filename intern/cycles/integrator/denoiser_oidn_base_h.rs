@@ -1,18 +1,46 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/integrator/denoiser_oidn_base.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/integrator/denoiser_oidn_base.h`: shared
+//! OIDN state (device/filter handles, quality, configured size) composed
+//! into both CPU and GPU OIDN denoisers.
 pub const ORIGINAL_PATH: &str = "intern/cycles/integrator/denoiser_oidn_base.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 50;
+pub const STATUS: &str = "written-partial: OIDN device/filter handles are stand-ins";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DenoiserQuality { Fast, Balanced, High }
+impl Default for DenoiserQuality { fn default() -> Self { DenoiserQuality::High } }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] OIDNDenoiserBase
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OidnDenoiserBase {
+    pub has_device: bool,
+    pub has_filter: bool,
+    pub has_albedo_filter: bool,
+    pub has_normal_filter: bool,
+    pub quality: DenoiserQuality,
+    pub is_configured: bool,
+    pub configured_size: (i32, i32),
+    pub custom_weights: Vec<u8>,
+    pub use_pass_albedo: bool,
+    pub use_pass_normal: bool,
+}
+impl OidnDenoiserBase {
+    pub fn new() -> Self { Self::default() }
+    pub fn needs_configure(&self, width: i32, height: i32) -> bool {
+        !self.is_configured || self.configured_size != (width, height)
+    }
+    pub fn interface() -> &'static [&'static str] {
+        &["create_filters", "load_custom_weights", "release_all_resources",
+          "denoise_configure_if_needed", "new_filter"]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn defaults() {
+        let b = OidnDenoiserBase::new();
+        assert_eq!(b.quality, DenoiserQuality::High);
+        assert!(b.needs_configure(64, 64));
+        assert!(!b.has_device && !b.has_filter);
+    }
+}

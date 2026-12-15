@@ -1,18 +1,34 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/hydra/output_driver.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/hydra/output_driver.h`: declaration of the
+//! output driver writing render tiles into Hydra AOV render buffers.
 pub const ORIGINAL_PATH: &str = "intern/cycles/hydra/output_driver.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written-partial: Cycles OutputDriver base and session pointer are stand-ins";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// AOV names treated as ID passes when writing tiles.
+pub const ID_AOVS: &[&str] = &["primId", "elementId", "instanceId"];
+pub fn is_id_aov(name: &str) -> bool { ID_AOVS.contains(&name) }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] HdCyclesOutputDriver
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct HdCyclesOutputDriver {
+    pub has_session: bool,
+    pub tiles_written: u64,
+    pub tiles_updated: u64,
+}
+impl HdCyclesOutputDriver {
+    pub fn new(has_session: bool) -> Self {
+        Self { has_session, ..Default::default() }
+    }
+    pub fn interface() -> &'static [&'static str] {
+        &["write_render_tile", "update_render_tile"]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn id_aovs() {
+        assert!(is_id_aov("primId") && is_id_aov("instanceId"));
+        assert!(!is_id_aov("color"));
+    }
+}
