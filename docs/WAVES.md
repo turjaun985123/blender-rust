@@ -50,7 +50,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | extern (Wave 24) | 11 | 9 | 1274 | 17,260 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake |
 
-| intern/cycles (Wave 22) | 78 | 32 | 829 | 6,363 | CYC1 util md5..xml, CYC2 util hash..math |
+| intern/cycles (Wave 22) | 109 | 62 | 768 | 14,233 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util |
 
 | source/blender/windowmanager (Wave 14) | 11 | 14 | 56 | 9,031 | WM1 ime/message-bus/headers/xr |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1498 written + 1845 written-partial + 8439 stub = 11,782.
+Cumulative: 1526 written + 1876 written-partial + 8380 stub = 11,782.

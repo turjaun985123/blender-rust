@@ -1,18 +1,18 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/util/deque.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of upstream Blender file `intern/cycles/util/deque.h` (Cycles).
+//! Self-contained: cross-file dependencies are local stand-ins.
 pub const ORIGINAL_PATH: &str = "intern/cycles/util/deque.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+//! Upstream re-exports std::deque; Rust's VecDeque is the direct analogue.
+pub use std::collections::VecDeque as Deque;
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn ends() {
+        let mut d: Deque<i32> = Deque::new();
+        d.push_back(2); d.push_front(1); d.push_back(3);
+        assert_eq!(d.pop_front(), Some(1));
+        assert_eq!(d.pop_back(), Some(3));
+    }
+}
