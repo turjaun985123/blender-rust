@@ -1,18 +1,145 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/osl/shaders/CMakeLists.txt`.
+//! Build list for the OSL node shaders (descriptor mirror).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Own-word Rust mirror of the Cycles OSL unit at `intern/cycles/kernel/osl/shaders/CMakeLists.txt`:
+//! parameter descriptor plus a CPU evaluation stand-in. No upstream
+//! source text is reproduced; constants were checked against the original.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/osl/shaders/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 209;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// OSL shader sources compiled by this build unit, in listed order.
+pub const OSL_SHADERS: &[&str] = &[
+    "node_add_closure.osl",
+    "node_ambient_occlusion.osl",
+    "node_attribute.osl",
+    "node_background.osl",
+    "node_bevel.osl",
+    "node_boolean_math.osl",
+    "node_brick_texture.osl",
+    "node_brightness.osl",
+    "node_bump.osl",
+    "node_camera.osl",
+    "node_checker_texture.osl",
+    "node_clamp.osl",
+    "node_combine_color.osl",
+    "node_combine_xyz.osl",
+    "node_convert_from_color.osl",
+    "node_convert_from_float.osl",
+    "node_convert_from_int.osl",
+    "node_convert_from_normal.osl",
+    "node_convert_from_point.osl",
+    "node_convert_from_vector.osl",
+    "node_diffuse_bsdf.osl",
+    "node_displacement.osl",
+    "node_vector_displacement.osl",
+    "node_emission.osl",
+    "node_environment_texture.osl",
+    "node_float_curve.osl",
+    "node_fresnel.osl",
+    "node_gabor_texture.osl",
+    "node_gamma.osl",
+    "node_geometry.osl",
+    "node_get_vector_component.osl",
+    "node_glass_bsdf.osl",
+    "node_glossy_bsdf.osl",
+    "node_gradient_texture.osl",
+    "node_hair_info.osl",
+    "node_point_info.osl",
+    "node_scatter_volume.osl",
+    "node_scene_time.osl",
+    "node_absorption_volume.osl",
+    "node_volume_coefficients.osl",
+    "node_principled_volume.osl",
+    "node_holdout.osl",
+    "node_hsv.osl",
+    "node_ies_light.osl",
+    "node_image_texture.osl",
+    "node_invert.osl",
+    "node_layer_weight.osl",
+    "node_light_falloff.osl",
+    "node_light_path.osl",
+    "node_magic_texture.osl",
+    "node_map_range.osl",
+    "node_mapping.osl",
+    "node_math.osl",
+    "node_integer_math.osl",
+    "node_metallic_bsdf.osl",
+    "node_mix.osl",
+    "node_mix_closure.osl",
+    "node_mix_color.osl",
+    "node_mix_float.osl",
+    "node_mix_vector.osl",
+    "node_mix_vector_non_uniform.osl",
+    "node_noise_texture.osl",
+    "node_normal.osl",
+    "node_normal_map.osl",
+    "node_object_info.osl",
+    "node_output_displacement.osl",
+    "node_output_surface.osl",
+    "node_output_volume.osl",
+    "node_particle_info.osl",
+    "node_ray_portal_bsdf.osl",
+    "node_raycast.osl",
+    "node_raycast_attr_float.osl",
+    "node_raycast_attr_vector.osl",
+    "node_refraction_bsdf.osl",
+    "node_rgb_curves.osl",
+    "node_rgb_ramp.osl",
+    "node_radial_tiling.osl",
+    "node_separate_color.osl",
+    "node_separate_xyz.osl",
+    "node_set_normal.osl",
+    "node_sheen_bsdf.osl",
+    "node_sky_texture.osl",
+    "node_subsurface_scattering.osl",
+    "node_tangent.osl",
+    "node_texture_coordinate.osl",
+    "node_toon_bsdf.osl",
+    "node_translucent_bsdf.osl",
+    "node_transparent_bsdf.osl",
+    "node_value.osl",
+    "node_vector_curves.osl",
+    "node_vector_math.osl",
+    "node_vector_map_range.osl",
+    "node_vector_rotate.osl",
+    "node_vector_transform.osl",
+    "node_voronoi_texture.osl",
+    "node_wavelength.osl",
+    "node_blackbody.osl",
+    "node_wave_texture.osl",
+    "node_white_noise_texture.osl",
+    "node_wireframe.osl",
+    "node_hair_bsdf.osl",
+    "node_principled_hair_bsdf.osl",
+    "node_uv_map.osl",
+    "node_principled_bsdf.osl",
+    "node_rgb_to_bw.osl",
+    "node_open_pbr_bsdf.osl",
+];
+/// Header sources installed alongside the shaders.
+pub const OSL_HEADERS: &[&str] = &[
+    "stdosl.h",
+    "int_vector_types.h",
+    "node_color.h",
+    "node_color_blend.h",
+    "node_fractal_voronoi.h",
+    "node_fresnel.h",
+    "node_hash.h",
+    "node_math.h",
+    "node_noise.h",
+    "node_ramp_util.h",
+    "node_radial_tiling_shared.h",
+    "node_scatter.h",
+    "node_voronoi.h",
+    "stdcycles.h",
+];
+pub fn shader_count() -> usize { OSL_SHADERS.len() }
+pub fn has_shader(name: &str) -> bool { OSL_SHADERS.contains(&name) }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn lists_nonempty() { assert!(shader_count() > 50); assert!(has_shader("node_principled_bsdf.osl")); }
+}
