@@ -56,7 +56,7 @@ pub fn select_all(lt:&mut Lattice,action:SelectAction){
   SelectAction::Select=>{p.selected=true}
   SelectAction::Deselect=>{p.selected=false}
   SelectAction::Invert=>{p.selected=!p.selected}
-  SelectAction::Toggle=>unreachable!()}}}}
+  SelectAction::Toggle=>unreachable!()}}}
 fn neighbours(lt:&Lattice,i:usize)->Vec<usize>{
  let (u,v,w)=(i%lt.pntsu,(i/lt.pntsu)%lt.pntsv,i/(lt.pntsu*lt.pntsv));
  let mut out=Vec::new();

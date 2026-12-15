@@ -92,7 +92,10 @@ mod tests {
     }
     #[test]
     fn init_and_move() {
-        assert!(wm_init_cursor_data().registered.iter().all(|r| *r));
+        let data = wm_init_cursor_data();
+        // WM_CURSOR_NUM is the count sentinel, not a registered cursor.
+        assert!(data.registered[..44].iter().all(|r| *r));
+        assert!(!data.registered[44]);
         let mut win = WmWindow { size: [100, 50], ..Default::default() };
         assert!(wm_cursor_arrow_move(&mut win, &WmEvent { mouse_xy: [200, -3] }));
         assert_eq!(win.mouse_xy, [99, 0]);

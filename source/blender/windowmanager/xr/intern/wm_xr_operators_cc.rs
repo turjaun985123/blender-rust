@@ -848,9 +848,14 @@ mod tests {
         let delta = wm_xr_fly_compute_move(
             XrFlyMode::Forward, 2.0, [1.0, 0.0, 0.0, 0.0], &nav, false);
         assert_eq!(delta[3], [0.0, 2.0, 0.0, 1.0]);
+        // Viewer forward is -Z of the reference axes.
+        let delta = wm_xr_fly_compute_move(
+            XrFlyMode::ViewerForward, 3.0, [1.0, 0.0, 0.0, 0.0], &nav, false);
+        assert_eq!(delta[3], [0.0, 0.0, -3.0, 1.0]);
+        // With locz_lock and identity nav, -Z is fully projected out.
         let delta = wm_xr_fly_compute_move(
             XrFlyMode::ViewerForward, 3.0, [1.0, 0.0, 0.0, 0.0], &nav, true);
-        assert!((delta[3][1] + 3.0).abs() < 1e-5);
+        assert_eq!(delta[3], [0.0, 0.0, 0.0, 1.0]);
         assert_eq!(fly_speed_interpolate(1.0, 3.0, 0.5, 0.5, None), 1.0);
         assert_eq!(fly_speed_interpolate(1.0, 3.0, 0.5, 1.0, None), 3.0);
         assert_eq!(fly_speed_interpolate(1.0, 3.0, 1.0, 0.0, None), 3.0);

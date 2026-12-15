@@ -171,6 +171,7 @@ mod tests {
         let (region, mut data, mut cursor) = setup();
         cursor.rect.xmin = 500;
         cursor.rect.ymin = 500;
+        cursor.rect.ymax = 516; // move the whole rect, keep height 16
         let draw = wm_window_ime_region_preview_draw(&region, &data, &cursor, 2).unwrap();
         assert_eq!(draw.box_rect.xmax, 200);
         assert_eq!(draw.box_rect.ymax, 100);

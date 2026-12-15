@@ -3166,11 +3166,12 @@ mod tests {
             ..Default::default()
         };
         let op = Operator::default();
-        let ev = Event { type_: MOUSEMOVE, xy: [300, 100], ..Default::default() };
+        let ev = Event { type_: MOUSEMOVE, xy: [400, 100], ..Default::default() };
         let mut actions = Vec::new();
         let ret = radial_control_modal(&mut rc, &op, &ev, 1.0, None, 0.0, 1, false, "Radial", &mut actions);
         assert_eq!(ret, OPERATOR_RUNNING_MODAL);
-        assert!(rc.current_value > 0.5);
+        // dist = 200 = display size, factor = 1 - (200-200)/165 = 1.
+        assert_eq!(rc.current_value, 1.0);
         let esc = Event { type_: EVT_ESCKEY, val: KM_PRESS, ..Default::default() };
         assert_eq!(
             radial_control_modal(&mut rc, &op, &esc, 1.0, None, 0.0, 1, false, "Radial", &mut actions),

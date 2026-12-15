@@ -1072,7 +1072,7 @@ pub fn operator_bl_idname_is_valid(idname: &str) -> bool {
     };
     !category.is_empty()
         && !name.is_empty()
-        && category.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_')
+        && category.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
         && name
             .chars()
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
@@ -1116,7 +1116,7 @@ mod tests {
         assert!(params.test(2));
         assert!(!params.test(3));
         assert!(CheckerIntervalParams::default().test(5));
-        assert_eq!(JobType::SoundMixdown as u8, 38);
+        assert_eq!(JobType::SoundMixdown as u8, 37); // upstream eWM_JobType: Any=0, 38 entries
     }
 
     #[test]

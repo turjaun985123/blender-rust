@@ -216,7 +216,9 @@ mod tests {
     #[test] fn corner_mask_tiling() {
         let p = wm_window_csd_draw_corner_mask(true, 0, 96,
             GHOST_K_WINDOW_TILED_LEFT | GHOST_K_WINDOW_TILED_TOP, [800, 600]).unwrap();
-        assert_eq!(p.radii, [12.0, 0.0, 0.0, 12.0]);
+        // Upstream: any tiled-edge overlap squares the corner; LEFT|TOP
+        // overlaps RT/LT/LB, only RB stays rounded.
+        assert_eq!(p.radii, [0.0, 0.0, 0.0, 12.0]);
         assert!(wm_window_csd_draw_corner_mask(true, 1, 96, 0, [800, 600]).is_none());
         assert!(wm_window_csd_clear_alpha(false, [1, 1]).is_none());
     }
