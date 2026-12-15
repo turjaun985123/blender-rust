@@ -34,7 +34,7 @@ pub fn avg_drawable_latency_us() -> i64 { AVG_DRAWABLE_LATENCY_US.load(Ordering:
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuTextureType { Float1d, Float2d, Float3d, FloatCube, Float2dArray,
     Int2d, Uint2d, Depth2d }
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct MtlSamplerState { pub wrap: u32, pub filter: u32,
     pub mip_filter: u32, pub compare: u32, pub lod_bias_bits: u32 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

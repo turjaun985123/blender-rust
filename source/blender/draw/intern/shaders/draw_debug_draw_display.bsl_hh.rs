@@ -192,7 +192,7 @@ void frag_main([[in]] const VertOut &v_out,
 PipelineGraphic draw_display(vert_main, frag_main);
 
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

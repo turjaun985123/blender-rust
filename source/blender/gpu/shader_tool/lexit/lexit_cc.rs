@@ -147,11 +147,16 @@ impl TokenBuffer {
         self.allocated_size = count + 1;
         let keep = (self.size_ + 1) as usize;
         let n = self.allocated_size as usize;
-        realloc_aligned_array(&mut self.types, keep.min(self.types.len()), n);
-        realloc_aligned_array(&mut self.offsets, keep.min(self.offsets.len()), n);
-        realloc_aligned_array(&mut self.offsets_end, keep.min(self.offsets_end.len()), n);
-        realloc_aligned_array(&mut self.atoms, keep.min(self.atoms.len()), n);
-        realloc_aligned_array(&mut self.lengths, keep.min(self.lengths.len()), n);
+        let keep_types = keep.min(self.types.len());
+        realloc_aligned_array(&mut self.types, keep_types, n);
+        let keep_offsets = keep.min(self.offsets.len());
+        realloc_aligned_array(&mut self.offsets, keep_offsets, n);
+        let keep_offsets_end = keep.min(self.offsets_end.len());
+        realloc_aligned_array(&mut self.offsets_end, keep_offsets_end, n);
+        let keep_atoms = keep.min(self.atoms.len());
+        realloc_aligned_array(&mut self.atoms, keep_atoms, n);
+        let keep_lengths = keep.min(self.lengths.len());
+        realloc_aligned_array(&mut self.lengths, keep_lengths, n);
     }
     pub fn process(&mut self, s: &str, table: &[u8; 128]) {
         self.str_ = s.to_string();

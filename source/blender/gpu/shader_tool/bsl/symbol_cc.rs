@@ -255,8 +255,8 @@ impl<'a> SymbolParser<'a> {
                 "EnumValue" => {
                     self.parse_enum_value(scope, decl, &mut enum_last_val, prefix);
                 }
-                "FuncForwardDecl" => self.parse_func_forward_decl(scope, decl),
-                "FuncDecl" => self.parse_func_decl(scope, decl, prefix),
+                "FuncForwardDecl" => { self.parse_func_forward_decl(scope, decl); }
+                "FuncDecl" => { self.parse_func_decl(scope, decl, prefix); }
                 "VarDecl" => self.parse_var_decl(
                     scope,
                     decl,
@@ -542,11 +542,8 @@ impl<'a> SymbolParser<'a> {
         let func = self.register_function(scope, decl, true);
         let _ = prefix;
         // Body declarations live in the function's own scope.
-        let fn_scope = self.child_scope(
-            scope,
-            self.table.scopes[scope].unique_id(),
-            ScopeType::Function,
-        );
+        let fn_scope_id = self.table.scopes[scope].unique_id();
+        let fn_scope = self.child_scope(scope, fn_scope_id, ScopeType::Function);
         self.parse_function_arguments(fn_scope, func, &decl.arguments);
         self.parse_scope(fn_scope, &decl.children, prefix);
         self.link_virtual_overrides(func, scope);

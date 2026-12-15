@@ -227,7 +227,7 @@ fn pad(size: i32, align: i32) -> i32 {
     if align <= 1 {
         return size;
     }
-    size.div_ceil(align) * align
+    (size + align - 1).div_euclid(align) * align
 }
 
 /// Compute size/alignment and std140/std430 compatibility for `cls_id`,

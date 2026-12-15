@@ -129,14 +129,16 @@ impl Default for MtlRenderPipelineStateDescriptor {
 impl Eq for MtlRenderPipelineStateDescriptor {}
 impl Hash for MtlRenderPipelineStateDescriptor {
     fn hash<H: Hasher>(&self, h: &mut H) {
-        self.vertex_descriptor.hash(h); self.num_color_attachments.hash(h);
+        <MtlVertexDescriptor as Hash>::hash(&self.vertex_descriptor, h);
+        self.num_color_attachments.hash(h);
         self.color_attachment_format.hash(h); self.depth_attachment_format.hash(h);
         self.stencil_attachment_format.hash(h); self.color_attachment_mask.hash(h);
         self.blending_enabled.hash(h); self.alpha_blend_op.hash(h); self.rgb_blend_op.hash(h);
         self.dest_alpha_blend_factor.hash(h); self.dest_rgb_blend_factor.hash(h);
         self.src_alpha_blend_factor.hash(h); self.src_rgb_blend_factor.hash(h);
         self.color_write_mask.hash(h); self.clipping_plane_enable_mask.hash(h);
-        self.point_size.to_bits().hash(h); self.specialization_state.hash(h);
+        self.point_size.to_bits().hash(h);
+        <SpecializationStateDescriptor as Hash>::hash(&self.specialization_state, h);
         self.primitive_topology_class.hash(h); self.sample_count.hash(h);
     }
 }

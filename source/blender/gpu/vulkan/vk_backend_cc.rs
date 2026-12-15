@@ -316,31 +316,35 @@ pub fn detect_workarounds(device: &mut Device, os: OsType, debug: DebugFlags) {
     if props.vendor == Vendor::Qualcomm {
         device.workarounds.static_viewport_scissor = true;
     }
+    // Check extensions against the cloned props: `ext` below mutably
+    // borrows `device`, so `device.supports_extension(..)` cannot be
+    // called while it is live.
+    let supports = |name: &str| props.supported_extensions.iter().any(|e| e == name);
     let ext = &mut device.extensions;
-    ext.shader_viewport_index_layer = device.supports_extension("VK_EXT_shader_viewport_index_layer");
-    ext.fragment_shader_barycentric = device.supports_extension("VK_KHR_fragment_shader_barycentric");
-    ext.dynamic_rendering_local_read = device.supports_extension("VK_KHR_dynamic_rendering_local_read");
+    ext.shader_viewport_index_layer = supports("VK_EXT_shader_viewport_index_layer");
+    ext.fragment_shader_barycentric = supports("VK_KHR_fragment_shader_barycentric");
+    ext.dynamic_rendering_local_read = supports("VK_KHR_dynamic_rendering_local_read");
     ext.dynamic_rendering_unused_attachments =
-        device.supports_extension("VK_EXT_dynamic_rendering_unused_attachments");
-    ext.pageable_device_local_memory = device.supports_extension("VK_EXT_pageable_device_local_memory");
-    ext.wide_lines = device.supports_extension("VK_EXT_line_rasterization") || props.features.wide_lines;
-    ext.line_rasterization = device.supports_extension("VK_EXT_line_rasterization");
-    ext.extended_dynamic_state = device.supports_extension("VK_EXT_extended_dynamic_state");
+        supports("VK_EXT_dynamic_rendering_unused_attachments");
+    ext.pageable_device_local_memory = supports("VK_EXT_pageable_device_local_memory");
+    ext.wide_lines = supports("VK_EXT_line_rasterization") || props.features.wide_lines;
+    ext.line_rasterization = supports("VK_EXT_line_rasterization");
+    ext.extended_dynamic_state = supports("VK_EXT_extended_dynamic_state");
     ext.multi_draw_indirect =
-        device.supports_extension("VK_KHR_draw_indirect_count") || props.features.multi_draw_indirect;
-    ext.provoking_vertex = device.supports_extension("VK_EXT_provoking_vertex");
-    ext.spirv_1_4 = device.supports_extension("VK_KHR_spirv_1_4");
-    ext.maintenance4 = device.supports_extension("VK_KHR_maintenance4");
-    ext.memory_priority = device.supports_extension("VK_EXT_memory_priority");
-    ext.graphics_pipeline_library = device.supports_extension("VK_EXT_graphics_pipeline_library");
-    ext.vertex_input_dynamic_state = device.supports_extension("VK_EXT_vertex_input_dynamic_state");
+        supports("VK_KHR_draw_indirect_count") || props.features.multi_draw_indirect;
+    ext.provoking_vertex = supports("VK_EXT_provoking_vertex");
+    ext.spirv_1_4 = supports("VK_KHR_spirv_1_4");
+    ext.maintenance4 = supports("VK_KHR_maintenance4");
+    ext.memory_priority = supports("VK_EXT_memory_priority");
+    ext.graphics_pipeline_library = supports("VK_EXT_graphics_pipeline_library");
+    ext.vertex_input_dynamic_state = supports("VK_EXT_vertex_input_dynamic_state");
     ext.shader_clip_distance = props.features.shader_clip_distance;
     // Host image copy is disabled upstream pending driver fixes.
     ext.host_image_copy = false;
     ext.external_memory = match os {
-        OsType::Windows => device.supports_extension("VK_KHR_external_memory_win32"),
+        OsType::Windows => supports("VK_KHR_external_memory_win32"),
         OsType::MacOs => false,
-        OsType::Unix => device.supports_extension("VK_KHR_external_memory_fd"),
+        OsType::Unix => supports("VK_KHR_external_memory_fd"),
     };
     if props.vendor == Vendor::Amd || props.vendor == Vendor::Apple || os == OsType::MacOs {
         device.workarounds.not_aligned_pixel_formats = true;

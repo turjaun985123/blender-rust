@@ -56,7 +56,7 @@ impl PartialEq for TextureHandle{
 impl TexturePoolImpl{
     pub fn new()->Self{
         Self{
-            next:1,..Default::default()}
+            pool:Vec::new(),acquired:Vec::new(),next:1,actions:Vec::new()}
     }
     pub fn release_texture(&mut self,tex:u64){
         if let Some(pos)=self.acquired.iter().position(|h|h.texture==tex){

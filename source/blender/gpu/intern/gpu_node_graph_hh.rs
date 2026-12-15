@@ -34,8 +34,8 @@ impl NodeTag {
     pub fn is_empty(self) -> bool { self.0 == 0 }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum GpuType { None, Float, Vec2, Vec3, Vec4, Mat3, Mat4, Int, IVec2, IVec3, IVec4, Bool, Closure }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum GpuType { #[default] None, Float, Vec2, Vec3, Vec4, Mat3, Mat4, Int, IVec2, IVec3, IVec4, Bool, Closure }
 impl GpuType {
     pub fn components(self) -> usize {
         match self { Self::None => 0, Self::Float | Self::Int | Self::Bool => 1,

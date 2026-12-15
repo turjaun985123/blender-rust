@@ -8,7 +8,7 @@ pub const ORIGINAL_LINES: u32 = 297;
 pub const STATUS: &str = "written-partial: native MTLTexture creation/release in pool recorded as actions";
 
 pub const MAX_UNUSED_CYCLES:i32=8;
-#[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum TexType{Tex1D,Tex1DArray,Tex2D,Tex2DArray,Tex3D,Cube,CubeArray}
+#[derive(Clone,Copy,Debug,PartialEq,Eq,Hash)]pub enum TexType{Tex1D,Tex1DArray,Tex2D,Tex2DArray,Tex3D,Cube,CubeArray}
 impl TexType{pub fn normalized_extent(self,e:[i32;3])->[i32;3]{match self{Self::Tex1D=>[e[0],1,1],Self::Tex1DArray=>[e[0],1,e[2]],Self::Tex2D|Self::Cube=>[e[0],e[1],1],_=>e}}}
 #[derive(Clone,Debug,PartialEq,Eq,Hash)]
 pub struct Key{pub extent:[i32;3],pub mip_len:i32,pub tex_type:TexType,pub format:String,pub usage:u32}

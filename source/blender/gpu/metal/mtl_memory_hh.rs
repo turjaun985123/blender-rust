@@ -31,13 +31,25 @@ pub enum MtlMemoryAction {
     SetLabel { handle: u64, label: String },
 }
 
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 pub struct MtlBuffer {
     pub metal_buffer: u64, pub data: Vec<u8>, pub is_external: bool,
     pub options: MtlResourceOptions, pub device: u64,
     pub alignment: u64, pub size: u64, pub usage_size: u64,
     pub in_use: AtomicBool, pub label: String,
     pub actions: Vec<MtlMemoryAction>,
+}
+// Atomics are not Clone: clone a snapshot of the current value into a
+// fresh, independent atomic (same Relaxed ordering as flag/get_in_use).
+impl Clone for MtlBuffer {
+    fn clone(&self) -> Self {
+        Self { metal_buffer: self.metal_buffer, data: self.data.clone(),
+            is_external: self.is_external, options: self.options,
+            device: self.device, alignment: self.alignment, size: self.size,
+            usage_size: self.usage_size,
+            in_use: AtomicBool::new(self.in_use.load(Ordering::Relaxed)),
+            label: self.label.clone(), actions: self.actions.clone() }
+    }
 }
 impl MtlBuffer {
     pub fn new(device: u64, handle: u64, size: u64, options: u64, alignment: u64) -> Self {
@@ -171,11 +183,21 @@ pub fn compare_mtl_buffer(a: &MtlBufferHandle, b: &MtlBufferHandle)
 
 /// Buffers freed while GPU work may still reference them; flushed in bulk
 /// once the owning workload completes or thresholds are crossed.
-#[derive(Clone, Debug, Default)]
+#[derive(Debug, Default)]
 pub struct MtlSafeFreeList {
     pub buffers: Vec<u64>, pub freed_size: AtomicU64,
     pub reference_count: i32, pub in_free_queue: bool,
     pub referenced_by_workload: bool, pub current_list_index: usize,
+}
+impl Clone for MtlSafeFreeList {
+    fn clone(&self) -> Self {
+        Self { buffers: self.buffers.clone(),
+            freed_size: AtomicU64::new(self.freed_size.load(Ordering::Relaxed)),
+            reference_count: self.reference_count,
+            in_free_queue: self.in_free_queue,
+            referenced_by_workload: self.referenced_by_workload,
+            current_list_index: self.current_list_index }
+    }
 }
 impl MtlSafeFreeList {
     pub const MAX_NUM_BUFFERS: usize = 8192;
@@ -204,7 +226,7 @@ impl MtlSafeFreeList {
     }
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Debug, Default)]
 pub struct MtlBufferPool {
     pub initialized: bool, pub device: u64,
     pub pools: BTreeMap<u64, Vec<MtlBufferHandle>>, // options -> size-ordered
@@ -215,6 +237,22 @@ pub struct MtlBufferPool {
     pub total_allocation_bytes: AtomicI64,
     pub per_frame_allocation_count: AtomicI64,
     pub buffers_in_pool: AtomicI64,
+}
+impl Clone for MtlBufferPool {
+    fn clone(&self) -> Self {
+        Self { initialized: self.initialized, device: self.device,
+            pools: self.pools.clone(), allocations: self.allocations.clone(),
+            completed_safelist_queue: self.completed_safelist_queue.clone(),
+            current_free_list: self.current_free_list.clone(),
+            allocations_in_pool: AtomicI64::new(
+                self.allocations_in_pool.load(Ordering::Relaxed)),
+            total_allocation_bytes: AtomicI64::new(
+                self.total_allocation_bytes.load(Ordering::Relaxed)),
+            per_frame_allocation_count: AtomicI64::new(
+                self.per_frame_allocation_count.load(Ordering::Relaxed)),
+            buffers_in_pool: AtomicI64::new(
+                self.buffers_in_pool.load(Ordering::Relaxed)) }
+    }
 }
 impl MtlBufferPool {
     pub const SIZE_THRESHOLD_FACTOR: f64 = 1.26;

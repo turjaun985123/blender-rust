@@ -1236,7 +1236,7 @@ impl SourceProcessor {
                             "{fn_type} {fn_name}({})\n{{\n#line {line}\n  {call}\n}}\n",
                             decls.join(", ")
                         ));
-                        decls.push(strip_whitespace(decl));
+                        decls.push(strip_whitespace(decl).to_string());
                         names.push(arg_name.to_string());
                     }
                 }

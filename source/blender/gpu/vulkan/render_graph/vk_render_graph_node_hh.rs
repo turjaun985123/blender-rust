@@ -326,23 +326,44 @@ impl VkRenderGraphNode {
     /// Allocate the payload slot for in-place filling (draw-style nodes);
     /// the caller writes into it, then finalizes to build links.
     pub fn alloc_node_data<'a>(
-        &mut self,
+        &'a mut self,
         node_type: VkNodeType,
         storage: &'a mut VkRenderGraphStorage,
     ) -> &'a mut NodeData {
         debug_assert_eq!(self.node_type, VkNodeType::Unused);
         self.node_type = node_type;
-        if let Some(slot) = storage.storage_for_mut(node_type) {
-            let (index, data) = slot.alloc();
-            self.storage_index = index;
-            return data;
+        // Match on the storage class first: probing with `if let Some(..)`
+        // would keep the first `storage` borrow live across the second
+        // probe (the returned payload may come from either), which the
+        // borrow checker rejects.
+        match node_type {
+            VkNodeType::Draw
+            | VkNodeType::DrawIndexed
+            | VkNodeType::DrawIndexedIndirect
+            | VkNodeType::DrawIndirect
+            | VkNodeType::CopyBuffer => {
+                let slot = storage
+                    .storage_for_mut(node_type)
+                    .expect("block-storage node type");
+                let (index, data) = slot.alloc();
+                self.storage_index = index;
+                data
+            }
+            VkNodeType::BeginRendering
+            | VkNodeType::ClearAttachments
+            | VkNodeType::BlitImage
+            | VkNodeType::CopyBufferToImage
+            | VkNodeType::CopyImage
+            | VkNodeType::CopyImageToBuffer
+            | VkNodeType::BuildAccelerationStructure => {
+                let vec = storage.vec_for_mut(node_type).expect("vec-storage node type");
+                let index = vec.len();
+                self.storage_index = index as i64;
+                vec.push(NodeData::default());
+                &mut vec[index]
+            }
+            _ => &mut self.inline_data,
         }
-        if let Some(vec) = storage.vec_for_mut(node_type) {
-            self.storage_index = vec.len() as i64;
-            vec.push(NodeData::default());
-            return &mut vec[self.storage_index as usize];
-        }
-        &mut self.inline_data
     }
 
     pub fn finalize_node<N: NodeInfo>(

@@ -9,7 +9,7 @@ pub const STATUS: &str = "written-partial: full MTLTexture class surface and pix
 
 pub const MTL_MAX_MIPMAP_COUNT:i32=15; /* Max 16384x16384 */
 pub const MTL_MAX_FBO_ATTACHED:i32=16;
-#[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum DepthTextureUpdateMode{Float,Int24,Int32}
+#[derive(Clone,Copy,Debug,PartialEq,Eq,Hash)]pub enum DepthTextureUpdateMode{Float,Int24,Int32}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum TextureViewDirtyState{NotDirty=0,SwizzleDirty=1,MipDirty=2}
 #[derive(Clone,Debug,PartialEq,Eq,Hash)]
 pub struct TextureUpdateRoutineSpecialization{pub input_data_type:String,pub output_data_type:String,pub component_count_input:i32,pub component_count_output:i32,pub tex_type:String,pub is_clear:bool}

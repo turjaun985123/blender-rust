@@ -21,8 +21,8 @@ pub struct UniformBufHandle(pub u32);
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct BatchHandle(pub u32);
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum PrimType { None, Points, Lines, LineStrip, LineLoop, Tris, TriStrip, TriFan,
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PrimType { #[default] None, Points, Lines, LineStrip, LineLoop, Tris, TriStrip, TriFan,
     LineAdj, TriAdj }
 impl PrimType {
     pub fn is_line(self) -> bool {

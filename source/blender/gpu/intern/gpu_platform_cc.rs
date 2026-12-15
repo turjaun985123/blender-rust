@@ -20,6 +20,9 @@ pub mod device {
     pub const APPLE: Flags = Flags(1 << 3);
     pub const QUALCOMM: Flags = Flags(1 << 4);
     pub const UNKNOWN: Flags = Flags(1 << 5);
+    /// Match-any mask (upstream `GPU_DEVICE_ANY = 0xff` in the combined
+    /// platform bitfield; local modules rebase their bits to zero).
+    pub const ANY: Flags = Flags::ANY;
 }
 pub mod os {
     use super::Flags;
@@ -33,6 +36,9 @@ pub mod driver {
     pub const AMD: Flags = Flags(1 << 1);
     pub const INTEL: Flags = Flags(1 << 2);
     pub const MESA: Flags = Flags(1 << 3);
+    /// Match-any mask (upstream `GPU_DRIVER_ANY = 0xff0000` in the combined
+    /// platform bitfield; local modules rebase their bits to zero).
+    pub const ANY: Flags = Flags::ANY;
 }
 pub mod backend {
     use super::Flags;

@@ -489,7 +489,7 @@ impl CodegenContext {
             "Namespace" => self.namespace_decl(decl),
             "ClassDecl" => self.class_decl(decl),
             "FuncDecl" | "FuncForwardDecl" => self.func_decl(decl),
-            "VarDecl" => self.var_decl(decl),
+            "VarDecl" => { self.var_decl(decl); }
             "ReturnStmt" => {
                 self.builder.push_str(&format!("return {};\n", decl.text));
             }

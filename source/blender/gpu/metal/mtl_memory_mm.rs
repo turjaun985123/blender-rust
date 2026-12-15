@@ -91,7 +91,7 @@ pub struct MtlBufferPool {
 }
 impl MtlBufferPool {
     pub const SIZE_THRESHOLD_FACTOR: f64 = 1.26;
-    pub fn new() -> Self { Self { next_handle: 1, ..Self::default() } }
+    pub fn new() -> Self { let mut pool = Self::default(); pool.next_handle = 1; pool }
     pub fn init(&mut self, device: u64) { self.device = device; self.initialized = true; }
     pub fn ensure_buffer_pool(&mut self, options: u64) {
         self.pools.entry(options).or_default(); }

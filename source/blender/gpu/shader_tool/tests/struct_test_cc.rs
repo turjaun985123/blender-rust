@@ -695,7 +695,7 @@ mod tests {
     }
 
     #[test]
-    fn enum() {
+    fn enum_case() {
         let case = case_named("Enum").expect("preserved case");
         assert_eq!(case.suite, "shader_tool");
         assert_eq!(case.assertions.len(), 7);

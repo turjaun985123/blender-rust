@@ -12,11 +12,30 @@ pub struct ResourceWithHandle { pub resource_handle: u64, pub vk_handle: u64 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ResourceAccessInfo { pub links: Vec<&'static str> }
 
+/// Stand-ins for the Vulkan copy-region structs, mirroring the shapes
+/// used by the command-buffer wrapper port.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VkImageSubresourceLayers {
+    pub aspect_mask: u32, pub mip_level: u32, pub base_array_layer: u32, pub layer_count: u32,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VkOffset3d { pub x: i32, pub y: i32, pub z: i32 }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VkExtent3d { pub width: u32, pub height: u32, pub depth: u32 }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VkImageCopy {
+    pub src_subresource: VkImageSubresourceLayers,
+    pub src_offset: VkOffset3d,
+    pub dst_subresource: VkImageSubresourceLayers,
+    pub dst_offset: VkOffset3d,
+    pub extent: VkExtent3d,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct VKCopyImageData {
     pub src_image: u64,
     pub dst_image: u64,
-    pub region: u64,
+    pub region: VkImageCopy,
     pub mip_levels: i32,
 }
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -93,11 +112,13 @@ impl VKCopyImageNode {
         if regions.is_empty() { return regions; }
         let src = regions[0].clone();
         for (index, region) in regions.iter_mut().enumerate().skip(1) {
-            region.extent = [ (src.extent[0] >> index).max(1),
-                              (src.extent[1] >> index).max(1),
-                              (src.extent[2] >> index).max(1) ];
-            region.src_mip_level = src.src_mip_level + index as u32;
-            region.dst_mip_level = src.dst_mip_level + index as u32;
+            region.extent = VkExtent3d {
+                width: (src.extent.width >> index).max(1),
+                height: (src.extent.height >> index).max(1),
+                depth: (src.extent.depth >> index).max(1),
+            };
+            region.src_subresource.mip_level = src.src_subresource.mip_level + index as u32;
+            region.dst_subresource.mip_level = src.dst_subresource.mip_level + index as u32;
         }
         regions
     }

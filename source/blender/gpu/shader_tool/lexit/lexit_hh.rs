@@ -170,7 +170,7 @@ impl TokenBuffer {
     /// angle-bracket and `*=` handling. Full logic in the lexit.cc mirror;
     /// this header mirror provides the same entry point.
     pub fn merge_complex_literals(&mut self, do_bsl_literals: bool) {
-        crate::merge::merge_complex_literals(self, do_bsl_literals);
+        self::merge::merge_complex_literals(self, do_bsl_literals);
     }
 
     pub fn compute_lengths(&mut self) {

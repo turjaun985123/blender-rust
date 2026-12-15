@@ -12,9 +12,18 @@ pub struct ResourceWithHandle { pub resource_handle: u64, pub vk_handle: u64 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ResourceAccessInfo { pub links: Vec<&'static str> }
 
+/// Stand-in for `VkAccelerationStructureBuildGeometryInfoKHR`: only the
+/// fields this node writes (`geometryCount`, `pGeometries` as a raw
+/// address) are modelled.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct VkAccelerationStructureBuildGeometryInfoKHR {
+    pub geometry_count: u32,
+    pub p_geometries: u64,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct VKBuildAccelerationStructureData {
-    pub vk_acceleration_structure_build_geometry_info: u64,
+    pub vk_acceleration_structure_build_geometry_info: VkAccelerationStructureBuildGeometryInfoKHR,
     pub vk_acceleration_structure_geometries: Vec<u64>,
     pub vk_acceleration_structure_build_range_infos: Vec<u64>,
 }
@@ -88,6 +97,8 @@ impl VKBuildAccelerationStructureNode {
                           _storage_push_constants: &[u8]) {
         data.vk_acceleration_structure_build_geometry_info.geometry_count =
             data.vk_acceleration_structure_geometries.len() as u32;
+        data.vk_acceleration_structure_build_geometry_info.p_geometries =
+            data.vk_acceleration_structure_geometries.as_ptr() as u64;
         command_buffer.record("build_acceleration_structure");
         let _ = data;
     }

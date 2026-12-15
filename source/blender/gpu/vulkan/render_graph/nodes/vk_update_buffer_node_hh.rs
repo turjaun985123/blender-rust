@@ -17,6 +17,8 @@ pub struct VKUpdateBufferData {
     pub dst_buffer: ResourceWithHandle,
     pub dst_offset: u64,
     pub data_size: u64,
+    /// Owned payload bytes (upstream `void *data`, freed by `free_data`).
+    pub data: Vec<u8>,
 }
 
 pub type CreateInfo = VKUpdateBufferData;
@@ -79,5 +81,8 @@ impl VKUpdateBufferNode {
         let _ = data;
     }
 
-    pub fn free_data(data: &mut VKUpdateBufferData) { data.data.clear(); }
+    pub fn free_data(data: &mut VKUpdateBufferData) {
+        data.data.clear();
+        data.data.shrink_to_fit();
+    }
 }

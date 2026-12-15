@@ -250,7 +250,7 @@ impl VkBatch {
 mod tests {
     use super::*;
 
-    fn batch(indexed: bool) -> VkBatch {
+    fn make_batch(indexed: bool) -> VkBatch {
         let mut batch = VkBatch::new(GpuPrimType::Tris);
         batch.vertex_buffers = vec![VertexBuffer { resource: 10, ..Default::default() }];
         if indexed {
@@ -266,11 +266,11 @@ mod tests {
 
     #[test]
     fn draw_uploads_and_records() {
-        let mut batch = batch(false);
+        let mut batch = make_batch(false);
         batch.draw(0, 3, 0, 1);
         assert!(batch.vertex_buffers[0].uploaded);
         assert!(matches!(batch.nodes[0], DrawNode::Draw { vertex_count: 3, .. }));
-        let mut indexed = batch(true);
+        let mut indexed = make_batch(true);
         indexed.draw(2, 6, 0, 2);
         assert!(matches!(
             indexed.nodes[0],
@@ -280,13 +280,13 @@ mod tests {
 
     #[test]
     fn indirect_stride_defaults() {
-        let mut batch = batch(true);
+        let mut batch = make_batch(true);
         batch.draw_indirect(&StorageBuffer { resource: 20 }, 0);
         assert!(matches!(
             batch.nodes[0],
             DrawNode::DrawIndexedIndirect { stride: 20, draw_count: 1, .. }
         ));
-        let mut plain = batch(false);
+        let mut plain = make_batch(false);
         plain.multi_draw_indirect(&StorageBuffer { resource: 20 }, 16, 4, 0);
         assert!(matches!(
             plain.nodes[0],
@@ -296,7 +296,7 @@ mod tests {
 
     #[test]
     fn dirty_clears_vao_cache() {
-        let mut batch = batch(false);
+        let mut batch = make_batch(false);
         batch.draw(0, 3, 0, 1);
         assert_eq!(batch.vao_cache.len(), 1);
         batch.flags |= GPU_BATCH_DIRTY;

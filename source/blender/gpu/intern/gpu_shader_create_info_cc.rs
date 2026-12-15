@@ -100,13 +100,13 @@ impl ShaderCreateInfo {
         Ok(())
     }
     pub fn validate_vertex_attributes(&self, other: Option<&ShaderCreateInfo>) -> Result<(), String> {
-        let mut seen: Vec<&str> = Vec::new();
+        let mut seen: Vec<String> = Vec::new();
         let mut check = |attrs: &[(String, String)]| -> Result<(), String> {
             for (_, name) in attrs {
-                if seen.contains(&name.as_str()) {
+                if seen.contains(name) {
                     return Err(format!("duplicate vertex attribute {name}"));
                 }
-                seen.push(name.as_str());
+                seen.push(name.clone());
             }
             Ok(())
         };

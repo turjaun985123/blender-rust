@@ -14,7 +14,7 @@ pub enum Action{PlatformInit,CapabilitiesInit,LogExtensions,LogWorkarounds,Sampl
 #[derive(Clone,Debug,Default)]
 pub struct GlBackend{pub valid_contexts:HashSet<i32>,pub use_subprocess_shader_compilations:bool,pub compiler:Option<String>,pub next_id:u64,pub actions:Vec<Action>}
 impl GlBackend{
-    pub fn new()->Self{let mut b=Self{next_id:1,..Self::default()};
+    pub fn new()->Self{let mut b=Self::default();b.next_id=1;
         b.actions.extend([Action::PlatformInit,Action::CapabilitiesInit,Action::LogExtensions,Action::LogWorkarounds,Action::SamplersInit]);b}
     pub fn init_resources(&mut self){self.compiler=Some(if self.use_subprocess_shader_compilations{"GLSubprocessShaderCompiler".into()}else{"GLShaderCompiler".into()});}
     pub fn delete_resources(&mut self){self.actions.push(Action::SamplersFree);self.compiler=None;}

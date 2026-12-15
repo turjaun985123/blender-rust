@@ -106,7 +106,7 @@ pub fn locate_source(sources_end_line: &[i32], row: i32) -> Option<(usize, i32)>
     }
     None
 }
-pub fn source_line(sources: &[&str], row: i32) -> Option<&str> {
+pub fn source_line<'a>(sources: &[&'a str], row: i32) -> Option<&'a str> {
     if row < 1 { return None; }
     sources.iter().flat_map(|s| s.lines()).nth((row - 1) as usize)
 }

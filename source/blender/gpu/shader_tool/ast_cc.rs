@@ -397,7 +397,7 @@ mod tests {
         assert!(class.child_first().has_single_child());
         assert_eq!(class.location(), "test.hh:1:1");
         let var = ast.nodes.iter().position(
-            |n| n.node_type() == NodeType::VarDecl).unwrap();
+            |n| n.node_type == NodeType::VarDecl).unwrap();
         assert_eq!(ast.node(var as NodeId).text(), "int x");
         assert_eq!(Node::invalid(&ast).node_type(), NodeType::Invalid);
     }
