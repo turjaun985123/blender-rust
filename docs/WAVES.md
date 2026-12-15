@@ -48,7 +48,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | scripts (Wave 25) | 15 | 109 | 707 | 95,927 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add |
 
-| extern (Wave 24) | 16 | 13 | 1265 | 29,265 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf |
+| extern (Wave 24) | 36 | 31 | 1227 | 30,181 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree |
 
 | intern/cycles (Wave 22) | 145 | 109 | 685 | 39,069 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 331 | 81 | 114 | 31,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction, FRE6 python Interface0D/iterators/shaders |
 
-Cumulative: 2413 written + 3328 written-partial + 6039 stub = 11,782.
+Cumulative: 2435 written + 3362 written-partial + 5983 stub = 11,782.

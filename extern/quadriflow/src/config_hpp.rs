@@ -1,19 +1,13 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/src/config.hpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! 
+//! Third-party: QuadriFlow, BSD-3-Clause-style (SPDX:MIT per README.blender), (c) 2018 Huang, Zhou, Niessner, Shewchuk, Guibas.
+//! Rust re-expression; no verbatim C++.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/src/config.hpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] qflow
-// - [ ] GetCurrentTime64
+pub const GRAIN_SIZE:i32=1024;
+pub const WITH_SCALE:bool=false; pub const WITH_CUDA:bool=false;
+#[cfg(feature="log_output")] #[macro_export] macro_rules! lprintf{($($t:tt)*)=>{print!($($t)*)}}
+#[cfg(not(feature="log_output"))] #[macro_export] macro_rules! lprintf{($($t:tt)*)=>{()}}
+pub fn get_current_time64()->u64{std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d|d.as_millis() as u64).unwrap_or(0)}
+#[cfg(test)] mod tests{use super::*; #[test] fn t(){assert_eq!(GRAIN_SIZE,1024);assert!(get_current_time64()>0);}}
