@@ -58,10 +58,10 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/draw (Wave 11) | 55 | 25 | 485 | 19,857 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders |
 
-| source/blender/imbuf (Wave 18) | 29 | 40 | 87 | 5,463 | IMB1 movie/opencolorio/tests |
+| source/blender/imbuf (Wave 18) | 44 | 52 | 60 | 12,384 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio |
 
 | tests (Wave 26) | 66 | 52 | 272 | 98,560 | TST1 view_layer/workbench/utils |
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1532 written + 1885 written-partial + 8365 stub = 11,782.
+Cumulative: 1552 written + 1896 written-partial + 8334 stub = 11,782.
