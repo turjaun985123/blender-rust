@@ -78,4 +78,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/openvdb (Wave 23) | 2 | 2 | 0 | 786 | intern/openvdb |
 
-Cumulative: 3543 written + 4371 written-partial + 3866 stub = 11,782.
+| intern/mikktspace (Wave 23) | 4 | 1 | 0 | 1,727 | intern/mikktspace |
+
+Cumulative: 3550 written + 4373 written-partial + 3857 stub = 11,782.

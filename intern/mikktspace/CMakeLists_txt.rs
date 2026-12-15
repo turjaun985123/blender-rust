@@ -1,18 +1,46 @@
-//! Scaffold stub for upstream Blender file `intern/mikktspace/CMakeLists.txt`.
+//! Build description for the mikktspace module.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Own-word Rust mirror of `intern/mikktspace/CMakeLists.txt`
+//! (SPDX: GPL-2.0-or-later, 2006 Blender Authors). The original only
+//! declares a header-only INTERFACE library; there is no compiled
+//! source and no build logic beyond the declarations captured below.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/mikktspace/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// CMake target name of the header-only library.
+pub const LIBRARY_NAME: &str = "bf_intern_mikktspace";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// The library is `INTERFACE`: consumers compile the headers
+/// themselves; nothing is built from this directory alone.
+pub const LIBRARY_KIND: &str = "INTERFACE";
+
+/// Include directory exported to consumers (the module directory).
+pub const INTERFACE_INCLUDE_DIR: &str = ".";
+
+/// Optional dependency linked through the interface: TBB, used by
+/// `mikktspace.hh` for parallel tangent generation when available
+/// (`WITH_TBB`). Absence degrades to the sequential path.
+pub const INTERFACE_LINK_LIBRARIES: &[&str] = &["bf::dependencies::optional::tbb"];
+
+/// Header sources listed in the original `SRC` variable, in order.
+/// (The sibling `README.md` is documentation, not a source.)
+pub const SOURCES: &[&str] = &[
+    "mikk_atomic_hash_set.hh",
+    "mikk_float3.hh",
+    "mikk_util.hh",
+    "mikktspace.hh",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sources_are_the_four_headers() {
+        assert_eq!(SOURCES.len(), 4);
+        assert!(SOURCES.iter().all(|s| s.ends_with(".hh")));
+        assert_eq!(LIBRARY_KIND, "INTERFACE");
+    }
+}
