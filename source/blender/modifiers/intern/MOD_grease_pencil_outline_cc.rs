@@ -133,26 +133,37 @@ fn perpendicular(dr:&Drawing,curve:&[usize],i:usize)->Vec3{
  let next=dr.positions[curve[(i+1).min(curve.len()-1)]];
  let dir=vnorm(vsub(next,prev));
  let n=vcross(dir,[0.0,0.0,1.0]);if vlen(n)>1e-6{vnorm(n)}else{vnorm(vcross(dir,[0.0,1.0,0.0]))}}
-/// Replace filtered strokes with two outline strokes offset by
-/// thickness * radius on either side (subdivided when requested).
+/// Replace filtered strokes with two outline strokes (right side first,
+/// as upstream generate_stroke_perimeter emits it) offset by the source
+/// radius plus the keep-shape offset. Upstream: outline radius is
+/// max(thickness, 1) * LEGACY_RADIUS_CONVERSION_FACTOR (1/2000, unit
+/// object scale here), keep-shape offsets the perimeter inward by that
+/// radius, and outline points carry the outline radius. Subdivided
+/// when requested.
 pub fn modify_drawing(d:&GreasePencilOutlineModifierData,dr:&mut Drawing,material_passes:&[i32]){
  if dr.curves.is_empty(){return;}
+ let outline_radius=(d.thickness as f32).max(1.0)/2000.0;
+ let outline_offset=if d.flag&FLAG_KEEP_SHAPE!=0{-outline_radius}else{0.0};
  let strokes=filtered_strokes(dr,&d.influence,material_passes);
  let mut keep=vec![true;dr.curves.len()];
  let mut outlines:Vec<Vec<usize>>=Vec::new();
  for ci in strokes{keep[ci]=false;let curve=dr.curves[ci].clone();
-  for side in [-1.0f32,1.0]{
+  // perpendicular() is the upstream right-hand normal {tangent.y,
+  // -tangent.x, 0}, so side +1 (right) comes first, then -1 (left).
+  for side in [1.0f32,-1.0]{
    let mut idx=Vec::new();
    for (i,&p) in curve.iter().enumerate(){
-    let r=dr.radii.get(p).copied().unwrap_or(0.0)*d.thickness as f32;
+    let r=(dr.radii.get(p).copied().unwrap_or(0.0)+outline_offset).max(0.0);
     let pos=vadd(dr.positions[p],vscale(perpendicular(dr,&curve,i),side*r));
-    let n=push_point(dr,pos,dr.radii.get(p).copied().unwrap_or(0.0));copy_point_attrs(dr,p,n);idx.push(n);
+    let n=push_point(dr,pos,outline_radius);copy_point_attrs(dr,p,n);
+    if n<dr.radii.len(){dr.radii[n]=outline_radius;}idx.push(n);
     if d.subdiv>0&&i+1<curve.len(){
-     let q=curve[i+1];let rq=dr.radii.get(q).copied().unwrap_or(0.0)*d.thickness as f32;
+     let q=curve[i+1];let rq=(dr.radii.get(q).copied().unwrap_or(0.0)+outline_offset).max(0.0);
      let pos_q=vadd(dr.positions[q],vscale(perpendicular(dr,&curve,i+1),side*rq));
      for s in 1..=d.subdiv{let t=s as f32/(d.subdiv+1) as f32;
-      let m=push_point(dr,vlerp(pos,pos_q,t),dr.radii.get(p).copied().unwrap_or(0.0));
-      copy_point_attrs(dr,p,m);idx.push(m);}}}
+      let m=push_point(dr,vlerp(pos,pos_q,t),outline_radius);
+      copy_point_attrs(dr,p,m);
+      if m<dr.radii.len(){dr.radii[m]=outline_radius;}idx.push(m);}}}
    if idx.len()>=2{outlines.push(idx);}}}
  retain_curves(dr,&keep);
  for idx in outlines{dr.curves.push(idx);dr.cyclic.push(false);
@@ -165,4 +176,10 @@ pub fn panel_plan()->Vec<PanelPlan>{vec![panel_kids("outline","Outline",&["thick
    curves:vec![vec![0,1]],radii:vec![0.1,0.1],..Default::default()};
   let mut d=GreasePencilOutlineModifierData::default();d.subdiv=0;
   modify_drawing(&d,&mut dr,&[]);assert_eq!(dr.curves.len(),2);
-  assert!((dr.positions[dr.curves[0][0]][1]+0.1).abs()<1e-6);}}
+  // Upstream values: thickness 1 -> outline radius 1/2000 = 0.0005;
+  // keep-shape (default) offsets inward by it, so the perimeter sits at
+  // source radius 0.1 - 0.0005 = 0.0995, right side (y < 0 for a +x
+  // stroke) first, and outline points carry radius 0.0005.
+  assert!((dr.positions[dr.curves[0][0]][1]+0.0995).abs()<1e-6);
+  assert!((dr.positions[dr.curves[1][0]][1]-0.0995).abs()<1e-6);
+  assert!((dr.radii[dr.curves[0][0]]-0.0005).abs()<1e-6);}}

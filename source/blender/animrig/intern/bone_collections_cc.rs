@@ -257,8 +257,17 @@ impl Armature {
                 .any(|(i, c)| i != index && c.name == name)
         };
         if !taken(self, &base) { return; }
-        for n in 1.. {
-            let candidate = format!("{base}.{n:03}");
+        // BLI_uniquename_cb: split an existing ".NNN" suffix and increment
+        // from there ("Bones.001" -> "Bones.002", not "Bones.001.001").
+        let (stem, start) = match base.rsplit_once('.') {
+            Some((stem, num)) if !num.is_empty()
+                && num.bytes().all(|b| b.is_ascii_digit()) => {
+                (stem.to_string(), num.parse::<u64>().unwrap_or(0) + 1)
+            }
+            _ => (base.clone(), 1),
+        };
+        for n in start.. {
+            let candidate = format!("{stem}.{n:03}");
             if !taken(self, &candidate) {
                 self.collections[index].name = candidate;
                 return;
@@ -893,9 +902,17 @@ mod tests {
         arm.bonecoll_new("Bones", -1);
         arm.bonecoll_new("Bones", -1);
         assert_eq!(arm.names(), ["Bones", "Bones.001"]);
+        // Empty rename resets to the default "Bones" (upstream name_set);
+        // uniquifying then finds ".001" free again, since this collection
+        // just vacated it, so the name is unchanged -- not "Bones.002".
         let (old, new) = arm.name_set(1, "");
         assert_eq!(old, "Bones.001");
+        assert_eq!(new, "Bones.001");
+        // Renaming onto an existing suffixed name increments its suffix
+        // (BLI_uniquename_cb splits ".NNN" instead of appending another).
+        let (_, new) = arm.name_set(0, "Bones.001");
         assert_eq!(new, "Bones.002");
+        assert_eq!(arm.names(), ["Bones.002", "Bones.001"]);
     }
 
     #[test]
@@ -958,7 +975,12 @@ mod tests {
         for name in ["A", "B", "C", "D"] { arm.bonecoll_new(name, -1); }
         arm.bonecolls_rotate_block(1, 2, 1);
         assert_eq!(arm.names(), ["A", "D", "B", "C"]);
-        arm.bonecolls_rotate_block(1, 2, -1);
+        // Upstream rotate_block moves the block [start, start+count) by one
+        // and wraps the neighbouring element to its other side; it is not
+        // its own inverse at the same start (that would move [D, B] left
+        // and wrap A to index 2, giving ["D", "B", "A", "C"]). The block
+        // now sits at [2, 4), so rotating that back by -1 inverts it.
+        arm.bonecolls_rotate_block(2, 2, -1);
         assert_eq!(arm.names(), ["A", "B", "C", "D"]);
     }
 

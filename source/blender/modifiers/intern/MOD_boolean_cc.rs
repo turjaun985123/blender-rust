@@ -176,45 +176,88 @@ pub fn material_remap_transfer(
         .collect()
 }
 
-/// Point-in-closed-mesh test by ray casting along +X (stand-in for the
-/// exact/manifold/float solvers' inside classification).
+/// Point-in-closed-mesh test by ray casting (stand-in for the
+/// exact/manifold/float solvers' inside classification). A ray that hits
+/// a triangle edge or vertex exactly (for example the +X ray from a cube
+/// centre, which meets the far face on its fan diagonal and would be
+/// counted twice) is ambiguous, so that direction is discarded and the
+/// next candidate direction is tried instead of miscounting crossings.
 pub fn point_inside(mesh: &Mesh, p: Vec3) -> bool {
-    let mut crossings = 0usize;
-    for f in &mesh.faces {
-        for i in 1..f.len().saturating_sub(1) {
-            let (a, b, c) = (
-                mesh.positions[f[0]],
-                mesh.positions[f[i]],
-                mesh.positions[f[i + 1]],
-            );
-            if ray_triangle(p, [1.0, 0.0, 0.0], a, b, c) {
-                crossings += 1;
+    // Deterministic, mutually non-parallel directions; the first one is
+    // the plain +X ray used whenever it is unambiguous.
+    const DIRECTIONS: [Vec3; 4] = [
+        [1.0, 0.0, 0.0],
+        [1.0, 0.37139067, 0.19328471],
+        [0.21374659, 1.0, 0.31752904],
+        [0.14926381, 0.28744193, 1.0],
+    ];
+    for dir in DIRECTIONS {
+        let mut crossings = 0usize;
+        let mut ambiguous = false;
+        'faces: for f in &mesh.faces {
+            for i in 1..f.len().saturating_sub(1) {
+                let (a, b, c) = (
+                    mesh.positions[f[0]],
+                    mesh.positions[f[i]],
+                    mesh.positions[f[i + 1]],
+                );
+                match ray_triangle(p, dir, a, b, c) {
+                    RayHit::Crossing => crossings += 1,
+                    RayHit::Ambiguous => {
+                        ambiguous = true;
+                        break 'faces;
+                    }
+                    RayHit::Miss => {}
+                }
             }
         }
+        if !ambiguous {
+            return crossings % 2 == 1;
+        }
     }
-    crossings % 2 == 1
+    // Every candidate ray grazed an edge; treat as outside rather than
+    // guessing from a miscounted parity.
+    false
 }
 
-fn ray_triangle(orig: Vec3, dir: Vec3, a: Vec3, b: Vec3, c: Vec3) -> bool {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum RayHit {
+    Miss,
+    Crossing,
+    /// The ray passes through a triangle edge or vertex, where the
+    /// crossing count is not well defined for this direction.
+    Ambiguous,
+}
+
+fn ray_triangle(orig: Vec3, dir: Vec3, a: Vec3, b: Vec3, c: Vec3) -> RayHit {
+    // Barycentric coordinates within this margin of a triangle edge are
+    // treated as hitting the edge itself.
+    const EDGE_EPS: f32 = 1e-6;
     let e1 = vsub(b, a);
     let e2 = vsub(c, a);
     let h = vcross(dir, e2);
     let det = vdot(e1, h);
     if det.abs() < 1e-12 {
-        return false;
+        return RayHit::Miss;
     }
     let inv = 1.0 / det;
     let s = vsub(orig, a);
     let u = inv * vdot(s, h);
-    if !(0.0..=1.0).contains(&u) {
-        return false;
+    if !(-EDGE_EPS..=1.0 + EDGE_EPS).contains(&u) {
+        return RayHit::Miss;
     }
     let q = vcross(s, e1);
     let v = inv * vdot(dir, q);
-    if v < 0.0 || u + v > 1.0 {
-        return false;
+    if v < -EDGE_EPS || u + v > 1.0 + EDGE_EPS {
+        return RayHit::Miss;
     }
-    inv * vdot(e2, q) > 1e-9
+    if inv * vdot(e2, q) <= 1e-9 {
+        return RayHit::Miss;
+    }
+    if u <= EDGE_EPS || v <= EDGE_EPS || u + v >= 1.0 - EDGE_EPS {
+        return RayHit::Ambiguous;
+    }
+    RayHit::Crossing
 }
 
 fn append_faces(out: &mut Mesh, src: &Mesh, keep: &[bool], flip: bool, mat_remap: &[i32]) {

@@ -110,8 +110,11 @@ pub fn deform_drawing(data:&GreasePencilThickModifierData,d:&mut Drawing,materia
    if !normalized&&data.flag&FLAG_WEIGHT_FACTOR!=0{
     d.radii[point]=(d.radii[point]*weight).max(0.0);continue;}
    let influence=if use_curve{eval_curve(data.influence.custom_curve.as_ref().unwrap(),safe_div(i as f32,(curve.len()-1) as f32))}else{1.0};
-   let target=if normalized{data.thickness*influence}else{d.radii[point]*(1.0+(data.thickness_fac-1.0)*influence)};
-   d.radii[point]=(d.radii[point]+(target-d.radii[point])*weight).max(0.0);}}}
+   // Upstream math::interpolate(a, b, t) is a * (1 - t) + b * t, which
+   // lands exactly on b at t == 1 (a + (b - a) * t does not, in f32).
+   let target=if normalized{data.thickness*influence}
+    else{d.radii[point]*(1.0*(1.0-influence)+data.thickness_fac*influence)};
+   d.radii[point]=(d.radii[point]*(1.0-weight)+target*weight).max(0.0);}}}
 pub fn panel_plan()->Vec<PanelPlan>{vec![panel_kids("thickness","Thickness",&["thickness_factor","thickness","use_normalize","use_weight_as_factor"],vec![influence_panel()])]}
 #[cfg(test)] mod tests{use super::*;
  #[test] fn defaults(){let d=GreasePencilThickModifierData::default();assert_eq!(d.thickness,0.02);assert!(d.influence.custom_curve.is_some());}

@@ -80,7 +80,11 @@ pub fn edgeloop_fill_exec(mesh: &mut Mesh, params: &EdgeloopFillParams) -> Vec<u
 
     let mut faces_out = Vec::new();
     let mut unused: HashSet<usize> = verts.iter().copied().collect();
-    while let Some(&start) = unused.iter().next() {
+    // Pick each loop's start vert by scanning `verts` in discovery order
+    // (input-edge order), as upstream does when it scans its `verts` array
+    // for the first still-flagged vert. Iterating `unused` directly would
+    // make loop/face order depend on HashSet's randomized iteration order.
+    while let Some(start) = verts.iter().copied().find(|v| unused.contains(v)) {
         // Walk the loop, always leaving by the edge we did not arrive on.
         let mut ring = Vec::new();
         let mut v = start;

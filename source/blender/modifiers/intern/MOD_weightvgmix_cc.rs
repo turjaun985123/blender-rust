@@ -132,7 +132,10 @@ pub fn modify_mesh<F:Fn(usize)->Option<f32>>(d:&WeightVgMixModifierData,mesh:&Me
  update_vg(&mut out,ga,Some(&indices),&result,true,0.0,false,0.0,d.flag&FLAG_NORMALIZE!=0);
  out}
 #[cfg(test)] mod tests{use super::*;
-#[test] fn mix_modes(){assert_eq!(mix_weight(MixMode::Add,0.3,0.4),0.7);
+#[test] fn mix_modes(){
+ // Upstream mix_weight is plain float addition: in f32, 0.3 + 0.4 is
+ // 0.70000005, not the f32 nearest 0.7, so exact equality needs that value.
+ assert_eq!(mix_weight(MixMode::Add,0.3,0.4),0.70000005);
  assert_eq!(mix_weight(MixMode::Avg,0.0,1.0),0.5);assert!(mix_weight(MixMode::Div,1.0,0.0)>1.0);}
 #[test] fn and_set(){let m=Mesh{positions:vec![[0.;3],[0.;3]],vertex_group_names:vec!["a".into(),"b".into()],
  deform:vec![vec![(0,0.2),(1,0.9)],vec![(0,0.2)]],..Default::default()};

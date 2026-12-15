@@ -150,7 +150,9 @@ pub fn modify_drawing(d:&GreasePencilDashModifierData,dr:&mut Drawing,material_p
  for ci in strokes{keep[ci]=false;let curve=dr.curves[ci].clone();
   let mut run:Vec<usize>=Vec::new();let mut run_seg:Option<usize>=None;
   let flush=|run:&mut Vec<usize>,seg:Option<usize>,out:&mut Vec<(Vec<usize>,i32)>|{
-   if run.len()>=2{if let Some(s)=seg{out.push((std::mem::take(run),d.segments[s].mat_nr));}}
+   // Upstream foreach_dash emits every non-empty clamped dash range,
+   // including a trailing single-point dash at the end of a stroke.
+   if !run.is_empty(){if let Some(s)=seg{out.push((std::mem::take(run),d.segments[s].mat_nr));}}
    run.clear();};
   for (i,&p) in curve.iter().enumerate(){
    match find_dash_segment(d,i as i32){
@@ -173,4 +175,7 @@ pub fn panel_plan()->Vec<PanelPlan>{vec![panel_kids("dash","Dot Dash",&["dash_of
  #[test]fn dash_runs(){let mut dr=Drawing{positions:(0..7).map(|i|[i as f32,0.0,0.0]).collect(),
    curves:vec![(0..7).collect()],radii:vec![0.1;7],opacities:vec![1.0;7],..Default::default()};
   modify_drawing(&GreasePencilDashModifierData::default(),&mut dr,&[]);
-  assert_eq!(dr.curves.len(),3);assert!(dr.curves.iter().all(|c|c.len()==2));}}
+  // Default dash 2 / gap 1 over 7 points: dashes [0,1], [3,4], [6];
+  // upstream keeps the trailing single-point dash.
+  assert_eq!(dr.curves.len(),3);
+  assert_eq!(dr.curves.iter().map(|c|c.len()).collect::<Vec<_>>(),vec![2,2,1]);}}

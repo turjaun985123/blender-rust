@@ -188,8 +188,17 @@ impl Armature {
             arm.collections.iter().enumerate().any(|(i, c)| i != index && c.name == name)
         };
         if !taken(self, &base) { return; }
-        for n in 1.. {
-            let candidate = format!("{base}.{n:03}");
+        // BLI_uniquename_cb: split an existing ".NNN" suffix and increment
+        // from there ("Bones.001" -> "Bones.002", not "Bones.001.001").
+        let (stem, start) = match base.rsplit_once('.') {
+            Some((stem, num)) if !num.is_empty()
+                && num.bytes().all(|b| b.is_ascii_digit()) => {
+                (stem.to_string(), num.parse::<u64>().unwrap_or(0) + 1)
+            }
+            _ => (base.clone(), 1),
+        };
+        for n in start.. {
+            let candidate = format!("{stem}.{n:03}");
             if !taken(self, &candidate) {
                 self.collections[index].name = candidate;
                 return;
@@ -685,14 +694,28 @@ mod tests {
 
     #[test]
     fn internal_bonecolls_rotate_block() {
-        let mut arm = Armature::default();
-        for name in ["A", "B", "C", "D", "E"] {
-            arm.bonecoll_new(name, -1);
-        }
-        arm.bonecolls_rotate_block(1, 3, 1);
-        assert_eq!(arm.names(), ["A", "E", "B", "C", "D"]);
-        arm.bonecolls_rotate_block(1, 3, -1);
-        assert_eq!(arm.names(), ["A", "B", "C", "D", "E"]);
+        // Mirrors upstream bone_collections_test.cc
+        // internal__bonecolls_rotate_block exactly (same hierarchy, calls,
+        // name order and child_index values). Note rotate_block is not its
+        // own inverse at the same start: it moves the block by one and
+        // wraps the neighbouring element to the block's other side.
+        let mut arm = removal_fixture();
+        assert_eq!(arm.names(),
+                   ["root_0", "root_1", "r0_child0", "r0_child1", "r0_child2", "r1_child0"]);
+        let child_indices = |arm: &Armature| {
+            arm.collections.iter().map(|c| c.child_index).collect::<Vec<_>>()
+        };
+        assert_eq!(child_indices(&arm), [2, 5, 0, 0, 0, 0]);
+        // Move [0, 1, 2] to [1, 2, 3].
+        arm.bonecolls_rotate_block(0, 3, 1);
+        assert_eq!(arm.names(),
+                   ["r0_child1", "root_0", "root_1", "r0_child0", "r0_child2", "r1_child0"]);
+        assert_eq!(child_indices(&arm), [0, 3, 5, 0, 0, 0]);
+        // Move [4, 5] to [3, 4].
+        arm.bonecolls_rotate_block(4, 2, -1);
+        assert_eq!(arm.names(),
+                   ["r0_child1", "root_0", "root_1", "r0_child2", "r1_child0", "r0_child0"]);
+        assert_eq!(child_indices(&arm), [0, 3, 4, 0, 0, 0]);
     }
 
     /// List fixture: roots R0 R1, each with children, for move tests.

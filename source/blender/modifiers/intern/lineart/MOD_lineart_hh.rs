@@ -777,7 +777,9 @@ mod tests {
     fn flag_values() {
         assert_eq!(MOD_LINEART_EDGE_FLAG_ALL_TYPE, 0x01ff);
         assert_eq!(MOD_LINEART_EDGE_FLAG_INIT_TYPE, 0x37);
-        assert_eq!(LRT_SHADOW_TEST_SHAPE_BITS, 0b101_0011 & !0b100_0000 | 0b100_0000);
+        // Upstream MOD_lineart.hh: ILLUMINATED (1<<0) | SHADED (1<<1) |
+        // INHIBITED (1<<3) | ILLUMINATED_SHAPE (1<<6) = 75.
+        assert_eq!(LRT_SHADOW_TEST_SHAPE_BITS, 0b100_1011);
         assert_eq!(LRT_MEMORY_POOL_1MB, 1_048_576);
     }
 

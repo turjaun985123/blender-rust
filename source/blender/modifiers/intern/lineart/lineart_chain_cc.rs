@@ -500,38 +500,67 @@ pub fn mod_lineart_chain_feature_lines(ld: &mut LineartData) {
 }
 
 /// Split chains wherever occlusion/material/shadow properties change, so
-/// each resulting chain has one fixed property set.
+/// each resulting chain has one fixed property set. Mirrors upstream
+/// `MOD_lineart_chain_split_for_fixed_occlusion`: the fixed set comes from
+/// the first item of the current part (line type is not a split criterion),
+/// the previous part is ended with a copy of the split point carrying the
+/// old fixed properties, and a property change on the very last point does
+/// not split -- that point's properties are overwritten with the fixed set,
+/// since no segment follows it.
 pub fn mod_lineart_chain_split_for_fixed_occlusion(ld: &mut LineartData) {
     let mut out: Vec<LineartEdgeChain> = Vec::new();
-    for chain in std::mem::take(&mut ld.chains) {
+    for mut chain in std::mem::take(&mut ld.chains) {
         if chain.chain.len() < 2 {
             out.push(chain);
             continue;
         }
         let mut start = 0usize;
+        let mut fixed = chain.chain[0];
         for i in 1..chain.chain.len() {
-            let (a, b) = (chain.chain[i - 1], chain.chain[i]);
-            let changed = a.occlusion != b.occlusion
-                || a.material_mask_bits != b.material_mask_bits
-                || a.shadow_mask_bits != b.shadow_mask_bits
-                || a.line_type != b.line_type;
-            if changed && i > start {
-                let mut part = chain.clone();
-                part.chain = chain.chain[start..=i].to_vec();
-                part.level = a.occlusion;
-                part.material_mask_bits = a.material_mask_bits;
-                part.shadow_mask_bits = a.shadow_mask_bits;
-                out.push(part);
-                start = i;
+            let item = chain.chain[i];
+            let changed = item.occlusion != fixed.occlusion
+                || item.material_mask_bits != fixed.material_mask_bits
+                || item.shadow_mask_bits != fixed.shadow_mask_bits;
+            if !changed {
+                continue;
             }
+            if i + 1 == chain.chain.len() {
+                // No segment follows the last point: no split, and its
+                // properties are reset to the fixed set (upstream).
+                chain.chain[i].occlusion = fixed.occlusion;
+                chain.chain[i].material_mask_bits = fixed.material_mask_bits;
+                chain.chain[i].shadow_mask_bits = fixed.shadow_mask_bits;
+                break;
+            }
+            if lineart_point_overlapping(
+                Some(&chain.chain[i + 1]),
+                item.pos[0],
+                item.pos[1],
+                1e-5,
+            ) {
+                continue;
+            }
+            // End the previous part at the split point, with the old
+            // fixed properties on the appended copy.
+            let mut part = chain.clone();
+            part.chain = chain.chain[start..i].to_vec();
+            let mut end = item;
+            end.occlusion = fixed.occlusion;
+            end.material_mask_bits = fixed.material_mask_bits;
+            end.shadow_mask_bits = fixed.shadow_mask_bits;
+            part.chain.push(end);
+            part.level = fixed.occlusion;
+            part.material_mask_bits = fixed.material_mask_bits;
+            part.shadow_mask_bits = fixed.shadow_mask_bits;
+            out.push(part);
+            start = i;
+            fixed = item;
         }
         let mut part = chain.clone();
         part.chain = chain.chain[start..].to_vec();
-        if let Some(first) = part.chain.first() {
-            part.level = first.occlusion;
-            part.material_mask_bits = first.material_mask_bits;
-            part.shadow_mask_bits = first.shadow_mask_bits;
-        }
+        part.level = fixed.occlusion;
+        part.material_mask_bits = fixed.material_mask_bits;
+        part.shadow_mask_bits = fixed.shadow_mask_bits;
         if part.chain.len() >= 2 {
             out.push(part);
         }
@@ -944,13 +973,38 @@ mod tests {
             line_type: MOD_LINEART_EDGE_FLAG_CONTOUR,
             ..Default::default()
         };
+        // The occlusion change must occur before the last point to split:
+        // upstream does not split at the last point (no segment follows
+        // it) and instead overwrites its properties with the fixed set.
+        let mut ld = LineartData::default();
+        ld.chains.push(LineartEdgeChain {
+            chain: vec![
+                item(0.0, 0),
+                item(0.25, 0),
+                item(0.5, 1),
+                item(0.75, 1),
+                item(1.0, 1),
+            ],
+            ..Default::default()
+        });
+        mod_lineart_chain_split_for_fixed_occlusion(&mut ld);
+        assert_eq!(ld.chains.len(), 2);
+        assert_eq!(ld.chains[0].level, 0);
+        assert_eq!(ld.chains[1].level, 1);
+        // Both parts meet at the split point x = 0.5.
+        assert_eq!(ld.chains[0].chain.last().unwrap().pos[0], 0.5);
+        assert_eq!(ld.chains[1].chain.first().unwrap().pos[0], 0.5);
+
+        // Change on the last point only: upstream keeps one chain and
+        // resets that point's occlusion to the fixed level.
         let mut ld = LineartData::default();
         ld.chains.push(LineartEdgeChain {
             chain: vec![item(0.0, 0), item(0.5, 0), item(1.0, 1)],
             ..Default::default()
         });
         mod_lineart_chain_split_for_fixed_occlusion(&mut ld);
-        assert_eq!(ld.chains.len(), 2);
+        assert_eq!(ld.chains.len(), 1);
+        assert_eq!(ld.chains[0].chain.last().unwrap().occlusion, 0);
     }
 
     #[test]

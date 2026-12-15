@@ -31,7 +31,7 @@ impl Mesh{
  pub fn face_normal(&self,f:&[usize])->Vec3{if f.len()<3{return[0.0;3];}let mut n=[0.0f32;3];for i in 0..f.len(){n=vadd(n,vcross(self.positions[f[i]],self.positions[f[(i+1)%f.len()]]));}vnorm(n)}
  pub fn face_center(&self,f:&[usize])->Vec3{if f.is_empty(){return[0.0;3];}let mut s=[0.0f32;3];for &v in f{s=vadd(s,self.positions[v]);}vscale(s,1.0/f.len() as f32)}
  pub fn vertex_normals(&self)->Vec<Vec3>{let mut out=vec![[0.0f32;3];self.positions.len()];for f in &self.faces{let n=self.face_normal(f);for &v in f{out[v]=vadd(out[v],n);}}out.iter().map(|n|vnorm(*n)).collect()}
- pub fn rebuild_edges(&mut self){let mut e:Vec<[usize;2]>=Vec::new();for f in &self.faces{for i in 0..f.len(){let a=f[i];let b=f[(i+1)%f.len()];let k=if a<b{[a,b]}else{[b,a]};if !e.contains(&k){e.push(k);}}}self.edges=e;}
+ pub fn rebuild_edges(&mut self){let mut e:Vec<[usize;2]>=Vec::new();for f in &self.faces{for i in 0..f.len(){let a=f[i];let b=f[(i+1)%f.len()];if a==b{continue;}let k=if a<b{[a,b]}else{[b,a]};if !e.contains(&k){e.push(k);}}}self.edges=e;}
  pub fn bounds(&self)->Option<(Vec3,Vec3)>{if self.positions.is_empty(){return None;}let mut lo=self.positions[0];let mut hi=lo;for p in &self.positions{for i in 0..3{lo[i]=lo[i].min(p[i]);hi[i]=hi[i].max(p[i]);}}Some((lo,hi))}
  pub fn neighbours(&self)->Vec<Vec<usize>>{let mut n=vec![Vec::new();self.positions.len()];for e in &self.edges{if e[0]<n.len()&&e[1]<n.len(){if !n[e[0]].contains(&e[1]){n[e[0]].push(e[1]);}if !n[e[1]].contains(&e[0]){n[e[1]].push(e[0]);}}}n}
 }
@@ -210,19 +210,34 @@ fn decimate_collapse(d: &DecimateModifierData, mesh: &Mesh) -> Mesh {
                 }
             }
         }
-        for f in out.faces.iter_mut() {
-            for v in f.iter_mut() {
-                if *v == b {
-                    *v = a;
-                }
-            }
-            f.dedup();
-        }
+        // Remap b onto a, then drop faces the collapse degenerated.
+        // Consecutive duplicates (including the wrap-around pair) are
+        // removed first; a face still repeating a vertex, or left with
+        // fewer than three, is degenerate and must not be kept -- keeping
+        // it would also feed zero-length self-edges back into the
+        // cheapest-edge search and stall the collapse.
         let mut kept_faces = Vec::new();
         let mut kept_mats = Vec::new();
         for (fi, f) in out.faces.iter().enumerate() {
-            if f.len() >= 3 {
-                kept_faces.push(f.clone());
+            let mut cleaned: Vec<usize> = Vec::new();
+            for &v in f {
+                let v = if v == b { a } else { v };
+                if cleaned.last() != Some(&v) {
+                    cleaned.push(v);
+                }
+            }
+            if cleaned.len() > 1 && cleaned.first() == cleaned.last() {
+                cleaned.pop();
+            }
+            let mut distinct = true;
+            for i in 0..cleaned.len() {
+                if cleaned[i + 1..].contains(&cleaned[i]) {
+                    distinct = false;
+                    break;
+                }
+            }
+            if cleaned.len() >= 3 && distinct {
+                kept_faces.push(cleaned);
                 kept_mats.push(out.face_materials.get(fi).copied().unwrap_or(0));
             }
         }
@@ -310,6 +325,57 @@ fn decimate_unsubdivide(d: &DecimateModifierData, mesh: &Mesh) -> Mesh {
     out
 }
 
+/// Boundary polygon of two consistently wound faces sharing at least one
+/// edge: the shared directed edges cancel in opposite pairs and the
+/// remaining edges are walked into a single loop. Returns None when the
+/// faces share no edge, or the remainder is not one simple loop (for
+/// example faces only touching at a vertex). Sharing more than two
+/// vertices is fine -- after earlier merges, neighbouring polygons can
+/// share a whole chain of collinear edges.
+fn dissolve_union_polygon(a: &[usize], b: &[usize]) -> Option<Vec<usize>> {
+    let directed = |f: &[usize]| -> Vec<(usize, usize)> {
+        (0..f.len()).map(|i| (f[i], f[(i + 1) % f.len()])).collect()
+    };
+    let edges_a = directed(a);
+    let mut edges_b = directed(b);
+    let mut remaining: Vec<(usize, usize)> = Vec::new();
+    let mut shared = 0usize;
+    for &(x, y) in &edges_a {
+        if let Some(pos) = edges_b.iter().position(|&e| e == (y, x)) {
+            edges_b.remove(pos);
+            shared += 1;
+        } else {
+            remaining.push((x, y));
+        }
+    }
+    if shared == 0 {
+        return None;
+    }
+    remaining.extend(edges_b);
+    if remaining.len() < 3 {
+        return None;
+    }
+    let start = remaining[0].0;
+    let mut polygon = vec![start];
+    let mut current = start;
+    for _ in 0..remaining.len() {
+        let pos = remaining.iter().position(|&(x, _)| x == current)?;
+        let (_, next) = remaining.remove(pos);
+        if next == start {
+            break;
+        }
+        if polygon.contains(&next) {
+            return None;
+        }
+        polygon.push(next);
+        current = next;
+    }
+    if !remaining.is_empty() || polygon.len() < 3 {
+        return None;
+    }
+    Some(polygon)
+}
+
 /// Dissolve (planar) stand-in: merge face pairs whose normals are within
 /// the angle limit, dropping the shared edge; boundary verts dissolve
 /// too when ALL_BOUNDARY_VERTS is set.
@@ -326,35 +392,23 @@ fn decimate_dissolve(d: &DecimateModifierData, mesh: &Mesh) -> Mesh {
         let mut merged = false;
         'search: for i in 0..out.faces.len() {
             for j in (i + 1)..out.faces.len() {
-                let shared: Vec<usize> = out.faces[i]
-                    .iter()
-                    .copied()
-                    .filter(|v| out.faces[j].contains(v))
-                    .collect();
-                if shared.len() != 2 {
-                    continue;
-                }
                 let n1 = out.face_normal(&out.faces[i]);
                 let n2 = out.face_normal(&out.faces[j]);
                 if vdot(n1, n2) < threshold {
                     continue;
                 }
-                // Union polygon: walk face i, splice face j at shared edge.
-                let mut polygon: Vec<usize> = Vec::new();
-                for &v in &out.faces[i] {
-                    if !polygon.contains(&v) {
-                        polygon.push(v);
-                    }
-                }
-                for &v in &out.faces[j] {
-                    if !polygon.contains(&v) {
-                        polygon.push(v);
-                    }
-                }
-                if d.flag & MOD_DECIM_FLAG_ALL_BOUNDARY_VERTS == 0 {
-                    // Keep shared verts (they may be boundary elsewhere);
-                    // polygon already retains them.
-                }
+                // Union polygon by cancelling the shared directed
+                // edges. Merged neighbours may share a chain of edges
+                // (more than two vertices), so a shared-vertex count is
+                // not the right adjacency test.
+                let Some(polygon) =
+                    dissolve_union_polygon(&out.faces[i], &out.faces[j])
+                else {
+                    continue;
+                };
+                // Shared verts are retained on the boundary (they may be
+                // boundary elsewhere); ALL_BOUNDARY_VERTS dissolving of
+                // collinear boundary verts is not modelled here.
                 let mat = out.face_materials.get(i).copied().unwrap_or(0);
                 let mut faces: Vec<Vec<usize>> = Vec::new();
                 let mut mats: Vec<i32> = Vec::new();

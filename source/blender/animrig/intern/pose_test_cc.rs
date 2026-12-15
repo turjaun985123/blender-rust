@@ -57,7 +57,9 @@ impl Action {
         let handle = self.slots.len() as i32 + 1;
         self.slots.push(Slot {
             handle,
-            identifier: object.name.clone(),
+            // ID names carry the 2-char type prefix, e.g. "OBobj_empty";
+            // upstream slot_add_for_id uses the full ID name as identifier.
+            identifier: format!("{}{}", object.idtype, object.name),
             idtype: object.idtype.clone(),
             for_id: Some(object.name.clone()),
         });
@@ -116,10 +118,22 @@ impl Object {
 }
 
 pub fn get_best_pose_slot_for_id<'a>(object: &Object, action: &'a Action) -> &'a Slot {
-    action.slots.iter()
-        .find(|s| s.for_id.as_deref() == Some(object.name.as_str()))
-        .or_else(|| action.slots.iter().find(|s| s.idtype == object.idtype))
-        .unwrap_or(&action.slots[0])
+    // Upstream pose.cc: generic_slot_for_autoassign(id, action, ""), falling
+    // back to slot 0. With no last-used identifier that means: exact match
+    // on the ID name (2-char type prefix + name) if suitable, else a lone
+    // untyped slot, else nothing (hence slot 0). It does NOT pick a slot
+    // merely for sharing the object's ID type -- that would hand another
+    // object's slot (here obj_empty's) to obj_armature_a.
+    let id_name = format!("{}{}", object.idtype, object.name);
+    if let Some(slot) = action.slots.iter().find(|s| {
+        s.identifier == id_name && (s.idtype.is_empty() || s.idtype == object.idtype)
+    }) {
+        return slot;
+    }
+    if action.slots.len() == 1 && action.slots[0].idtype.is_empty() {
+        return &action.slots[0];
+    }
+    &action.slots[0]
 }
 
 fn normalize_quat(mut q: [f32; 4]) -> [f32; 4] {

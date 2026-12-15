@@ -129,3 +129,4 @@ Wired 2026-12-15 after geometry green. Isolated crate `crates/animrig`.
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | c8aca8e2 | 49600400133 | cargo check + test | modifiers check 2, animrig check 1; test-compile modifiers 4, animrig 16 | 0 | 2/1 | baselines — tiny; deref/borrow/match-arms/test-shadow |
+| 2026-12-15 | 91c0ec1e | 49601986548 | cargo check + test | check 0/0; modifiers tests 259 pass/10 fail, animrig 211 pass/6 fail, bmesh 1 flaky fail (fills_two_disconnected_loops, was green twice) | 0 | 0 | failure — test failures only; earlier modules stay green except bmesh flake |

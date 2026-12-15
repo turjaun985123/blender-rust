@@ -1270,8 +1270,42 @@ pub fn lineart_triangle_share_point(
     a.v.iter().copied().find(|v| b.v.contains(v))
 }
 
-/// Segment where triangle `a` crosses the plane of triangle `b`,
-/// clipped to `b`; the classic triangle-triangle intersection segment.
+/// One edge against one triangle (upstream
+/// `lineart_triangle_2v_intersection_math`): the point where the edge
+/// crosses the triangle's plane, if that point lies inside the triangle.
+/// Edges on one side of the plane, or lying in it, do not count.
+fn lineart_triangle_2v_intersection_math(
+    p: [f64; 3],
+    q: [f64; 3],
+    tri: [[f64; 3]; 3],
+    gn: [f64; 3],
+) -> Option<[f64; 3]> {
+    let dp = dot3(sub3(p, tri[0]), gn);
+    let dq = dot3(sub3(q, tri[0]), gn);
+    if dp * dq > 0.0 || (dp == 0.0 && dq == 0.0) {
+        return None;
+    }
+    let t = dp.abs() / (dp.abs() + dq.abs());
+    let hit = [
+        p[0] + (q[0] - p[0]) * t,
+        p[1] + (q[1] - p[1]) * t,
+        p[2] + (q[2] - p[2]) * t,
+    ];
+    if lineart_point_inside_triangle3d(hit, tri) {
+        Some(hit)
+    } else {
+        None
+    }
+}
+
+/// Triangle-triangle intersection segment, mirroring upstream
+/// `lineart_triangle_intersect_math`: all six edges are tested (the three
+/// edges of `ta` against `tb`, then the three edges of `tb` against
+/// `ta`), because each endpoint of the segment may come from either
+/// triangle -- testing one direction only can yield a single point for
+/// genuinely crossing triangles. The first two distinct hits form the
+/// segment. Triangles sharing a vertex start from that vertex and test
+/// only the opposite edge of each triangle.
 pub fn lineart_triangle_intersect_math(
     ld: &LineartData,
     ta: &LineartTriangle,
@@ -1279,35 +1313,69 @@ pub fn lineart_triangle_intersect_math(
 ) -> Option<([f64; 3], [f64; 3])> {
     let pa: Vec<[f64; 3]> = ta.v.iter().map(|&v| ld.verts[v].gloc).collect();
     let pb: Vec<[f64; 3]> = tb.v.iter().map(|&v| ld.verts[v].gloc).collect();
-    let n = tb.gn;
-    let dist = |p: [f64; 3]| dot3(n, sub3(p, pb[0]));
-    let mut points: Vec<[f64; 3]> = Vec::new();
-    for i in 0..3 {
-        let (p, q) = (pa[i], pa[(i + 1) % 3]);
-        let (dp, dq) = (dist(p), dist(q));
-        if dp.abs() < DBL_TRIANGLE_LIM && lineart_point_inside_triangle3d(p, [pb[0], pb[1], pb[2]]) {
-            points.push(p);
+    let tri_a = [pa[0], pa[1], pa[2]];
+    let tri_b = [pb[0], pb[1], pb[2]];
+
+    if let Some(shared) = lineart_triangle_share_point(ta, tb) {
+        let others = |t: &LineartTriangle, pts: &[[f64; 3]]| {
+            let rest: Vec<[f64; 3]> = t
+                .v
+                .iter()
+                .zip(pts.iter())
+                .filter(|(&v, _)| v != shared)
+                .map(|(_, &p)| p)
+                .collect();
+            (rest[0], rest[1])
+        };
+        let (a1, a2) = others(ta, &pa);
+        let (b1, b2) = others(tb, &pb);
+        let start = ld.verts[shared].gloc;
+        if let Some(hit) = lineart_triangle_2v_intersection_math(a1, a2, tri_b, tb.gn) {
+            return Some((start, hit));
         }
-        if (dp > 0.0) != (dq > 0.0) && (dp - dq).abs() > 1e-30 {
-            let t = dp / (dp - dq);
-            let hit = [
-                p[0] + (q[0] - p[0]) * t,
-                p[1] + (q[1] - p[1]) * t,
-                p[2] + (q[2] - p[2]) * t,
-            ];
-            if lineart_point_inside_triangle3d(hit, [pb[0], pb[1], pb[2]]) {
+        if let Some(hit) = lineart_triangle_2v_intersection_math(b1, b2, tri_a, ta.gn) {
+            return Some((start, hit));
+        }
+        return None;
+    }
+
+    let mut points: Vec<[f64; 3]> = Vec::new();
+    let mut collect = |hit: Option<[f64; 3]>| {
+        if let Some(hit) = hit {
+            // Upstream rejects a repeat of the point already found.
+            let duplicate = points.iter().any(|p| {
+                (p[0] - hit[0]).abs() <= DBL_EDGE_LIM
+                    && (p[1] - hit[1]).abs() <= DBL_EDGE_LIM
+                    && (p[2] - hit[2]).abs() <= DBL_EDGE_LIM
+            });
+            if !duplicate {
                 points.push(hit);
             }
         }
+    };
+    for i in 0..3 {
+        collect(lineart_triangle_2v_intersection_math(
+            pa[i],
+            pa[(i + 1) % 3],
+            tri_b,
+            tb.gn,
+        ));
+        if points.len() == 2 {
+            return Some((points[0], points[1]));
+        }
     }
-    points.dedup_by(|b, a| {
-        (a[0] - b[0]).abs() < 1e-9 && (a[1] - b[1]).abs() < 1e-9 && (a[2] - b[2]).abs() < 1e-9
-    });
-    if points.len() >= 2 {
-        Some((points[0], points[points.len() - 1]))
-    } else {
-        None
+    for i in 0..3 {
+        collect(lineart_triangle_2v_intersection_math(
+            pb[i],
+            pb[(i + 1) % 3],
+            tri_a,
+            ta.gn,
+        ));
+        if points.len() == 2 {
+            return Some((points[0], points[1]));
+        }
     }
+    None
 }
 
 pub fn lineart_init_isec_thread(thread_count: usize) -> LineartIsecData {

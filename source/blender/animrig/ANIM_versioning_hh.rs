@@ -174,8 +174,9 @@ impl Slot{
     pub fn new(handle:SlotHandle)->Self{Self{handle,identifier:String::new(),idtype:None,
         flags:SLOT_FLAG_EXPANDED,users:Vec::new(),owners:Vec::new()}}
     pub fn has_idtype(&self)->bool{self.idtype.is_some()}
+    // Upstream: untyped slots report the "XX" prefix (slot_untyped_prefix).
     pub fn idtype_string(&self)->String{match self.idtype{
-        Some([a,b])=>String::from_utf8_lossy(&[a,b]).into_owned(),None=>String::new()}}
+        Some([a,b])=>String::from_utf8_lossy(&[a,b]).into_owned(),None=>"XX".into()}}
     pub fn identifier_prefix(&self)->&str{&self.identifier[..self.identifier.len().min(2)]}
     pub fn identifier_without_prefix(&self)->&str{
         if self.identifier.len()>2{&self.identifier[2..]}else{""}}
@@ -191,11 +192,14 @@ impl Slot{
     pub fn users_remove(&mut self,id:&str){
         if let Some(i)=self.users.iter().position(|u|u==id){self.users.remove(i);self.owners.remove(i);}}
     pub fn identifier_ensure_prefix(&mut self){
-        if let Some(code)=self.idtype{let prefix=self.idtype_string();
-            if !self.identifier.starts_with(&prefix){
-                let rest=self.identifier_without_prefix().to_string();
-                let rest=if rest.is_empty(){self.identifier.clone()}else{rest};
-                self.identifier=format!("{prefix}{rest}"); let _=code; } } }
+        // Upstream overwrites the first two chars with the idtype (or "XX"
+        // when untyped); it does not prepend. Identifiers always carry a
+        // 2-char prefix, e.g. "XXSlot" -> "CASlot" for a camera slot.
+        let prefix=self.idtype_string();
+        let rest=if self.identifier.len()>=2{
+            self.identifier.get(2..).unwrap_or("").to_string()
+        }else{self.identifier.clone()};
+        self.identifier=format!("{prefix}{rest}"); }
 }
 #[derive(Clone,Debug,PartialEq)]
 pub enum Event{DepsgraphRelationRebuild,SlotUsersInvalidated(String),TagUpdate(String),
@@ -247,7 +251,9 @@ impl Action{
         self.slots.iter().find(|s|s.identifier==id)}
     fn next_handle(&mut self)->SlotHandle{self.last_slot_handle+=1;self.last_slot_handle}
     pub fn slot_add(&mut self)->SlotHandle{
-        let h=self.next_handle(); self.slots.push(Slot::new(h)); self.id_root=None; h }
+        let h=self.next_handle(); self.slots.push(Slot::new(h)); self.id_root=None;
+        // Upstream default identifier for a fresh untyped slot.
+        let i=self.slots.len()-1; self.slot_identifier_define(i,"XXSlot"); h }
     pub fn slot_add_for_id_type(&mut self,code:[u8;2])->SlotHandle{
         let h=self.slot_add(); let i=self.slots.len()-1;
         self.slots[i].idtype=Some(code);
@@ -255,10 +261,14 @@ impl Action{
         self.slot_identifier_define(i,&base); h }
     pub fn slot_add_for_id(&mut self,code:[u8;2],id_name:&str,last_identifier:&str)->SlotHandle{
         let h=self.slot_add(); let i=self.slots.len()-1; self.slots[i].idtype=Some(code);
-        let wanted=if last_identifier.len()>=Slot::IDENTIFIER_LENGTH_MIN
-            &&last_identifier.starts_with(&String::from_utf8_lossy(&code).into_owned()){
-            last_identifier.to_string()}else{format!("{}{}",String::from_utf8_lossy(&code),id_name)};
-        self.slot_identifier_define(i,&wanted); h }
+        // Upstream: last-used identifier if present, else the ID name (type
+        // prefix + name); then ensure the prefix matches the idtype.
+        let wanted=if last_identifier.len()>=Slot::IDENTIFIER_LENGTH_MIN{
+            last_identifier.to_string()}
+            else{format!("{}{}",String::from_utf8_lossy(&code),id_name)};
+        self.slot_identifier_define(i,&wanted);
+        self.slots[i].identifier_ensure_prefix();
+        let id=self.slots[i].identifier.clone(); self.slot_identifier_define(i,&id); h }
     pub fn slot_identifier_define(&mut self,index:usize,identifier:&str){
         // Make unique against the other slots with numeric suffixes.
         let mut candidate=identifier.to_string(); let mut n=1;
@@ -266,7 +276,11 @@ impl Action{
             candidate=format!("{identifier}.{n:03}"); n+=1; }
         self.slots[index].identifier=candidate; }
     pub fn slot_display_name_define(&mut self,index:usize,display:&str){
-        let prefix=self.slots[index].idtype_string();
+        // Upstream keeps the existing 2-char prefix, replacing only the
+        // display part after it (untyped slots thus keep "XX").
+        let slot=&self.slots[index];
+        let prefix=if slot.identifier.len()>=2{slot.identifier_prefix().to_string()}
+            else{slot.idtype_string()};
         self.slot_identifier_define(index,&format!("{prefix}{display}")); }
     pub fn slot_idtype_define(&mut self,index:usize,code:[u8;2]){
         self.slots[index].idtype=Some(code); self.slots[index].identifier_ensure_prefix();
