@@ -1,18 +1,23 @@
-//! Scaffold stub for upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! Declaration for finding topologically matching face regions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_region_match.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Take a single contiguous face region and return every other face
+/// region with matching topology (each inner vec is one region of
+/// face indices). Upstream returns the count and a list of
+/// null-terminated arrays; here the regions themselves are returned.
+pub trait MeshRegionMatch {
+    fn mesh_region_match(&self, faces_region: &[usize]) -> Vec<Vec<usize>>;
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn status_is_written() {
+        assert_eq!(super::STATUS, "written");
+    }
+}

@@ -1,19 +1,50 @@
-//! Scaffold stub for upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! Declarations for the region spanned by shortest paths between two
+//! elements (unordered: every element on some shortest path).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_region.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 38;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// A mesh element used as a region endpoint.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Elem {
+    Vert(usize),
+    Edge(usize),
+    Face(usize),
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] LinkNode
+/// Region between two elements, as vertices, edges or faces.
+/// `filter_fn` returning false blocks an element from the walk.
+pub trait MeshCalcPathRegion {
+    fn calc_path_region_vert(
+        &self,
+        src: Elem,
+        dst: Elem,
+        filter_fn: &dyn Fn(usize) -> bool,
+    ) -> Vec<usize>;
+    fn calc_path_region_edge(
+        &self,
+        src: Elem,
+        dst: Elem,
+        filter_fn: &dyn Fn(usize) -> bool,
+    ) -> Vec<usize>;
+    fn calc_path_region_face(
+        &self,
+        src: Elem,
+        dst: Elem,
+        filter_fn: &dyn Fn(usize) -> bool,
+    ) -> Vec<usize>;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn elem_variants_are_distinct() {
+        assert_ne!(Elem::Vert(1), Elem::Edge(1));
+        assert_ne!(Elem::Edge(1), Elem::Face(1));
+    }
+}

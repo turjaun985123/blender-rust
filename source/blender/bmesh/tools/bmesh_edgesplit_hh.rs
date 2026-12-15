@@ -1,18 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! Declaration for edge splitting (vertex separation along edges).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgesplit.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 22;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Options for `BM_mesh_edgesplit`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EdgesplitParams {
+    /// Split at flagged vertices instead of flagged edges.
+    pub use_verts: bool,
+    /// Only split tagged edges (otherwise every edge is tagged first).
+    pub tag_only: bool,
+    /// Copy selection history entries onto the split-off vertices/edges.
+    pub copy_select: bool,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Separate vertices along the chosen edges, duplicating vertices so
+/// each connected face fan gets its own copy.
+pub trait MeshEdgesplit {
+    fn mesh_edgesplit(&mut self, params: EdgesplitParams);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn defaults_split_all_edges() {
+        let p = EdgesplitParams::default();
+        assert!(!p.use_verts && !p.tag_only && !p.copy_select);
+    }
+}

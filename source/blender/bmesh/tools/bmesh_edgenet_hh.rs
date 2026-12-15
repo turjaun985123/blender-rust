@@ -1,18 +1,36 @@
-//! Scaffold stub for upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! Declaration for edge-net face filling.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgenet.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Options for `BM_mesh_edgenet`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EdgenetParams {
+    /// Only fill cycles made of tagged edges.
+    pub use_edge_tag: bool,
+    /// Tag every newly created face.
+    pub use_new_face_tag: bool,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Fill in faces from an edgenet of boundary and wire edges.
+///
+/// New faces do not have calculated normals and may be flipped
+/// arbitrarily; the caller must orient them.
+pub trait MeshEdgenet {
+    fn mesh_edgenet(&mut self, params: EdgenetParams);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn defaults_fill_everything_untagged() {
+        let p = EdgenetParams::default();
+        assert!(!p.use_edge_tag);
+        assert!(!p.use_new_face_tag);
+    }
+}
