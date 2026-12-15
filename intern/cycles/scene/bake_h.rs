@@ -1,18 +1,36 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/scene/bake.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of upstream `intern/cycles/scene/bake.h`.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/scene/bake.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 41;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BakeManager {
+    need_update: bool, use_baking: bool, use_camera: bool, use_seed: bool,
+}
+impl Default for BakeManager {
+    fn default() -> Self { Self { need_update: true, use_baking: false,
+                                  use_camera: false, use_seed: false } }
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct KernelBake { pub use_: bool, pub use_camera: bool,
+                        pub object_index: i32, pub tri_offset: usize }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BakeObjectInfo { pub is_bake_target: bool, pub is_mesh: bool, pub prim_offset: usize }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BakeTagEffects { pub film_tagged: bool, pub integrator_update_all: bool }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BakeManager
+impl BakeManager {
+    pub fn new() -> Self { Self::default() }
+    pub fn need_update(&self) -> bool { self.need_update }
+    pub fn get_baking(&self) -> bool { self.use_baking }
+    pub fn get_use_seed(&self) -> bool { self.use_seed }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn defaults() {
+        let b = BakeManager::new();
+        assert!(b.need_update() && !b.get_baking() && !b.get_use_seed());
+    }
+}
