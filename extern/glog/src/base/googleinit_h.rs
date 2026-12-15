@@ -1,18 +1,47 @@
-//! Scaffold stub for upstream Blender file `extern/glog/src/base/googleinit.h`.
+//! glog module initializer registration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Third-party: BSD-3-Clause (Google Inc., see extern COPYING). Original C/C++ body not copied; this is an
+//! independent Rust reimplementation of its public surface/behaviour.
+//! Upstream Blender commit 7d892b4e; mirrors upstream layout 1:1.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/glog/src/base/googleinit.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 51;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+use std::sync::{Mutex, OnceLock};
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] GoogleInitializer
+/// GoogleInitializer: runs its body once at registration (static init
+/// upstream). Here construction runs immediately and records the name.
+pub struct GoogleInitializer { pub name: &'static str }
+impl GoogleInitializer {
+    pub fn new<F: FnOnce()>(name: &'static str, body: F) -> Self {
+        body();
+        registry().lock().unwrap_or_else(|e| e.into_inner()).push(name);
+        Self { name }
+    }
+}
+fn registry() -> &'static Mutex<Vec<&'static str>> {
+    static R: OnceLock<Mutex<Vec<&'static str>>> = OnceLock::new();
+    R.get_or_init(|| Mutex::new(Vec::new()))
+}
+pub fn registered_initializers() -> Vec<&'static str> {
+    registry().lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+/// REGISTER_MODULE_INITIALIZER equivalent as a function.
+pub fn register_module_initializer<F: FnOnce()>(name: &'static str, body: F) -> GoogleInitializer {
+    GoogleInitializer::new(name, body)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    #[test]
+    fn runs_and_records() {
+        static RAN: AtomicBool = AtomicBool::new(false);
+        let init = register_module_initializer("ext31_test_module", || RAN.store(true, Ordering::SeqCst));
+        assert_eq!(init.name, "ext31_test_module");
+        assert!(RAN.load(Ordering::SeqCst));
+        assert!(registered_initializers().contains(&"ext31_test_module"));
+    }
+}
