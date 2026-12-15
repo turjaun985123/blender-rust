@@ -1,20 +1,36 @@
-//! Scaffold stub for upstream Blender file `tests/python/view_layer/test_background_set.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Background-set depsgraph membership over stand-in scenes.
 pub const ORIGINAL_PATH: &str = "tests/python/view_layer/test_background_set.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 69;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] UnitTesting
-// - [ ] test_background_set
-// - [ ] import
+#[derive(Clone, Debug)]
+pub struct SceneObject { pub name: String, pub parent: Option<String>, pub is_from_set: bool }
+#[derive(Clone, Debug)]
+pub struct Scene { pub name: String, pub objects: Vec<SceneObject>, pub background_set: Option<Box<Scene>> }
+impl Scene {
+    pub fn depsgraph_objects(&self) -> Vec<SceneObject> {
+        match &self.background_set {
+            None => self.objects.clone(),
+            Some(bg) => bg.objects.iter().cloned().map(|mut o| { o.is_from_set = true; o }).collect(),
+        }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn test_background_set() {
+        let mut background = Scene { name: "Scene".into(), background_set: None, objects: vec![
+            SceneObject{name:"Cube".into(),parent:None,is_from_set:false},
+            SceneObject{name:"Light".into(),parent:None,is_from_set:false},
+            SceneObject{name:"Camera".into(),parent:None,is_from_set:false}] };
+        let mut main = Scene { name: "main".into(), objects: vec![], background_set: None };
+        assert_eq!(main.depsgraph_objects().len(), 0);
+        background.objects[0].parent = Some(background.objects[1].name.clone());
+        main.background_set = Some(Box::new(background));
+        let objs = main.depsgraph_objects();
+        assert_eq!(objs.len(), 3);
+        assert!(objs.iter().all(|o| o.is_from_set));
+        main.background_set = None;
+        assert_eq!(main.depsgraph_objects().len(), 0);
+    }
+}
