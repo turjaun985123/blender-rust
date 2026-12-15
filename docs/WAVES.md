@@ -48,4 +48,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | scripts (Wave 25) | 15 | 38 | 778 | 17,682 | SCR1 bl_ui/keyingsets/nodeitems/templates |
 
-Cumulative: 934 written + 1213 written-partial + 9635 stub = 11,782.
+| extern (Wave 24) | 7 | 3 | 1284 | 1,913 | EXT1 wcwidth/wintab/xdnd/xxhash |
+
+Cumulative: 970 written + 1256 written-partial + 9556 stub = 11,782.
