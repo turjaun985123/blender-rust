@@ -50,7 +50,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | extern (Wave 24) | 137 | 235 | 922 | 84,057 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10, EXT11, EXT12, extern, extern, extern, extern, EXT17, EXT18, EXT19, EXT20, EXT21, EXT22, EXT23, EXT24, EXT27 |
 
-| intern/cycles (Wave 22) | 494 | 374 | 71 | 128,403 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9, CYC10, CYC11, CYC12, intern/cycles, intern/cycles, intern/cycles, CYC16, CYC17, CYC18, CYC19, CYC20, CYC21 |
+| intern/cycles (Wave 22) | 505 | 382 | 52 | 133,120 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9, CYC10, CYC11, CYC12, intern/cycles, intern/cycles, intern/cycles, CYC16, CYC17, CYC18, CYC19, CYC20, CYC21, CYC22 |
 
 | source/blender/windowmanager (Wave 14) | 27 | 54 | 0 | 35,845 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture, WM5 gizmo/wm_cursors/dragdrop, WM6 (8, module complete) |
 
@@ -148,4 +148,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/SRC_shader_fx (Wave 27) | 0 | 0 | 0 | 0 | SRC_shader_fx |
 
-Cumulative: 4528 written + 5562 written-partial + 1690 stub = 11,782.
+Cumulative: 4539 written + 5565 written-partial + 1676 stub = 11,782.
