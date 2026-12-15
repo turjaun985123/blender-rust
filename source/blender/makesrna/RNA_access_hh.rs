@@ -579,7 +579,7 @@ pub fn rna_property_int_get_index(data: &Data, prop: &PropertyDef, index: i32) -
     rna_property_int_get_array(data, prop).get(index as usize).copied().unwrap_or(0)
 }
 pub fn rna_property_int_set_array(data: &mut Data, prop: &PropertyDef, values: &[i32]) {
-    let clamped: Vec<i32> = values.iter().map(|v| v.clamp(prop.int_range.0, prop.int_range.1)).collect();
+    let clamped: Vec<i32> = values.iter().map(|v| (*v).clamp(prop.int_range.0, prop.int_range.1)).collect();
     set_value(data, prop, Value::IntArray(clamped));
 }
 pub fn rna_property_int_set_index(data: &mut Data, prop: &PropertyDef, index: i32, value: i32) -> RnaStatus {
@@ -623,7 +623,7 @@ pub fn rna_property_float_get_index(data: &Data, prop: &PropertyDef, index: i32)
     rna_property_float_get_array(data, prop).get(index as usize).copied().unwrap_or(0.0)
 }
 pub fn rna_property_float_set_array(data: &mut Data, prop: &PropertyDef, values: &[f32]) {
-    let clamped: Vec<f32> = values.iter().map(|v| v.clamp(prop.float_range.0, prop.float_range.1)).collect();
+    let clamped: Vec<f32> = values.iter().map(|v| (*v).clamp(prop.float_range.0, prop.float_range.1)).collect();
     set_value(data, prop, Value::FloatArray(clamped));
 }
 pub fn rna_property_float_set_index(data: &mut Data, prop: &PropertyDef, index: i32, value: f32) -> RnaStatus {

@@ -29,7 +29,7 @@ pub struct EnumItem {
 pub fn property(struct_name: &str, identifier: &str) -> Option<&'static PropDef> {
     PROPERTIES.iter().find(|p| p.struct_name == struct_name && p.identifier == identifier)
 }
-pub fn properties_of(struct_name: &str) -> impl Iterator<Item = &'static PropDef> {
+pub fn properties_of<'a>(struct_name: &'a str) -> impl Iterator<Item = &'static PropDef> + 'a {
     PROPERTIES.iter().filter(move |p| p.struct_name == struct_name)
 }
 pub fn enum_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {

@@ -174,7 +174,7 @@ pub fn find_struct(name: &str) -> Option<&'static StructDef> {
     STRUCT_DEFS.iter().find(|s| s.name == name)
 }
 
-pub fn properties_of(struct_name: &str) -> impl Iterator<Item = &'static PropertyDef> {
+pub fn properties_of<'a>(struct_name: &'a str) -> impl Iterator<Item = &'static PropertyDef> + 'a {
     PROPERTY_DEFS
         .iter()
         .filter(move |p| p.struct_name == struct_name)

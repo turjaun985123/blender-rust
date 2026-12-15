@@ -94,7 +94,7 @@ pub fn find_struct(name: &str) -> Option<&'static StructDef> {
     STRUCTS.iter().find(|s| s.name == name)
 }
 
-pub fn enum_by_identifier(items: &[EnumItem], identifier: &str) -> Option<&EnumItem> {
+pub fn enum_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {
     items.iter().find(|i| i.identifier == identifier)
 }
 

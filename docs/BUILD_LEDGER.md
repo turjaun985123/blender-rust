@@ -63,3 +63,4 @@ Wired 2026-12-15 after makesdna green. Pre-wiring: 963 `//!`/`#![` lines convert
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | 1337f636 | 49581433680 | cargo check | 47 | 18 | 29 | baseline — template lifetime errors (enum_by_identifier, properties_of), match-arm expressions in makesrna_cc |

@@ -1716,11 +1716,11 @@ impl Registry {
         let _ = create;
         ptr.data().and_then(|i| i.idprops.as_ref())
     }
-    pub fn struct_idprops_ensure(&self, ptr: &mut PointerRna) -> Option<&mut IdPropertyGroup> {
+    pub fn struct_idprops_ensure<'a>(&self, ptr: &'a mut PointerRna) -> Option<&'a mut IdPropertyGroup> {
         let inst = ptr.data_mut()?;
         Some(inst.idprops.get_or_insert_with(Vec::new))
     }
-    pub fn struct_system_idprops_ensure(&self, ptr: &mut PointerRna) -> Option<&mut IdPropertyGroup> {
+    pub fn struct_system_idprops_ensure<'a>(&self, ptr: &'a mut PointerRna) -> Option<&'a mut IdPropertyGroup> {
         let inst = ptr.data_mut()?;
         Some(inst.system_idprops.get_or_insert_with(Vec::new))
     }
