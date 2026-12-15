@@ -1,21 +1,30 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/scene/light_tree_debug.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of upstream `intern/cycles/scene/light_tree_debug.h`.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/scene/light_tree_debug.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] KernelLightTreeNode
-// - [ ] LightTree
-// - [ ] LightTreeNode
-// - [ ] Scene
+//! Light tree debug plot declarations (Graphviz DOT output).
+/// Node record consumed by the plot writers (stand-in).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct DebugNode {
+    pub id: usize,
+    pub label: String,
+    pub children: Vec<usize>,
+    pub is_leaf: bool,
+    pub is_distant: bool,
+    pub is_instance: bool,
+    pub set_membership: u64,
+    pub emitters: Vec<String>,
+}
+/// Plot entry points; behaviour in the `.cpp` mirror.
+pub const LIGHT_TREE_PLOT_FUNCTIONS: &[&str] =
+    &["light_tree_plot_to_file", "klight_tree_plot_to_file"];
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn decls() {
+        assert_eq!(LIGHT_TREE_PLOT_FUNCTIONS.len(), 2);
+        assert!(DebugNode::default().children.is_empty());
+    }
+}

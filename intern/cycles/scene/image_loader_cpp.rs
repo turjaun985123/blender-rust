@@ -1,20 +1,35 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/scene/image_loader.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of upstream `intern/cycles/scene/image_loader.cpp`.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/scene/image_loader.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 31;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] get_tile_number
-// - [ ] equals
-// - [ ] is_vdb_loader
+//! Image loader base implementation: defaults and static equality.
+/// Default tile number for non-UDIM loaders.
+pub fn get_tile_number() -> i32 { 0 }
+/// Default VDB test.
+pub fn is_vdb_loader() -> bool { false }
+/// Static equality: both absent, or same dynamic type and equal.
+/// `kind` mirrors the upstream `typeid` comparison; `eq` is the
+/// virtual `equals` result, only consulted for matching kinds.
+pub fn equals(a: Option<(&str, bool)>, b: Option<(&str, bool)>) -> bool {
+    match (a, b) {
+        (None, None) => true,
+        (Some((ka, eq)), Some((kb, _))) => ka == kb && eq,
+        _ => false,
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn static_equals() {
+        assert!(equals(None, None));
+        assert!(!equals(Some(("oiio", true)), None));
+        assert!(!equals(None, Some(("oiio", true))));
+        assert!(equals(Some(("oiio", true)), Some(("oiio", false))));
+        assert!(!equals(Some(("oiio", true)), Some(("sky", true))));
+        assert!(!equals(Some(("oiio", false)), Some(("oiio", true))));
+        assert_eq!(get_tile_number(), 0);
+        assert!(!is_vdb_loader());
+    }
+}
