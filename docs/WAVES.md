@@ -24,7 +24,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/nodes (Wave 10) | 75 | 81 | 582 | 26,690 | NOD1 shader-tex/vector/volume + texture nodes, NOD2 shader bsdf..tangent, NOD3 intern/shader-materialx/bsdf |
 
-| source/blender/modifiers (Wave 8) | 2 | 5 | 102 | 5,306 | MOD1 wireframe + lineart |
+| source/blender/modifiers (Wave 8) | 15 | 15 | 79 | 7,459 | MOD1 wireframe + lineart, MOD2 solidify..weld |
 
 | source/blender/depsgraph (Wave 6) | 84 | 45 | 0 | 26,076 | DG3 cmake/headers/builder, DG1 node/eval/query/tag/light/physics, DG2 builder-relations/pipeline/debug |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1481 written + 1831 written-partial + 8470 stub = 11,782.
+Cumulative: 1488 written + 1838 written-partial + 8456 stub = 11,782.
