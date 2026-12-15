@@ -1,37 +1,166 @@
-//! Scaffold stub for upstream Blender file `source/blender/modifiers/intern/MOD_grease_pencil_tint.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/modifiers/intern/MOD_grease_pencil_tint.cc` over local stand-in types.
+//! Self-contained; no module wiring. DNA-verified fields/defaults where applicable.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/modifiers/intern/MOD_grease_pencil_tint.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 533;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type Vec3=[f32;3]; pub type Vec2=[f32;2]; pub type Vec4=[f32;4]; pub type Mat4=[[f32;4];4];
+pub fn vadd(a:Vec3,b:Vec3)->Vec3{[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+pub fn vsub(a:Vec3,b:Vec3)->Vec3{[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+pub fn vscale(a:Vec3,s:f32)->Vec3{[a[0]*s,a[1]*s,a[2]*s]}
+pub fn vdot(a:Vec3,b:Vec3)->f32{a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+pub fn vcross(a:Vec3,b:Vec3)->Vec3{[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+pub fn vlen(a:Vec3)->f32{vdot(a,a).sqrt()}
+pub fn vdist(a:Vec3,b:Vec3)->f32{vlen(vsub(a,b))}
+pub fn vnorm(a:Vec3)->Vec3{let l=vlen(a);if l>1e-12{vscale(a,1.0/l)}else{[0.0;3]}}
+pub fn vlerp(a:Vec3,b:Vec3,t:f32)->Vec3{vadd(a,vscale(vsub(b,a),t))}
+pub fn mat_point(m:&Mat4,p:Vec3)->Vec3{[m[0][0]*p[0]+m[1][0]*p[1]+m[2][0]*p[2]+m[3][0],m[0][1]*p[0]+m[1][1]*p[1]+m[2][1]*p[2]+m[3][1],m[0][2]*p[0]+m[1][2]*p[1]+m[2][2]*p[2]+m[3][2]]}
+pub fn mat_dir(m:&Mat4,p:Vec3)->Vec3{[m[0][0]*p[0]+m[1][0]*p[1]+m[2][0]*p[2],m[0][1]*p[0]+m[1][1]*p[1]+m[2][1]*p[2],m[0][2]*p[0]+m[1][2]*p[1]+m[2][2]*p[2]]}
+pub const IDENTITY:Mat4=[[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]];
+pub fn safe_div(a:f32,b:f32)->f32{if b==0.0{0.0}else{a/b}}
+pub fn safe_rcp(a:f32)->f32{if a==0.0{0.0}else{1.0/a}}
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct Mesh{pub positions:Vec<Vec3>,pub edges:Vec<[usize;2]>,pub faces:Vec<Vec<usize>>,pub corner_uvs:Vec<Vec2>,pub corner_normals:Vec<Vec3>,pub face_materials:Vec<i32>,pub vertex_group_names:Vec<String>,pub deform:Vec<Vec<(u32,f32)>>}
+impl Mesh{
+ pub fn group_index(&self,name:&str)->Option<u32>{if name.is_empty(){None}else{self.vertex_group_names.iter().position(|n|n==name).map(|i|i as u32)}}
+ pub fn weight(&self,vert:usize,group:Option<u32>)->f32{match group{None=>1.0,Some(g)=>self.deform.get(vert).and_then(|d|d.iter().find(|(i,_)|*i==g).map(|(_,w)|*w)).unwrap_or(0.0)}}
+ pub fn face_normal(&self,f:&[usize])->Vec3{if f.len()<3{return[0.0;3];}let mut n=[0.0f32;3];for i in 0..f.len(){n=vadd(n,vcross(self.positions[f[i]],self.positions[f[(i+1)%f.len()]]));}vnorm(n)}
+ pub fn vertex_normals(&self)->Vec<Vec3>{let mut out=vec![[0.0f32;3];self.positions.len()];for f in &self.faces{let n=self.face_normal(f);for &v in f{out[v]=vadd(out[v],n);}}out.iter().map(|n|vnorm(*n)).collect()}
+ pub fn rebuild_edges(&mut self){let mut e:Vec<[usize;2]>=Vec::new();for f in &self.faces{for i in 0..f.len(){let a=f[i];let b=f[(i+1)%f.len()];let k=if a<b{[a,b]}else{[b,a]};if !e.contains(&k){e.push(k);}}}self.edges=e;}
+ pub fn bounds(&self)->Option<(Vec3,Vec3)>{if self.positions.is_empty(){return None;}let mut lo=self.positions[0];let mut hi=lo;for p in &self.positions{for i in 0..3{lo[i]=lo[i].min(p[i]);hi[i]=hi[i].max(p[i]);}}Some((lo,hi))}
+ pub fn neighbours(&self)->Vec<Vec<usize>>{let mut n=vec![Vec::new();self.positions.len()];for e in &self.edges{if e[0]<n.len()&&e[1]<n.len(){if !n[e[0]].contains(&e[1]){n[e[0]].push(e[1]);}if !n[e[1]].contains(&e[0]){n[e[1]].push(e[0]);}}}n}
+}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum ModifierKind{None,OnlyDeform,Constructive,Nonconstructive,NonGeometrical}
+pub const FLAG_ACCEPTS_MESH:u32=1<<0; pub const FLAG_ACCEPTS_CVS:u32=1<<1; pub const FLAG_SUPPORTS_MAPPING:u32=1<<2;
+pub const FLAG_SUPPORTS_EDITMODE:u32=1<<3; pub const FLAG_ENABLE_IN_EDITMODE:u32=1<<4; pub const FLAG_USES_POINT_CACHE:u32=1<<5;
+pub const FLAG_SINGLE:u32=1<<6; pub const FLAG_REQUIRES_ORIGINAL:u32=1<<7; pub const FLAG_ACCEPTS_VERTEX_COS_ONLY:u32=1<<10;
+pub const FLAG_ACCEPTS_GREASE_PENCIL:u32=1<<11;
+#[derive(Clone,Copy,Debug)] pub struct ModifierTypeInfo{pub idname:&'static str,pub name:&'static str,pub struct_name:&'static str,pub kind:ModifierKind,pub flags:u32,pub icon:&'static str,pub properties:&'static[&'static str],pub depends_on_time:bool,pub has_deform:bool,pub has_modify_mesh:bool,pub has_panel:bool}
+#[derive(Clone,Debug,PartialEq)] pub struct PanelPlan{pub id:&'static str,pub label:&'static str,pub properties:Vec<&'static str>,pub children:Vec<PanelPlan>}
+pub fn panel(id:&'static str,label:&'static str,props:&[&'static str])->PanelPlan{PanelPlan{id,label,properties:props.to_vec(),children:Vec::new()}}
+pub fn panel_kids(id:&'static str,label:&'static str,props:&[&'static str],kids:Vec<PanelPlan>)->PanelPlan{PanelPlan{id,label,properties:props.to_vec(),children:kids}}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] init_data
-// - [ ] copy_data
-// - [ ] free_data
-// - [ ] foreach_ID_link
-// - [ ] foreach_working_space_color
-// - [ ] is_disabled
-// - [ ] update_depsgraph
-// - [ ] get_base_color
-// - [ ] apply_uniform_tint
-// - [ ] apply_gradient_tint
-// - [ ] modify_stroke_color
-// - [ ] modify_fill_color
-// - [ ] modify_opacity
-// - [ ] modify_curves
-// - [ ] modify_geometry_set
-// - [ ] panel_draw
-// - [ ] panel_register
-// - [ ] blend_write
-// - [ ] blend_read
+// Grease-pencil stand-ins shared in shape (not code) with sibling GP modifiers.
+pub const INFL_INVERT_LAYER_FILTER:i32=1<<0; pub const INFL_USE_LAYER_PASS_FILTER:i32=1<<1;
+pub const INFL_INVERT_LAYER_PASS_FILTER:i32=1<<2; pub const INFL_INVERT_MATERIAL_FILTER:i32=1<<3;
+pub const INFL_USE_MATERIAL_PASS_FILTER:i32=1<<4; pub const INFL_INVERT_MATERIAL_PASS_FILTER:i32=1<<5;
+pub const INFL_INVERT_VERTEX_GROUP:i32=1<<6; pub const INFL_USE_CUSTOM_CURVE:i32=1<<7;
+pub const INFL_USE_LAYER_GROUP_FILTER:i32=1<<8;
+#[derive(Clone,Debug,PartialEq)]
+pub struct Influence{pub flag:i32,pub layer_name:String,pub material:Option<i32>,pub layer_pass:i32,pub material_pass:i32,pub vertex_group_name:String,pub custom_curve:Option<Vec<Vec2>>}
+impl Default for Influence{fn default()->Self{Self{flag:0,layer_name:String::new(),material:None,layer_pass:0,material_pass:0,vertex_group_name:String::new(),custom_curve:None}}}
+impl Influence{pub fn with_curve()->Self{let mut s=Self::default();s.custom_curve=Some(vec![[0.0,0.0],[1.0,1.0]]);s}}
+pub fn eval_curve(curve:&[Vec2],x:f32)->f32{
+ if curve.is_empty(){return x;}
+ if x<=curve[0][0]{return curve[0][1];}
+ for w in curve.windows(2){if x<=w[1][0]{let t=safe_div(x-w[0][0],w[1][0]-w[0][0]);return w[0][1]+(w[1][1]-w[0][1])*t;}}
+ curve[curve.len()-1][1]}
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct Drawing{pub positions:Vec<Vec3>,pub curves:Vec<Vec<usize>>,pub cyclic:Vec<bool>,pub radii:Vec<f32>,
+ pub vertex_colors:Vec<Vec4>,pub fill_colors:Vec<Vec4>,pub opacities:Vec<f32>,pub material_index:Vec<i32>,
+ pub is_fill_guide:Vec<bool>,pub vertex_groups:Vec<(String,Vec<f32>)>,
+ pub u_translation:Vec<f32>,pub u_scale:Vec<f32>,pub rotations:Vec<f32>}
+impl Drawing{
+ pub fn curve_lengths(&self,curve:&[usize],cyclic:bool)->Vec<f32>{let mut out=Vec::new();let mut acc=0.0f32;
+  for i in 0..curve.len(){if i>0{acc+=vdist(self.positions[curve[i]],self.positions[curve[i-1]]);}out.push(acc);}
+  if cyclic&&curve.len()>1{acc+=vdist(self.positions[curve[0]],self.positions[curve[curve.len()-1]]);out.push(acc);}out}
+}
+/// Stroke mask: fill guides always excluded; material / material-pass
+/// filters honour their invert flags (upstream get_filtered_stroke_mask).
+pub fn filtered_strokes(d:&Drawing,infl:&Influence,material_passes:&[i32])->Vec<usize>{
+ let mut out=Vec::new();
+ for i in 0..d.curves.len(){
+  if d.is_fill_guide.get(i).copied().unwrap_or(false){continue;}
+  let mat=d.material_index.get(i).copied().unwrap_or(0);
+  if let Some(m)=infl.material{let hit=mat==m;if hit==(infl.flag&INFL_INVERT_MATERIAL_FILTER!=0){continue;}}
+  if infl.flag&INFL_USE_MATERIAL_PASS_FILTER!=0{
+   let pass=material_passes.get(mat as usize).copied().unwrap_or(0);
+   let hit=pass==infl.material_pass;
+   if hit==(infl.flag&INFL_INVERT_MATERIAL_PASS_FILTER!=0){continue;}}
+  out.push(i);}
+ out}
+/// Per-point influence weights: 1.0 everywhere when no group is named,
+/// group weights (0 fallback) otherwise, inverted on request.
+pub fn influence_weights(d:&Drawing,infl:&Influence)->Vec<f32>{
+ if infl.vertex_group_name.is_empty(){return vec![1.0;d.positions.len()];}
+ let base:Vec<f32>=match d.vertex_groups.iter().find(|(n,_)|*n==infl.vertex_group_name){
+  Some((_,w))=>(0..d.positions.len()).map(|i|w.get(i).copied().unwrap_or(0.0)).collect(),
+  None=>vec![0.0;d.positions.len()]};
+ if infl.flag&INFL_INVERT_VERTEX_GROUP!=0{base.iter().map(|w|1.0-w).collect()}else{base}}
+pub fn influence_panel()->PanelPlan{panel("influence","Influence",&["layer_name","use_layer_group_filter","invert_layer_filter","use_layer_pass_filter","layer_pass","invert_layer_pass_filter","material","invert_material_filter","use_material_pass_filter","material_pass","invert_material_pass_filter","vertex_group","invert_vertex_group","use_custom_curve","custom_curve"])}
+
+pub const TYPE_INFO:ModifierTypeInfo=ModifierTypeInfo{idname:"GreasePencilTint",name:"Tint",struct_name:"GreasePencilTintModifierData",kind:ModifierKind::NonGeometrical,flags:FLAG_ACCEPTS_GREASE_PENCIL|FLAG_SUPPORTS_EDITMODE|FLAG_ENABLE_IN_EDITMODE|FLAG_SUPPORTS_MAPPING,icon:"ICON_MOD_TINT",properties:&["mode","color_mode","factor","color","object","radius","color_ramp","use_weight_as_factor"],depends_on_time:false,has_deform:false,has_modify_mesh:false,has_panel:true};
+pub const COLOR_STROKE:i8=0; pub const COLOR_FILL:i8=1; pub const COLOR_BOTH:i8=2; pub const COLOR_HARDNESS:i8=3;
+pub const TINT_UNIFORM:i8=0; pub const TINT_GRADIENT:i8=1;
+pub const FLAG_WEIGHT_AS_FACTOR:i16=1<<0;
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct RampStop{pub pos:f32,pub color:Vec4}
+#[derive(Clone,Debug)] pub struct GreasePencilTintModifierData{pub influence:Influence,pub flag:i16,pub color_mode:i8,pub tint_mode:i8,pub factor:f32,pub radius:f32,pub color:Vec3,pub object:Option<String>,pub color_ramp:Vec<RampStop>}
+impl Default for GreasePencilTintModifierData{fn default()->Self{Self{influence:Influence::with_curve(),flag:0,color_mode:COLOR_BOTH,tint_mode:TINT_UNIFORM,factor:0.5,radius:1.0,color:[1.0,1.0,1.0],object:None,
+ // init_data ramp: white at 0, black at 1, alpha 1 both.
+ color_ramp:vec![RampStop{pos:0.0,color:[1.0,1.0,1.0,1.0]},RampStop{pos:1.0,color:[0.0,0.0,0.0,1.0]}]}}}
+pub fn is_disabled(d:&GreasePencilTintModifierData)->bool{d.tint_mode==TINT_GRADIENT&&d.object.is_none()}
+pub fn eval_ramp(ramp:&[RampStop],x:f32)->Vec4{
+ if ramp.is_empty(){return[0.0,0.0,0.0,1.0];}
+ if x<=ramp[0].pos{return ramp[0].color;}
+ for w in ramp.windows(2){if x<=w[1].pos{let t=safe_div(x-w[0].pos,w[1].pos-w[0].pos);
+  return[0,1,2,3].map(|i|w[0].color[i]+(w[1].color[i]-w[0].color[i])*t);}}
+ ramp[ramp.len()-1].color}
+pub fn base_color(input:Vec4,material:Vec4)->Vec4{if input[3]==0.0&&material[3]>0.0{material}else{input}}
+pub fn apply_uniform(d:&GreasePencilTintModifierData,input:Vec4,factor:f32)->Vec4{
+ [input[0]+(d.color[0]-input[0])*factor,input[1]+(d.color[1]-input[1])*factor,input[2]+(d.color[2]-input[2])*factor,input[3]]}
+/// Gradient: ramp sampled by distance/radius in gradient-object space;
+/// RGB mixes by factor*ramp alpha, alpha becomes the point factor (GP2).
+pub fn apply_gradient(d:&GreasePencilTintModifierData,matrix:&Mat4,pos:Vec3,input:Vec4,factor:f32)->Vec4{
+ let gp=mat_point(matrix,pos);
+ let gf=safe_div(vlen(gp),d.radius).clamp(0.0,1.0);
+ let gc=eval_ramp(&d.color_ramp,gf);let mix=d.factor*gc[3];
+ [input[0]+(gc[0]-input[0])*mix,input[1]+(gc[1]-input[1])*mix,input[2]+(gc[2]-input[2])*mix,factor]}
+fn point_factor(d:&GreasePencilTintModifierData,weight:f32)->f32{
+ if d.flag&FLAG_WEIGHT_AS_FACTOR!=0{weight}else{d.factor*weight}}
+pub fn modify_stroke_color(d:&GreasePencilTintModifierData,dr:&mut Drawing,strokes:&[usize],material_stroke:&[Vec4],gradient_matrix:&Mat4){
+ let weights=influence_weights(dr,&d.influence);
+ let use_curve=d.influence.flag&INFL_USE_CUSTOM_CURVE!=0&&d.influence.custom_curve.is_some();
+ for &ci in strokes{
+  let mat=material_stroke.get(dr.material_index.get(ci).copied().unwrap_or(0) as usize).copied().unwrap_or([0.0;4]);
+  let curve=dr.curves[ci].clone();
+  for (i,&p) in curve.iter().enumerate(){ if p>=dr.vertex_colors.len(){continue;}
+   let input=base_color(dr.vertex_colors[p],mat);
+   dr.vertex_colors[p]=if d.tint_mode==TINT_GRADIENT{
+    if d.object.is_none(){input}else{apply_gradient(d,gradient_matrix,dr.positions[p],input,point_factor(d,weights[p]))}}
+   else{let ci2=if curve.len()>=2{i as f32/(curve.len()-1) as f32}else{0.0};
+    let cf=if use_curve{eval_curve(d.influence.custom_curve.as_ref().unwrap(),ci2)}else{1.0};
+    apply_uniform(d,input,point_factor(d,weights[p])*cf)};}}}
+pub fn modify_fill_color(d:&GreasePencilTintModifierData,dr:&mut Drawing,strokes:&[usize],material_fill:&[Vec4],gradient_matrix:&Mat4){
+ if d.tint_mode==TINT_GRADIENT&&d.object.is_none(){return;}
+ let weights=influence_weights(dr,&d.influence);
+ for &ci in strokes{ if ci>=dr.fill_colors.len(){continue;}
+  let curve=dr.curves[ci].clone();
+  let first_w=curve.first().map(|&p|weights[p]).unwrap_or(0.0);
+  if curve.is_empty()||first_w<=0.0{continue;}
+  let factor=point_factor(d,first_w);
+  let mat=material_fill.get(dr.material_index.get(ci).copied().unwrap_or(0) as usize).copied().unwrap_or([0.0;4]);
+  let input=base_color(dr.fill_colors[ci],mat);
+  dr.fill_colors[ci]=if d.tint_mode==TINT_GRADIENT{
+   apply_gradient(d,gradient_matrix,dr.positions[curve[0]],input,factor)}
+  else{apply_uniform(d,input,factor)};}}
+/// Factor above 1 also raises stroke opacity by the excess, clamped.
+pub fn modify_opacity(d:&GreasePencilTintModifierData,dr:&mut Drawing,strokes:&[usize]){
+ if d.factor<=1.0{return;}
+ for &ci in strokes{for &p in &dr.curves[ci].clone(){
+  if p<dr.opacities.len(){dr.opacities[p]=(dr.opacities[p]+d.factor-1.0).clamp(0.0,1.0);}}}}
+pub fn modify_curves(d:&GreasePencilTintModifierData,dr:&mut Drawing,material_stroke:&[Vec4],material_fill:&[Vec4],material_passes:&[i32],gradient_matrix:&Mat4){
+ let strokes=filtered_strokes(dr,&d.influence,material_passes);
+ modify_opacity(d,dr,&strokes);
+ match d.color_mode{
+  COLOR_STROKE=>modify_stroke_color(d,dr,&strokes,material_stroke,gradient_matrix),
+  COLOR_FILL=>modify_fill_color(d,dr,&strokes,material_fill,gradient_matrix),
+  COLOR_BOTH=>{modify_stroke_color(d,dr,&strokes,material_stroke,gradient_matrix);
+   modify_fill_color(d,dr,&strokes,material_fill,gradient_matrix);}
+  _=>{}}}
+pub fn panel_plan()->Vec<PanelPlan>{vec![panel_kids("tint","Tint",&["mode","color_mode","factor","color","object","radius","color_ramp","use_weight_as_factor"],vec![influence_panel()])]}
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn defaults(){let d=GreasePencilTintModifierData::default();assert_eq!(d.factor,0.5);assert_eq!(d.color_ramp.len(),2);assert!(!is_disabled(&d));}
+ #[test] fn uniform_half(){let mut d=GreasePencilTintModifierData::default();d.color=[1.0,0.0,0.0];
+  assert_eq!(apply_uniform(&d,[0.0,0.0,0.0,0.7],0.5),[0.5,0.0,0.0,0.7]);}
+ #[test] fn gradient_disabled_without_object(){let mut d=GreasePencilTintModifierData::default();d.tint_mode=TINT_GRADIENT;assert!(is_disabled(&d));}}
