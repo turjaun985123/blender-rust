@@ -78,7 +78,7 @@ impl OverrideRnaPathTreeBuilder {
                 indices = existing.clone();
                 // Walk to the existing node.
                 current = root as *mut OverrideNode;
-                for &i in &indices { current = unsafe { &mut (*current).children[i] }; }
+                for &i in &indices { current = unsafe { &raw mut (*current).children[i] }; }
                 continue;
             }
             // SAFETY: `current` always points into `root`'s tree, which outlives
