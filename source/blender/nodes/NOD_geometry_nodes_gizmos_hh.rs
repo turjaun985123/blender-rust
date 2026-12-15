@@ -30,5 +30,5 @@ pub fn value_node_has_gizmo(prop:&TreeGizmoPropagation,node_id:i32)->bool{
 #[cfg(test)] mod tests{use super::*;#[test]fn propagation(){
  let mut c=TreeGizmoPropagation::default();
  assert!(!update_tree_gizmo_propagation(&mut c,TreeGizmoPropagation{gizmo_nodes:vec![1],..Default::default()}));
- assert!(update_tree_gizmo_propagation(&mut c,c.clone()));
+ let same=c.clone();assert!(update_tree_gizmo_propagation(&mut c,same));
  let mut v=1.0;apply_gizmo_change(&mut v,|x|*x+=2.0);assert_eq!(v,3.0);}}
