@@ -1,19 +1,39 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/scene_graph/VertexRep.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Freestyle scene graph: VertexRep header.
+//! Self-contained Rust port (stand-ins for cross-file types).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/scene_graph/VertexRep.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 116;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Freestyle
-// - [ ] VertexRep
+pub type Vec3r = [f64; 3];
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BBox { pub min: Vec3r, pub max: Vec3r }
+impl Default for BBox { fn default() -> Self { Self { min: [f64::INFINITY;3], max: [f64::NEG_INFINITY;3] } } }
+impl BBox {
+    pub fn new(min: Vec3r, max: Vec3r) -> Self { Self { min, max } }
+    pub fn is_empty(&self) -> bool { (0..3).any(|i| self.min[i] > self.max[i]) }
+    pub fn add_point(&mut self, p: Vec3r) { for i in 0..3 { self.min[i]=self.min[i].min(p[i]); self.max[i]=self.max[i].max(p[i]); } }
+    pub fn add_box(&mut self, o: &BBox) { if !o.is_empty() { self.add_point(o.min); self.add_point(o.max); } }
+    pub fn center(&self) -> Vec3r { std::array::from_fn(|i| (self.min[i]+self.max[i])*0.5) }
+    pub fn size(&self) -> Vec3r { std::array::from_fn(|i| (self.max[i]-self.min[i]).max(0.0)) }
+}
+pub fn bbox_of(points: &[Vec3r]) -> BBox { let mut b=BBox::default(); for p in points { b.add_point(*p); } b }
+
+pub trait SceneVisitor { fn visit(&mut self, kind: &str) { let _ = kind; } }
+#[derive(Default)] pub struct RecordingVisitor { pub visited: Vec<String> }
+impl SceneVisitor for RecordingVisitor { fn visit(&mut self, kind: &str) { self.visited.push(kind.to_string()); } }
+
+#[derive(Clone, Debug, PartialEq)] pub struct VertexRep{pub coordinates:Vec3r,pub vid:i32,pub point_size:f32,pub bbox:BBox,pub id:u64}
+impl Default for VertexRep{fn default()->Self{Self{coordinates:[0.0;3],vid:0,point_size:0.0,bbox:BBox::default(),id:0}}}
+impl VertexRep{pub fn new(x:f64,y:f64,z:f64,id:i32)->Self{let mut s=Self{coordinates:[x,y,z],vid:id,..Default::default()};s.compute_bbox();s}
+ pub fn coordinates(&self)->Vec3r{self.coordinates} pub fn set_coordinates(&mut self,c:Vec3r){self.coordinates=c;}
+ pub fn vid(&self)->i32{self.vid} pub fn set_vid(&mut self,id:i32){self.vid=id;}
+ pub fn point_size(&self)->f32{self.point_size} pub fn set_point_size(&mut self,s:f32){self.point_size=s;}
+ pub fn compute_bbox(&mut self){self.bbox=BBox::new(self.coordinates,self.coordinates);}
+ pub fn accept<V:SceneVisitor>(&self,v:&mut V){v.visit("Rep");v.visit("VertexRep");}}
+
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn behaviour() { let v=VertexRep::new(1.0,2.0,3.0,7); assert_eq!(v.vid(),7); assert_eq!(v.point_size(),0.0); }
+}
