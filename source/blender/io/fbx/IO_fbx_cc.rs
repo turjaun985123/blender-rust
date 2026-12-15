@@ -1,20 +1,44 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/fbx/IO_fbx.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/fbx/IO_fbx.cc`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/IO_fbx.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 44;
+pub const STATUS: &str = "written-partial: Blender context access and importer_main behind FbxImportProvider trait; timing report preserved";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+use std::time::Instant;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] report_duration
-// - [ ] FBX_import
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct FbxImportParams {
+    pub filepath: String,
+}
+/// Stand-in Blender context data.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct ContextData {
+    pub main: u64,
+    pub scene: Option<u64>,
+    pub view_layer: Option<u64>,
+}
+pub trait FbxImportProvider {
+    fn context_data(&self) -> ContextData;
+    fn importer_main(
+        &mut self, main: u64, scene: Option<u64>, view_layer: Option<u64>,
+        params: &FbxImportParams,
+    );
+    fn print(&mut self, text: &str);
+}
+fn basename(path: &str) -> &str {
+    path.trim_end_matches('/').rsplit('/').next().unwrap_or(path)
+}
+pub fn report_duration<P: FbxImportProvider>(
+    provider: &mut P, job: &str, start: Instant, path: &str,
+) {
+    let duration = start.elapsed();
+    provider.print(&format!(
+        "FBX {} of '{}' took {:?}\n", job, basename(path), duration));
+}
+pub fn fbx_import<P: FbxImportProvider>(provider: &mut P, params: &FbxImportParams) {
+    let start = Instant::now();
+    let data = provider.context_data();
+    let view_layer = if data.scene.is_some() { data.view_layer } else { None };
+    provider.importer_main(data.main, data.scene, view_layer, params);
+    report_duration(provider, "import", start, &params.filepath);
+}

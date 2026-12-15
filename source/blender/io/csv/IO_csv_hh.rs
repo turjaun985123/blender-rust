@@ -1,22 +1,30 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/csv/IO_csv.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/csv/IO_csv.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/csv/IO_csv.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 31;
+pub const STATUS: &str = "written-partial: point-cloud/report types replaced by stand-in records (see csv_reader.cc)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// `FILE_MAX` from BLI_path_utils.hh.
+pub const FILE_MAX: usize = 1024;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] PointCloud
-// - [ ] ReportList
-// - [ ] io
-// - [ ] CSVImportParams
+#[derive(Clone, Debug, PartialEq)]
+pub struct CsvImportParams {
+    /// Full path to the source CSV file to import.
+    pub filepath: String,
+    pub delimiter: char,
+    /// Reports sink id, if any.
+    pub reports: Option<u64>,
+}
+impl Default for CsvImportParams {
+    fn default() -> Self {
+        Self { filepath: String::new(), delimiter: ',', reports: None }
+    }
+}
+impl CsvImportParams {
+    pub fn filepath_truncated(&self) -> &str {
+        let mut end = self.filepath.len().min(FILE_MAX - 1);
+        while end > 0 && !self.filepath.is_char_boundary(end) { end -= 1; }
+        &self.filepath[..end]
+    }
+}
+/// `import_csv_as_pointcloud` is defined in csv_reader.cc.

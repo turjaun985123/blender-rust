@@ -54,7 +54,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/windowmanager (Wave 14) | 18 | 40 | 23 | 28,490 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture |
 
-| source/blender/io (Wave 17) | 99 | 146 | 105 | 37,144 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply |
+| source/blender/io (Wave 17) | 114 | 180 | 56 | 46,205 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common |
 
 | source/blender/draw (Wave 11) | 124 | 102 | 339 | 48,581 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view, DRW4 intern cache/command/context/manager, DRW5 draw_cache_impl curves/gp/gsplat, DRW6 workbench/draw_cache extract, DRW7 overlay/select/workbench shaders |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 112 | 81 | 333 | 9,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke |
 
-Cumulative: 2097 written + 3030 written-partial + 6653 stub = 11,782.
+Cumulative: 2112 written + 3064 written-partial + 6604 stub = 11,782.

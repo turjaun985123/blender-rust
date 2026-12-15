@@ -1,20 +1,11 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/fbx/importer/fbx_import_anim.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/fbx/importer/fbx_import_anim.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/fbx/importer/fbx_import_anim.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
+pub const STATUS: &str = "written-partial: ufbx scene and element mapping replaced by stand-in records (see fbx_import_anim.cc)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Main
-// - [ ] io
+/// `import_animations(bmain, fbx, mapping, fps, anim_offset)` is
+/// defined in fbx_import_anim.cc.
+pub trait FbxImportAnimations {
+    fn import_animations(&mut self, fps: f64, anim_offset: f32);
+}

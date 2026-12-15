@@ -1,19 +1,33 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/common/IO_path_util_types.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_path_util_types.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_path_util_types.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 29;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ePathReferenceMode
+/// Method used to reference paths; equivalent of the Python
+/// `bpy_extras.io_utils.path_reference_mode`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[repr(i32)]
+pub enum PathReferenceMode {
+    /// Relative paths with subdirectories only.
+    Auto = 0,
+    /// Always write absolute paths.
+    Absolute = 1,
+    /// Write relative paths where possible.
+    Relative = 2,
+    /// Match absolute/relative setting with the input path.
+    Match = 3,
+    /// Filename only.
+    Strip = 4,
+    /// Copy the file to the destination path.
+    Copy = 5,
+}
+impl PathReferenceMode {
+    pub fn from_int(value: i32) -> Option<Self> {
+        Some(match value {
+            0 => Self::Auto, 1 => Self::Absolute, 2 => Self::Relative,
+            3 => Self::Match, 4 => Self::Strip, 5 => Self::Copy,
+            _ => return None,
+        })
+    }
+}

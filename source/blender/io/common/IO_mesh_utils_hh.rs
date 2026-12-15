@@ -1,23 +1,29 @@
-//! Scaffold stub for upstream Blender file `source/blender/io/common/IO_mesh_utils.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream Blender file `source/blender/io/common/IO_mesh_utils.hh`.
+//! Self-contained stand-in records; no copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/io/common/IO_mesh_utils.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 51;
+pub const STATUS: &str = "written-partial: depsgraph/object/mesh types replaced by stand-in ids (see mesh_utils.cc)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type MeshId = u64;
+pub type ObjectId = u64;
+pub type DepsgraphId = u64;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Depsgraph
-// - [ ] Mesh
-// - [ ] Object
-// - [ ] io
-// - [ ] MeshCoerceForExport
+/// Conditionally coerced mesh for export, for formats that only
+/// support meshes. `mesh` is what to read geometry from (evaluated,
+/// pre-modified, or `owned`); `owned` holds a conversion from a
+/// non-mesh and is freed on drop upstream.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct MeshCoerceForExport {
+    pub mesh: Option<MeshId>,
+    pub owned: Option<MeshId>,
+}
+impl MeshCoerceForExport {
+    pub fn new() -> Self { Self::default() }
+    /// Destructor equivalent: release the owned conversion, if any.
+    pub fn release_owned(&mut self) -> Option<MeshId> {
+        let owned = self.owned.take();
+        if self.mesh == owned { self.mesh = None; }
+        owned
+    }
+}
+/// `mesh_coerce_for_export_setup` is defined in mesh_utils.cc.
