@@ -1,19 +1,38 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/cmake/msvc_arch_flags.c`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/cmake/msvc_arch_flags.c` (own-word reimplementation over stand-ins).
 pub const ORIGINAL_PATH: &str = "intern/cycles/cmake/msvc_arch_flags.c";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 26;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// MS CRT ISA availability levels (ordered).
+pub const ISA_AVAILABLE_SSE2: i32 = 0;
+pub const ISA_AVAILABLE_AVX: i32 = 1;
+pub const ISA_AVAILABLE_AVX2: i32 = 2;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] get_arch_flags
-// - [ ] main
+/// Highest /arch flag the running CPU supports, as probed at build
+/// configuration time by compiling and running this helper.
+pub fn get_arch_flags(isa_available: i32) -> &'static str {
+    if isa_available >= ISA_AVAILABLE_AVX2 {
+        "/arch:AVX2"
+    } else if isa_available >= ISA_AVAILABLE_AVX {
+        "/arch:AVX"
+    } else {
+        ""
+    }
+}
+
+/// Program entry: print the flag line, exit success.
+pub fn main_output(isa_available: i32) -> (String, i32) {
+    (format!("{}\n", get_arch_flags(isa_available)), 0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn arch_flag_levels() {
+        assert_eq!(get_arch_flags(ISA_AVAILABLE_AVX2), "/arch:AVX2");
+        assert_eq!(get_arch_flags(ISA_AVAILABLE_AVX), "/arch:AVX");
+        assert_eq!(get_arch_flags(ISA_AVAILABLE_SSE2), "");
+        assert_eq!(main_output(ISA_AVAILABLE_AVX2), ("/arch:AVX2\n".to_string(), 0));
+    }
+}

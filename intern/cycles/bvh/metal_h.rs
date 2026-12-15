@@ -1,18 +1,39 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/bvh/metal.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/bvh/metal.h` (own-word reimplementation over stand-ins).
 pub const ORIGINAL_PATH: &str = "intern/cycles/bvh/metal.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 22;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Parameters handed to the Metal BVH factory.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct MetalBvhRequest {
+    pub top_level: bool,
+    pub geometry_count: usize,
+    pub object_count: usize,
+    pub device: u32,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Result of the factory: an opaque BVH handle plus its flavour tag.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MetalBvhHandle {
+    pub id: u64,
+    pub top_level: bool,
+    pub device: u32,
+}
+
+/// Declaration of the Metal BVH creation entry point; the definition
+/// lives in the Objective-C++ translation unit mirrored alongside.
+pub fn bvh_metal_create(request: &MetalBvhRequest, next_id: u64) -> MetalBvhHandle {
+    MetalBvhHandle { id: next_id, top_level: request.top_level, device: request.device }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn factory_echoes_request() {
+        let req = MetalBvhRequest { top_level: true, geometry_count: 2, object_count: 3, device: 5 };
+        let h = bvh_metal_create(&req, 42);
+        assert_eq!(h.id, 42);
+        assert!(h.top_level);
+    }
+}

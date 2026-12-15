@@ -1,18 +1,53 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/bvh/optix.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/bvh/optix.cpp` (own-word reimplementation over stand-ins).
 pub const ORIGINAL_PATH: &str = "intern/cycles/bvh/optix.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Recorded lifetime action for the OptiX BVH.
+#[derive(Clone, Debug, PartialEq)]
+pub enum OptixAction {
+    AllocateDeviceOnly { name: String },
+    /// Destruction is delayed: the device frees the acceleration
+    /// structure later because rendering may still be using it.
+    ReleaseBvhDelayed { device: u32 },
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BVHOptiX
+#[derive(Clone, Debug, PartialEq)]
+pub struct BvhOptixLifetime {
+    pub device: u32,
+    pub traversable_handle: u64,
+    pub top_level: bool,
+    pub actions: Vec<OptixAction>,
+}
+
+impl BvhOptixLifetime {
+    pub fn new(top_level: bool, device: u32) -> Self {
+        let as_name = if top_level { "optix tlas" } else { "optix blas" };
+        Self {
+            device,
+            traversable_handle: 0,
+            top_level,
+            actions: vec![
+                OptixAction::AllocateDeviceOnly { name: as_name.to_string() },
+                OptixAction::AllocateDeviceOnly { name: "optix motion transform".to_string() },
+            ],
+        }
+    }
+    pub fn destroy(&mut self) {
+        self.actions.push(OptixAction::ReleaseBvhDelayed { device: self.device });
+        self.traversable_handle = 0;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn destroy_defers_to_device() {
+        let mut b = BvhOptixLifetime::new(true, 2);
+        b.traversable_handle = 99;
+        b.destroy();
+        assert_eq!(b.traversable_handle, 0);
+        assert!(matches!(b.actions[2], OptixAction::ReleaseBvhDelayed { device: 2 }));
+    }
+}

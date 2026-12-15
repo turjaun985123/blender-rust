@@ -1,19 +1,61 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/device/graphics_interop.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/device/graphics_interop.h` (own-word reimplementation over stand-ins).
 pub const ORIGINAL_PATH: &str = "intern/cycles/device/graphics_interop.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 30;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Destination graphics resource description handed to the device.
+#[derive(Clone, Debug, PartialEq)]
+pub struct GraphicsInteropBuffer {
+    pub width: u32,
+    pub height: u32,
+    pub need_zero: bool,
+    pub handle: u64,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] GraphicsInteropBuffer
-// - [ ] DeviceGraphicsInterop
+/// Device-side graphics interoperability contract: bind a destination
+/// buffer, map it for device writes, unmap when done.
+pub trait DeviceGraphicsInterop {
+    fn set_buffer(&mut self, interop_buffer: &GraphicsInteropBuffer);
+    /// Returns the device pointer (0 when unmapped/unavailable).
+    fn map(&mut self) -> u64;
+    fn unmap(&mut self);
+}
+
+/// Simple in-memory implementation used as the stand-in.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NullGraphicsInterop {
+    pub buffer: Option<GraphicsInteropBuffer>,
+    pub mapped: bool,
+}
+
+impl DeviceGraphicsInterop for NullGraphicsInterop {
+    fn set_buffer(&mut self, interop_buffer: &GraphicsInteropBuffer) {
+        self.buffer = Some(interop_buffer.clone());
+    }
+    fn map(&mut self) -> u64 {
+        match &self.buffer {
+            Some(buffer) => {
+                self.mapped = true;
+                buffer.handle
+            }
+            None => 0,
+        }
+    }
+    fn unmap(&mut self) {
+        self.mapped = false;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn map_unmap_cycle() {
+        let mut interop = NullGraphicsInterop::default();
+        assert_eq!(interop.map(), 0);
+        interop.set_buffer(&GraphicsInteropBuffer { width: 4, height: 4, need_zero: true, handle: 77 });
+        assert_eq!(interop.map(), 77);
+        interop.unmap();
+        assert!(!interop.mapped);
+    }
+}

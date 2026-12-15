@@ -1,20 +1,58 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/device/cuda/queue.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust port of `intern/cycles/device/cuda/queue.h` (own-word reimplementation over stand-ins).
 pub const ORIGINAL_PATH: &str = "intern/cycles/device/cuda/queue.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 61;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Recorded CUDA queue operation (declaration surface).
+#[derive(Clone, Debug, PartialEq)]
+pub enum QueueOp {
+    CreateStreamNonBlocking,
+    DestroyStream,
+    InitExecution,
+    LoadImageInfo,
+    Enqueue { kernel: usize, work_size: i32 },
+    Synchronize,
+    ZeroToDevice { size: usize },
+    CopyToDevice { size: usize },
+    CopyFromDevice { size: usize },
+    CopyFromDeviceSynchronized { size: usize },
+    CreateGraphicsInterop,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] CUDADevice
-// - [ ] device_memory
-// - [ ] CUDADeviceQueue
+/// CUDA device queue declaration state: owning device plus stream.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CudaDeviceQueue {
+    pub device: u32,
+    pub stream_set: bool,
+    pub ops: Vec<QueueOp>,
+}
+
+impl CudaDeviceQueue {
+    pub fn new(device: u32) -> Self {
+        Self { device, stream_set: true, ops: vec![QueueOp::CreateStreamNonBlocking] }
+    }
+    pub fn stream(&self) -> Option<u64> {
+        self.stream_set.then_some(self.device as u64 + 1)
+    }
+    pub fn record(&mut self, op: QueueOp) {
+        self.ops.push(op);
+    }
+    pub fn destroy(&mut self) {
+        self.stream_set = false;
+        self.ops.push(QueueOp::DestroyStream);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn queue_lifecycle() {
+        let mut queue = CudaDeviceQueue::new(2);
+        assert_eq!(queue.stream(), Some(3));
+        queue.record(QueueOp::Enqueue { kernel: 1, work_size: 100 });
+        queue.destroy();
+        assert_eq!(queue.stream(), None);
+        assert_eq!(queue.ops.len(), 3);
+    }
+}
