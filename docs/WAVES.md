@@ -140,4 +140,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/ikplugin (Wave 27) | 6 | 2 | 0 | 2,144 | SRC_ikplugin |
 
-Cumulative: 4302 written + 5219 written-partial + 2259 stub = 11,782.
+| source/blender/SRC_blendthumb (Wave 27) | 0 | 0 | 0 | 0 | SRC_blendthumb |
+
+Cumulative: 4304 written + 5230 written-partial + 2246 stub = 11,782.
