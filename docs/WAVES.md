@@ -132,7 +132,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/blenfont (Wave 27) | 4 | 11 | 0 | 4,972 | SRC_blenfont |
 
-| source/blender/blenloader (Wave 27) | 13 | 19 | 18 | 19,901 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3 |
+| source/blender/blenloader (Wave 27) | 13 | 23 | 14 | 23,775 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3, SRC_blenloader4 |
 
 | source/blender/blentranslation (Wave 27) | 12 | 0 | 0 | 3,245 | SRC_blentranslation |
 
