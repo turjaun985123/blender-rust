@@ -1,25 +1,42 @@
-//! Scaffold stub for upstream Blender file `source/blender/shader_fx/intern/FX_ui_common.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/shader_fx/intern/FX_ui_common.hh` (commit 7d892b4e).
+//! GPL-2.0-or-later. Logic reimplemented; OS/library calls are recorded
+//! as action values for the host layer to execute.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/shader_fx/intern/FX_ui_common.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 55;
+pub const STATUS: &str = "written-partial: Panel/PointerRNA/ARegionType host types recorded as opaque ids and draw-callback names";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] PointerRNA
-// - [ ] Panel
-// - [ ] ARegionType
-// - [ ] PanelType
-// - [ ] bContext
-// - [ ] ui
-// - [ ] Layout
+/// PanelDrawFn: `void (*)(const bContext *, Panel *)`, named for the host.
+pub type PanelDrawFn = &'static str;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Action {
+    /// shaderfx_panel_end: draw error row if fx->error is set.
+    PanelEnd { error: Option<String> },
+    /// shaderfx_panel_get_property_pointers (+ optional object pointer).
+    GetPropertyPointers { want_object_ptr: bool },
+    /// shaderfx_panel_register(region_type, type, draw).
+    PanelRegister { fx_type: &'static str, draw: PanelDrawFn },
+    /// shaderfx_subpanel_register(region_type, name, label, header, draw, parent).
+    SubpanelRegister { name: &'static str, label: &'static str,
+                       draw_header: Option<PanelDrawFn>, draw: PanelDrawFn,
+                       parent_idname: String },
+}
+
+pub fn panel_end_action(error: Option<&str>) -> Option<Action> {
+    error.map(|e| Action::PanelEnd { error: Some(e.to_string()) })
+}
+/// Subpanel idname appends `name` to the parent idname with '_'.
+pub fn subpanel_idname(parent_idname: &str, name: &str) -> String {
+    format!("{parent_idname}_{name}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn helpers() {
+        assert_eq!(subpanel_idname("GPENCIL_PT_x", "blur"), "GPENCIL_PT_x_blur");
+        assert_eq!(panel_end_action(None), None);
+    }
+}
