@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `scripts/templates_osl/empty_shader.osl`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream OSL template `scripts/templates_osl/empty_shader.osl`.
 pub const ORIGINAL_PATH: &str = "scripts/templates_osl/empty_shader.osl";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 6;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] name
+/// Shader name declared by the template.
+pub const SHADER_NAME: &str = "name";
+
+/// The template body is empty: evaluation has no outputs or effects.
+pub fn evaluate() {}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn empty_evaluation() { super::evaluate(); assert_eq!(super::SHADER_NAME, "name"); }
+}
