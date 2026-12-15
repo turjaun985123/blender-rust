@@ -22,4 +22,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/makesrna (Wave 5) | 15 | 100 | 27 | 101,532 | MR2 rna_ID/rna_access, MR1 RNA headers/makesrna, MR3 rna action/animation/armature-api, MR4 rna armature/asset/attribute/boid, MR7 rna define/depsgraph/dynamicpaint, MR5 rna brush/camera/cloth/collection, MR6 rna color/constraint/curve, MR11 rna mesh/meta, MR10 rna main/mask/material/mesh-api, MR9 rna image/key/lattice/light/linestyle, MR14 rna space/text/texture/tracking/ui-api, MR16 rna_scene, MR8 fcurve/fluid/grease-pencil/image-api, MR15 screen/sculpt/sequencer/shader/sound/space-api, MR13 ui/usd/userdef/vfont/volume, MR18 object/object-force/packedfile/palette/particle, MR19 nodes-geometry/shader/texture/nodetree/object-api |
 
-Cumulative: 579 written + 917 written-partial + 10286 stub = 11,782.
+| source/blender/nodes (Wave 10) | 4 | 53 | 681 | 7,172 | NOD1 shader-tex/vector/volume + texture nodes |
+
+Cumulative: 586 written + 973 written-partial + 10223 stub = 11,782.
