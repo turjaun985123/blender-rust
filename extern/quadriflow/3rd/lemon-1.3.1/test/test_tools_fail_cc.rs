@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/test/test_tools_fail.cc`.
+//! check(false) must fail: the failing behaviour is the expected behaviour.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/test/test_tools_fail.cc` (commit 7d892b4e).
+//! Third-party licence: LEMON (EGRES) permissive licence: use/modify/distribute with copyright notice; AS IS, no warranty.
+//! Self-contained conversion: types are redeclared here rather than
+//! imported from sibling modules, per the extern convention.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/3rd/lemon-1.3.1/test/test_tools_fail.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 25;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
+pub const STATUS: &str = "written";
+/// Port of the check() macro semantics: false yields an error carrying
+/// file/line/message instead of aborting (so it is testable).
+pub fn check(rc:bool,msg:&str)->Result<(),String>{
+ if rc{Ok(())}else{Err(format!("test_tools_fail.cc: error: {msg}"))}}
+pub fn run()->Result<(),String>{
+ check(false,"Don't panic. Failing is the right behaviour here.")}
+pub fn main()->i32{match run(){Ok(())=>0,Err(e)=>{eprintln!("{e}");1}}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn fails_as_expected(){assert!(run().is_err());assert_eq!(main(),1);}}

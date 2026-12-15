@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/test/test_tools.h`.
+//! check(rc,msg) test utility: reports file:line and aborts on failure.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/test/test_tools.h` (commit 7d892b4e).
+//! Third-party licence: LEMON (EGRES) permissive licence: use/modify/distribute with copyright notice; AS IS, no warranty.
+//! Self-contained conversion: types are redeclared here rather than
+//! imported from sibling modules, per the extern convention.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/3rd/lemon-1.3.1/test/test_tools.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 50;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const STATUS: &str = "written";
+/// If `rc` is false, writes `file:line: error: msg` and aborts — the Rust
+/// form returns the formatted error; `check_or_abort` mirrors abort().
+pub fn check(rc:bool,file:&str,line:u32,msg:&str)->Result<(),String>{
+ if rc{Ok(())}else{Err(format!("{file}:{line}: error: {msg}"))}}
+pub fn check_or_abort(rc:bool,file:&str,line:u32,msg:&str){
+ if let Err(e)=check(rc,file,line,msg){eprintln!("{e}");std::process::abort();}}
+#[macro_export]
+macro_rules! lemon_check{
+ ($rc:expr,$msg:expr)=>{{
+  if !($rc){eprintln!("{}:{}: error: {}",file!(),line!(),$msg);
+   std::process::abort();}}}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn check_semantics(){
+  assert!(check(true,file!(),line!(),"ok").is_ok());
+  let e=check(false,"file_name.cc",123,"This is obviously false.").unwrap_err();
+  assert_eq!(e,"file_name.cc:123: error: This is obviously false.");}}
