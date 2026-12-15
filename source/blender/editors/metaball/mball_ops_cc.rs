@@ -1,21 +1,49 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/metaball/mball_ops.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Metaball operator registration, macro and keymap.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/mball_ops.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 54;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// ED_operatortypes_metaball, in registration order.
+pub const OPERATOR_TYPES: &[&str] = &[
+    "MBALL_OT_delete_metaelems",
+    "MBALL_OT_duplicate_metaelems",
+    "MBALL_OT_hide_metaelems",
+    "MBALL_OT_reveal_metaelems",
+    "MBALL_OT_select_all",
+    "MBALL_OT_select_similar",
+    "MBALL_OT_select_random_metaelems",
+];
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MacroStep { pub idname: &'static str, pub presets: &'static [(&'static str, bool)] }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct OperatorMacro {
+    pub idname: &'static str, pub name: &'static str, pub description: &'static str,
+    pub flags: &'static [&'static str], pub steps: &'static [MacroStep],
+}
+/// ED_operatormacros_metaball.
+pub const OPERATOR_MACROS: &[OperatorMacro] = &[OperatorMacro {
+    idname: "MBALL_OT_duplicate_move",
+    name: "Duplicate",
+    description: "Make copies of the selected metaball elements and move them",
+    flags: &["OPTYPE_UNDO", "OPTYPE_REGISTER"],
+    steps: &[
+        MacroStep { idname: "MBALL_OT_duplicate_metaelems", presets: &[] },
+        MacroStep { idname: "TRANSFORM_OT_translate", presets: &[("use_proportional_edit", false)] },
+    ],
+}];
+/// ED_keymap_metaball.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct KeymapDef { pub name: &'static str, pub space: &'static str, pub region: &'static str, pub poll: &'static str }
+pub const KEYMAP_METABALL: KeymapDef = KeymapDef {
+    name: "Metaball", space: "SPACE_EMPTY", region: "RGN_TYPE_WINDOW", poll: "ED_operator_editmball",
+};
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ED_operatortypes_metaball
-// - [ ] ED_operatormacros_metaball
-// - [ ] ED_keymap_metaball
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn registration() {
+        assert_eq!(OPERATOR_TYPES.len(), 7);
+        assert_eq!(OPERATOR_MACROS[0].steps.len(), 2);
+        assert_eq!(KEYMAP_METABALL.poll, "ED_operator_editmball");
+    }
+}

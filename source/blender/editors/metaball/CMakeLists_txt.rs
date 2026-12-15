@@ -1,18 +1,26 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/metaball/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Build definition of the metaball editor library (bf_editor_metaball).
 pub const ORIGINAL_PATH: &str = "source/blender/editors/metaball/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 34;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const LIBRARY: &str = "bf_editor_metaball";
+pub const INCLUDE_DIRS: &[&str] = &["../include", "../../makesrna"];
+pub const INCLUDE_SYS_DIRS: &[&str] = &[];
+pub const SOURCES: &[&str] = &["editmball_undo.cc", "mball_edit.cc", "mball_ops.cc", "mball_intern.hh"];
+pub const LIBRARIES: &[&str] = &[
+    "bf::blenkernel", "bf::blenlib", "bf::blentranslation", "bf::depsgraph",
+    "bf::dna", "bf::gpu", "bf::intern::clog", "bf::intern::guardedalloc",
+    "bf::render", "bf::windowmanager",
+];
+/// All listed libraries are PRIVATE in the original.
+pub const LIBRARIES_PRIVATE: bool = true;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn build_def() {
+        assert_eq!(SOURCES.len(), 4);
+        assert!(LIBRARIES.contains(&"bf::windowmanager"));
+        assert!(INCLUDE_SYS_DIRS.is_empty());
+    }
+}
