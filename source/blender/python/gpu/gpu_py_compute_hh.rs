@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_compute.hh`.
+//! `gpu.compute` submodule declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime is a named omission in `STATUS`; no upstream C++ is copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_compute.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const MODULE_NAME: &str = "gpu.compute";
+pub const METHODS: &[&str] = &["dispatch"];
+/// `bpygpu_compute_init()` creates the submodule.
+pub fn init() -> &'static str { MODULE_NAME }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn module() { assert_eq!(init(), "gpu.compute"); assert_eq!(METHODS, ["dispatch"]); }
+}

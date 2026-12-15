@@ -1,21 +1,40 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_framebuffer.hh`.
+//! `GPUFrameBuffer` wrapper declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime is a named omission in `STATUS`; no upstream C++ is copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_framebuffer.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const TYPE_NAME: &str = "GPUFrameBuffer";
+pub const METHODS: &[&str] = &[
+    "bind", "clear", "viewport_set", "viewport_get", "read_color",
+    "read_depth",
+];
+pub const ATTRIBUTES: &[&str] = &["is_bound"];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] gpu
-// - [ ] FrameBuffer
-// - [ ] BPyGPUFrameBuffer
+/// Stand-in framebuffer. `shared_reference` wrappers do not free the
+/// underlying framebuffer; the Python reference is tracked on it.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct BPyGpuFrameBuffer {
+    pub alive: bool,
+    pub shared_reference: bool,
+    pub color_slots: usize,
+    pub has_depth: bool,
+}
+impl BPyGpuFrameBuffer {
+    pub fn create(shared_reference: bool) -> Self {
+        Self { alive: true, shared_reference, ..Self::default() }
+    }
+    pub fn check(type_name: &str) -> bool { type_name == TYPE_NAME }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn fb() {
+        let f = BPyGpuFrameBuffer::create(true);
+        assert!(f.alive && f.shared_reference);
+        assert!(BPyGpuFrameBuffer::check("GPUFrameBuffer"));
+        assert_eq!(METHODS.len(), 6);
+    }
+}

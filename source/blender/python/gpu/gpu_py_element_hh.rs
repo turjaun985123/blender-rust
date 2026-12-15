@@ -1,21 +1,30 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_element.hh`.
+//! `GPUIndexBuf` wrapper declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime is a named omission in `STATUS`; no upstream C++ is copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_element.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 30;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const TYPE_NAME: &str = "GPUIndexBuf";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] gpu
-// - [ ] IndexBuf
-// - [ ] BPyGPUIndexBuf
+/// Stand-in index buffer owned by the wrapper.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct BPyGpuIndexBuf { pub prim_type: i32, pub indices: Vec<u32> }
+impl BPyGpuIndexBuf {
+    pub fn create(prim_type: i32, indices: Vec<u32>) -> Self {
+        Self { prim_type, indices }
+    }
+    /// `BPyGPUIndexBuf_Check`: exact type identity upstream.
+    pub fn check(type_name: &str) -> bool { type_name == TYPE_NAME }
+    pub fn index_len(&self) -> usize { self.indices.len() }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn elem() {
+        let e = BPyGpuIndexBuf::create(2, vec![0, 1, 2]);
+        assert_eq!(e.index_len(), 3);
+        assert!(BPyGpuIndexBuf::check("GPUIndexBuf"));
+    }
+}

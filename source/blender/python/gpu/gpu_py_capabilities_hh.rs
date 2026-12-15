@@ -1,18 +1,30 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_capabilities.hh`.
+//! `gpu.capabilities` submodule declaration.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime is a named omission in `STATUS`; no upstream C++ is copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_capabilities.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const MODULE_NAME: &str = "gpu.capabilities";
+pub const METHODS: &[&str] = &[
+    "max_texture_size_get", "max_texture_layers_get", "max_textures_get",
+    "max_textures_vert_get", "max_textures_geom_get",
+    "max_textures_frag_get", "max_images_get", "max_uniforms_vert_get",
+    "max_uniforms_frag_get", "max_batch_indices_get",
+    "max_batch_vertices_get", "max_vertex_attribs_get",
+    "max_varying_floats_get", "extensions_get",
+    "compute_shader_support_get", "shader_image_load_store_support_get",
+    "hdr_support_get", "max_work_group_count_get",
+    "max_work_group_size_get", "ray_query_support_get",
+];
+/// `bpygpu_capabilities_init()` creates the submodule.
+pub fn init() -> &'static str { MODULE_NAME }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn methods() {
+        assert_eq!(METHODS.len(), 20);
+        assert_eq!(init(), "gpu.capabilities");
+    }
+}
