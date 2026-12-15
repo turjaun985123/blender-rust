@@ -1,18 +1,30 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_frag.glsl`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_frag.glsl`.
+//! Backend logic over stand-in handles; native calls are recorded as Action enums.
+//! Original wording/code not copied; behaviour re-expressed in Rust.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_frag.glsl";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const SHADER_NAME:&str="fullscreen blit fragment: sample image texture at interpolated uv";
+pub const DESCRIPTOR:&str="fullscreen blit fragment: sample image texture at interpolated uv: own-word descriptor, not upstream source";
+pub const BINDINGS:&[(&str,u32,&str)]=&[("imageTexture",0,"sampler2D")];
+pub const PUSH_CONSTANTS:&[(&str,&str)]=&[("mip","int")];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
+pub fn cpu_mirror(texel:[f32;
+4])->[f32;
+4]{
+    texel}
+pub fn sample_nearest(img:&[[f32;
+4]],w:usize,h:usize,uv:[f32;
+2])->[f32;
+4]{
+    let x=((uv[0].clamp(0.0,0.999)*w as f32)as usize).min(w-1);
+    let y=((uv[1].clamp(0.0,0.999)*h as f32)as usize).min(h-1);
+    img[y*w+x]}
+#[cfg(test)] mod tests{
+    use super::*;
+    #[test]fn sample(){
+        assert_eq!(sample_nearest(&[[1.0,0.0,0.0,1.0]],1,1,[0.5,0.5])[0],1.0);
+    }
+}

@@ -1,18 +1,20 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_infos.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_infos.hh`.
+//! Backend logic over stand-in handles; native calls are recorded as Action enums.
+//! Original wording/code not copied; behaviour re-expressed in Rust.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_infos.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 30;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[derive(Clone,Debug,PartialEq)] pub struct ShaderCreateInfo{
+    pub name:&'static str,pub vertex_in:&'static[(u32,&'static str,&'static str)],pub vertex_out:&'static str,pub fragment_out:&'static[(u32,&'static str,&'static str)],pub push_constants:&'static[(&'static str,&'static str)],pub samplers:&'static[(u32,&'static str,&'static str)],pub vertex_source:&'static str,pub fragment_source:&'static str,pub static_compilation:bool}
+pub const INTERFACE:&str="fullscreen_blit_iface: smooth float2 screen_uv";
+pub const FULLSCREEN_BLIT:ShaderCreateInfo=ShaderCreateInfo{
+    name:"fullscreen_blit",vertex_in:&[(0,"float2","pos")],vertex_out:"fullscreen_blit_iface",fragment_out:&[(0,"float4","fragColor")],push_constants:&[("float2","fullscreen"),("float2","size"),("float2","dst_offset"),("float2","src_offset"),("int","mip")],samplers:&[(0,"sampler2D","imageTexture")],vertex_source:"gpu_shader_fullscreen_blit_vert",fragment_source:"gpu_shader_fullscreen_blit_frag",static_compilation:true};
+#[cfg(test)] mod tests{
+    use super::*;
+    #[test]fn bindings(){
+        assert_eq!(FULLSCREEN_BLIT.samplers[0].2,"imageTexture");
+        assert_eq!(FULLSCREEN_BLIT.push_constants.len(),5);
+    }
+}

@@ -1,20 +1,59 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/intern/gpu_work_in_flight.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of `source/blender/gpu/intern/gpu_work_in_flight.cc`.
+//! Backend logic over stand-in handles; native calls are recorded as Action enums.
+//! Original wording/code not copied; behaviour re-expressed in Rust.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_work_in_flight.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 27;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] create
-// - [ ] operator
+#[derive(Clone,Debug,PartialEq)] pub enum Action{
+    Alloc(u32),Wait,Signal,Free}
+pub trait WorkInFlight{
+    fn max_in_flight(&self)->u32;
+    fn wait(&mut self)->Action;
+    fn signal(&mut self)->Action;
+}
+pub struct RecordingWorkInFlight{
+    max:u32,in_flight:u32,pub actions:Vec<Action>}
+impl RecordingWorkInFlight{
+    pub fn new(max:u32)->Self{
+        Self{
+            max:max.max(1),in_flight:0,actions:vec![Action::Alloc(max)]}
+    }
+    pub fn submit(&mut self){
+        if self.in_flight>=self.max{
+            self.wait();
+        }
+        self.in_flight+=1;
+    }
+    pub fn in_flight(&self)->u32{
+        self.in_flight}
+}
+impl WorkInFlight for RecordingWorkInFlight{
+    fn max_in_flight(&self)->u32{
+        self.max}
+    fn wait(&mut self)->Action{
+        self.in_flight=self.in_flight.saturating_sub(1);
+        self.actions.push(Action::Wait);
+        Action::Wait}
+    fn signal(&mut self)->Action{
+        self.in_flight=self.in_flight.saturating_sub(1);
+        self.actions.push(Action::Signal);
+        Action::Signal}
+}
+pub type WorkInFlightPtr=Box<dyn WorkInFlight>;
+pub fn create(max_in_flight:u32,alloc:impl FnOnce(u32)->WorkInFlightPtr)->WorkInFlightPtr{
+    alloc(max_in_flight)}
+pub fn deleter(mut w:WorkInFlightPtr)->Action{
+    let _=&mut w;
+    Action::Free}
+#[cfg(test)] mod tests{
+    use super::*;
+    #[test]fn throttles(){
+        let mut w=RecordingWorkInFlight::new(2);
+        w.submit();
+        w.submit();
+        w.submit();
+        assert_eq!(w.in_flight(),2);
+    }
+}

@@ -1,18 +1,21 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/metal/kernels/depth_2d_update_float_frag.glsl`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of `source/blender/gpu/metal/kernels/depth_2d_update_float_frag.glsl`.
+//! Backend logic over stand-in handles; native calls are recorded as Action enums.
+//! Original wording/code not copied; behaviour re-expressed in Rust.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/kernels/depth_2d_update_float_frag.glsl";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 12;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const SHADER_NAME:&str="depth_2d_update_float fragment: sample float depth, write as fragment depth/color";
+pub const DESCRIPTOR:&str="depth_2d_update_float fragment: sample float depth, write as fragment depth/color: own-word descriptor, not upstream source";
+pub const BINDINGS:&[(&str,u32,&str)]=&[("source_data",0,"sampler2D")];
+pub const PUSH_CONSTANTS:&[(&str,&str)]=&[];
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
+pub fn cpu_mirror(source_depth:f32)->f32{
+    source_depth.clamp(0.0,1.0)}
+#[cfg(test)] mod tests{
+    use super::*;
+    #[test]fn clamp(){
+        assert_eq!(cpu_mirror(2.0),1.0);
+    }
+}
