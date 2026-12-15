@@ -1,5 +1,5 @@
-//! Declarations for material shader code generation: the create-info with
-//! its owned name buffer, and the codegen driver interface.
+// Declarations for material shader code generation: the create-info with
+// its owned name buffer, and the codegen driver interface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_codegen.hh";
 pub const ORIGINAL_LINES: u32 = 109;

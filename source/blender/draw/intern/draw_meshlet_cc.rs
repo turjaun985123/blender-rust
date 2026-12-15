@@ -1,4 +1,4 @@
-//! Rust port of the draw batch constructors and procedural resolution.
+// Rust port of the draw batch constructors and procedural resolution.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_meshlet.cc";
 pub const ORIGINAL_LINES: u32 = 52;

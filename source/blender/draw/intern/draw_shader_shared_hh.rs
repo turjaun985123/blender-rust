@@ -1,9 +1,9 @@
-//! Rust port of the host/shader shared draw records.
-//!
-//! These structs are uploaded to uniform/storage buffers and read by
-//! shaders, so field order and padding match the upstream
-//! `[[host_shared]]` layouts. Matrices are column-major: `m[col][row]`,
-//! matching Blender's `float4x4` indexing (`m[3]` is translation).
+// Rust port of the host/shader shared draw records.
+//
+// These structs are uploaded to uniform/storage buffers and read by
+// shaders, so field order and padding match the upstream
+// `[[host_shared]]` layouts. Matrices are column-major: `m[col][row]`,
+// matching Blender's `float4x4` indexing (`m[3]` is translation).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_shader_shared.hh";
 pub const ORIGINAL_LINES: u32 = 666;

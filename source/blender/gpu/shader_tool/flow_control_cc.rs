@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/flow_control.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Loop unrolling (`[[unroll]]`, `[[unroll_n(n)]]`) and static branches
-//! (`if constexpr` / `[[static_branch]]` -> preprocessor conditionals).
-//! Token/scope parser is a text stand-in here.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/flow_control.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Loop unrolling (`[[unroll]]`, `[[unroll_n(n)]]`) and static branches
+// (`if constexpr` / `[[static_branch]]` -> preprocessor conditionals).
+// Token/scope parser is a text stand-in here.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/flow_control.cc";
 pub const ORIGINAL_LINES: u32 = 352;
 pub const STATUS: &str = "written-partial: token-pattern parser (text stand-in)";

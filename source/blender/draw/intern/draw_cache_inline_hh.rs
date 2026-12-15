@@ -1,8 +1,8 @@
-//! Inline cache-request helpers: lazily create batch/buffers only when requested.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_cache_inline.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Inline cache-request helpers: lazily create batch/buffers only when requested.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_cache_inline.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_inline.hh";
 pub const ORIGINAL_LINES: u32 = 97;

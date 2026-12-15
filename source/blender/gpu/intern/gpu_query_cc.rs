@@ -1,9 +1,9 @@
-//! Query translation unit. Upstream this file only includes the query
-//! header (the C-API for the draw-engine profiler is still a TODO), so
-//! this port provides the profiler-facing query session built on the
-//! pool interface: named occlusion queries with result collection.
-//!
-//! Backend queries are recorded as actions.
+// Query translation unit. Upstream this file only includes the query
+// header (the C-API for the draw-engine profiler is still a TODO), so
+// this port provides the profiler-facing query session built on the
+// pool interface: named occlusion queries with result collection.
+//
+// Backend queries are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_query.cc";
 pub const ORIGINAL_LINES: u32 = 17;

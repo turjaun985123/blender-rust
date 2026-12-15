@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_debug.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_debug.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_debug.hh";
 pub const ORIGINAL_LINES: u32 = 53;
 pub const STATUS: &str = "written";
 
-//! Debug-logging surface: a named log reference plus severity macros in
-//! the original become a level, a global enable flag and recorded entries.
+// Debug-logging surface: a named log reference plus severity macros in
+// the original become a level, a global enable flag and recorded entries.
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub const LOG_NAME: &str = "gpu.metal";

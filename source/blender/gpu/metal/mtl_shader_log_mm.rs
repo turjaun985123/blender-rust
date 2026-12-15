@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_log.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_log.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_log.mm";
 pub const ORIGINAL_LINES: u32 = 98;
 pub const STATUS: &str = "written";
 
-//! Parsing of Metal shader compiler diagnostics. Each line is consumed
-//! left to right: source name, line/column numbers, severity keyword,
-//! then the message. Returns the unconsumed remainder offset so callers
-//! can iterate a whole log buffer.
+// Parsing of Metal shader compiler diagnostics. Each line is consumed
+// left to right: source name, line/column numbers, severity keyword,
+// then the message. Returns the unconsumed remainder offset so callers
+// can iterate a whole log buffer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuLogSeverity { Note, Warning, Error }
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

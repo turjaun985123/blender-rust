@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_debug.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_debug.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_debug.mm";
 pub const ORIGINAL_LINES: u32 = 202;
 pub const STATUS: &str = "written-partial: GPU capture manager and signpost/frame-timing native calls recorded as actions; timing aggregation is a CPU mirror";
 
-//! Debug groups, frame timing and GPU capture scopes. Native capture and
-//! signpost calls are recorded; group nesting and timing maths are real.
+// Debug groups, frame timing and GPU capture scopes. Native capture and
+// signpost calls are recorded; group nesting and timing maths are real.
 use std::collections::HashMap;
 
 #[derive(Clone, Debug, PartialEq)]

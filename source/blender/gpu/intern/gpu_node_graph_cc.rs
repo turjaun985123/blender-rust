@@ -1,10 +1,10 @@
-//! Node-graph construction and cleanup: constant/uniform/attribute/texture
-//! links, function linking through a socket stack, uniform-attribute sets
-//! (hash/compare/copy), tagging reachable nodes, pruning unused nodes and
-//! baking uniforms into constants for the optimized variant.
-//!
-//! Graph data is fully mirrored on the CPU; shader text generation lives
-//! with codegen and is recorded here only as link descriptors.
+// Node-graph construction and cleanup: constant/uniform/attribute/texture
+// links, function linking through a socket stack, uniform-attribute sets
+// (hash/compare/copy), tagging reachable nodes, pruning unused nodes and
+// baking uniforms into constants for the optimized variant.
+//
+// Graph data is fully mirrored on the CPU; shader text generation lives
+// with codegen and is recorded here only as link descriptors.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_node_graph.cc";
 pub const ORIGINAL_LINES: u32 = 1352;

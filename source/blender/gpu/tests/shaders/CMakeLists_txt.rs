@@ -1,7 +1,7 @@
-//! Shader test build lists from the CMake file.
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// Shader test build lists from the CMake file.
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/shaders/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 58;

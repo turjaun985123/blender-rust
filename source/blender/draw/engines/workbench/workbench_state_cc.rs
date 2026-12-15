@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_state.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_state.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_state.cc";
 pub const ORIGINAL_LINES: u32 = 396;
 pub const STATUS: &str = "written-partial: DNA/context lookups supplied as stand-in inputs; state derivation implemented";
 
-//! Scene/object state derivation from viewport shading settings.
+// Scene/object state derivation from viewport shading settings.
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShadingSettings {

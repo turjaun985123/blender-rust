@@ -1,10 +1,10 @@
-//! Rust port of selection ID buffer reading.
-//!
-//! The select engine renders element IDs into a texture; these
-//! helpers read rectangles back, build hit bitmaps (rect/circle/
-//! polygon), sample single points, find the nearest hit in a spiral
-//! search, and map IDs back to object elements. The framebuffer
-//! source and redraw hook are supplied by the caller.
+// Rust port of selection ID buffer reading.
+//
+// The select engine renders element IDs into a texture; these
+// helpers read rectangles back, build hit bitmaps (rect/circle/
+// polygon), sample single points, find the nearest hit in a spiral
+// search, and map IDs back to object elements. The framebuffer
+// source and redraw hook are supplied by the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_select_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 465;

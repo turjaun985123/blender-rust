@@ -1,9 +1,9 @@
-//! Shader preprocessor: directives, conditional inclusion, object/function macros and token pasting.
-//!
-//! Backend logic over stand-in handles. Native GPU work is recorded as
-//! action values for a future backend to replay; nothing here talks to a
-//! device. Shader text, where present, is an own-word descriptor string
-//! paired with binding descriptors and a CPU mirror of the logic.
+// Shader preprocessor: directives, conditional inclusion, object/function macros and token pasting.
+//
+// Backend logic over stand-in handles. Native GPU work is recorded as
+// action values for a future backend to replay; nothing here talks to a
+// device. Shader text, where present, is an own-word descriptor string
+// paired with binding descriptors and a CPU mirror of the logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_shader_preprocessor.cc";
 pub const ORIGINAL_LINES: u32 = 1673;

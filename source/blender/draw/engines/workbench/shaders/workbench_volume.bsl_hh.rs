@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_volume.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Workbench volume ray-marching: smoke/flame, color band, uniform color, slice (24 variants).
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_volume.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Workbench volume ray-marching: smoke/flame, color band, uniform color, slice (24 variants).
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/shaders/workbench_volume.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 500;

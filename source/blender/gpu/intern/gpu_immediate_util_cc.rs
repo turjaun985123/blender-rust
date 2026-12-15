@@ -1,9 +1,9 @@
-//! Immediate-mode shape helpers: circles/disks (wire and filled, partial
-//! arcs, aspect-corrected, 2D and 3D), rectangles, rounded boxes, checker
-//! boxes, cubes, cylinders and the circball gizmo.
-//!
-//! Geometry is generated into a CPU vertex list (the mirror of what would
-//! be submitted through immediate mode); submission is recorded as actions.
+// Immediate-mode shape helpers: circles/disks (wire and filled, partial
+// arcs, aspect-corrected, 2D and 3D), rectangles, rounded boxes, checker
+// boxes, cubes, cylinders and the circball gizmo.
+//
+// Geometry is generated into a CPU vertex list (the mirror of what would
+// be submitted through immediate mode); submission is recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_immediate_util.cc";
 pub const ORIGINAL_LINES: u32 = 961;

@@ -1,7 +1,7 @@
-//! Test shader `gpu_compute_2d_test.glsl`: embedded source, create-info names, bindings, CPU mirror.
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// Test shader `gpu_compute_2d_test.glsl`: embedded source, create-info names, bindings, CPU mirror.
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/shaders/gpu_compute_2d_test.glsl";
 pub const ORIGINAL_LINES: u32 = 13;

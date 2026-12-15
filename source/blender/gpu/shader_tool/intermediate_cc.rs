@@ -1,5 +1,5 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/intermediate.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/intermediate.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/intermediate.cc";
 pub const ORIGINAL_LINES: u32 = 511;
 pub const STATUS: &str = "written-partial: parser/scope object wiring (token stand-ins)";

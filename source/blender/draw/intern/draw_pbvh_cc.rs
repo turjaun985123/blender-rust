@@ -1,11 +1,11 @@
-//! Rust port of the PBVH (sculpt) draw cache bookkeeping.
-//!
-//! Nodes share one vertex buffer and four index-buffer families
-//! (lines/tris, each in full and coarse variants); per-node ranges
-//! inside those buffers are managed by a range allocator. This port
-//! implements the range/dirty bookkeeping, element counting for all
-//! three PBVH flavors, attribute extraction for mesh/BMesh, and the
-//! index builders including multires grids.
+// Rust port of the PBVH (sculpt) draw cache bookkeeping.
+//
+// Nodes share one vertex buffer and four index-buffer families
+// (lines/tris, each in full and coarse variants); per-node ranges
+// inside those buffers are managed by a range allocator. This port
+// implements the range/dirty bookkeeping, element counting for all
+// three PBVH flavors, attribute extraction for mesh/BMesh, and the
+// index builders including multires grids.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_pbvh.cc";
 pub const ORIGINAL_LINES: u32 = 3808;

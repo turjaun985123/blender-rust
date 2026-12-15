@@ -1,5 +1,5 @@
-//! Turning node access descriptions into render-graph links: writers get
-//! the current stamp and bump it, readers share the current stamp.
+// Turning node access descriptions into render-graph links: writers get
+// the current stamp and bump it, readers share the current stamp.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_resource_access_info.cc";
 pub const ORIGINAL_LINES: u32 = 86;

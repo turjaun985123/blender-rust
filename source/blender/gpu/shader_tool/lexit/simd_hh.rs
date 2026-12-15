@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/simd.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Lane semantics mirrored scalar-wise over fixed arrays (the original is
-//! NEON/SSE4.2 intrinsics, compiled only when available); no unsafe code.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/simd.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Lane semantics mirrored scalar-wise over fixed arrays (the original is
+// NEON/SSE4.2 intrinsics, compiled only when available); no unsafe code.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/simd.hh";
 pub const ORIGINAL_LINES: u32 = 829;
 pub const STATUS: &str = "written-partial: NEON/SSE4.2 intrinsics replaced by scalar lane mirror";

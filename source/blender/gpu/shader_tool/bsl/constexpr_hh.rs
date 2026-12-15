@@ -1,8 +1,8 @@
-//! Compile-time constant values for BSL: bool/uint/int/float scalars and
-//! vectors of length 1..4 (plus arrays of them), stored as raw 32-bit
-//! components. Smaller types (char, ushort, ...) are deliberately not
-//! supported: they might not exist in the target language, which would make
-//! a constexpr result depend on whether it was folded.
+// Compile-time constant values for BSL: bool/uint/int/float scalars and
+// vectors of length 1..4 (plus arrays of them), stored as raw 32-bit
+// components. Smaller types (char, ushort, ...) are deliberately not
+// supported: they might not exist in the target language, which would make
+// a constexpr result depend on whether it was folded.
 
 use std::ops::{Add, BitAnd, BitOr, BitXor, Div, Mul, Neg, Not, Rem, Shl, Shr, Sub};
 

@@ -1,11 +1,11 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/grammar_test.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! BSL grammar tests over a local `TestParser` stand-in: each upstream case
-//! (source + expected error) is tabled and checked by a small validator
-//! encoding the grammar rules the cases exercise (attribute syntax, enum
-//! underlying type, forward class declarations, unexpected tokens, balanced
-//! delimiters).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/grammar_test.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// BSL grammar tests over a local `TestParser` stand-in: each upstream case
+// (source + expected error) is tabled and checked by a small validator
+// encoding the grammar rules the cases exercise (attribute syntax, enum
+// underlying type, forward class declarations, unexpected tokens, balanced
+// delimiters).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/grammar_test.cc";

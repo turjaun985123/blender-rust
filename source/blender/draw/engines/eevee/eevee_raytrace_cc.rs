@@ -1,8 +1,8 @@
-//! Ray-trace scheduling: Morton tile jitter, option init, pass wiring, thickness setup, tile/dispatch sizing and per-closure trace/denoise decisions. GPU submission is described, not executed.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Ray-trace scheduling: Morton tile jitter, option init, pass wiring, thickness setup, tile/dispatch sizing and per-closure trace/denoise decisions. GPU submission is described, not executed.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_raytrace.cc";

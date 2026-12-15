@@ -1,6 +1,6 @@
-//! Private platform state: the global record of device/OS/driver/backend,
-//! support level, vendor/renderer/version strings, device list and the
-//! UUID/LUID identifiers.
+// Private platform state: the global record of device/OS/driver/backend,
+// support level, vendor/renderer/version strings, device list and the
+// UUID/LUID identifiers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_platform_private.hh";
 pub const ORIGINAL_LINES: u32 = 59;

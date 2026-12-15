@@ -1,9 +1,9 @@
-//! Compact affine transform (3x4) and its conversions, CPU mirror.
-//!
-//! Own-word Rust mirror: shader/pass descriptors, binding and state
-//! tables, and CPU-side logic over plain stand-in types. No GPU calls
-//! are made here; a backend consumes these descriptions later.
-//! Written, not verified (write-only program: no build was run).
+// Compact affine transform (3x4) and its conversions, CPU mirror.
+//
+// Own-word Rust mirror: shader/pass descriptors, binding and state
+// tables, and CPU-side logic over plain stand-in types. No GPU calls
+// are made here; a backend consumes these descriptions later.
+// Written, not verified (write-only program: no build was run).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_transform.hh";

@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shadow.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shadow.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_shadow.cc";
 pub const ORIGINAL_LINES: u32 = 508;
 pub const STATUS: &str = "written-partial: stencil-volume/raytrace GPU submissions and visibility compute recorded as plans; extruded-frustum math implemented";
 
-//! Stencil shadow volumes (depth-pass / depth-fail / forced-fail) with an
-//! extruded-frustum visibility test, plus a ray-traced alternative.
+// Stencil shadow volumes (depth-pass / depth-fail / forced-fail) with an
+// extruded-frustum visibility test, plus a ray-traced alternative.
 
 pub const DEBUG_SHADOW_VOLUME: bool = false;
 pub const EXTRUDE_DISTANCE: f32 = 1e4;

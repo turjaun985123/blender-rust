@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_shader_interface.cc`.
-//! Both constructors (program introspection and create-info) over
-//! stand-in reflection data; binding assignment and masks are upstream's.
+// Rust mirror of `source/blender/gpu/opengl/gl_shader_interface.cc`.
+// Both constructors (program introspection and create-info) over
+// stand-in reflection data; binding assignment and masks are upstream's.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_shader_interface.cc";
 pub const ORIGINAL_LINES: u32 = 580;
 pub const STATUS: &str =

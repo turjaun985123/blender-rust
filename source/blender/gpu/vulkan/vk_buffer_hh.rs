@@ -1,4 +1,4 @@
-//! vk_buffer port over local stand-ins (see STATUS).
+// vk_buffer port over local stand-ins (see STATUS).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_buffer.hh";
 pub const ORIGINAL_LINES: u32 = 198;

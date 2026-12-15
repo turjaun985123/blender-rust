@@ -200,3 +200,58 @@ jobs:
       - name: cargo test nodes texture modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py nodes-test-texture -- test --release --manifest-path crates/nodes/Cargo.toml -- --nocapture texture__
+  draw:
+    name: draw check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check draw (error-counted)
+        run: python3 -u tools/ci_check.py draw-check -- check --manifest-path crates/draw/Cargo.toml
+      - name: cargo test draw root modules
+        run: timeout 8m python3 -u tools/ci_check.py draw-test-root -- test --release --manifest-path crates/draw/Cargo.toml -- --nocapture --skip engines__ --skip intern__ --skip tests__
+      - name: cargo test draw engines modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py draw-test-engines -- test --release --manifest-path crates/draw/Cargo.toml -- --nocapture engines__
+      - name: cargo test draw intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py draw-test-intern -- test --release --manifest-path crates/draw/Cargo.toml -- --nocapture --skip engines__ intern__ tests__
+  draw-eevee-lut:
+    name: draw-eevee-lut check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check draw-eevee-lut (error-counted)
+        run: python3 -u tools/ci_check.py draw-eevee-lut-check -- check --manifest-path crates/draw-eevee-lut/Cargo.toml
+      - name: cargo test draw-eevee-lut
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py draw-eevee-lut-test -- test --release --manifest-path crates/draw-eevee-lut/Cargo.toml -- --nocapture
+  gpu:
+    name: gpu check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check gpu (error-counted)
+        run: python3 -u tools/ci_check.py gpu-check -- check --manifest-path crates/gpu/Cargo.toml
+      - name: cargo test gpu root modules
+        run: timeout 8m python3 -u tools/ci_check.py gpu-test-root -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture --skip intern__ --skip metal__ --skip opengl__ --skip vulkan__ --skip dummy__ --skip shader_tool__ --skip shaders__ --skip tests__
+      - name: cargo test gpu intern modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py gpu-test-intern -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture intern__
+      - name: cargo test gpu backend modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py gpu-test-backends -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture --skip intern__ --skip shader_tool__ --skip shaders__ --skip tests__ metal__ opengl__ vulkan__ dummy__
+      - name: cargo test gpu shader_tool modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py gpu-test-shader-tool -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture shader_tool__
+      - name: cargo test gpu shaders+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py gpu-test-shaders -- test --release --manifest-path crates/gpu/Cargo.toml -- --nocapture shaders__ tests__

@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_generate.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_generate.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_generate.hh";
 pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written";
 
-//! MSL generation entry points: patching create-info for the atomic
-//! workaround and generating entry-point wrappers per stage.
+// MSL generation entry points: patching create-info for the atomic
+// workaround and generating entry-point wrappers per stage.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ShaderStage { Vertex, Fragment, Compute }
 impl ShaderStage {

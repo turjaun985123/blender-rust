@@ -1,14 +1,14 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/template.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Template lowering by copy-paste plus argument substitution over a text
-//! stand-in for the token parser: argument mangling (`<float, 1>` ->
-//! `TfloatT1`), definition-argument parsing/validation, instantiation
-//! (namespace/struct wrapping, `#line`, parameter replacement, mangled-name
-//! append), dependent-name removal, pre-template pass ordering, call and
-//! specialization mangling, struct/function processing, and the top-level
-//! `lower_templates` driver (explicit-argument lint, definition erasure,
-//! deduplication, struct-then-method-then-function order).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/template.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Template lowering by copy-paste plus argument substitution over a text
+// stand-in for the token parser: argument mangling (`<float, 1>` ->
+// `TfloatT1`), definition-argument parsing/validation, instantiation
+// (namespace/struct wrapping, `#line`, parameter replacement, mangled-name
+// append), dependent-name removal, pre-template pass ordering, call and
+// specialization mangling, struct/function processing, and the top-level
+// `lower_templates` driver (explicit-argument lint, definition erasure,
+// deduplication, struct-then-method-then-function order).
 
 use std::collections::HashMap;
 

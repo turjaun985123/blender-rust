@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_materials.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_materials.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_materials.cc";
 pub const ORIGINAL_LINES: u32 = 111;
 pub const STATUS: &str = "written-partial: image/node GPU texture acquisition recorded as plan; color-management transform approximated by sRGB decode";
 
-//! Material color derivation and texture-node sampler state extraction.
+// Material color derivation and texture-node sampler state extraction.
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Material { pub base_color: [f32; 3], pub packed_data: u32 }

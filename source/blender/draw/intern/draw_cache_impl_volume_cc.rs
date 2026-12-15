@@ -1,6 +1,6 @@
-//! Volume draw batch cache: grid textures, face wireframe and selection
-//! surface, extracted over stand-in grid geometry. GPU work is recorded
-//! as [`UploadRequest`] values; extraction arithmetic is real.
+// Volume draw batch cache: grid textures, face wireframe and selection
+// surface, extracted over stand-in grid geometry. GPU work is recorded
+// as [`UploadRequest`] values; extraction arithmetic is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_volume.cc";
 pub const ORIGINAL_LINES: u32 = 355;

@@ -1,9 +1,9 @@
-//! Rust mirror of Blender's `source/blender/gpu/CMakeLists.txt`: the
-//! build description of the GPU library. The file lists are kept as data
-//! (they are the substance of the original), and the conditional logic —
-//! which backends, definitions, shader sets and test suites a given
-//! configuration selects — is expressed as pure functions over an
-//! [`Options`] value instead of CMake variables.
+// Rust mirror of Blender's `source/blender/gpu/CMakeLists.txt`: the
+// build description of the GPU library. The file lists are kept as data
+// (they are the substance of the original), and the conditional logic —
+// which backends, definitions, shader sets and test suites a given
+// configuration selects — is expressed as pure functions over an
+// [`Options`] value instead of CMake variables.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 996;

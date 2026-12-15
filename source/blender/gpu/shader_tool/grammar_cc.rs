@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/grammar.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Lenient recursive-descent scope parser for MSL/GLSL/BSL and the
-//! macro-heavy intermediate language: scopes are token ranges with
-//! semantic types, not a strict AST.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/grammar.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Lenient recursive-descent scope parser for MSL/GLSL/BSL and the
+// macro-heavy intermediate language: scopes are token ranges with
+// semantic types, not a strict AST.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/grammar.cc";
 pub const ORIGINAL_LINES: u32 = 1187;
 pub const STATUS: &str = "written-partial: AST node wiring (scope tree only)";

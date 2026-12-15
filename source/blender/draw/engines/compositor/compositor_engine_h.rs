@@ -1,5 +1,5 @@
-//! Rust mirror of `engines/compositor/compositor_engine.h`.
-//! CPU-mirror: the stateless engine pointer that vends instances.
+// Rust mirror of `engines/compositor/compositor_engine.h`.
+// CPU-mirror: the stateless engine pointer that vends instances.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

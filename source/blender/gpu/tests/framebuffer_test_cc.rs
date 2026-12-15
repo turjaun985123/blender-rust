@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/gpu/tests/framebuffer_test.cc`.
-//! Shader/BSL source is embedded (comments stripped) with stage,
-//! include, binding and function descriptors plus a CPU math mirror
-//! where feasible. Self-contained; no external crates.
+// Rust equivalent of upstream `source/blender/gpu/tests/framebuffer_test.cc`.
+// Shader/BSL source is embedded (comments stripped) with stage,
+// include, binding and function descriptors plus a CPU math mirror
+// where feasible. Self-contained; no external crates.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/framebuffer_test.cc";
 pub const ORIGINAL_LINES: u32 = 766;
 pub const STATUS: &str = "written-partial: GPU device execution replaced by CPU stand-ins; case names and assertion count preserved, live backend checks omitted";

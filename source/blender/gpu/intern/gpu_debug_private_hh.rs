@@ -1,5 +1,5 @@
-//! Private debug interface: the debug-group name stack type and the image
-//! binding-format validator shared with compute/draw submission.
+// Private debug interface: the debug-group name stack type and the image
+// binding-format validator shared with compute/draw submission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_debug_private.hh";
 pub const ORIGINAL_LINES: u32 = 22;

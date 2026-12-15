@@ -1,8 +1,8 @@
-//! Rust port of the draw-layer batch wrapper declaration.
-//!
-//! A draw batch either wraps a GPU batch (owned or borrowed) or names a
-//! procedural primitive whose GPU batch is resolved from the active
-//! context on each access.
+// Rust port of the draw-layer batch wrapper declaration.
+//
+// A draw batch either wraps a GPU batch (owned or borrowed) or names a
+// procedural primitive whose GPU batch is resolved from the active
+// context on each access.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_meshlet.hh";
 pub const ORIGINAL_LINES: u32 = 117;

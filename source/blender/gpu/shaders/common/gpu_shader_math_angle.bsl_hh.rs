@@ -1,7 +1,7 @@
-//! Rust mirror of the Blender GPU shader source `source/blender/gpu/shaders/common/gpu_shader_math_angle.bsl.hh`.
-//!
-//! Self-contained Rust mirror; not module-wired. Written, not run
-//! (write-only program: no build or test execution in this batch).
+// Rust mirror of the Blender GPU shader source `source/blender/gpu/shaders/common/gpu_shader_math_angle.bsl.hh`.
+//
+// Self-contained Rust mirror; not module-wired. Written, not run
+// (write-only program: no build or test execution in this batch).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shaders/common/gpu_shader_math_angle.bsl.hh";

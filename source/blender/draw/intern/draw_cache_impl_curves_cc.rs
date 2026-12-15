@@ -1,6 +1,6 @@
-//! Curves draw batch cache over stand-in curve geometry: edit points,
-//! handles, lines, sculpt cage and evaluated-attribute requests.
-//! GPU uploads are recorded requests; index/flag extraction is real.
+// Curves draw batch cache over stand-in curve geometry: edit points,
+// handles, lines, sculpt cage and evaluated-attribute requests.
+// GPU uploads are recorded requests; index/flag extraction is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_curves.cc";
 pub const ORIGINAL_LINES: u32 = 1205;

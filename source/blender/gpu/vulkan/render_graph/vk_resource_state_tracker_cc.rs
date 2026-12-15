@@ -1,6 +1,6 @@
-//! Resource state tracker operations: registration (plain, aliased and
-//! swapchain images, buffers), ref-counting to discardable, removal with
-//! slot reuse, and debug reporting.
+// Resource state tracker operations: registration (plain, aliased and
+// swapchain images, buffers), ref-counting to discardable, removal with
+// slot reuse, and debug reporting.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_resource_state_tracker.cc";
 pub const ORIGINAL_LINES: u32 = 283;

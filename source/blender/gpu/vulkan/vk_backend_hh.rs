@@ -1,6 +1,6 @@
-//! Vulkan backend: device/extension/workaround records, driver and
-//! capability checks, platform device listing and object factories.
-//! Implemented over local records so the file stands alone.
+// Vulkan backend: device/extension/workaround records, driver and
+// capability checks, platform device listing and object factories.
+// Implemented over local records so the file stands alone.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_backend.hh";
 pub const ORIGINAL_LINES: u32 = 125;

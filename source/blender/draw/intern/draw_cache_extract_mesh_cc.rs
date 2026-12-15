@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache_extract_mesh.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache_extract_mesh.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_extract_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 569;
 pub const STATUS: &str = "written-partial: extraction dispatch and dependency logic as plans over buffer-request sets; per-buffer extractors in impl files";
 
-//! Requested-buffer creation for mesh and subdiv caches: filter already
-//! built buffers, ensure dependencies, dispatch extractors, store results.
+// Requested-buffer creation for mesh and subdiv caches: filter already
+// built buffers, ensure dependencies, dispatch extractors, store results.
 
 use std::collections::BTreeSet;
 

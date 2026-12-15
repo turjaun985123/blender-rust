@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_query.cc`.
-//! GL calls are recorded as [`GlAction`]s over stand-in handles; the pool
-//! growth / issuance logic is the upstream logic. Written, not run.
+// Rust mirror of `source/blender/gpu/opengl/gl_query.cc`.
+// GL calls are recorded as [`GlAction`]s over stand-in handles; the pool
+// growth / issuance logic is the upstream logic. Written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_query.cc";
 pub const ORIGINAL_LINES: u32 = 64;
 pub const STATUS: &str =

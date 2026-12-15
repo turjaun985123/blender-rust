@@ -1,9 +1,9 @@
-//! Microfacet BxDFs: GGX reflection, refraction and thin-glass transmission.
-//!
-//! Own-word Rust mirror: shader/pass descriptors, binding and state
-//! tables, and CPU-side logic over plain stand-in types. No GPU calls
-//! are made here; a backend consumes these descriptions later.
-//! Written, not verified (write-only program: no build was run).
+// Microfacet BxDFs: GGX reflection, refraction and thin-glass transmission.
+//
+// Own-word Rust mirror: shader/pass descriptors, binding and state
+// tables, and CPU-side logic over plain stand-in types. No GPU calls
+// are made here; a backend consumes these descriptions later.
+// Written, not verified (write-only program: no build was run).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_bxdf_microfacet.bsl.hh";

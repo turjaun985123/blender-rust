@@ -1,6 +1,6 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/metadata.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Metadata extracted from shader source, converted to GPU equivalents.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/metadata.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Metadata extracted from shader source, converted to GPU equivalents.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/metadata.cc";
 pub const ORIGINAL_LINES: u32 = 360;
 pub const STATUS: &str = "written";

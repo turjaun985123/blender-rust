@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/compositor/compositor_engine.cc`.
-//! CPU-mirror: viewport compositor context logic (regions, pass lookup,
-//! output/viewer writing, evaluation gating) as descriptors and pure
-//! functions over stand-ins. GPU shader dispatch is recorded, not run.
+// Rust mirror of `engines/compositor/compositor_engine.cc`.
+// CPU-mirror: viewport compositor context logic (regions, pass lookup,
+// output/viewer writing, evaluation gating) as descriptors and pure
+// functions over stand-ins. GPU shader dispatch is recorded, not run.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

@@ -1,8 +1,8 @@
-//! BSL diagnostics: the diagnostic code catalogue with its message
-//! templates, a tiny `{}`/`{N}` formatter (std::format is unavailable on
-//! the minimum macOS target upstream), error/note plumbing, and the
-//! value-or-error result types used across the shader tool. AST nodes and
-//! tokens are location stand-ins.
+// BSL diagnostics: the diagnostic code catalogue with its message
+// templates, a tiny `{}`/`{N}` formatter (std::format is unavailable on
+// the minimum macOS target upstream), error/note plumbing, and the
+// value-or-error result types used across the shader tool. AST nodes and
+// tokens are location stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/diagnostic.hh";
 pub const ORIGINAL_LINES: u32 = 902;

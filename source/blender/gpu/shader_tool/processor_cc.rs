@@ -1,14 +1,14 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/processor.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The `SourceProcessor` implementation over a text stand-in for the
-//! token/AST parser: the five conversion pipelines (GLSL, MSL, legacy BSL,
-//! new BSL, info) with their exact pass ordering, include/symbol scanning,
-//! comment/whitespace/line-directive cleanup, define/include/pragma/library
-//! parsing, builtin detection, and the lowering/linting passes defined in
-//! this file. Passes defined in sibling files (struct/template/string/
-//! resource-table/namespace/enum/flow-control/function/attribute/union)
-//! appear in the pipelines by name.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/processor.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The `SourceProcessor` implementation over a text stand-in for the
+// token/AST parser: the five conversion pipelines (GLSL, MSL, legacy BSL,
+// new BSL, info) with their exact pass ordering, include/symbol scanning,
+// comment/whitespace/line-directive cleanup, define/include/pragma/library
+// parsing, builtin detection, and the lowering/linting passes defined in
+// this file. Passes defined in sibling files (struct/template/string/
+// resource-table/namespace/enum/flow-control/function/attribute/union)
+// appear in the pipelines by name.
 
 use std::collections::{HashMap, HashSet};
 

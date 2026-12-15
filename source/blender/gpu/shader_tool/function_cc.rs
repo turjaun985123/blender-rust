@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/function.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Entry-point lowering: `[[vertex]]`/`[[fragment]]`/`[[compute]]`
-//! functions, builtin argument attributes -> globals + create-info
-//! declarations; then signature stripping behind `ENTRY_POINT_<name>`.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/function.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Entry-point lowering: `[[vertex]]`/`[[fragment]]`/`[[compute]]`
+// functions, builtin argument attributes -> globals + create-info
+// declarations; then signature stripping behind `ENTRY_POINT_<name>`.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/function.cc";
 pub const ORIGINAL_LINES: u32 = 543;
 pub const STATUS: &str = "written-partial: token-pattern parser (text stand-in)";

@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_index_buffer.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_index_buffer.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_index_buffer.mm";
 pub const ORIGINAL_LINES: u32 = 644;
 pub const STATUS: &str = "written-partial: native buffer upload/encoder binding recorded as actions; index expansion, restart stripping and copy logic are CPU mirrors";
 
-//! Index buffer implementation: upload, sub-range update/copy, SSBO
-//! binding, and optimized buffers that expand triangle fans / line loops
-//! and strip restart indices Metal cannot consume directly.
+// Index buffer implementation: upload, sub-range update/copy, SSBO
+// binding, and optimized buffers that expand triangle fans / line loops
+// and strip restart indices Metal cannot consume directly.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuPrimType { None, Points, Lines, LineStrip, LineLoop, LinesAdj,
     LineStripAdj, Tris, TriStrip, TriFan, TrisAdj }

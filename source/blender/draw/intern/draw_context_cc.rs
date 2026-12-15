@@ -1,8 +1,8 @@
-//! Draw context: scene iteration, engine enablement, draw loops, selection/depth, module lifecycle.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_context.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Draw context: scene iteration, engine enablement, draw loops, selection/depth, module lifecycle.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_context.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_context.cc";
 pub const ORIGINAL_LINES: u32 = 2636;

@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_fx_taa.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Temporal AA resolve: 3x3 weighted log-space accumulation.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_fx_taa.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Temporal AA resolve: 3x3 weighted log-space accumulation.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/shaders/workbench_fx_taa.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 53;

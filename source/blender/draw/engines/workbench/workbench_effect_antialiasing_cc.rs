@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_antialiasing.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_antialiasing.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_effect_antialiasing.cc";
 pub const ORIGINAL_LINES: u32 = 333;
 pub const STATUS: &str = "written-partial: SMAA LUT upload and GPU TAA/SMAA submissions recorded as plans; jitter seed distribution is Halton stand-in for BLI_jitter_init";
 
-//! Anti-aliasing: TAA accumulation (jittered samples, Blackman-Harris
-//! weights) with SMAA on top, fading out as TAA samples accumulate.
+// Anti-aliasing: TAA accumulation (jittered samples, Blackman-Harris
+// weights) with SMAA on top, fading out as TAA samples accumulate.
 
 pub const TAA_SAMPLE_COUNTS: [usize; 5] = [5, 8, 11, 16, 32];
 pub const FILTER_WIDTH: f32 = 2.0;

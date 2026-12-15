@@ -1,8 +1,8 @@
-//! BSL grammar: a recursive-descent parser building an AST over a token
-//! stream. It accepts MSL/GLSL/BSL and the intermediate macro-heavy
-//! language. Tokens are text stand-ins classified by keyword/punctuation;
-//! AST nodes live in an arena with token ranges, mirroring the upstream
-//! node-scope push/pop discipline.
+// BSL grammar: a recursive-descent parser building an AST over a token
+// stream. It accepts MSL/GLSL/BSL and the intermediate macro-heavy
+// language. Tokens are text stand-ins classified by keyword/punctuation;
+// AST nodes live in an arena with token ranges, mirroring the upstream
+// node-scope push/pop discipline.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/grammar.cc";
 pub const ORIGINAL_LINES: u32 = 1526;

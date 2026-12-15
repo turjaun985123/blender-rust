@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/intern/DRW_render.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/DRW_render.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/DRW_render.hh";
 pub const ORIGINAL_LINES: u32 = 472;
 pub const STATUS: &str = "written-partial: engine/context declarations as stand-in state and mode logic";
 
-//! Draw-engine interface and render context declarations.
+// Draw-engine interface and render context declarations.
 
 pub const GPU_INFO_SIZE: usize = 512;
 

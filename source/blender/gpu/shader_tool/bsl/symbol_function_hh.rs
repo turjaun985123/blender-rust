@@ -1,6 +1,6 @@
-//! BSL function symbols: overload match ranking and the metadata carried by
-//! each function declaration. Class/scope links are identifier stand-ins;
-//! argument defaults are source-text stand-ins (empty = no default).
+// BSL function symbols: overload match ranking and the metadata carried by
+// each function declaration. Class/scope links are identifier stand-ins;
+// argument defaults are source-text stand-ins (empty = no default).
 
 use std::cmp::Ordering;
 

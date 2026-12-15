@@ -1,5 +1,5 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/types.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/types.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/types.hh";
 pub const ORIGINAL_LINES: u32 = 161;
 pub const STATUS: &str = "written";

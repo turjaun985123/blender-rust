@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/eevee/shaders/eevee_nodetree_frag_lib.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Purpose: fragment node-tree surface/volume/displacement/thickness hooks.
-//! Embedded shader source is an own-word descriptor; CPU-mirror logic runs
-//! over stand-ins. Tests written, not run (standing no-build order).
-//! No verbatim C++/GLSL/BSL.
+// Rust equivalent of upstream `source/blender/draw/engines/eevee/shaders/eevee_nodetree_frag_lib.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Purpose: fragment node-tree surface/volume/displacement/thickness hooks.
+// Embedded shader source is an own-word descriptor; CPU-mirror logic runs
+// over stand-ins. Tests written, not run (standing no-build order).
+// No verbatim C++/GLSL/BSL.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_nodetree_frag_lib.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 43;

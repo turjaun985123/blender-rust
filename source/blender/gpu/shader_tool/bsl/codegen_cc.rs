@@ -1,8 +1,8 @@
-//! BSL code generation: lowers BSL to the intermediate language by walking
-//! declarations with symbol knowledge — namespace prefixing, resource
-//! guards, static-branch condition checking, inlining and metadata
-//! emission. AST/symbol inputs are stand-in records; the string builder
-//! preserves source trivia and `#line` markers like upstream.
+// BSL code generation: lowers BSL to the intermediate language by walking
+// declarations with symbol knowledge — namespace prefixing, resource
+// guards, static-branch condition checking, inlining and metadata
+// emission. AST/symbol inputs are stand-in records; the string builder
+// preserves source trivia and `#line` markers like upstream.
 
 use std::collections::HashMap;
 

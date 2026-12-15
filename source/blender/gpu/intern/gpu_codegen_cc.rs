@@ -1,10 +1,10 @@
-//! Shader code generation from a material node graph: attributes, resources,
-//! uniform buffer layout, graph serialization and the optimization heuristic.
-//!
-//! Backend logic over stand-in handles. Generated shader text is an own-word
-//! descriptor string paired with binding descriptors; a CPU mirror evaluates
-//! the same node expressions for validation. Native compilation is recorded
-//! as actions, never performed here.
+// Shader code generation from a material node graph: attributes, resources,
+// uniform buffer layout, graph serialization and the optimization heuristic.
+//
+// Backend logic over stand-in handles. Generated shader text is an own-word
+// descriptor string paired with binding descriptors; a CPU mirror evaluates
+// the same node expressions for validation. Native compilation is recorded
+// as actions, never performed here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_codegen.cc";
 pub const ORIGINAL_LINES: u32 = 706;

@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/draw/DRW_select_buffer.hh` (selection ids).
-//! CPU-mirror: element ranges, selection context, and pure CPU sampling
-//! queries over a stand-in id buffer (original draws ids to a frame-buffer).
+// Rust mirror of `source/blender/draw/DRW_select_buffer.hh` (selection ids).
+// CPU-mirror: element ranges, selection context, and pure CPU sampling
+// queries over a stand-in id buffer (original draws ids to a frame-buffer).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/DRW_select_buffer.hh";

@@ -1,9 +1,9 @@
-//! Sample-query selection: one occlusion query per candidate id, hits are ids whose samples passed.
-//!
-//! Backend logic over stand-in handles. Native GPU work is recorded as
-//! action values for a future backend to replay; nothing here talks to a
-//! device. Shader text, where present, is an own-word descriptor string
-//! paired with binding descriptors and a CPU mirror of the logic.
+// Sample-query selection: one occlusion query per candidate id, hits are ids whose samples passed.
+//
+// Backend logic over stand-in handles. Native GPU work is recorded as
+// action values for a future backend to replay; nothing here talks to a
+// device. Shader text, where present, is an own-word descriptor string
+// paired with binding descriptors and a CPU mirror of the logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_select_sample_query.cc";
 pub const ORIGINAL_LINES: u32 = 183;

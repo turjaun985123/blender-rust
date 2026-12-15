@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_ambient_occlusion.cc` (GTAO).
-//! CPU-mirror: init/sync parameter derivation and the render-pass
-//! descriptor (bindings, specialization constants, dispatch size).
-//! Horizon scan itself is GPU work and is recorded, not run.
+// Rust mirror of `engines/eevee/eevee_ambient_occlusion.cc` (GTAO).
+// CPU-mirror: init/sync parameter derivation and the render-pass
+// descriptor (bindings, specialization constants, dispatch size).
+// Horizon scan itself is GPU work and is recorded, not run.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

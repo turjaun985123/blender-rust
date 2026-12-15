@@ -1,5 +1,5 @@
-//! Rust mirror of `engines/eevee/eevee_depth_of_field_shared.hh`.
-//! Host/shader-shared DoF data and bokeh polygon math (CPU-mirror).
+// Rust mirror of `engines/eevee/eevee_depth_of_field_shared.hh`.
+// Host/shader-shared DoF data and bokeh polygon math (CPU-mirror).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

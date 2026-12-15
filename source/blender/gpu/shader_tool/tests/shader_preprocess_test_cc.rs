@@ -1,7 +1,7 @@
-//! Rust mirror of upstream test file `source/blender/gpu/shader_tool/tests/shader_preprocess_test.cc`.
-//!
-//! Self-contained Rust mirror; not module-wired. Written, not run
-//! (write-only program: no build or test execution in this batch).
+// Rust mirror of upstream test file `source/blender/gpu/shader_tool/tests/shader_preprocess_test.cc`.
+//
+// Self-contained Rust mirror; not module-wired. Written, not run
+// (write-only program: no build or test execution in this batch).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/shader_preprocess_test.cc";

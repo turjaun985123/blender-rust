@@ -1,7 +1,7 @@
-//! Gaussian-splat draw batch cache over a stand-in point cloud.
-//! Shape/radiance packing arithmetic is converted exactly (bit widths
-//! and quantization verified against the original); GPU buffers and
-//! compute outputs are recorded requests.
+// Gaussian-splat draw batch cache over a stand-in point cloud.
+// Shape/radiance packing arithmetic is converted exactly (bit widths
+// and quantization verified against the original); GPU buffers and
+// compute outputs are recorded requests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_gsplat.cc";
 pub const ORIGINAL_LINES: u32 = 684;

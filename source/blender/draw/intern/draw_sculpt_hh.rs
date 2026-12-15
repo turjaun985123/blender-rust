@@ -1,4 +1,4 @@
-//! Rust port of the sculpt batch declarations.
+// Rust port of the sculpt batch declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_sculpt.hh";
 pub const ORIGINAL_LINES: u32 = 49;

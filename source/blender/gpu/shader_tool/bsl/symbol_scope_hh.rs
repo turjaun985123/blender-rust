@@ -1,6 +1,6 @@
-//! BSL symbol scopes: identifier maps for variables/functions/classes plus
-//! child scopes. Symbols are referenced by identifier stand-ins; each map
-//! entry keeps the declaration location used for visibility checks.
+// BSL symbol scopes: identifier maps for variables/functions/classes plus
+// child scopes. Symbols are referenced by identifier stand-ins; each map
+// entry keeps the declaration location used for visibility checks.
 
 use std::collections::HashMap;
 

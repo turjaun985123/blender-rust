@@ -1,9 +1,9 @@
-//! Rust port of object/layer attribute synchronization.
-//!
-//! Sync copies the attribute value into the shared record and stamps
-//! it with a hash code the shader uses to match attributes. Lookup
-//! itself (dupli properties, custom properties, view-layer data) is
-//! supplied by the caller through the resolver traits.
+// Rust port of object/layer attribute synchronization.
+//
+// Sync copies the attribute value into the shared record and stamps
+// it with a hash code the shader uses to match attributes. Lookup
+// itself (dupli properties, custom properties, view-layer data) is
+// supplied by the caller through the resolver traits.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_resource.cc";
 pub const ORIGINAL_LINES: u32 = 56;

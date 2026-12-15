@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_texture.cc`.
-//! Upload conversion (unpack / half-float / int16), sampler cache,
-//! proxy check, feedback-loop check and pixel buffers over stand-ins;
-//! GL calls recorded as actions.
+// Rust mirror of `source/blender/gpu/opengl/gl_texture.cc`.
+// Upload conversion (unpack / half-float / int16), sampler cache,
+// proxy check, feedback-loop check and pixel buffers over stand-ins;
+// GL calls recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_texture.cc";
 pub const ORIGINAL_LINES: u32 = 932;
 pub const STATUS: &str =

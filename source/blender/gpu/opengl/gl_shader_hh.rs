@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_shader.hh`.
-//! Source storage, program cache, compiler worker state machine and
-//! log-parser declarations. Behaviour in the `.cc` mirror.
+// Rust mirror of `source/blender/gpu/opengl/gl_shader.hh`.
+// Source storage, program cache, compiler worker state machine and
+// log-parser declarations. Behaviour in the `.cc` mirror.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_shader.hh";
 pub const ORIGINAL_LINES: u32 = 291;
 pub const STATUS: &str = "written";

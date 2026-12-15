@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache_impl_curve.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache_impl_curve.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_curve.cc";
 pub const ORIGINAL_LINES: u32 = 938;
 pub const STATUS: &str = "written-partial: curve DNA/bevel access via stand-in inputs; counting, flags, cache validity and request routing implemented";
 
-//! Legacy curve batch cache: wire/edit/normal batches, render-data
-//! counting, edit-data flags, dirty tagging, grouped generation.
+// Legacy curve batch cache: wire/edit/normal batches, render-data
+// counting, edit-data flags, dirty tagging, grouped generation.
 
 pub const FLAG_SELECT: u8 = 1;
 pub const FLAG_ACTIVE_NURB: u8 = 1 << 2;

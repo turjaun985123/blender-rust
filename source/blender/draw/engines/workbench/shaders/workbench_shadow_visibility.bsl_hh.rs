@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_shadow_visibility.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Compute culling of shadow casters against extruded frustum (pass/fail visibility bits).
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_shadow_visibility.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Compute culling of shadow casters against extruded frustum (pass/fail visibility bits).
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/shaders/workbench_shadow_visibility.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 136;

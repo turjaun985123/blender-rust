@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_cryptomatte.cc`.
-//! CPU-mirror: session setup from enabled passes, per-object hash sync,
-//! material registration, metadata store. Hashing is a CPU stand-in for
-//! `BKE_cryptomatte_hash` / `hash_to_float` (same contract, not bit-equal).
+// Rust mirror of `engines/eevee/eevee_cryptomatte.cc`.
+// CPU-mirror: session setup from enabled passes, per-object hash sync,
+// material registration, metadata store. Hashing is a CPU stand-in for
+// `BKE_cryptomatte_hash` / `hash_to_float` (same contract, not bit-equal).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

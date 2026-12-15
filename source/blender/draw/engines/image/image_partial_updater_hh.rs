@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/image/image_partial_updater.hh` (write-only conversion, commit 7d892b4e).
-//! Draw pass/state/shader tables and logic over stand-ins; substantive pass setup,
-//! colouring and geometry logic ported as a CPU mirror. Tests written, not run
-//! (standing no-build order). No verbatim C++.
+// Rust equivalent of upstream `source/blender/draw/engines/image/image_partial_updater.hh` (write-only conversion, commit 7d892b4e).
+// Draw pass/state/shader tables and logic over stand-ins; substantive pass setup,
+// colouring and geometry logic ported as a CPU mirror. Tests written, not run
+// (standing no-build order). No verbatim C++.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/image/image_partial_updater.hh";
 pub const ORIGINAL_LINES: u32 = 38;

@@ -1,8 +1,8 @@
-//! Sampling dimensions of the low-discrepancy sequence and the depth-of-field web pattern counts, shared with shaders.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Sampling dimensions of the low-discrepancy sequence and the depth-of-field web pattern counts, shared with shaders.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_sampling_shared.hh";

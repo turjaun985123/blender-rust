@@ -1,9 +1,9 @@
-//! Shadow data shared between CPU and GPU: tilemaps, pages, packed sampling tiles.
-//!
-//! Own-word Rust mirror: shader/pass descriptors, binding and state
-//! tables, and CPU-side logic over plain stand-in types. No GPU calls
-//! are made here; a backend consumes these descriptions later.
-//! Written, not verified (write-only program: no build was run).
+// Shadow data shared between CPU and GPU: tilemaps, pages, packed sampling tiles.
+//
+// Own-word Rust mirror: shader/pass descriptors, binding and state
+// tables, and CPU-side logic over plain stand-in types. No GPU calls
+// are made here; a backend consumes these descriptions later.
+// Written, not verified (write-only program: no build was run).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_shadow_shared.hh";

@@ -1,12 +1,12 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/resource_table.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Shader resource table (SRT) lowering over a text stand-in for the token
-//! parser: `srt_t<T>` accessor-template lint/removal, `srt_access` member
-//! access, SRT argument guards, resource-access function guards, `using`
-//! lowering, parsing SRT/interface structs into metadata (resources, vertex
-//! inputs/outputs, fragment outputs/inputs) with generated `new_()` and
-//! `access_*` macros, and resource-macro placeholder expansion.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/resource_table.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Shader resource table (SRT) lowering over a text stand-in for the token
+// parser: `srt_t<T>` accessor-template lint/removal, `srt_access` member
+// access, SRT argument guards, resource-access function guards, `using`
+// lowering, parsing SRT/interface structs into metadata (resources, vertex
+// inputs/outputs, fragment outputs/inputs) with generated `new_()` and
+// `access_*` macros, and resource-macro placeholder expansion.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/resource_table.cc";

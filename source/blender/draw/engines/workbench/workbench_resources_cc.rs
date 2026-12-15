@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_resources.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_resources.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_resources.cc";
 pub const ORIGINAL_LINES: u32 = 227;
 pub const STATUS: &str = "written-partial: matcap/studiolight lookup and GPU texture creation recorded as plans; blue-noise table supplied by caller";
 
-//! Scene resources: world uniform fill, studio-light/matcap selection,
-//! blue-noise jitter texture data, dummy textures, missing texture.
+// Scene resources: world uniform fill, studio-light/matcap selection,
+// blue-noise jitter texture data, dummy textures, missing texture.
 
 pub const JITTER_TX_SIZE: usize = 64;
 pub const CLIP_PLANES_MAX: usize = 6;

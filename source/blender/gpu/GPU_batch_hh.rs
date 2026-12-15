@@ -1,15 +1,15 @@
-//! Rust mirror of Blender's `GPU_batch.hh`: the geometry batch — vertex
-//! buffers, an optional index buffer and the shader they are drawn with,
-//! bundled as one drawable entity for large reusable geometry where
-//! immediate-mode drawing is inadequate.
-//!
-//! Backend batches (GL/Vulkan/Metal) subclass this upstream; here the
-//! common state and every header-level operation are modelled over
-//! stand-in buffer/shader handles, and each draw or bind the backend
-//! would issue is recorded as a [`BatchAction`] in order. Ownership is
-//! tracked with the same flag bits upstream uses, so clear/discard
-//! semantics (owned buffers die with the batch, borrowed ones survive)
-//! are preserved exactly.
+// Rust mirror of Blender's `GPU_batch.hh`: the geometry batch — vertex
+// buffers, an optional index buffer and the shader they are drawn with,
+// bundled as one drawable entity for large reusable geometry where
+// immediate-mode drawing is inadequate.
+//
+// Backend batches (GL/Vulkan/Metal) subclass this upstream; here the
+// common state and every header-level operation are modelled over
+// stand-in buffer/shader handles, and each draw or bind the backend
+// would issue is recorded as a [`BatchAction`] in order. Ownership is
+// tracked with the same flag bits upstream uses, so clear/discard
+// semantics (owned buffers die with the batch, borrowed ones survive)
+// are preserved exactly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_batch.hh";
 pub const ORIGINAL_LINES: u32 = 439;

@@ -1,10 +1,10 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/metadata_test.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The `Include` metadata test: includes inside disabled `#if 0` and
-//! `#if !defined(GPU_SHADER)` blocks are not dependencies; the surviving
-//! dependencies serialize into the metadata function. The processor and
-//! metadata serializer are local stand-ins (`shader_tool_testing.hh`).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/metadata_test.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The `Include` metadata test: includes inside disabled `#if 0` and
+// `#if !defined(GPU_SHADER)` blocks are not dependencies; the surviving
+// dependencies serialize into the metadata function. The processor and
+// metadata serializer are local stand-ins (`shader_tool_testing.hh`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/metadata_test.cc";

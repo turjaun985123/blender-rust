@@ -1,7 +1,7 @@
-//! BSL class symbols and the builtin type encoding. A builtin class id packs
-//! component length, promotion rank, numeric/integer/sign flags and matrix
-//! column count into 16 bits; user classes carry layout and inheritance
-//! metadata. Scope/template links are identifier stand-ins.
+// BSL class symbols and the builtin type encoding. A builtin class id packs
+// component length, promotion rank, numeric/integer/sign flags and matrix
+// column count into 16 bits; user classes carry layout and inheritance
+// metadata. Scope/template links are identifier stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/symbol_class.hh";
 pub const ORIGINAL_LINES: u32 = 210;

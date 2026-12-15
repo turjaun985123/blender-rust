@@ -1,6 +1,6 @@
-//! Float-format conversion tests: generic sign/mantissa/exponent format
-//! conversion (clamping, infinities, NaN) and RGB<->RGBA half/float
-//! texture pixel conversion over local stand-ins.
+// Float-format conversion tests: generic sign/mantissa/exponent format
+// conversion (clamping, infinities, NaN) and RGB<->RGBA half/float
+// texture pixel conversion over local stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/tests/vk_data_conversion_test.cc";
 pub const ORIGINAL_LINES: u32 = 147;

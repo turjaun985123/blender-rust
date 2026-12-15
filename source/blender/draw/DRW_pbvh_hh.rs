@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/draw/DRW_pbvh.hh` (PBVH draw cache API).
-//! CPU-mirror: attribute-request descriptors and draw-cache trait over
-//! stand-in handles. No GPU batches are built.
+// Rust mirror of `source/blender/draw/DRW_pbvh.hh` (PBVH draw cache API).
+// CPU-mirror: attribute-request descriptors and draw-cache trait over
+// stand-in handles. No GPU batches are built.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/DRW_pbvh.hh";

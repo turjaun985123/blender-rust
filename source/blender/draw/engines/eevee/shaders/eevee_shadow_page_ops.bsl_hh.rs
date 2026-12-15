@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/eevee/shaders/eevee_shadow_page_ops.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Draw pass/state/shader tables plus substantive logic over stand-ins; shader
-//! descriptor/source summary embedded with a CPU mirror. Tests written, not run
-//! (standing no-build order). No verbatim C++.
+// Rust equivalent of upstream `source/blender/draw/engines/eevee/shaders/eevee_shadow_page_ops.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Draw pass/state/shader tables plus substantive logic over stand-ins; shader
+// descriptor/source summary embedded with a CPU mirror. Tests written, not run
+// (standing no-build order). No verbatim C++.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_shadow_page_ops.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 235;

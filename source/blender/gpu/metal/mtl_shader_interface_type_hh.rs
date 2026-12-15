@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface_type.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface_type.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_interface_type.hh";
 pub const ORIGINAL_LINES: u32 = 368;
 pub const STATUS: &str = "written";
 
-//! Metal interface data types (reflection types) with size/alignment
-//! tables and mapping from GPU vertex/uniform types.
+// Metal interface data types (reflection types) with size/alignment
+// tables and mapping from GPU vertex/uniform types.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum MtlInterfaceDataType {
     Char,

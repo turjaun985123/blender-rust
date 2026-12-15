@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/vector.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The 64-byte aligned allocation is mirrored with an aligned wrapper over
-//! `Vec`; no unsafe code.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/vector.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The 64-byte aligned allocation is mirrored with an aligned wrapper over
+// `Vec`; no unsafe code.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/vector.hh";
 pub const ORIGINAL_LINES: u32 = 145;
 pub const STATUS: &str = "written";

@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/enum.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Lowers C++ enum declarations to GLSL defines + constexpr constants,
-//! preserving line numbers. Token/scope parser is a text stand-in here.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/enum.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Lowers C++ enum declarations to GLSL defines + constexpr constants,
+// preserving line numbers. Token/scope parser is a text stand-in here.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/enum.cc";
 pub const ORIGINAL_LINES: u32 = 249;
 pub const STATUS: &str = "written-partial: token-pattern parser (text stand-in)";

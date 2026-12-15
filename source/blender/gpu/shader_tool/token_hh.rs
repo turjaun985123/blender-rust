@@ -1,9 +1,9 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/token.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only
-//! program). The token buffer is a local stand-in for the lexer buffer
-//! in the sibling token-stream file; scope lookup returns an index
-//! placeholder because the scope tree lives outside this file.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/token.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only
+// program). The token buffer is a local stand-in for the lexer buffer
+// in the sibling token-stream file; scope lookup returns an index
+// placeholder because the scope tree lives outside this file.
 
 use std::rc::Rc;
 

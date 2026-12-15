@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_index_buffer.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of `source/blender/gpu/opengl/gl_index_buffer.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_index_buffer.hh";
 pub const ORIGINAL_LINES: u32 = 70;
 pub const STATUS: &str = "written";

@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_vert.glsl`.
-//! Backend logic over stand-in handles; native calls are recorded as Action enums.
-//! Original wording/code not copied; behaviour re-expressed in Rust.
+// Rust mirror of `source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_vert.glsl`.
+// Backend logic over stand-in handles; native calls are recorded as Action enums.
+// Original wording/code not copied; behaviour re-expressed in Rust.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/kernels/gpu_shader_fullscreen_blit_vert.glsl";
 pub const ORIGINAL_LINES: u32 = 17;

@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_ray_tracing.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_ray_tracing.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_ray_tracing.mm";
 pub const ORIGINAL_LINES: u32 = 295;
 pub const STATUS: &str = "written-partial: native acceleration-structure creation/encoder build recorded as actions; descriptor packing and instance logic are CPU mirrors";
 
-//! Acceleration-structure build: geometry descriptors from index/vertex
-//! buffers, instance descriptors with packed 4x3 transforms, rebuild
-//! only when dirty.
+// Acceleration-structure build: geometry descriptors from index/vertex
+// buffers, instance descriptors with packed 4x3 transforms, rebuild
+// only when dirty.
 pub type InstanceId = u32;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Float4x4(pub [[f32; 4]; 4]);

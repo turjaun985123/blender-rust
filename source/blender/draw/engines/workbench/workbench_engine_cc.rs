@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_engine.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_engine.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_engine.cc";
 pub const ORIGINAL_LINES: u32 = 852;
 pub const STATUS: &str = "written-partial: engine orchestration and render-output conversion as plans; GPU/DNA access via stand-in inputs";
 
-//! Workbench engine instance: sync routing per object type, draw order,
-//! image-render sample loop, and render pass registration/output conversion.
+// Workbench engine instance: sync routing per object type, draw order,
+// image-render sample loop, and render pass registration/output conversion.
 
 pub const ENGINE_IDNAME: &str = "BLENDER_WORKBENCH";
 pub const ENGINE_NAME: &str = "Workbench";

@@ -1,8 +1,8 @@
-//! Shared UBO/SSBO slot and work-group size defines.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_defines.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Shared UBO/SSBO slot and work-group size defines.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_defines.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_defines.hh";
 pub const ORIGINAL_LINES: u32 = 61;

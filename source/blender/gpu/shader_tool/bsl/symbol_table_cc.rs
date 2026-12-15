@@ -1,5 +1,5 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_table.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_table.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/symbol_table.cc";
 pub const ORIGINAL_LINES: u32 = 1253;
 pub const STATUS: &str = "written-partial: texture/image/ray-query builtin overload enumeration, AST node wiring";

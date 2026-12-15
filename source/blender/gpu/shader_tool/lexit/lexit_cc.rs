@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/lexit.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Scalar implementation of the same algorithms; the original's SIMD
-//! stream-compaction and short-token atomize fast paths are mirrored by
-//! their scalar equivalents (shuffle indices are generated, not tabled).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/lexit.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Scalar implementation of the same algorithms; the original's SIMD
+// stream-compaction and short-token atomize fast paths are mirrored by
+// their scalar equivalents (shuffle indices are generated, not tabled).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/lexit.cc";
 pub const ORIGINAL_LINES: u32 = 1072;
 pub const STATUS: &str = "written-partial: SIMD stream compaction and padded-string atomize fast paths (scalar equivalents)";

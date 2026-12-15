@@ -1,14 +1,14 @@
-//! Rust conversion of `source/blender/draw/tests/draw_pass_test.cc`.
-//!
-//! Upstream these cases drive the real draw manager on a GPU: they record
-//! pass commands, serialize the recorded command stream and compare it
-//! against an expected listing, and exercise sub-pass ordering, sortable
-//! passes, resource-id generation and visibility. This module ports that
-//! behaviour to a CPU model with the same shape — a [`Pass`] records
-//! [`Command`]s and [`Pass::serialize`] renders the same style of listing
-//! the upstream expectations compare against — and registers every upstream
-//! case in [`TEST_CASES`]. What is not ported is actual GPU submission:
-//! commands are recorded and inspected, never executed by a backend.
+// Rust conversion of `source/blender/draw/tests/draw_pass_test.cc`.
+//
+// Upstream these cases drive the real draw manager on a GPU: they record
+// pass commands, serialize the recorded command stream and compare it
+// against an expected listing, and exercise sub-pass ordering, sortable
+// passes, resource-id generation and visibility. This module ports that
+// behaviour to a CPU model with the same shape — a [`Pass`] records
+// [`Command`]s and [`Pass::serialize`] renders the same style of listing
+// the upstream expectations compare against — and registers every upstream
+// case in [`TEST_CASES`]. What is not ported is actual GPU submission:
+// commands are recorded and inspected, never executed by a backend.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/tests/draw_pass_test.cc";

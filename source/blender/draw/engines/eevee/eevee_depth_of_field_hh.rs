@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_depth_of_field.hh`.
-//! Two methods: projection-jitter accumulation (reference quality) and
-//! post-process gather/scatter (after "Life of a Bokeh", SIGGRAPH 2018).
-//! CPU-mirror: pass/texture/buffer descriptors and state; no GPU work.
+// Rust mirror of `engines/eevee/eevee_depth_of_field.hh`.
+// Two methods: projection-jitter accumulation (reference quality) and
+// post-process gather/scatter (after "Life of a Bokeh", SIGGRAPH 2018).
+// CPU-mirror: pass/texture/buffer descriptors and state; no GPU work.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

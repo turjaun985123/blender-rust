@@ -1,6 +1,6 @@
-//! Index buffers: builder with primitive-aware appends, restart indices,
-//! 16-bit squeezing, subranges, device-built buffers, readback and SSBO
-//! binding. CPU index data is fully mirrored; upload is an action.
+// Index buffers: builder with primitive-aware appends, restart indices,
+// 16-bit squeezing, subranges, device-built buffers, readback and SSBO
+// binding. CPU index data is fully mirrored; upload is an action.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_index_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 415;

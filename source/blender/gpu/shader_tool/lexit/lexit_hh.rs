@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/lexit.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! LexIt: small lexer for source processors. ASCII inputs under 4GB
-//! (32-bit offsets). Token/scope data is structure-of-arrays; whitespace
-//! merges into the preceding token's trailing range.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/lexit.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// LexIt: small lexer for source processors. ASCII inputs under 4GB
+// (32-bit offsets). Token/scope data is structure-of-arrays; whitespace
+// merges into the preceding token's trailing range.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/lexit.hh";
 pub const ORIGINAL_LINES: u32 = 412;
 pub const STATUS: &str = "written-partial: SIMD tokenize/atomize fast paths (scalar mirror)";

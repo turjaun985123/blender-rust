@@ -1,5 +1,5 @@
-//! Private matrix interface: opaque matrix-state creation/discard, owned
-//! by each GPU context.
+// Private matrix interface: opaque matrix-state creation/discard, owned
+// by each GPU context.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_matrix_private.hh";
 pub const ORIGINAL_LINES: u32 = 18;

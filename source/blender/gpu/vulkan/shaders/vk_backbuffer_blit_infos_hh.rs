@@ -1,5 +1,5 @@
-//! Shader create-info for the backbuffer blit compute shader: flips the
-//! image vertically while converting extended sRGB to linear scRGB.
+// Shader create-info for the backbuffer blit compute shader: flips the
+// image vertically while converting extended sRGB to linear scRGB.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/shaders/vk_backbuffer_blit_infos.hh";
 pub const ORIGINAL_LINES: u32 = 26;

@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/gpu/shaders/material/gpu_shader_material_tex_gabor.bsl.hh`.
-//! Shader/BSL source is embedded (comments stripped) with stage,
-//! include, binding and function descriptors plus a CPU math mirror
-//! where feasible. Self-contained; no external crates.
+// Rust equivalent of upstream `source/blender/gpu/shaders/material/gpu_shader_material_tex_gabor.bsl.hh`.
+// Shader/BSL source is embedded (comments stripped) with stage,
+// include, binding and function descriptors plus a CPU math mirror
+// where feasible. Self-contained; no external crates.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shaders/material/gpu_shader_material_tex_gabor.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 331;
 pub const STATUS: &str = "written-partial: embedded shader source and descriptors complete; CPU mirror covers helper math only, GPU closure/texture/kernel-runtime dependencies remain external";

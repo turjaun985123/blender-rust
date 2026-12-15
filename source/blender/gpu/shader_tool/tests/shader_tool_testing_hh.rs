@@ -1,10 +1,10 @@
-//! Rust mirror of upstream Blender file
-//! `source/blender/gpu/shader_tool/tests/shader_tool_testing.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only
-//! program). The trimming logic is mirrored exactly; the actual
-//! source processor is injected as a closure because the processor
-//! itself lives in a sibling file outside this batch.
+// Rust mirror of upstream Blender file
+// `source/blender/gpu/shader_tool/tests/shader_tool_testing.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only
+// program). The trimming logic is mirrored exactly; the actual
+// source processor is injected as a closure because the processor
+// itself lives in a sibling file outside this batch.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/shader_tool_testing.hh";

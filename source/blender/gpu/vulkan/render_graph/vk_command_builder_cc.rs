@@ -1,6 +1,6 @@
-//! Command builder implementation: grouping, barrier extraction
-//! (buffer/image read/write, local-read within-scope barriers, layered
-//! attachment suspend/resume, depth/stencil layout fixup) and recording.
+// Command builder implementation: grouping, barrier extraction
+// (buffer/image read/write, local-read within-scope barriers, layered
+// attachment suspend/resume, depth/stencil layout fixup) and recording.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_command_builder.cc";
 pub const ORIGINAL_LINES: u32 = 1371;

@@ -1,6 +1,6 @@
-//! Select-next glue: stores the pick rectangle, radius and mode for the
-//! draw-engine selection pass, appends its hits to the result buffer and
-//! reports the hit count (overflow is reported as u32::MAX, i.e. -1).
+// Select-next glue: stores the pick rectangle, radius and mode for the
+// draw-engine selection pass, appends its hits to the result buffer and
+// reports the hit count (overflow is reported as u32::MAX, i.e. -1).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_select_next.cc";
 pub const ORIGINAL_LINES: u32 = 95;

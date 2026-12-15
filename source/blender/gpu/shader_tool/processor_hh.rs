@@ -1,12 +1,12 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/processor.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Declares `language_from_filename` and the `SourceProcessor` class: its
-//! constants, fields, nested `SourceManager`/`Result`, and the full private
-//! pass catalogue (cleanup / parsing / linting / lowering / legacy /
-//! utilities), modelled as a [`Pass`] enum with categories so the sibling
-//! `processor_cc.rs` pipelines can be expressed as data. Metadata, parser
-//! and symbol-table types are local stand-ins.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/processor.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Declares `language_from_filename` and the `SourceProcessor` class: its
+// constants, fields, nested `SourceManager`/`Result`, and the full private
+// pass catalogue (cleanup / parsing / linting / lowering / legacy /
+// utilities), modelled as a [`Pass`] enum with categories so the sibling
+// `processor_cc.rs` pipelines can be expressed as data. Metadata, parser
+// and symbol-table types are local stand-ins.
 
 use std::collections::HashMap;
 

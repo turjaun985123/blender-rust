@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_framebuffer.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_framebuffer.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_framebuffer.mm";
 pub const ORIGINAL_LINES: u32 = 1965;
 pub const STATUS: &str = "written-partial: native render-pass descriptor/blit encoder calls recorded as actions; attachment, clear, load/store and validation logic mirrored on CPU";
 
-//! Framebuffer implementation: attachment management, clear state,
-//! load/store configuration caching, validation, readback/blit recording.
+// Framebuffer implementation: attachment management, clear state,
+// load/store configuration caching, validation, readback/blit recording.
 pub const GPU_FB_MAX_COLOR_ATTACHMENT: usize = 8;
 pub const MTL_FB_CONFIG_MAX: usize = 4;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

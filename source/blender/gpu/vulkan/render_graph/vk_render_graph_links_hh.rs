@@ -1,6 +1,6 @@
-//! Render-graph resource links: which resources a node touches and how.
-//! Inputs link to resources read, outputs to resources modified; all links
-//! live in one pair of vectors and nodes store index ranges into them.
+// Render-graph resource links: which resources a node touches and how.
+// Inputs link to resources read, outputs to resources modified; all links
+// live in one pair of vectors and nodes store index ranges into them.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_render_graph_links.hh";
 pub const ORIGINAL_LINES: u32 = 99;

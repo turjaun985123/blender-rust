@@ -1,6 +1,6 @@
-//! Rust mirror of `engines/eevee/eevee_ambient_occlusion.hh`.
-//! Ground-truth ambient occlusion (GTAO): horizon-angle scan, then
-//! occlusion evaluated per-lobe at shading time. CPU-mirror descriptors.
+// Rust mirror of `engines/eevee/eevee_ambient_occlusion.hh`.
+// Ground-truth ambient occlusion (GTAO): horizon-angle scan, then
+// occlusion evaluated per-lobe at shading time. CPU-mirror descriptors.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

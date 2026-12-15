@@ -1,6 +1,6 @@
-//! Scheduler implementation: initial transfers first, then rendering
-//! scopes shrunk to their graphics nodes with safe buffer updates hoisted
-//! before the scope.
+// Scheduler implementation: initial transfers first, then rendering
+// scopes shrunk to their graphics nodes with safe buffer updates hoisted
+// before the scope.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_scheduler.cc";
 pub const ORIGINAL_LINES: u32 = 239;

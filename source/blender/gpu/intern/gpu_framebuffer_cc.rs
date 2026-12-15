@@ -1,9 +1,9 @@
-//! Framebuffer management: creation, binding (with load/store and subpass
-//! transitions), the bind stack, texture attachment, clearing, readback,
-//! blitting, and offscreen render targets.
-//!
-//! Textures and backend framebuffers are stand-in handles; native work is
-//! recorded as actions. Pixel readback has a CPU mirror over stored texels.
+// Framebuffer management: creation, binding (with load/store and subpass
+// transitions), the bind stack, texture attachment, clearing, readback,
+// blitting, and offscreen render targets.
+//
+// Textures and backend framebuffers are stand-in handles; native work is
+// recorded as actions. Pixel readback has a CPU mirror over stored texels.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_framebuffer.cc";
 pub const ORIGINAL_LINES: u32 = 897;

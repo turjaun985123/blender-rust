@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache_extract_mesh_render_data.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache_extract_mesh_render_data.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_extract_mesh_render_data.cc";
 pub const ORIGINAL_LINES: u32 = 636;
 pub const STATUS: &str = "written-partial: mesh/BMesh data access via stand-in inputs; counting, sorting and domain logic implemented";
 
-//! MeshRenderData construction: loose geometry, material-sorted faces,
-//! normals domain, edit-mode original-state mapping.
+// MeshRenderData construction: loose geometry, material-sorted faces,
+// normals domain, edit-mode original-state mapping.
 
 pub const PARALLEL_GRAIN: usize = 1024;
 

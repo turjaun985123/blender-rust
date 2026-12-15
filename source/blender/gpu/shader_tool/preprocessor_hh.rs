@@ -1,10 +1,10 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/preprocessor.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! This header declares one entry point; the implementation lives in the
-//! sibling `preprocessor_cc.rs` mirror, so here the declaration is modelled
-//! as a trait plus the documented contract and a local error-handler stand-in
-//! for `parser::ErrorHandler` (from `utils.hh`).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/preprocessor.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// This header declares one entry point; the implementation lives in the
+// sibling `preprocessor_cc.rs` mirror, so here the declaration is modelled
+// as a trait plus the documented contract and a local error-handler stand-in
+// for `parser::ErrorHandler` (from `utils.hh`).
 
 use std::collections::HashMap;
 

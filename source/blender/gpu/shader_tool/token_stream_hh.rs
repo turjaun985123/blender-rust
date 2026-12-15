@@ -1,10 +1,10 @@
-//! Rust mirror of upstream Blender file
-//! `source/blender/gpu/shader_tool/token_stream.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only
-//! program). The lexer here is a compact stand-in for the table-driven
-//! upstream lexer, and scope building covers brace/paren/bracket
-//! nesting rather than the full semantic scope taxonomy.
+// Rust mirror of upstream Blender file
+// `source/blender/gpu/shader_tool/token_stream.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only
+// program). The lexer here is a compact stand-in for the table-driven
+// upstream lexer, and scope building covers brace/paren/bracket
+// nesting rather than the full semantic scope taxonomy.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/token_stream.hh";

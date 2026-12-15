@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_generate.cc` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_generate.cc` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_generate.cc";
 pub const ORIGINAL_LINES: u32 = 1605;
 pub const STATUS: &str = "written-partial: full builtin/inout generation condensed; resource, uniform, interface and entry-point generation mirrored with own-word descriptor strings";
 
-//! MSL source generation from shader create-info: resource declarations
-//! with binding descriptors, stage interfaces, builtins and the entry
-//! point wrapper. Generated text is built from own-word descriptors;
-//! a CPU mirror (binding table) accompanies every generated stream.
+// MSL source generation from shader create-info: resource declarations
+// with binding descriptors, stage interfaces, builtins and the entry
+// point wrapper. Generated text is built from own-word descriptors;
+// a CPU mirror (binding table) accompanies every generated stream.
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 

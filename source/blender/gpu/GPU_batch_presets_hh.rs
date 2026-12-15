@@ -1,10 +1,10 @@
-//! Rust mirror of Blender's `GPU_batch_presets.hh`: the registry of
-//! ready-made batches (sphere, wire sphere, procedural quad) that the
-//! interface and draw code share instead of rebuilding geometry, plus the
-//! exit-time bookkeeping that owns them. Geometry construction itself
-//! lives in the implementation file; this header-level mirror keeps the
-//! registry, caching and lifetime rules as state over stand-in handles,
-//! with backend destruction recorded as actions.
+// Rust mirror of Blender's `GPU_batch_presets.hh`: the registry of
+// ready-made batches (sphere, wire sphere, procedural quad) that the
+// interface and draw code share instead of rebuilding geometry, plus the
+// exit-time bookkeeping that owns them. Geometry construction itself
+// lives in the implementation file; this header-level mirror keeps the
+// registry, caching and lifetime rules as state over stand-in handles,
+// with backend destruction recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_batch_presets.hh";
 pub const ORIGINAL_LINES: u32 = 42;

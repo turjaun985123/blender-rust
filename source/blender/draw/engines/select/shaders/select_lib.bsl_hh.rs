@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/select/shaders/select_lib.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Selection output library: bitmap / pick-all / pick-nearest atomic writes.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/select/shaders/select_lib.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Selection output library: bitmap / pick-all / pick-nearest atomic writes.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/shaders/select_lib.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 71;

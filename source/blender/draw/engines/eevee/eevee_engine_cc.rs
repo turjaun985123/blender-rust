@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_engine.cc`.
-//! CPU-mirror: engine instance vending, static free, final-render entry
-//! (per-view instance recreation), pass update hook, and the registered
-//! RenderEngineType descriptor. Rendering itself is recorded, not run.
+// Rust mirror of `engines/eevee/eevee_engine.cc`.
+// CPU-mirror: engine instance vending, static free, final-render entry
+// (per-view instance recreation), pass update hook, and the registered
+// RenderEngineType descriptor. Rendering itself is recorded, not run.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

@@ -1,8 +1,8 @@
-//! Rust mirror of Blender's `GPU_attribute_convert.hh`: packing a float
-//! normal into the compact integer attribute formats the GPU backends
-//! accept. Two target formats exist upstream — a 10/10/10/2 signed
-//! normalised word and four signed 16-bit lanes — and this module keeps
-//! both conversions as pure CPU mirrors of the packing arithmetic.
+// Rust mirror of Blender's `GPU_attribute_convert.hh`: packing a float
+// normal into the compact integer attribute formats the GPU backends
+// accept. Two target formats exist upstream — a 10/10/10/2 signed
+// normalised word and four signed 16-bit lanes — and this module keeps
+// both conversions as pure CPU mirrors of the packing arithmetic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_attribute_convert.hh";
 pub const ORIGINAL_LINES: u32 = 33;

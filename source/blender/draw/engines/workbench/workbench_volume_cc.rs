@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_volume.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_volume.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_volume.cc";
 pub const ORIGINAL_LINES: u32 = 266;
 pub const STATUS: &str = "written-partial: volume/fluid grid texture loading and GPU submissions recorded as plans";
 
-//! Volume pass: object volumes and fluid-domain modifiers, drawn as a
-//! unit cube with slice or ray-marched sampling, sorted back-to-front.
+// Volume pass: object volumes and fluid-domain modifiers, drawn as a
+// unit cube with slice or ray-marched sampling, sorted back-to-front.
 
 pub const VOLUME_SLICE_MULTIPLIER: f32 = 5.0;
 pub const SLICE_STEP_FRACTION: f32 = 0.05;

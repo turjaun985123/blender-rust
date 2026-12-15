@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_ray_tracing.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_ray_tracing.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_ray_tracing.hh";
 pub const ORIGINAL_LINES: u32 = 92;
 pub const STATUS: &str = "written";
 
-//! Ray-tracing acceleration structures: bottom level holds geometry,
-//! top level holds transformed instances of bottom levels.
+// Ray-tracing acceleration structures: bottom level holds geometry,
+// top level holds transformed instances of bottom levels.
 pub type InstanceId = u32;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Float4x4(pub [[f32; 4]; 4]);

@@ -1,5 +1,5 @@
-//! Render-graph test support/cases over a local stand-in model
-//! (tracker, graph, scheduler, barrier builder, command log).
+// Render-graph test support/cases over a local stand-in model
+// (tracker, graph, scheduler, barrier builder, command log).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/tests/vk_render_graph_test_scheduler.cc";
 pub const ORIGINAL_LINES: u32 = 1818;

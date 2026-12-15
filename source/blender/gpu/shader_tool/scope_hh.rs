@@ -1,12 +1,12 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/scope.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! `Scope` is an index into a parser's scope tables (types, token ranges,
-//! parent/neighbour/child links) over local stand-ins for `ParserBase` and
-//! `Token`. Includes the pattern-matching engine (`foreach_match` with `?`
-//! optional and `..` scope-skip), `foreach_scope`, `foreach_attribute`,
-//! `foreach_token`, and the `foreach_function` / `foreach_struct` /
-//! `foreach_declaration` pattern families with their exact upstream patterns.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/scope.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// `Scope` is an index into a parser's scope tables (types, token ranges,
+// parent/neighbour/child links) over local stand-ins for `ParserBase` and
+// `Token`. Includes the pattern-matching engine (`foreach_match` with `?`
+// optional and `..` scope-skip), `foreach_scope`, `foreach_attribute`,
+// `foreach_token`, and the `foreach_function` / `foreach_struct` /
+// `foreach_declaration` pattern families with their exact upstream patterns.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/scope.hh";

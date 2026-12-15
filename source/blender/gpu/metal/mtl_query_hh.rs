@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_query.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_query.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_query.hh";
 pub const ORIGINAL_LINES: u32 = 45;
 pub const STATUS: &str = "written";
 
-//! Occlusion query pool declaration: type, issued count, visibility mode
-//! and the result buffers (one stand-in handle per chunk).
+// Occlusion query pool declaration: type, issued count, visibility mode
+// and the result buffers (one stand-in handle per chunk).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuQueryType { Occlusion, TimeElapsed }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

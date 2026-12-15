@@ -1,6 +1,6 @@
-//! Translation unit for the render-graph link types. Upstream it holds no
-//! definitions (the structs are header-only); the behaviour they carry is
-//! modelled here so the file is not an empty shell.
+// Translation unit for the render-graph link types. Upstream it holds no
+// definitions (the structs are header-only); the behaviour they carry is
+// modelled here so the file is not an empty shell.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_render_graph_links.cc";
 pub const ORIGINAL_LINES: u32 = 16;

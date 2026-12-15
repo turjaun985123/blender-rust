@@ -1,11 +1,11 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/namespace_test.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! `Namespace` and `Using` tests: every upstream case (input + expected
-//! error) is tabled, with a local checker stand-in for ambiguity and
-//! `using` rules plus namespace flattening (`A::B::func` -> `A_B_func`,
-//! empty-struct padding, generated constructors). Exact expected output is
-//! represented by a required substring per success case.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/namespace_test.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// `Namespace` and `Using` tests: every upstream case (input + expected
+// error) is tabled, with a local checker stand-in for ambiguity and
+// `using` rules plus namespace flattening (`A::B::func` -> `A_B_func`,
+// empty-struct padding, generated constructors). Exact expected output is
+// represented by a required substring per success case.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/namespace_test.cc";

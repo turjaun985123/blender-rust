@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_vertex_buffer.cc`.
-//! GL calls recorded as actions; dirty-flag upload, wrapper and copy
-//! logic are upstream's.
+// Rust mirror of `source/blender/gpu/opengl/gl_vertex_buffer.cc`.
+// GL calls recorded as actions; dirty-flag upload, wrapper and copy
+// logic are upstream's.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_vertex_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 218;
 pub const STATUS: &str =

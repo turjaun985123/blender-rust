@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache_extract.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache_extract.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_extract.hh";
 pub const ORIGINAL_LINES: u32 = 368;
 pub const STATUS: &str = "written";
 
-//! Mesh extraction types: VBO/IBO kinds, batch list + request flags,
-//! buffer cache, weight state. Flag bit order follows struct field order.
+// Mesh extraction types: VBO/IBO kinds, batch list + request flags,
+// buffer cache, weight state. Flag bit order follows struct field order.
 
 use std::collections::{BTreeMap, BTreeSet};
 

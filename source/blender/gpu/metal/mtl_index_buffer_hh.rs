@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_index_buffer.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_index_buffer.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_index_buffer.hh";
 pub const ORIGINAL_LINES: u32 = 90;
 pub const STATUS: &str = "written";
 
-//! Index buffer declaration: primary buffer, optional optimized buffer
-//! (triangle-strip/fan emulation), SSBO wrapper and restart stripping.
+// Index buffer declaration: primary buffer, optional optimized buffer
+// (triangle-strip/fan emulation), SSBO wrapper and restart stripping.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuPrimType { None, Points, Lines, LineStrip, LineLoop, LinesAdj,
     LineStripAdj, Tris, TriStrip, TriFan, TrisAdj }

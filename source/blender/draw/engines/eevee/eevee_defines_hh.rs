@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_defines.hh`.
-//! Defines shared with GPUShaderCreateInfos (kept header-light upstream).
-//! CPU-mirror: every constant with its original value; texture formats
-//! are name strings, binding slots keep their reserved-slot numbering.
+// Rust mirror of `engines/eevee/eevee_defines.hh`.
+// Defines shared with GPUShaderCreateInfos (kept header-light upstream).
+// CPU-mirror: every constant with its original value; texture formats
+// are name strings, binding slots keep their reserved-slot numbering.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

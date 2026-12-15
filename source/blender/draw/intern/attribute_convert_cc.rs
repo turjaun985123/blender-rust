@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/intern/attribute_convert.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/attribute_convert.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/attribute_convert.cc";
 pub const ORIGINAL_LINES: u32 = 57;
 pub const STATUS: &str = "written-partial: GPU vertex-format/buffer objects as recorded plans; conversion loops implemented over slices";
 
-//! Vertex-format creation and direct attribute extraction into a VBO.
+// Vertex-format creation and direct attribute extraction into a VBO.
 
 pub const PARALLEL_CHUNK: usize = 8192;
 

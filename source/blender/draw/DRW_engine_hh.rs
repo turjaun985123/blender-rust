@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/draw/DRW_engine.hh` (draw engine API).
-//! CPU-mirror: declared entry points as descriptors plus lifecycle state
-//! machine for module/GPU-context/locks. Stand-in handles; no drawing.
+// Rust mirror of `source/blender/draw/DRW_engine.hh` (draw engine API).
+// CPU-mirror: declared entry points as descriptors plus lifecycle state
+// machine for module/GPU-context/locks. Stand-in handles; no drawing.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/DRW_engine.hh";

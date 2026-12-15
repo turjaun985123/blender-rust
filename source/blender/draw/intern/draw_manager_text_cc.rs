@@ -1,11 +1,11 @@
-//! Rust port of the draw text cache and edit-mesh measure stats.
-//!
-//! Strings are queued with a 3D anchor, projected to screen space at
-//! draw time, and rendered with optional outline shadow. Measure
-//! stats walk the edit mesh (BMesh or plain mesh flavor) and queue
-//! edge lengths/angles, face areas/corner angles, and indices.
-//! Projection, font metrics, unit formatting, and theme colors are
-//! supplied by the caller as plain records/callbacks.
+// Rust port of the draw text cache and edit-mesh measure stats.
+//
+// Strings are queued with a 3D anchor, projected to screen space at
+// draw time, and rendered with optional outline shadow. Measure
+// stats walk the edit mesh (BMesh or plain mesh flavor) and queue
+// edge lengths/angles, face areas/corner angles, and indices.
+// Projection, font metrics, unit formatting, and theme colors are
+// supplied by the caller as plain records/callbacks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_manager_text.cc";
 pub const ORIGINAL_LINES: u32 = 829;

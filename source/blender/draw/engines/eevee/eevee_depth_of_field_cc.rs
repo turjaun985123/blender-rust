@@ -1,8 +1,8 @@
-//! Rust mirror of `engines/eevee/eevee_depth_of_field.cc`.
-//! CPU-mirror: init/sync aperture and radius balancing, jitter math,
-//! per-pass sync descriptors (shader/bindings/barriers), render planning
-//! (CoC coefficients, dispatch sizes, dilation schedule, submit order).
-//! GPU texture acquisition and pass submission are recorded, not run.
+// Rust mirror of `engines/eevee/eevee_depth_of_field.cc`.
+// CPU-mirror: init/sync aperture and radius balancing, jitter math,
+// per-pass sync descriptors (shader/bindings/barriers), render planning
+// (CoC coefficients, dispatch sizes, dilation schedule, submit order).
+// GPU texture acquisition and pass submission are recorded, not run.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

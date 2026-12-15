@@ -1,7 +1,7 @@
-//! EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
-//! GPU execution, texture objects and pipeline creation live outside this
-//! file; the types below describe bindings/state and reproduce the math
-//! over plain stand-in values so behaviour can be reasoned about on CPU.
+// EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
+// GPU execution, texture objects and pipeline creation live outside this
+// file; the types below describe bindings/state and reproduce the math
+// over plain stand-in values so behaviour can be reasoned about on CPU.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_depth_of_field_lib.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 337;
 pub const STATUS: &str = "written";

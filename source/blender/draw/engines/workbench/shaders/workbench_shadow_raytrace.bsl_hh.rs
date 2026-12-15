@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_shadow_raytrace.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Ray-traced workbench shadow visibility fullscreen pass.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/workbench/shaders/workbench_shadow_raytrace.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Ray-traced workbench shadow visibility fullscreen pass.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/shaders/workbench_shadow_raytrace.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 81;

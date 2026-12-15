@@ -1,7 +1,7 @@
-//! Command builder interface: execution groups, pre/post/within-scope
-//! barriers, sub-resource image tracking and debug-group activation.
-//! Declared-but-undefined upstream layer-tracking helpers are not ported
-//! (no definitions exist); ImageTracker is the live mechanism.
+// Command builder interface: execution groups, pre/post/within-scope
+// barriers, sub-resource image tracking and debug-group activation.
+// Declared-but-undefined upstream layer-tracking helpers are not ported
+// (no definitions exist); ImageTracker is the live mechanism.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_command_builder.hh";
 pub const ORIGINAL_LINES: u32 = 408;

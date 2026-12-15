@@ -1,6 +1,6 @@
-//! Private context interface: per-context state and the backend hooks a
-//! concrete context must provide. Handles are stand-ins; backend operations
-//! are recorded as actions.
+// Private context interface: per-context state and the backend hooks a
+// concrete context must provide. Handles are stand-ins; backend operations
+// are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_context_private.hh";
 pub const ORIGINAL_LINES: u32 = 181;

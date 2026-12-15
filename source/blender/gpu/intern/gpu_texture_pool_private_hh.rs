@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/intern/gpu_texture_pool_private.hh`.
-//! Backend logic over stand-in handles; native calls are recorded as Action enums.
-//! Original wording/code not copied; behaviour re-expressed in Rust.
+// Rust mirror of `source/blender/gpu/intern/gpu_texture_pool_private.hh`.
+// Backend logic over stand-in handles; native calls are recorded as Action enums.
+// Original wording/code not copied; behaviour re-expressed in Rust.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_texture_pool_private.hh";
 pub const ORIGINAL_LINES: u32 = 148;

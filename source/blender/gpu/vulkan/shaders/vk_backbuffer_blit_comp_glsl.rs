@@ -1,7 +1,7 @@
-//! Backbuffer blit compute shader, embedded as source plus a CPU mirror of
-//! its math. Each invocation copies one texel, flipping Y and converting
-//! extended-sRGB values to linear scRGB scaled by `sdr_scale`; negative
-//! wide-gamut values keep their sign via sign/abs handling.
+// Backbuffer blit compute shader, embedded as source plus a CPU mirror of
+// its math. Each invocation copies one texel, flipping Y and converting
+// extended-sRGB values to linear scRGB scaled by `sdr_scale`; negative
+// wide-gamut values keep their sign via sign/abs handling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/shaders/vk_backbuffer_blit_comp.glsl";
 pub const ORIGINAL_LINES: u32 = 42;

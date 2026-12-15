@@ -1,9 +1,9 @@
-//! Rust mirror of Blender's `GPU_common.hh` (19 lines): the tiny shared
-//! preprocessor contract every GPU translation unit sees. There is no
-//! runtime state upstream, so this module records the two facts the header
-//! establishes — shader programs are built without the "no optimisation"
-//! escape hatch engaged, and small GPU helpers are forced inline — as
-//! typed constants other converted files can depend on.
+// Rust mirror of Blender's `GPU_common.hh` (19 lines): the tiny shared
+// preprocessor contract every GPU translation unit sees. There is no
+// runtime state upstream, so this module records the two facts the header
+// establishes — shader programs are built without the "no optimisation"
+// escape hatch engaged, and small GPU helpers are forced inline — as
+// typed constants other converted files can depend on.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_common.hh";
 pub const ORIGINAL_LINES: u32 = 19;

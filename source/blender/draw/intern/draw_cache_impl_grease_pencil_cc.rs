@@ -1,7 +1,7 @@
-//! Grease-pencil draw batch cache over stand-in drawings: geometry
-//! verts/colors, edit points/lines/handles, weight overlay and wire
-//! lines. GPU uploads are recorded requests; packing and index
-//! extraction are real.
+// Grease-pencil draw batch cache over stand-in drawings: geometry
+// verts/colors, edit points/lines/handles, weight overlay and wire
+// lines. GPU uploads are recorded requests; packing and index
+// extraction are real.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/draw/intern/draw_cache_impl_grease_pencil.cc";

@@ -1,9 +1,9 @@
-//! Private declarations shared by the three selection implementations (pick, sample query, next).
-//!
-//! Backend logic over stand-in handles. Native GPU work is recorded as
-//! action values for a future backend to replay; nothing here talks to a
-//! device. Shader text, where present, is an own-word descriptor string
-//! paired with binding descriptors and a CPU mirror of the logic.
+// Private declarations shared by the three selection implementations (pick, sample query, next).
+//
+// Backend logic over stand-in handles. Native GPU work is recorded as
+// action values for a future backend to replay; nothing here talks to a
+// device. Shader text, where present, is an own-word descriptor string
+// paired with binding descriptors and a CPU mirror of the logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_select_private.hh";
 pub const ORIGINAL_LINES: u32 = 59;

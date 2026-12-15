@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/utils.hh`.
-//!
-//! Lite duplicates of general utility types, kept dependency-free on
-//! purpose. Self-contained; not module-wired. Written, not run
-//! (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/utils.hh`.
+//
+// Lite duplicates of general utility types, kept dependency-free on
+// purpose. Self-contained; not module-wired. Written, not run
+// (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/utils.hh";

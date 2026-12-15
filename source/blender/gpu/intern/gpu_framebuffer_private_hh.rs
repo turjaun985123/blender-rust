@@ -1,8 +1,8 @@
-//! Private framebuffer interface: attachment slots, viewport/scissor state,
-//! load-store configuration and the backend hooks (bind, check, clear,
-//! read, blit, subpass transition).
-//!
-//! Textures are stand-in handles; backend work is recorded as actions.
+// Private framebuffer interface: attachment slots, viewport/scissor state,
+// load-store configuration and the backend hooks (bind, check, clear,
+// read, blit, subpass transition).
+//
+// Textures are stand-in handles; backend work is recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_framebuffer_private.hh";
 pub const ORIGINAL_LINES: u32 = 281;

@@ -1,13 +1,13 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_primitive.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_primitive.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_primitive.hh";
 pub const ORIGINAL_LINES: u32 = 102;
 pub const STATUS: &str = "written";
 
-//! Primitive-type translation between the GPU abstraction and Metal.
+// Primitive-type translation between the GPU abstraction and Metal.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuPrimType { None, Points, Lines, LineStrip, LineLoop, LinesAdj,
     LineStripAdj, Tris, TriStrip, TriFan, TrisAdj }

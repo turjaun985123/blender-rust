@@ -1,8 +1,8 @@
-//! Occlusion query pool interface: consecutive query indices, automatic
-//! growth, and result readback (binary or sample counts).
-//!
-//! The pool logic is mirrored on the CPU; backend query objects are
-//! recorded as actions.
+// Occlusion query pool interface: consecutive query indices, automatic
+// growth, and result readback (binary or sample counts).
+//
+// The pool logic is mirrored on the CPU; backend query objects are
+// recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_query.hh";
 pub const ORIGINAL_LINES: u32 = 46;

@@ -1,8 +1,8 @@
-//! Host/shared debug line vertex pair and draw buffer layout.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_debug_shared.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Host/shared debug line vertex pair and draw buffer layout.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_debug_shared.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_debug_shared.hh";
 pub const ORIGINAL_LINES: u32 = 96;

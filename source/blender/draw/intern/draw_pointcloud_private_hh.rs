@@ -1,4 +1,4 @@
-//! Rust port of the point-cloud draw-cache accessor declarations.
+// Rust port of the point-cloud draw-cache accessor declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_pointcloud_private.hh";
 pub const ORIGINAL_LINES: u32 = 31;

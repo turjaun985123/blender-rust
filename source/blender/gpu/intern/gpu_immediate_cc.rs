@@ -1,10 +1,10 @@
-//! Immediate-mode drawing: vertex format setup, shader binding, begin/end
-//! with strict or at-most vertex counts, per-vertex attribute values,
-//! uniforms, texture/UBO binding, uniform colors and theme colors.
-//! The wide-line workaround reroutes line draws through a polyline shader.
-//!
-//! Vertices are accumulated in a CPU mirror; the draw itself is recorded
-//! as an action over stand-in handles.
+// Immediate-mode drawing: vertex format setup, shader binding, begin/end
+// with strict or at-most vertex counts, per-vertex attribute values,
+// uniforms, texture/UBO binding, uniform colors and theme colors.
+// The wide-line workaround reroutes line draws through a polyline shader.
+//
+// Vertices are accumulated in a CPU mirror; the draw itself is recorded
+// as an action over stand-in handles.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_immediate.cc";
 pub const ORIGINAL_LINES: u32 = 772;

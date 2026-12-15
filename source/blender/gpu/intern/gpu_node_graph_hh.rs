@@ -1,6 +1,6 @@
-//! Intermediate node-graph types for shader generation: nodes, links,
-//! inputs/outputs, data sources, tags, and the graph's requested
-//! attributes, textures and output links.
+// Intermediate node-graph types for shader generation: nodes, links,
+// inputs/outputs, data sources, tags, and the graph's requested
+// attributes, textures and output links.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_node_graph.hh";
 pub const ORIGINAL_LINES: u32 = 263;

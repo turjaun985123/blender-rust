@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/shader_tool/CMakeLists.txt`.
-//! Build description as data: include dirs, sources, executable and
-//! test-suite definitions, with the two option gates.
+// Rust mirror of `source/blender/gpu/shader_tool/CMakeLists.txt`.
+// Build description as data: include dirs, sources, executable and
+// test-suite definitions, with the two option gates.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 118;
 pub const STATUS: &str = "written";

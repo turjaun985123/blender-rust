@@ -1,6 +1,6 @@
-//! Rust mirror of `engines/eevee/eevee_camera_shared.hh`.
-//! Host/shader-shared camera types. CPU-mirror: same fields and values;
-//! matrices are column-major [f32; 16] stand-ins.
+// Rust mirror of `engines/eevee/eevee_camera_shared.hh`.
+// Host/shader-shared camera types. CPU-mirror: same fields and values;
+// matrices are column-major [f32; 16] stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

@@ -1,8 +1,8 @@
-//! Parsing of BSL attribute lists into a resource classification: each
-//! known attribute name maps to a resource-table kind, a resource kind and
-//! an expected parameter count (negative means 1..=abs). Modifier
-//! attributes (condition/frequency/...) annotate the resource instead of
-//! declaring one. Attribute nodes are stand-ins (name + parameter texts).
+// Parsing of BSL attribute lists into a resource classification: each
+// known attribute name maps to a resource-table kind, a resource kind and
+// an expected parameter count (negative means 1..=abs). Modifier
+// attributes (condition/frequency/...) annotate the resource instead of
+// declaring one. Attribute nodes are stand-ins (name + parameter texts).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/resource.cc";
 pub const ORIGINAL_LINES: u32 = 185;

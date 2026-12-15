@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_viewer_attribute.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Viewer-node attribute overlay for mesh/curves/pointcloud.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_viewer_attribute.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Viewer-node attribute overlay for mesh/curves/pointcloud.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_viewer_attribute.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 127;

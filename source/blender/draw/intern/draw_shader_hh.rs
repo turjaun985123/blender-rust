@@ -1,7 +1,7 @@
-//! Rust port of the draw shader accessor declarations.
-//!
-//! Each accessor returns a lazily compiled shader identified by its
-//! create-info name; here a shader is that name plus a stable id.
+// Rust port of the draw shader accessor declarations.
+//
+// Each accessor returns a lazily compiled shader identified by its
+// create-info name; here a shader is that name plus a stable id.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_shader.hh";
 pub const ORIGINAL_LINES: u32 = 68;

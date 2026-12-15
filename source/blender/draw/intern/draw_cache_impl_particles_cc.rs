@@ -1,6 +1,6 @@
-//! Particle draw batch cache over stand-in path caches: hair strands,
-//! point dots and edit strands/inner/tip points. GPU uploads are
-//! recorded requests; counting and segment extraction are real.
+// Particle draw batch cache over stand-in path caches: hair strands,
+// point dots and edit strands/inner/tip points. GPU uploads are
+// recorded requests; counting and segment extraction are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_particles.cc";
 pub const ORIGINAL_LINES: u32 = 1655;

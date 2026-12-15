@@ -1,8 +1,8 @@
-//! Material shader library declarations: parsed library functions with
-//! parameter types/qualifiers, lookup by name, and tracking which library
-//! sources a generated shader pulls in.
-//!
-//! Function bodies are own-word descriptor strings, not copied GLSL.
+// Material shader library declarations: parsed library functions with
+// parameter types/qualifiers, lookup by name, and tracking which library
+// sources a generated shader pulls in.
+//
+// Function bodies are own-word descriptor strings, not copied GLSL.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_material_library.hh";
 pub const ORIGINAL_LINES: u32 = 39;

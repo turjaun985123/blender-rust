@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_extra.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Overlay 'extra' gizmos: lights, cameras, empties, ground lines, loose points, lattice, instanced via storage buffer.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_extra.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Overlay 'extra' gizmos: lights, cameras, empties, ground lines, loose points, lattice, instanced via storage buffer.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_extra.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 656;

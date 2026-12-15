@@ -1,8 +1,8 @@
-//! Material module behaviour: built-in materials, per-frame sync bookkeeping, pass selection with compile-status fallback, and slot/override resolution. GPU material compilation and node-tree construction are described, not executed.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Material module behaviour: built-in materials, per-frame sync bookkeeping, pass selection with compile-status fallback, and slot/override resolution. GPU material compilation and node-tree construction are described, not executed.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_material.cc";

@@ -1,9 +1,9 @@
-//! Rust mirror of `source/blender/draw/engines/eevee/eevee_lightprobe.hh` (Eevee draw engine).
-//!
-//! CPU-mirror conversion: descriptors, tables and host-side logic over
-//! stand-in types. No GPU objects are created here; where the original
-//! dispatches GPU work, this file records the pass/resource descriptor
-//! and the CPU-side state transitions around it.
+// Rust mirror of `source/blender/draw/engines/eevee/eevee_lightprobe.hh` (Eevee draw engine).
+//
+// CPU-mirror conversion: descriptors, tables and host-side logic over
+// stand-in types. No GPU objects are created here; where the original
+// dispatches GPU work, this file records the pass/resource descriptor
+// and the CPU-side state transitions around it.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_lightprobe.hh";

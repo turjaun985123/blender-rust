@@ -1,6 +1,6 @@
-//! Command-buffer wrapper implementation: each interface call forwards to
-//! the matching driver entry point, with viewport/scissor suppressed under
-//! the static-state workaround and debug labels only when provided.
+// Command-buffer wrapper implementation: each interface call forwards to
+// the matching driver entry point, with viewport/scissor suppressed under
+// the static-state workaround and debug labels only when provided.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_command_buffer_wrapper.cc";
 pub const ORIGINAL_LINES: u32 = 375;

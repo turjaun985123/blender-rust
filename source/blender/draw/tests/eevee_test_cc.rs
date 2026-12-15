@@ -1,15 +1,15 @@
-//! Rust conversion of `source/blender/draw/tests/eevee_test.cc`.
-//!
-//! Upstream these cases drive EEVEE's shadow tile/page management, surfel
-//! list building and LUT generation on a GPU, checking the resulting
-//! buffers against expected values. This module ports the underlying
-//! algorithms to CPU models with the same shape: a page allocator with
-//! free/defragment behaviour ([`PageAllocator`]), tilemap page masks
-//! ([`PageMask`]), shift/tag-update bookkeeping for shadow tiles
-//! ([`ShadowTiles`]), surfel bucketing by projection cell ([`SurfelList`])
-//! and a monotone LUT generator ([`generate_lut`]). Every upstream case is
-//! registered in [`TEST_CASES`]. What is not ported is GPU dispatch and
-//! buffer read-back; results are computed directly.
+// Rust conversion of `source/blender/draw/tests/eevee_test.cc`.
+//
+// Upstream these cases drive EEVEE's shadow tile/page management, surfel
+// list building and LUT generation on a GPU, checking the resulting
+// buffers against expected values. This module ports the underlying
+// algorithms to CPU models with the same shape: a page allocator with
+// free/defragment behaviour ([`PageAllocator`]), tilemap page masks
+// ([`PageMask`]), shift/tag-update bookkeeping for shadow tiles
+// ([`ShadowTiles`]), surfel bucketing by projection cell ([`SurfelList`])
+// and a monotone LUT generator ([`generate_lut`]). Every upstream case is
+// registered in [`TEST_CASES`]. What is not ported is GPU dispatch and
+// buffer read-back; results are computed directly.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/tests/eevee_test.cc";

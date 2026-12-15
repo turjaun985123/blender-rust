@@ -1,10 +1,10 @@
-//! Rust mirror of Blender's `GPU_capabilities.hh`: the reported
-//! implementation limits of the active backend, the driver workarounds
-//! that are switched on, and the optional features code may rely on.
-//! Upstream these are free functions reading global backend state; here
-//! the state is an explicit [`Capabilities`] value and every query is a
-//! method on it, so limits can be fabricated in tests and the derived
-//! heuristics (safe texture size, clamped resolution) stay pure.
+// Rust mirror of Blender's `GPU_capabilities.hh`: the reported
+// implementation limits of the active backend, the driver workarounds
+// that are switched on, and the optional features code may rely on.
+// Upstream these are free functions reading global backend state; here
+// the state is an explicit [`Capabilities`] value and every query is a
+// method on it, so limits can be fabricated in tests and the derived
+// heuristics (safe texture size, clamped resolution) stay pure.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_capabilities.hh";
 pub const ORIGINAL_LINES: u32 = 86;

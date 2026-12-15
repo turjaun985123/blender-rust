@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache.cc";
 pub const ORIGINAL_LINES: u32 = 654;
 pub const STATUS: &str = "written-partial: per-type batch-cache dispatch as routing plans; GPU batch creation in impl files";
 
-//! Common batch-cache API: dispatch by object type to the per-type caches,
-//! validation/generation/freeing, wire-data VBO, attribute aliases.
+// Common batch-cache API: dispatch by object type to the per-type caches,
+// validation/generation/freeing, wire-data VBO, attribute aliases.
 
 pub const VCLASS_LIGHT_AREA_SHAPE: u32 = 1 << 0;
 pub const VCLASS_LIGHT_SPOT_SHAPE: u32 = 1 << 1;

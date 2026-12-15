@@ -1,6 +1,6 @@
-//! Rust mirror of `engines/eevee/eevee_camera.hh`.
-//! CPU-mirror: cubeface matrices, CameraData comparison, Camera state
-//! and getters over stand-in data. Matrices column-major [f32; 16].
+// Rust mirror of `engines/eevee/eevee_camera.hh`.
+// CPU-mirror: cubeface matrices, CameraData comparison, Camera state
+// and getters over stand-in data. Matrices column-major [f32; 16].
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

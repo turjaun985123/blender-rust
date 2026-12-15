@@ -1,7 +1,7 @@
-//! BSL symbol construction: walks the AST building scopes, classes,
-//! functions and variables, resolving inheritance, entry-point resources,
-//! enums, templates and structured bindings. AST nodes are stand-in
-//! declaration records; the symbol table is an index arena.
+// BSL symbol construction: walks the AST building scopes, classes,
+// functions and variables, resolving inheritance, entry-point resources,
+// enums, templates and structured bindings. AST nodes are stand-in
+// declaration records; the symbol table is an index arena.
 
 use std::collections::HashMap;
 

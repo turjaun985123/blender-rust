@@ -1,7 +1,7 @@
-//! Render graph: nodes referring to resources they read/modify, with
-//! versioned links; submission selects nodes (scheduler), then records
-//! barriers and commands (command builder). Threading: the tracker mutex
-//! is held briefly while adding nodes, longer during execution.
+// Render graph: nodes referring to resources they read/modify, with
+// versioned links; submission selects nodes (scheduler), then records
+// barriers and commands (command builder). Threading: the tracker mutex
+// is held briefly while adding nodes, longer during execution.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_render_graph.hh";
 pub const ORIGINAL_LINES: u32 = 404;

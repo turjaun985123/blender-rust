@@ -1,5 +1,5 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/type_checker.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/type_checker.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/type_checker.hh";
 pub const ORIGINAL_LINES: u32 = 68;
 pub const STATUS: &str = "written";

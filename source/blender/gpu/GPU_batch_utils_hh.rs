@@ -1,10 +1,10 @@
-//! Rust mirror of Blender's `GPU_batch_utils.hh`: small geometry builders
-//! that produce ready-to-draw batches — decoding the byte-packed 2D icon
-//! polygons into triangles or wire segments, the unit cube, and the
-//! latitude/longitude sphere. Upstream these return backend batches; here
-//! each builder returns the CPU-side geometry (positions plus indices)
-//! a backend batch would be created from, so the decoding and mapping
-//! arithmetic is exercised directly.
+// Rust mirror of Blender's `GPU_batch_utils.hh`: small geometry builders
+// that produce ready-to-draw batches — decoding the byte-packed 2D icon
+// polygons into triangles or wire segments, the unit cube, and the
+// latitude/longitude sphere. Upstream these return backend batches; here
+// each builder returns the CPU-side geometry (positions plus indices)
+// a backend batch would be created from, so the decoding and mapping
+// arithmetic is exercised directly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/GPU_batch_utils.hh";
 pub const ORIGINAL_LINES: u32 = 54;

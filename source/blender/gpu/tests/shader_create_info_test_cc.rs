@@ -1,7 +1,7 @@
-//! GPU test cases from `shader_create_info_test.cc` over a stand-in device.
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// GPU test cases from `shader_create_info_test.cc` over a stand-in device.
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/shader_create_info_test.cc";
 pub const ORIGINAL_LINES: u32 = 118;

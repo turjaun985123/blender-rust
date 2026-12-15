@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/draw/CMakeLists.txt` (draw module build).
-//! CPU-mirror: build description as descriptors/tables; lists by group,
-//! count and representative entries plus expansion rules. No build is run.
+// Rust mirror of `source/blender/draw/CMakeLists.txt` (draw module build).
+// CPU-mirror: build description as descriptors/tables; lists by group,
+// count and representative entries plus expansion rules. No build is run.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/CMakeLists.txt";

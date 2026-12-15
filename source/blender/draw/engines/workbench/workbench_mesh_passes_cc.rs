@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_mesh_passes.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_mesh_passes.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_mesh_passes.cc";
 pub const ORIGINAL_LINES: u32 = 387;
 pub const STATUS: &str = "written-partial: GPU pass/framebuffer submissions recorded as ordered plans";
 
-//! Mesh, opaque, transparent (OIT) and transparent-depth passes.
-//! State bits and stencil values mirror upstream exactly as named flags.
+// Mesh, opaque, transparent (OIT) and transparent-depth passes.
+// State bits and stencil values mirror upstream exactly as named flags.
 
 pub const STENCIL_BACKGROUND: u8 = 0;
 pub const STENCIL_OBJECT: u8 = 1 << 0;

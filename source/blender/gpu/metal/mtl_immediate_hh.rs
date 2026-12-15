@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_immediate.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_immediate.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_immediate.hh";
 pub const ORIGINAL_LINES: u32 = 45;
 pub const STATUS: &str = "written";
 
-//! Immediate-mode drawing state: a context handle, the current temporary
-//! allocation, translated primitive mode/type and a recording flag.
+// Immediate-mode drawing state: a context handle, the current temporary
+// allocation, translated primitive mode/type and a recording flag.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MtlPrimitiveType { Point, Line, LineStrip, Triangle, TriangleStrip }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

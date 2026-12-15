@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_attributes.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_attributes.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_attributes.cc";
 pub const ORIGINAL_LINES: u32 = 39;
 pub const STATUS: &str = "written";
 
-//! Attribute request set operations with the GPU attribute cap.
+// Attribute request set operations with the GPU attribute cap.
 
 use std::collections::BTreeSet;
 

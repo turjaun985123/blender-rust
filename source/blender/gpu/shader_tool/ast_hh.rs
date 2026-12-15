@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/gpu/shader_tool/ast.hh`.
-//! Immutable AST arena: node data with parent/sibling/child links and
-//! token ranges, typeless `Node` handle, and typed node wrappers with
-//! their accessors. Traversal is source-order based, as upstream.
+// Rust mirror of `source/blender/gpu/shader_tool/ast.hh`.
+// Immutable AST arena: node data with parent/sibling/child links and
+// token ranges, typeless `Node` handle, and typed node wrappers with
+// their accessors. Traversal is source-order based, as upstream.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/ast.hh";
 pub const ORIGINAL_LINES: u32 = 1501;
 pub const STATUS: &str = "written";

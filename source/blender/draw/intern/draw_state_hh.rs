@@ -1,10 +1,10 @@
-//! Rust port of the draw pipeline state bits and their translation to
-//! GPU-module enums.
-//!
-//! Several fields are multi-bit selectors (depth test, blend mode,
-//! stencil operation/test, stencil write kind) packed into one word;
-//! the `to_*` functions decode exactly one field each, falling back to
-//! the "none" value for unrecognized combinations, as upstream does.
+// Rust port of the draw pipeline state bits and their translation to
+// GPU-module enums.
+//
+// Several fields are multi-bit selectors (depth test, blend mode,
+// stencil operation/test, stencil write kind) packed into one word;
+// the `to_*` functions decode exactly one field each, falling back to
+// the "none" value for unrecognized combinations, as upstream does.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_state.hh";
 pub const ORIGINAL_LINES: u32 = 225;

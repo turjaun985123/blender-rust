@@ -1,8 +1,8 @@
-//! Compute dispatch entry points: bind the shader (with specialization
-//! constants), validate image bindings in debug builds, then dispatch
-//! directly or through an indirect argument buffer.
-//!
-//! Native dispatch is recorded as actions over stand-in handles.
+// Compute dispatch entry points: bind the shader (with specialization
+// constants), validate image bindings in debug builds, then dispatch
+// directly or through an indirect argument buffer.
+//
+// Native dispatch is recorded as actions over stand-in handles.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_compute.cc";
 pub const ORIGINAL_LINES: u32 = 44;

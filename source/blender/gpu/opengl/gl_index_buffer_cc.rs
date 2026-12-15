@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_index_buffer.cc`.
-//! GL calls recorded as actions; upload/copy logic is upstream's.
+// Rust mirror of `source/blender/gpu/opengl/gl_index_buffer.cc`.
+// GL calls recorded as actions; upload/copy logic is upstream's.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_index_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 165;
 pub const STATUS: &str =

@@ -1,9 +1,9 @@
-//! Builtin shaders: name resolution with clipping variants, lazy creation, warm-up and teardown.
-//!
-//! Backend logic over stand-in handles. Native GPU work is recorded as
-//! action values for a future backend to replay; nothing here talks to a
-//! device. Shader text, where present, is an own-word descriptor string
-//! paired with binding descriptors and a CPU mirror of the logic.
+// Builtin shaders: name resolution with clipping variants, lazy creation, warm-up and teardown.
+//
+// Backend logic over stand-in handles. Native GPU work is recorded as
+// action values for a future backend to replay; nothing here talks to a
+// device. Shader text, where present, is an own-word descriptor string
+// paired with binding descriptors and a CPU mirror of the logic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_shader_builtin.cc";
 pub const ORIGINAL_LINES: u32 = 315;

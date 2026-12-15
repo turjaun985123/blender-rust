@@ -1,4 +1,4 @@
-//! Rust equivalent of upstream `source/blender/draw/intern/draw_view.hh` (write-only conversion).
+// Rust equivalent of upstream `source/blender/draw/intern/draw_view.hh` (write-only conversion).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view.hh";
 pub const ORIGINAL_LINES: u32 = 275;

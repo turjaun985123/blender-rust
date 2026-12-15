@@ -1,12 +1,12 @@
-//! Rust conversion of `source/blender/draw/tests/draw_testing.cc`.
-//!
-//! Upstream this file implements `SetUp`/`TearDown` for the three backend
-//! fixtures declared in the companion header: the base GPU fixture runs
-//! first on setup and last on teardown, with the draw-engine mutexes
-//! initialised in between. Here that ordering is an explicit, inspectable
-//! event log ([`FixtureEvent`]) driven through a shared [`DrawMutexState`]
-//! stand-in for the engine-wide mutexes, so a runner can verify the exact
-//! sequence — and that mutex initialisation is balanced — without a GPU.
+// Rust conversion of `source/blender/draw/tests/draw_testing.cc`.
+//
+// Upstream this file implements `SetUp`/`TearDown` for the three backend
+// fixtures declared in the companion header: the base GPU fixture runs
+// first on setup and last on teardown, with the draw-engine mutexes
+// initialised in between. Here that ordering is an explicit, inspectable
+// event log ([`FixtureEvent`]) driven through a shared [`DrawMutexState`]
+// stand-in for the engine-wide mutexes, so a runner can verify the exact
+// sequence — and that mutex initialisation is balanced — without a GPU.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/tests/draw_testing.cc";

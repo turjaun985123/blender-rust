@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_paint_weight.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Weight paint overlay: color ramp, alert color, contour grid lines.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_paint_weight.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Weight paint overlay: color ramp, alert color, contour grid lines.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_paint_weight.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 198;

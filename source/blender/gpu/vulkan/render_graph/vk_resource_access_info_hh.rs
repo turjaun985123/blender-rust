@@ -1,6 +1,6 @@
-//! Access descriptions for draw/dispatch nodes. Bound resources live in the
-//! state manager; a node records how it touches them here, and building its
-//! render-graph links turns these entries into versioned links.
+// Access descriptions for draw/dispatch nodes. Bound resources live in the
+// state manager; a node records how it touches them here, and building its
+// render-graph links turns these entries into versioned links.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_resource_access_info.hh";
 pub const ORIGINAL_LINES: u32 = 73;

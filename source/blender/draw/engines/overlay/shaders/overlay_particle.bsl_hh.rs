@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_particle.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Particle overlay: dots, hair strands, and shape wireframes (axis/cross/circle).
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_particle.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Particle overlay: dots, hair strands, and shape wireframes (axis/cross/circle).
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_particle.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 345;

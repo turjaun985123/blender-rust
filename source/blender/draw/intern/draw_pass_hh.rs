@@ -1,10 +1,10 @@
-//! Rust port of the draw pass command-recording API.
-//!
-//! A pass records headers plus commands; sub-passes are nested
-//! records sharing the parent's shader state at creation. Submission
-//! walks headers in order and emits operations into a recording
-//! state instead of issuing GPU calls. Named resource binds resolve
-//! slots through the bound shader's interface record.
+// Rust port of the draw pass command-recording API.
+//
+// A pass records headers plus commands; sub-passes are nested
+// records sharing the parent's shader state at creation. Submission
+// walks headers in order and emits operations into a recording
+// state instead of issuing GPU calls. Named resource binds resolve
+// slots through the bound shader's interface record.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_pass.hh";
 pub const ORIGINAL_LINES: u32 = 1681;

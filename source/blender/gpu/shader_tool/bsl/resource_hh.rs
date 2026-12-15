@@ -1,6 +1,6 @@
-//! BSL resource classification: the kind of shader resource an attribute
-//! declares, which resource table it belongs to, and the parsed attribute
-//! payload. Expression/attribute nodes are string stand-ins.
+// BSL resource classification: the kind of shader resource an attribute
+// declares, which resource table it belongs to, and the parsed attribute
+// payload. Expression/attribute nodes are string stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/resource.hh";
 pub const ORIGINAL_LINES: u32 = 176;

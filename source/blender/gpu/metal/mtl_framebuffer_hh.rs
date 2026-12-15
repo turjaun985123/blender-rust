@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_framebuffer.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_framebuffer.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_framebuffer.hh";
 pub const ORIGINAL_LINES: u32 = 259;
 pub const STATUS: &str = "written-partial: render-pass descriptor objects are stand-in configs; attachment/state logic fully mirrored";
 
-//! Framebuffer declaration: colour/depth/stencil attachments with load/
-//! store actions, clear values, dirty tracking and descriptor configs.
+// Framebuffer declaration: colour/depth/stencil attachments with load/
+// store actions, clear values, dirty tracking and descriptor configs.
 pub const GPU_FB_MAX_COLOR_ATTACHMENT: usize = 8;
 pub const MTL_FB_CONFIG_MAX: usize = 4; // load/store config variants cached
 

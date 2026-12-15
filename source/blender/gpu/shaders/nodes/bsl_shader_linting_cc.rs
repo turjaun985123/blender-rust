@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/gpu/shaders/nodes/bsl_shader_linting.cc`.
-//! Shader/BSL source is embedded (comments stripped) with stage,
-//! include, binding and function descriptors plus a CPU math mirror
-//! where feasible. Self-contained; no external crates.
+// Rust equivalent of upstream `source/blender/gpu/shaders/nodes/bsl_shader_linting.cc`.
+// Shader/BSL source is embedded (comments stripped) with stage,
+// include, binding and function descriptors plus a CPU math mirror
+// where feasible. Self-contained; no external crates.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shaders/nodes/bsl_shader_linting.cc";
 pub const ORIGINAL_LINES: u32 = 171;
 pub const STATUS: &str = "written";

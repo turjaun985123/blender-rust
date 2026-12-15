@@ -1,10 +1,10 @@
-//! Draw batch-cache interface declarations.
-//!
-//! Self-contained Rust stand-in for the upstream header: every declared
-//! entry point is represented either as a typed request recorded by
-//! [`CacheRegistry`] or as a plain data description. No GPU object is
-//! created here; callers in the sibling implementation modules own the
-//! actual extraction and record uploads themselves.
+// Draw batch-cache interface declarations.
+//
+// Self-contained Rust stand-in for the upstream header: every declared
+// entry point is represented either as a typed request recorded by
+// [`CacheRegistry`] or as a plain data description. No GPU object is
+// created here; callers in the sibling implementation modules own the
+// actual extraction and record uploads themselves.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl.hh";
 pub const ORIGINAL_LINES: u32 = 362;

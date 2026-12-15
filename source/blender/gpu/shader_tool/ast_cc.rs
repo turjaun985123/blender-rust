@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/shader_tool/ast.cc`.
-//! Node handle implementation: sibling/parent/child navigation, token
-//! ranges and text, AST pretty-printing, and node-type names.
+// Rust mirror of `source/blender/gpu/shader_tool/ast.cc`.
+// Node handle implementation: sibling/parent/child navigation, token
+// ranges and text, AST pretty-printing, and node-type names.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/ast.cc";
 pub const ORIGINAL_LINES: u32 = 534;
 pub const STATUS: &str = "written-partial: token/parser machinery and stdout printing are stand-ins (print_ast returns a String); traversal, location, type names and display rules are exact";

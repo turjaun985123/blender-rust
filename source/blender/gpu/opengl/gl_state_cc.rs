@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_state.cc`.
-//! Diff-based state application, blend/depth/stencil tables, texture and
-//! image bind stacks with multi-bind, barriers and fences. GL calls
-//! recorded as actions.
+// Rust mirror of `source/blender/gpu/opengl/gl_state.cc`.
+// Diff-based state application, blend/depth/stencil tables, texture and
+// image bind stacks with multi-bind, barriers and fences. GL calls
+// recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_state.cc";
 pub const ORIGINAL_LINES: u32 = 655;
 pub const STATUS: &str =

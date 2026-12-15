@@ -1,6 +1,6 @@
-//! BSL source locations: a token position rendered for diagnostics and
-//! ordered across `#include` hierarchies. The stand-in token carries the
-//! filename/line/column/index/include id the upstream token exposes.
+// BSL source locations: a token position rendered for diagnostics and
+// ordered across `#include` hierarchies. The stand-in token carries the
+// filename/line/column/index/include id the upstream token exposes.
 
 use std::cmp::Ordering;
 use std::fmt;

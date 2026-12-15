@@ -1,9 +1,9 @@
-//! Rust port of the PBVH shared-buffer range allocator.
-//!
-//! Nodes acquire sub-ranges of one growing GPU buffer. Released ranges
-//! are kept for reuse; adjacent free ranges are merged lazily, on the
-//! first acquisition after a batch of releases. Growth is the expensive
-//! event callers watch for by comparing `size` between frames.
+// Rust port of the PBVH shared-buffer range allocator.
+//
+// Nodes acquire sub-ranges of one growing GPU buffer. Released ranges
+// are kept for reuse; adjacent free ranges are merged lazily, on the
+// first acquisition after a batch of releases. Growth is the expensive
+// event callers watch for by comparing `size` between frames.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_pbvh_allocator.hh";
 pub const ORIGINAL_LINES: u32 = 159;

@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_engine.h` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_engine.h` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_engine.h";
 pub const ORIGINAL_LINES: u32 = 28;
 pub const STATUS: &str = "written";
 
-//! Public engine entry point declarations.
+// Public engine entry point declarations.
 
 /// Render-engine type descriptor stand-in (idname/name/flags).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

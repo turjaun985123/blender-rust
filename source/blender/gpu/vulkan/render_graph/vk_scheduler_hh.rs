@@ -1,7 +1,7 @@
-//! Scheduler interface: selects render-graph nodes and reorders them so
-//! transfers/dispatches sit outside rendering scopes where possible.
-//! (Dependency-driven pruning of unneeded nodes is not implemented
-//! upstream yet; selection is all nodes in insertion order.)
+// Scheduler interface: selects render-graph nodes and reorders them so
+// transfers/dispatches sit outside rendering scopes where possible.
+// (Dependency-driven pruning of unneeded nodes is not implemented
+// upstream yet; selection is all nodes in insertion order.)
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_scheduler.hh";
 pub const ORIGINAL_LINES: u32 = 117;

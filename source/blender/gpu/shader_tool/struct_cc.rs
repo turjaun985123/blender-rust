@@ -1,13 +1,13 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/struct.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Struct/class lowering over a text stand-in for the token parser:
-//! `class` -> `struct`, constructor/forward-declaration lints, generated
-//! default constructors (`ctor_`), implicit-member `this->` insertion with
-//! shadowing lint, `this` keyword lowering, method definitions moved out of
-//! structs (static folding, `_` prefix, `this_` parameter, prototypes),
-//! `_ctor` fixup, method calls `a.fn(b)` -> `_fn(a, b)`, structured
-//! bindings, and method forward-declaration relocation.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/struct.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Struct/class lowering over a text stand-in for the token parser:
+// `class` -> `struct`, constructor/forward-declaration lints, generated
+// default constructors (`ctor_`), implicit-member `this->` insertion with
+// shadowing lint, `this` keyword lowering, method definitions moved out of
+// structs (static folding, `_` prefix, `this_` parameter, prototypes),
+// `_ctor` fixup, method calls `a.fn(b)` -> `_fn(a, b)`, structured
+// bindings, and method forward-declaration relocation.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/struct.cc";

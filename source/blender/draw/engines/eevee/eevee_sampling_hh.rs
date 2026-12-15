@@ -1,8 +1,8 @@
-//! Sampling state: sample counts, interactive/static accumulation, clamp/scale queries and distribution samplers.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Sampling state: sample counts, interactive/static accumulation, clamp/scale queries and distribution samplers.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_sampling.hh";

@@ -1,6 +1,6 @@
-//! Shared Vulkan conversions: texture/vertex/shader formats, aspects,
-//! image and view types, swizzles, clear values, topology/culling/sampler
-//! modes, descriptor types and image create/usage flags.
+// Shared Vulkan conversions: texture/vertex/shader formats, aspects,
+// image and view types, swizzles, clear values, topology/culling/sampler
+// modes, descriptor types and image create/usage flags.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_common.cc";
 pub const ORIGINAL_LINES: u32 = 989;

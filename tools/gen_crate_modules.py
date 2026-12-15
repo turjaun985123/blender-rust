@@ -19,6 +19,16 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main() -> int:
     mirror_dir, crate_dir = sys.argv[1], sys.argv[2]
+    # Optional: --exclude <relative/path.rs> (repeatable) for giant data
+    # tables wired as their own isolated data crates instead.
+    excludes = set()
+    args = sys.argv[3:]
+    while args:
+        if args[0] == "--exclude" and len(args) > 1:
+            excludes.add(args[1])
+            args = args[2:]
+        else:
+            raise SystemExit(f"unknown argument: {args[0]}")
     mirror_abs = os.path.join(REPO, mirror_dir)
     lib_rs = os.path.join(REPO, crate_dir, "src", "lib.rs")
     os.makedirs(os.path.dirname(lib_rs), exist_ok=True)
@@ -28,7 +38,9 @@ def main() -> int:
         dirs.sort()
         for name in sorted(names):
             if name.endswith(".rs"):
-                files.append(os.path.relpath(os.path.join(root, name), mirror_abs))
+                rel = os.path.relpath(os.path.join(root, name), mirror_abs)
+                if rel not in excludes:
+                    files.append(rel)
     files.sort()
 
     seen = {}

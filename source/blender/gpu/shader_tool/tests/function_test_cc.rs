@@ -1,13 +1,13 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/function_test.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! `StructMethods`, `VirtualMethods`, `DefaultArguments`,
-//! `FunctionOverloads` and `ForwardDecl` tests: every upstream case
-//! (input + expected error) is tabled, with a local checker stand-in for
-//! shadowing/swizzle/virtual-call/pure-virtual/redefinition rules and the
-//! key transforms (method lowering, default-argument overloads, overload
-//! renaming, forward-declaration flattening). Exact expected output is
-//! represented by a required substring per success case.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/function_test.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// `StructMethods`, `VirtualMethods`, `DefaultArguments`,
+// `FunctionOverloads` and `ForwardDecl` tests: every upstream case
+// (input + expected error) is tabled, with a local checker stand-in for
+// shadowing/swizzle/virtual-call/pure-virtual/redefinition rules and the
+// key transforms (method lowering, default-argument overloads, overload
+// renaming, forward-declaration flattening). Exact expected output is
+// represented by a required substring per success case.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/function_test.cc";

@@ -1,9 +1,9 @@
-//! GPU/CPU profile report: Chrome-trace-style JSON events, one process
-//! lane for GPU work and one for CPU work, thread ids assigned in order
-//! of first appearance. Timestamps arrive in nanoseconds and are emitted
-//! in microseconds.
-//!
-//! Output accumulates in a string buffer (the file sink is the caller's).
+// GPU/CPU profile report: Chrome-trace-style JSON events, one process
+// lane for GPU work and one for CPU work, thread ids assigned in order
+// of first appearance. Timestamps arrive in nanoseconds and are emitted
+// in microseconds.
+//
+// Output accumulates in a string buffer (the file sink is the caller's).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_profile_report.hh";
 pub const ORIGINAL_LINES: u32 = 96;

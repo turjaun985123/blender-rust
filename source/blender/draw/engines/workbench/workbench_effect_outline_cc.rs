@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_outline.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_outline.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_effect_outline.cc";
 pub const ORIGINAL_LINES: u32 = 50;
 pub const STATUS: &str = "written-partial: GPU pass submission recorded as plan";
 
-//! Outline effect: samples the object-id buffer to detect object outlines.
+// Outline effect: samples the object-id buffer to detect object outlines.
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct OutlinePlan {

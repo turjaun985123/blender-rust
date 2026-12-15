@@ -1,5 +1,5 @@
-//! Push-constant layout/data tests: std430 placement with std140 buffer
-//! spill, GLSL declaration and padded data writes over local stand-ins.
+// Push-constant layout/data tests: std430 placement with std140 buffer
+// spill, GLSL declaration and padded data writes over local stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/tests/vk_push_constants_test.cc";
 pub const ORIGINAL_LINES: u32 = 232;

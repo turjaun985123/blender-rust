@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/type_checker.cc`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Pratt parser + symbol tables become a typed expression tree and
-//! identifier tables; operator/constexpr semantics are mirrored.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/type_checker.cc`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Pratt parser + symbol tables become a typed expression tree and
+// identifier tables; operator/constexpr semantics are mirrored.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/type_checker.cc";
 pub const ORIGINAL_LINES: u32 = 906;
 pub const STATUS: &str = "written-partial: AST/symbol/operator-table wiring (stand-ins)";

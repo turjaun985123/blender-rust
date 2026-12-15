@@ -1,7 +1,7 @@
-//! BSL class layout: flattened member enumeration, base-class access paths
-//! and conversion indices, and std140/std430 size/alignment computation
-//! with implicit-padding diagnostics. Member/class graphs are stand-in
-//! records keyed by identifier.
+// BSL class layout: flattened member enumeration, base-class access paths
+// and conversion indices, and std140/std430 size/alignment computation
+// with implicit-padding diagnostics. Member/class graphs are stand-in
+// records keyed by identifier.
 
 use std::collections::HashMap;
 

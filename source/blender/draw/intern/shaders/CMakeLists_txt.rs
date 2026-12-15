@@ -1,4 +1,4 @@
-//! Rust equivalent of upstream `source/blender/draw/intern/shaders/CMakeLists.txt` (write-only conversion).
+// Rust equivalent of upstream `source/blender/draw/intern/shaders/CMakeLists.txt` (write-only conversion).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/shaders/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 29;

@@ -1,7 +1,7 @@
-//! Rust port of the subdivision compute-shader binding slots.
-//!
-//! Every constant is a storage-buffer slot shared between the host
-//! dispatch code and the GLSL compute shaders, grouped by pass.
+// Rust port of the subdivision compute-shader binding slots.
+//
+// Every constant is a storage-buffer slot shared between the host
+// dispatch code and the GLSL compute shaders, grouped by pass.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_subdiv_defines.hh";
 pub const ORIGINAL_LINES: u32 = 81;

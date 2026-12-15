@@ -1,7 +1,7 @@
-//! Rust port of Blender's draw text-cache declarations.
-//!
-//! The cache itself lives in the companion translation unit; this file
-//! carries the flag values and the record types crossing that boundary.
+// Rust port of Blender's draw text-cache declarations.
+//
+// The cache itself lives in the companion translation unit; this file
+// carries the flag values and the record types crossing that boundary.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_manager_text.hh";
 pub const ORIGINAL_LINES: u32 = 54;

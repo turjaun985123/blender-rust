@@ -1,8 +1,8 @@
-//! Mesh draw batch cache over stand-in mesh geometry: surface, edit,
-//! UV-edit, selection, paint-overlay and wire batches, with the
-//! upstream buffer/batch flag bookkeeping. Extraction (triangulation,
-//! loose geometry, facedots, UV stretch) is real; GPU uploads and
-//! BLAS/subdivision work are recorded requests.
+// Mesh draw batch cache over stand-in mesh geometry: surface, edit,
+// UV-edit, selection, paint-overlay and wire batches, with the
+// upstream buffer/batch flag bookkeeping. Extraction (triangulation,
+// loose geometry, facedots, UV stretch) is real; GPU uploads and
+// BLAS/subdivision work are recorded requests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 1810;

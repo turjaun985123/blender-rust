@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_shader.cc`.
-//! GLSL code generation (resources/interfaces/layouts/patches),
-//! stage compilation, specialization program cache and the subprocess
-//! compiler worker protocol, over stand-ins with GL calls recorded.
+// Rust mirror of `source/blender/gpu/opengl/gl_shader.cc`.
+// GLSL code generation (resources/interfaces/layouts/patches),
+// stage compilation, specialization program cache and the subprocess
+// compiler worker protocol, over stand-ins with GL calls recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_shader.cc";
 pub const ORIGINAL_LINES: u32 = 1974;
 pub const STATUS: &str =

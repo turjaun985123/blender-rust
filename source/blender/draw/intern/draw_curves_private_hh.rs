@@ -1,8 +1,8 @@
-//! Curves evaluation cache, particle draw source and shader kinds.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_curves_private.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Curves evaluation cache, particle draw source and shader kinds.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_curves_private.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_curves_private.hh";
 pub const ORIGINAL_LINES: u32 = 280;

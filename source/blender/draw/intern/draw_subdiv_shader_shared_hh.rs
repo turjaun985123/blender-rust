@@ -1,7 +1,7 @@
-//! Rust port of the host/shader shared subdivision records.
-//!
-//! Layouts follow the `[[host_shared]]` structs: `bool32` fields are
-//! 32-bit, and padding fields are kept so sizes match the GPU blocks.
+// Rust port of the host/shader shared subdivision records.
+//
+// Layouts follow the `[[host_shared]]` structs: `bool32` fields are
+// 32-bit, and padding fields are kept so sizes match the GPU blocks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_subdiv_shader_shared.hh";
 pub const ORIGINAL_LINES: u32 = 105;

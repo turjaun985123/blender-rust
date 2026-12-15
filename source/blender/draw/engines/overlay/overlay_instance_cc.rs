@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/overlay_instance.cc` (write-only conversion, commit 7d892b4e).
-//! Overlay pass/state/shader tables and logic over stand-ins; CPU mirror of the gating/colour/geometry decisions. Tests written, not run (standing no-build order). No verbatim C++.
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/overlay_instance.cc` (write-only conversion, commit 7d892b4e).
+// Overlay pass/state/shader tables and logic over stand-ins; CPU mirror of the gating/colour/geometry decisions. Tests written, not run (standing no-build order). No verbatim C++.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/overlay_instance.cc";
 pub const ORIGINAL_LINES: u32 = 1250;

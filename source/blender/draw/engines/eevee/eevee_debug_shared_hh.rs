@@ -1,5 +1,5 @@
-//! Rust mirror of `engines/eevee/eevee_debug_shared.hh`.
-//! Host/shader-shared debug modes for `G.debug_value` (reserved 1-30).
+// Rust mirror of `engines/eevee/eevee_debug_shared.hh`.
+// Host/shader-shared debug modes for `G.debug_value` (reserved 1-30).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

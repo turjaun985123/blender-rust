@@ -1,8 +1,8 @@
-//! Motion-blur module state: shutter time-steps, post-fx tile passes and dispatch sizes. Scene samples accumulate over shutter time, coupled with a feature-aware post filter.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Motion-blur module state: shutter time-steps, post-fx tile passes and dispatch sizes. Scene samples accumulate over shutter time, coupled with a feature-aware post filter.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_motion_blur.hh";

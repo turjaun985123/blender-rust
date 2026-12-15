@@ -1,7 +1,7 @@
-//! EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
-//! GPU execution, texture objects and pipeline creation live outside this
-//! file; the types below describe bindings/state and reproduce the math
-//! over plain stand-in values so behaviour can be reasoned about on CPU.
+// EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
+// GPU execution, texture objects and pipeline creation live outside this
+// file; the types below describe bindings/state and reproduce the math
+// over plain stand-in values so behaviour can be reasoned about on CPU.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_fast_gi.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 1138;
 pub const STATUS: &str = "written-partial: screen-space ray marching, spherical-harmonic projection and tile scan/denoise scheduling simplified to bitmask/visibility/weight mirrors";

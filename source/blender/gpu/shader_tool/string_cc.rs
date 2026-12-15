@@ -1,11 +1,11 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/string.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! String/assert/printf lowering over a text stand-in for the token parser:
-//! merge adjacent string literals, turn `assert` into a guarded `printf`
-//! (or erase it when shader asserts are disabled), replace string literals
-//! by their 32-bit hash while recording printf formats in metadata, and
-//! unroll `printf` into nested `print_data(print_start(n), ...)` calls.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/string.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// String/assert/printf lowering over a text stand-in for the token parser:
+// merge adjacent string literals, turn `assert` into a guarded `printf`
+// (or erase it when shader asserts are disabled), replace string literals
+// by their 32-bit hash while recording printf formats in metadata, and
+// unroll `printf` into nested `print_data(print_start(n), ...)` calls.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/string.cc";

@@ -1,8 +1,8 @@
-//! GPU debug groups and frame capture: a per-context name stack gated by
-//! the debug/profiling flags, capture begin/end with a finish at each
-//! boundary, capture scopes, and image-format binding validation.
-//!
-//! Backend debug markers are recorded as actions.
+// GPU debug groups and frame capture: a per-context name stack gated by
+// the debug/profiling flags, capture begin/end with a finish at each
+// boundary, capture scopes, and image-format binding validation.
+//
+// Backend debug markers are recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_debug.cc";
 pub const ORIGINAL_LINES: u32 = 226;

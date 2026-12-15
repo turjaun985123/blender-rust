@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_interface.mm";
 pub const ORIGINAL_LINES: u32 = 208;
 pub const STATUS: &str = "written-partial: native argument-encoder creation recorded as action; layout/name-table construction is a CPU mirror";
 
-//! Building the shader interface from create-info: uniforms get locations,
-//! resources get slots, image/sampler names are interned, and the sampler
-//! argument encoder is created on demand.
+// Building the shader interface from create-info: uniforms get locations,
+// resources get slots, image/sampler names are interned, and the sampler
+// argument encoder is created on demand.
 pub const MTL_MAX_BUFFER_BINDINGS: u32 = 31;
 pub const MTL_MAX_IMAGE_SLOTS: usize = 8;
 pub const MTL_MAX_SAMPLER_SLOTS: usize = 16;

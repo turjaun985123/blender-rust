@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/gpu/intern/gpu_batch.cc`.
-//! Upstream commit: 7d892b4e. Batch lifecycle, ownership flags, draw-parameter computation and draw recording.
-//! Backend/device calls are recorded as actions over CPU stand-ins;
-//! no GL/Vulkan/Metal call is issued. Original behaviour reimplemented
-//! in own words; no copied upstream code. Written, unverified (no build).
+// Rust port of upstream Blender file `source/blender/gpu/intern/gpu_batch.cc`.
+// Upstream commit: 7d892b4e. Batch lifecycle, ownership flags, draw-parameter computation and draw recording.
+// Backend/device calls are recorded as actions over CPU stand-ins;
+// no GL/Vulkan/Metal call is issued. Original behaviour reimplemented
+// in own words; no copied upstream code. Written, unverified (no build).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_batch.cc";

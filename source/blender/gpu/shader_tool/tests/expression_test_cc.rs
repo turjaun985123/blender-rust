@@ -1,9 +1,9 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/expression_test.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The `ExpressionParser` test: a local integer-expression evaluator
-//! stand-in (the parser under test lives in `expression.hh`) plus every
-//! upstream case, grouped as upstream, asserted in `#[cfg(test)]`.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/tests/expression_test.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The `ExpressionParser` test: a local integer-expression evaluator
+// stand-in (the parser under test lives in `expression.hh`) plus every
+// upstream case, grouped as upstream, asserted in `#[cfg(test)]`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/tests/expression_test.cc";

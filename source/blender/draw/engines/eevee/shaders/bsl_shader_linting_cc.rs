@@ -1,9 +1,9 @@
-//! Shader lint translation unit: every BSL header compiled as C++ for syntax checking.
-//!
-//! Own-word Rust mirror: shader/pass descriptors, binding and state
-//! tables, and CPU-side logic over plain stand-in types. No GPU calls
-//! are made here; a backend consumes these descriptions later.
-//! Written, not verified (write-only program: no build was run).
+// Shader lint translation unit: every BSL header compiled as C++ for syntax checking.
+//
+// Own-word Rust mirror: shader/pass descriptors, binding and state
+// tables, and CPU-side logic over plain stand-in types. No GPU calls
+// are made here; a backend consumes these descriptions later.
+// Written, not verified (write-only program: no build was run).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/bsl_shader_linting.cc";

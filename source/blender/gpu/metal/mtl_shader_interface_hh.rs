@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader_interface.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader_interface.hh";
 pub const ORIGINAL_LINES: u32 = 143;
 pub const STATUS: &str = "written";
 
-//! Shader interface declaration: binding layout, name table offsets for
-//! images/samplers, builtin usage bits and the argument encoder handle.
+// Shader interface declaration: binding layout, name table offsets for
+// images/samplers, builtin usage bits and the argument encoder handle.
 pub const MTL_MAX_BUFFER_BINDINGS: u32 = 31;
 pub const MTL_MAX_IMAGE_SLOTS: usize = 8;
 pub const MTL_MAX_SAMPLER_SLOTS: usize = 16;

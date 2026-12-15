@@ -1,8 +1,8 @@
-//! Chooses view-transform / look / render color settings per editor space.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_color_management.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Chooses view-transform / look / render color settings per editor space.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_color_management.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_color_management.cc";
 pub const ORIGINAL_LINES: u32 = 165;

@@ -1,10 +1,10 @@
-//! GPU materials: creation from node trees or callbacks, pass/shader
-//! access, status and flags, uniform buffer, attribute/texture lists,
-//! output links (surface/volume/displacement/thickness/AOV/compositor),
-//! and the color-ramp / sky texture builders.
-//!
-//! Node-tree evaluation and backend textures are stand-ins recorded as
-//! actions; ramp/sky pixel rows are built on the CPU mirror.
+// GPU materials: creation from node trees or callbacks, pass/shader
+// access, status and flags, uniform buffer, attribute/texture lists,
+// output links (surface/volume/displacement/thickness/AOV/compositor),
+// and the color-ramp / sky texture builders.
+//
+// Node-tree evaluation and backend textures are stand-ins recorded as
+// actions; ramp/sky pixel rows are built on the CPU mirror.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_material.cc";
 pub const ORIGINAL_LINES: u32 = 618;

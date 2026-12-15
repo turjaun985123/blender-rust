@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/shader_tool/attribute.cc`.
-//! Attribute linting (token and AST variants), noop-attribute lowering
-//! and attribute-sequence merging, over token/AST stand-ins.
+// Rust mirror of `source/blender/gpu/shader_tool/attribute.cc`.
+// Attribute linting (token and AST variants), noop-attribute lowering
+// and attribute-sequence merging, over token/AST stand-ins.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/attribute.cc";
 pub const ORIGINAL_LINES: u32 = 331;
 pub const STATUS: &str =

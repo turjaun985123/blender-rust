@@ -1,8 +1,8 @@
-//! Fluid/smoke volume texture creation and ensure/free lifecycle.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_fluid.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Fluid/smoke volume texture creation and ensure/free lifecycle.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_fluid.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_fluid.cc";
 pub const ORIGINAL_LINES: u32 = 610;

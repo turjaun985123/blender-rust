@@ -1,9 +1,9 @@
-//! Rust port of per-view draw data lifetime management.
-//!
-//! Framebuffers/textures are records; "freeing" clears the slot and
-//! records which attachments were configured, preserving the
-//! ownership rules (viewport textures are borrowed, the in-front
-//! depth texture is always owned).
+// Rust port of per-view draw data lifetime management.
+//
+// Framebuffers/textures are records; "freeing" clears the slot and
+// records which attachments were configured, preserving the
+// ownership rules (viewport textures are borrowed, the in-front
+// depth texture is always owned).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view_data.cc";
 pub const ORIGINAL_LINES: u32 = 138;

@@ -1,7 +1,7 @@
-//! Render-graph node `VKDrawIndexedIndirectNode` (DRAW_INDEXED_INDIRECT).
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// Render-graph node `VKDrawIndexedIndirectNode` (DRAW_INDEXED_INDIRECT).
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/nodes/vk_draw_indexed_indirect_node.hh";
 pub const ORIGINAL_LINES: u32 = 120;

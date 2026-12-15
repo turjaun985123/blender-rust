@@ -1,4 +1,4 @@
-//! vk_batch port over local stand-ins (see STATUS).
+// vk_batch port over local stand-ins (see STATUS).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_batch.cc";
 pub const ORIGINAL_LINES: u32 = 191;

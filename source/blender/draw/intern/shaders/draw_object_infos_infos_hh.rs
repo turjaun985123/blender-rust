@@ -1,14 +1,14 @@
-//! Rust conversion of the upstream shader create-info declarations in
-//! `source/blender/draw/intern/shaders/draw_object_infos_infos.hh`.
-//!
-//! Upstream these are macro blocks the GPU layer expands into shader
-//! create-info records. Here each block becomes one typed [`CreateInfo`]
-//! record: its name, preprocessor defines, typedef sources, buffer/sampler
-//! bindings (slot expression, type, member name, access/frequency),
-//! interface varyings and the other create-infos it pulls in. A backend can
-//! resolve a shader's full requirement set with [`resolve`], which walks
-//! `additional_info` transitively and reports unknown names instead of
-//! silently dropping them.
+// Rust conversion of the upstream shader create-info declarations in
+// `source/blender/draw/intern/shaders/draw_object_infos_infos.hh`.
+//
+// Upstream these are macro blocks the GPU layer expands into shader
+// create-info records. Here each block becomes one typed [`CreateInfo`]
+// record: its name, preprocessor defines, typedef sources, buffer/sampler
+// bindings (slot expression, type, member name, access/frequency),
+// interface varyings and the other create-infos it pulls in. A backend can
+// resolve a shader's full requirement set with [`resolve`], which walks
+// `additional_info` transitively and reports unknown names instead of
+// silently dropping them.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/shaders/draw_object_infos_infos.hh";

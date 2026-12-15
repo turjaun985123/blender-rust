@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_paint.bsl.hh` (write-only conversion, commit 7d892b4e).
-//! Paint mode wire/face/vertex overlay with selection flag coloring.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/overlay_paint.bsl.hh` (write-only conversion, commit 7d892b4e).
+// Paint mode wire/face/vertex overlay with selection flag coloring.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/overlay_paint.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 235;

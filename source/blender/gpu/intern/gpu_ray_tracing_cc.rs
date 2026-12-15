@@ -1,6 +1,6 @@
-//! Ray-tracing acceleration structures: top-level and bottom-level AS
-//! allocation through the backend, gated on ray-query support, and
-//! discard. Backend structures are stand-in handles recorded as actions.
+// Ray-tracing acceleration structures: top-level and bottom-level AS
+// allocation through the backend, gated on ray-query support, and
+// discard. Backend structures are stand-in handles recorded as actions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_ray_tracing.cc";
 pub const ORIGINAL_LINES: u32 = 39;

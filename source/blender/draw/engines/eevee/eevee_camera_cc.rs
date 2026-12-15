@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_camera.cc`.
-//! CPU-mirror: panoramic view-mask logic, camera type/overscan init,
-//! sync parameter derivation, bound sphere, crop/overscan matrices.
-//! Matrix inversion and render-window queries are stand-in inputs.
+// Rust mirror of `engines/eevee/eevee_camera.cc`.
+// CPU-mirror: panoramic view-mask logic, camera type/overscan init,
+// sync parameter derivation, bound sphere, crop/overscan matrices.
+// Matrix inversion and render-window queries are stand-in inputs.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

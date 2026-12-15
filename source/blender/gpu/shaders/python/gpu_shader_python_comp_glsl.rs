@@ -1,7 +1,7 @@
-//! Rust equivalent of upstream `source/blender/gpu/shaders/python/gpu_shader_python_comp.glsl`.
-//! Shader/BSL source is embedded (comments stripped) with stage,
-//! include, binding and function descriptors plus a CPU math mirror
-//! where feasible. Self-contained; no external crates.
+// Rust equivalent of upstream `source/blender/gpu/shaders/python/gpu_shader_python_comp.glsl`.
+// Shader/BSL source is embedded (comments stripped) with stage,
+// include, binding and function descriptors plus a CPU math mirror
+// where feasible. Self-contained; no external crates.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shaders/python/gpu_shader_python_comp.glsl";
 pub const ORIGINAL_LINES: u32 = 26;
 pub const STATUS: &str = "written-partial: embedded shader source and descriptors complete; CPU mirror covers helper math only, GPU closure/texture/kernel-runtime dependencies remain external";

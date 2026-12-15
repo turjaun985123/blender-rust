@@ -1,5 +1,5 @@
-//! Render graph operations: reset, memory statistics and debug groups
-//! (begin/end with inherited default color, full path lookup).
+// Render graph operations: reset, memory statistics and debug groups
+// (begin/end with inherited default color, full path lookup).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_render_graph.cc";
 pub const ORIGINAL_LINES: u32 = 119;

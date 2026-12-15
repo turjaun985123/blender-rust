@@ -1,10 +1,10 @@
-//! Rust port of the subdivision draw-cache declarations.
-//!
-//! The cache owns every GPU buffer the subdivision compute passes
-//! read or write, plus the counts derived from the refined topology.
-//! Buffer handles are plain records; the dispatch functions are
-//! declared as a trait the cache owner implements, with their buffer
-//! roles named after the binding slots they fill.
+// Rust port of the subdivision draw-cache declarations.
+//
+// The cache owns every GPU buffer the subdivision compute passes
+// read or write, plus the counts derived from the refined topology.
+// Buffer handles are plain records; the dispatch functions are
+// declared as a trait the cache owner implements, with their buffer
+// roles named after the binding slots they fill.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_subdivision.hh";
 pub const ORIGINAL_LINES: u32 = 290;

@@ -1,5 +1,5 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_vertex_array.cc`.
-//! VAO attribute-binding logic over stand-ins; GL calls recorded.
+// Rust mirror of `source/blender/gpu/opengl/gl_vertex_array.cc`.
+// VAO attribute-binding logic over stand-ins; GL calls recorded.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_vertex_array.cc";
 pub const ORIGINAL_LINES: u32 = 132;
 pub const STATUS: &str =

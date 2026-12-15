@@ -1,14 +1,14 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_cavity.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_cavity.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_effect_cavity.cc";
 pub const ORIGINAL_LINES: u32 = 96;
 pub const STATUS: &str = "written-partial: GPU resolve-pass binding recorded as plan; jitter texture upload omitted";
 
-//! Cavity effect: SSAO + curvature parameters for the opaque resolve pass.
-//! Only opaque surfaces are affected. Sample-disk generation is real math;
-//! buffer/texture uploads are recorded in the returned plan.
+// Cavity effect: SSAO + curvature parameters for the opaque resolve pass.
+// Only opaque surfaces are affected. Sample-disk generation is real math;
+// buffer/texture uploads are recorded in the returned plan.
 
 pub const MAX_SAMPLES: usize = 512;
 pub const CAVITY_JITTER_SCALE: f32 = 1.0 / 64.0;

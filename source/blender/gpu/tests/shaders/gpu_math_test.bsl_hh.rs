@@ -1,7 +1,7 @@
-//! GPU math shader tests (BSL) with CPU matrix stand-ins.
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// GPU math shader tests (BSL) with CPU matrix stand-ins.
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/shaders/gpu_math_test.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 384;

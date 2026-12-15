@@ -1,12 +1,12 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_enums.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_enums.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_enums.hh";
 pub const ORIGINAL_LINES: u32 = 100;
 pub const STATUS: &str = "written";
 
-//! Workbench classification enums and their conversions from viewport state.
+// Workbench classification enums and their conversions from viewport state.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(i32)]

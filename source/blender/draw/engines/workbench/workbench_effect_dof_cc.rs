@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_dof.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_effect_dof.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_effect_dof.cc";
 pub const ORIGINAL_LINES: u32 = 275;
 pub const STATUS: &str = "written-partial: GPU downsample/blur/resolve submissions recorded as plans";
 
-//! Depth of field: CoC-aware downsample, gather blur with bokeh-shaped
-//! kernel samples, median-ish second blur, composite. Half resolution.
+// Depth of field: CoC-aware downsample, gather blur with bokeh-shaped
+// kernel samples, median-ish second blur, composite. Half resolution.
 
 pub const KERNEL_RADIUS: i32 = 3;
 pub const SAMPLES_LEN: usize = ((KERNEL_RADIUS * 2 + 1) * (KERNEL_RADIUS * 2 + 1)) as usize; // 49

@@ -1,13 +1,13 @@
-//! Rust conversion of the upstream draw shader module `source/blender/draw/intern/shaders/draw_debug_draw.bsl.hh`.
-//!
-//! The shader program itself is carried verbatim (comments removed) in
-//! [`SHADER_SOURCE`], exactly as a host program would embed it for the GPU
-//! backend compiler. Around it this module records, as typed host-side data,
-//! everything the surrounding engine needs to wire the shader up: its include
-//! dependencies, declared types and functions, resource bindings with their
-//! slot expressions and access modes, preprocessor/constant definitions and
-//! its entry points per stage. No GPU call is made here; a backend consumes
-//! [`descriptor`] plus [`SHADER_SOURCE`].
+// Rust conversion of the upstream draw shader module `source/blender/draw/intern/shaders/draw_debug_draw.bsl.hh`.
+//
+// The shader program itself is carried verbatim (comments removed) in
+// [`SHADER_SOURCE`], exactly as a host program would embed it for the GPU
+// backend compiler. Around it this module records, as typed host-side data,
+// everything the surrounding engine needs to wire the shader up: its include
+// dependencies, declared types and functions, resource bindings with their
+// slot expressions and access modes, preprocessor/constant definitions and
+// its entry points per stage. No GPU call is made here; a backend consumes
+// [`descriptor`] plus [`SHADER_SOURCE`].
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/shaders/draw_debug_draw.bsl.hh";

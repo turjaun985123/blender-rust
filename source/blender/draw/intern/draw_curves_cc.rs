@@ -1,8 +1,8 @@
-//! Curves GPU evaluation: refine dispatch, attribute binding, sub-pass setup.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_curves.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Curves GPU evaluation: refine dispatch, attribute binding, sub-pass setup.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_curves.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_curves.cc";
 pub const ORIGINAL_LINES: u32 = 568;

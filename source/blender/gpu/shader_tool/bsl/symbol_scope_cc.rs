@@ -1,8 +1,8 @@
-//! BSL scope lookup: qualified-name resolution walking enclosing scopes,
-//! anonymous namespaces, member-function `this_` class scope and
-//! declaration-visibility by source location; symbol insertion with
-//! overload/builtin-hiding rules; declaration-order member walks and the
-//! debug tree printer. Scopes/symbols live in index arenas.
+// BSL scope lookup: qualified-name resolution walking enclosing scopes,
+// anonymous namespaces, member-function `this_` class scope and
+// declaration-visibility by source location; symbol insertion with
+// overload/builtin-hiding rules; declaration-order member walks and the
+// debug tree printer. Scopes/symbols live in index arenas.
 
 use std::collections::HashMap;
 

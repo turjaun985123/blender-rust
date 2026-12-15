@@ -1,8 +1,8 @@
-//! Precomputed EEVEE look-up table data, extracted in full (no truncation) as flat row-major f32 arrays; shapes match the header declarations. The two Cycles reference profiles were fitting-only upstream and are kept as data here.
-//!
-//! Own-word Rust mirror: descriptors/tables plus CPU-side logic over
-//! plain stand-in types. No GPU calls are made here; a backend consumes
-//! these descriptions later. Written, not verified (write-only program).
+// Precomputed EEVEE look-up table data, extracted in full (no truncation) as flat row-major f32 arrays; shapes match the header declarations. The two Cycles reference profiles were fitting-only upstream and are kept as data here.
+//
+// Own-word Rust mirror: descriptors/tables plus CPU-side logic over
+// plain stand-in types. No GPU calls are made here; a backend consumes
+// these descriptions later. Written, not verified (write-only program).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/eevee_lut.cc";

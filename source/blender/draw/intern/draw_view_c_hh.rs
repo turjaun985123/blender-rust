@@ -1,7 +1,7 @@
-//! Rust port of the C-facing view drawing declarations.
-//!
-//! These entry points draw editor overlays (region info, gizmos) on
-//! top of the 3D view; the records here carry what they need.
+// Rust port of the C-facing view drawing declarations.
+//
+// These entry points draw editor overlays (region info, gizmos) on
+// top of the 3D view; the records here carry what they need.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view_c.hh";
 pub const ORIGINAL_LINES: u32 = 20;

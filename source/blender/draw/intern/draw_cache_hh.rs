@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_cache.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_cache.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache.hh";
 pub const ORIGINAL_LINES: u32 = 174;
 pub const STATUS: &str = "written";
 
-//! Batch-cache accessor declarations, grouped by object type. Each entry
-//! names the upstream getter and the batch kind it returns.
+// Batch-cache accessor declarations, grouped by object type. Each entry
+// names the upstream getter and the batch kind it returns.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]

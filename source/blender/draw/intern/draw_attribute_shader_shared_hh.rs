@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/draw_attribute_shader_shared.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/draw_attribute_shader_shared.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_attribute_shader_shared.hh";
 pub const ORIGINAL_LINES: u32 = 189;
 pub const STATUS: &str = "written";
 
-//! Host/shared attribute storage types with load/as-data conversions,
-//! including packed snorm normals (CPU equivalents of the shader packing).
+// Host/shared attribute storage types with load/as-data conversions,
+// including packed snorm normals (CPU equivalents of the shader packing).
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u32)]

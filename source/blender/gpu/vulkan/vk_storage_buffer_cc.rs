@@ -1,8 +1,8 @@
-//! Rust equivalent of upstream Blender file `source/blender/gpu/vulkan/vk_storage_buffer.cc`.
-//!
-//! Self-contained conversion: Vulkan/GPU types are local stand-ins and
-//! device operations are modelled as state transitions and records, so
-//! this module has no dependency on sibling conversions.
+// Rust equivalent of upstream Blender file `source/blender/gpu/vulkan/vk_storage_buffer.cc`.
+//
+// Self-contained conversion: Vulkan/GPU types are local stand-ins and
+// device operations are modelled as state transitions and records, so
+// this module has no dependency on sibling conversions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_storage_buffer.cc";

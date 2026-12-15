@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_pso_descriptor_state.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_pso_descriptor_state.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_pso_descriptor_state.hh";
 pub const ORIGINAL_LINES: u32 = 327;
 pub const STATUS: &str = "written-partial: hash/equality and descriptor state mirrored; native PSO descriptor construction recorded by consumers";
 
-//! Pipeline-state descriptor state used as PSO cache keys: vertex layout,
-//! specialization values, render/compute pipeline descriptors, each with
-//! equality and a deterministic hash.
+// Pipeline-state descriptor state used as PSO cache keys: vertex layout,
+// specialization values, render/compute pipeline descriptors, each with
+// equality and a deterministic hash.
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 pub const GPU_VERT_ATTR_MAX_LEN: usize = 16;

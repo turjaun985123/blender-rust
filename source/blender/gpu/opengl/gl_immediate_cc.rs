@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_immediate.cc`.
-//! Old-style immediate-mode drawing over a mapped streaming VBO; GL calls
-//! recorded as actions, buffer management logic is upstream's.
+// Rust mirror of `source/blender/gpu/opengl/gl_immediate.cc`.
+// Old-style immediate-mode drawing over a mapped streaming VBO; GL calls
+// recorded as actions, buffer management logic is upstream's.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_immediate.cc";
 pub const ORIGINAL_LINES: u32 = 203;
 pub const STATUS: &str =

@@ -1,6 +1,6 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/pratt_parser.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The CRTP base becomes a trait; token kinds are their ASCII codes.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/pratt_parser.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The CRTP base becomes a trait; token kinds are their ASCII codes.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/pratt_parser.hh";
 pub const ORIGINAL_LINES: u32 = 235;
 pub const STATUS: &str = "written";

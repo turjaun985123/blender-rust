@@ -1,8 +1,8 @@
-//! Sub-pass setup declarations for hair, curves, pointcloud, gsplat, volume.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_common.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Sub-pass setup declarations for hair, curves, pointcloud, gsplat, volume.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_common.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_common.hh";
 pub const ORIGINAL_LINES: u32 = 108;

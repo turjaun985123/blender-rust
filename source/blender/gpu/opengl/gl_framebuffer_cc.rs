@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_framebuffer.cc`.
-//! Attachment management, subpass transitions, clear/read/blit logic
-//! over stand-ins; GL calls recorded as actions.
+// Rust mirror of `source/blender/gpu/opengl/gl_framebuffer.cc`.
+// Attachment management, subpass transitions, clear/read/blit logic
+// over stand-ins; GL calls recorded as actions.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_framebuffer.cc";
 pub const ORIGINAL_LINES: u32 = 637;
 pub const STATUS: &str =

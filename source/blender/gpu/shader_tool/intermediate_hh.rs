@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/intermediate.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Intermediate form: tokens + scopes over a mutable source string.
-//! Mutations are recorded and applied in one pass, preserving style and
-//! line numbers. Preprocessor directives parse as scopes, unexpanded.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/intermediate.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Intermediate form: tokens + scopes over a mutable source string.
+// Mutations are recorded and applied in one pass, preserving style and
+// line numbers. Preprocessor directives parse as scopes, unexpanded.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/intermediate.hh";
 pub const ORIGINAL_LINES: u32 = 473;
 pub const STATUS: &str = "written-partial: full lexer/parser wiring (token/scope stand-ins)";

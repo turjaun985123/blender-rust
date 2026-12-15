@@ -1,16 +1,16 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_context.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_context.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_context.mm";
 pub const ORIGINAL_LINES: u32 = 2157;
 pub const STATUS: &str = "written-partial: native device/encoder/drawable/sampler calls recorded as actions; frame, binding, pipeline-state and dummy-resource logic mirrored on CPU";
 
-//! Metal context implementation: frame lifecycle, framebuffer/shader
-//! binding, render/compute pipeline-state ensuring, texture/sampler
-//! binding caches, dummy resources, viewport/scissor, visibility and
-//! memory statistics. Native calls are recorded as actions.
+// Metal context implementation: frame lifecycle, framebuffer/shader
+// binding, render/compute pipeline-state ensuring, texture/sampler
+// binding caches, dummy resources, viewport/scissor, visibility and
+// memory statistics. Native calls are recorded as actions.
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicI32, AtomicI64, Ordering};
 

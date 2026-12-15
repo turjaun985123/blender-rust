@@ -1,7 +1,7 @@
-//! Generation of every legal BSL builtin constructor: scalar/vector
-//! constructors restricted to matching component types, matrix constructors
-//! restricted to `float`, plus the string constructor. Types are identifier
-//! stand-ins resolved through a `make_type` callback.
+// Generation of every legal BSL builtin constructor: scalar/vector
+// constructors restricted to matching component types, matrix constructors
+// restricted to `float`, plus the string constructor. Types are identifier
+// stand-ins resolved through a `make_type` callback.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/constructor.cc";
 pub const ORIGINAL_LINES: u32 = 96;

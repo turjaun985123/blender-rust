@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_memory.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_memory.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_memory.hh";
 pub const ORIGINAL_LINES: u32 = 543;
 pub const STATUS: &str = "written-partial: native MTLBuffer/device allocation recorded as actions; pool, circular and safe-free logic mirrored on CPU";
 
-//! Metal memory management declaration: buffers, ranges, circular
-//! (scratch) buffers, the size-ordered buffer pool, safe-free lists that
-//! defer reuse until GPU work completes, and the scratch manager.
+// Metal memory management declaration: buffers, ranges, circular
+// (scratch) buffers, the size-ordered buffer pool, safe-free lists that
+// defer reuse until GPU work completes, and the scratch manager.
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};
 

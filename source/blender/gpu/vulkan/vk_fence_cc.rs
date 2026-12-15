@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream Blender file `source/blender/gpu/vulkan/vk_fence.cc` (write-only conversion).
-//! Self-contained: local stand-in Vulkan/GPU types, no external crates.
+// Rust equivalent of upstream Blender file `source/blender/gpu/vulkan/vk_fence.cc` (write-only conversion).
+// Self-contained: local stand-in Vulkan/GPU types, no external crates.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_fence.cc";

@@ -1,8 +1,8 @@
-//! BSL overload resolution: argument-type extraction, per-argument match
-//! ranks, best-candidate selection with the non-template tie-break, and
-//! entry-point resource compatibility. Functions/classes are stand-in
-//! records; conversion ranks come from a caller-supplied oracle mirroring
-//! the symbol table.
+// BSL overload resolution: argument-type extraction, per-argument match
+// ranks, best-candidate selection with the non-template tie-break, and
+// entry-point resource compatibility. Functions/classes are stand-in
+// records; conversion ranks come from a caller-supplied oracle mirroring
+// the symbol table.
 
 use std::cmp::Ordering;
 

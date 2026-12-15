@@ -1,8 +1,8 @@
-//! Device-level resource state tracking: modification stamps, image
-//! layouts, ownership/ref counts and last access masks for barriers.
-//! Header side: types plus the tracker's inline stamp/view accessors;
-//! out-of-line operations are implemented here over local stand-ins so
-//! the file stands alone.
+// Device-level resource state tracking: modification stamps, image
+// layouts, ownership/ref counts and last access masks for barriers.
+// Header side: types plus the tracker's inline stamp/view accessors;
+// out-of-line operations are implemented here over local stand-ins so
+// the file stands alone.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_resource_state_tracker.hh";
 pub const ORIGINAL_LINES: u32 = 452;

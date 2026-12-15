@@ -1,8 +1,8 @@
-//! Debug shape recording into swap-chained buffers and display planning.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_debug.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Debug shape recording into swap-chained buffers and display planning.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_debug.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_debug.cc";
 pub const ORIGINAL_LINES: u32 = 309;

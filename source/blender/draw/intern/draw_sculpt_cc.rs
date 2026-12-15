@@ -1,8 +1,8 @@
-//! Rust port of sculpt-mode batch gathering.
-//!
-//! Visible PBVH leaf nodes become draw batches. Visibility is a
-//! frustum test in object space; which nodes get their buffers
-//! refreshed depends on navigation/painting state and paint flags.
+// Rust port of sculpt-mode batch gathering.
+//
+// Visible PBVH leaf nodes become draw batches. Visibility is a
+// frustum test in object space; which nodes get their buffers
+// refreshed depends on navigation/painting state and paint flags.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_sculpt.cc";
 pub const ORIGINAL_LINES: u32 = 202;

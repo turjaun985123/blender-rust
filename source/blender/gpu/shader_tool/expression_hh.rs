@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/expression.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Simple integer logic expression via a Pratt parser, for preprocessor
-//! directives: unknown identifiers evaluate to 0.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/expression.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Simple integer logic expression via a Pratt parser, for preprocessor
+// directives: unknown identifiers evaluate to 0.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/expression.hh";
 pub const ORIGINAL_LINES: u32 = 241;
 pub const STATUS: &str = "written";

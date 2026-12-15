@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_memory.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_memory.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_memory.mm";
 pub const ORIGINAL_LINES: u32 = 1172;
 pub const STATUS: &str = "written-partial: native MTLBuffer allocation/release and managed-storage flush recorded as actions; pool reuse, safe-free deferral and circular allocation mirrored on CPU";
 
-//! Buffer pool implementation: best-fit reuse within a size threshold,
-//! safe-free lists released after GPU completion, allocation tracking,
-//! and circular/scratch allocation. Native calls are recorded.
+// Buffer pool implementation: best-fit reuse within a size threshold,
+// safe-free lists released after GPU completion, allocation tracking,
+// and circular/scratch allocation. Native calls are recorded.
 use std::collections::{BTreeMap, VecDeque};
 pub type MtlResourceOptions = u64;
 pub mod resource_options {

@@ -1,7 +1,7 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_table.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Arenas become index-based `Vec` allocators; cached builtin class
-//! pointers become indices into the class arena.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_table.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Arenas become index-based `Vec` allocators; cached builtin class
+// pointers become indices into the class arena.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/symbol_table.hh";
 pub const ORIGINAL_LINES: u32 = 183;
 pub const STATUS: &str = "written";

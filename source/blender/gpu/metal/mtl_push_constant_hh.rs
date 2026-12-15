@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_push_constant.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_push_constant.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_push_constant.hh";
 pub const ORIGINAL_LINES: u32 = 69;
 pub const STATUS: &str = "written";
 
-//! Push-constant block: a small CPU byte buffer laid out from the shader
-//! create-info, uploaded when dirty. Metal has no native push constants,
-//! so this rides in a buffer slot.
+// Push-constant block: a small CPU byte buffer laid out from the shader
+// create-info, uploaded when dirty. Metal has no native push constants,
+// so this rides in a buffer slot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PushConstType { Bool, Int, Uint, Float, Vec2, Vec3, Vec4,
     IVec2, IVec3, IVec4, UVec2, UVec3, UVec4, Mat3, Mat4 }

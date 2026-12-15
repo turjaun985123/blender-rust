@@ -1,15 +1,15 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_immediate.mm` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_immediate.mm` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_immediate.mm";
 pub const ORIGINAL_LINES: u32 = 321;
 pub const STATUS: &str = "written-partial: native encoder draw calls and vertex-format pipeline bake recorded as actions; vertex packing and primitive translation are CPU mirrors";
 
-//! Immediate mode: caller fills a CPU vertex buffer between begin/end;
-//! end() validates the vertex count for the primitive, uploads through a
-//! temporary allocation and records the draw.
+// Immediate mode: caller fills a CPU vertex buffer between begin/end;
+// end() validates the vertex count for the primitive, uploads through a
+// temporary allocation and records the draw.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GpuPrimType { None, Points, Lines, LineStrip, LineLoop, LinesAdj,
     LineStripAdj, Tris, TriStrip, TriFan, TrisAdj }

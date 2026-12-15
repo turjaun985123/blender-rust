@@ -1,7 +1,7 @@
-//! GPU test cases from `texture_test.cc` over a stand-in device.
-//!
-//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
-//! driver work is recorded as named calls. No upstream comments are copied.
+// GPU test cases from `texture_test.cc` over a stand-in device.
+//
+// Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+// driver work is recorded as named calls. No upstream comments are copied.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/texture_test.cc";
 pub const ORIGINAL_LINES: u32 = 1197;

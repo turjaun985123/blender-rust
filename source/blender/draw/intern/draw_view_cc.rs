@@ -1,8 +1,8 @@
-//! Rust port of view synchronization and frustum derivation.
-//!
-//! Sync stores view/projection matrices and their inverses, then
-//! derives world-space frustum corners, normalized culling planes,
-//! and a bounding sphere. GPU uploads/dispatches become records.
+// Rust port of view synchronization and frustum derivation.
+//
+// Sync stores view/projection matrices and their inverses, then
+// derives world-space frustum corners, normalized culling planes,
+// and a bounding sphere. GPU uploads/dispatches become records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view.cc";
 pub const ORIGINAL_LINES: u32 = 364;

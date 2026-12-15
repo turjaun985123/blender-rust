@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_storage_buffer.cc`.
-//! GL calls recorded as actions; lazy init, clear/copy and the
-//! persistent-mapped async readback logic are upstream's.
+// Rust mirror of `source/blender/gpu/opengl/gl_storage_buffer.cc`.
+// GL calls recorded as actions; lazy init, clear/copy and the
+// persistent-mapped async readback logic are upstream's.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_storage_buffer.cc";
 pub const ORIGINAL_LINES: u32 = 265;
 pub const STATUS: &str =

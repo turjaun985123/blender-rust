@@ -1,5 +1,5 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/CMakeLists.txt` (write-only conversion, commit 7d892b4e).
-//! Overlay engine/data file: pass/state/shader tables and logic over stand-ins. Tests written, not run (standing no-build order). No verbatim C++.
+// Rust equivalent of upstream `source/blender/draw/engines/overlay/shaders/CMakeLists.txt` (write-only conversion, commit 7d892b4e).
+// Overlay engine/data file: pass/state/shader tables and logic over stand-ins. Tests written, not run (standing no-build order). No verbatim C++.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/overlay/shaders/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 34;

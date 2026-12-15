@@ -1,14 +1,14 @@
-//! Rust conversion of `source/blender/draw/tests/draw_curves_test.cc`.
-//!
-//! Upstream these cases upload curve data to the GPU and run the draw
-//! curves compute shaders — topology generation, position interpolation and
-//! attribute interpolation — then read the buffers back and compare against
-//! expected arrays. This module ports the underlying data model and math to
-//! the CPU: curve topology from point offsets ([`CurvesTopology`]), segment
-//! lookup with the same end-of-curve convention, and linear interpolation of
-//! positions/attributes between control points. Every upstream case is
-//! registered in [`TEST_CASES`]. What is not ported is GPU dispatch and
-//! buffer read-back; the interpolation results are computed directly.
+// Rust conversion of `source/blender/draw/tests/draw_curves_test.cc`.
+//
+// Upstream these cases upload curve data to the GPU and run the draw
+// curves compute shaders — topology generation, position interpolation and
+// attribute interpolation — then read the buffers back and compare against
+// expected arrays. This module ports the underlying data model and math to
+// the CPU: curve topology from point offsets ([`CurvesTopology`]), segment
+// lookup with the same end-of-curve convention, and linear interpolation of
+// positions/attributes between control points. Every upstream case is
+// registered in [`TEST_CASES`]. What is not ported is GPU dispatch and
+// buffer read-back; the interpolation results are computed directly.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/tests/draw_curves_test.cc";

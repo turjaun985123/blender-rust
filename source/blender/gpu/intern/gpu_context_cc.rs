@@ -1,8 +1,8 @@
-//! Context and backend lifecycle: creation, activation, frame boundaries,
-//! render begin/end/step, backend selection and overrides, vsync override,
-//! secondary contexts, and procedural dummy batches.
-//!
-//! Backend/GHOST work is recorded as actions over stand-in handles.
+// Context and backend lifecycle: creation, activation, frame boundaries,
+// render begin/end/step, backend selection and overrides, vsync override,
+// secondary contexts, and procedural dummy batches.
+//
+// Backend/GHOST work is recorded as actions over stand-in handles.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_context.cc";
 pub const ORIGINAL_LINES: u32 = 798;

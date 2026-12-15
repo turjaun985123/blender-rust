@@ -1,6 +1,6 @@
-//! Private immediate-mode interface: the per-context immediate state
-//! (vertex buffer cursor, attribute assignment bits, bound shader, batch
-//! under construction, wide-line workaround state).
+// Private immediate-mode interface: the per-context immediate state
+// (vertex buffer cursor, attribute assignment bits, bound shader, batch
+// under construction, wide-line workaround state).
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_immediate_private.hh";
 pub const ORIGINAL_LINES: u32 = 71;

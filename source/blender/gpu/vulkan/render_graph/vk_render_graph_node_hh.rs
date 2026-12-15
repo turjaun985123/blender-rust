@@ -1,5 +1,5 @@
-//! Render-graph node storage: small nodes in a flat vector, large payloads
-//! in per-type storage, dispatch by node type for links/commands/freeing.
+// Render-graph node storage: small nodes in a flat vector, large payloads
+// in per-type storage, dispatch by node type for links/commands/freeing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_render_graph_node.hh";
 pub const ORIGINAL_LINES: u32 = 444;

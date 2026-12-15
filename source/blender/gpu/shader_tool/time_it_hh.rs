@@ -1,6 +1,6 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/time_it.hh`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/time_it.hh`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
 
 use std::time::{Duration, Instant};
 

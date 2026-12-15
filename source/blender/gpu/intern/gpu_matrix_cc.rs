@@ -1,10 +1,10 @@
-//! Matrix stacks: model-view and projection stacks (depth 32), transforms,
-//! ortho/frustum/perspective/look-at setup, project/unproject, normal
-//! matrices, shader binding of the standard matrices, and the polygon
-//! offset projection tweak.
-//!
-//! Matrices are column-major [f32; 16]. Binding is recorded as an action;
-//! all math runs on the CPU mirror.
+// Matrix stacks: model-view and projection stacks (depth 32), transforms,
+// ortho/frustum/perspective/look-at setup, project/unproject, normal
+// matrices, shader binding of the standard matrices, and the polygon
+// offset projection tweak.
+//
+// Matrices are column-major [f32; 16]. Binding is recorded as an action;
+// all math runs on the CPU mirror.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_matrix.cc";
 pub const ORIGINAL_LINES: u32 = 752;

@@ -1,7 +1,7 @@
-//! GPU subdivision draw cache over stand-in coarse geometry: layout
-//! counts, patch coordinates, coarse-face flags, material offsets,
-//! compute dispatch sizing and loose-edge subdivision. OpenSubdiv
-//! evaluation and compute shaders are recorded requests.
+// GPU subdivision draw cache over stand-in coarse geometry: layout
+// counts, patch coordinates, coarse-face flags, material offsets,
+// compute dispatch sizing and loose-edge subdivision. OpenSubdiv
+// evaluation and compute shaders are recorded requests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_subdivision.cc";
 pub const ORIGINAL_LINES: u32 = 1819;

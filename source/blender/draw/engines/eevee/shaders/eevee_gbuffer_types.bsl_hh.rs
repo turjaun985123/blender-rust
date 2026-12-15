@@ -1,7 +1,7 @@
-//! EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
-//! GPU execution, texture objects and pipeline creation live outside this
-//! file; the types below describe bindings/state and reproduce the math
-//! over plain stand-in values so behaviour can be reasoned about on CPU.
+// EEVEE shader module mirrored in Rust (own-word descriptor + CPU logic).
+// GPU execution, texture objects and pipeline creation live outside this
+// file; the types below describe bindings/state and reproduce the math
+// over plain stand-in values so behaviour can be reasoned about on CPU.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/eevee/shaders/eevee_gbuffer_types.bsl.hh";
 pub const ORIGINAL_LINES: u32 = 684;
 pub const STATUS: &str = "written-partial: per-closure packing structs for all modes represented by generic closure record; exact bit layouts of additional data simplified";

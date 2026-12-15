@@ -1,6 +1,6 @@
-//! Command-buffer recording interface plus the real wrapper's shape.
-//! Nodes record through the interface so tests can log instead of calling
-//! the driver; capability flags come from extensions/workarounds.
+// Command-buffer recording interface plus the real wrapper's shape.
+// Nodes record through the interface so tests can log instead of calling
+// the driver; capability flags come from extensions/workarounds.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/vk_command_buffer_wrapper.hh";
 pub const ORIGINAL_LINES: u32 = 300;

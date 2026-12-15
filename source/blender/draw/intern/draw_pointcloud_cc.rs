@@ -1,10 +1,10 @@
-//! Rust port of point-cloud sub-pass setup.
-//!
-//! The setup binds a dummy buffer to every sampler the shader may
-//! read (so no binding is left dangling, which some drivers reject),
-//! then replaces the position/radius and attribute bindings with the
-//! real buffers unless the cloud is empty. Gaussian splats forward
-//! to their own setup.
+// Rust port of point-cloud sub-pass setup.
+//
+// The setup binds a dummy buffer to every sampler the shader may
+// read (so no binding is left dangling, which some drivers reject),
+// then replaces the position/radius and attribute bindings with the
+// real buffers unless the cloud is empty. Gaussian splats forward
+// to their own setup.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_pointcloud.cc";
 pub const ORIGINAL_LINES: u32 = 134;

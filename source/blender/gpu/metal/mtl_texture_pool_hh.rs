@@ -1,7 +1,7 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_texture_pool.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal/OpenGL calls are
-//! recorded as actions instead of being issued. No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_texture_pool.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal/OpenGL calls are
+// recorded as actions instead of being issued. No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_texture_pool.hh";
 pub const ORIGINAL_LINES: u32 = 85;

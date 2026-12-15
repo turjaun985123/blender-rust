@@ -1,14 +1,14 @@
-//! Rust conversion of `source/blender/draw/tests/draw_testing.hh`.
-//!
-//! Upstream this header declares one GoogleTest fixture class per GPU
-//! backend (OpenGL, Metal, Vulkan), each deriving from the matching GPU test
-//! fixture, plus macros that register a plain `test_<name>()` function once
-//! per enabled backend. Here the fixtures become one [`DrawTestFixture`]
-//! parameterised by [`Backend`], and the macro expansion becomes the pure
-//! function [`expanded_cases`], so registration is data a test runner can
-//! inspect instead of preprocessor output. Backend availability is modelled
-//! by [`Backend::is_compiled_in`], mirroring the upstream build flags: a
-//! backend that is not compiled in registers no cases at all.
+// Rust conversion of `source/blender/draw/tests/draw_testing.hh`.
+//
+// Upstream this header declares one GoogleTest fixture class per GPU
+// backend (OpenGL, Metal, Vulkan), each deriving from the matching GPU test
+// fixture, plus macros that register a plain `test_<name>()` function once
+// per enabled backend. Here the fixtures become one [`DrawTestFixture`]
+// parameterised by [`Backend`], and the macro expansion becomes the pure
+// function [`expanded_cases`], so registration is data a test runner can
+// inspect instead of preprocessor output. Backend availability is modelled
+// by [`Backend::is_compiled_in`], mirroring the upstream build flags: a
+// backend that is not compiled in registers no cases at all.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/tests/draw_testing.hh";

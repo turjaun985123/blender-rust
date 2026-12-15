@@ -1,8 +1,8 @@
-//! Legacy particle hair sub-pass setup via curves evaluation cache.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_hair.cc` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Legacy particle hair sub-pass setup via curves evaluation cache.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_hair.cc` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_hair.cc";
 pub const ORIGINAL_LINES: u32 = 123;

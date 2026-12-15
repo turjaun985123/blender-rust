@@ -1,8 +1,8 @@
-//! BSL operator typing for builtin classes: which operators each builtin
-//! type supports and the result type, including matrix dimension rules and
-//! scalar/vector promotion. Also the builtin type registry helpers
-//! (`to_class`, `make_type`, `generate_builtin_types`) over class-id and
-//! identifier stand-ins.
+// BSL operator typing for builtin classes: which operators each builtin
+// type supports and the result type, including matrix dimension rules and
+// scalar/vector promotion. Also the builtin type registry helpers
+// (`to_class`, `make_type`, `generate_builtin_types`) over class-id and
+// identifier stand-ins.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/operator.cc";
 pub const ORIGINAL_LINES: u32 = 579;

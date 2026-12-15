@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_work_in_flight.cc`.
-//! Fence waits/creation are recorded as actions; the ring logic and the
-//! timeout-retry loop are upstream's. Written, not run.
+// Rust mirror of `source/blender/gpu/opengl/gl_work_in_flight.cc`.
+// Fence waits/creation are recorded as actions; the ring logic and the
+// timeout-retry loop are upstream's. Written, not run.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_work_in_flight.cc";
 pub const ORIGINAL_LINES: u32 = 58;
 pub const STATUS: &str =

@@ -1,9 +1,9 @@
-//! Rust port of the C-facing view overlay drawing entry points.
-//!
-//! Upstream wraps each call in GPU debug groups / state changes and
-//! forwards to the editor. Here each entry point appends a record of
-//! what it would draw, preserving call order and the one piece of
-//! state upstream restores (depth writes after 2D gizmos).
+// Rust port of the C-facing view overlay drawing entry points.
+//
+// Upstream wraps each call in GPU debug groups / state changes and
+// forwards to the editor. Here each entry point appends a record of
+// what it would draw, preserving call order and the one piece of
+// state upstream restores (depth writes after 2D gizmos).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view_c.cc";
 pub const ORIGINAL_LINES: u32 = 60;

@@ -1,9 +1,9 @@
-//! Material passes and their cache: codegen hash keying per engine and
-//! optimization variant, deferred/async compilation, refcounting with
-//! garbage collection of orphaned passes, and sampler-count validation.
-//!
-//! Shader compilation is recorded as actions; time is supplied by callers
-//! so the state machine is deterministic.
+// Material passes and their cache: codegen hash keying per engine and
+// optimization variant, deferred/async compilation, refcounting with
+// garbage collection of orphaned passes, and sampler-count validation.
+//
+// Shader compilation is recorded as actions; time is supplied by callers
+// so the state machine is deterministic.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_pass.cc";
 pub const ORIGINAL_LINES: u32 = 434;

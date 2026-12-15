@@ -1,8 +1,8 @@
-//! Rust port of the per-view draw data declarations.
-//!
-//! One `DrwViewData` exists per viewport/render: it owns the default
-//! framebuffers/textures, one instance slot per draw engine, the
-//! compositor pass textures, and the draw manager.
+// Rust port of the per-view draw data declarations.
+//
+// One `DrwViewData` exists per viewport/render: it owns the default
+// framebuffers/textures, one instance slot per draw engine, the
+// compositor pass textures, and the draw manager.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_view_data.hh";
 pub const ORIGINAL_LINES: u32 = 148;

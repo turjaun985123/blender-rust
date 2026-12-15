@@ -1,5 +1,5 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_variable.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_variable.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/symbol_variable.hh";
 pub const ORIGINAL_LINES: u32 = 109;
 pub const STATUS: &str = "written";

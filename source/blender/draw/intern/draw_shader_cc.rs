@@ -1,9 +1,9 @@
-//! Rust port of the draw shader cache.
-//!
-//! Upstream lazily compiles one shader per create-info name and keeps
-//! them in a static cache released on shutdown. Here the cache stores
-//! the resolved info names; accessors return the same records, and
-//! `drw_shaders_free` drops the cache contents.
+// Rust port of the draw shader cache.
+//
+// Upstream lazily compiles one shader per create-info name and keeps
+// them in a static cache released on shutdown. Here the cache stores
+// the resolved info names; accessors return the same records, and
+// `drw_shaders_free` drops the cache contents.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_shader.cc";
 pub const ORIGINAL_LINES: u32 = 291;

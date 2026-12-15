@@ -1,6 +1,6 @@
-//! Vulkan backend implementation: supported-driver rules, required
-//! capability checks, loader layer restriction, device listing, extension
-//! and workaround detection, capability limits and dispatch recording.
+// Vulkan backend implementation: supported-driver rules, required
+// capability checks, loader layer restriction, device listing, extension
+// and workaround detection, capability limits and dispatch recording.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_backend.cc";
 pub const ORIGINAL_LINES: u32 = 954;

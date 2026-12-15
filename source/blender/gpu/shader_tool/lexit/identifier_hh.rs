@@ -1,8 +1,8 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/identifier.hh`.
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Atoms keep the original layout invariant: each identifier occupies
-//! 1 + ceil(len/8) slots, so atoms step by at least 2 (the keyword table
-//! divides by 2). Storage is safe `Vec`-based instead of trailing arrays.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/lexit/identifier.hh`.
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Atoms keep the original layout invariant: each identifier occupies
+// 1 + ceil(len/8) slots, so atoms step by at least 2 (the keyword table
+// divides by 2). Storage is safe `Vec`-based instead of trailing arrays.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/lexit/identifier.hh";
 pub const ORIGINAL_LINES: u32 = 219;
 pub const STATUS: &str = "written";

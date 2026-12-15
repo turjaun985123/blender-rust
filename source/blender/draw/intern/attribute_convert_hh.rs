@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/intern/attribute_convert.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/attribute_convert.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/attribute_convert.hh";
 pub const ORIGINAL_LINES: u32 = 170;
 pub const STATUS: &str = "written";
 
-//! Attribute-to-VBO conversion traits. Scalars widen to 3 components so
-//! shader fetch yields (s, s, s, 1) instead of OpenGL's (s, 0, 0, 1).
+// Attribute-to-VBO conversion traits. Scalars widen to 3 components so
+// shader fetch yields (s, s, s, 1) instead of OpenGL's (s, 0, 0, 1).
 
 pub const COMPONENT_LEN_SCALAR: usize = 3;
 

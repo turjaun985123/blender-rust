@@ -1,4 +1,4 @@
-//! Rust equivalent of upstream `source/blender/draw/intern/mesh_extractors/extract_mesh_ibo_tris.cc` (write-only conversion).
+// Rust equivalent of upstream `source/blender/draw/intern/mesh_extractors/extract_mesh_ibo_tris.cc` (write-only conversion).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/mesh_extractors/extract_mesh_ibo_tris.cc";
 pub const ORIGINAL_LINES: u32 = 139;

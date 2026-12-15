@@ -1,14 +1,14 @@
-//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader.hh` (commit 7d892b4e).
-//! Backend logic over stand-in handles; native Metal calls recorded as actions.
-//! No verbatim upstream code.
-#![allow(dead_code)]
+// Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_shader.hh` (commit 7d892b4e).
+// Backend logic over stand-in handles; native Metal calls recorded as actions.
+// No verbatim upstream code.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_shader.hh";
 pub const ORIGINAL_LINES: u32 = 499;
 pub const STATUS: &str = "written-partial: PSO cache/locking internals condensed to vectors; format table and declaration surface mirrored";
 
-//! Shader declaration: pipeline-state instances, compute common state,
-//! the shader object surface, compiler, and vertex-format translation.
+// Shader declaration: pipeline-state instances, compute common state,
+// the shader object surface, compiler, and vertex-format translation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum MtlVertexFormat {
     Invalid,

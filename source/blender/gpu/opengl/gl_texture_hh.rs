@@ -1,6 +1,6 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_texture.hh`.
-//! Format/target/swizzle conversion tables with verified GL constants;
-//! declaration mirrors of `GLTexture`/`GLPixelBuffer`.
+// Rust mirror of `source/blender/gpu/opengl/gl_texture.hh`.
+// Format/target/swizzle conversion tables with verified GL constants;
+// declaration mirrors of `GLTexture`/`GLPixelBuffer`.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_texture.hh";
 pub const ORIGINAL_LINES: u32 = 385;
 pub const STATUS: &str = "written-partial: internal-format table reconstructed from standard GL enums (upstream expands a macro from gpu_texture_private.hh)";

@@ -1,6 +1,6 @@
-//! Platform identification: support-level key and GPU name construction,
-//! global platform state init/clear, type matching, device list and
-//! UUID/LUID access, and Intel architecture classification by device id.
+// Platform identification: support-level key and GPU name construction,
+// global platform state init/clear, type matching, device list and
+// UUID/LUID access, and Intel architecture classification by device id.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_platform.cc";
 pub const ORIGINAL_LINES: u32 = 257;

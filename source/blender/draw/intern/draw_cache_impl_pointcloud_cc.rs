@@ -1,7 +1,7 @@
-//! Point-cloud draw batch cache over stand-in points and attributes.
-//! Position/radius packing, attribute slots, material surfaces and
-//! edit-selection indices are extracted for real; GPU uploads are
-//! recorded requests.
+// Point-cloud draw batch cache over stand-in points and attributes.
+// Position/radius packing, attribute slots, material surfaces and
+// edit-selection indices are extracted for real; GPU uploads are
+// recorded requests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_pointcloud.cc";
 pub const ORIGINAL_LINES: u32 = 483;

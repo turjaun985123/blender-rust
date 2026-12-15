@@ -1,7 +1,7 @@
-//! Rust mirror of `engines/eevee/eevee_cryptomatte.hh`.
-//! Cryptomatte hashes are stored in an array texture during rasterization
-//! and resampled by the film pass; samples sorted/merged for final render.
-//! CPU-mirror: session/layer/buffer descriptors over stand-ins.
+// Rust mirror of `engines/eevee/eevee_cryptomatte.hh`.
+// Cryptomatte hashes are stored in an array texture during rasterization
+// and resampled by the film pass; samples sorted/merged for final render.
+// CPU-mirror: session/layer/buffer descriptors over stand-ins.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

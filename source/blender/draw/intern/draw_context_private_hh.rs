@@ -1,8 +1,8 @@
-//! Private DRWData pools and batch-cache generation declarations.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_context_private.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Private DRWData pools and batch-cache generation declarations.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_context_private.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_context_private.hh";
 pub const ORIGINAL_LINES: u32 = 107;

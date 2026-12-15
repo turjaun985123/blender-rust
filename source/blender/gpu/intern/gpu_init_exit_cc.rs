@@ -1,8 +1,8 @@
-//! GPU subsystem init/exit: ordered bring-up of backend resources, shader
-//! dependencies, create-info registry, builtin shaders, pass cache and
-//! batches; teardown in reverse. Repeated init is a no-op.
-//!
-//! Each subsystem step is recorded as an action.
+// GPU subsystem init/exit: ordered bring-up of backend resources, shader
+// dependencies, create-info registry, builtin shaders, pass cache and
+// batches; teardown in reverse. Repeated init is a no-op.
+//
+// Each subsystem step is recorded as an action.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_init_exit.cc";
 pub const ORIGINAL_LINES: u32 = 69;

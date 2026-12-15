@@ -1,5 +1,5 @@
-//! Private GPU interface: backend resource init/delete hooks shared by
-//! the init/exit unit and the backend unit.
+// Private GPU interface: backend resource init/delete hooks shared by
+// the init/exit unit and the backend unit.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_private.hh";
 pub const ORIGINAL_LINES: u32 = 18;

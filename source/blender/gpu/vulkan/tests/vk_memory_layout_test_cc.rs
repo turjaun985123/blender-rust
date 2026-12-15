@@ -1,4 +1,4 @@
-//! Std140/Std430 memory-layout tests over local layout rules.
+// Std140/Std430 memory-layout tests over local layout rules.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/tests/vk_memory_layout_test.cc";
 pub const ORIGINAL_LINES: u32 = 149;

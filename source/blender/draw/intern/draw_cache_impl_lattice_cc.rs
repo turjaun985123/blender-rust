@@ -1,7 +1,7 @@
-//! Lattice draw batch cache over stand-in control points. Edge and
-//! overlay extraction follow the upstream grid walk, including the
-//! "outside only" filtering that leaves zero-filled index slots.
-//! GPU uploads are recorded requests.
+// Lattice draw batch cache over stand-in control points. Edge and
+// overlay extraction follow the upstream grid walk, including the
+// "outside only" filtering that leaves zero-filled index slots.
+// GPU uploads are recorded requests.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_cache_impl_lattice.cc";
 pub const ORIGINAL_LINES: u32 = 508;

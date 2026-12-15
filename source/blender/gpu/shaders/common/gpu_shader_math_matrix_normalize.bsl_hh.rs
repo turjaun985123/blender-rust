@@ -1,8 +1,8 @@
-//! Rust mirror of the Blender GPU shader source `source/blender/gpu/shaders/common/gpu_shader_math_matrix_normalize.bsl.hh`.
-//!
-//! The comment-stripped shader source is embedded verbatim as data,
-//! alongside parsed stage/include/binding/function descriptors and a
-//! CPU math mirror where the shader logic is tractable off-GPU.
+// Rust mirror of the Blender GPU shader source `source/blender/gpu/shaders/common/gpu_shader_math_matrix_normalize.bsl.hh`.
+//
+// The comment-stripped shader source is embedded verbatim as data,
+// alongside parsed stage/include/binding/function descriptors and a
+// CPU math mirror where the shader logic is tractable off-GPU.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shaders/common/gpu_shader_math_matrix_normalize.bsl.hh";

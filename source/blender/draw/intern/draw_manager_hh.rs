@@ -1,8 +1,8 @@
-//! Draw Manager: per-resource data, handles, deferred textures, layer attributes.
-//!
-//! Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_manager.hh` (commit 7d892b4e).
-//! GPU submission is represented as recorded plans; no live GPU calls.
-#![allow(dead_code)]
+// Draw Manager: per-resource data, handles, deferred textures, layer attributes.
+//
+// Self-contained Rust equivalent of upstream `source/blender/draw/intern/draw_manager.hh` (commit 7d892b4e).
+// GPU submission is represented as recorded plans; no live GPU calls.
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_manager.hh";
 pub const ORIGINAL_LINES: u32 = 597;

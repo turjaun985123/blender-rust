@@ -1,14 +1,14 @@
-//! Port of upstream Blender `source/blender/draw/intern/DRW_gpu_wrapper.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/intern/DRW_gpu_wrapper.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/DRW_gpu_wrapper.hh";
 pub const ORIGINAL_LINES: u32 = 1490;
 pub const STATUS: &str = "written-partial: GPU buffer/texture/framebuffer objects as stateful stand-ins recording create/ensure/acquire plans; no device allocation";
 
-//! GPU wrapper types: uniform/storage buffers (host data + push_update),
-//! textures with ensure/acquire semantics, framebuffers, swap chains.
-//! Buffer host-side behavior is real; device objects are recorded plans.
+// GPU wrapper types: uniform/storage buffers (host data + push_update),
+// textures with ensure/acquire semantics, framebuffers, swap chains.
+// Buffer host-side behavior is real; device objects are recorded plans.
 
 pub const UNIFORM_BUFFER_MAX_BYTES: usize = 16 * 1024;
 pub const BUFFER_ALIGNMENT: usize = 16; // float4

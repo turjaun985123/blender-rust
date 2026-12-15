@@ -1,6 +1,6 @@
-//! Shared Vulkan conversion declarations: formats, image/view types,
-//! sub-image ranges, tracked handles and object-type mapping. Conversion
-//! tables are implemented here over local enums so the file stands alone.
+// Shared Vulkan conversion declarations: formats, image/view types,
+// sub-image ranges, tracked handles and object-type mapping. Conversion
+// tables are implemented here over local enums so the file stands alone.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/vk_common.hh";
 pub const ORIGINAL_LINES: u32 = 202;

@@ -1,15 +1,15 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_private.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_private.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_private.hh";
 pub const ORIGINAL_LINES: u32 = 639;
 pub const STATUS: &str = "written-partial: pass/resource declarations as stand-in state; GPU objects named, not created";
 
-//! Private declarations: shader cache, material, scene/object state,
-//! resources, and every pass class. Logic that lives in the header
-//! (packing, stencil bits, key hashing) is implemented; the rest is
-//! typed stand-in state mirroring field names and defaults.
+// Private declarations: shader cache, material, scene/object state,
+// resources, and every pass class. Logic that lives in the header
+// (packing, stencil bits, key hashing) is implemented; the rest is
+// typed stand-in state mirroring field names and defaults.
 
 pub const DEBUG_SHADOW_VOLUME: bool = false;
 pub const GEOMETRY_TYPE_LEN: usize = 4;

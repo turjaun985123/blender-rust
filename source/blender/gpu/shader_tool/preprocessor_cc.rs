@@ -1,17 +1,17 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/preprocessor.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! Fast, not fully compliant C preprocessor for shader sources, mirroring the
-//! upstream structure over local stand-ins: an atomic lexer (identifiers
-//! interned to atoms), line/directive views, a token stream with space /
-//! true / false / concatenate markers, an output stream, macro definition
-//! and expansion (object/function-like, variadic, `##` pasting, blue-paint
-//! recursion guard), conditional directives with `defined` and integer
-//! expression evaluation, and external-define import/export.
-//!
-//! Unsupported upstream, hence unsupported here: trigraphs, stringify (`#`),
-//! backslash continuing a token; `#include`/`#line`/`#pragma`/other
-//! directives are left untouched. Input must have comments removed.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/preprocessor.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// Fast, not fully compliant C preprocessor for shader sources, mirroring the
+// upstream structure over local stand-ins: an atomic lexer (identifiers
+// interned to atoms), line/directive views, a token stream with space /
+// true / false / concatenate markers, an output stream, macro definition
+// and expansion (object/function-like, variadic, `##` pasting, blue-paint
+// recursion guard), conditional directives with `defined` and integer
+// expression evaluation, and external-define import/export.
+//
+// Unsupported upstream, hence unsupported here: trigraphs, stringify (`#`),
+// backslash continuing a token; `#include`/`#line`/`#pragma`/other
+// directives are left untouched. Input must have comments removed.
 
 use std::collections::{HashMap, HashSet};
 

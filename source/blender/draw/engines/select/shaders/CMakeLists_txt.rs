@@ -1,6 +1,6 @@
-//! Rust equivalent of upstream `source/blender/draw/engines/select/shaders/CMakeLists.txt` (write-only conversion, commit 7d892b4e).
-//! Select shaders build list: GLSL include dirs + BSL linting TU.
-//! Tests below are written, not run (standing no-build order).
+// Rust equivalent of upstream `source/blender/draw/engines/select/shaders/CMakeLists.txt` (write-only conversion, commit 7d892b4e).
+// Select shaders build list: GLSL include dirs + BSL linting TU.
+// Tests below are written, not run (standing no-build order).
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/shaders/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 36;

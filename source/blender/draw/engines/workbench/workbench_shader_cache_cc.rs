@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shader_cache.cc` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shader_cache.cc` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_shader_cache.cc";
 pub const ORIGINAL_LINES: u32 = 83;
 pub const STATUS: &str = "written";
 
-//! Shader-name cache construction: every permutation name is built exactly
-//! as upstream concatenates its suffix tables.
+// Shader-name cache construction: every permutation name is built exactly
+// as upstream concatenates its suffix tables.
 
 pub const GEOMETRIES: [&str; 4] = ["_mesh", "_curves", "_ptcloud", "_gsplat"];
 pub const PIPELINES: [&str; 2] = ["_opaque", "_transparent"];

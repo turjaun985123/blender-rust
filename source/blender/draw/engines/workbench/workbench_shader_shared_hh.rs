@@ -1,13 +1,13 @@
-//! Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shader_shared.hh` (commit 7d892b4e).
-//! Self-contained stand-ins; GPU work is recorded as plans, not executed.
-//! Write-only conversion: tests below are written, not run.
+// Port of upstream Blender `source/blender/draw/engines/workbench/workbench_shader_shared.hh` (commit 7d892b4e).
+// Self-contained stand-ins; GPU work is recorded as plans, not executed.
+// Write-only conversion: tests below are written, not run.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/workbench/workbench_shader_shared.hh";
 pub const ORIGINAL_LINES: u32 = 72;
 pub const STATUS: &str = "written";
 
-//! Host/shared uniform layouts. Field order and padding mirror the shader
-//! structs so byte offsets can be reasoned about without a GPU.
+// Host/shared uniform layouts. Field order and padding mirror the shader
+// structs so byte offsets can be reasoned about without a GPU.
 
 pub type Float2 = [f32; 2];
 pub type Float3 = [f32; 3];

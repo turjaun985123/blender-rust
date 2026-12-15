@@ -1,8 +1,8 @@
-//! Rust port of per-object draw resource synchronization.
-//!
-//! Each resource record is filled from the evaluated object once per
-//! frame and uploaded by resource index. Object data specifics
-//! (texspace, bounds) arrive as plain records from the caller.
+// Rust port of per-object draw resource synchronization.
+//
+// Each resource record is filled from the evaluated object once per
+// frame and uploaded by resource index. Object data specifics
+// (texspace, bounds) arrive as plain records from the caller.
 
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/draw_resource.hh";
 pub const ORIGINAL_LINES: u32 = 280;

@@ -1,7 +1,7 @@
-//! Rust mirror of `source/blender/gpu/opengl/gl_shader_log.cc`.
-//! `GLLogParser::parse_line`: severity prefixes, `line:col` (and Mesa
-//! 3-number / Nvidia / ATI source:row) cursor extraction, filename
-//! resolution from `#line` markers in the combined source.
+// Rust mirror of `source/blender/gpu/opengl/gl_shader_log.cc`.
+// `GLLogParser::parse_line`: severity prefixes, `line:col` (and Mesa
+// 3-number / Nvidia / ATI source:row) cursor extraction, filename
+// resolution from `#line` markers in the combined source.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/opengl/gl_shader_log.cc";
 pub const ORIGINAL_LINES: u32 = 95;
 pub const STATUS: &str =

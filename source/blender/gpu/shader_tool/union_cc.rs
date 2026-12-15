@@ -1,9 +1,9 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/union.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only
-//! program). The size/accessor text generation is mirrored over an
-//! explicit member model; the token-stream mutation plumbing that
-//! feeds it upstream lives in sibling files outside this batch.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/union.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only
+// program). The size/accessor text generation is mirrored over an
+// explicit member model; the token-stream mutation plumbing that
+// feeds it upstream lives in sibling files outside this batch.
 
 use std::collections::HashMap;
 

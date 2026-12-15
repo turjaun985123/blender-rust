@@ -1,9 +1,9 @@
-//! Selection dispatch: chooses between sample-query, depth-pick and
-//! select-next algorithms by mode, manages the selection cache, and
-//! provides hit-buffer helpers (nearest hit, removal by id, stride
-//! realignment between pick rectangles).
-//!
-//! Algorithm backends are recorded as actions; hit data is CPU-mirrored.
+// Selection dispatch: chooses between sample-query, depth-pick and
+// select-next algorithms by mode, manages the selection cache, and
+// provides hit-buffer helpers (nearest hit, removal by id, stride
+// realignment between pick rectangles).
+//
+// Algorithm backends are recorded as actions; hit data is CPU-mirrored.
 
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_select.cc";
 pub const ORIGINAL_LINES: u32 = 345;

@@ -1,11 +1,11 @@
-//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/shader_tool.cc`.
-//!
-//! Self-contained; not module-wired. Written, not run (write-only program).
-//! The `shader_tool` command-line driver: argument handling, include-file
-//! listing, recursive external-symbol scanning, language selection
-//! (including the legacy-BSL fallback list), conversion, and writing the
-//! output / metadata / infos / depfile. Filesystem and processor are local
-//! stand-ins behind traits so the driver logic is testable without I/O.
+// Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/shader_tool.cc`.
+//
+// Self-contained; not module-wired. Written, not run (write-only program).
+// The `shader_tool` command-line driver: argument handling, include-file
+// listing, recursive external-symbol scanning, language selection
+// (including the legacy-BSL fallback list), conversion, and writing the
+// output / metadata / infos / depfile. Filesystem and processor are local
+// stand-ins behind traits so the driver logic is testable without I/O.
 
 use std::collections::HashSet;
 
