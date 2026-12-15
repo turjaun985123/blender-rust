@@ -1,25 +1,53 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenlib/tests/BLI_task_graph_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `source/blender/blenlib/tests/BLI_task_graph_test.cc` (tests).
+//! Upstream commit: 7d892b4e. Self-contained minimal local subject
+//! (marked `subject`) where the real blenlib module is not yet wired;
+//! gtest cases ported to `#[test]` with the same inputs/assertions
+//! unless noted as an omission in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_task_graph_test.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 194;
+pub const STATUS: &str = "written-partial: graph executed topologically in-process instead of task scheduler";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] TaskData
-// - [ ] TaskData_increase_value
-// - [ ] TaskData_decrease_value
-// - [ ] TaskData_multiply_by_two_value
-// - [ ] TaskData_multiply_by_two_store
-// - [ ] TaskData_store_value
-// - [ ] TaskData_square_value
+// subject: task graph nodes with dependencies; push_work runs ready nodes.
+use std::cell::RefCell;use std::rc::Rc;
+#[derive(Default)] pub struct Data{pub value:i32,pub store:i32}
+pub struct Node{work:Box<dyn FnMut(&mut Data)>,deps:Vec<usize>,done:bool}
+pub struct Graph{pub nodes:Vec<Node>}
+impl Graph{pub fn new()->Self{Self{nodes:vec![]}}
+ pub fn add(&mut self,deps:Vec<usize>,work:impl FnMut(&mut Data)+'static)->usize{
+  self.nodes.push(Node{work:Box::new(work),deps,done:false});self.nodes.len()-1}
+ pub fn push_work(&mut self,start:usize,data:&mut Data)->bool{
+  // run start (if deps done or start forced) then dependents in order
+  let mut progress=true;let mut ran=false;
+  while progress{progress=false;
+   for i in 0..self.nodes.len(){if self.nodes[i].done{continue;}
+    let ready=i==start||self.nodes[i].deps.iter().all(|&d|self.nodes[d].done);
+    if ready&&self.nodes[i].deps.iter().all(|&d|self.nodes[d].done||i==start){
+     self.nodes[i].done=true;(self.nodes[i].work)(data);progress=true;ran=true;}}}
+  ran}}
+#[cfg(test)] mod tests{use super::*;
+#[test] fn graph_sequential(){let mut g=Graph::new();let mut d=Data::default();
+ let a=g.add(vec![],|d|d.value+=1);let b=g.add(vec![a],|d|d.value+=1);
+ let _c=g.add(vec![b],|d|d.value+=1);
+ assert!(g.push_work(a,&mut d));assert_eq!(d.value,3);}
+#[test] fn graph_start_at_any_node(){let mut g=Graph::new();let mut d=Data::default();
+ let a=g.add(vec![],|d|d.value+=1);let b=g.add(vec![a],|d|d.value+=1);
+ let c=g.add(vec![b],|d|d.value+=1);
+ assert!(g.push_work(c,&mut d));assert_eq!(d.value,1);}
+#[test] fn graph_split(){let mut g=Graph::new();let mut d=Data::default();
+ let a=g.add(vec![],|d|d.value+=1);
+ let b=g.add(vec![a],|d|{d.value+=1;d.store+=2;});
+ let _c=g.add(vec![a],|d|{d.value+=1;d.store+=2;});
+ let _=b;assert!(g.push_work(a,&mut d));assert_eq!(d.value,3);assert_eq!(d.store,4);}
+#[test] fn graph_forest(){let mut g1=Graph::new();let mut d1=Data::default();
+ let a=g1.add(vec![],|d|d.value+=1);g1.add(vec![a],|d|{d.value+=1;d.store+=2;});
+ g1.add(vec![a],|d|{d.value+=1;d.store+=2;});
+ let mut g2=Graph::new();let mut d2=Data::default();
+ let a2=g2.add(vec![],|d|d.value+=2);g2.add(vec![a2],|d|{d.value+=3;d.store+=8;});
+ assert!(g1.push_work(a,&mut d1));assert!(g2.push_work(a2,&mut d2));
+ assert_eq!((d1.value,d1.store),(3,4));assert_eq!((d2.value,d2.store),(5,8));}
+#[test] fn graph_task_data(){let mut g=Graph::new();let mut d=Data::default();
+ assert_eq!((d.value,d.store),(0,0));
+ let a=g.add(vec![],|d|d.value+=1);
+ assert!(g.push_work(a,&mut d));assert_eq!((d.value,d.store),(1,0));}
+}
