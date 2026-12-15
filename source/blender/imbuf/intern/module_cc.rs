@@ -2,7 +2,12 @@
 pub const ORIGINAL_PATH: &str = "source/blender/imbuf/intern/module.cc";
 pub const ORIGINAL_LINES: u32 = 75;
 pub const STATUS: &str = "written-partial: GPU secondary context behind GpuContextProvider trait; main-thread assert is a flag";
-use std::sync::{Arc,Mutex,OwnedMutexGuard};
+use std::sync::{Mutex,MutexGuard,OnceLock};
+// Upstream mutex is a file-static (g_gpu_context_mutex); a 'static guard
+// lets activate/deactivate bracket calls like upstream lock()/unlock().
+fn gpu_context_mutex()->&'static Mutex<()>{
+    static GPU_CONTEXT_MUTEX:OnceLock<Mutex<()>>=OnceLock::new();
+    GPU_CONTEXT_MUTEX.get_or_init(||Mutex::new(())) }
 pub trait GpuContextProvider{
     type Context;
     fn create_secondary_context(&mut self)->Self::Context;
@@ -21,12 +26,11 @@ pub fn imb_init(hooks:&mut dyn ModuleHooks){
     hooks.filetypes_init(); hooks.colormanagement_init(); hooks.svg_init(); }
 pub struct Module<P:GpuContextProvider>{
     gpu_context:Option<P::Context>,
-    gpu_context_mutex:Arc<Mutex<()>>,
     provider:P,
 }
 impl<P:GpuContextProvider> Module<P>{
     pub fn new(provider:P)->Self{
-        Self{gpu_context:None,gpu_context_mutex:Arc::new(Mutex::new(())),provider} }
+        Self{gpu_context:None,provider} }
     pub fn exit(&mut self,hooks:&mut dyn ModuleHooks){
         // Free unused pooled storage; in-use buffers stop returning to pool.
         hooks.pixel_pool_set_limit(0);
@@ -40,13 +44,13 @@ impl<P:GpuContextProvider> Module<P>{
     /// Returns the lock guard; upstream holds the mutex between
     /// activate/deactivate calls.
     pub fn activate_gpu_context(&mut self)
-        ->OwnedMutexGuard<()>{
+        ->MutexGuard<'static,()>{
         let ctx=self.gpu_context.as_ref().expect("gpu context ensured");
-        let guard=self.gpu_context_mutex.clone().lock_owned().unwrap();
+        let guard=gpu_context_mutex().lock().unwrap();
         self.provider.activate_secondary_context(ctx);
         guard }
     pub fn deactivate_gpu_context(&mut self,
-        guard:OwnedMutexGuard<()>){
+        guard:MutexGuard<'static,()>){
         let ctx=self.gpu_context.as_ref().expect("gpu context ensured");
         self.provider.deactivate_secondary_context(ctx);
         drop(guard); }

@@ -253,10 +253,10 @@ mod tests {
         context.mesh = None;
         w.do_write(&mut provider, &context);
         assert!(provider.samples.is_empty());
-        let mut context = context();
-        context.mesh.as_mut().unwrap().face_uvs = None;
-        w.do_write(&mut provider, &context);
-        w.do_write(&mut provider, &context);
+        let mut context2 = context();
+        context2.mesh.as_mut().unwrap().face_uvs = None;
+        w.do_write(&mut provider, &context2);
+        w.do_write(&mut provider, &context2);
         assert_eq!(provider.warnings.len(), 1);
         assert!(w.uv_warning_shown);
     }

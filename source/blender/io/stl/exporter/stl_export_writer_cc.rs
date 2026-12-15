@@ -91,7 +91,7 @@ impl FileWriter {
     }
     pub fn into_bytes(mut self) -> Vec<u8> {
         self.close();
-        self.buffer
+        std::mem::take(&mut self.buffer)
     }
     pub fn tris_num(&self) -> u32 { self.tris_num }
     pub fn filepath(&self) -> &str { &self.filepath }

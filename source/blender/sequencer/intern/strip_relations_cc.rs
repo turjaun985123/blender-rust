@@ -108,7 +108,7 @@ impl CacheState{
  pub fn is_full(&self)->bool{self.budget_bytes>0&&self.used_bytes>=self.budget_bytes}
  pub fn cleanup(&mut self,mode:CacheCleanup){
   match mode{CacheCleanup::All=>{self.entries.clear();self.used_bytes=0;}
-   CacheCleanup::Unused|CacheCleanup::FinalOnly=>self.evict_to_budget();}}
+   CacheCleanup::Unused|CacheCleanup::FinalOnly=>{self.evict_to_budget();}}}
  pub fn evict_to_budget(&mut self)->bool{let mut evicted=false;
   while self.is_full()&&!self.entries.is_empty(){
    self.entries.remove(0);self.used_bytes=self.used_bytes.saturating_sub(self.entry_bytes);

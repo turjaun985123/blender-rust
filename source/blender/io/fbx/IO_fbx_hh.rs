@@ -71,4 +71,4 @@ impl Default for FbxImportParams {
         }
     }
 }
-/// `FBX_import` is defined in IO_fbx.cc.
+// `FBX_import` is defined in IO_fbx.cc.

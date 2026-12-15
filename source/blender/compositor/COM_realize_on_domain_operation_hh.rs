@@ -153,6 +153,17 @@ impl Domain {
     }
     /// Bake rotation/scale into an expanded axis-aligned size; optionally drop translation.
     pub fn realize_transformation(&self, realize_translation: bool) -> Self {
+        // Upstream identity shortcut: an (almost) unrotated/unscaled domain is
+        // returned as-is, preserving sizes/offset, with only the translation
+        // realized or kept according to `realize_translation`.
+        let t = &self.transformation;
+        if (t[0] - 1.0).abs() <= 1e-5 && t[1].abs() <= 1e-5
+            && t[3].abs() <= 1e-5 && (t[4] - 1.0).abs() <= 1e-5 {
+            let mut out = *self;
+            out.transformation = if realize_translation { MAT3_IDENTITY }
+                else { [1.0, 0.0, t[2], 0.0, 1.0, t[5], 0.0, 0.0, 1.0] };
+            return out;
+        }
         let (w, h) = (self.data_size[0] as f32, self.data_size[1] as f32);
         let corners = [[0.0, 0.0], [w, 0.0], [0.0, h], [w, h]]
             .map(|p| mat3_apply(&self.transformation, p));
@@ -421,6 +432,31 @@ impl InputDescriptor {
                domain_priority: 0, expects_single_value: false, skip_type_conversion: false }
     }
     pub fn with_priority(mut self, priority: i32) -> Self { self.domain_priority = priority; self }
+    /// Domain the input would be realized onto, per upstream
+    /// `RealizeOnDomainOperation::construct_if_needed`: the operation domain
+    /// (translation kept) for `OperationDomain`, the input's own domain
+    /// (translation realized) for `Transforms`.
+    pub fn realized_target_domain(&self, input_result: &Result,
+                                  operation_domain: &Domain) -> Domain {
+        match self.realization_mode {
+            InputRealizationMode::Transforms =>
+                input_result.domain.realize_transformation(true),
+            _ => operation_domain.realize_transformation(false),
+        }
+    }
+    /// Whether a realize-on-domain operation is needed for this input:
+    /// never for `None` mode, single-value-expecting descriptors or
+    /// single-value results, and not when the input domain already equals
+    /// the realized target domain (upstream epsilon 10e-6).
+    pub fn needs_realization(&self, input_result: &Result,
+                             operation_domain: &Domain) -> bool {
+        if self.realization_mode == InputRealizationMode::None
+            || self.expects_single_value || input_result.is_single_value() {
+            return false;
+        }
+        let target = self.realized_target_domain(input_result, operation_domain);
+        !Domain::is_equal(&input_result.domain, &target, 1e-5)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -595,10 +631,7 @@ impl RealizeOnDomainOperation {
                                descriptor: &InputDescriptor,
                                operation_domain: &Domain) -> Option<Self> {
         if !descriptor.needs_realization(input_result, operation_domain) { return None; }
-        let target = match descriptor.realization_mode {
-            InputRealizationMode::Transforms => input_result.domain.realize_transformation(false),
-            _ => *operation_domain,
-        };
+        let target = descriptor.realized_target_domain(input_result, operation_domain);
         Some(Self::new(context, target, descriptor.ty))
     }
     pub fn compute_domain(&self) -> Domain { self.target_domain }
@@ -676,5 +709,39 @@ mod tests {
     let out = realize_on_domain(&input, Domain::new([2, 2]));
     assert_eq!(out.load_pixel(0, 0), [1.0, 0.0, 0.0, 1.0]);
     assert!(RealizeOnDomainOperation::compute_jacobian(&MAT3_IDENTITY).is_some());
+    }
+
+    #[test]
+    fn construct_if_needed_matches_upstream_rules() {
+        let input = Result::from_image(ResultType::Color, Image::new(2, 2));
+        let descriptor = InputDescriptor::new(ResultType::Color);
+        // Already on the operation domain: no operation needed.
+        assert!(!descriptor.needs_realization(&input, &Domain::new([2, 2])));
+        assert!(RealizeOnDomainOperation::construct_if_needed(
+            Context::default(), &input, &descriptor, &Domain::new([2, 2])).is_none());
+        // Different operation domain: realize onto it.
+        let op = RealizeOnDomainOperation::construct_if_needed(
+            Context::default(), &input, &descriptor, &Domain::new([4, 3]))
+            .expect("size mismatch needs realization");
+        assert_eq!(op.target_domain.data_size, [4, 3]);
+        // None mode / expects-single-value / single-value input: never.
+        let mut none = descriptor;
+        none.realization_mode = InputRealizationMode::None;
+        assert!(!none.needs_realization(&input, &Domain::new([4, 3])));
+        let mut single = descriptor;
+        single.expects_single_value = true;
+        assert!(!single.needs_realization(&input, &Domain::new([4, 3])));
+        let value = Result::single(ResultType::Color, Value::Color([1.0, 0.0, 0.0, 1.0]));
+        assert!(!descriptor.needs_realization(&value, &Domain::new([4, 3])));
+        // Transforms mode realizes the input's own translation away.
+        let mut translated = input.clone();
+        translated.domain.transformation[2] = 5.0;
+        let mut transforms = descriptor;
+        transforms.realization_mode = InputRealizationMode::Transforms;
+        let op = RealizeOnDomainOperation::construct_if_needed(
+            Context::default(), &translated, &transforms, &Domain::new([9, 9]))
+            .expect("translated input needs realization");
+        assert_eq!(op.target_domain.data_size, [2, 2]);
+        assert_eq!(op.target_domain.transformation, MAT3_IDENTITY);
     }
 }

@@ -425,13 +425,13 @@ mod tests {
             1.122082 -1.122082 1.122082\n1.122082 -1.122082 -1.122082\n\
             -1.122082 1.122082 1.122082\n-1.122082 1.122082 -1.122082\n\
             -1.122082 -1.122082 1.122082\n-1.122082 -1.122082 -1.122082\n";
-        assert_eq!(write_vertices_ascii(&load_cube(&params)), expected);
+        assert_eq!(super::write_vertices_ascii(&load_cube(&params)), expected);
     }
 
     #[test]
     fn write_vertices_binary() {
         let params = cube_params(false, false);
-        let result = write_vertices_binary(&load_cube(&params));
+        let result = super::write_vertices_binary(&load_cube(&params));
         let pos = [0x62u8, 0xA0, 0x8F, 0x3F];
         let neg = [0x62u8, 0xA0, 0x8F, 0xBF];
         let signs = [[1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1],
@@ -445,14 +445,14 @@ mod tests {
     #[test]
     fn write_faces_ascii() {
         let params = cube_params(true, false);
-        assert_eq!(write_faces_ascii(&load_cube(&params)),
+        assert_eq!(super::write_faces_ascii(&load_cube(&params)),
                    "4 0 2 6 4\n4 3 7 6 2\n4 7 5 4 6\n4 5 7 3 1\n4 1 3 2 0\n4 5 1 0 4\n");
     }
 
     #[test]
     fn write_faces_binary() {
         let params = cube_params(false, false);
-        let result = write_faces_binary(&load_cube(&params));
+        let result = super::write_faces_binary(&load_cube(&params));
         let faces = [[0u32, 2, 6, 4], [3, 7, 6, 2], [7, 5, 4, 6],
                      [5, 7, 3, 1], [1, 3, 2, 0], [5, 1, 0, 4]];
         let mut expected = Vec::new();
@@ -475,13 +475,13 @@ mod tests {
             -1.122082 1.122082 -1.122082 0.5773503 -0.5773503 0.5773503\n\
             -1.122082 -1.122082 1.122082 0.5773503 0.5773503 -0.5773503\n\
             -1.122082 -1.122082 -1.122082 0.5773503 0.5773503 0.5773503\n";
-        assert_eq!(write_vertices_ascii(&load_cube(&params)), expected);
+        assert_eq!(super::write_vertices_ascii(&load_cube(&params)), expected);
     }
 
     #[test]
     fn write_vertex_normals_binary() {
         let params = cube_params(false, true);
-        let result = write_vertices_binary(&load_cube(&params));
+        let result = super::write_vertices_binary(&load_cube(&params));
         assert_eq!(result.len(), 8 * 6 * 4);
         // First normal component bytes: -0.5773503f32 little-endian.
         assert_eq!(&result[12..16], &[0x3B, 0xCD, 0x13, 0xBF]);
@@ -492,7 +492,7 @@ mod tests {
     fn write_byte_colors_rounded_and_clamped() {
         let data = PlyData { vertices: vec![[0.0; 3]],
             vertex_colors: vec![[-0.1, 0.5, 1.1, 0.5]], ..Default::default() };
-        assert_eq!(write_vertices_ascii(&data), "0 0 0 0 128 255 128\n");
+        assert_eq!(super::write_vertices_ascii(&data), "0 0 0 0 128 255 128\n");
     }
 
     #[test]
@@ -502,7 +502,7 @@ mod tests {
             vertex_colors_are_float: true, ..Default::default() };
         let params = PlyExportParams { ascii_format: true, ..Default::default() };
         let result = write_header(&data, &params, BLENDER_VERSION)
-            + &write_vertices_ascii(&data);
+            + &super::write_vertices_ascii(&data);
         assert!(result.contains("property float red\nproperty float green\n\
                                   property float blue\nproperty float alpha\n"));
         assert!(result.contains("end_header\n0 0 0 -0.25 0.5 2 1.5\n"));
@@ -515,7 +515,7 @@ mod tests {
                 value: AttrValue::Ints(vec![16777217]) }], ..Default::default() };
         let params = PlyExportParams { ascii_format: true, ..Default::default() };
         let result = write_header(&data, &params, BLENDER_VERSION)
-            + &write_vertices_ascii(&data);
+            + &super::write_vertices_ascii(&data);
         assert!(result.contains("property int id\n"));
         assert!(result.contains("end_header\n0 0 0 16777217\n"));
     }
@@ -536,8 +536,8 @@ mod tests {
         for ascii in [true, false] {
             let params = PlyExportParams { ascii_format: ascii, ..Default::default() };
             let _header = write_header(&data, &params, BLENDER_VERSION);
-            if ascii { let _ = write_vertices_ascii(&data); }
-            else { let _ = write_vertices_binary(&data); }
+            if ascii { let _ = super::write_vertices_ascii(&data); }
+            else { let _ = super::write_vertices_binary(&data); }
             let imported = import_written(&data);
             assert!(imported.error.is_empty());
             assert_eq!(imported.vertex_custom_attr.len(), 2);
@@ -557,7 +557,7 @@ mod tests {
         let data = typed_attributes_ply_data();
         let params = PlyExportParams { ascii_format: true, ..Default::default() };
         let result = write_header(&data, &params, BLENDER_VERSION)
-            + &write_vertices_ascii(&data);
+            + &super::write_vertices_ascii(&data);
         assert!(result.contains("property char a\nproperty short b_x\nproperty short b_y\n\
             property uchar c\nproperty float q_x\nproperty float q_y\n\
             property float q_z\nproperty float q_w\n"));
@@ -570,7 +570,7 @@ mod tests {
         let params = PlyExportParams { ascii_format: false, ..Default::default() };
         let header = write_header(&data, &params, BLENDER_VERSION);
         let mut result = header.into_bytes();
-        result.extend(write_vertices_binary(&data));
+        result.extend(super::write_vertices_binary(&data));
         let mut expected = Vec::new();
         [0.0f32; 3].iter().for_each(|c| expected.extend(c.to_le_bytes()));
         expected.push((-5i8) as u8);

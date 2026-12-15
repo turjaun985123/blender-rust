@@ -273,21 +273,22 @@ fn deinterlace_line(dst: &mut [u8], m4: &[u8], m3: &[u8], m2: &[u8],
 
 fn deinterlace_bottom_field(dst: &mut [u8], dst_wrap: usize, src: &[u8],
                             src_wrap: usize, width: usize, height: usize) {
-    let line = |buf: &[u8], row: usize| -> &[u8] {
+    fn line<'a>(buf: &'a [u8], row: usize, src_wrap: usize, width: usize)
+            -> &'a [u8] {
         &buf[row * src_wrap..row * src_wrap + width]
-    };
+    }
     let mut y = 0;
     while y + 2 < height {
-        dst[y * dst_wrap..y * dst_wrap + width].copy_from_slice(line(src, y));
-        let m4 = if y == 0 { line(src, 0) } else { line(src, y - 1) };
+        dst[y * dst_wrap..y * dst_wrap + width].copy_from_slice(line(src, y, src_wrap, width));
+        let m4 = if y == 0 { line(src, 0, src_wrap, width) } else { line(src, y - 1, src_wrap, width) };
         // Rows around the bottom-field line y+1: y-1, y, y+1, y+2, y+3
         // clamped at the edges like the pointer walk upstream.
         let rows = [
             m4.to_vec(),
-            line(src, y).to_vec(),
-            line(src, y + 1).to_vec(),
-            line(src, (y + 2).min(height - 1)).to_vec(),
-            line(src, (y + 3).min(height - 1)).to_vec(),
+            line(src, y, src_wrap, width).to_vec(),
+            line(src, y + 1, src_wrap, width).to_vec(),
+            line(src, (y + 2).min(height - 1), src_wrap, width).to_vec(),
+            line(src, (y + 3).min(height - 1), src_wrap, width).to_vec(),
         ];
         let (head, _) = dst.split_at_mut((y + 2) * dst_wrap);
         deinterlace_line(&mut head[(y + 1) * dst_wrap..(y + 1) * dst_wrap + width],
@@ -297,11 +298,11 @@ fn deinterlace_bottom_field(dst: &mut [u8], dst_wrap: usize, src: &[u8],
     if height >= 2 {
         let last_top = height - 2;
         dst[last_top * dst_wrap..last_top * dst_wrap + width]
-            .copy_from_slice(line(src, last_top));
+            .copy_from_slice(line(src, last_top, src_wrap, width));
         let rows = [
-            line(src, last_top.saturating_sub(1)).to_vec(),
-            line(src, last_top).to_vec(),
-            line(src, height - 1).to_vec(),
+            line(src, last_top.saturating_sub(1), src_wrap, width).to_vec(),
+            line(src, last_top, src_wrap, width).to_vec(),
+            line(src, height - 1, src_wrap, width).to_vec(),
         ];
         let (head, _) = dst.split_at_mut(height * dst_wrap);
         deinterlace_line(

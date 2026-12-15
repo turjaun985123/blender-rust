@@ -6,7 +6,7 @@ pub const STATUS: &str = "written-partial: evaluated/pre-modified mesh lookup an
 
 pub type MeshId = u64;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct MeshCoerceForExport {
     pub mesh: Option<MeshId>,
     pub owned: Option<MeshId>,

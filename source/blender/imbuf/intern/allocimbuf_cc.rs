@@ -114,7 +114,7 @@ pub fn imb_alloc_size_ok(x: u32, y: u32, channels: u32, type_size: usize) -> boo
         && (x as u64) * (y as u64) < (usize::MAX / (channels as usize * type_size)) as u64
 }
 pub fn imb_alloc_pixels(x: u32, y: u32, channels: u32, type_size: usize) -> Option<usize> {
-    if !(x as u64 * y as u64
+    if !((x as u64 * y as u64)
          < (usize::MAX / (channels.max(1) as usize * type_size)) as u64) {
         return None;
     }

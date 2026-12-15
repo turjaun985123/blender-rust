@@ -146,7 +146,8 @@ impl<K: Eq + Hash + Clone> ImBufCache<K> {
                     b.refcounter += 1;
                     b.clone()
                 });
-                (out, empty && out.is_none())
+                let is_empty = empty && out.is_none();
+                (out, is_empty)
             }
             None => (None, false),
         }

@@ -26,4 +26,4 @@ impl MeshCoerceForExport {
         owned
     }
 }
-/// `mesh_coerce_for_export_setup` is defined in mesh_utils.cc.
+// `mesh_coerce_for_export_setup` is defined in mesh_utils.cc.

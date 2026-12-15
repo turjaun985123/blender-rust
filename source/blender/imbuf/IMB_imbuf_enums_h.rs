@@ -53,7 +53,7 @@ impl ImbFileType {
         use ImbFileType::*;
         Some(match v { 0=>None,1=>Png,2=>Tga,3=>Jpg,4=>Bmp,5=>OpenExr,6=>Iris,
             7=>Psd,8=>Jp2,9=>RadHdr,10=>Tif,11=>Cineon,12=>Dpx,13=>Dds,
-            14=>Webp,15=>Avif,_=>return None })
+            14=>Webp,15=>Avif,_=>return Option::None })
     }
     pub fn id(self) -> &'static str {
         use ImbFileType::*;

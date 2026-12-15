@@ -20,6 +20,7 @@ impl TimeRange{pub fn end(&self)->RationalTime{RationalTime{value:self.start.val
 #[derive(Clone,Debug,Default)] pub struct Gap{pub source_range:TimeRange}
 #[derive(Clone,Debug,Default)] pub struct Transition{pub name:String,pub transition_type:String,pub in_offset:RationalTime,pub out_offset:RationalTime,pub metadata:Vec<(String,String)>}
 #[derive(Clone,Debug)] pub enum Item{Clip(Clip),Gap(Gap),Transition(Transition),Stack(Vec<Item>)}
+impl Default for Item{fn default()->Self{Item::Gap(Gap::default())}}
 impl Item{pub fn name(&self)->&str{match self{Item::Clip(c)=>&c.name,Item::Transition(t)=>&t.name,_=>""}}
  pub fn duration_frames(&self)->i64{match self{
   Item::Clip(c)=>c.source_range.map(|r|r.duration.to_frames()).unwrap_or(0),

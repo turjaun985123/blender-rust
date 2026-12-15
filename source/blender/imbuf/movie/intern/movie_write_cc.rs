@@ -379,7 +379,8 @@ pub fn float_interleaved_to_planar(pixels: &[f32], width: usize, height: usize,
             let mut rgba = [pixels[src], pixels[src + 1],
                             pixels[src + 2], pixels[src + 3]];
             if use_alpha && rgba[3] != 0.0 && rgba[3] != 1.0 {
-                for c in &mut rgba[..3] { *c /= rgba[3]; }
+                let alpha = rgba[3];
+                for c in &mut rgba[..3] { *c /= alpha; }
             }
             let dst = dst_y * width + x;
             out[0][dst] = rgba[1];

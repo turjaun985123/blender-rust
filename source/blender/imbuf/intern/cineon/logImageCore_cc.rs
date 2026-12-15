@@ -400,7 +400,8 @@ mod tests {
     #[test] fn pack_unpack_10bit() {
         let mut image = test_image();
         let samples = [0.0f32, 0.5, 1.0, 0.25, 0.75, 0.1];
-        assert!(log_image_set_data_10(&mut image, &image.element[0].clone(), &samples));
+        let element = image.element[0];
+        assert!(log_image_set_data_10(&mut image, &element, &samples));
         let back = log_image_element_get_data(&image, &image.element[0]).unwrap();
         for (a, b) in samples.iter().zip(back.iter()) {
             assert!((a - b).abs() < 0.002, "{a} vs {b}");

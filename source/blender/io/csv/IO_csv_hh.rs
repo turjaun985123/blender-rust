@@ -27,4 +27,4 @@ impl CsvImportParams {
         &self.filepath[..end]
     }
 }
-/// `import_csv_as_pointcloud` is defined in csv_reader.cc.
+// `import_csv_as_pointcloud` is defined in csv_reader.cc.

@@ -69,6 +69,9 @@ pub struct Strip {
     pub channel: i32,
     pub effect_fader: f32,
     pub has_effect_data: bool,
+    pub start: i32,
+    pub modifiers: Vec<StripModifierData>,
+    pub sound_modifiers_count: i32,
 }
 
 pub const SEQ_MODIFIER_TYPE_NONE: u32 = 0;
@@ -127,15 +130,6 @@ impl StripModifierData {
             | SEQ_MODIFIER_TYPE_PITCH | SEQ_MODIFIER_TYPE_ECHO
             | SEQ_MODIFIER_TYPE_COMPRESSOR)
     }
-}
-
-#[derive(Clone, Debug, Default)]
-pub struct Strip {
-    pub name: String,
-    pub strip_type: u32,
-    pub start: i32,
-    pub modifiers: Vec<StripModifierData>,
-    pub sound_modifiers_count: i32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

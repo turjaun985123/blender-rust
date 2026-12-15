@@ -7,8 +7,9 @@ use std::collections::BTreeMap;
 pub enum TypeDesc{Uint8,Uint16,Half,Float}
 impl TypeDesc{ pub fn base_size(self)->usize{
     match self{Self::Uint8=>1,Self::Uint16|Self::Half=>2,Self::Float=>4} } }
-#[derive(Clone,Debug,Default,PartialEq)]
+#[derive(Clone,Debug,PartialEq)]
 pub enum AttributeValue{Int(i32),Float(f32),String(String),Int4([i32;4]),Bytes(Vec<u8>)}
+impl Default for AttributeValue{ fn default()->Self{Self::Int(0)} }
 #[derive(Clone,Debug)]
 pub struct ImageSpec{
     pub width:usize,pub height:usize,pub depth:usize,pub nchannels:usize,

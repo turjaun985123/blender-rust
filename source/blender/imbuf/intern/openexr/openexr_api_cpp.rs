@@ -124,7 +124,7 @@ pub fn float_to_half(f:f32)->u16{
     let e=exp-127+15;
     if e>=31{return sign|0x7C00;}
     if e<=0{
-        if e<-10{return sign;}
+        if e < -10{return sign;}
         let m=frac|0x80_0000;
         let shift=(14-e) as u32;
         let mut half=(m>>shift) as u16;

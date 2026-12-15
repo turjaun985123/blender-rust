@@ -439,7 +439,7 @@ pub struct SceneObject {
     pub dupli_matrix: [[f32; 4]; 4],
 }
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct PopulateCallbacks<'a> {
     pub emit_hair: Option<&'a dyn Fn(&mut PopulateContext, &SceneObject, &mut EmittedObject)>,
     pub emit_object: Option<&'a dyn Fn(&mut PopulateContext, &SceneObject, &mut EmittedObject)>,
@@ -450,6 +450,21 @@ pub struct PopulateCallbacks<'a> {
     pub emit_world: Option<&'a dyn Fn(&mut PopulateContext, &SdfPath, bool)>,
     pub build_instancer: Option<&'a dyn Fn(&[SdfPath], &[Vec<i32>], &[Matrix4d])
         -> ContainerDataSource>,
+}
+
+impl std::fmt::Debug for PopulateCallbacks<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PopulateCallbacks")
+            .field("emit_hair", &self.emit_hair.is_some())
+            .field("emit_object", &self.emit_object.is_some())
+            .field("emit_proto", &self.emit_proto.is_some())
+            .field("emit_light_dupli", &self.emit_light_dupli.is_some())
+            .field("emit_volume_dupli", &self.emit_volume_dupli.is_some())
+            .field("build_material", &self.build_material.is_some())
+            .field("emit_world", &self.emit_world.is_some())
+            .field("build_instancer", &self.build_instancer.is_some())
+            .finish()
+    }
 }
 
 #[derive(Debug, Clone, Default)]

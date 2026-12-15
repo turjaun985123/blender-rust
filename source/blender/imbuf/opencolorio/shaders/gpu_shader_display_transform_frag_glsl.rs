@@ -141,7 +141,8 @@ pub fn process_color(
         && col[3] < 1.0
         && !(params.use_predivide && col[3] <= 0.0)
     {
-        for c in &mut col[..3] { *c *= col[3]; }
+        let alpha = col[3];
+        for c in &mut col[..3] { *c *= alpha; }
     }
     col
 }
