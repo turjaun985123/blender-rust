@@ -24,4 +24,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/nodes (Wave 10) | 4 | 53 | 681 | 7,172 | NOD1 shader-tex/vector/volume + texture nodes |
 
-Cumulative: 586 written + 973 written-partial + 10223 stub = 11,782.
+| source/blender/modifiers (Wave 8) | 2 | 5 | 102 | 5,306 | MOD1 wireframe + lineart |
+
+Cumulative: 585 written + 975 written-partial + 10222 stub = 11,782.
