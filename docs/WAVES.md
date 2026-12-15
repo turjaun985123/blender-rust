@@ -48,7 +48,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | scripts (Wave 25) | 15 | 229 | 587 | 151,187 | SCR1 bl_ui/keyingsets/nodeitems/templates, SCR2 bl_ui time/toolsystem/topbar/userpref, SCR3 bl_ui space_*, SCR4 bl_ui properties/space_clip, SCR5 bl_ui properties, SCR6 bl_ui properties_data/node_add, SCR7, SCR8, SCR9 |
 
-| extern (Wave 24) | 42 | 87 | 1165 | 35,682 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9 |
+| extern (Wave 24) | 48 | 93 | 1153 | 40,453 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8, EXT9, EXT10 |
 
 | intern/cycles (Wave 22) | 292 | 190 | 457 | 74,633 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9, CYC10, CYC11 |
 
@@ -70,4 +70,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/mantaflow (Wave 23) | 8 | 2 | 0 | 3,087 | MAN1 |
 
-Cumulative: 2978 written + 4046 written-partial + 4756 stub = 11,782.
+Cumulative: 2982 written + 4050 written-partial + 4748 stub = 11,782.
