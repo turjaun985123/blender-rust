@@ -1,25 +1,467 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/intern/rna_text_api.cc`.
+//! Rust port of upstream `source/blender/makesrna/intern/rna_text_api.cc` (RNA definitions).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The upstream file has two halves: runtime accessor/update callbacks
+//! (compiled with RNA_RUNTIME) and the builder calls that declare structs,
+//! properties, enum tables and functions. This port carries the full
+//! declaration surface as static tables plus a validating local value
+//! store (`Instance`) implementing get/set semantics: kind checks, hard
+//! range rejection, enum membership (by identifier or numeric value),
+//! fixed array lengths, read-only custom-getter properties, parent-chain
+//! property inheritance and update-callback recording. Neighbour types
+//! are duplicated locally; module wiring is a later phase.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_text_api.cc";
+pub const ORIGINAL_LINES: usize = 114;
+pub const STATUS: &str = "written-partial: rna_Text_clear/write/from_string/as_string/select_set/cursor_set bodies needing the real Text DNA lines and editor (function signatures and parameters ported)";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 114;
+use std::collections::HashMap;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One entry of an RNA enum item table. Heading/separator rows have an
+/// empty identifier, matching the upstream convention.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EnumItem {
+    /// Numeric value, when it could be resolved from the DNA/RNA headers.
+    pub value: Option<i64>,
+    /// Original C++ value expression, kept for unresolved constants.
+    pub value_expr: &'static str,
+    pub identifier: &'static str,
+    pub icon: Option<i64>,
+    pub name: &'static str,
+    pub description: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] rna_Text_clear
-// - [ ] rna_Text_write
-// - [ ] rna_Text_from_string
-// - [ ] rna_Text_as_string
-// - [ ] rna_Text_select_set
-// - [ ] rna_Text_cursor_set
-// - [ ] RNA_api_text
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PropKind {
+    Bool, Int, Float, String, Enum, Pointer, Collection,
+    BoolArray, IntArray, FloatArray,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum DefaultValue {
+    None,
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(&'static str),
+}
+
+/// Static description of one RNA property (or function parameter).
+#[derive(Debug, Clone, Copy)]
+pub struct PropertyDef {
+    pub identifier: &'static str,
+    pub kind: PropKind,
+    pub subtype: &'static str,
+    pub array_len: Option<usize>,
+    pub label: &'static str,
+    pub description: &'static str,
+    /// DNA field this property maps to, when declared via sdna().
+    pub sdna: &'static str,
+    /// Flag-bit expression for boolean sdna mappings.
+    pub sdna_flag_expr: &'static str,
+    pub range: (Option<f64>, Option<f64>),
+    pub soft_range: (Option<f64>, Option<f64>),
+    pub default: DefaultValue,
+    pub default_expr: &'static str,
+    /// Name of the enum item table, for enum properties.
+    pub enum_items: &'static str,
+    /// Target struct name, for pointer/collection properties.
+    pub struct_type: &'static str,
+    /// Update callback / notifier expression declared upstream.
+    pub update: &'static str,
+    /// Custom getter/setter/length function expressions, when declared.
+    pub funcs: &'static [&'static str],
+    /// Remaining builder flags verbatim (editable, animatable, required,
+    /// function_output, never_null, path_func, ...).
+    pub flags: &'static [&'static str],
+    pub translation_context: &'static str,
+    pub icon_expr: &'static str,
+    pub step: &'static str,
+    pub precision: &'static str,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct FunctionDef {
+    pub identifier: &'static str,
+    /// C++ implementation function name.
+    pub callback: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub params: &'static [PropertyDef],
+    pub flags: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct StructDef {
+    pub name: &'static str,
+    pub parent: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub sdna: &'static str,
+    pub icon_expr: &'static str,
+    pub extra: &'static [&'static str],
+    pub properties: &'static [PropertyDef],
+    pub functions: &'static [FunctionDef],
+}
+
+/// A property whose identifier is generated by a loop upstream and so
+/// cannot be a static table row; the generating expression is recorded.
+#[derive(Debug, Clone, Copy)]
+pub struct DynamicPropertyTemplate {
+    pub struct_name: &'static str,
+    pub kind: PropKind,
+    pub identifier_expr: &'static str,
+    pub chain: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(String),
+    /// Enum stored by identifier; validated against the item table.
+    Enum(String),
+    /// Pointer to another struct instance, by struct name + id.
+    Pointer(Option<(String, u64)>),
+    Collection(Vec<u64>),
+    BoolArray(Vec<bool>),
+    IntArray(Vec<i64>),
+    FloatArray(Vec<f64>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RnaError {
+    UnknownStruct(String),
+    UnknownProperty(String),
+    TypeMismatch { property: String, expected: PropKind },
+    OutOfRange { property: String },
+    UnknownEnumItem { property: String, item: String },
+    WrongArrayLength { property: String, expected: usize, got: usize },
+    ReadOnly(String),
+}
+
+/// Look up a struct definition by name.
+pub fn struct_def(name: &str) -> Option<&'static StructDef> {
+    STRUCTS.iter().find(|s| s.name == name)
+}
+
+/// Look up a property on a struct, walking the parent chain declared in
+/// this file (parents defined in other files stop the walk).
+pub fn property_def(struct_name: &str, identifier: &str) -> Option<&'static PropertyDef> {
+    let mut cur = struct_def(struct_name)?;
+    loop {
+        if let Some(p) = cur.properties.iter().find(|p| p.identifier == identifier) {
+            return Some(p);
+        }
+        if cur.parent.is_empty() {
+            return None;
+        }
+        cur = struct_def(cur.parent)?;
+    }
+}
+
+/// Resolve an enum item table by its upstream table name.
+pub fn enum_table(name: &str) -> Option<&'static [EnumItem]> {
+    ENUM_TABLES.iter().find(|(n, _)| *n == name).map(|(_, items)| *items)
+}
+
+pub fn enum_item_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.identifier == identifier && !identifier.is_empty())
+}
+
+pub fn enum_item_by_value<'a>(items: &'a [EnumItem], value: i64) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.value == Some(value) && !i.identifier.is_empty())
+}
+
+fn zero_value(p: &PropertyDef) -> Value {
+    match p.kind {
+        PropKind::Bool => Value::Bool(matches!(p.default, DefaultValue::Bool(true))),
+        PropKind::Int => Value::Int(match p.default { DefaultValue::Int(v) => v, _ => 0 }),
+        PropKind::Float => Value::Float(match p.default { DefaultValue::Float(v) => v, _ => 0.0 }),
+        PropKind::String => Value::Str(match p.default {
+            DefaultValue::Str(s) => s.to_string(),
+            _ => String::new(),
+        }),
+        PropKind::Enum => {
+            // Default enum: declared default value if it matches an item,
+            // otherwise the first real (non-heading) item.
+            if let Some(items) = enum_table(p.enum_items) {
+                if let DefaultValue::Int(v) = p.default {
+                    if let Some(item) = enum_item_by_value(items, v) {
+                        return Value::Enum(item.identifier.to_string());
+                    }
+                }
+                if let Some(item) = items.iter().find(|i| !i.identifier.is_empty()) {
+                    return Value::Enum(item.identifier.to_string());
+                }
+            }
+            Value::Enum(String::new())
+        }
+        PropKind::Pointer => Value::Pointer(None),
+        PropKind::Collection => Value::Collection(Vec::new()),
+        PropKind::BoolArray => Value::BoolArray(vec![false; p.array_len.unwrap_or(0)]),
+        PropKind::IntArray => Value::IntArray(vec![0; p.array_len.unwrap_or(0)]),
+        PropKind::FloatArray => Value::FloatArray(vec![0.0; p.array_len.unwrap_or(0)]),
+    }
+}
+
+/// A local stand-in instance: property values keyed by identifier, with
+/// the same validation the RNA layer applies (kind, hard range, enum
+/// membership, fixed array length) and update-callback recording in
+/// place of the real depsgraph/notifier dispatch.
+#[derive(Debug, Clone)]
+pub struct Instance {
+    pub struct_name: String,
+    pub values: HashMap<String, Value>,
+    /// Update expressions fired by successful sets, in order.
+    pub pending_updates: Vec<String>,
+}
+
+impl Instance {
+    pub fn new(struct_name: &str) -> Result<Self, RnaError> {
+        let def = struct_def(struct_name)
+            .ok_or_else(|| RnaError::UnknownStruct(struct_name.to_string()))?;
+        let mut values = HashMap::new();
+        let mut chain = vec![def];
+        let mut cur = def;
+        while !cur.parent.is_empty() {
+            match struct_def(cur.parent) {
+                Some(parent) => { chain.push(parent); cur = parent; }
+                None => break,
+            }
+        }
+        for s in chain.iter().rev() {
+            for p in s.properties {
+                values.insert(p.identifier.to_string(), zero_value(p));
+            }
+        }
+        Ok(Self { struct_name: struct_name.to_string(), values, pending_updates: Vec::new() })
+    }
+
+    pub fn get(&self, identifier: &str) -> Result<&Value, RnaError> {
+        if property_def(&self.struct_name, identifier).is_none() {
+            return Err(RnaError::UnknownProperty(identifier.to_string()));
+        }
+        self.values.get(identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))
+    }
+
+    pub fn set(&mut self, identifier: &str, value: Value) -> Result<(), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        // Properties with custom getters but no setter/editable flag are
+        // read-only through RNA; sdna-backed and editable ones are not.
+        let has_setter = p.funcs.len() > 1 && p.funcs[1] != "nullptr";
+        let editable = p.flags.iter().any(|f| f.starts_with("editable"));
+        if !p.funcs.is_empty() && !has_setter && !editable && p.sdna.is_empty() {
+            return Err(RnaError::ReadOnly(identifier.to_string()));
+        }
+        let value = validate(p, value)?;
+        self.values.insert(identifier.to_string(), value);
+        if !p.update.is_empty() {
+            self.pending_updates.push(p.update.to_string());
+        }
+        Ok(())
+    }
+
+    /// Boolean flag view of an sdna bitfield property: the stored bool
+    /// plus its declared flag expression.
+    pub fn flag_state(&self, identifier: &str) -> Result<(bool, &'static str), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        match self.get(identifier)? {
+            Value::Bool(b) => Ok((*b, p.sdna_flag_expr)),
+            _ => Err(RnaError::TypeMismatch { property: identifier.to_string(), expected: PropKind::Bool }),
+        }
+    }
+}
+
+/// Validate (and clamp-free reject) a value against a property def.
+/// Hard ranges reject; soft ranges are UI-only and do not reject.
+pub fn validate(p: &PropertyDef, value: Value) -> Result<Value, RnaError> {
+    let mismatch = || RnaError::TypeMismatch { property: p.identifier.to_string(), expected: p.kind };
+    let in_range = |v: f64| {
+        p.range.0.map_or(true, |lo| v >= lo) && p.range.1.map_or(true, |hi| v <= hi)
+    };
+    match (p.kind, &value) {
+        (PropKind::Bool, Value::Bool(_)) => Ok(value),
+        (PropKind::Int, Value::Int(v)) => {
+            if in_range(*v as f64) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Float(v)) => {
+            if in_range(*v) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Int(v)) => {
+            let f = *v as f64;
+            if in_range(f) { Ok(Value::Float(f)) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::String, Value::Str(_)) => Ok(value),
+        (PropKind::Enum, Value::Enum(item)) => {
+            match enum_table(p.enum_items) {
+                Some(items) if enum_item_by_identifier(items, item).is_none() => {
+                    Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: item.clone() })
+                }
+                _ => Ok(value),
+            }
+        }
+        (PropKind::Enum, Value::Int(v)) => {
+            // Setting an enum by numeric value resolves to its identifier.
+            match enum_table(p.enum_items).and_then(|items| enum_item_by_value(items, *v)) {
+                Some(item) => Ok(Value::Enum(item.identifier.to_string())),
+                None => Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: v.to_string() }),
+            }
+        }
+        (PropKind::Pointer, Value::Pointer(_)) => Ok(value),
+        (PropKind::Collection, Value::Collection(_)) => Ok(value),
+        (PropKind::BoolArray, Value::BoolArray(a)) => check_len(p, a.len()).map(|_| value),
+        (PropKind::IntArray, Value::IntArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v as f64)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::FloatArray, Value::FloatArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        _ => Err(mismatch()),
+    }
+}
+
+fn check_len(p: &PropertyDef, got: usize) -> Result<(), RnaError> {
+    match p.array_len {
+        Some(expected) if expected != got => Err(RnaError::WrongArrayLength {
+            property: p.identifier.to_string(), expected, got,
+        }),
+        _ => Ok(()),
+    }
+}
+
+/// Enum item tables defined in this file (aliases included).
+pub static ENUM_TABLES: &[(&str, &[EnumItem])] = &[
+];
+
+/// Struct definitions declared in this file, in declaration order.
+pub static STRUCTS: &[StructDef] = &[
+    StructDef {
+        name: "Text", parent: "", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "clear", callback: "rna_Text_clear", label: "", description: "clear the text block",
+                params: &[
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "write", callback: "rna_Text_write", label: "", description: "write text at the cursor location and advance to the end of the text block",
+                params: &[
+                    PropertyDef { identifier: "text", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "New text for this data-block", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Str("Text"), default_expr: "\"Text\"", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "from_string", callback: "rna_Text_from_string", label: "", description: "Replace text with this string.",
+                params: &[
+                    PropertyDef { identifier: "text", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Str("Text"), default_expr: "\"Text\"", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "as_string", callback: "rna_Text_as_string", label: "", description: "Return the text as a string",
+                params: &[
+                    PropertyDef { identifier: "text", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Str("Text"), default_expr: "\"Text\"", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["allocated", "output"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "is_syntax_highlight_supported", callback: "ED_text_is_syntax_highlight_supported", label: "", description: "",
+                params: &[
+                    PropertyDef { identifier: "is_syntax_highlight_supported", kind: PropKind::Bool, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "select_set", callback: "rna_Text_select_set", label: "", description: "Set selection range by line and character index",
+                params: &[
+                    PropertyDef { identifier: "line_start", kind: PropKind::Int, subtype: "", array_len: None, label: "Start Line", description: "", sdna: "", sdna_flag_expr: "", range: (Some(-2147483648.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:INT_MIN, INT_MAX", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "char_start", kind: PropKind::Int, subtype: "", array_len: None, label: "Start Character", description: "", sdna: "", sdna_flag_expr: "", range: (Some(-2147483648.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:INT_MIN, INT_MAX", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "line_end", kind: PropKind::Int, subtype: "", array_len: None, label: "End Line", description: "", sdna: "", sdna_flag_expr: "", range: (Some(-2147483648.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:INT_MIN, INT_MAX", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "char_end", kind: PropKind::Int, subtype: "", array_len: None, label: "End Character", description: "", sdna: "", sdna_flag_expr: "", range: (Some(-2147483648.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:INT_MIN, INT_MAX", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "cursor_set", callback: "rna_Text_cursor_set", label: "", description: "Set cursor by line and (optionally) character index",
+                params: &[
+                    PropertyDef { identifier: "line", kind: PropKind::Int, subtype: "", array_len: None, label: "Line", description: "", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:0, INT_MAX", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "character", kind: PropKind::Int, subtype: "", array_len: None, label: "Character", description: "", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:0, INT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "select", kind: PropKind::Bool, subtype: "", array_len: None, label: "", description: "Select when moving the cursor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+        ],
+    },
+];
+
+/// Loop-generated properties that cannot be static rows.
+pub static DYNAMIC_TEMPLATES: &[DynamicPropertyTemplate] = &[
+];
+
+/// Runtime callback/accessor function names defined in this file;
+/// their bodies need the real RNA runtime (see STATUS omissions).
+pub static RUNTIME_CALLBACKS: &[&str] = &[
+    "rna_Text_clear",
+    "rna_Text_write",
+    "rna_Text_from_string",
+    "rna_Text_as_string",
+    "rna_Text_select_set",
+    "rna_Text_cursor_set",
+    "RNA_api_text",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tables_are_populated() {
+        assert_eq!(STRUCTS.len(), 1);
+        assert_eq!(STRUCTS.iter().map(|s| s.properties.len()).sum::<usize>(), 0);
+        assert_eq!(STRUCTS.iter().map(|s| s.functions.len()).sum::<usize>(), 7);
+        for s in STRUCTS {
+            for p in s.properties { assert!(!p.identifier.is_empty()); }
+        }
+    }
+
+    #[test]
+    fn instance_defaults_and_validation() {
+        let mut inst = Instance::new("Text").unwrap();
+        // Unknown properties are rejected, known ones readable.
+        assert!(inst.get("__no_such_property__").is_err());
+        for p in STRUCTS[0].properties {
+            assert!(inst.get(p.identifier).is_ok(), "{}", p.identifier);
+        }
+        // A wrong-kind set is rejected without mutating state.
+        if let Some(p) = STRUCTS[0].properties.iter().find(|p| p.kind == PropKind::Bool) {
+            let before = inst.get(p.identifier).unwrap().clone();
+            assert!(inst.set(p.identifier, Value::Str("x".into())).is_err());
+            assert_eq!(inst.get(p.identifier).unwrap(), &before);
+        }
+    }
+
+    #[test]
+    fn enum_tables_have_unique_identifiers() {
+        for (_, items) in ENUM_TABLES {
+            let mut seen = std::collections::HashSet::new();
+            for item in *items {
+                if !item.identifier.is_empty() {
+                    assert!(seen.insert(item.identifier), "duplicate {}", item.identifier);
+                }
+            }
+        }
+    }
+}

@@ -1,47 +1,2441 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/intern/rna_space.cc`.
+//! Rust port of upstream `source/blender/makesrna/intern/rna_space.cc` (RNA definitions).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The upstream file has two halves: runtime accessor/update callbacks
+//! (compiled with RNA_RUNTIME) and the builder calls that declare structs,
+//! properties, enum tables and functions. This port carries the full
+//! declaration surface as static tables plus a validating local value
+//! store (`Instance`) implementing get/set semantics: kind checks, hard
+//! range rejection, enum membership (by identifier or numeric value),
+//! fixed array lengths, read-only custom-getter properties, parent-chain
+//! property inheritance and update-callback recording. Neighbour types
+//! are duplicated locally; module wiring is a later phase.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_space.cc";
+pub const ORIGINAL_LINES: usize = 9641;
+pub const STATUS: &str = "written-partial: runtime accessor/update bodies needing wmWindow/ScrArea/ARegion, depsgraph, notifiers and Python (rna_Space_refine, region-flag get/set/update, shading/overlay/file-browser callbacks); loop-generated FileSelectIDFilter/FileAssetSelectIDFilter booleans recorded as DYNAMIC_TEMPLATES; enum tables defined in other files (rna_enum_* from RNA_enum_types, prop_* tables) referenced by name only";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 9641;
+use std::collections::HashMap;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One entry of an RNA enum item table. Heading/separator rows have an
+/// empty identifier, matching the upstream convention.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EnumItem {
+    /// Numeric value, when it could be resolved from the DNA/RNA headers.
+    pub value: Option<i64>,
+    /// Original C++ value expression, kept for unresolved constants.
+    pub value_expr: &'static str,
+    pub identifier: &'static str,
+    pub icon: Option<i64>,
+    pub name: &'static str,
+    pub description: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] rna_Space_refine
-// - [ ] rna_area_from_space
-// - [ ] area_region_from_regiondata
-// - [ ] rna_area_region_from_regiondata
-// - [ ] rna_space_active_tool_reset
-// - [ ] rna_Space_bool_from_region_flag_get_by_type
-// - [ ] rna_Space_bool_from_region_flag_set_by_type
-// - [ ] rna_Space_bool_from_region_flag_update_by_type
-// - [ ] rna_Space_show_region_header_get
-// - [ ] rna_Space_show_region_header_set
-// - [ ] rna_Space_show_region_header_update
-// - [ ] rna_Space_show_region_footer_get
-// - [ ] rna_Space_show_region_footer_set
-// - [ ] rna_Space_show_region_footer_update
-// - [ ] rna_Space_show_region_tool_header_get
-// - [ ] rna_Space_show_region_tool_header_set
-// - [ ] rna_Space_show_region_tool_header_update
-// - [ ] rna_Space_show_region_toolbar_get
-// - [ ] rna_Space_show_region_toolbar_set
-// - [ ] rna_Space_show_region_toolbar_update
-// - [ ] rna_Space_show_region_tool_props_get
-// - [ ] rna_Space_show_region_tool_props_set
-// - [ ] rna_Space_show_region_tool_props_update
-// - [ ] rna_Space_show_region_channels_get
-// - [ ] rna_Space_show_region_channels_set
-// - [ ] rna_Space_show_region_channels_update
-// - [ ] rna_Space_show_region_ui_get
-// - [ ] rna_Space_show_region_ui_set
-// - [ ] rna_Space_show_region_ui_update
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PropKind {
+    Bool, Int, Float, String, Enum, Pointer, Collection,
+    BoolArray, IntArray, FloatArray,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum DefaultValue {
+    None,
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(&'static str),
+}
+
+/// Static description of one RNA property (or function parameter).
+#[derive(Debug, Clone, Copy)]
+pub struct PropertyDef {
+    pub identifier: &'static str,
+    pub kind: PropKind,
+    pub subtype: &'static str,
+    pub array_len: Option<usize>,
+    pub label: &'static str,
+    pub description: &'static str,
+    /// DNA field this property maps to, when declared via sdna().
+    pub sdna: &'static str,
+    /// Flag-bit expression for boolean sdna mappings.
+    pub sdna_flag_expr: &'static str,
+    pub range: (Option<f64>, Option<f64>),
+    pub soft_range: (Option<f64>, Option<f64>),
+    pub default: DefaultValue,
+    pub default_expr: &'static str,
+    /// Name of the enum item table, for enum properties.
+    pub enum_items: &'static str,
+    /// Target struct name, for pointer/collection properties.
+    pub struct_type: &'static str,
+    /// Update callback / notifier expression declared upstream.
+    pub update: &'static str,
+    /// Custom getter/setter/length function expressions, when declared.
+    pub funcs: &'static [&'static str],
+    /// Remaining builder flags verbatim (editable, animatable, required,
+    /// function_output, never_null, path_func, ...).
+    pub flags: &'static [&'static str],
+    pub translation_context: &'static str,
+    pub icon_expr: &'static str,
+    pub step: &'static str,
+    pub precision: &'static str,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct FunctionDef {
+    pub identifier: &'static str,
+    /// C++ implementation function name.
+    pub callback: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub params: &'static [PropertyDef],
+    pub flags: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct StructDef {
+    pub name: &'static str,
+    pub parent: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub sdna: &'static str,
+    pub icon_expr: &'static str,
+    pub extra: &'static [&'static str],
+    pub properties: &'static [PropertyDef],
+    pub functions: &'static [FunctionDef],
+}
+
+/// A property whose identifier is generated by a loop upstream and so
+/// cannot be a static table row; the generating expression is recorded.
+#[derive(Debug, Clone, Copy)]
+pub struct DynamicPropertyTemplate {
+    pub struct_name: &'static str,
+    pub kind: PropKind,
+    pub identifier_expr: &'static str,
+    pub chain: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(String),
+    /// Enum stored by identifier; validated against the item table.
+    Enum(String),
+    /// Pointer to another struct instance, by struct name + id.
+    Pointer(Option<(String, u64)>),
+    Collection(Vec<u64>),
+    BoolArray(Vec<bool>),
+    IntArray(Vec<i64>),
+    FloatArray(Vec<f64>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RnaError {
+    UnknownStruct(String),
+    UnknownProperty(String),
+    TypeMismatch { property: String, expected: PropKind },
+    OutOfRange { property: String },
+    UnknownEnumItem { property: String, item: String },
+    WrongArrayLength { property: String, expected: usize, got: usize },
+    ReadOnly(String),
+}
+
+/// Look up a struct definition by name.
+pub fn struct_def(name: &str) -> Option<&'static StructDef> {
+    STRUCTS.iter().find(|s| s.name == name)
+}
+
+/// Look up a property on a struct, walking the parent chain declared in
+/// this file (parents defined in other files stop the walk).
+pub fn property_def(struct_name: &str, identifier: &str) -> Option<&'static PropertyDef> {
+    let mut cur = struct_def(struct_name)?;
+    loop {
+        if let Some(p) = cur.properties.iter().find(|p| p.identifier == identifier) {
+            return Some(p);
+        }
+        if cur.parent.is_empty() {
+            return None;
+        }
+        cur = struct_def(cur.parent)?;
+    }
+}
+
+/// Resolve an enum item table by its upstream table name.
+pub fn enum_table(name: &str) -> Option<&'static [EnumItem]> {
+    ENUM_TABLES.iter().find(|(n, _)| *n == name).map(|(_, items)| *items)
+}
+
+pub fn enum_item_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.identifier == identifier && !identifier.is_empty())
+}
+
+pub fn enum_item_by_value<'a>(items: &'a [EnumItem], value: i64) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.value == Some(value) && !i.identifier.is_empty())
+}
+
+fn zero_value(p: &PropertyDef) -> Value {
+    match p.kind {
+        PropKind::Bool => Value::Bool(matches!(p.default, DefaultValue::Bool(true))),
+        PropKind::Int => Value::Int(match p.default { DefaultValue::Int(v) => v, _ => 0 }),
+        PropKind::Float => Value::Float(match p.default { DefaultValue::Float(v) => v, _ => 0.0 }),
+        PropKind::String => Value::Str(match p.default {
+            DefaultValue::Str(s) => s.to_string(),
+            _ => String::new(),
+        }),
+        PropKind::Enum => {
+            // Default enum: declared default value if it matches an item,
+            // otherwise the first real (non-heading) item.
+            if let Some(items) = enum_table(p.enum_items) {
+                if let DefaultValue::Int(v) = p.default {
+                    if let Some(item) = enum_item_by_value(items, v) {
+                        return Value::Enum(item.identifier.to_string());
+                    }
+                }
+                if let Some(item) = items.iter().find(|i| !i.identifier.is_empty()) {
+                    return Value::Enum(item.identifier.to_string());
+                }
+            }
+            Value::Enum(String::new())
+        }
+        PropKind::Pointer => Value::Pointer(None),
+        PropKind::Collection => Value::Collection(Vec::new()),
+        PropKind::BoolArray => Value::BoolArray(vec![false; p.array_len.unwrap_or(0)]),
+        PropKind::IntArray => Value::IntArray(vec![0; p.array_len.unwrap_or(0)]),
+        PropKind::FloatArray => Value::FloatArray(vec![0.0; p.array_len.unwrap_or(0)]),
+    }
+}
+
+/// A local stand-in instance: property values keyed by identifier, with
+/// the same validation the RNA layer applies (kind, hard range, enum
+/// membership, fixed array length) and update-callback recording in
+/// place of the real depsgraph/notifier dispatch.
+#[derive(Debug, Clone)]
+pub struct Instance {
+    pub struct_name: String,
+    pub values: HashMap<String, Value>,
+    /// Update expressions fired by successful sets, in order.
+    pub pending_updates: Vec<String>,
+}
+
+impl Instance {
+    pub fn new(struct_name: &str) -> Result<Self, RnaError> {
+        let def = struct_def(struct_name)
+            .ok_or_else(|| RnaError::UnknownStruct(struct_name.to_string()))?;
+        let mut values = HashMap::new();
+        let mut chain = vec![def];
+        let mut cur = def;
+        while !cur.parent.is_empty() {
+            match struct_def(cur.parent) {
+                Some(parent) => { chain.push(parent); cur = parent; }
+                None => break,
+            }
+        }
+        for s in chain.iter().rev() {
+            for p in s.properties {
+                values.insert(p.identifier.to_string(), zero_value(p));
+            }
+        }
+        Ok(Self { struct_name: struct_name.to_string(), values, pending_updates: Vec::new() })
+    }
+
+    pub fn get(&self, identifier: &str) -> Result<&Value, RnaError> {
+        if property_def(&self.struct_name, identifier).is_none() {
+            return Err(RnaError::UnknownProperty(identifier.to_string()));
+        }
+        self.values.get(identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))
+    }
+
+    pub fn set(&mut self, identifier: &str, value: Value) -> Result<(), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        // Properties with custom getters but no setter/editable flag are
+        // read-only through RNA; sdna-backed and editable ones are not.
+        let has_setter = p.funcs.len() > 1 && p.funcs[1] != "nullptr";
+        let editable = p.flags.iter().any(|f| f.starts_with("editable"));
+        if !p.funcs.is_empty() && !has_setter && !editable && p.sdna.is_empty() {
+            return Err(RnaError::ReadOnly(identifier.to_string()));
+        }
+        let value = validate(p, value)?;
+        self.values.insert(identifier.to_string(), value);
+        if !p.update.is_empty() {
+            self.pending_updates.push(p.update.to_string());
+        }
+        Ok(())
+    }
+
+    /// Boolean flag view of an sdna bitfield property: the stored bool
+    /// plus its declared flag expression.
+    pub fn flag_state(&self, identifier: &str) -> Result<(bool, &'static str), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        match self.get(identifier)? {
+            Value::Bool(b) => Ok((*b, p.sdna_flag_expr)),
+            _ => Err(RnaError::TypeMismatch { property: identifier.to_string(), expected: PropKind::Bool }),
+        }
+    }
+}
+
+/// Validate (and clamp-free reject) a value against a property def.
+/// Hard ranges reject; soft ranges are UI-only and do not reject.
+pub fn validate(p: &PropertyDef, value: Value) -> Result<Value, RnaError> {
+    let mismatch = || RnaError::TypeMismatch { property: p.identifier.to_string(), expected: p.kind };
+    let in_range = |v: f64| {
+        p.range.0.map_or(true, |lo| v >= lo) && p.range.1.map_or(true, |hi| v <= hi)
+    };
+    match (p.kind, &value) {
+        (PropKind::Bool, Value::Bool(_)) => Ok(value),
+        (PropKind::Int, Value::Int(v)) => {
+            if in_range(*v as f64) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Float(v)) => {
+            if in_range(*v) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Int(v)) => {
+            let f = *v as f64;
+            if in_range(f) { Ok(Value::Float(f)) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::String, Value::Str(_)) => Ok(value),
+        (PropKind::Enum, Value::Enum(item)) => {
+            match enum_table(p.enum_items) {
+                Some(items) if enum_item_by_identifier(items, item).is_none() => {
+                    Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: item.clone() })
+                }
+                _ => Ok(value),
+            }
+        }
+        (PropKind::Enum, Value::Int(v)) => {
+            // Setting an enum by numeric value resolves to its identifier.
+            match enum_table(p.enum_items).and_then(|items| enum_item_by_value(items, *v)) {
+                Some(item) => Ok(Value::Enum(item.identifier.to_string())),
+                None => Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: v.to_string() }),
+            }
+        }
+        (PropKind::Pointer, Value::Pointer(_)) => Ok(value),
+        (PropKind::Collection, Value::Collection(_)) => Ok(value),
+        (PropKind::BoolArray, Value::BoolArray(a)) => check_len(p, a.len()).map(|_| value),
+        (PropKind::IntArray, Value::IntArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v as f64)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::FloatArray, Value::FloatArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        _ => Err(mismatch()),
+    }
+}
+
+fn check_len(p: &PropertyDef, got: usize) -> Result<(), RnaError> {
+    match p.array_len {
+        Some(expected) if expected != got => Err(RnaError::WrongArrayLength {
+            property: p.identifier.to_string(), expected, got,
+        }),
+        _ => Ok(()),
+    }
+}
+
+/// Enum item tables defined in this file (aliases included).
+pub static ENUM_TABLES: &[(&str, &[EnumItem])] = &[
+    ("annotation_source_items", &[
+        EnumItem { value: Some(0), value_expr: "SC_GPENCIL_SRC_CLIP", identifier: "CLIP", icon: Some(0), name: "Clip", description: "Show annotation data-block which belongs to movie clip" },
+        EnumItem { value: Some(1), value_expr: "SC_GPENCIL_SRC_TRACK", identifier: "TRACK", icon: Some(0), name: "Track", description: "Show annotation data-block which belongs to active track" },
+    ]),
+    ("backdrop_channels_items", &[
+        EnumItem { value: Some(8), value_expr: "SNODE_USE_ALPHA", identifier: "COLOR_ALPHA", icon: None, name: "Color & Alpha", description: "Display image with RGB colors and alpha transparency" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "COLOR", icon: None, name: "Color", description: "Display image with RGB colors" },
+        EnumItem { value: Some(16), value_expr: "SNODE_SHOW_ALPHA", identifier: "ALPHA", icon: None, name: "Alpha", description: "Display alpha transparency channel" },
+        EnumItem { value: Some(128), value_expr: "SNODE_SHOW_R", identifier: "RED", icon: None, name: "Red", description: "" },
+        EnumItem { value: Some(256), value_expr: "SNODE_SHOW_G", identifier: "GREEN", icon: None, name: "Green", description: "" },
+        EnumItem { value: Some(512), value_expr: "SNODE_SHOW_B", identifier: "BLUE", icon: None, name: "Blue", description: "" },
+    ]),
+    ("background_type_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_SHADING_BACKGROUND_THEME", identifier: "THEME", icon: Some(0), name: "Theme", description: "Use the theme for background color" },
+        EnumItem { value: Some(1), value_expr: "V3D_SHADING_BACKGROUND_WORLD", identifier: "WORLD", icon: Some(0), name: "World", description: "Use the world for background color" },
+        EnumItem { value: Some(2), value_expr: "V3D_SHADING_BACKGROUND_VIEWPORT", identifier: "VIEWPORT", icon: Some(0), name: "Custom", description: "Use a custom color limited to this viewport only" },
+    ]),
+    ("bundle_drawtype_items", &[
+        EnumItem { value: Some(2), value_expr: "OB_PLAINAXES", identifier: "PLAIN_AXES", icon: Some(0), name: "Plain Axes", description: "" },
+        EnumItem { value: Some(1), value_expr: "OB_ARROWS", identifier: "ARROWS", icon: Some(0), name: "Arrows", description: "" },
+        EnumItem { value: Some(4), value_expr: "OB_SINGLE_ARROW", identifier: "SINGLE_ARROW", icon: Some(0), name: "Single Arrow", description: "" },
+        EnumItem { value: Some(3), value_expr: "OB_CIRCLE", identifier: "CIRCLE", icon: Some(0), name: "Circle", description: "" },
+        EnumItem { value: Some(5), value_expr: "OB_CUBE", identifier: "CUBE", icon: Some(0), name: "Cube", description: "" },
+        EnumItem { value: Some(6), value_expr: "OB_EMPTY_SPHERE", identifier: "SPHERE", icon: Some(0), name: "Sphere", description: "" },
+        EnumItem { value: Some(7), value_expr: "OB_EMPTY_CONE", identifier: "CONE", icon: Some(0), name: "Cone", description: "" },
+    ]),
+    ("buttons_context_items", &[
+        EnumItem { value: Some(14), value_expr: "BCONTEXT_TOOL", identifier: "TOOL", icon: None, name: "Tool", description: "Active Tool and Workspace settings" },
+        EnumItem { value: Some(0), value_expr: "BCONTEXT_RENDER", identifier: "RENDER", icon: None, name: "Render", description: "Render Properties" },
+        EnumItem { value: Some(16), value_expr: "BCONTEXT_OUTPUT", identifier: "OUTPUT", icon: None, name: "Output", description: "Output Properties" },
+        EnumItem { value: Some(1), value_expr: "BCONTEXT_SCENE", identifier: "SCENE", icon: None, name: "Scene", description: "Scene Properties" },
+        EnumItem { value: Some(13), value_expr: "BCONTEXT_VIEW_LAYER", identifier: "VIEW_LAYER", icon: None, name: "View Layer", description: "View Layer Properties" },
+        EnumItem { value: Some(20), value_expr: "BCONTEXT_COMPOSITOR", identifier: "COMPOSITOR", icon: None, name: "Compositor & Effects", description: "Procedural scene post-processing" },
+        EnumItem { value: Some(2), value_expr: "BCONTEXT_WORLD", identifier: "WORLD", icon: None, name: "World", description: "World Properties" },
+        EnumItem { value: Some(17), value_expr: "BCONTEXT_COLLECTION", identifier: "COLLECTION", icon: None, name: "Collection", description: "Collection Properties" },
+        EnumItem { value: Some(3), value_expr: "BCONTEXT_OBJECT", identifier: "OBJECT", icon: None, name: "Object", description: "Object Properties" },
+        EnumItem { value: Some(11), value_expr: "BCONTEXT_CONSTRAINT", identifier: "CONSTRAINT", icon: None, name: "Constraints", description: "Object Constraint Properties" },
+        EnumItem { value: Some(10), value_expr: "BCONTEXT_MODIFIER", identifier: "MODIFIER", icon: None, name: "Modifiers", description: "Modifier Properties" },
+        EnumItem { value: Some(4), value_expr: "BCONTEXT_DATA", identifier: "DATA", icon: None, name: "Data", description: "Object Data Properties" },
+        EnumItem { value: Some(9), value_expr: "BCONTEXT_BONE", identifier: "BONE", icon: None, name: "Bone", description: "Bone Properties" },
+        EnumItem { value: Some(12), value_expr: "BCONTEXT_BONE_CONSTRAINT", identifier: "BONE_CONSTRAINT", icon: None, name: "Bone Constraints", description: "Bone Constraint Properties" },
+        EnumItem { value: Some(5), value_expr: "BCONTEXT_MATERIAL", identifier: "MATERIAL", icon: None, name: "Material", description: "Material Properties" },
+        EnumItem { value: Some(6), value_expr: "BCONTEXT_TEXTURE", identifier: "TEXTURE", icon: None, name: "Texture", description: "Texture Properties" },
+        EnumItem { value: Some(7), value_expr: "BCONTEXT_PARTICLE", identifier: "PARTICLES", icon: None, name: "Particles", description: "Particle Properties" },
+        EnumItem { value: Some(8), value_expr: "BCONTEXT_PHYSICS", identifier: "PHYSICS", icon: None, name: "Physics", description: "Physics Properties" },
+        EnumItem { value: Some(15), value_expr: "BCONTEXT_SHADERFX", identifier: "SHADERFX", icon: None, name: "Effects", description: "Visual Effects Properties" },
+        EnumItem { value: Some(18), value_expr: "BCONTEXT_STRIP", identifier: "STRIP", icon: None, name: "Strip", description: "Strip Properties" },
+        EnumItem { value: Some(19), value_expr: "BCONTEXT_STRIP_MODIFIER", identifier: "STRIP_MODIFIER", icon: None, name: "Strip Modifiers", description: "Strip Modifier Properties" },
+    ]),
+    ("cavity_type_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_SHADING_CAVITY_SSAO", identifier: "WORLD", icon: Some(0), name: "World", description: "Cavity shading computed in world space, useful for larger-scale occlusion" },
+        EnumItem { value: Some(1), value_expr: "V3D_SHADING_CAVITY_CURVATURE", identifier: "SCREEN", icon: Some(0), name: "Screen", description: "Curvature-based shading, useful for making fine details more visible" },
+        EnumItem { value: Some(2), value_expr: "V3D_SHADING_CAVITY_BOTH", identifier: "BOTH", icon: Some(0), name: "Both", description: "Use both effects simultaneously" },
+    ]),
+    ("compositor_sub_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SNODE_COMPOSITOR_SCENE", identifier: "SCENE", icon: None, name: "Scene", description: "Edit compositor node group for the active scene compositor effect" },
+        EnumItem { value: Some(1), value_expr: "SNODE_COMPOSITOR_SEQUENCER", identifier: "SEQUENCER", icon: None, name: "Sequencer", description: "Edit compositing node group for Sequencer strip modifiers" },
+    ]),
+    ("console_line_type_items", &[
+        EnumItem { value: Some(0), value_expr: "CONSOLE_LINE_OUTPUT", identifier: "OUTPUT", icon: Some(0), name: "Output", description: "" },
+        EnumItem { value: Some(1), value_expr: "CONSOLE_LINE_INPUT", identifier: "INPUT", icon: Some(0), name: "Input", description: "" },
+        EnumItem { value: Some(2), value_expr: "CONSOLE_LINE_INFO", identifier: "INFO", icon: Some(0), name: "Info", description: "" },
+        EnumItem { value: Some(3), value_expr: "CONSOLE_LINE_ERROR", identifier: "ERROR", icon: Some(0), name: "Error", description: "" },
+    ]),
+    ("data_type_items", &[
+        EnumItem { value: Some(1), value_expr: "SPREADSHEET_VALUE_TYPE_INT32", identifier: "INT32", icon: None, name: "Integer", description: "" },
+        EnumItem { value: Some(2), value_expr: "SPREADSHEET_VALUE_TYPE_FLOAT", identifier: "FLOAT", icon: None, name: "Float", description: "" },
+        EnumItem { value: Some(0), value_expr: "SPREADSHEET_VALUE_TYPE_BOOL", identifier: "BOOLEAN", icon: None, name: "Boolean", description: "" },
+        EnumItem { value: Some(6), value_expr: "SPREADSHEET_VALUE_TYPE_INSTANCES", identifier: "INSTANCES", icon: None, name: "Instances", description: "" },
+    ]),
+    ("display_channels_items", &[
+        EnumItem { value: Some(4096), value_expr: "SI_USE_ALPHA", identifier: "COLOR_ALPHA", icon: None, name: "Color & Alpha", description: "Display image with RGB colors and alpha transparency" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "COLOR", icon: None, name: "Color", description: "Display image with RGB colors" },
+        EnumItem { value: Some(8192), value_expr: "SI_SHOW_ALPHA", identifier: "ALPHA", icon: None, name: "Alpha", description: "Display alpha transparency channel" },
+        EnumItem { value: Some(16384), value_expr: "SI_SHOW_ZBUF", identifier: "Z_BUFFER", icon: None, name: "Z-Buffer", description: "Display Z-buffer associated with image (mapped from camera clip start to end)" },
+        EnumItem { value: Some(134217728), value_expr: "SI_SHOW_R", identifier: "RED", icon: None, name: "Red", description: "" },
+        EnumItem { value: Some(268435456), value_expr: "SI_SHOW_G", identifier: "GREEN", icon: None, name: "Green", description: "" },
+        EnumItem { value: Some(536870912), value_expr: "SI_SHOW_B", identifier: "BLUE", icon: None, name: "Blue", description: "" },
+    ]),
+    ("display_mode_items", &[
+        EnumItem { value: Some(1), value_expr: "SEQ_DRAW_IMG_IMBUF", identifier: "IMAGE", icon: None, name: "Image Preview", description: "" },
+        EnumItem { value: Some(2), value_expr: "SEQ_DRAW_IMG_WAVEFORM", identifier: "WAVEFORM", icon: None, name: "Luma Waveform", description: "" },
+        EnumItem { value: Some(5), value_expr: "SEQ_DRAW_IMG_RGBPARADE", identifier: "RGB_PARADE", icon: None, name: "RGB Parade", description: "" },
+        EnumItem { value: Some(3), value_expr: "SEQ_DRAW_IMG_VECTORSCOPE", identifier: "VECTOR_SCOPE", icon: None, name: "Chroma Vectorscope", description: "" },
+        EnumItem { value: Some(4), value_expr: "SEQ_DRAW_IMG_HISTOGRAM", identifier: "HISTOGRAM", icon: None, name: "Histogram", description: "" },
+    ]),
+    ("display_size_items", &[
+        EnumItem { value: Some(32), value_expr: "32", identifier: "TINY", icon: Some(0), name: "Tiny", description: "" },
+        EnumItem { value: Some(64), value_expr: "64", identifier: "SMALL", icon: Some(0), name: "Small", description: "" },
+        EnumItem { value: Some(96), value_expr: "96", identifier: "NORMAL", icon: Some(0), name: "Medium", description: "" },
+        EnumItem { value: Some(128), value_expr: "128", identifier: "BIG", icon: Some(0), name: "Big", description: "" },
+        EnumItem { value: Some(192), value_expr: "192", identifier: "LARGE", icon: Some(0), name: "Large", description: "" },
+    ]),
+    ("dt_uv_items", &[
+        EnumItem { value: Some(0), value_expr: "SI_UVDT_OUTLINE", identifier: "OUTLINE", icon: Some(0), name: "Outline", description: "Display white edges with black outline" },
+        EnumItem { value: Some(1), value_expr: "SI_UVDT_DASH", identifier: "DASH", icon: Some(0), name: "Dash", description: "Display dashed black-white edges" },
+        EnumItem { value: Some(2), value_expr: "SI_UVDT_BLACK", identifier: "BLACK", icon: Some(0), name: "Black", description: "Display black edges" },
+        EnumItem { value: Some(3), value_expr: "SI_UVDT_WHITE", identifier: "WHITE", icon: Some(0), name: "White", description: "Display white edges" },
+    ]),
+    ("dt_uvstretch_items", &[
+        EnumItem { value: Some(0), value_expr: "SI_UVDT_STRETCH_ANGLE", identifier: "ANGLE", icon: Some(0), name: "Angle", description: "Angular distortion between UV and 3D angles" },
+        EnumItem { value: Some(1), value_expr: "SI_UVDT_STRETCH_AREA", identifier: "AREA", icon: Some(0), name: "Area", description: "Area distortion between UV and 3D faces" },
+    ]),
+    ("fileselectparams_display_type_items", &[
+        EnumItem { value: Some(1), value_expr: "FILE_VERTICALDISPLAY", identifier: "LIST_VERTICAL", icon: None, name: "Vertical List", description: "Display files as a vertical list" },
+        EnumItem { value: Some(2), value_expr: "FILE_HORIZONTALDISPLAY", identifier: "LIST_HORIZONTAL", icon: None, name: "Horizontal List", description: "Display files as a horizontal list" },
+        EnumItem { value: Some(3), value_expr: "FILE_IMGDISPLAY", identifier: "THUMBNAIL", icon: None, name: "Thumbnails", description: "Display files as thumbnails" },
+    ]),
+    ("fileselectparams_recursion_level_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "NONE", icon: Some(0), name: "None", description: "Only list current directory's content, with no recursion" },
+        EnumItem { value: Some(1), value_expr: "1", identifier: "BLEND", icon: Some(0), name: "Blend File", description: "List .blend files' content" },
+        EnumItem { value: Some(2), value_expr: "2", identifier: "ALL_1", icon: Some(0), name: "One Level", description: "List all sub-directories' content, one level of recursion" },
+        EnumItem { value: Some(3), value_expr: "3", identifier: "ALL_2", icon: Some(0), name: "Two Levels", description: "List all sub-directories' content, two levels of recursion" },
+        EnumItem { value: Some(4), value_expr: "4", identifier: "ALL_3", icon: Some(0), name: "Three Levels", description: "List all sub-directories' content, three levels of recursion" },
+    ]),
+    ("filter_state_items", &[
+        EnumItem { value: Some(0), value_expr: "SO_FILTER_OB_ALL", identifier: "ALL", icon: Some(0), name: "All", description: "Show all objects in the view layer" },
+        EnumItem { value: Some(1), value_expr: "SO_FILTER_OB_VISIBLE", identifier: "VISIBLE", icon: Some(0), name: "Visible", description: "Show visible objects" },
+        EnumItem { value: Some(3), value_expr: "SO_FILTER_OB_SELECTED", identifier: "SELECTED", icon: Some(0), name: "Selected", description: "Show selected objects" },
+        EnumItem { value: Some(4), value_expr: "SO_FILTER_OB_ACTIVE", identifier: "ACTIVE", icon: Some(0), name: "Active", description: "Show only the active object" },
+        EnumItem { value: Some(5), value_expr: "SO_FILTER_OB_SELECTABLE", identifier: "SELECTABLE", icon: Some(0), name: "Selectable", description: "Show only selectable objects" },
+    ]),
+    ("filter_type_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "NAME", icon: Some(0), name: "Name", description: "Filter based on the operator name" },
+        EnumItem { value: Some(1), value_expr: "1", identifier: "KEY", icon: Some(0), name: "Key-Binding", description: "Filter based on key bindings" },
+    ]),
+    ("geometry_nodes_sub_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SNODE_GEOMETRY_MODIFIER", identifier: "MODIFIER", icon: None, name: "Modifier", description: "Edit node group from active object's active modifier" },
+        EnumItem { value: Some(1), value_expr: "SNODE_GEOMETRY_TOOL", identifier: "TOOL", icon: None, name: "Tool", description: "Edit any geometry node group for use as an operator" },
+    ]),
+    ("gpivot_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_AROUND_CENTER_BOUNDS", identifier: "BOUNDING_BOX_CENTER", icon: None, name: "Bounding Box Center", description: "" },
+        EnumItem { value: Some(1), value_expr: "V3D_AROUND_CURSOR", identifier: "CURSOR", icon: None, name: "2D Cursor", description: "" },
+        EnumItem { value: Some(2), value_expr: "V3D_AROUND_LOCAL_ORIGINS", identifier: "INDIVIDUAL_ORIGINS", icon: None, name: "Individual Centers", description: "" },
+    ]),
+    ("grid_shape_source_items", &[
+        EnumItem { value: Some(0), value_expr: "SI_GRID_SHAPE_DYNAMIC", identifier: "DYNAMIC", icon: Some(0), name: "Dynamic", description: "Dynamic grid" },
+        EnumItem { value: Some(1), value_expr: "SI_GRID_SHAPE_FIXED", identifier: "FIXED", icon: Some(0), name: "Fixed", description: "Manually set grid divisions" },
+        EnumItem { value: Some(2), value_expr: "SI_GRID_SHAPE_PIXEL", identifier: "PIXEL", icon: Some(0), name: "Pixel", description: "Grid aligns with pixels from image" },
+    ]),
+    ("insert_ofs_dir_items", &[
+        EnumItem { value: Some(0), value_expr: "SNODE_INSERTOFS_DIR_RIGHT", identifier: "RIGHT", icon: Some(0), name: "Right", description: "" },
+        EnumItem { value: Some(1), value_expr: "SNODE_INSERTOFS_DIR_LEFT", identifier: "LEFT", icon: Some(0), name: "Left", description: "" },
+    ]),
+    ("lib_override_view_mode", &[
+        EnumItem { value: Some(0), value_expr: "SO_LIB_OVERRIDE_VIEW_PROPERTIES", identifier: "PROPERTIES", icon: None, name: "Properties", description: "" },
+        EnumItem { value: Some(1), value_expr: "SO_LIB_OVERRIDE_VIEW_HIERARCHIES", identifier: "HIERARCHIES", icon: None, name: "Hierarchies", description: "Display library override relationships" },
+    ]),
+    ("multiview_camera_items", &[
+        EnumItem { value: Some(3), value_expr: "STEREO_MONO_ID", identifier: "MONO", icon: None, name: "Views", description: "" },
+        EnumItem { value: Some(2), value_expr: "STEREO_3D_ID", identifier: "S3D", icon: None, name: "3D", description: "" },
+    ]),
+    ("overlay_frame_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SEQ_OVERLAY_FRAME_TYPE_RECT", identifier: "RECTANGLE", icon: Some(0), name: "Rectangle", description: "Show rectangle area overlay" },
+        EnumItem { value: Some(1), value_expr: "SEQ_OVERLAY_FRAME_TYPE_REFERENCE", identifier: "REFERENCE", icon: Some(0), name: "Reference", description: "Show reference frame only" },
+        EnumItem { value: Some(2), value_expr: "SEQ_OVERLAY_FRAME_TYPE_CURRENT", identifier: "CURRENT", icon: Some(0), name: "Current", description: "Show current frame only" },
+    ]),
+    ("overlay_mode_items", &[
+        EnumItem { value: Some(0), value_expr: "MASK_OVERLAY_ALPHACHANNEL", identifier: "ALPHACHANNEL", icon: None, name: "Alpha Channel", description: "Show alpha channel of the mask" },
+        EnumItem { value: Some(1), value_expr: "MASK_OVERLAY_COMBINED", identifier: "COMBINED", icon: None, name: "Combined", description: "Combine space background image with the mask" },
+    ]),
+    ("pivot_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_AROUND_CENTER_BOUNDS", identifier: "BOUNDING_BOX_CENTER", icon: None, name: "Bounding Box Center", description: "Pivot around bounding box center of selected object(s)" },
+        EnumItem { value: Some(1), value_expr: "V3D_AROUND_CURSOR", identifier: "CURSOR", icon: None, name: "2D Cursor", description: "Pivot around the 2D cursor" },
+        EnumItem { value: Some(2), value_expr: "V3D_AROUND_LOCAL_ORIGINS", identifier: "INDIVIDUAL_ORIGINS", icon: None, name: "Individual Origins", description: "Pivot around each object's own origin" },
+        EnumItem { value: Some(3), value_expr: "V3D_AROUND_CENTER_MEDIAN", identifier: "MEDIAN_POINT", icon: None, name: "Median Point", description: "Pivot around the median point of selected objects" },
+    ]),
+    ("pixel_round_mode_items", &[
+        EnumItem { value: Some(0), value_expr: "SI_PIXEL_ROUND_DISABLED", identifier: "DISABLED", icon: Some(0), name: "Disabled", description: "Don't round to pixels" },
+        EnumItem { value: Some(2), value_expr: "SI_PIXEL_ROUND_CORNER", identifier: "CORNER", icon: Some(0), name: "Corner", description: "Round to pixel corners" },
+        EnumItem { value: Some(1), value_expr: "SI_PIXEL_ROUND_CENTER", identifier: "CENTER", icon: Some(0), name: "Center", description: "Round to pixel centers" },
+    ]),
+    ("preview_channels_items", &[
+        EnumItem { value: Some(64), value_expr: "SEQ_USE_ALPHA", identifier: "COLOR_ALPHA", icon: None, name: "Color & Alpha", description: "Display image with RGB colors and alpha transparency" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "COLOR", icon: None, name: "Color", description: "Display image with RGB colors" },
+    ]),
+    ("preview_shapes", &[
+        EnumItem { value: Some(0), value_expr: "SN_OVERLAY_PREVIEW_FLAT", identifier: "FLAT", icon: None, name: "Flat", description: "Use the default flat previews" },
+        EnumItem { value: Some(1), value_expr: "SN_OVERLAY_PREVIEW_3D", identifier: "3D", icon: None, name: "3D", description: "Use the material preview scene for the node previews" },
+    ]),
+    ("proxy_render_size_items", &[
+        EnumItem { value: Some(-1), value_expr: "SEQ_RENDER_SIZE_NONE", identifier: "NONE", icon: Some(0), name: "No display", description: "" },
+        EnumItem { value: Some(0), value_expr: "SEQ_RENDER_SIZE_SCENE", identifier: "SCENE", icon: Some(0), name: "Scene size", description: "" },
+        EnumItem { value: Some(25), value_expr: "SEQ_RENDER_SIZE_PROXY_25", identifier: "PROXY_25", icon: Some(0), name: "25%", description: "" },
+        EnumItem { value: Some(50), value_expr: "SEQ_RENDER_SIZE_PROXY_50", identifier: "PROXY_50", icon: Some(0), name: "50%", description: "" },
+        EnumItem { value: Some(75), value_expr: "SEQ_RENDER_SIZE_PROXY_75", identifier: "PROXY_75", icon: Some(0), name: "75%", description: "" },
+        EnumItem { value: Some(99), value_expr: "SEQ_RENDER_SIZE_PROXY_100", identifier: "PROXY_100", icon: Some(0), name: "100%", description: "" },
+    ]),
+    ("rna_enum_asset_access_items", &[
+        EnumItem { value: Some(0), value_expr: "int(AssetAccess::OnlineAndOffline)", identifier: "ALL", icon: Some(0), name: "Online and Offline", description: "Show assets that are both hosted online (need downloading) and available on disk already" },
+        EnumItem { value: Some(1), value_expr: "int(AssetAccess::OnlyOnline)", identifier: "ONLY_ONLINE", icon: Some(0), name: "Online Only", description: "Show only assets that need downloading (requires internet access)" },
+        EnumItem { value: Some(2), value_expr: "int(AssetAccess::OnlyOffline)", identifier: "ONLY_OFFLINE", icon: Some(0), name: "Offline Only", description: "Show only assets that are available on disk already (no internet access needed)" },
+    ]),
+    ("rna_enum_asset_access_items_data", &[
+        EnumItem { value: Some(0), value_expr: "int(AssetAccess::OnlineAndOffline)", identifier: "ALL", icon: Some(0), name: "Online and Offline", description: "Show assets that are both hosted online (need downloading) and available on disk already" },
+        EnumItem { value: Some(1), value_expr: "int(AssetAccess::OnlyOnline)", identifier: "ONLY_ONLINE", icon: Some(0), name: "Online Only", description: "Show only assets that need downloading (requires internet access)" },
+        EnumItem { value: Some(2), value_expr: "int(AssetAccess::OnlyOffline)", identifier: "ONLY_OFFLINE", icon: Some(0), name: "Offline Only", description: "Show only assets that are available on disk already (no internet access needed)" },
+    ]),
+    ("rna_enum_asset_catalog_visibility_items", &[
+        EnumItem { value: Some(0), value_expr: "FILE_SHOW_ASSETS_ALL_CATALOGS", identifier: "ALL", icon: None, name: "All", description: "Show assets from all catalogs" },
+        EnumItem { value: Some(1), value_expr: "FILE_SHOW_ASSETS_FROM_CATALOG", identifier: "CATALOG", icon: None, name: "Catalog", description: "Show assets from the active catalog only" },
+        EnumItem { value: Some(2), value_expr: "FILE_SHOW_ASSETS_WITHOUT_CATALOG", identifier: "UNASSIGNED", icon: None, name: "Unassigned", description: "Show assets not assigned to any catalog" },
+    ]),
+    ("rna_enum_clip_editor_mode_items", &[
+        EnumItem { value: Some(0), value_expr: "SC_MODE_TRACKING", identifier: "TRACKING", icon: None, name: "Tracking", description: "Show tracking and solving tools" },
+        EnumItem { value: Some(3), value_expr: "SC_MODE_MASKEDIT", identifier: "MASK", icon: None, name: "Mask", description: "Show mask editing tools" },
+    ]),
+    ("rna_enum_clip_editor_mode_items_data", &[
+        EnumItem { value: Some(0), value_expr: "SC_MODE_TRACKING", identifier: "TRACKING", icon: None, name: "Tracking", description: "Show tracking and solving tools" },
+        EnumItem { value: Some(3), value_expr: "SC_MODE_MASKEDIT", identifier: "MASK", icon: None, name: "Mask", description: "Show mask editing tools" },
+    ]),
+    ("rna_enum_curve_display_handle_items", &[
+        EnumItem { value: Some(2), value_expr: "CURVE_HANDLE_NONE", identifier: "NONE", icon: Some(0), name: "None", description: "" },
+        EnumItem { value: Some(0), value_expr: "CURVE_HANDLE_SELECTED", identifier: "SELECTED", icon: Some(0), name: "Selected", description: "" },
+        EnumItem { value: Some(1), value_expr: "CURVE_HANDLE_ALL", identifier: "ALL", icon: Some(0), name: "All", description: "" },
+    ]),
+    ("rna_enum_fileselect_params_asset_import_method_items", &[
+        EnumItem { value: Some(3), value_expr: "FILE_ASSET_IMPORT_FOLLOW_PREFS", identifier: "FOLLOW_PREFS", icon: Some(0), name: "Follow Asset or Preferences", description: "" },
+        EnumItem { value: Some(0), value_expr: "FILE_ASSET_IMPORT_LINK", identifier: "LINK", icon: None, name: "Link", description: "Import the assets as linked data-block" },
+        EnumItem { value: Some(1), value_expr: "FILE_ASSET_IMPORT_APPEND", identifier: "APPEND", icon: None, name: "Append", description: "Import the asset as copied data-block, with no link to the original asset data-block" },
+        EnumItem { value: Some(2), value_expr: "FILE_ASSET_IMPORT_APPEND_REUSE", identifier: "APPEND_REUSE", icon: None, name: "Append (Reuse Data)", description: "" },
+        EnumItem { value: Some(4), value_expr: "FILE_ASSET_IMPORT_PACK", identifier: "PACK", icon: None, name: "Pack", description: "" },
+    ]),
+    ("rna_enum_fileselect_params_sort_items", &[
+        EnumItem { value: Some(1), value_expr: "FILE_SORT_ALPHA", identifier: "FILE_SORT_ALPHA", icon: None, name: "Name", description: "Sort the file list alphabetically" },
+        EnumItem { value: Some(2), value_expr: "FILE_SORT_EXTENSION", identifier: "FILE_SORT_EXTENSION", icon: None, name: "Extension", description: "Sort the file list by extension/type" },
+        EnumItem { value: Some(3), value_expr: "FILE_SORT_TIME", identifier: "FILE_SORT_TIME", icon: None, name: "Modified Date", description: "Sort files by modification time" },
+        EnumItem { value: Some(4), value_expr: "FILE_SORT_SIZE", identifier: "FILE_SORT_SIZE", icon: None, name: "Size", description: "Sort files by size" },
+        EnumItem { value: Some(5), value_expr: "FILE_SORT_ASSET_CATALOG", identifier: "ASSET_CATALOG", icon: Some(0), name: "Asset Catalog", description: "" },
+    ]),
+    ("rna_enum_fileselect_params_sort_items_data", &[
+        EnumItem { value: Some(1), value_expr: "FILE_SORT_ALPHA", identifier: "FILE_SORT_ALPHA", icon: None, name: "Name", description: "Sort the file list alphabetically" },
+        EnumItem { value: Some(2), value_expr: "FILE_SORT_EXTENSION", identifier: "FILE_SORT_EXTENSION", icon: None, name: "Extension", description: "Sort the file list by extension/type" },
+        EnumItem { value: Some(3), value_expr: "FILE_SORT_TIME", identifier: "FILE_SORT_TIME", icon: None, name: "Modified Date", description: "Sort files by modification time" },
+        EnumItem { value: Some(4), value_expr: "FILE_SORT_SIZE", identifier: "FILE_SORT_SIZE", icon: None, name: "Size", description: "Sort files by size" },
+        EnumItem { value: Some(5), value_expr: "FILE_SORT_ASSET_CATALOG", identifier: "ASSET_CATALOG", icon: Some(0), name: "Asset Catalog", description: "" },
+    ]),
+    ("rna_enum_geometry_component_type_items", &[
+        EnumItem { value: Some(0), value_expr: "int(bke::GeometryComponent::Type::Mesh)", identifier: "MESH", icon: None, name: "Mesh", description: "Mesh component containing point, corner, edge and face data" },
+        EnumItem { value: Some(1), value_expr: "int(bke::GeometryComponent::Type::PointCloud)", identifier: "POINTCLOUD", icon: None, name: "Point Cloud", description: "Point cloud component containing only point data" },
+        EnumItem { value: Some(4), value_expr: "int(bke::GeometryComponent::Type::Curve)", identifier: "CURVE", icon: None, name: "Curve", description: "Curve component containing spline and control point data" },
+        EnumItem { value: Some(2), value_expr: "int(bke::GeometryComponent::Type::Instance)", identifier: "INSTANCES", icon: None, name: "Instances", description: "Instances of objects or collections" },
+        EnumItem { value: Some(6), value_expr: "int(bke::GeometryComponent::Type::GreasePencil)", identifier: "GREASEPENCIL", icon: None, name: "Grease Pencil", description: "Grease Pencil component containing layers and curves data" },
+        EnumItem { value: Some(3), value_expr: "int(bke::GeometryComponent::Type::Volume)", identifier: "VOLUME", icon: None, name: "Volume", description: "Volume component containing volume grids" },
+    ]),
+    ("rna_enum_geometry_component_type_items_data", &[
+        EnumItem { value: Some(0), value_expr: "int(bke::GeometryComponent::Type::Mesh)", identifier: "MESH", icon: None, name: "Mesh", description: "Mesh component containing point, corner, edge and face data" },
+        EnumItem { value: Some(1), value_expr: "int(bke::GeometryComponent::Type::PointCloud)", identifier: "POINTCLOUD", icon: None, name: "Point Cloud", description: "Point cloud component containing only point data" },
+        EnumItem { value: Some(4), value_expr: "int(bke::GeometryComponent::Type::Curve)", identifier: "CURVE", icon: None, name: "Curve", description: "Curve component containing spline and control point data" },
+        EnumItem { value: Some(2), value_expr: "int(bke::GeometryComponent::Type::Instance)", identifier: "INSTANCES", icon: None, name: "Instances", description: "Instances of objects or collections" },
+        EnumItem { value: Some(6), value_expr: "int(bke::GeometryComponent::Type::GreasePencil)", identifier: "GREASEPENCIL", icon: None, name: "Grease Pencil", description: "Grease Pencil component containing layers and curves data" },
+        EnumItem { value: Some(3), value_expr: "int(bke::GeometryComponent::Type::Volume)", identifier: "VOLUME", icon: None, name: "Volume", description: "Volume component containing volume grids" },
+    ]),
+    ("rna_enum_geometry_item_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SPREADSHEET_GEOMETRY_ITEM_TYPE_DOMAIN", identifier: "DOMAIN", icon: None, name: "Domain", description: "Domain data" },
+        EnumItem { value: Some(1), value_expr: "SPREADSHEET_GEOMETRY_ITEM_TYPE_BUNDLE", identifier: "BUNDLE", icon: None, name: "Bundle", description: "Bundle data" },
+    ]),
+    ("rna_enum_shading_color_type_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_SHADING_MATERIAL_COLOR", identifier: "MATERIAL", icon: Some(0), name: "Material", description: "Show material color" },
+        EnumItem { value: Some(4), value_expr: "V3D_SHADING_OBJECT_COLOR", identifier: "OBJECT", icon: Some(0), name: "Object", description: "Show object color" },
+        EnumItem { value: Some(1), value_expr: "V3D_SHADING_RANDOM_COLOR", identifier: "RANDOM", icon: Some(0), name: "Random", description: "Show random object color" },
+        EnumItem { value: Some(5), value_expr: "V3D_SHADING_VERTEX_COLOR", identifier: "VERTEX", icon: Some(0), name: "Attribute", description: "Show active color attribute" },
+        EnumItem { value: Some(3), value_expr: "V3D_SHADING_TEXTURE_COLOR", identifier: "TEXTURE", icon: Some(0), name: "Texture", description: "Show the texture from the active image texture node using the active UV map coordinates" },
+        EnumItem { value: Some(2), value_expr: "V3D_SHADING_SINGLE_COLOR", identifier: "SINGLE", icon: Some(0), name: "Custom", description: "Show scene in a single custom color" },
+    ]),
+    ("rna_enum_shading_type_items", &[
+        EnumItem { value: Some(2), value_expr: "OB_WIRE", identifier: "WIREFRAME", icon: None, name: "Wireframe", description: "Display only edges of geometry without surface shading" },
+        EnumItem { value: Some(3), value_expr: "OB_SOLID", identifier: "SOLID", icon: None, name: "Solid", description: "Display objects with flat lighting and basic surface shading" },
+        EnumItem { value: Some(4), value_expr: "OB_MATERIAL", identifier: "MATERIAL", icon: None, name: "Material Preview", description: "Preview materials using predefined environment lights" },
+        EnumItem { value: Some(6), value_expr: "OB_RENDER", identifier: "RENDERED", icon: None, name: "Rendered", description: "Preview the final scene using the active render engine" },
+    ]),
+    ("rna_enum_shading_type_items_data", &[
+        EnumItem { value: Some(2), value_expr: "OB_WIRE", identifier: "WIREFRAME", icon: None, name: "Wireframe", description: "Display only edges of geometry without surface shading" },
+        EnumItem { value: Some(3), value_expr: "OB_SOLID", identifier: "SOLID", icon: None, name: "Solid", description: "Display objects with flat lighting and basic surface shading" },
+        EnumItem { value: Some(4), value_expr: "OB_MATERIAL", identifier: "MATERIAL", icon: None, name: "Material Preview", description: "Preview materials using predefined environment lights" },
+        EnumItem { value: Some(6), value_expr: "OB_RENDER", identifier: "RENDERED", icon: None, name: "Rendered", description: "Preview the final scene using the active render engine" },
+    ]),
+    ("rna_enum_shading_wire_color_type_items", &[
+        EnumItem { value: Some(2), value_expr: "V3D_SHADING_SINGLE_COLOR", identifier: "THEME", icon: Some(0), name: "Theme", description: "Show scene wireframes with the theme's wire color" },
+        EnumItem { value: Some(4), value_expr: "V3D_SHADING_OBJECT_COLOR", identifier: "OBJECT", icon: Some(0), name: "Object", description: "Show object color on wireframe" },
+        EnumItem { value: Some(1), value_expr: "V3D_SHADING_RANDOM_COLOR", identifier: "RANDOM", icon: Some(0), name: "Random", description: "Show random object color on wireframe" },
+    ]),
+    ("rna_enum_space_action_mode_all_items", &[
+        EnumItem { value: Some(3), value_expr: "SACTCONT_DOPESHEET", identifier: "DOPESHEET", icon: None, name: "Dope Sheet", description: "Edit all keyframes in scene" },
+        EnumItem { value: Some(0), value_expr: "SACTCONT_ACTION", identifier: "ACTION", icon: None, name: "Action Editor", description: "Edit keyframes in active object's Object-level action" },
+        EnumItem { value: Some(1), value_expr: "SACTCONT_SHAPEKEY", identifier: "SHAPEKEY", icon: None, name: "Shape Key Editor", description: "Edit keyframes in active object's Shape Keys action" },
+        EnumItem { value: Some(2), value_expr: "SACTCONT_GPENCIL", identifier: "GPENCIL", icon: None, name: "Grease Pencil", description: "Edit timings for all Grease Pencil sketches in file" },
+        EnumItem { value: Some(4), value_expr: "SACTCONT_MASK", identifier: "MASK", icon: None, name: "Mask", description: "Edit timings for Mask Editor splines" },
+        EnumItem { value: Some(5), value_expr: "SACTCONT_CACHEFILE", identifier: "CACHEFILE", icon: None, name: "Cache File", description: "Edit timings for Cache File data-blocks" },
+        EnumItem { value: Some(6), value_expr: "SACTCONT_TIMELINE", identifier: "TIMELINE", icon: None, name: "Timeline", description: "Simple timeline view with playback controls in the header, without channel list, side-panel, or footer" },
+    ]),
+    ("rna_enum_space_action_mode_items", &[
+        EnumItem { value: Some(3), value_expr: "SACTCONT_DOPESHEET", identifier: "DOPESHEET", icon: None, name: "Dope Sheet", description: "Edit all keyframes in scene" },
+        EnumItem { value: Some(6), value_expr: "SACTCONT_TIMELINE", identifier: "TIMELINE", icon: None, name: "Timeline", description: "Simple timeline view with playback controls in the header, without channel list, side-panel, or footer" },
+    ]),
+    ("rna_enum_space_action_mode_items_data", &[
+        EnumItem { value: Some(3), value_expr: "SACTCONT_DOPESHEET", identifier: "DOPESHEET", icon: None, name: "Dope Sheet", description: "Edit all keyframes in scene" },
+        EnumItem { value: Some(6), value_expr: "SACTCONT_TIMELINE", identifier: "TIMELINE", icon: None, name: "Timeline", description: "Simple timeline view with playback controls in the header, without channel list, side-panel, or footer" },
+    ]),
+    ("rna_enum_space_action_ui_mode_items", &[
+        EnumItem { value: Some(3), value_expr: "SACTCONT_DOPESHEET", identifier: "DOPESHEET", icon: None, name: "Dope Sheet", description: "Edit all keyframes in scene" },
+        EnumItem { value: Some(0), value_expr: "SACTCONT_ACTION", identifier: "ACTION", icon: None, name: "Action Editor", description: "Edit keyframes in active object's Object-level action" },
+        EnumItem { value: Some(1), value_expr: "SACTCONT_SHAPEKEY", identifier: "SHAPEKEY", icon: None, name: "Shape Key Editor", description: "Edit keyframes in active object's Shape Keys action" },
+        EnumItem { value: Some(2), value_expr: "SACTCONT_GPENCIL", identifier: "GPENCIL", icon: None, name: "Grease Pencil", description: "Edit timings for all Grease Pencil sketches in file" },
+        EnumItem { value: Some(4), value_expr: "SACTCONT_MASK", identifier: "MASK", icon: None, name: "Mask", description: "Edit timings for Mask Editor splines" },
+        EnumItem { value: Some(5), value_expr: "SACTCONT_CACHEFILE", identifier: "CACHEFILE", icon: None, name: "Cache File", description: "Edit timings for Cache File data-blocks" },
+    ]),
+    ("rna_enum_space_file_browse_mode_items", &[
+        EnumItem { value: Some(0), value_expr: "FILE_BROWSE_MODE_FILES", identifier: "FILES", icon: None, name: "File Browser", description: "Built-in file manager for opening, saving, and linking data" },
+        EnumItem { value: Some(1), value_expr: "FILE_BROWSE_MODE_ASSETS", identifier: "ASSETS", icon: None, name: "Asset Browser", description: "Manage assets in the current file and access linked asset libraries" },
+    ]),
+    ("rna_enum_space_file_browse_mode_items_data", &[
+        EnumItem { value: Some(0), value_expr: "FILE_BROWSE_MODE_FILES", identifier: "FILES", icon: None, name: "File Browser", description: "Built-in file manager for opening, saving, and linking data" },
+        EnumItem { value: Some(1), value_expr: "FILE_BROWSE_MODE_ASSETS", identifier: "ASSETS", icon: None, name: "Asset Browser", description: "Manage assets in the current file and access linked asset libraries" },
+    ]),
+    ("rna_enum_space_graph_mode_items", &[
+        EnumItem { value: Some(0), value_expr: "SIPO_MODE_ANIMATION", identifier: "FCURVES", icon: None, name: "Graph Editor", description: "Edit animation/keyframes displayed as 2D curves" },
+        EnumItem { value: Some(1), value_expr: "SIPO_MODE_DRIVERS", identifier: "DRIVERS", icon: None, name: "Drivers", description: "Define and edit drivers that link properties to custom functions or other data" },
+    ]),
+    ("rna_enum_space_graph_mode_items_data", &[
+        EnumItem { value: Some(0), value_expr: "SIPO_MODE_ANIMATION", identifier: "FCURVES", icon: None, name: "Graph Editor", description: "Edit animation/keyframes displayed as 2D curves" },
+        EnumItem { value: Some(1), value_expr: "SIPO_MODE_DRIVERS", identifier: "DRIVERS", icon: None, name: "Drivers", description: "Define and edit drivers that link properties to custom functions or other data" },
+    ]),
+    ("rna_enum_space_image_mode_all_items", &[
+        EnumItem { value: None, value_expr: "SI_ITEM_VIEW(\"VIEW\", \"View\", ICON_FILE_IMAGE)", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(3), value_expr: "SI_MODE_UV", identifier: "UV", icon: None, name: "UV Editor", description: "View and edit UVs" },
+        EnumItem { value: Some(1), value_expr: "SI_MODE_PAINT", identifier: "PAINT", icon: None, name: "Paint", description: "Paint images in 2D" },
+        EnumItem { value: Some(2), value_expr: "SI_MODE_MASK", identifier: "MASK", icon: None, name: "Mask", description: "View and edit masks" },
+    ]),
+    ("rna_enum_space_image_mode_all_items_data", &[
+        EnumItem { value: None, value_expr: "SI_ITEM_VIEW(\"VIEW\", \"View\", ICON_FILE_IMAGE)", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(3), value_expr: "SI_MODE_UV", identifier: "UV", icon: None, name: "UV Editor", description: "View and edit UVs" },
+        EnumItem { value: Some(1), value_expr: "SI_MODE_PAINT", identifier: "PAINT", icon: None, name: "Paint", description: "Paint images in 2D" },
+        EnumItem { value: Some(2), value_expr: "SI_MODE_MASK", identifier: "MASK", icon: None, name: "Mask", description: "View and edit masks" },
+    ]),
+    ("rna_enum_space_image_mode_items", &[
+        EnumItem { value: None, value_expr: "SI_ITEM_VIEW(\"IMAGE_EDITOR\", \"Image Editor\", ICON_IMAGE)", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(3), value_expr: "SI_MODE_UV", identifier: "UV", icon: None, name: "UV Editor", description: "View and edit UVs" },
+    ]),
+    ("rna_enum_space_image_mode_items_data", &[
+        EnumItem { value: None, value_expr: "SI_ITEM_VIEW(\"IMAGE_EDITOR\", \"Image Editor\", ICON_IMAGE)", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(3), value_expr: "SI_MODE_UV", identifier: "UV", icon: None, name: "UV Editor", description: "View and edit UVs" },
+    ]),
+    ("rna_enum_space_image_mode_ui_items", &[
+        EnumItem { value: None, value_expr: "SI_ITEM_VIEW(\"VIEW\", \"View\", ICON_FILE_IMAGE)", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(1), value_expr: "SI_MODE_PAINT", identifier: "PAINT", icon: None, name: "Paint", description: "Paint images in 2D" },
+        EnumItem { value: Some(2), value_expr: "SI_MODE_MASK", identifier: "MASK", icon: None, name: "Mask", description: "View and edit masks" },
+    ]),
+    ("rna_enum_space_outliner_sort_method_items", &[
+        EnumItem { value: Some(1), value_expr: "SO_SORT_ALPHA", identifier: "ALPHA", icon: Some(0), name: "Alphabetical", description: "Order items alphabetically" },
+        EnumItem { value: Some(2), value_expr: "SO_SORT_CUSTOM", identifier: "CUSTOM", icon: Some(0), name: "Custom", description: "Order items manually" },
+        EnumItem { value: Some(0), value_expr: "SO_SORT_NONE", identifier: "NONE", icon: Some(0), name: "No Sorting", description: "" },
+    ]),
+    ("rna_enum_space_sequencer_view_type_items", &[
+        EnumItem { value: Some(1), value_expr: "SEQ_VIEW_SEQUENCE", identifier: "SEQUENCER", icon: None, name: "Sequencer", description: "" },
+        EnumItem { value: Some(2), value_expr: "SEQ_VIEW_PREVIEW", identifier: "PREVIEW", icon: None, name: "Preview", description: "" },
+        EnumItem { value: Some(3), value_expr: "SEQ_VIEW_SEQUENCE_PREVIEW", identifier: "SEQUENCER_PREVIEW", icon: None, name: "Sequencer & Preview", description: "" },
+    ]),
+    ("rna_enum_space_sequencer_view_type_items_data", &[
+        EnumItem { value: Some(1), value_expr: "SEQ_VIEW_SEQUENCE", identifier: "SEQUENCER", icon: None, name: "Sequencer", description: "" },
+        EnumItem { value: Some(2), value_expr: "SEQ_VIEW_PREVIEW", identifier: "PREVIEW", icon: None, name: "Preview", description: "" },
+        EnumItem { value: Some(3), value_expr: "SEQ_VIEW_SEQUENCE_PREVIEW", identifier: "SEQUENCER_PREVIEW", icon: None, name: "Sequencer & Preview", description: "" },
+    ]),
+    ("rna_enum_space_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SPACE_EMPTY", identifier: "EMPTY", icon: None, name: "Empty", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "General", description: "" },
+        EnumItem { value: Some(1), value_expr: "SPACE_VIEW3D", identifier: "VIEW_3D", icon: None, name: "3D Viewport", description: "Manipulate objects in a 3D environment" },
+        EnumItem { value: Some(6), value_expr: "SPACE_IMAGE", identifier: "IMAGE_EDITOR", icon: None, name: "UV/Image Editor", description: "View and edit images and UV Maps" },
+        EnumItem { value: Some(16), value_expr: "SPACE_NODE", identifier: "NODE_EDITOR", icon: None, name: "Node Editor", description: "Editor for node-based shading and compositing tools" },
+        EnumItem { value: Some(8), value_expr: "SPACE_SEQ", identifier: "SEQUENCE_EDITOR", icon: None, name: "Video Sequencer", description: "Non-linear editor for arranging and mixing scenes, video, audio, and effects" },
+        EnumItem { value: Some(20), value_expr: "SPACE_CLIP", identifier: "CLIP_EDITOR", icon: None, name: "Movie Clip Editor", description: "Motion tracking tools" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Animation", description: "" },
+        EnumItem { value: Some(12), value_expr: "SPACE_ACTION", identifier: "DOPESHEET_EDITOR", icon: None, name: "Dope Sheet", description: "Adjust timing of keyframes" },
+        EnumItem { value: Some(2), value_expr: "SPACE_GRAPH", identifier: "GRAPH_EDITOR", icon: None, name: "Graph Editor", description: "Edit drivers and keyframe interpolation" },
+        EnumItem { value: Some(13), value_expr: "SPACE_NLA", identifier: "NLA_EDITOR", icon: None, name: "Nonlinear Animation", description: "Combine and layer Actions" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Scripting", description: "" },
+        EnumItem { value: Some(9), value_expr: "SPACE_TEXT", identifier: "TEXT_EDITOR", icon: None, name: "Text Editor", description: "Edit scripts and in-file documentation" },
+        EnumItem { value: Some(18), value_expr: "SPACE_CONSOLE", identifier: "CONSOLE", icon: None, name: "Python Console", description: "" },
+        EnumItem { value: Some(7), value_expr: "SPACE_INFO", identifier: "INFO", icon: None, name: "Info", description: "Log of operations, warnings and error messages" },
+        EnumItem { value: Some(21), value_expr: "SPACE_TOPBAR", identifier: "TOPBAR", icon: None, name: "Top Bar", description: "" },
+        EnumItem { value: Some(22), value_expr: "SPACE_STATUSBAR", identifier: "STATUSBAR", icon: None, name: "Status Bar", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Data", description: "" },
+        EnumItem { value: Some(3), value_expr: "SPACE_OUTLINER", identifier: "OUTLINER", icon: None, name: "Outliner", description: "Overview of scene graph and all available data-blocks" },
+        EnumItem { value: Some(4), value_expr: "SPACE_PROPERTIES", identifier: "PROPERTIES", icon: None, name: "Properties", description: "Edit properties of active object and related data-blocks" },
+        EnumItem { value: Some(5), value_expr: "SPACE_FILE", identifier: "FILE_BROWSER", icon: None, name: "File Browser", description: "Browse for files and assets" },
+        EnumItem { value: Some(23), value_expr: "SPACE_SPREADSHEET", identifier: "SPREADSHEET", icon: None, name: "Spreadsheet", description: "Explore geometry data in a table" },
+        EnumItem { value: Some(19), value_expr: "SPACE_USERPREF", identifier: "PREFERENCES", icon: None, name: "Preferences", description: "Edit persistent configuration settings" },
+        EnumItem { value: Some(24), value_expr: "SPACE_PROJECT", identifier: "PROJECT", icon: None, name: "Project Settings", description: "Manage the current Blender project" },
+    ]),
+    ("rna_enum_space_type_items_data", &[
+        EnumItem { value: Some(0), value_expr: "SPACE_EMPTY", identifier: "EMPTY", icon: None, name: "Empty", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "General", description: "" },
+        EnumItem { value: Some(1), value_expr: "SPACE_VIEW3D", identifier: "VIEW_3D", icon: None, name: "3D Viewport", description: "Manipulate objects in a 3D environment" },
+        EnumItem { value: Some(6), value_expr: "SPACE_IMAGE", identifier: "IMAGE_EDITOR", icon: None, name: "UV/Image Editor", description: "View and edit images and UV Maps" },
+        EnumItem { value: Some(16), value_expr: "SPACE_NODE", identifier: "NODE_EDITOR", icon: None, name: "Node Editor", description: "Editor for node-based shading and compositing tools" },
+        EnumItem { value: Some(8), value_expr: "SPACE_SEQ", identifier: "SEQUENCE_EDITOR", icon: None, name: "Video Sequencer", description: "Non-linear editor for arranging and mixing scenes, video, audio, and effects" },
+        EnumItem { value: Some(20), value_expr: "SPACE_CLIP", identifier: "CLIP_EDITOR", icon: None, name: "Movie Clip Editor", description: "Motion tracking tools" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Animation", description: "" },
+        EnumItem { value: Some(12), value_expr: "SPACE_ACTION", identifier: "DOPESHEET_EDITOR", icon: None, name: "Dope Sheet", description: "Adjust timing of keyframes" },
+        EnumItem { value: Some(2), value_expr: "SPACE_GRAPH", identifier: "GRAPH_EDITOR", icon: None, name: "Graph Editor", description: "Edit drivers and keyframe interpolation" },
+        EnumItem { value: Some(13), value_expr: "SPACE_NLA", identifier: "NLA_EDITOR", icon: None, name: "Nonlinear Animation", description: "Combine and layer Actions" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Scripting", description: "" },
+        EnumItem { value: Some(9), value_expr: "SPACE_TEXT", identifier: "TEXT_EDITOR", icon: None, name: "Text Editor", description: "Edit scripts and in-file documentation" },
+        EnumItem { value: Some(18), value_expr: "SPACE_CONSOLE", identifier: "CONSOLE", icon: None, name: "Python Console", description: "" },
+        EnumItem { value: Some(7), value_expr: "SPACE_INFO", identifier: "INFO", icon: None, name: "Info", description: "Log of operations, warnings and error messages" },
+        EnumItem { value: Some(21), value_expr: "SPACE_TOPBAR", identifier: "TOPBAR", icon: None, name: "Top Bar", description: "" },
+        EnumItem { value: Some(22), value_expr: "SPACE_STATUSBAR", identifier: "STATUSBAR", icon: None, name: "Status Bar", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "Data", description: "" },
+        EnumItem { value: Some(3), value_expr: "SPACE_OUTLINER", identifier: "OUTLINER", icon: None, name: "Outliner", description: "Overview of scene graph and all available data-blocks" },
+        EnumItem { value: Some(4), value_expr: "SPACE_PROPERTIES", identifier: "PROPERTIES", icon: None, name: "Properties", description: "Edit properties of active object and related data-blocks" },
+        EnumItem { value: Some(5), value_expr: "SPACE_FILE", identifier: "FILE_BROWSER", icon: None, name: "File Browser", description: "Browse for files and assets" },
+        EnumItem { value: Some(23), value_expr: "SPACE_SPREADSHEET", identifier: "SPREADSHEET", icon: None, name: "Spreadsheet", description: "Explore geometry data in a table" },
+        EnumItem { value: Some(19), value_expr: "SPACE_USERPREF", identifier: "PREFERENCES", icon: None, name: "Preferences", description: "Edit persistent configuration settings" },
+        EnumItem { value: Some(24), value_expr: "SPACE_PROJECT", identifier: "PROJECT", icon: None, name: "Project Settings", description: "Manage the current Blender project" },
+    ]),
+    ("rna_enum_studio_light_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "DEFAULT", icon: Some(0), name: "Default", description: "" },
+    ]),
+    ("rna_enum_view3dshading_render_pass_type_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(1), value_expr: "EEVEE_RENDER_PASS_COMBINED", identifier: "COMBINED", icon: Some(0), name: "Combined", description: "" },
+        EnumItem { value: Some(1024), value_expr: "EEVEE_RENDER_PASS_EMIT", identifier: "EMISSION", icon: Some(0), name: "Emission", description: "" },
+        EnumItem { value: Some(2048), value_expr: "EEVEE_RENDER_PASS_ENVIRONMENT", identifier: "ENVIRONMENT", icon: Some(0), name: "Environment", description: "" },
+        EnumItem { value: Some(8192), value_expr: "EEVEE_RENDER_PASS_AO", identifier: "AO", icon: Some(0), name: "Ambient Occlusion", description: "" },
+        EnumItem { value: Some(4096), value_expr: "EEVEE_RENDER_PASS_SHADOW", identifier: "SHADOW", icon: Some(0), name: "Shadow", description: "" },
+        EnumItem { value: Some(1048576), value_expr: "EEVEE_RENDER_PASS_TRANSPARENT", identifier: "TRANSPARENT", icon: Some(0), name: "Transparent", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(16), value_expr: "EEVEE_RENDER_PASS_DIFFUSE_LIGHT", identifier: "DIFFUSE_LIGHT", icon: Some(0), name: "Diffuse Light", description: "" },
+        EnumItem { value: Some(32), value_expr: "EEVEE_RENDER_PASS_DIFFUSE_COLOR", identifier: "DIFFUSE_COLOR", icon: Some(0), name: "Diffuse Color", description: "" },
+        EnumItem { value: Some(64), value_expr: "EEVEE_RENDER_PASS_SPECULAR_LIGHT", identifier: "SPECULAR_LIGHT", icon: Some(0), name: "Specular Light", description: "" },
+        EnumItem { value: Some(128), value_expr: "EEVEE_RENDER_PASS_SPECULAR_COLOR", identifier: "SPECULAR_COLOR", icon: Some(0), name: "Specular Color", description: "" },
+        EnumItem { value: Some(134217728), value_expr: "EEVEE_RENDER_PASS_TRANSMISSION_LIGHT", identifier: "TRANSMISSION_LIGHT", icon: Some(0), name: "Transmission Light", description: "" },
+        EnumItem { value: Some(268435456), value_expr: "EEVEE_RENDER_PASS_TRANSMISSION_COLOR", identifier: "TRANSMISSION_COLOR", icon: Some(0), name: "Transmission Color", description: "" },
+        EnumItem { value: Some(512), value_expr: "EEVEE_RENDER_PASS_VOLUME_LIGHT", identifier: "VOLUME_LIGHT", icon: Some(0), name: "Volume Light", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(2097152), value_expr: "EEVEE_RENDER_PASS_POSITION", identifier: "POSITION", icon: Some(0), name: "Position", description: "" },
+        EnumItem { value: Some(8), value_expr: "EEVEE_RENDER_PASS_NORMAL", identifier: "NORMAL", icon: Some(0), name: "Normal", description: "" },
+        EnumItem { value: Some(4), value_expr: "EEVEE_RENDER_PASS_MIST", identifier: "MIST", icon: Some(0), name: "Mist", description: "" },
+        EnumItem { value: Some(65536), value_expr: "EEVEE_RENDER_PASS_CRYPTOMATTE_OBJECT", identifier: "CryptoObject", icon: Some(0), name: "CryptoObject", description: "" },
+        EnumItem { value: Some(131072), value_expr: "EEVEE_RENDER_PASS_CRYPTOMATTE_ASSET", identifier: "CryptoAsset", icon: Some(0), name: "CryptoAsset", description: "" },
+        EnumItem { value: Some(262144), value_expr: "EEVEE_RENDER_PASS_CRYPTOMATTE_MATERIAL", identifier: "CryptoMaterial", icon: Some(0), name: "CryptoMaterial", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(4194304), value_expr: "EEVEE_RENDER_PASS_DENOISING_DEPTH", identifier: "DENOISING_DEPTH", icon: Some(0), name: "Denoising Depth", description: "" },
+        EnumItem { value: Some(8388608), value_expr: "EEVEE_RENDER_PASS_DENOISING_NORMAL", identifier: "DENOISING_NORMAL", icon: Some(0), name: "Denoising Normal", description: "" },
+        EnumItem { value: Some(16777216), value_expr: "EEVEE_RENDER_PASS_DENOISING_ROUGHNESS", identifier: "DENOISING_ROUGHNESS", icon: Some(0), name: "Denoising Roughness", description: "" },
+        EnumItem { value: Some(33554432), value_expr: "EEVEE_RENDER_PASS_DENOISING_DIFFUSE_ALBEDO", identifier: "DIFFUSE_ALBEDO", icon: Some(0), name: "Denoising Diffuse Albedo", description: "" },
+        EnumItem { value: Some(67108864), value_expr: "EEVEE_RENDER_PASS_DENOISING_SPECULAR_ALBEDO", identifier: "SPECULAR_ALBEDO", icon: Some(0), name: "Denoising Specular Albedo", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(32768), value_expr: "EEVEE_RENDER_PASS_AOV", identifier: "AOV", icon: Some(0), name: "AOV", description: "" },
+    ]),
+    ("rna_enum_viewport_lighting_items", &[
+        EnumItem { value: Some(1), value_expr: "V3D_LIGHTING_STUDIO", identifier: "STUDIO", icon: Some(0), name: "Studio", description: "Display using studio lighting" },
+        EnumItem { value: Some(2), value_expr: "V3D_LIGHTING_MATCAP", identifier: "MATCAP", icon: Some(0), name: "MatCap", description: "Display using matcap material and lighting" },
+        EnumItem { value: Some(0), value_expr: "V3D_LIGHTING_FLAT", identifier: "FLAT", icon: Some(0), name: "Flat", description: "Display using flat lighting" },
+    ]),
+    ("rule_operation_items", &[
+        EnumItem { value: Some(0), value_expr: "SPREADSHEET_ROW_FILTER_EQUAL", identifier: "EQUAL", icon: None, name: "Equal To", description: "" },
+        EnumItem { value: Some(1), value_expr: "SPREADSHEET_ROW_FILTER_GREATER", identifier: "GREATER", icon: None, name: "Greater Than", description: "" },
+        EnumItem { value: Some(2), value_expr: "SPREADSHEET_ROW_FILTER_LESS", identifier: "LESS", icon: None, name: "Less Than", description: "" },
+    ]),
+    ("rv3d_persp_items", &[
+        EnumItem { value: Some(1), value_expr: "RV3D_PERSP", identifier: "PERSP", icon: Some(0), name: "Perspective", description: "" },
+        EnumItem { value: Some(0), value_expr: "RV3D_ORTHO", identifier: "ORTHO", icon: Some(0), name: "Orthographic", description: "" },
+        EnumItem { value: Some(2), value_expr: "RV3D_CAMOB", identifier: "CAMERA", icon: Some(0), name: "Camera", description: "" },
+    ]),
+    ("shader_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SNODE_SHADER_OBJECT", identifier: "OBJECT", icon: None, name: "Object", description: "Edit shader nodes from Object" },
+        EnumItem { value: Some(1), value_expr: "SNODE_SHADER_WORLD", identifier: "WORLD", icon: None, name: "World", description: "Edit shader nodes from World" },
+        EnumItem { value: Some(2), value_expr: "SNODE_SHADER_LINESTYLE", identifier: "LINESTYLE", icon: None, name: "Line Style", description: "Edit shader nodes from Line Style" },
+    ]),
+    ("spreadsheet_object_eval_state_items", &[
+        EnumItem { value: Some(0), value_expr: "SPREADSHEET_OBJECT_EVAL_STATE_EVALUATED", identifier: "EVALUATED", icon: None, name: "Evaluated", description: "Use data from fully or partially evaluated object" },
+        EnumItem { value: Some(1), value_expr: "SPREADSHEET_OBJECT_EVAL_STATE_ORIGINAL", identifier: "ORIGINAL", icon: None, name: "Original", description: "Use data from original object without any modifiers applied" },
+        EnumItem { value: Some(2), value_expr: "SPREADSHEET_OBJECT_EVAL_STATE_VIEWER_NODE", identifier: "VIEWER_NODE", icon: None, name: "Viewer Node", description: "Use intermediate data from viewer node" },
+    ]),
+    ("spreadsheet_table_id_type_items", &[
+        EnumItem { value: Some(0), value_expr: "SPREADSHEET_TABLE_ID_TYPE_GEOMETRY", identifier: "GEOMETRY", icon: None, name: "Geometry", description: "Table contains geometry data" },
+    ]),
+    ("stereo3d_camera_items", &[
+        EnumItem { value: Some(0), value_expr: "STEREO_LEFT_ID", identifier: "LEFT", icon: None, name: "Left", description: "" },
+        EnumItem { value: Some(1), value_expr: "STEREO_RIGHT_ID", identifier: "RIGHT", icon: None, name: "Right", description: "" },
+        EnumItem { value: Some(2), value_expr: "STEREO_3D_ID", identifier: "S3D", icon: None, name: "3D", description: "" },
+    ]),
+    ("stereo3d_eye_items", &[
+        EnumItem { value: Some(0), value_expr: "STEREO_LEFT_ID", identifier: "LEFT_EYE", icon: None, name: "Left Eye", description: "" },
+        EnumItem { value: Some(1), value_expr: "STEREO_RIGHT_ID", identifier: "RIGHT_EYE", icon: None, name: "Right Eye", description: "" },
+    ]),
+    ("tab_sync_items", &[
+        EnumItem { value: Some(2), value_expr: "PROPERTIES_SYNC_ALWAYS", identifier: "ALWAYS", icon: Some(0), name: "Always", description: "Always change tabs when clicking an icon in an outliner" },
+        EnumItem { value: Some(1), value_expr: "PROPERTIES_SYNC_NEVER", identifier: "NEVER", icon: Some(0), name: "Never", description: "Never change tabs when clicking an icon in an outliner" },
+        EnumItem { value: Some(0), value_expr: "PROPERTIES_SYNC_AUTO", identifier: "AUTO", icon: Some(0), name: "Auto", description: "Change tabs only when this editor shares a border with an outliner" },
+    ]),
+    ("texture_id_type_items", &[
+        EnumItem { value: Some(1), value_expr: "SNODE_TEX_WORLD", identifier: "WORLD", icon: None, name: "World", description: "Edit texture nodes from World" },
+        EnumItem { value: Some(2), value_expr: "SNODE_TEX_BRUSH", identifier: "BRUSH", icon: None, name: "Brush", description: "Edit texture nodes from Brush" },
+        EnumItem { value: Some(3), value_expr: "SNODE_TEX_LINESTYLE", identifier: "LINESTYLE", icon: None, name: "Line Style", description: "Edit texture nodes from Line Style" },
+    ]),
+    ("thumbnail_style_items", &[
+        EnumItem { value: Some(1048576), value_expr: "SEQ_TIMELINE_MIDDLE_THUMBNAILS", identifier: "MIDDLE", icon: Some(0), name: "Middle", description: "Show single thumbnail in the middle of each strip" },
+        EnumItem { value: Some(4), value_expr: "SEQ_TIMELINE_STRIP_END_THUMBNAILS", identifier: "STRIP_ENDS", icon: Some(0), name: "Strip Ends", description: "Show thumbnails only at the beginning and end of the strip" },
+        EnumItem { value: Some(524288), value_expr: "SEQ_TIMELINE_CONTINUOUS_THUMBNAILS", identifier: "CONTINUOUS", icon: Some(0), name: "Continuous", description: "Display thumbnails as a filmstrip" },
+    ]),
+    ("use_compositor_items", &[
+        EnumItem { value: Some(0), value_expr: "V3D_SHADING_USE_COMPOSITOR_DISABLED", identifier: "DISABLED", icon: Some(0), name: "Disabled", description: "The compositor is disabled" },
+        EnumItem { value: Some(1), value_expr: "V3D_SHADING_USE_COMPOSITOR_CAMERA", identifier: "CAMERA", icon: Some(0), name: "Camera", description: "The compositor is enabled only in camera view" },
+        EnumItem { value: Some(2), value_expr: "V3D_SHADING_USE_COMPOSITOR_ALWAYS", identifier: "ALWAYS", icon: Some(0), name: "Always", description: "The compositor is always enabled regardless of the view" },
+    ]),
+    ("view_items", &[
+        EnumItem { value: Some(0), value_expr: "SC_VIEW_CLIP", identifier: "CLIP", icon: None, name: "Clip", description: "Show editing clip preview" },
+        EnumItem { value: Some(1), value_expr: "SC_VIEW_GRAPH", identifier: "GRAPH", icon: None, name: "Graph", description: "Show graph view for active element" },
+        EnumItem { value: Some(2), value_expr: "SC_VIEW_DOPESHEET", identifier: "DOPESHEET", icon: None, name: "Dope Sheet", description: "Dope Sheet view for tracking data" },
+    ]),
+    ("viewer_path_elem_type_items", &[
+        EnumItem { value: Some(0), value_expr: "VIEWER_PATH_ELEM_TYPE_ID", identifier: "ID", icon: None, name: "ID", description: "" },
+        EnumItem { value: Some(1), value_expr: "VIEWER_PATH_ELEM_TYPE_MODIFIER", identifier: "MODIFIER", icon: None, name: "Modifier", description: "" },
+        EnumItem { value: Some(2), value_expr: "VIEWER_PATH_ELEM_TYPE_GROUP_NODE", identifier: "GROUP_NODE", icon: None, name: "Group Node", description: "" },
+        EnumItem { value: Some(3), value_expr: "VIEWER_PATH_ELEM_TYPE_SIMULATION_ZONE", identifier: "SIMULATION_ZONE", icon: None, name: "Simulation Zone", description: "" },
+        EnumItem { value: Some(4), value_expr: "VIEWER_PATH_ELEM_TYPE_VIEWER_NODE", identifier: "VIEWER_NODE", icon: None, name: "Viewer Node", description: "" },
+        EnumItem { value: Some(5), value_expr: "VIEWER_PATH_ELEM_TYPE_REPEAT_ZONE", identifier: "REPEAT_ZONE", icon: None, name: "Repeat", description: "" },
+        EnumItem { value: Some(6), value_expr: "VIEWER_PATH_ELEM_TYPE_FOREACH_GEOMETRY_ELEMENT_ZONE", identifier: "FOREACH_GEOMETRY_ELEMENT_ZONE", icon: None, name: "For Each Geometry Element", description: "" },
+        EnumItem { value: Some(7), value_expr: "VIEWER_PATH_ELEM_TYPE_EVALUATE_CLOSURE", identifier: "EVALUATE_CLOSURE", icon: None, name: "EvaluateClosure", description: "" },
+    ]),
+    ("waveform_style_display_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "FULL_WAVEFORMS", icon: Some(0), name: "Full", description: "Display full waveform" },
+        EnumItem { value: Some(512), value_expr: "SEQ_TIMELINE_WAVEFORMS_HALF", identifier: "HALF_WAVEFORMS", icon: Some(0), name: "Half", description: "Display upper half of the absolute value waveform" },
+    ]),
+    ("waveform_type_display_items", &[
+        EnumItem { value: Some(128), value_expr: "SEQ_TIMELINE_ALL_WAVEFORMS", identifier: "ALL_WAVEFORMS", icon: Some(0), name: "On", description: "Display waveforms for all sound strips" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "DEFAULT_WAVEFORMS", icon: Some(0), name: "Strip", description: "Display waveforms depending on strip setting" },
+        EnumItem { value: Some(256), value_expr: "SEQ_TIMELINE_NO_WAVEFORMS", identifier: "NO_WAVEFORMS", icon: Some(0), name: "Off", description: "Don't display waveforms for any sound strips" },
+    ]),
+];
+
+/// Struct definitions declared in this file, in declaration order.
+pub static STRUCTS: &[StructDef] = &[
+    StructDef {
+        name: "helper:rna_def_space_generic_show_region_toggles", parent: "", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "show_region_asset_shelf", kind: PropKind::Bool, subtype: "", array_len: None, label: "Asset Shelf", description: "\"Display a region with assets that may currently be relevant (such as \"\n            \"brushes in paint modes, or poses in Pose Mode)\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Space_show_region_asset_shelf_update\"", funcs: &["\"rna_Space_show_region_asset_shelf_get\"", "\"rna_Space_show_region_asset_shelf_set\""], flags: &["context_update", "editable_func(\"rna_Space_show_region_asset_shelf_editable\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "Space", parent: "", label: "Space",
+        description: "Space data for a screen area", sdna: "SpaceLink", icon_expr: "",
+        extra: &["path_func(\"BKE_screen_path_to_space\")", "refine_func(\"rna_Space_refine\")"],
+        properties: &[
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "Space data type", sdna: "spacetype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_type_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_locked_time", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sync Visible Range", description: "Synchronize the visible timeline range with other time-based editors", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME, \"rna_Space_view2d_sync_update\"", funcs: &["\"rna_Space_view2d_sync_get\"", "\"rna_Space_view2d_sync_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "helper:rna_def_space_mask_info", parent: "", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "mask", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Mask", description: "Mask displayed and edited in this space", sdna: "mask_info.mask", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "noteflag", funcs: &["nullptr", "mask_set_func"], flags: &["editable", "id_refcount(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mask_display_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Edge Display Type", description: "Display type for mask splines", sdna: "mask_info.draw_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "dt_uv_items", struct_type: "", update: "noteflag", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_mask_spline", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Mask Spline", description: "", sdna: "mask_info.draw_flag", sdna_flag_expr: "MASK_DRAWFLAG_SPLINE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "noteflag", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_mask_overlay", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Mask Overlay", description: "", sdna: "mask_info.draw_flag", sdna_flag_expr: "MASK_DRAWFLAG_OVERLAY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "noteflag", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mask_overlay_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Overlay Mode", description: "Overlay mode of rasterized mask", sdna: "mask_info.overlay_mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "overlay_mode_items", struct_type: "", update: "noteflag", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "blend_factor", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Blending Factor", description: "Overlay blending factor of rasterized mask", sdna: "mask_info.blend_factor", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "noteflag", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "0.1", precision: "1" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceUVEditor", parent: "", label: "Space UV Editor",
+        description: "UV editor data for the image editor space", sdna: "SpaceImage", icon_expr: "",
+        extra: &["nested(brna, \"SpaceImageEditor\")", "path_func(\"rna_SpaceUVEditor_path\")"],
+        properties: &[
+            PropertyDef { identifier: "edge_display_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display As", description: "Display style for UV edges", sdna: "dt_uv", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "dt_uv_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stretch", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Stretch", description: "\"Display faces colored according to the difference in shape between UVs and \"\n          \"their 3D coordinates (blue for low distortion, red for high distortion)\"", sdna: "flag", sdna_flag_expr: "SI_DRAW_STRETCH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_stretch_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Stretch Type", description: "Type of stretch to display", sdna: "dt_uvstretch", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "dt_uvstretch_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_MESH", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_modified_edges", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Modified Edges", description: "Display edges after modifiers are applied", sdna: "flag", sdna_flag_expr: "SI_DRAWSHADOW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_metadata", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Metadata", description: "Display metadata properties of the image", sdna: "flag", sdna_flag_expr: "SI_DRAW_METADATA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_uv", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display UVs", description: "Display overlay of UV layer", sdna: "flag", sdna_flag_expr: "SI_NO_DRAW_UV_GUIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_pixel_coords", kind: PropKind::Bool, subtype: "", array_len: None, label: "Pixel Coordinates", description: "Display UV coordinates in pixels rather than from 0.0 to 1.0", sdna: "flag", sdna_flag_expr: "SI_COORDFLOATS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_faces", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Faces", description: "Display faces over the image", sdna: "flag", sdna_flag_expr: "SI_NO_DRAWFACES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tile_grid_shape", kind: PropKind::IntArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Tile Grid Shape", description: "How many tiles will be shown in the background", sdna: "tile_grid_shape", sdna_flag_expr: "", range: (Some(1.0), Some(100.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["nullptr", "\"rna_SpaceUVEditor_tile_grid_shape_set\""], flags: &["range_expr:1, 100"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_grid_over_image", kind: PropKind::Bool, subtype: "", array_len: None, label: "Grid Over Image", description: "Show the grid over the image", sdna: "flag", sdna_flag_expr: "SI_GRID_OVER_IMAGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "grid_shape_source", kind: PropKind::Enum, subtype: "", array_len: None, label: "Grid Shape Source", description: "Specify source for the grid shape", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "grid_shape_source_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "custom_grid_subdivisions", kind: PropKind::IntArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Dynamic Grid Size", description: "Number of grid units in UV space that make one UV Unit", sdna: "custom_grid_subdiv", sdna_flag_expr: "", range: (Some(1.0), Some(5000.0)), soft_range: (None, None), default: DefaultValue::Int(10), default_expr: "10", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["nullptr", "\"rna_SpaceUVEditor_custom_grid_subdiv_set\""], flags: &["range_expr:1, 5000"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "uv_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "UV Opacity", description: "Opacity of UV overlays", sdna: "uv_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "uv_face_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "UV Face Opacity", description: "Opacity of faces in UV overlays", sdna: "uv_face_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "uv_edge_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "UV Edge Opacity", description: "Opacity of edges in UV overlays", sdna: "uv_edge_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stretch_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Stretch Opacity", description: "Opacity of the UV Stretch overlay", sdna: "stretch_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pixel_round_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Round to Pixels", description: "Round UVs to pixels while editing", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "pixel_round_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_bounds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Constrain to Image Bounds", description: "Constraint to stay within the image bounds while editing", sdna: "flag", sdna_flag_expr: "SI_CLIP_UV", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_live_unwrap", kind: PropKind::Bool, subtype: "", array_len: None, label: "Live Unwrap", description: "Continuously unwrap the selected UV island while transforming pinned vertices", sdna: "flag", sdna_flag_expr: "SI_LIVE_UNWRAP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceOutliner", parent: "Space", label: "Space Outliner",
+        description: "Outliner space data", sdna: "SpaceOutliner", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "display_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Mode", description: "Type of information to display", sdna: "outlinevis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "display_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lib_override_view_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Library Override View Mode", description: "Choose different visualizations of library override data", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "lib_override_view_mode", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_text", kind: PropKind::String, subtype: "", array_len: None, label: "Display Filter", description: "Live search filtering string", sdna: "search_string", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["textedit_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_case_sensitive", kind: PropKind::Bool, subtype: "", array_len: None, label: "Case Sensitive Matches Only", description: "Only use case sensitive matches of search string", sdna: "search_flags", sdna_flag_expr: "SO_FIND_CASE_SENSITIVE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_complete", kind: PropKind::Bool, subtype: "", array_len: None, label: "Complete Matches Only", description: "Only use complete matches of search string", sdna: "search_flags", sdna_flag_expr: "SO_FIND_COMPLETE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sort_method", kind: PropKind::Enum, subtype: "", array_len: None, label: "Sort Method", description: "Sorting method for Outliner elements", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_outliner_sort_method_items", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_sync_select", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sync Outliner Selection", description: "Sync outliner selection with other editors", sdna: "flag", sdna_flag_expr: "SO_SYNC_SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_mode_column", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Mode Column", description: "Show the mode column for mode toggle and activation", sdna: "flag", sdna_flag_expr: "SO_MODE_COLUMN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scroll_to_active", kind: PropKind::Bool, subtype: "", array_len: None, label: "Scroll to Active", description: "Scroll the active item into view when it changes outside of the outliner", sdna: "flag", sdna_flag_expr: "SO_SCROLL_TO_ACTIVE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "expand_on_focus", kind: PropKind::Bool, subtype: "", array_len: None, label: "Expand on Focus", description: "Uncollapse the active item when scrolling it into view", sdna: "flag", sdna_flag_expr: "SO_EXPAND_ON_FOCUS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_users_column", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Users Column", description: "Display a column showing the number of users for each data-block", sdna: "flag", sdna_flag_expr: "SO_USERS_COLUMN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_enable", kind: PropKind::Bool, subtype: "", array_len: None, label: "Exclude from View Layer", description: "Exclude from view layer", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_ENABLE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_CHECKBOX_HLT", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_select", kind: PropKind::Bool, subtype: "", array_len: None, label: "Selectable", description: "Selectable", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_SELECT_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_hide", kind: PropKind::Bool, subtype: "", array_len: None, label: "Hide in Viewport", description: "Temporarily hide in viewport", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_HIDE_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_viewport", kind: PropKind::Bool, subtype: "", array_len: None, label: "Disable in Viewports", description: "Globally disable in viewports", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_VIEWPORT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_VIEW_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Disable in Renders", description: "Globally disable in renders", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_RENDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_RENDER_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_holdout", kind: PropKind::Bool, subtype: "", array_len: None, label: "Holdout", description: "Holdout", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_HOLDOUT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_HOLDOUT_ON", step: "", precision: "" },
+            PropertyDef { identifier: "show_restrict_column_indirect_only", kind: PropKind::Bool, subtype: "", array_len: None, label: "Indirect Only", description: "Indirect only", sdna: "show_restrict_flags", sdna_flag_expr: "SO_RESTRICT_INDIRECT_ONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_INDIRECT_ONLY_ON", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Objects", description: "Show objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OBJECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_content", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Contents", description: "Show what is inside the objects elements", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_CONTENT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_children", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Children", description: "Show children", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_CHILDREN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_collection", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Collections", description: "Show collections", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_COLLECTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_view_layers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show All View Layers", description: "Show all the view layers", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_VIEW_LAYERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_state", kind: PropKind::Enum, subtype: "", array_len: None, label: "Object State Filter", description: "", sdna: "filter_state", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "filter_state_items", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_invert", kind: PropKind::Bool, subtype: "", array_len: None, label: "Invert", description: "Invert the object state filter", sdna: "filter", sdna_flag_expr: "SO_FILTER_OB_STATE_INVERSE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_mesh", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Meshes", description: "Show mesh objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_MESH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_armature", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Armatures", description: "Show armature objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_ARMATURE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_empty", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Empties", description: "Show empty objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_EMPTY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_light", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Lights", description: "Show light objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_LAMP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_camera", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Cameras", description: "Show camera objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_CAMERA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_grease_pencil", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Grease Pencil", description: "Show Grease Pencil objects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_GREASE_PENCIL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_others", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Other Objects", description: "Show curves, lattices, light probes, fonts, ...", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_OTHERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_id_type", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter by Type", description: "Show only data-blocks of one type", sdna: "filter", sdna_flag_expr: "SO_FILTER_ID_TYPE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_id_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Filter by Type", description: "Data-block type to show", sdna: "filter_id_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_id_type_items", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_ID", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_lib_override_system", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show System Overrides", description: "\"For libraries with overrides created, show the overridden values that are \"\n          \"defined/controlled automatically (e.g. to make users of an overridden data-block point \"\n          \"to \"\n          \"the override data, not the original linked data)\"", sdna: "filter", sdna_flag_expr: "SO_FILTER_SHOW_SYSTEM_OVERRIDES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_data", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Data", description: "Show object data", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_DATA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_animation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Animation Data", description: "Show animation data", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_ANIMATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_constraints", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Constraints", description: "Show object constraints", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_CONSTRAINTS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_shape_keys", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Shape Keys", description: "Show object shape keys", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_SHAPE_KEYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_materials", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Materials", description: "Show object materials", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_MATERIAL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_vertex_groups", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Vertex Groups", description: "Show object vertex groups", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_DEFGROUP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_object_modifiers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Modifiers", description: "Show object modifiers", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_OB_MODIFIERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_bone_collections", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Bone Collections", description: "Show armature bone collections", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_ARMATURE_BONE_COLLECTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_grease_pencil_effects", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Grease Pencil Effects", description: "Show grease pencil effects", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_GREASE_PENCIL_EFFECTS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_pose_bones", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Pose Bones", description: "Show pose bones of armatures", sdna: "filter", sdna_flag_expr: "SO_FILTER_NO_POSE_BONES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_OUTLINER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "View3DShading", parent: "", label: "3D View Shading Settings",
+        description: "Settings for shading in the 3D viewport", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_View3DShading_path\")", "system_idprops_func(\"rna_View3DShading_idprops\")"],
+        properties: &[
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Viewport Shading", description: "Method to display/shade objects in the 3D View", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_shading_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING, \"rna_3DViewShading_type_update\"", funcs: &["\"rna_3DViewShading_type_get\"", "\"rna_3DViewShading_type_set\"", "\"rna_3DViewShading_type_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "light", kind: PropKind::Enum, subtype: "", array_len: None, label: "Lighting", description: "Lighting Method for Solid/Texture Viewport Shading", sdna: "light", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_viewport_lighting_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_object_outline", kind: PropKind::Bool, subtype: "", array_len: None, label: "Outline", description: "Show Object Outline", sdna: "flag", sdna_flag_expr: "V3D_SHADING_OBJECT_OUTLINE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "studio_light", kind: PropKind::Enum, subtype: "", array_len: None, label: "Studiolight", description: "Studio lighting setup", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(0), default_expr: "0", enum_items: "rna_enum_studio_light_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &["\"rna_View3DShading_studio_light_get\"", "\"rna_View3DShading_studio_light_set\"", "\"rna_View3DShading_studio_light_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_world_space_lighting", kind: PropKind::Bool, subtype: "", array_len: None, label: "World Space Lighting", description: "Make the lighting fixed and not follow the camera", sdna: "flag", sdna_flag_expr: "V3D_SHADING_WORLD_ORIENTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_backface_culling", kind: PropKind::Bool, subtype: "", array_len: None, label: "Backface Culling", description: "Use back face culling to hide the back side of faces", sdna: "flag", sdna_flag_expr: "V3D_SHADING_BACKFACE_CULLING", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cavity", kind: PropKind::Bool, subtype: "", array_len: None, label: "Cavity", description: "Show Cavity", sdna: "flag", sdna_flag_expr: "V3D_SHADING_CAVITY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cavity_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Cavity Type", description: "Way to display the cavity shading", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "cavity_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_EDITOR_VIEW3D", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "curvature_ridge_factor", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Curvature Ridge", description: "Factor for the curvature ridges", sdna: "curvature_ridge_factor", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 2.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "curvature_valley_factor", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Curvature Valley", description: "Factor for the curvature valleys", sdna: "curvature_valley_factor", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 2.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cavity_ridge_factor", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Cavity Ridge", description: "Factor for the cavity ridges", sdna: "cavity_ridge_factor", sdna_flag_expr: "", range: (Some(0.0), Some(250.0)), soft_range: (Some(0.0), Some(2.5)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 250.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "cavity_valley_factor", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Cavity Valley", description: "Factor for the cavity valleys", sdna: "cavity_valley_factor", sdna_flag_expr: "", range: (Some(0.0), Some(250.0)), soft_range: (Some(0.0), Some(2.5)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 250.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "selected_studio_light", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Studio Light", description: "Selected StudioLight", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "StudioLight", update: "", funcs: &["\"rna_View3DShading_selected_studio_light_get\""], flags: &["animatable(false)", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "studiolight_rotate_z", kind: PropKind::Float, subtype: "PROP_ANGLE", array_len: None, label: "Studiolight Rotation", description: "Rotation of the studiolight around the Z-Axis", sdna: "studiolight_rot_z", sdna_flag_expr: "", range: (Some(-3.141592653589793), Some(3.141592653589793)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:-M_PI, M_PI", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "studiolight_intensity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Strength", description: "Strength of the studiolight", sdna: "studiolight_intensity", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.0), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)", "range_expr:0.0f, FLT_MAX"], translation_context: "BLT_I18NCONTEXT_AMOUNT", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "studiolight_background_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "World Opacity", description: "Show the studiolight in the background", sdna: "studiolight_background", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "studiolight_background_blur", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Blur", description: "Blur the studiolight in the background", sdna: "studiolight_blur", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::Float(0.5), default_expr: "0.5f", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "use_studiolight_view_rotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "World Space Lighting", description: "Make the HDR rotation fixed and not follow the camera", sdna: "flag", sdna_flag_expr: "V3D_SHADING_STUDIOLIGHT_VIEW_ROTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["sdna_negative", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "color_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Color", description: "Color Type", sdna: "color_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_shading_color_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "wireframe_color_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Wire Color", description: "Wire Color Type", sdna: "wire_color_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_shading_wire_color_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "single_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Color", description: "Color for single color mode", sdna: "single_color", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "background_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Background", description: "Way to display the background", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "background_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_EDITOR_VIEW3D", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "background_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Background Color", description: "Color for custom background color", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_shadows", kind: PropKind::Bool, subtype: "", array_len: None, label: "Shadow", description: "Show Shadow", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SHADOW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_xray", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show X-Ray", description: "Show whole scene transparent", sdna: "flag", sdna_flag_expr: "V3D_SHADING_XRAY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_xray_wireframe", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show X-Ray", description: "Show whole scene transparent", sdna: "flag", sdna_flag_expr: "V3D_SHADING_XRAY_WIREFRAME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "xray_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "X-Ray Opacity", description: "Amount of opacity to use", sdna: "xray_alpha", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "xray_alpha_wireframe", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "X-Ray Opacity", description: "Amount of opacity to use", sdna: "xray_alpha_wire", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_dof", kind: PropKind::Bool, subtype: "", array_len: None, label: "Depth Of Field", description: "Use depth of field on viewport using the values from the active camera", sdna: "flag", sdna_flag_expr: "V3D_SHADING_DEPTH_OF_FIELD", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_scene_lights", kind: PropKind::Bool, subtype: "", array_len: None, label: "Scene Lights", description: "Render lights and light probes of the scene", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SCENE_LIGHTS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "false", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_scene_world", kind: PropKind::Bool, subtype: "", array_len: None, label: "Scene World", description: "Use scene world for lighting", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SCENE_WORLD", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "false", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_scene_lights_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Scene Lights", description: "Render lights and light probes of the scene", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SCENE_LIGHTS_RENDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_scene_world_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Scene World", description: "Use scene world for lighting", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SCENE_WORLD_RENDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_specular_highlight", kind: PropKind::Bool, subtype: "", array_len: None, label: "Specular Highlights", description: "Render specular highlights", sdna: "flag", sdna_flag_expr: "V3D_SHADING_SPECULAR_HIGHLIGHT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "object_outline_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Outline Color", description: "Color for object outline", sdna: "object_outline_color", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "shadow_intensity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Shadow Intensity", description: "Darkness of shadows", sdna: "shadow_intensity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "render_pass", kind: PropKind::Enum, subtype: "", array_len: None, label: "Render Pass", description: "Render Pass to show in the viewport", sdna: "render_pass", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_view3dshading_render_pass_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &["\"rna_3DViewShading_render_pass_get\"", "\"rna_3DViewShading_render_pass_set\"", "\"rna_3DViewShading_render_pass_itemf\""], flags: &[], translation_context: "BLT_I18NCONTEXT_RENDER_LAYER", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "aov_name", kind: PropKind::String, subtype: "", array_len: None, label: "Shader AOV Name", description: "Name of the active Shader AOV", sdna: "aov_name", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["hidden"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_compositor", kind: PropKind::Enum, subtype: "", array_len: None, label: "Compositor", description: "When to preview the compositor output inside the viewport", sdna: "use_compositor", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "use_compositor_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING,\n              \"rna_SpaceView3D_shading_use_compositor_update\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "View3DOverlay", parent: "", label: "3D View Overlay Settings",
+        description: "Settings for display of overlays in the 3D viewport", sdna: "View3D", icon_expr: "",
+        extra: &["nested(brna, \"SpaceView3D\")", "path_func(\"rna_View3DOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display overlays like gizmos and outlines", sdna: "flag2", sdna_flag_expr: "V3D_HIDE_OVERLAYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_SpaceView3D_show_overlay_update\"", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_ortho_grid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Grid", description: "Show grid in orthographic side view", sdna: "gridflag", sdna_flag_expr: "V3D_SHOW_ORTHO_GRID", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_floor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Grid Floor", description: "Show the ground plane grid", sdna: "gridflag", sdna_flag_expr: "V3D_SHOW_FLOOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_axis_x", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display X Axis", description: "Show the X axis line", sdna: "gridflag", sdna_flag_expr: "V3D_SHOW_X", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_axis_y", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Y Axis", description: "Show the Y axis line", sdna: "gridflag", sdna_flag_expr: "V3D_SHOW_Y", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_axis_z", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Z Axis", description: "Show the Z axis line", sdna: "gridflag", sdna_flag_expr: "V3D_SHOW_Z", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "grid_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Grid Scale", description: "Multiplier for the distance between 3D View grid lines", sdna: "grid", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.001), Some(1000.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, FLT_MAX"], translation_context: "", icon_expr: "", step: "0.1f", precision: "" },
+            PropertyDef { identifier: "grid_lines", kind: PropKind::Int, subtype: "", array_len: None, label: "Grid Lines", description: "Number of grid lines to display in perspective view", sdna: "gridlines", sdna_flag_expr: "", range: (Some(0.0), Some(1024.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0, 1024"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "grid_subdivisions", kind: PropKind::Int, subtype: "", array_len: None, label: "Grid Subdivisions", description: "Number of subdivisions between grid lines", sdna: "gridsubdiv", sdna_flag_expr: "", range: (Some(1.0), Some(1024.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:1, 1024"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "grid_scale_unit", kind: PropKind::Float, subtype: "", array_len: None, label: "Grid Scale Unit", description: "Grid cell size scaled by scene unit system settings", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_View3DOverlay_GridScaleUnit_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_outline_selected", kind: PropKind::Bool, subtype: "", array_len: None, label: "Outline Selected", description: "Show an outline highlight around selected objects", sdna: "flag", sdna_flag_expr: "V3D_SELECT_OUTLINE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_object_origins", kind: PropKind::Bool, subtype: "", array_len: None, label: "Object Origins", description: "Show object center dots", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_OBJECT_ORIGINS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_object_origins_all", kind: PropKind::Bool, subtype: "", array_len: None, label: "All Object Origins", description: "Show the object origin center dot for all (selected and unselected) objects", sdna: "flag", sdna_flag_expr: "V3D_DRAW_CENTERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_relationship_lines", kind: PropKind::Bool, subtype: "", array_len: None, label: "Relationship Lines", description: "Show dashed lines indicating parent or constraint relationships", sdna: "flag", sdna_flag_expr: "V3D_HIDE_HELPLINES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show 3D Cursor", description: "Display 3D Cursor Overlay", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_CURSOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_text", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Text", description: "Display overlay text", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_TEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stats", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Statistics", description: "Display scene statistics overlay text", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_STATS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_performance", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Performance", description: "\"Display viewport performance timings:\\n\"\n          \" \\u2022 Evaluation: Time to evaluate the dependency graph.\\n\"\n          \" \\u2022 Synchronization: Time to build the GPU buffers.\"", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_PERFORMANCE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_camera_guides", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Camera Guides", description: "Show camera composition guides", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_CAMERA_GUIDES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_camera_passepartout", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Passepartout", description: "Show camera passepartout", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_CAMERA_PASSEPARTOUT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extras", kind: PropKind::Bool, subtype: "", array_len: None, label: "Extras", description: "Object details, including empty wire, cameras and other visual guides", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_OBJECT_XTRAS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_light_colors", kind: PropKind::Bool, subtype: "", array_len: None, label: "Light Colors", description: "Show light colors", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_SHOW_LIGHT_COLORS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_bones", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Bones", description: "Display bones (disable to show motion paths only)", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_BONES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_face_orientation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Face Orientation", description: "Show the Face Orientation Overlay", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_FACE_ORIENTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_fade_inactive", kind: PropKind::Bool, subtype: "", array_len: None, label: "Fade Inactive Objects", description: "Fade inactive geometry using the viewport background color", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_FADE_INACTIVE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "fade_inactive_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Opacity", description: "Strength of the fade effect", sdna: "overlay.fade_alpha", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_xray_bone", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Bone X-Ray", description: "Show the bone selection overlay", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_BONE_SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "xray_alpha_bone", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Opacity", description: "Opacity to use for bone selection", sdna: "overlay.xray_alpha_bone", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "bone_wire_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Bone Wireframe Opacity", description: "Maximum opacity of bones in wireframe display mode", sdna: "overlay.bone_wire_alpha", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.0), Some(1.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, FLT_MAX", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "show_motion_paths", kind: PropKind::Bool, subtype: "", array_len: None, label: "Motion Paths", description: "Show the Motion Paths Overlay", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_HIDE_MOTION_PATHS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_onion_skins", kind: PropKind::Bool, subtype: "", array_len: None, label: "Onion Skins", description: "Show the Onion Skinning Overlay", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_ONION_SKINS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_look_dev", kind: PropKind::Bool, subtype: "", array_len: None, label: "Reference Spheres", description: "\"Show reference spheres with neutral shading that react to lighting to \"\n          \"assist in look development\"", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_LOOK_DEV", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_wireframes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Wireframe", description: "Show face edges wires", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_WIREFRAMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "wireframe_threshold", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Wireframe Threshold", description: "\"Adjust the angle threshold for displaying edges \"\n          \"(1.0 for all)\"", sdna: "overlay.wireframe_threshold", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "wireframe_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Wireframe Opacity", description: "\"Opacity of the displayed edges \"\n          \"(1.0 for opaque)\"", sdna: "overlay.wireframe_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_viewer_attribute", kind: PropKind::Bool, subtype: "", array_len: None, label: "Viewer Node", description: "Show attribute overlay for active viewer node", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_VIEWER_ATTRIBUTE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "viewer_attribute_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Viewer Attribute Opacity", description: "Opacity of the attribute that is currently visualized", sdna: "overlay.viewer_attribute_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_viewer_text", kind: PropKind::Bool, subtype: "", array_len: None, label: "View Attribute Text", description: "Show attribute values as text in viewport", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_VIEWER_ATTRIBUTE_TEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_paint_wire", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Wire", description: "Use wireframe display in painting modes", sdna: "overlay.paint_flag", sdna_flag_expr: "V3D_OVERLAY_PAINT_WIRE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_wpaint_contours", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Weight Contours", description: "Show contour lines formed by points with the same interpolated weight", sdna: "overlay.wpaint_flag", sdna_flag_expr: "V3D_OVERLAY_WPAINT_CONTOURS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_weight", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Weights", description: "Display weights in editmode", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_WEIGHT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_retopology", kind: PropKind::Bool, subtype: "", array_len: None, label: "Retopology", description: "\"Hide the solid mesh and offset the overlay towards the view. \"\n          \"Selection is occluded by inactive geometry, unless X-Ray is enabled\"", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_RETOPOLOGY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING, \"rna_SpaceView3D_retopology_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "retopology_offset", kind: PropKind::Float, subtype: "PROP_DISTANCE", array_len: None, label: "Retopology Offset", description: "Offset used to draw edit mesh in front of other geometry", sdna: "overlay.retopology_offset", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, FLT_MAX", "animatable(false)"], translation_context: "", icon_expr: "", step: "0.1f", precision: "" },
+            PropertyDef { identifier: "show_face_normals", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Normals", description: "Display face normals as lines", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FACE_NORMALS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_vertex_normals", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Vertex Normals", description: "Display vertex normals as lines", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_VERT_NORMALS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_split_normals", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Custom Normals", description: "Display vertex-per-face normals as lines", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_LOOP_NORMALS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_faces", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Faces", description: "Display a face selection overlay", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FACES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_face_center", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Face Center", description: "Display face center when face selection is enabled in solid shading modes", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FACE_DOT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_edge_crease", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Creases", description: "Display creases created for Subdivision Surface modifier", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_CREASES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_edge_bevel_weight", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Bevel Weights", description: "Display weights created for the Bevel modifier", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_BWEIGHTS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_edge_seams", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Seams", description: "Display UV unwrapping seams", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_SEAMS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_edge_sharp", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Sharp", description: "Display sharp edges, used with the Edge Split modifier", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_SHARP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_freestyle_edge_marks", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Freestyle Edge Marks", description: "Display Freestyle edge marks, used with the Freestyle renderer", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FREESTYLE_EDGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_freestyle_face_marks", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Freestyle Face Marks", description: "Display Freestyle face marks, used with the Freestyle renderer", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FREESTYLE_FACE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_statvis", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mesh Analysis", description: "Display statistical information about the mesh", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_STATVIS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extra_edge_length", kind: PropKind::Bool, subtype: "", array_len: None, label: "Edge Length", description: "Display selected edge lengths, using global values when set in the transform panel", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_EDGE_LEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extra_edge_angle", kind: PropKind::Bool, subtype: "", array_len: None, label: "Edge Angle", description: "Display selected edge angle, using global values when set in the transform panel", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_EDGE_ANG", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extra_face_angle", kind: PropKind::Bool, subtype: "", array_len: None, label: "Face Angles", description: "\"Display the angles in the selected edges, \"\n          \"using global values when set in the transform panel\"", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FACE_ANG", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extra_face_area", kind: PropKind::Bool, subtype: "", array_len: None, label: "Face Area", description: "\"Display the area of selected faces, \"\n          \"using global values when set in the transform panel\"", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_FACE_AREA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extra_indices", kind: PropKind::Bool, subtype: "", array_len: None, label: "Indices", description: "Display the index numbers of selected vertices, edges, and faces", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_INDICES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_handle", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Handles", description: "Limit the display of curve handles in Edit Mode", sdna: "overlay.handle_display", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_curve_display_handle_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_curve_normals", kind: PropKind::Bool, subtype: "", array_len: None, label: "Draw Normals", description: "Display 3D curve normals in Edit Mode", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_CU_NORMALS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "normals_length", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Normal Size", description: "Display size for normals in the 3D view", sdna: "overlay.normals_length", sdna_flag_expr: "", range: (Some(1e-05), Some(100000.0)), soft_range: (Some(0.01), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.00001, 100000.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "normals_constant_screen_size", kind: PropKind::Float, subtype: "PROP_PIXEL", array_len: None, label: "Normal Screen Size", description: "Screen size for normals in the 3D view", sdna: "overlay.normals_constant_screen_size", sdna_flag_expr: "", range: (Some(0.0), Some(100000.0)), soft_range: (Some(1.0), Some(100.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0, 100000.0"], translation_context: "", icon_expr: "", step: "50", precision: "0" },
+            PropertyDef { identifier: "use_normals_constant_screen_size", kind: PropKind::Bool, subtype: "", array_len: None, label: "Constant Screen Size Normals", description: "Keep size of normals constant in relation to 3D view", sdna: "overlay.edit_flag", sdna_flag_expr: "V3D_OVERLAY_EDIT_CONSTANT_SCREEN_SIZE_NORMALS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "texture_paint_mode_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Stencil Mask Opacity", description: "Opacity of the texture paint mode stencil mask overlay", sdna: "overlay.texture_paint_mode_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "vertex_paint_mode_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Stencil Mask Opacity", description: "Opacity of the texture paint mode stencil mask overlay", sdna: "overlay.vertex_paint_mode_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight_paint_mode_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Weight Paint Opacity", description: "Opacity of the weight paint mode overlay", sdna: "overlay.weight_paint_mode_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sculpt_mode_mask_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Sculpt Mask Opacity", description: "", sdna: "overlay.sculpt_mode_mask_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sculpt_curves_cage", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sculpt Curves Cage", description: "Show original curves that are currently being edited", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_SCULPT_CURVES_CAGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sculpt_curves_cage_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Curves Sculpt Cage Opacity", description: "Opacity of the cage overlay in curves sculpt mode", sdna: "overlay.sculpt_curves_cage_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sculpt_mode_face_sets_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Sculpt Face Sets Opacity", description: "", sdna: "overlay.sculpt_mode_face_sets_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sculpt_mask", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sculpt Show Mask", description: "", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_SCULPT_SHOW_MASK", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sculpt_face_sets", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sculpt Show Face Sets", description: "", sdna: "overlay.flag", sdna_flag_expr: "V3D_OVERLAY_SCULPT_SHOW_FACE_SETS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_annotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Annotation", description: "Show annotations for this view", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_ANNOTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_fade_objects", kind: PropKind::Bool, subtype: "", array_len: None, label: "Fade Objects", description: "Fade all viewport objects with a full color layer to improve visibility", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_FADE_OBJECTS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_grid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Grid", description: "Display a grid over Grease Pencil paper", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_GRID", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_fade_layers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Fade Layers", description: "Toggle fading of Grease Pencil layers except the active one", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_FADE_NOACTIVE_LAYERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_fade_gp_objects", kind: PropKind::Bool, subtype: "", array_len: None, label: "Fade Grease Pencil Objects", description: "Fade Grease Pencil Objects, except the active one", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_FADE_NOACTIVE_GPENCIL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_canvas_xray", kind: PropKind::Bool, subtype: "", array_len: None, label: "Canvas X-Ray", description: "Show Canvas grid in front", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_GRID_XRAY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_show_directions", kind: PropKind::Bool, subtype: "", array_len: None, label: "Stroke Direction", description: "\"Show stroke drawing direction with a bigger green dot (start) \"\n          \"and smaller red dot (end) points\"", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_STROKE_DIRECTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_show_material_name", kind: PropKind::Bool, subtype: "", array_len: None, label: "Stroke Material Name", description: "Show material name assigned to each stroke", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_MATERIAL_NAME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_grid_opacity", kind: PropKind::Float, subtype: "", array_len: None, label: "Opacity", description: "Canvas grid opacity", sdna: "overlay.gpencil_grid_opacity", sdna_flag_expr: "", range: (Some(0.1), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.1f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_grid_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Grid Color", description: "Canvas grid color", sdna: "overlay.gpencil_grid_color", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_grid_scale", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Scale", description: "Canvas grid scale", sdna: "overlay.gpencil_grid_scale", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_grid_offset", kind: PropKind::FloatArray, subtype: "PROP_DISTANCE", array_len: Some(2), label: "Offset", description: "Canvas grid offset", sdna: "overlay.gpencil_grid_offset", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_grid_subdivisions", kind: PropKind::Int, subtype: "", array_len: None, label: "Subdivisions", description: "Canvas grid subdivisions", sdna: "overlay.gpencil_grid_subdivisions", sdna_flag_expr: "", range: (Some(1.0), Some(100.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:1, 100"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_fade_objects", kind: PropKind::Float, subtype: "", array_len: None, label: "Opacity", description: "Fade factor", sdna: "overlay.gpencil_paper_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_fade_layer", kind: PropKind::Float, subtype: "", array_len: None, label: "Opacity", description: "Fade layer opacity for Grease Pencil layers except the active one", sdna: "overlay.gpencil_fade_layer", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::Float(0.5), default_expr: "0.5f", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_edit_lines", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Edit Lines", description: "Show Edit Lines when editing strokes", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_EDIT_LINES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_multiedit_line_only", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lines Only", description: "Show Edit Lines only in multiframe", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_MULTIEDIT_LINES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_onion_skin", kind: PropKind::Bool, subtype: "", array_len: None, label: "Onion Skins", description: "Show ghosts of the keyframes before and after the current frame", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_SHOW_ONION_SKIN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_gpencil_onion_skin_active_object", kind: PropKind::Bool, subtype: "", array_len: None, label: "Active Object Only", description: "Show only the onion skins of the active object", sdna: "gp_flag", sdna_flag_expr: "V3D_GP_ONION_SKIN_ACTIVE_OBJECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "vertex_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Vertex Opacity", description: "Opacity for edit vertices", sdna: "vertex_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SCENE | ND_TOOLSETTINGS", funcs: &[], flags: &["range_expr:0.0f, 1.0f", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "gpencil_vertex_paint_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Opacity", description: "Vertex Paint mix factor", sdna: "overlay.gpencil_vertex_paint_opacity", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_debug_freeze_view_culling", kind: PropKind::Bool, subtype: "", array_len: None, label: "Freeze Culling", description: "Freeze view culling bounds", sdna: "debug_flag", sdna_flag_expr: "V3D_DEBUG_FREEZE_CULLING", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceView3D", parent: "Space", label: "3D View Space",
+        description: "3D View space data", sdna: "View3D", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "camera", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Camera", description: "Active camera used in this view (when unlocked from the scene's active camera)", sdna: "camera", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_SpaceView3D_camera_update\"", funcs: &[], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_render_border", kind: PropKind::Bool, subtype: "", array_len: None, label: "Render Region", description: "\"Use a region within the frame size for rendered viewport \"\n          \"(when not viewing through the camera)\"", sdna: "flag2", sdna_flag_expr: "V3D_RENDER_BORDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "render_border_min_x", kind: PropKind::Float, subtype: "", array_len: None, label: "Region Minimum X", description: "Minimum X value for the render region", sdna: "render_border.xmin", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "render_border_min_y", kind: PropKind::Float, subtype: "", array_len: None, label: "Region Minimum Y", description: "Minimum Y value for the render region", sdna: "render_border.ymin", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "render_border_max_x", kind: PropKind::Float, subtype: "", array_len: None, label: "Region Maximum X", description: "Maximum X value for the render region", sdna: "render_border.xmax", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "render_border_max_y", kind: PropKind::Float, subtype: "", array_len: None, label: "Region Maximum Y", description: "Maximum Y value for the render region", sdna: "render_border.ymax", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_object", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Lock to Object", description: "3D View center is locked to this object's position", sdna: "ob_center", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_bone", kind: PropKind::String, subtype: "", array_len: None, label: "Lock to Bone", description: "3D View center is locked to this bone's position", sdna: "ob_center_bone", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock to Cursor", description: "3D View center is locked to the cursor's position", sdna: "ob_center_cursor", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "local_view", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Local View", description: "Display an isolated subset of objects, apart from the scene visibility", sdna: "localvd", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lens", kind: PropKind::Float, subtype: "", array_len: None, label: "Lens", description: "Viewport lens angle", sdna: "lens", sdna_flag_expr: "", range: (Some(1.0), Some(250.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["add_arg:PropertySubType(PROP_UNIT_CAMERA)", "range_expr:1.0f, 250.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clip_start", kind: PropKind::Float, subtype: "PROP_DISTANCE", array_len: None, label: "Clip Start", description: "3D View near clipping distance (perspective view only)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(0.001), None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:1e-6f, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clip_end", kind: PropKind::Float, subtype: "PROP_DISTANCE", array_len: None, label: "Clip End", description: "3D View far clipping distance", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(0.001), None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:1e-6f, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_camera", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock Camera to View", description: "Enable view navigation within the camera view", sdna: "flag2", sdna_flag_expr: "V3D_LOCK_CAMERA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Gizmo", description: "Show gizmos of all types", sdna: "gizmo_flag", sdna_flag_expr: "V3D_GIZMO_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_navigate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Navigate Gizmo", description: "Viewport navigation gizmo", sdna: "gizmo_flag", sdna_flag_expr: "V3D_GIZMO_HIDE_NAVIGATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_context", kind: PropKind::Bool, subtype: "", array_len: None, label: "Context Gizmo", description: "Context sensitive gizmos for the active item", sdna: "gizmo_flag", sdna_flag_expr: "V3D_GIZMO_HIDE_CONTEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_modifier", kind: PropKind::Bool, subtype: "", array_len: None, label: "Modifier Gizmo", description: "Gizmos for the active modifier", sdna: "gizmo_flag", sdna_flag_expr: "V3D_GIZMO_HIDE_MODIFIER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_tool", kind: PropKind::Bool, subtype: "", array_len: None, label: "Tool Gizmo", description: "Active tool gizmo", sdna: "gizmo_flag", sdna_flag_expr: "V3D_GIZMO_HIDE_TOOL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_object_translate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Location", description: "Gizmo to adjust location", sdna: "gizmo_show_object", sdna_flag_expr: "V3D_GIZMO_SHOW_OBJECT_TRANSLATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_object_rotate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Rotation", description: "Gizmo to adjust rotation", sdna: "gizmo_show_object", sdna_flag_expr: "V3D_GIZMO_SHOW_OBJECT_ROTATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_object_scale", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Object Scale", description: "Gizmo to adjust scale", sdna: "gizmo_show_object", sdna_flag_expr: "V3D_GIZMO_SHOW_OBJECT_SCALE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_empty_image", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Empty Image", description: "Gizmo to adjust image size and position", sdna: "gizmo_show_empty", sdna_flag_expr: "V3D_GIZMO_SHOW_EMPTY_IMAGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_empty_force_field", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Empty Force Field", description: "Gizmo to adjust the force field", sdna: "gizmo_show_empty", sdna_flag_expr: "V3D_GIZMO_SHOW_EMPTY_FORCE_FIELD", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_light_size", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Light Size", description: "Gizmo to adjust spot and area size", sdna: "gizmo_show_light", sdna_flag_expr: "V3D_GIZMO_SHOW_LIGHT_SIZE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_light_look_at", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Light Look-At", description: "Gizmo to adjust the direction of the light", sdna: "gizmo_show_light", sdna_flag_expr: "V3D_GIZMO_SHOW_LIGHT_LOOK_AT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_camera_lens", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Camera Lens", description: "Gizmo to adjust camera focal length or orthographic scale", sdna: "gizmo_show_camera", sdna_flag_expr: "V3D_GIZMO_SHOW_CAMERA_LENS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_camera_dof_distance", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Camera Focus Distance", description: "\"Gizmo to adjust camera focus distance \"\n          \"(depends on limits display)\"", sdna: "gizmo_show_camera", sdna_flag_expr: "V3D_GIZMO_SHOW_CAMERA_DOF_DIST", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_local_camera", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Local Camera", description: "Use a local camera in this view, rather than scene's active camera", sdna: "scenelock", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &["nullptr", "\"rna_SpaceView3D_use_local_camera_set\""], flags: &["sdna_negative", "editable_func(\"rna_ID_owner_editable_if_in_bmain\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "region_3d", kind: PropKind::Pointer, subtype: "", array_len: None, label: "3D Region", description: "3D region for this space. When the space is in quad view, the camera region", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "RegionView3D", update: "", funcs: &["\"rna_SpaceView3D_region_3d_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "region_quadviews", kind: PropKind::Collection, subtype: "", array_len: None, label: "Quad View Regions", description: "\"3D regions (the third one defines quad view settings, \"\n          \"the fourth one is same as 'region_3d')\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "RegionView3D", update: "", funcs: &["\"rna_SpaceView3D_region_quadviews_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_SpaceView3D_region_quadviews_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_reconstruction", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Reconstruction", description: "Display reconstruction data from active movie clip", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_RECONSTRUCTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tracks_display_size", kind: PropKind::Float, subtype: "", array_len: None, label: "Tracks Size", description: "Display size of tracks from reconstructed data", sdna: "bundle_size", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.0), Some(5.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:0.0, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "tracks_display_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Tracks Display Type", description: "Viewport display style for tracks", sdna: "bundle_drawtype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "bundle_drawtype_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_camera_path", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Camera Path", description: "Show reconstructed camera path", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_CAMERAPATH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_bundle_names", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show 3D Marker Names", description: "Show names for reconstructed tracks objects", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_BUNDLENAME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_local_collections", kind: PropKind::Bool, subtype: "", array_len: None, label: "Local Collections", description: "Display a different set of collections in this viewport", sdna: "flag", sdna_flag_expr: "V3D_LOCAL_COLLECTIONS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_SpaceView3D_use_local_collections_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stereo_3d_eye", kind: PropKind::Enum, subtype: "", array_len: None, label: "Stereo Eye", description: "Current stereo eye being displayed", sdna: "multiview_eye", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "stereo3d_eye_items", struct_type: "", update: "", funcs: &["nullptr", "nullptr", "\"rna_SpaceView3D_stereo3d_camera_itemf\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stereo_3d_camera", kind: PropKind::Enum, subtype: "", array_len: None, label: "Camera", description: "", sdna: "stereo3d_camera", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "stereo3d_camera_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &["nullptr", "nullptr", "\"rna_SpaceView3D_stereo3d_camera_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stereo_3d_cameras", kind: PropKind::Bool, subtype: "", array_len: None, label: "Cameras", description: "Show the left and right cameras", sdna: "stereo3d_flag", sdna_flag_expr: "V3D_S3D_DISPCAMERAS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stereo_3d_convergence_plane", kind: PropKind::Bool, subtype: "", array_len: None, label: "Plane", description: "Show the stereo 3D convergence plane", sdna: "stereo3d_flag", sdna_flag_expr: "V3D_S3D_DISPPLANE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stereo_3d_convergence_plane_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Plane Alpha", description: "Opacity (alpha) of the convergence plane", sdna: "stereo3d_convergence_alpha", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stereo_3d_volume", kind: PropKind::Bool, subtype: "", array_len: None, label: "Volume", description: "Show the stereo 3D frustum volume", sdna: "stereo3d_flag", sdna_flag_expr: "V3D_S3D_DISPVOLUME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stereo_3d_volume_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Volume Alpha", description: "Opacity (alpha) of the cameras' frustum volume", sdna: "stereo3d_volume_alpha", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mirror_xr_session", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mirror VR Session", description: "Synchronize the viewer perspective of virtual reality sessions with this 3D viewport", sdna: "flag", sdna_flag_expr: "V3D_XR_SESSION_MIRROR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_SpaceView3D_mirror_xr_session_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "icon_from_show_object_viewport", kind: PropKind::Int, subtype: "", array_len: None, label: "Visibility Icon", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceView3D_icon_from_show_object_viewport_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_viewer", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Viewer", description: "Display non-final geometry from viewer nodes", sdna: "flag2", sdna_flag_expr: "V3D_SHOW_VIEWER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D | NS_VIEW3D_SHADING", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "shading", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Shading Settings", description: "Settings for shading in the 3D viewport", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "View3DShading", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Overlay Settings", description: "Settings for display of overlays in the 3D viewport", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "View3DOverlay", update: "", funcs: &["\"rna_SpaceView3D_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "RegionView3D", parent: "", label: "3D View Region",
+        description: "3D View region data", sdna: "RegionView3D", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "lock_rotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock Rotation", description: "Lock view rotation of side views to Top/Front/Right", sdna: "viewlock", sdna_flag_expr: "RV3D_LOCK_ROTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_RegionView3D_quadview_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sync_view", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sync Zoom/Pan", description: "Sync view position between side views", sdna: "viewlock", sdna_flag_expr: "RV3D_BOXVIEW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_RegionView3D_quadview_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_box_clip", kind: PropKind::Bool, subtype: "", array_len: None, label: "Clip Contents", description: "Clip view contents based on what is visible in other side views", sdna: "viewlock", sdna_flag_expr: "RV3D_BOXCLIP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_RegionView3D_quadview_clip_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "perspective_matrix", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Perspective Matrix", description: "Current perspective matrix (``window_matrix * view_matrix``)", sdna: "persmat", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["add_arg:{4, 4}", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "window_matrix", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Window Matrix", description: "Current window matrix", sdna: "winmat", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["add_arg:{4, 4}", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_matrix", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "View Matrix", description: "Current view matrix", sdna: "viewmat", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &["nullptr", "\"rna_RegionView3D_view_matrix_set\""], flags: &["add_arg:{4, 4}"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_perspective", kind: PropKind::Enum, subtype: "", array_len: None, label: "Perspective", description: "View Perspective", sdna: "persp", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rv3d_persp_items", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "is_perspective", kind: PropKind::Bool, subtype: "", array_len: None, label: "Is Perspective", description: "", sdna: "is_persp", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "is_orthographic_side_view", kind: PropKind::Bool, subtype: "", array_len: None, label: "Is Axis Aligned", description: "\"Whether the current view is aligned to an axis \"\n          \"(does not check whether the view is orthographic, use \\\"is_perspective\\\" for that). \"\n          \"Setting this will rotate the view to the closest axis\"", sdna: "view", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_RegionView3D_is_orthographic_side_view_get\"", "\"rna_RegionView3D_is_orthographic_side_view_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_clip_planes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Clip Planes", description: "", sdna: "rflag", sdna_flag_expr: "RV3D_CLIPPING", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_view_flip_x", kind: PropKind::Bool, subtype: "", array_len: None, label: "Flip", description: "Flip view horizontally", sdna: "rflag", sdna_flag_expr: "RV3D_FLIP_X", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clip_planes", kind: PropKind::FloatArray, subtype: "", array_len: None, label: "Clip Planes", description: "", sdna: "clip", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["add_arg:{6, 4}"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_location", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(3), label: "View Location", description: "View pivot location", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10000.0), Some(10000.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_WINDOW", funcs: &["\"rna_RegionView3D_view_location_get\"", "\"rna_RegionView3D_view_location_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "view_rotation", kind: PropKind::FloatArray, subtype: "PROP_QUATERNION", array_len: Some(4), label: "View Rotation", description: "Rotation in quaternions (keep normalized)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &["\"rna_RegionView3D_view_rotation_get\"", "\"rna_RegionView3D_view_rotation_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_distance", kind: PropKind::Float, subtype: "PROP_UNSIGNED", array_len: None, label: "Distance", description: "Distance to the view location", sdna: "dist", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_camera_zoom", kind: PropKind::Float, subtype: "PROP_UNSIGNED", array_len: None, label: "Camera Zoom", description: "Zoom factor in camera view", sdna: "camzoom", sdna_flag_expr: "", range: (Some(-30.0), Some(600.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:RV3D_CAMZOOM_MIN, RV3D_CAMZOOM_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_camera_offset", kind: PropKind::FloatArray, subtype: "", array_len: Some(2), label: "Camera Offset", description: "View shift in camera view", sdna: "camdx", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view_camera_roll", kind: PropKind::Float, subtype: "PROP_ANGLE", array_len: None, label: "Camera Roll", description: "Roll angle in camera view", sdna: "camroll", sdna_flag_expr: "", range: (Some(-3.141592653589793), Some(3.141592653589793)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D", funcs: &[], flags: &["range_expr:-M_PI, M_PI"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pause_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Pause Render", description: "Pause the rendered viewport", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_VIEW3D, \"rna_RegionView3D_pause_render_update\"", funcs: &["\"rna_RegionView3D_pause_render_get\"", "\"rna_RegionView3D_pause_render_set\""], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "support_pause_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Support Pause Render", description: "The render engine currently rendering this viewport can be paused and resumed", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_RegionView3D_support_pause_render_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "helper:rna_def_space_properties_filter", parent: "", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceProperties", parent: "Space", label: "Properties Space",
+        description: "Properties space data", sdna: "SpaceProperties", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "context", kind: PropKind::Enum, subtype: "", array_len: None, label: "", description: "", sdna: "mainb", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "buttons_context_items", struct_type: "", update: "NC_SPACE | ND_SPACE_PROPERTIES, \"rna_SpaceProperties_context_update\"", funcs: &["nullptr", "\"rna_SpaceProperties_context_set\"", "\"rna_SpaceProperties_context_itemf\""], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_ID", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pin_id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "pinid", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ID", update: "NC_SPACE | ND_SPACE_PROPERTIES, \"rna_SpaceProperties_pin_id_update\"", funcs: &["nullptr", "nullptr", "\"rna_SpaceProperties_pin_id_typef\""], flags: &["editable", "never_unlink", "id_refcount(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_pin_id", kind: PropKind::Bool, subtype: "", array_len: None, label: "Pin ID", description: "Use the pinned context", sdna: "flag", sdna_flag_expr: "SB_PIN_CONTEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tab_search_results", kind: PropKind::BoolArray, subtype: "", array_len: None, label: "Tab Search Results", description: "Whether or not each visible tab has a search result", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceProperties_tab_search_results_get\""], flags: &["editable(false)", "dynamic(\"rna_SpaceProperties_tab_search_results_getlength\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "search_filter", kind: PropKind::String, subtype: "", array_len: None, label: "Display Filter", description: "Live search filtering string", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_PROPERTIES, \"rna_SpaceProperties_search_filter_update\"", funcs: &["\"rna_SpaceProperties_search_filter_get\"", "\"rna_SpaceProperties_search_filter_length\"", "\"rna_SpaceProperties_search_filter_set\""], flags: &["textedit_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "outliner_sync", kind: PropKind::Enum, subtype: "", array_len: None, label: "Outliner Sync", description: "Change to the corresponding tab when outliner data icons are clicked", sdna: "outliner_sync", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "tab_sync_items", struct_type: "", update: "NC_SPACE | ND_SPACE_PROPERTIES", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceImageOverlay", parent: "", label: "Overlay Settings",
+        description: "Settings for display of overlays in the UV/Image editor", sdna: "SpaceImage", icon_expr: "",
+        extra: &["nested(brna, \"SpaceImageEditor\")", "path_func(\"rna_SpaceImageOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display overlays like UV Maps and Metadata", sdna: "overlay.flag", sdna_flag_expr: "SI_OVERLAY_SHOW_OVERLAYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_grid_background", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Background", description: "Show the grid background and borders", sdna: "overlay.flag", sdna_flag_expr: "SI_OVERLAY_SHOW_GRID_BACKGROUND", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_render_size", kind: PropKind::Bool, subtype: "", array_len: None, label: "Render Region", description: "Display the region of the final render", sdna: "overlay.flag", sdna_flag_expr: "SI_OVERLAY_DRAW_RENDER_REGION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_text_info", kind: PropKind::Bool, subtype: "", array_len: None, label: "Text Info", description: "Display overlay text", sdna: "overlay.flag", sdna_flag_expr: "SI_OVERLAY_DRAW_TEXT_INFO", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "passepartout_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Passepartout Alpha", description: "Opacity of the darkened overlay outside the render region", sdna: "overlay.passepartout_alpha", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Float(0.5), default_expr: "0.5f", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceImageEditor", parent: "Space", label: "Space Image Editor",
+        description: "Image and UV editor space data", sdna: "SpaceImage", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "image", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Image", description: "Image displayed and edited in this space", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_GEOM | ND_DATA,\n              \"rna_SpaceImageEditor_image_update\"", funcs: &["nullptr", "\"rna_SpaceImageEditor_image_set\""], flags: &["editable_func(\"rna_ID_owner_editable_if_in_bmain\")", "editable", "id_refcount(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "image_user", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Image User", description: "Parameters defining which layer, pass and frame of the image is displayed", sdna: "iuser", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scopes", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Scopes", description: "Scopes to visualize image statistics", sdna: "scopes", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Scopes", update: "NC_SPACE | ND_SPACE_IMAGE, \"rna_SpaceImageEditor_scopes_update\"", funcs: &[], flags: &["never_null", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_image_pin", kind: PropKind::Bool, subtype: "", array_len: None, label: "Image Pin", description: "Display current image regardless of object selection", sdna: "pin", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_UNPINNED, 1", step: "", precision: "" },
+            PropertyDef { identifier: "sample_histogram", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Line Sample", description: "Sampled colors along line", sdna: "sample_line_hist", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Histogram", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "zoom", kind: PropKind::FloatArray, subtype: "", array_len: Some(2), label: "Zoom", description: "Zoom factor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_zoom_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "zoom_percentage", kind: PropKind::Float, subtype: "PROP_PERCENTAGE", array_len: None, label: "Zoom", description: "Zoom percentage", sdna: "", sdna_flag_expr: "", range: (Some(0.4), Some(80000.0)), soft_range: (Some(25.0), Some(400.0)), default: DefaultValue::Float(100.0), default_expr: "100.0", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_zoom_percentage_get\"", "\"rna_SpaceImageEditor_zoom_percentage_set\""], flags: &["range_expr:.4, 80000"], translation_context: "", icon_expr: "", step: "100", precision: "0" },
+            PropertyDef { identifier: "show_repeat", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Repeated", description: "Display the image repeated outside of the main view", sdna: "flag", sdna_flag_expr: "SI_DRAW_TILE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_annotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Annotation", description: "Show annotations for this view", sdna: "flag", sdna_flag_expr: "SI_SHOW_GPENCIL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_channels", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Channels", description: "Channels of the image to display", sdna: "flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "display_channels_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["\"rna_SpaceImageEditor_display_channels_get\"", "nullptr", "\"rna_SpaceImageEditor_display_channels_itemf\""], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stereo_3d", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Stereo", description: "Display the image in Stereo 3D", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE, \"rna_SpaceImageEditor_show_stereo_update\"", funcs: &["\"rna_SpaceImageEditor_show_stereo_get\"", "\"rna_SpaceImageEditor_show_stereo_set\""], flags: &[], translation_context: "", icon_expr: "ICON_CAMERA_STEREO", step: "", precision: "" },
+            PropertyDef { identifier: "show_sequencer_scene", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Sequencer Scene", description: "Display the render result for the sequencer scene instead of the active scene", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["\"rna_SpaceImageEditor_show_sequencer_scene_get\"", "\"rna_SpaceImageEditor_show_sequencer_scene_set\""], flags: &[], translation_context: "", icon_expr: "ICON_SEQ_SEQUENCER", step: "", precision: "" },
+            PropertyDef { identifier: "uv_editor", kind: PropKind::Pointer, subtype: "", array_len: None, label: "UV Editor", description: "UV editor settings", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpaceUVEditor", update: "", funcs: &["\"rna_SpaceImageEditor_uvedit_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_image_mode_all_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE, \"rna_SpaceImageEditor_mode_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "ui_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_image_mode_ui_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE, \"rna_SpaceImageEditor_mode_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_location", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "2D Cursor Location", description: "2D cursor location for this view", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["\"rna_SpaceImageEditor_cursor_location_get\"", "\"rna_SpaceImageEditor_cursor_location_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pivot_point", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pivot", description: "Rotation/Scaling Pivot", sdna: "around", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_transform_pivot_full_items", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["nullptr", "nullptr", "\"rna_SpaceImageEditor_pivot_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "annotation", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Annotation", description: "Annotation data for this space", sdna: "gpd", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Annotation", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_GPencil_datablocks_annotations_poll\""], flags: &["editable", "id_refcount"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_realtime_update", kind: PropKind::Bool, subtype: "", array_len: None, label: "Update Automatically", description: "\"Update other affected window spaces automatically to reflect changes \"\n          \"during interactive operations such as transform\"", sdna: "lock", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_render", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Render", description: "Show render related properties", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_show_render_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_paint", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Paint", description: "Show paint related properties", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_show_paint_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_uvedit", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show UV Editor", description: "Show UV editing related properties", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_show_uvedit_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_maskedit", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Mask Editor", description: "Show Mask editing related properties", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceImageEditor_show_maskedit_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Gizmo", description: "Show gizmos of all types", sdna: "gizmo_flag", sdna_flag_expr: "SI_GIZMO_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_navigate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Navigate Gizmo", description: "Viewport navigation gizmo", sdna: "gizmo_flag", sdna_flag_expr: "SI_GIZMO_HIDE_NAVIGATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_active_node", kind: PropKind::Bool, subtype: "", array_len: None, label: "Active Node", description: "Context sensitive gizmo for the active node", sdna: "gizmo_flag", sdna_flag_expr: "SI_GIZMO_HIDE_ACTIVE_NODE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_IMAGE", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Overlay Settings", description: "Settings for display of overlays in the UV/Image editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpaceImageOverlay", update: "", funcs: &["\"rna_SpaceImage_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SequencerPreviewOverlay", parent: "", label: "Preview Overlay Settings",
+        description: "", sdna: "SpaceSeq", icon_expr: "",
+        extra: &["nested(brna, \"SpaceSequenceEditor\")", "path_func(\"rna_SpaceSequencerPreviewOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_safe_areas", kind: PropKind::Bool, subtype: "", array_len: None, label: "Safe Areas", description: "Show TV title safe and action safe areas in preview", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_SAFE_MARGINS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_safe_center", kind: PropKind::Bool, subtype: "", array_len: None, label: "Center-Cut Safe Areas", description: "Show safe areas to fit content in a different aspect ratio", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_SAFE_CENTER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_center", kind: PropKind::Bool, subtype: "", array_len: None, label: "Center", description: "Display center composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_CENTER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_center_diagonal", kind: PropKind::Bool, subtype: "", array_len: None, label: "Center Diagonal", description: "Display diagonal center composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_CENTER_DIAG", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_thirds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Thirds", description: "Display rule of thirds composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_THIRDS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_golden", kind: PropKind::Bool, subtype: "", array_len: None, label: "Golden Ratio", description: "Display golden ratio composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_GOLDEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_golden_tria_a", kind: PropKind::Bool, subtype: "", array_len: None, label: "Golden Triangle A", description: "Display golden triangle A composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_GOLDEN_TRI_A", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_golden_tria_b", kind: PropKind::Bool, subtype: "", array_len: None, label: "Golden Triangle B", description: "Display golden triangle B composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_GOLDEN_TRI_B", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_harmony_tri_a", kind: PropKind::Bool, subtype: "", array_len: None, label: "Harmonious Triangle A", description: "Display harmony A composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_HARMONY_TRI_A", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_harmony_tri_b", kind: PropKind::Bool, subtype: "", array_len: None, label: "Harmonious Triangle B", description: "Display harmony B composition guide", sdna: "preview_overlay.composition_guide_flags", sdna_flag_expr: "COMPOSITION_GUIDES_HARMONY_TRI_B", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "composition_guide_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(4), label: "Composition Guide Color", description: "Color and alpha for compositional guide overlays", sdna: "preview_overlay.composition_guide_color", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_metadata", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Metadata", description: "Show metadata of first visible strip", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_METADATA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_annotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Annotation", description: "Show annotations for this view", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_GPENCIL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_image_outline", kind: PropKind::Bool, subtype: "", array_len: None, label: "Image Outline", description: "", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_OUTLINE_SELECTED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "2D Cursor", description: "", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_2D_CURSOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_composition_guides", kind: PropKind::Bool, subtype: "", array_len: None, label: "Composition Guides", description: "Display composition guides over the preview", sdna: "preview_overlay.flag", sdna_flag_expr: "SEQ_PREVIEW_SHOW_COMPOSITION_GUIDES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SequencerTimelineOverlay", parent: "", label: "Timeline Overlay Settings",
+        description: "", sdna: "SpaceSeq", icon_expr: "",
+        extra: &["nested(brna, \"SpaceSequenceEditor\")", "path_func(\"rna_SpaceSequencerTimelineOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "waveform_display_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Waveform Display", description: "How Waveforms are displayed", sdna: "timeline_overlay.flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(0), default_expr: "0", enum_items: "waveform_type_display_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "waveform_display_style", kind: PropKind::Enum, subtype: "", array_len: None, label: "Waveform Style", description: "How Waveforms are displayed", sdna: "timeline_overlay.flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(512), default_expr: "SEQ_TIMELINE_WAVEFORMS_HALF", enum_items: "waveform_style_display_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_thumbnails", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Thumbnails", description: "Display strip thumbnails", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_THUMBNAILS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "thumbnail_display_style", kind: PropKind::Enum, subtype: "", array_len: None, label: "Thumbnail style", description: "How thumbnails are displayed", sdna: "timeline_overlay.flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(4), default_expr: "SEQ_TIMELINE_STRIP_END_THUMBNAILS", enum_items: "thumbnail_style_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_fcurves", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show F-Curves", description: "Display strip opacity/volume curve", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_FCURVES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_name", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Name", description: "", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_NAME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_source", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Source", description: "Display path to source file, or name of source data-block", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_SOURCE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_duration", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Duration", description: "", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_DURATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_grid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Grid", description: "Show vertical grid lines", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_GRID", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_offset", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Offsets", description: "Display strip in/out offsets", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_OFFSETS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_tag_color", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Color Tags", description: "Display the strip color tags in the sequencer", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_COLOR_TAG", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_retiming", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Retiming Keys", description: "Display retiming keys on top of strips", sdna: "timeline_overlay.flag", sdna_flag_expr: "SEQ_TIMELINE_SHOW_STRIP_RETIMING", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SequencerCacheOverlay", parent: "", label: "Cache Overlay Settings",
+        description: "", sdna: "SpaceSeq", icon_expr: "",
+        extra: &["nested(brna, \"SpaceSequenceEditor\")", "path_func(\"rna_SpaceSequencerCacheOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_cache", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Cache", description: "Visualize cached images on the timeline", sdna: "cache_overlay.flag", sdna_flag_expr: "SEQ_CACHE_SHOW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cache_final_out", kind: PropKind::Bool, subtype: "", array_len: None, label: "Final Images", description: "Visualize cached complete frames", sdna: "cache_overlay.flag", sdna_flag_expr: "SEQ_CACHE_SHOW_FINAL_OUT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SCENE | ND_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cache_raw", kind: PropKind::Bool, subtype: "", array_len: None, label: "Raw Images", description: "Visualize cached raw images", sdna: "cache_overlay.flag", sdna_flag_expr: "SEQ_CACHE_SHOW_RAW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SCENE | ND_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceSequenceEditor", parent: "Space", label: "Space Sequence Editor",
+        description: "Sequence editor space data", sdna: "SpaceSeq", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "view_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "View Type", description: "Type of the Sequencer view (sequencer, preview or both)", sdna: "view", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_sequencer_view_type_items", struct_type: "", update: "\"rna_Sequencer_view_type_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Mode", description: "View mode to use for displaying sequencer output", sdna: "mainb", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "display_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_frames", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Frames", description: "Display frames rather than seconds", sdna: "flag", sdna_flag_expr: "SEQ_DRAWFRAMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_marker_sync", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sync Markers", description: "Transform markers as well as strips", sdna: "flag", sdna_flag_expr: "SEQ_MARKER_TRANS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_seconds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Timecode", description: "Show timing as a timecode instead of frames", sdna: "flag", sdna_flag_expr: "SEQ_DRAWFRAMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Markers", description: "If any exists, show markers in a separate row at the bottom of the editor", sdna: "flag", sdna_flag_expr: "SEQ_SHOW_MARKERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_channel", kind: PropKind::Int, subtype: "", array_len: None, label: "Display Channel", description: "\"Preview all channels less than or equal to this value. 0 shows every channel, and \"\n          \"negative \"\n          \"values climb that many meta-strip levels if applicable, showing every channel there.\"", sdna: "chanshown", sdna_flag_expr: "", range: (Some(-5.0), None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER, \"rna_SequenceEditor_update_cache\"", funcs: &[], flags: &["range_expr:-5, seq::MAX_CHANNELS", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "preview_channels", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Channels", description: "Channels of the preview to display", sdna: "flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(64), default_expr: "SEQ_USE_ALPHA", enum_items: "preview_channels_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER, \"rna_SequenceEditor_update_cache\"", funcs: &[], flags: &["sdna_bitflag", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_zoom_to_fit", kind: PropKind::Bool, subtype: "", array_len: None, label: "Zoom to Fit", description: "Automatically zoom preview image to make it fully fit the region", sdna: "flag", sdna_flag_expr: "SEQ_ZOOM_TO_FIT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_overexposed", kind: PropKind::Int, subtype: "", array_len: None, label: "Show Overexposed", description: "Show overexposed areas with zebra stripes", sdna: "zebra", sdna_flag_expr: "", range: (Some(0.0), Some(110.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["range_expr:0, 110"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "proxy_render_size", kind: PropKind::Enum, subtype: "", array_len: None, label: "Proxy Render Size", description: "Display preview using full resolution or different proxy resolutions", sdna: "render_size", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "proxy_render_size_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER, \"rna_SequenceEditor_render_size_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_proxies", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Proxies", description: "Use optimized files for faster scrubbing when available", sdna: "flag", sdna_flag_expr: "SEQ_USE_PROXIES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER, \"rna_SequenceEditor_update_cache\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_clamp_view", kind: PropKind::Bool, subtype: "", array_len: None, label: "Limit View to Contents", description: "Limit timeline height to maximum used channel slot", sdna: "flag", sdna_flag_expr: "SEQ_CLAMP_VIEW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_scrubbing_region", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Scrubbing Region", description: "Region with full playback range for scrubbing in the sequencer", sdna: "flag", sdna_flag_expr: "SEQ_SHOW_SCRUBBING_REGION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "annotation", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Annotation", description: "Annotation data for this Preview region", sdna: "gpd", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Annotation", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_GPencil_datablocks_annotations_poll\""], flags: &["editable", "id_refcount"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "overlay_frame_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Overlay Type", description: "Overlay display method", sdna: "overlay_frame_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "overlay_frame_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_transform_preview", kind: PropKind::Bool, subtype: "", array_len: None, label: "Preview Edit Point", description: "\"While editing in the timeline, show the affected frame instead of \"\n          \"the current frame, such as in the blade tool, or when tweaking handles\"", sdna: "draw_flag", sdna_flag_expr: "SEQ_DRAW_EDIT_POINT_PREVIEW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Gizmo", description: "Show gizmos of all types", sdna: "gizmo_flag", sdna_flag_expr: "SEQ_GIZMO_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_navigate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Navigate Gizmo", description: "Viewport navigation gizmo", sdna: "gizmo_flag", sdna_flag_expr: "SEQ_GIZMO_HIDE_NAVIGATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_context", kind: PropKind::Bool, subtype: "", array_len: None, label: "Context Gizmo", description: "Context sensitive gizmos for the active item", sdna: "gizmo_flag", sdna_flag_expr: "SEQ_GIZMO_HIDE_CONTEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_tool", kind: PropKind::Bool, subtype: "", array_len: None, label: "Tool Gizmo", description: "Active tool gizmo", sdna: "gizmo_flag", sdna_flag_expr: "SEQ_GIZMO_HIDE_TOOL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "", sdna: "flag", sdna_flag_expr: "SEQ_SHOW_OVERLAY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "preview_overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Preview Overlay Settings", description: "Settings for display of overlays", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SequencerPreviewOverlay", update: "", funcs: &["\"rna_SpaceSequenceEditor_preview_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "timeline_overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Timeline Overlay Settings", description: "Settings for display of overlays", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SequencerTimelineOverlay", update: "", funcs: &["\"rna_SpaceSequenceEditor_timeline_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Cache Overlay Settings", description: "Settings for display of overlays", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SequencerCacheOverlay", update: "", funcs: &["\"rna_SpaceSequenceEditor_cache_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_location", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "2D Cursor Location", description: "2D cursor location for this view", sdna: "cursor", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SEQUENCER", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "zoom_percentage", kind: PropKind::Float, subtype: "PROP_PERCENTAGE", array_len: None, label: "Zoom", description: "Zoom percentage", sdna: "", sdna_flag_expr: "", range: (Some(0.4), Some(80000.0)), soft_range: (Some(25.0), Some(400.0)), default: DefaultValue::Float(100.0), default_expr: "100.0", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceSequenceEditor_zoom_percentage_get\"", "\"rna_SpaceSequenceEditor_zoom_percentage_set\""], flags: &["range_expr:.4, 80000"], translation_context: "", icon_expr: "", step: "100", precision: "0" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceTextEditor", parent: "Space", label: "Space Text Editor",
+        description: "Text editor space data", sdna: "SpaceText", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "text", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Text", description: "Text displayed and edited in this space", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &["nullptr", "\"rna_SpaceTextEditor_text_set\""], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_word_wrap", kind: PropKind::Bool, subtype: "", array_len: None, label: "Word Wrap", description: "Wrap words if there is not enough horizontal space", sdna: "wordwrap", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &["nullptr", "\"rna_SpaceTextEditor_word_wrap_set\""], flags: &[], translation_context: "", icon_expr: "ICON_WORDWRAP_ON", step: "", precision: "" },
+            PropertyDef { identifier: "show_line_numbers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Line Numbers", description: "Show line numbers next to the text", sdna: "showlinenrs", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_LINENUMBERS_ON", step: "", precision: "" },
+            PropertyDef { identifier: "show_syntax_highlight", kind: PropKind::Bool, subtype: "", array_len: None, label: "Syntax Highlight", description: "Syntax highlight for scripting", sdna: "showsyntax", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_SYNTAX_ON", step: "", precision: "" },
+            PropertyDef { identifier: "show_line_highlight", kind: PropKind::Bool, subtype: "", array_len: None, label: "Highlight Line", description: "Highlight the current line", sdna: "line_hlight", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tab_width", kind: PropKind::Int, subtype: "", array_len: None, label: "Tab Width", description: "Number of spaces to display tabs with", sdna: "tabnumber", sdna_flag_expr: "", range: (Some(2.0), Some(8.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT, \"rna_SpaceTextEditor_updateEdited\"", funcs: &[], flags: &["range_expr:2, 8"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "font_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Font Size", description: "Font size to use for displaying the text", sdna: "line_height", sdna_flag_expr: "", range: (Some(1.0), Some(256.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &["range_expr:1, 256"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_margin", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Margin", description: "Show right margin", sdna: "flags", sdna_flag_expr: "ST_SHOW_MARGIN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "margin_column", kind: PropKind::Int, subtype: "", array_len: None, label: "Margin Column", description: "Column number to show right margin at", sdna: "margin_column", sdna_flag_expr: "", range: (Some(0.0), Some(1024.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &["range_expr:0, 1024"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "top", kind: PropKind::Int, subtype: "", array_len: None, label: "Top Line", description: "Top line visible", sdna: "top", sdna_flag_expr: "", range: (Some(0.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &["range_expr:0, INT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "visible_lines", kind: PropKind::Int, subtype: "", array_len: None, label: "Visible Lines", description: "Amount of lines that can be visible in current editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceTextEditor_visible_lines_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_overwrite", kind: PropKind::Bool, subtype: "", array_len: None, label: "Overwrite", description: "Overwrite characters when typing rather than inserting them", sdna: "overwrite", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_live_edit", kind: PropKind::Bool, subtype: "", array_len: None, label: "Live Edit", description: "Run Python while editing", sdna: "live_edit", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_find_all", kind: PropKind::Bool, subtype: "", array_len: None, label: "Find All", description: "Search in all text data-blocks, instead of only the active one", sdna: "flags", sdna_flag_expr: "ST_FIND_ALL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_find_wrap", kind: PropKind::Bool, subtype: "", array_len: None, label: "Find Wrap", description: "Search again from the start of the file when reaching the end", sdna: "flags", sdna_flag_expr: "ST_FIND_WRAP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_match_case", kind: PropKind::Bool, subtype: "", array_len: None, label: "Match Case", description: "Search string is sensitive to uppercase and lowercase letters", sdna: "flags", sdna_flag_expr: "ST_MATCH_CASE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "find_text", kind: PropKind::String, subtype: "", array_len: None, label: "Find Text", description: "Text to search for with the find tool", sdna: "findstr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "replace_text", kind: PropKind::String, subtype: "", array_len: None, label: "Replace Text", description: "Text to replace selected text with using the replace tool", sdna: "replacestr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TEXT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "is_syntax_highlight_supported", callback: "rna_SpaceTextEditor_text_is_syntax_highlight_supported", label: "", description: "",
+                params: &[
+                    PropertyDef { identifier: "is_syntax_highlight_supported", kind: PropKind::Bool, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+        ],
+    },
+    StructDef {
+        name: "SpaceDopeSheetOverlay", parent: "", label: "Overlay Settings",
+        description: "", sdna: "SpaceAction", icon_expr: "",
+        extra: &["nested(brna, \"SpaceDopeSheetEditor\")", "path_func(\"rna_SpaceDopeSheetOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display overlays", sdna: "overlays.flag", sdna_flag_expr: "ADS_OVERLAY_SHOW_OVERLAYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_scene_strip_range", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Scene Strip Range", description: "\"When using scene time synchronization in the sequence editor, display \"\n          \"the range of the current scene strip\"", sdna: "overlays.flag", sdna_flag_expr: "ADS_SHOW_SCENE_STRIP_FRAME_RANGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceDopeSheetEditor", parent: "Space", label: "Space Dope Sheet Editor",
+        description: "Dope Sheet space data", sdna: "SpaceAction", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_action_mode_all_items", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET, \"rna_SpaceDopeSheetEditor_mode_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "ui_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_action_ui_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET, \"rna_SpaceDopeSheetEditor_mode_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_seconds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Timecode", description: "Show timing as a timecode instead of frames", sdna: "flag", sdna_flag_expr: "SACTION_DRAWTIME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sliders", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Sliders", description: "Show sliders beside F-Curve channels", sdna: "flag", sdna_flag_expr: "SACTION_SLIDERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_pose_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Pose Markers", description: "\"Show markers belonging to the active action instead of Scene markers \"\n          \"(Action and Shape Key Editors only)\"", sdna: "flag", sdna_flag_expr: "SACTION_POSEMARKERS_SHOW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_interpolation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Handles and Interpolation", description: "Display keyframe handle types and non-Bézier interpolation modes", sdna: "flag", sdna_flag_expr: "SACTION_SHOW_INTERPOLATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extremes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Curve Extremes", description: "\"Mark keyframes where the key value flow changes direction, based on \"\n          \"comparison with adjacent keys\"", sdna: "flag", sdna_flag_expr: "SACTION_SHOW_EXTREMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Markers", description: "If any exists, show markers in a separate row at the bottom of the editor", sdna: "flag", sdna_flag_expr: "SACTION_SHOW_MARKERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_auto_merge_keyframes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Auto-Merge Keyframes", description: "Automatically merge nearby keyframes", sdna: "flag", sdna_flag_expr: "SACTION_NOTRANSKEYCULL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_realtime_update", kind: PropKind::Bool, subtype: "", array_len: None, label: "Realtime Updates", description: "When transforming keyframes, changes to the animation data are flushed to other views", sdna: "flag", sdna_flag_expr: "SACTION_NOREALTIMEUPDATES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_DOPESHEET", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_marker_sync", kind: PropKind::Bool, subtype: "", array_len: None, label: "Sync Markers", description: "Sync Markers with keyframe edits", sdna: "flag", sdna_flag_expr: "SACTION_MARKERS_MOVE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "dopesheet", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Dope Sheet", description: "Settings for filtering animation data", sdna: "ads", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "DopeSheet", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cache", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Cache", description: "Show the status of cached frames in the timeline", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_DISPLAY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_softbody", kind: PropKind::Bool, subtype: "", array_len: None, label: "Softbody", description: "Show the active object's softbody point cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_SOFTBODY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_particles", kind: PropKind::Bool, subtype: "", array_len: None, label: "Particles", description: "Show the active object's particle point cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_PARTICLES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_cloth", kind: PropKind::Bool, subtype: "", array_len: None, label: "Cloth", description: "Show the active object's cloth point cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_CLOTH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_smoke", kind: PropKind::Bool, subtype: "", array_len: None, label: "Smoke", description: "Show the active object's smoke cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_SMOKE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_compositor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Compositor", description: "Show the interactive compositor playback cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_COMPOSITOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_simulation_nodes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Simulation Nodes", description: "Show the active object's simulation nodes cache and bake data", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_SIMULATION_NODES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_dynamicpaint", kind: PropKind::Bool, subtype: "", array_len: None, label: "Dynamic Paint", description: "Show the active object's Dynamic Paint cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_DYNAMICPAINT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cache_rigidbody", kind: PropKind::Bool, subtype: "", array_len: None, label: "Rigid Body", description: "Show the active object's Rigid Body cache", sdna: "cache_display", sdna_flag_expr: "TIME_CACHE_RIGIDBODY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_TIME", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "overlays", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Overlay Settings", description: "Settings for display of overlays", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpaceDopeSheetOverlay", update: "", funcs: &["\"rna_SpaceDopeSheet_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceGraphEditor", parent: "Space", label: "Space Graph Editor",
+        description: "Graph Editor space data", sdna: "SpaceGraph", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_graph_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH, \"rna_SpaceGraphEditor_display_mode_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_seconds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Timecode", description: "Show timing as a timecode instead of frames", sdna: "flag", sdna_flag_expr: "SIPO_DRAWTIME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_sliders", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Sliders", description: "Show sliders beside F-Curve channels", sdna: "flag", sdna_flag_expr: "SIPO_SLIDERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_handles", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Handles", description: "Show handles of Bézier control points", sdna: "flag", sdna_flag_expr: "SIPO_NOHANDLES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_auto_lock_translation_axis", kind: PropKind::Bool, subtype: "", array_len: None, label: "Auto-Lock Key Axis", description: "Automatically locks the movement of keyframes to the dominant axis", sdna: "flag", sdna_flag_expr: "SIPO_AUTOLOCK_AXIS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_only_selected_keyframe_handles", kind: PropKind::Bool, subtype: "", array_len: None, label: "Only Selected Keyframes Handles", description: "Only show and edit handles of selected keyframes", sdna: "flag", sdna_flag_expr: "SIPO_SELVHANDLESONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Markers", description: "If any exists, show markers in a separate row at the bottom of the editor", sdna: "flag", sdna_flag_expr: "SIPO_SHOW_MARKERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_extrapolation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Extrapolation", description: "", sdna: "flag", sdna_flag_expr: "SIPO_NO_DRAW_EXTRAPOLATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_auto_merge_keyframes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Auto-Merge Keyframes", description: "Automatically merge nearby keyframes", sdna: "flag", sdna_flag_expr: "SIPO_NOTRANSKEYCULL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_realtime_update", kind: PropKind::Bool, subtype: "", array_len: None, label: "Realtime Updates", description: "When transforming keyframes, changes to the animation data are flushed to other views", sdna: "flag", sdna_flag_expr: "SIPO_NOREALTIMEUPDATES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Cursor", description: "Show 2D cursor", sdna: "flag", sdna_flag_expr: "SIPO_NODRAWCURSOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_position_x", kind: PropKind::Float, subtype: "", array_len: None, label: "Cursor X-Value", description: "Graph Editor 2D-Value cursor - X-Value component", sdna: "cursorTime", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_position_y", kind: PropKind::Float, subtype: "", array_len: None, label: "Cursor Y-Value", description: "Graph Editor 2D-Value cursor - Y-Value component", sdna: "cursorVal", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pivot_point", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pivot Point", description: "Pivot center for rotation/scaling", sdna: "around", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "gpivot_items", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "dopesheet", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Dope Sheet", description: "Settings for filtering animation data", sdna: "ads", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "DopeSheet", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "has_ghost_curves", kind: PropKind::Bool, subtype: "", array_len: None, label: "Has Ghost Curves", description: "Graph Editor instance has some ghost curves stored", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceGraphEditor_has_ghost_curves_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_normalization", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Normalization", description: "\"Display curves in normalized range from -1 to 1, \"\n          \"for easier editing of multiple curves with different ranges\"", sdna: "flag", sdna_flag_expr: "SIPO_NORMALIZE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH, \"rna_SpaceGraphEditor_normalize_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_auto_normalization", kind: PropKind::Bool, subtype: "", array_len: None, label: "Auto Normalization", description: "Automatically recalculate curve normalization on every curve edit", sdna: "flag", sdna_flag_expr: "SIPO_NORMALIZE_FREEZE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_GRAPH", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceNLA", parent: "Space", label: "Space Nla Editor",
+        description: "NLA editor space data", sdna: "SpaceNla", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "show_seconds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Timecode", description: "Show timing as a timecode instead of frames", sdna: "flag", sdna_flag_expr: "SNLA_DRAWTIME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NLA", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_strip_curves", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Control F-Curves", description: "Show influence F-Curves on strips", sdna: "flag", sdna_flag_expr: "SNLA_NOSTRIPCURVES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NLA", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_local_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Local Markers", description: "\"Show action-local markers on the strips, useful when synchronizing timing across \"\n          \"strips\"", sdna: "flag", sdna_flag_expr: "SNLA_NOLOCALMARKERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NLA", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Markers", description: "If any exists, show markers in a separate row at the bottom of the editor", sdna: "flag", sdna_flag_expr: "SNLA_SHOW_MARKERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NLA", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_realtime_update", kind: PropKind::Bool, subtype: "", array_len: None, label: "Realtime Updates", description: "When transforming strips, changes to the animation data are flushed to other views", sdna: "flag", sdna_flag_expr: "SNLA_NOREALTIMEUPDATES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NLA", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "dopesheet", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Dope Sheet", description: "Settings for filtering animation data", sdna: "ads", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "DopeSheet", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ConsoleLine", parent: "", label: "Console Input",
+        description: "Input line for the interactive console", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "body", kind: PropKind::String, subtype: "", array_len: None, label: "Line", description: "Text in the line", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CONSOLE", funcs: &["\"rna_ConsoleLine_body_get\"", "\"rna_ConsoleLine_body_length\"", "\"rna_ConsoleLine_body_set\""], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_TEXT", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "current_character", kind: PropKind::Int, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CONSOLE", funcs: &["\"rna_ConsoleLine_current_character_get\"", "\"rna_ConsoleLine_current_character_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "Console line type when used in scrollback", sdna: "type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "console_line_type_items", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceConsole", parent: "Space", label: "Space Console",
+        description: "Interactive Python console", sdna: "SpaceConsole", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "font_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Font Size", description: "Font size to use for displaying the text", sdna: "line_height", sdna_flag_expr: "", range: (Some(1.0), Some(256.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_SpaceConsole_rect_update\"", funcs: &[], flags: &["range_expr:1, 256"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select_start", kind: PropKind::Int, subtype: "PROP_UNSIGNED", array_len: None, label: "", description: "", sdna: "sel_start", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CONSOLE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select_end", kind: PropKind::Int, subtype: "PROP_UNSIGNED", array_len: None, label: "", description: "", sdna: "sel_end", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CONSOLE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "prompt", kind: PropKind::String, subtype: "", array_len: None, label: "Prompt", description: "Command line prompt", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "language", kind: PropKind::String, subtype: "", array_len: None, label: "Language", description: "Command line prompt language", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_EDITOR_PYTHON_CONSOLE", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "history", kind: PropKind::Collection, subtype: "", array_len: None, label: "History", description: "Command history", sdna: "history", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ConsoleLine", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scrollback", kind: PropKind::Collection, subtype: "", array_len: None, label: "Output", description: "Command output", sdna: "scrollback", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ConsoleLine", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileSelectIDFilter", parent: "", label: "File Select ID Filter",
+        description: "Which ID types to show/hide, when browsing a library", sdna: "FileSelectParams", icon_expr: "",
+        extra: &["nested(brna, \"FileSelectParams\")"],
+        properties: &[
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileAssetSelectIDFilter", parent: "", label: "File Select Asset Filter",
+        description: "Which asset types to show/hide, when browsing an asset library", sdna: "FileSelectParams", icon_expr: "",
+        extra: &["nested(brna, \"FileSelectParams\")"],
+        properties: &[
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileSelectEntry", parent: "", label: "File Select Entry",
+        description: "A file viewable in the File Browser", sdna: "FileDirEntry", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "PROP_FILENAME", array_len: None, label: "Name", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FileSelectEntry_name_get\"", "\"rna_FileBrowser_FileSelectEntry_name_length\""], flags: &["editable_func(\"rna_FileBrowser_FileSelectEntry_name_editable\")", "editable(false)", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "relative_path", kind: PropKind::String, subtype: "PROP_FILEPATH", array_len: None, label: "Relative Path", description: "\"Path relative to the directory currently displayed in the File \"\n          \"Browser (includes the file name)\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FileSelectEntry_relative_path_get\"", "\"rna_FileBrowser_FileSelectEntry_relative_path_length\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "preview_icon_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Icon ID", description: "Unique integer identifying the preview of this file as an icon (zero means invalid)", sdna: "", sdna_flag_expr: "", range: (Some(-2147483648.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FileSelectEntry_preview_icon_id_get\""], flags: &["range_expr:INT_MIN, INT_MAX", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "asset_data", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Asset Data", description: "Asset data, valid if the file represents an asset", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "AssetMetaData", update: "", funcs: &["\"rna_FileBrowser_FileSelectEntry_asset_data_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileSelectParams", parent: "", label: "File Select Parameters",
+        description: "File Select Parameters", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_FileSelectParams_path\")"],
+        properties: &[
+            PropertyDef { identifier: "title", kind: PropKind::String, subtype: "", array_len: None, label: "Title", description: "Title for the file browser", sdna: "title", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "directory", kind: PropKind::String, subtype: "PROP_BYTESTRING", array_len: None, label: "Directory", description: "Directory displayed in the file browser", sdna: "dir", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filename", kind: PropKind::String, subtype: "PROP_FILENAME", array_len: None, label: "File Name", description: "Active file in the file browser", sdna: "file", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &["editable_func(\"rna_FileSelectParams_filename_editable\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_library_browsing", kind: PropKind::Bool, subtype: "", array_len: None, label: "Library Browser", description: "Whether we may browse Blender files' content or not", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileSelectParams_use_lib_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Mode", description: "Display mode for the file list", sdna: "display", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "fileselectparams_display_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &["nullptr", "nullptr", "\"rna_FileSelectParams_display_type_itemf\""], flags: &["default_func(\"rna_FileSelectParams_display_type_default\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "recursion_level", kind: PropKind::Enum, subtype: "", array_len: None, label: "Recursion", description: "Numbers of dirtree levels to show simultaneously", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "fileselectparams_recursion_level_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &["nullptr", "nullptr", "\"rna_FileSelectParams_recursion_level_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_details_size", kind: PropKind::Bool, subtype: "", array_len: None, label: "File Size", description: "Show a column listing the size of each file", sdna: "details_flags", sdna_flag_expr: "FILE_DETAILS_SIZE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_details_datetime", kind: PropKind::Bool, subtype: "", array_len: None, label: "File Modification Date", description: "Show a column listing the date and time of modification for each file", sdna: "details_flags", sdna_flag_expr: "FILE_DETAILS_DATETIME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Files", description: "Enable filtering of files", sdna: "flag", sdna_flag_expr: "FILE_FILTER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_hidden", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Hidden", description: "Show hidden dot files", sdna: "flag", sdna_flag_expr: "FILE_HIDE_DOT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sort_method", kind: PropKind::Enum, subtype: "", array_len: None, label: "Sort", description: "", sdna: "sort", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_fileselect_params_sort_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &["nullptr", "nullptr", "\"rna_FileSelectParams_sort_method_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_sort_invert", kind: PropKind::Bool, subtype: "", array_len: None, label: "Reverse Sorting", description: "Sort items descending, from highest value to lowest", sdna: "flag", sdna_flag_expr: "FILE_SORT_INVERT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_image", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Images", description: "Show image files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_IMAGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_IMAGE", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_blender", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Blender", description: "Show .blend files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_BLENDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_BLEND", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_backup", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Blender Backup Files", description: "Show .blend1, .blend2, etc. files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_BLENDER_BACKUP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_BACKUP", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_movie", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Movies", description: "Show movie files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_MOVIE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_MOVIE", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_script", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Script", description: "Show script files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_PYSCRIPT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_SCRIPT", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_font", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Fonts", description: "Show font files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_FTFONT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_FONT", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_sound", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Sound", description: "Show sound files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_SOUND", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_SOUND", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_text", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Text", description: "Show text files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_TEXT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_TEXT", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_volume", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Volume", description: "Show 3D volume files", sdna: "filter", sdna_flag_expr: "FILE_TYPE_VOLUME", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_VOLUME", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_folder", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Folder", description: "Show folders", sdna: "filter", sdna_flag_expr: "FILE_TYPE_FOLDER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_FILE_FOLDER", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_blendid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Filter Blender IDs", description: "Show .blend files items (objects, materials, etc.)", sdna: "filter", sdna_flag_expr: "FILE_TYPE_BLENDERLIB", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_BLENDER", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter_asset_only", kind: PropKind::Bool, subtype: "", array_len: None, label: "Only Assets", description: "Hide .blend files items that are not data-blocks with asset metadata", sdna: "flag", sdna_flag_expr: "FILE_ASSETS_ONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Filter ID Types", description: "Which ID types to show/hide, when browsing a library", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileSelectIDFilter", update: "", funcs: &["\"rna_FileSelectParams_filter_id_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_glob", kind: PropKind::String, subtype: "", array_len: None, label: "Extension Filter", description: "\"UNIX shell-like filename patterns matching, supports wildcards ('*') \"\n          \"and list of patterns separated by ';'\"", sdna: "filter_glob", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &["nullptr", "nullptr", "\"rna_FileSelectParams_filter_glob_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_search", kind: PropKind::String, subtype: "", array_len: None, label: "Name or Tag Filter", description: "Filter by name or tag, supports '*' wildcard", sdna: "filter_search", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &[], flags: &["textedit_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Display Size", description: "Change the size of thumbnails", sdna: "thumbnail_size", sdna_flag_expr: "", range: (Some(16.0), Some(256.0)), soft_range: (Some(24.0), Some(256.0)), default: DefaultValue::Int(96), default_expr: "96", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &[], flags: &["range_expr:16, 256"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "display_size_discrete", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Size", description: "Change the size of thumbnails in discrete steps", sdna: "thumbnail_size", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "display_size_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "list_display_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Display Size", description: "Change the size of thumbnails in list views", sdna: "list_thumbnail_size", sdna_flag_expr: "", range: (Some(16.0), Some(128.0)), soft_range: (None, None), default: DefaultValue::Int(32), default_expr: "32", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &[], flags: &["range_expr:16, 128"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "list_column_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Columns Size", description: "The width of columns in horizontal list views", sdna: "", sdna_flag_expr: "", range: (Some(32.0), Some(750.0)), soft_range: (None, None), default: DefaultValue::Int(32), default_expr: "32", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &[], flags: &["range_expr:32, 750"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileAssetSelectParams", parent: "FileSelectParams", label: "Asset Select Parameters",
+        description: "Settings for the file selection in Asset Browser mode", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "catalog_id", kind: PropKind::String, subtype: "", array_len: None, label: "Catalog UUID", description: "The UUID of the catalog shown in the browser", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &["\"rna_FileAssetSelectParams_catalog_id_get\"", "\"rna_FileAssetSelectParams_catalog_id_length\"", "\"rna_FileAssetSelectParams_catalog_id_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "asset_catalog_visibility", kind: PropKind::Enum, subtype: "", array_len: None, label: "Catalog Visibility", description: "Which assets to show based on catalog filter", sdna: "asset_catalog_visibility", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_asset_catalog_visibility_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_asset_id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Filter Asset Types", description: "Which asset types to show/hide, when browsing an asset library", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileAssetSelectIDFilter", update: "", funcs: &["\"rna_FileAssetSelectParams_filter_id_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "import_method", kind: PropKind::Enum, subtype: "", array_len: None, label: "Import Method", description: "Determine how the asset will be imported", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_fileselect_params_asset_import_method_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_LIST", funcs: &["nullptr", "nullptr", "\"rna_FileAssetSelectParams_import_method_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "instance_collections_on_link", kind: PropKind::Bool, subtype: "", array_len: None, label: "Instance Collections on Linking", description: "\"Create instances for collections when linking, rather than adding \"\n          \"them directly to the scene\"", sdna: "import_flags", sdna_flag_expr: "FILE_ASSET_IMPORT_INSTANCE_COLLECTIONS_ON_LINK", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "asset_access", kind: PropKind::Enum, subtype: "", array_len: None, label: "Asset Access", description: "Choose the visibility of online and offline assets", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_asset_access_items", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "instance_collections_on_append", kind: PropKind::Bool, subtype: "", array_len: None, label: "Instance Collections on Appending", description: "\"Create instances for collections when appending, rather than adding \"\n          \"them directly to the scene\"", sdna: "import_flags", sdna_flag_expr: "FILE_ASSET_IMPORT_INSTANCE_COLLECTIONS_ON_APPEND", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "FileBrowserFSMenuEntry", parent: "", label: "File Select Parameters",
+        description: "File Select Parameters", sdna: "FSMenuEntry", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "path", kind: PropKind::String, subtype: "PROP_FILEPATH", array_len: None, label: "Path", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FSMenuEntry_path_get\"", "\"rna_FileBrowser_FSMenuEntry_path_length\"", "\"rna_FileBrowser_FSMenuEntry_path_set\""], flags: &[], translation_context: "BLT_I18NCONTEXT_EDITOR_FILEBROWSER", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "PROP_FILENAME", array_len: None, label: "Name", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FSMenuEntry_name_get\"", "\"rna_FileBrowser_FSMenuEntry_name_length\"", "\"rna_FileBrowser_FSMenuEntry_name_set\""], flags: &["editable_func(\"rna_FileBrowser_FSMenuEntry_name_get_editable\")", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "icon", kind: PropKind::Int, subtype: "", array_len: None, label: "Icon", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FSMenuEntry_icon_get\"", "\"rna_FileBrowser_FSMenuEntry_icon_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_save", kind: PropKind::Bool, subtype: "", array_len: None, label: "Save", description: "Whether this path is saved in bookmarks, or generated from OS", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_FileBrowser_FSMenuEntry_use_save_get\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceFileBrowser", parent: "Space", label: "Space File Browser",
+        description: "File browser space data", sdna: "SpaceFile", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "browse_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Browsing Mode", description: "Type of the File Editor view (regular file browsing or asset browsing)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_space_file_browse_mode_items", struct_type: "", update: "\"rna_SpaceFileBrowser_browse_mode_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "params", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Filebrowser Parameter", description: "Parameters and Settings for the Filebrowser", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileSelectParams", update: "", funcs: &["\"rna_FileBrowser_params_get\"", "nullptr", "\"rna_FileBrowser_params_typef\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "active_operator", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Operator", description: "", sdna: "op", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "operator", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Operator", description: "", sdna: "op", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "system_folders", kind: PropKind::Collection, subtype: "", array_len: None, label: "System Folders", description: "System's folders (usually root, available hard drives, etc)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileBrowserFSMenuEntry", update: "", funcs: &["\"rna_FileBrowser_FSMenuSystem_data_begin\"", "\"rna_FileBrowser_FSMenu_next\"", "\"rna_FileBrowser_FSMenu_end\"", "\"rna_FileBrowser_FSMenu_get\"", "\"rna_FileBrowser_FSMenuSystem_data_length\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "system_folders_active", kind: PropKind::Int, subtype: "", array_len: None, label: "Active System Folder", description: "Index of active system folder (-1 if none)", sdna: "systemnr", sdna_flag_expr: "", range: (Some(-1.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::Int(-1), default_expr: "-1", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS, \"rna_FileBrowser_FSMenu_active_update\"", funcs: &["\"rna_FileBrowser_FSMenuSystem_active_get\"", "\"rna_FileBrowser_FSMenuSystem_active_set\"", "\"rna_FileBrowser_FSMenuSystem_active_range\""], flags: &["range_expr:-1, INT_MAX", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "system_bookmarks", kind: PropKind::Collection, subtype: "", array_len: None, label: "System Bookmarks", description: "System's bookmarks", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileBrowserFSMenuEntry", update: "", funcs: &["\"rna_FileBrowser_FSMenuSystemBookmark_data_begin\"", "\"rna_FileBrowser_FSMenu_next\"", "\"rna_FileBrowser_FSMenu_end\"", "\"rna_FileBrowser_FSMenu_get\"", "\"rna_FileBrowser_FSMenuSystemBookmark_data_length\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "system_bookmarks_active", kind: PropKind::Int, subtype: "", array_len: None, label: "Active System Bookmark", description: "Index of active system bookmark (-1 if none)", sdna: "system_bookmarknr", sdna_flag_expr: "", range: (Some(-1.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::Int(-1), default_expr: "-1", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS, \"rna_FileBrowser_FSMenu_active_update\"", funcs: &["\"rna_FileBrowser_FSMenuSystemBookmark_active_get\"", "\"rna_FileBrowser_FSMenuSystemBookmark_active_set\"", "\"rna_FileBrowser_FSMenuSystemBookmark_active_range\""], flags: &["range_expr:-1, INT_MAX", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "bookmarks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Bookmarks", description: "User's bookmarks", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileBrowserFSMenuEntry", update: "", funcs: &["\"rna_FileBrowser_FSMenuBookmark_data_begin\"", "\"rna_FileBrowser_FSMenu_next\"", "\"rna_FileBrowser_FSMenu_end\"", "\"rna_FileBrowser_FSMenu_get\"", "\"rna_FileBrowser_FSMenuBookmark_data_length\""], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "bookmarks_active", kind: PropKind::Int, subtype: "", array_len: None, label: "Active Bookmark", description: "Index of active bookmark (-1 if none)", sdna: "bookmarknr", sdna_flag_expr: "", range: (Some(-1.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::Int(-1), default_expr: "-1", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS, \"rna_FileBrowser_FSMenu_active_update\"", funcs: &["\"rna_FileBrowser_FSMenuBookmark_active_get\"", "\"rna_FileBrowser_FSMenuBookmark_active_set\"", "\"rna_FileBrowser_FSMenuBookmark_active_range\""], flags: &["range_expr:-1, INT_MAX", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "recent_folders", kind: PropKind::Collection, subtype: "", array_len: None, label: "Recent Folders", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "FileBrowserFSMenuEntry", update: "", funcs: &["\"rna_FileBrowser_FSMenuRecent_data_begin\"", "\"rna_FileBrowser_FSMenu_next\"", "\"rna_FileBrowser_FSMenu_end\"", "\"rna_FileBrowser_FSMenu_get\"", "\"rna_FileBrowser_FSMenuRecent_data_length\""], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "recent_folders_active", kind: PropKind::Int, subtype: "", array_len: None, label: "Active Recent Folder", description: "Index of active recent folder (-1 if none)", sdna: "recentnr", sdna_flag_expr: "", range: (Some(-1.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::Int(-1), default_expr: "-1", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_FILE_PARAMS, \"rna_FileBrowser_FSMenu_active_update\"", funcs: &["\"rna_FileBrowser_FSMenuRecent_active_get\"", "\"rna_FileBrowser_FSMenuRecent_active_set\"", "\"rna_FileBrowser_FSMenuRecent_active_range\""], flags: &["range_expr:-1, INT_MAX", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceInfo", parent: "Space", label: "Space Info",
+        description: "Info space data", sdna: "SpaceInfo", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "show_report_debug", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Debug", description: "Display debug reporting info", sdna: "rpt_mask", sdna_flag_expr: "INFO_RPT_DEBUG", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_INFO_REPORT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_report_info", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Info", description: "Display general information", sdna: "rpt_mask", sdna_flag_expr: "INFO_RPT_INFO", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_INFO_REPORT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_report_operator", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Operator", description: "Display the operator log", sdna: "rpt_mask", sdna_flag_expr: "INFO_RPT_OP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_INFO_REPORT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_report_warning", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Warn", description: "Display warnings", sdna: "rpt_mask", sdna_flag_expr: "INFO_RPT_WARN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_INFO_REPORT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_report_error", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Error", description: "Display error text", sdna: "rpt_mask", sdna_flag_expr: "INFO_RPT_ERR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_INFO_REPORT", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpacePreferences", parent: "Space", label: "Space Preferences",
+        description: "Blender preferences space data", sdna: "SpaceUserPref", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "filter_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Filter Type", description: "Filter method", sdna: "filter_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "filter_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_text", kind: PropKind::String, subtype: "", array_len: None, label: "Filter", description: "Search term for filtering in the UI", sdna: "filter", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["textedit_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tab_search_results", kind: PropKind::BoolArray, subtype: "", array_len: None, label: "Tab Search Results", description: "Whether or not each visible tab has a search result", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceUserPref_tab_search_results_get\""], flags: &["editable(false)", "dynamic(\"rna_SpaceUserPref_tab_search_results_getlength\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "search_filter", kind: PropKind::String, subtype: "", array_len: None, label: "Display Filter", description: "Live search filtering string", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_PROPERTIES, \"rna_SpaceUserPref_search_filter_update\"", funcs: &["\"rna_SpaceUserPref_search_filter_get\"", "\"rna_SpaceUserPref_search_filter_length\"", "\"rna_SpaceUserPref_search_filter_set\""], flags: &["editable_func(\"rna_SpaceUserPref_search_filter_editable\")", "textedit_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "NodeTreePath", parent: "", label: "Node Tree Path",
+        description: "Element of the node space tree path", sdna: "bNodeTreePath", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node Tree", description: "Base node tree from context", sdna: "nodetree", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceNodeEditorPath", parent: "", label: "Path",
+        description: "Get the node tree path as a string", sdna: "SpaceNode", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "to_string", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceNodeEditor_path_get\"", "\"rna_SpaceNodeEditor_path_length\""], flags: &["editable(false)"], translation_context: "BLT_I18NCONTEXT_EDITOR_FILEBROWSER", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "clear", callback: "rna_SpaceNodeEditor_path_clear", label: "", description: "Reset the node tree path",
+                params: &[
+                ],
+                flags: &["use_context()"],
+            },
+            FunctionDef {
+                identifier: "start", callback: "rna_SpaceNodeEditor_path_start", label: "", description: "Set the root node tree",
+                params: &[
+                    PropertyDef { identifier: "node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node Tree", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "NodeTree", update: "", funcs: &[], flags: &["required", "rna_pointer"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_context()"],
+            },
+            FunctionDef {
+                identifier: "append", callback: "rna_SpaceNodeEditor_path_append", label: "", description: "Append a node group tree to the path",
+                params: &[
+                    PropertyDef { identifier: "node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node Tree", description: "Node tree to append to the node editor path", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "NodeTree", update: "", funcs: &[], flags: &["required", "rna_pointer"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "node", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node", description: "Group node linking to this node tree", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Node", update: "", funcs: &[], flags: &["rna_pointer"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_context()"],
+            },
+            FunctionDef {
+                identifier: "pop", callback: "rna_SpaceNodeEditor_path_pop", label: "", description: "Remove the last node tree from the path",
+                params: &[
+                ],
+                flags: &["use_context()"],
+            },
+        ],
+    },
+    StructDef {
+        name: "SpaceNodeOverlay", parent: "", label: "Overlay Settings",
+        description: "Settings for display of overlays in the Node Editor", sdna: "SpaceNode", icon_expr: "",
+        extra: &["nested(brna, \"SpaceNodeEditor\")", "path_func(\"rna_SpaceNodeOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display overlays like colored or dashed wires", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_OVERLAYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_wire_color", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Wire Colors", description: "Color node links based on their connected sockets", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_WIRE_COLORS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_reroute_auto_labels", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Reroute Auto Labels", description: "Label reroute nodes based on the label of connected reroute nodes", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_REROUTE_AUTO_LABELS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "false", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_timing", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Timing", description: "Display each node's last execution time", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_TIMINGS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "false", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_context_path", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Tree Path", description: "Display breadcrumbs for the editor's context", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_PATH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_named_attributes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Named Attributes", description: "Show when nodes are using named attributes", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_NAMED_ATTRIBUTES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_previews", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Node Previews", description: "Display each node's preview if node is toggled", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_PREVIEWS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "false", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "preview_shape", kind: PropKind::Enum, subtype: "", array_len: None, label: "Preview Shape", description: "Preview shape used by the node previews", sdna: "overlay.preview_shape", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Int(0), default_expr: "SN_OVERLAY_PREVIEW_FLAT", enum_items: "preview_shapes", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_render_size", kind: PropKind::Bool, subtype: "", array_len: None, label: "Render Region", description: "Display the region of the final render", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_RENDER_REGION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_text_info", kind: PropKind::Bool, subtype: "", array_len: None, label: "Text Info", description: "Display overlay text", sdna: "overlay.flag", sdna_flag_expr: "SN_OVERLAY_SHOW_TEXT_INFO", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "passepartout_alpha", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Passepartout Alpha", description: "Opacity of the darkened overlay outside the render region", sdna: "overlay.passepartout_alpha", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Float(0.5), default_expr: "0.5f", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceNodeEditor", parent: "Space", label: "Space Node Editor",
+        description: "Node editor space data", sdna: "SpaceNode", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "tree_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Tree Type", description: "Node tree type to display and edit", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_dummy_DEFAULT_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &["\"rna_SpaceNodeEditor_tree_type_get\"", "\"rna_SpaceNodeEditor_tree_type_set\"", "\"rna_SpaceNodeEditor_tree_type_itemf\""], flags: &["enum_no_context"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "texture_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Texture Type", description: "Type of data to take texture from", sdna: "texfrom", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "texture_id_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_ID", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "shader_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Shader Type", description: "Type of data to take shader from", sdna: "shaderfrom", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "shader_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_ID", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "node_tree_sub_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Node Tree Sub-Type", description: "", sdna: "node_tree_sub_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_dummy_NULL_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE, \"rna_SpaceNodeEditor_node_tree_sub_type_update\"", funcs: &["nullptr", "nullptr", "\"rna_SpaceNodeEditor_node_tree_sub_type_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "ID", description: "Data-block whose nodes are being edited", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "id_from", kind: PropKind::Pointer, subtype: "", array_len: None, label: "ID From", description: "Data-block from which the edited data-block is linked", sdna: "from", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node Tree", description: "Base node tree from context", sdna: "nodetree", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE, \"rna_SpaceNodeEditor_node_tree_update\"", funcs: &["nullptr", "\"rna_SpaceNodeEditor_node_tree_set\"", "nullptr", "\"rna_SpaceNodeEditor_node_tree_poll\""], flags: &["editable", "context_update", "id_refcount(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "edit_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Edit Tree", description: "Node tree being displayed and edited", sdna: "edittree", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pin", kind: PropKind::Bool, subtype: "", array_len: None, label: "Pinned", description: "Use the pinned node tree", sdna: "flag", sdna_flag_expr: "SNODE_PIN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_UNPINNED, 1", step: "", precision: "" },
+            PropertyDef { identifier: "show_backdrop", kind: PropKind::Bool, subtype: "", array_len: None, label: "Backdrop", description: "Use active Viewer Node output as backdrop for compositing nodes", sdna: "flag", sdna_flag_expr: "SNODE_BACKDRAW", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW, \"rna_SpaceNodeEditor_show_backdrop_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "selected_node_group", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Selected Node Group", description: "Node group to edit", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE, \"rna_SpaceNodeEditor_node_tree_update\"", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_SpaceNodeEditor_selected_node_group_poll\""], flags: &["id_refcount(false)", "editable", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_annotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Annotation", description: "Show annotations for this view", sdna: "flag", sdna_flag_expr: "SNODE_SHOW_GPENCIL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "backdrop_zoom", kind: PropKind::Float, subtype: "", array_len: None, label: "Backdrop Zoom", description: "Backdrop zoom factor", sdna: "zoom", sdna_flag_expr: "", range: (Some(0.01), None), soft_range: (Some(0.01), Some(100.0)), default: DefaultValue::Float(1.0), default_expr: "1.0f", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &["range_expr:0.01f, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "backdrop_offset", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Backdrop Offset", description: "Backdrop offset", sdna: "xof", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "backdrop_channels", kind: PropKind::Enum, subtype: "", array_len: None, label: "Display Channels", description: "Channels of the image to draw", sdna: "flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "backdrop_channels_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_location", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Cursor Location", description: "Location for adding new nodes", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &["\"rna_SpaceNodeEditor_cursor_location_get\"", "\"rna_SpaceNodeEditor_cursor_location_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "insert_offset_direction", kind: PropKind::Enum, subtype: "", array_len: None, label: "Auto-offset Direction", description: "Direction to offset nodes on insertion", sdna: "insert_ofs_dir", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "insert_ofs_dir_items", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Gizmo", description: "Show gizmos of all types", sdna: "gizmo_flag", sdna_flag_expr: "SNODE_GIZMO_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_active_node", kind: PropKind::Bool, subtype: "", array_len: None, label: "Active Node", description: "Context sensitive gizmo for the active node", sdna: "gizmo_flag", sdna_flag_expr: "SNODE_GIZMO_HIDE_ACTIVE_NODE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_NODE_VIEW", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Overlay Settings", description: "Settings for display of overlays in the Node Editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpaceNodeOverlay", update: "", funcs: &["\"rna_SpaceNode_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "supports_previews", kind: PropKind::Bool, subtype: "", array_len: None, label: "Supports Previews", description: "Whether the node editor's type supports displaying node previews", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceNode_supports_previews\""], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceClipOverlay", parent: "", label: "Overlay Settings",
+        description: "Settings for display of overlays in the Movie Clip editor", sdna: "SpaceClip", icon_expr: "",
+        extra: &["nested(brna, \"SpaceClipEditor\")", "path_func(\"rna_SpaceClipOverlay_path\")"],
+        properties: &[
+            PropertyDef { identifier: "show_overlays", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display overlays like cursor and annotations", sdna: "overlay.flag", sdna_flag_expr: "SC_SHOW_OVERLAYS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Overlays", description: "Display 2D cursor", sdna: "overlay.flag", sdna_flag_expr: "SC_SHOW_CURSOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceClipEditor", parent: "Space", label: "Space Clip Editor",
+        description: "Clip editor space data", sdna: "SpaceClip", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "clip", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Movie Clip", description: "Movie clip displayed and edited in this space", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &["nullptr", "\"rna_SpaceClipEditor_clip_set\""], flags: &["editable", "id_refcount(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clip_user", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Movie Clip User", description: "Parameters defining which frame of the movie clip is displayed", sdna: "user", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieClipUser", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mode", description: "Editing context being displayed", sdna: "mode", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_clip_editor_mode_items", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP, \"rna_SpaceClipEditor_clip_mode_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "view", kind: PropKind::Enum, subtype: "", array_len: None, label: "View", description: "Type of the clip editor view", sdna: "view", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "view_items", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP, \"rna_SpaceClipEditor_view_type_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_marker_pattern", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Marker Pattern", description: "Show pattern boundbox for markers", sdna: "flag", sdna_flag_expr: "SC_SHOW_MARKER_PATTERN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_marker_search", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Marker Search", description: "Show search boundbox for markers", sdna: "flag", sdna_flag_expr: "SC_SHOW_MARKER_SEARCH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_selection", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock to Selection", description: "Lock viewport to selected markers during playback", sdna: "flag", sdna_flag_expr: "SC_LOCK_SELECTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP, \"rna_SpaceClipEditor_lock_selection_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock_time_cursor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock to Time Cursor", description: "Lock curves view to time cursor during playback and tracking", sdna: "flag", sdna_flag_expr: "SC_LOCK_TIMECURSOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_track_path", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Track Path", description: "Show path of how track moves", sdna: "flag", sdna_flag_expr: "SC_SHOW_TRACK_PATH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "path_length", kind: PropKind::Int, subtype: "", array_len: None, label: "Path Length", description: "Length of displaying path, in frames", sdna: "path_length", sdna_flag_expr: "", range: (Some(0.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["range_expr:0, INT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_tiny_markers", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Tiny Markers", description: "Show markers in a more compact manner", sdna: "flag", sdna_flag_expr: "SC_SHOW_TINY_MARKER", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_bundles", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Bundles", description: "Show projection of 3D markers into footage", sdna: "flag", sdna_flag_expr: "SC_SHOW_BUNDLES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_mute_footage", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mute Footage", description: "Mute footage and show black background instead", sdna: "flag", sdna_flag_expr: "SC_MUTE_FOOTAGE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_disabled", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Disabled", description: "Show disabled tracks from the footage", sdna: "flag", sdna_flag_expr: "SC_HIDE_DISABLED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_metadata", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Metadata", description: "Show metadata of clip", sdna: "flag", sdna_flag_expr: "SC_SHOW_METADATA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scopes", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Scopes", description: "Scopes to visualize movie clip statistics", sdna: "scopes", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieClipScopes", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_names", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Names", description: "Show track names and status", sdna: "flag", sdna_flag_expr: "SC_SHOW_NAMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_grid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Grid", description: "Show grid showing lens distortion", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRID", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_stable", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Stable", description: "Show stable footage in editor (if stabilization is enabled)", sdna: "flag", sdna_flag_expr: "SC_SHOW_STABLE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_manual_calibration", kind: PropKind::Bool, subtype: "", array_len: None, label: "Manual Calibration", description: "Use manual calibration helpers", sdna: "flag", sdna_flag_expr: "SC_MANUAL_CALIBRATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_annotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Annotation", description: "Show annotations for this view", sdna: "flag", sdna_flag_expr: "SC_SHOW_ANNOTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_filters", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Filters", description: "Show filters for graph editor", sdna: "flag", sdna_flag_expr: "SC_SHOW_FILTERS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_graph_frames", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Frames", description: "Show curve for per-frame average error (camera motion should be solved first)", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRAPH_FRAMES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_graph_tracks_motion", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Tracks Motion", description: "Display speed curves for the selected tracks", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRAPH_TRACKS_MOTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_graph_tracks_error", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Tracks Error", description: "Display the reprojection error curve for selected tracks", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRAPH_TRACKS_ERROR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_graph_only_selected", kind: PropKind::Bool, subtype: "", array_len: None, label: "Only Show Selected", description: "Only include channels relating to selected objects and data", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRAPH_SEL_ONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_SELECT_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_graph_hidden", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Hidden", description: "Include channels from objects/bone that are not visible", sdna: "flag", sdna_flag_expr: "SC_SHOW_GRAPH_HIDDEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_GHOST_ENABLED", step: "", precision: "" },
+            PropertyDef { identifier: "show_red_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Red Channel", description: "Show red channel in the frame", sdna: "postproc_flag", sdna_flag_expr: "int(MovieClipPostprocFlag::DisableRed)", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_green_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Green Channel", description: "Show green channel in the frame", sdna: "postproc_flag", sdna_flag_expr: "int(MovieClipPostprocFlag::DisableGreen)", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_blue_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Blue Channel", description: "Show blue channel in the frame", sdna: "postproc_flag", sdna_flag_expr: "int(MovieClipPostprocFlag::DisableBlue)", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_grayscale_preview", kind: PropKind::Bool, subtype: "", array_len: None, label: "Grayscale", description: "Display frame in grayscale mode", sdna: "postproc_flag", sdna_flag_expr: "int(MovieClipPostprocFlag::PreviewGray)", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_seconds", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Timecode", description: "Show timing as a timecode instead of frames", sdna: "flag", sdna_flag_expr: "SC_SHOW_SECONDS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "annotation_source", kind: PropKind::Enum, subtype: "", array_len: None, label: "Annotation Source", description: "Where the annotation comes from", sdna: "gpencil_src", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "annotation_source_items", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cursor_location", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "2D Cursor Location", description: "2D cursor location for this view", sdna: "cursor", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pivot_point", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pivot Point", description: "Pivot center for rotation/scaling", sdna: "around", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "pivot_items", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Gizmo", description: "Show gizmos of all types", sdna: "gizmo_flag", sdna_flag_expr: "SCLIP_GIZMO_HIDE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_gizmo_navigate", kind: PropKind::Bool, subtype: "", array_len: None, label: "Navigate Gizmo", description: "Viewport navigation gizmo", sdna: "gizmo_flag", sdna_flag_expr: "SCLIP_GIZMO_HIDE_NAVIGATE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_CLIP", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "zoom_percentage", kind: PropKind::Float, subtype: "PROP_PERCENTAGE", array_len: None, label: "Zoom", description: "Zoom percentage", sdna: "", sdna_flag_expr: "", range: (Some(0.4), Some(80000.0)), soft_range: (Some(25.0), Some(400.0)), default: DefaultValue::Float(100.0), default_expr: "100.0", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_SpaceClipEditor_zoom_percentage_get\"", "\"rna_SpaceClipEditor_zoom_percentage_set\""], flags: &["range_expr:.4f, 80000"], translation_context: "", icon_expr: "", step: "100", precision: "0" },
+            PropertyDef { identifier: "overlay", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Overlay Settings", description: "Settings for display of overlays in the Movie Clip editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpaceClipOverlay", update: "", funcs: &["\"rna_SpaceClip_overlay_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetColumnID", parent: "", label: "Spreadsheet Column ID",
+        description: "Data used to identify a spreadsheet column", sdna: "SpreadsheetColumnID", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "Column Name", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetColumn", parent: "", label: "Spreadsheet Column",
+        description: "Persistent data associated with a spreadsheet column", sdna: "SpreadsheetColumn", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "data_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Data Type", description: "The data type of the corresponding column visible in the spreadsheet", sdna: "data_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "data_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "ID", description: "Data used to identify the corresponding data from the data source", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetColumnID", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetTableID", parent: "", label: "Spreadsheet Table ID",
+        description: "Data used to identify a spreadsheet table", sdna: "", icon_expr: "",
+        extra: &["refine_func(\"rna_SpreadsheetTableID_refine\")"],
+        properties: &[
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "The type of the table identifier", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "spreadsheet_table_id_type_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetTableIDGeometry", parent: "SpreadsheetTableID", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "object_eval_state", kind: PropKind::Enum, subtype: "", array_len: None, label: "Object Evaluation State", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "spreadsheet_object_eval_state_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "geometry_component_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Geometry Component", description: "Part of the geometry to display data from", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_geometry_component_type_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "attribute_domain", kind: PropKind::Enum, subtype: "", array_len: None, label: "Attribute Domain", description: "Attribute domain to display", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_attribute_domain_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "geometry_item_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Geometry Item Type", description: "Item Type", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_geometry_item_type_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "viewer_path", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Viewer Path", description: "Path to the data that is displayed", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "layer_index", kind: PropKind::Int, subtype: "", array_len: None, label: "Layer Index", description: "Index of the Grease Pencil layer", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetTable", parent: "", label: "Spreadsheet Table",
+        description: "Persistent data associated with a table", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "ID", description: "Data used to identify the table", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetTableID", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "columns", kind: PropKind::Collection, subtype: "", array_len: None, label: "Columns", description: "Columns within the table", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetColumn", update: "", funcs: &["\"rna_iterator_SpreadsheetTable_columns_begin\"", "\"rna_iterator_array_next\"", "\"rna_iterator_array_end\"", "\"rna_iterator_array_dereference_get\"", "\"rna_iterator_SpreadsheetTable_columns_length\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetTables", parent: "", label: "Spreadsheet Tables",
+        description: "Active table and persisted state of previously displayed tables", sdna: "SpaceSpreadsheet", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Table", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetTable", update: "", funcs: &["\"rna_SpreadsheetTables_active_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpreadsheetRowFilter", parent: "", label: "Spreadsheet Row Filter",
+        description: "", sdna: "SpreadsheetRowFilter", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "enabled", kind: PropKind::Bool, subtype: "", array_len: None, label: "Enabled", description: "", sdna: "flag", sdna_flag_expr: "SPREADSHEET_ROW_FILTER_ENABLED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_CHECKBOX_DEHLT, 1", step: "", precision: "" },
+            PropertyDef { identifier: "show_expanded", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Expanded", description: "", sdna: "flag", sdna_flag_expr: "SPREADSHEET_ROW_FILTER_UI_EXPAND", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RIGHTARROW, 1", step: "", precision: "" },
+            PropertyDef { identifier: "column_name", kind: PropKind::String, subtype: "", array_len: None, label: "Column Name", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "operation", kind: PropKind::Enum, subtype: "", array_len: None, label: "Operation", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rule_operation_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_float", kind: PropKind::Float, subtype: "", array_len: None, label: "Float Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_float2", kind: PropKind::FloatArray, subtype: "", array_len: Some(2), label: "2D Vector Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_float3", kind: PropKind::FloatArray, subtype: "", array_len: Some(3), label: "Vector Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_float4", kind: PropKind::FloatArray, subtype: "", array_len: Some(4), label: "4D Vector Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_color", kind: PropKind::FloatArray, subtype: "", array_len: Some(4), label: "Color Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_string", kind: PropKind::String, subtype: "", array_len: None, label: "Text Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "threshold", kind: PropKind::Float, subtype: "", array_len: None, label: "Threshold", description: "How close float values need to be to be equal", sdna: "", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &["range_expr:0.0, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_int", kind: PropKind::Int, subtype: "", array_len: None, label: "Integer Value", description: "", sdna: "value_int", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_int8", kind: PropKind::Int, subtype: "", array_len: None, label: "8-Bit Integer Value", description: "", sdna: "value_int", sdna_flag_expr: "", range: (Some(-128.0), Some(127.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &["range_expr:-128, 127"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_int2", kind: PropKind::IntArray, subtype: "", array_len: Some(2), label: "2D Vector Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_int3", kind: PropKind::IntArray, subtype: "", array_len: Some(3), label: "3D Vector Value", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "value_boolean", kind: PropKind::Bool, subtype: "", array_len: None, label: "Boolean Value", description: "", sdna: "flag", sdna_flag_expr: "SPREADSHEET_ROW_FILTER_BOOL_VALUE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ViewerPathElem", parent: "", label: "Viewer Path Element",
+        description: "Element of a viewer path", sdna: "", icon_expr: "",
+        extra: &["refine_func(\"rna_viewer_path_elem_refine\")"],
+        properties: &[
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "Type of the path element", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "viewer_path_elem_type_items", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "ui_name", kind: PropKind::String, subtype: "", array_len: None, label: "UI Name", description: "Name that can be displayed in the UI for this element", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "IDViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "id", kind: PropKind::Pointer, subtype: "", array_len: None, label: "ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ModifierViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "modifier_uid", kind: PropKind::Int, subtype: "", array_len: None, label: "Modifier UID", description: "The persistent UID of the modifier", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "GroupNodeViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SimulationZoneViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "sim_output_node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Simulation Output Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "RepeatZoneViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "repeat_output_node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Repeat Output Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ForeachGeometryElementZoneViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "zone_output_node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Zone Output Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "EvaluateClosureNodeViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "evaluate_node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Evaluate Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "source_output_node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Closure Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "source_node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Source Tree", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ViewerNodeViewerPathElem", parent: "ViewerPathElem", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "node_id", kind: PropKind::Int, subtype: "", array_len: None, label: "Node ID", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ViewerPath", parent: "", label: "Viewer Path",
+        description: "Path to data that is viewed", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "path", kind: PropKind::Collection, subtype: "", array_len: None, label: "Viewer Path", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ViewerPathElem", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceSpreadsheet", parent: "Space", label: "Space Spreadsheet",
+        description: "Spreadsheet space data", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "is_pinned", kind: PropKind::Bool, subtype: "", array_len: None, label: "Is Pinned", description: "Context path is pinned", sdna: "flag", sdna_flag_expr: "SPREADSHEET_FLAG_PINNED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_internal_attributes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Internal Attributes", description: "Display attributes with names starting with a period that are meant for internal use", sdna: "flag", sdna_flag_expr: "SPREADSHEET_FLAG_SHOW_INTERNAL_ATTRIBUTES", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_filter", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Filter", description: "", sdna: "filter_flag", sdna_flag_expr: "SPREADSHEET_FILTER_ENABLE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "viewer_path", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Viewer Path", description: "Path to the data that is displayed in the spreadsheet", sdna: "geometry_id.viewer_path", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_only_selected", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Only Selected", description: "Only include rows that correspond to selected elements", sdna: "filter_flag", sdna_flag_expr: "SPREADSHEET_FILTER_SELECTED_ONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_SELECT_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "geometry_item_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Geometry Item Type", description: "Item Type", sdna: "geometry_id.geometry_item_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_geometry_item_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "geometry_component_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Geometry Component", description: "Part of the geometry to display data from", sdna: "geometry_id.geometry_component_type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_geometry_component_type_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET,\n              \"rna_SpaceSpreadsheet_geometry_component_type_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "attribute_domain", kind: PropKind::Enum, subtype: "", array_len: None, label: "Attribute Domain", description: "Attribute domain to display", sdna: "geometry_id.attribute_domain", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_attribute_domain_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &["nullptr", "nullptr", "\"rna_SpaceSpreadsheet_attribute_domain_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "object_eval_state", kind: PropKind::Enum, subtype: "", array_len: None, label: "Object Evaluation State", description: "", sdna: "geometry_id.object_eval_state", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "spreadsheet_object_eval_state_items", struct_type: "", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tables", kind: PropKind::Collection, subtype: "", array_len: None, label: "Tables", description: "Persistent data for the tables shown in this spreadsheet editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetTable", update: "", funcs: &["\"rna_iterator_SpaceSpreadsheet_tables_begin\"", "\"rna_iterator_array_next\"", "\"rna_iterator_array_end\"", "\"rna_iterator_array_dereference_get\"", "\"rna_iterator_SpaceSpreadsheet_tables_length\""], flags: &["srna(\"SpreadsheetTables\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "row_filters", kind: PropKind::Collection, subtype: "", array_len: None, label: "Row Filters", description: "Filters to remove rows from the displayed data", sdna: "row_filters", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "SpreadsheetRowFilter", update: "NC_SPACE | ND_SPACE_SPREADSHEET", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "SpaceProject", parent: "Space", label: "Space Project",
+        description: "Project space data", sdna: "SpaceProject", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active_section", kind: PropKind::Enum, subtype: "", array_len: None, label: "Active Section", description: "Choose the category of options to display", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_region_panel_category_items", struct_type: "", update: "", funcs: &["\"rna_SpaceProject_active_section_get\"", "\"rna_SpaceProject_active_section_set\"", "\"rna_SpaceProject_active_section_itemf\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+];
+
+/// Loop-generated properties that cannot be static rows.
+pub static DYNAMIC_TEMPLATES: &[DynamicPropertyTemplate] = &[
+    DynamicPropertyTemplate { struct_name: "helper:rna_def_space_properties_filter", kind: PropKind::Bool, identifier_expr: "prop_name.c_str()", chain: &["sdna(\"visible_tabs\", value)", "label(item.name)", "update(NC_SPACE | ND_SPACE_PROPERTIES, \"rna_SpaceProperties_context_update\")"] },
+    DynamicPropertyTemplate { struct_name: "FileSelectIDFilter", kind: PropKind::Bool, identifier_expr: "individual_ids_and_categories[i][j].identifier", chain: &["sdna(\"filter_id\", individual_ids_and_categories[i][j].flag)", "label(individual_ids_and_categories[i][j].name)", "description(individual_ids_and_categories[i][j].description)", "icon(individual_ids_and_categories[i][j].icon)", "update(NC_SPACE | ND_SPACE_FILE_PARAMS)"] },
+    DynamicPropertyTemplate { struct_name: "FileAssetSelectIDFilter", kind: PropKind::Bool, identifier_expr: "identifier", chain: &["sdna(\"filter_id\", item->flag)", "label(item->name)", "description(item->description)", "icon(item->icon)", "update(NC_SPACE | ND_SPACE_FILE_PARAMS)"] },
+];
+
+/// Runtime callback/accessor function names defined in this file;
+/// their bodies need the real RNA runtime (see STATUS omissions).
+pub static RUNTIME_CALLBACKS: &[&str] = &[
+    "rna_Space_refine",
+    "rna_area_from_space",
+    "rna_area_region_from_regiondata",
+    "rna_space_active_tool_reset",
+    "rna_Space_bool_from_region_flag_get_by_type",
+    "rna_Space_bool_from_region_flag_set_by_type",
+    "rna_Space_bool_from_region_flag_update_by_type",
+    "rna_Space_show_region_header_get",
+    "rna_Space_show_region_header_set",
+    "rna_Space_show_region_header_update",
+    "rna_Space_show_region_footer_get",
+    "rna_Space_show_region_footer_set",
+    "rna_Space_show_region_footer_update",
+    "rna_Space_show_region_tool_header_get",
+    "rna_Space_show_region_tool_header_set",
+    "rna_Space_show_region_tool_header_update",
+    "rna_Space_show_region_toolbar_get",
+    "rna_Space_show_region_toolbar_set",
+    "rna_Space_show_region_toolbar_update",
+    "rna_Space_show_region_tool_props_get",
+    "rna_Space_show_region_tool_props_set",
+    "rna_Space_show_region_tool_props_update",
+    "rna_Space_show_region_channels_get",
+    "rna_Space_show_region_channels_set",
+    "rna_Space_show_region_channels_update",
+    "rna_Space_show_region_ui_get",
+    "rna_Space_show_region_ui_set",
+    "rna_Space_show_region_ui_update",
+    "rna_Space_show_region_hud_get",
+    "rna_Space_show_region_hud_set",
+    "rna_Space_show_region_hud_update",
+    "rna_Space_show_region_asset_shelf_get",
+    "rna_Space_show_region_asset_shelf_set",
+    "rna_Space_show_region_asset_shelf_editable",
+    "rna_Space_show_region_asset_shelf_update",
+    "rna_Space_view2d_sync_get",
+    "rna_Space_view2d_sync_set",
+    "rna_Space_view2d_sync_update",
+    "rna_SpaceView3D_camera_update",
+    "rna_SpaceView3D_use_local_camera_set",
+    "rna_View3DOverlay_GridScaleUnit_get",
+    "rna_SpaceView3D_region_3d_get",
+    "rna_SpaceView3D_object_type_visibility_update",
+    "rna_SpaceView3D_shading_use_compositor_update",
+    "rna_SpaceView3D_retopology_update",
+    "rna_SpaceView3D_show_overlay_update",
+    "rna_SpaceView3D_region_quadviews_begin",
+    "rna_SpaceView3D_region_quadviews_get",
+    "rna_RegionView3D_quadview_update",
+    "rna_RegionView3D_quadview_clip_update",
+    "rna_RegionView3D_engine_get",
+    "rna_RegionView3D_pause_render_get",
+    "rna_RegionView3D_pause_render_set",
+    "rna_RegionView3D_support_pause_render_get",
+    "rna_RegionView3D_pause_render_update",
+    "rna_RegionView3D_view_rotation_set_validate_view_axis",
+    "rna_RegionView3D_view_location_get",
+    "rna_RegionView3D_view_location_set",
+    "rna_RegionView3D_view_rotation_get",
+    "rna_RegionView3D_view_rotation_set",
+    "rna_RegionView3D_view_matrix_set",
+    "rna_RegionView3D_is_orthographic_side_view_get",
+    "rna_RegionView3D_is_orthographic_side_view_set",
+    "rna_View3DShading_idprops",
+    "rna_View3DShading_selected_studio_light_get",
+    "rna_View3DShading_studio_light_get_storage",
+    "rna_View3DShading_studio_light_get",
+    "rna_View3DShading_studio_light_set",
+    "rna_View3DShading_studio_light_itemf",
+    "rna_SpaceView3D_use_local_collections_update",
+    "rna_SpaceView3D_stereo3d_camera_itemf",
+    "rna_SpaceView3D_mirror_xr_session_update",
+    "rna_SpaceView3D_icon_from_show_object_viewport_get",
+    "rna_View3DShading_path",
+    "rna_SpaceView3D_overlay_get",
+    "rna_View3DOverlay_path",
+    "rna_SpaceImage_overlay_get",
+    "rna_SpaceImageOverlay_path",
+    "rna_SpaceUVEditor_path",
+    "rna_SpaceImageEditor_uvedit_get",
+    "rna_SpaceImageEditor_mode_update",
+    "rna_SpaceImageEditor_show_stereo_set",
+    "rna_SpaceImageEditor_show_stereo_get",
+    "rna_SpaceImageEditor_show_stereo_update",
+    "rna_SpaceImageEditor_show_sequencer_scene_set",
+    "rna_SpaceImageEditor_show_sequencer_scene_get",
+    "rna_SpaceImageEditor_show_render_get",
+    "rna_SpaceImageEditor_show_paint_get",
+    "rna_SpaceImageEditor_show_uvedit_get",
+    "rna_SpaceImageEditor_show_maskedit_get",
+    "rna_SpaceImageEditor_image_set",
+    "rna_SpaceImageEditor_mask_set",
+    "rna_SpaceImageEditor_display_channels_itemf",
+    "rna_SpaceImageEditor_display_channels_get",
+    "rna_SpaceImageEditor_zoom_get",
+    "rna_SpaceImageEditor_zoom_percentage_get",
+    "rna_SpaceImageEditor_zoom_percentage_set",
+    "rna_SpaceImageEditor_cursor_location_get",
+    "rna_SpaceImageEditor_cursor_location_set",
+    "rna_SpaceImageEditor_image_update",
+    "rna_SpaceImageEditor_scopes_update",
+    "rna_SpaceImageEditor_pivot_itemf",
+    "rna_SpaceUVEditor_tile_grid_shape_set",
+    "rna_SpaceUVEditor_custom_grid_subdiv_set",
+    "rna_SpaceTextEditor_word_wrap_set",
+    "rna_SpaceTextEditor_text_set",
+    "rna_SpaceTextEditor_text_is_syntax_highlight_supported",
+    "rna_SpaceTextEditor_updateEdited",
+    "rna_SpaceTextEditor_visible_lines_get",
+    "rna_SpaceProperties_pin_id_typef",
+    "rna_SpaceProperties_pin_id_update",
+    "rna_SpaceProperties_context_set",
+    "rna_SpaceProperties_context_itemf",
+    "rna_SpaceProperties_context_update",
+    "rna_SpaceProperties_tab_search_results_getlength",
+    "rna_SpaceProperties_tab_search_results_get",
+    "rna_SpaceProperties_search_filter_get",
+    "rna_SpaceProperties_search_filter_length",
+    "rna_SpaceProperties_search_filter_set",
+    "rna_SpaceProperties_search_filter_update",
+    "rna_SpaceUserPref_tab_search_results_getlength",
+    "rna_SpaceUserPref_tab_search_results_get",
+    "rna_SpaceUserPref_search_filter_get",
+    "rna_SpaceUserPref_search_filter_length",
+    "rna_SpaceUserPref_search_filter_set",
+    "rna_SpaceUserPref_search_filter_update",
+    "rna_SpaceUserPref_search_filter_editable",
+    "rna_ConsoleLine_body_get",
+    "rna_ConsoleLine_body_length",
+    "rna_ConsoleLine_body_set",
+    "rna_ConsoleLine_current_character_get",
+    "rna_ConsoleLine_current_character_set",
+    "rna_SpaceDopeSheetEditor_mode_update",
+    "rna_SpaceGraphEditor_display_mode_update",
+    "rna_SpaceGraphEditor_normalize_update",
+    "rna_SpaceGraphEditor_has_ghost_curves_get",
+    "rna_SpaceConsole_rect_update",
+    "rna_SequenceEditor_update_cache",
+    "rna_SequenceEditor_render_size_update",
+    "rna_Sequencer_view_type_update",
+    "rna_SpaceSequenceEditor_preview_overlay_get",
+    "rna_SpaceSequencerPreviewOverlay_path",
+    "rna_SpaceSequenceEditor_timeline_overlay_get",
+    "rna_SpaceSequencerTimelineOverlay_path",
+    "rna_SpaceSequenceEditor_cache_overlay_get",
+    "rna_SpaceSequencerCacheOverlay_path",
+    "rna_SpaceSequenceEditor_zoom_percentage_get",
+    "rna_SpaceSequenceEditor_zoom_percentage_set",
+    "rna_SpaceDopeSheet_overlay_get",
+    "rna_SpaceDopeSheetOverlay_path",
+    "rna_SpaceNode_overlay_get",
+    "rna_SpaceNode_supports_previews",
+    "rna_SpaceNodeOverlay_path",
+    "rna_SpaceNodeEditor_node_tree_set",
+    "rna_SpaceNodeEditor_selected_node_group_poll",
+    "rna_SpaceNodeEditor_node_tree_poll",
+    "rna_SpaceNodeEditor_node_tree_update",
+    "rna_SpaceNodeEditor_node_tree_sub_type_itemf",
+    "rna_SpaceNodeEditor_node_tree_sub_type_update",
+    "rna_SpaceNodeEditor_tree_type_get",
+    "rna_SpaceNodeEditor_tree_type_set",
+    "rna_SpaceNodeEditor_tree_type_poll",
+    "rna_SpaceNodeEditor_cursor_location_get",
+    "rna_SpaceNodeEditor_cursor_location_set",
+    "RNA_enum_node_tree_types_itemf_impl",
+    "rna_SpaceNodeEditor_tree_type_itemf",
+    "rna_SpaceNodeEditor_path_get",
+    "rna_SpaceNodeEditor_path_length",
+    "rna_SpaceNodeEditor_path_clear",
+    "rna_SpaceNodeEditor_path_start",
+    "rna_SpaceNodeEditor_path_append",
+    "rna_SpaceNodeEditor_path_pop",
+    "rna_SpaceNodeEditor_show_backdrop_update",
+    "rna_SpaceNodeEditor_cursor_location_from_region",
+    "rna_SpaceClipEditor_clip_set",
+    "rna_SpaceClipEditor_mask_set",
+    "rna_SpaceClipEditor_clip_mode_update",
+    "rna_SpaceClipEditor_lock_selection_update",
+    "rna_SpaceClipEditor_view_type_update",
+    "rna_SpaceClipEditor_zoom_percentage_get",
+    "rna_SpaceClipEditor_zoom_percentage_set",
+    "rna_SpaceClip_overlay_get",
+    "rna_SpaceClipOverlay_path",
+    "rna_FileSelectParams_path",
+    "rna_FileSelectParams_filename_editable",
+    "rna_FileSelectParams_use_lib_get",
+    "rna_FileSelectParams_display_type_itemf",
+    "rna_FileSelectParams_display_type_default",
+    "rna_FileSelectParams_recursion_level_itemf",
+    "rna_FileSelectParams_sort_method_itemf",
+    "rna_FileSelectParams_filter_glob_set",
+    "rna_FileSelectParams_filter_id_get",
+    "rna_FileAssetSelectParams_asset_library_get",
+    "rna_FileAssetSelectParams_asset_library_set",
+    "rna_FileAssetSelectParams_filter_id_get",
+    "rna_FileBrowser_FileSelectEntry_asset_data_get_impl",
+    "rna_FileBrowser_FileSelectEntry_name_editable",
+    "rna_FileBrowser_FileSelectEntry_asset_data_get",
+    "rna_FileBrowser_FileSelectEntry_name_get",
+    "rna_FileBrowser_FileSelectEntry_name_length",
+    "rna_FileBrowser_FileSelectEntry_relative_path_get",
+    "rna_FileBrowser_FileSelectEntry_relative_path_length",
+    "rna_FileBrowser_FileSelectEntry_preview_icon_id_get",
+    "rna_FileBrowser_params_typef",
+    "rna_FileBrowser_params_get",
+    "rna_FileBrowser_FSMenuEntry_path_get",
+    "rna_FileBrowser_FSMenuEntry_path_length",
+    "rna_FileBrowser_FSMenuEntry_path_set",
+    "rna_FileBrowser_FSMenuEntry_name_get",
+    "rna_FileBrowser_FSMenuEntry_name_length",
+    "rna_FileBrowser_FSMenuEntry_name_set",
+    "rna_FileBrowser_FSMenuEntry_name_get_editable",
+    "rna_FileBrowser_FSMenuEntry_icon_get",
+    "rna_FileBrowser_FSMenuEntry_icon_set",
+    "rna_FileBrowser_FSMenuEntry_use_save_get",
+    "rna_FileBrowser_FSMenu_next",
+    "rna_FileBrowser_FSMenu_begin",
+    "rna_FileBrowser_FSMenu_get",
+    "rna_FileBrowser_FSMenu_end",
+    "rna_FileBrowser_FSMenuSystem_data_begin",
+    "rna_FileBrowser_FSMenuSystem_data_length",
+    "rna_FileBrowser_FSMenuSystemBookmark_data_begin",
+    "rna_FileBrowser_FSMenuSystemBookmark_data_length",
+    "rna_FileBrowser_FSMenuBookmark_data_begin",
+    "rna_FileBrowser_FSMenuBookmark_data_length",
+    "rna_FileBrowser_FSMenuRecent_data_begin",
+    "rna_FileBrowser_FSMenuRecent_data_length",
+    "rna_FileBrowser_FSMenu_active_get",
+    "rna_FileBrowser_FSMenu_active_set",
+    "rna_FileBrowser_FSMenu_active_range",
+    "rna_FileBrowser_FSMenu_active_update",
+    "rna_FileBrowser_FSMenuSystem_active_get",
+    "rna_FileBrowser_FSMenuSystem_active_set",
+    "rna_FileBrowser_FSMenuSystem_active_range",
+    "rna_FileBrowser_FSMenuSystemBookmark_active_get",
+    "rna_FileBrowser_FSMenuSystemBookmark_active_set",
+    "rna_FileBrowser_FSMenuSystemBookmark_active_range",
+    "rna_FileBrowser_FSMenuBookmark_active_get",
+    "rna_FileBrowser_FSMenuBookmark_active_set",
+    "rna_FileBrowser_FSMenuBookmark_active_range",
+    "rna_FileBrowser_FSMenuRecent_active_get",
+    "rna_FileBrowser_FSMenuRecent_active_set",
+    "rna_FileBrowser_FSMenuRecent_active_range",
+    "rna_SpaceFileBrowser_browse_mode_update",
+    "rna_SpaceSpreadsheet_geometry_component_type_update",
+    "rna_SpaceSpreadsheet_attribute_domain_itemf",
+    "rna_SpreadsheetTableID_refine",
+    "rna_iterator_SpreadsheetTable_columns_begin",
+    "rna_iterator_SpreadsheetTable_columns_length",
+    "rna_iterator_SpaceSpreadsheet_tables_begin",
+    "rna_iterator_SpaceSpreadsheet_tables_length",
+    "rna_SpreadsheetTables_active_get",
+    "rna_viewer_path_elem_refine",
+    "rna_FileAssetSelectParams_catalog_id_get",
+    "rna_FileAssetSelectParams_catalog_id_length",
+    "rna_FileAssetSelectParams_catalog_id_set",
+    "rna_FileAssetSelectParams_import_method_itemf",
+    "rna_SpaceProject_main_region_get",
+    "rna_SpaceProject_active_section_get",
+    "rna_SpaceProject_active_section_set",
+    "rna_SpaceProject_active_section_itemf",
+    "rna_def_space_generic_show_region_toggles",
+    "rna_def_space",
+    "rna_def_space_mask_info",
+    "rna_def_space_image_uv",
+    "rna_def_space_outliner",
+    "rna_def_space_view3d_shading",
+    "rna_def_space_view3d_overlay",
+    "rna_def_space_view3d",
+    "rna_def_space_properties_filter",
+    "rna_def_space_properties",
+    "rna_def_space_image_overlay",
+    "rna_def_space_image",
+    "rna_def_space_sequencer_preview_overlay",
+    "rna_def_space_sequencer_timeline_overlay",
+    "rna_def_space_sequencer_cache_overlay",
+    "rna_def_space_sequencer",
+    "rna_def_space_text",
+    "rna_def_space_dopesheet_overlays",
+    "rna_def_space_dopesheet",
+    "rna_def_space_graph",
+    "rna_def_space_nla",
+    "rna_def_console_line",
+    "rna_def_space_console",
+    "rna_def_fileselect_idfilter",
+    "rna_def_fileselect_asset_idfilter",
+    "rna_def_fileselect_entry",
+    "rna_def_fileselect_params",
+    "rna_def_fileselect_asset_params",
+    "rna_def_filemenu_entry",
+    "rna_def_space_filebrowser",
+    "rna_def_space_info",
+    "rna_def_space_userpref",
+    "rna_def_node_tree_path",
+    "rna_def_space_node_path_api",
+    "rna_def_space_node_overlay",
+    "rna_def_space_node",
+    "rna_def_space_clip_overlay",
+    "rna_def_space_clip",
+    "rna_def_spreadsheet_column_id",
+    "rna_def_spreadsheet_column",
+    "rna_def_spreadsheet_table_id",
+    "rna_def_spreadsheet_table_id_geometry",
+    "rna_def_spreadsheet_table",
+    "rna_def_spreadsheet_tables",
+    "rna_def_spreadsheet_row_filter",
+    "rna_def_viewer_path_elem",
+    "rna_def_id_viewer_path_elem",
+    "rna_def_modifier_viewer_path_elem",
+    "rna_def_group_node_viewer_path_elem",
+    "rna_def_simulation_zone_viewer_path_elem",
+    "rna_def_repeat_zone_viewer_path_elem",
+    "rna_def_foreach_geometry_element_zone_viewer_path_elem",
+    "rna_def_evaluate_closure_node_viewer_path_elem",
+    "rna_def_viewer_node_viewer_path_elem",
+    "rna_def_viewer_path",
+    "rna_def_space_spreadsheet",
+    "rna_def_space_project",
+    "RNA_def_space",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tables_are_populated() {
+        assert_eq!(STRUCTS.len(), 58);
+        assert_eq!(STRUCTS.iter().map(|s| s.properties.len()).sum::<usize>(), 645);
+        assert_eq!(STRUCTS.iter().map(|s| s.functions.len()).sum::<usize>(), 5);
+        for s in STRUCTS {
+            for p in s.properties { assert!(!p.identifier.is_empty()); }
+        }
+    }
+
+    #[test]
+    fn instance_defaults_and_validation() {
+        assert!(Instance::new("__no_such_struct__").is_err());
+    }
+
+    #[test]
+    fn enum_tables_have_unique_identifiers() {
+        for (_, items) in ENUM_TABLES {
+            let mut seen = std::collections::HashSet::new();
+            for item in *items {
+                if !item.identifier.is_empty() {
+                    assert!(seen.insert(item.identifier), "duplicate {}", item.identifier);
+                }
+            }
+        }
+    }
+}

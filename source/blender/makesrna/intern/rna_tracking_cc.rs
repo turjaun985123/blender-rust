@@ -1,47 +1,956 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/intern/rna_tracking.cc`.
+//! Rust port of upstream `source/blender/makesrna/intern/rna_tracking.cc` (RNA definitions).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The upstream file has two halves: runtime accessor/update callbacks
+//! (compiled with RNA_RUNTIME) and the builder calls that declare structs,
+//! properties, enum tables and functions. This port carries the full
+//! declaration surface as static tables plus a validating local value
+//! store (`Instance`) implementing get/set semantics: kind checks, hard
+//! range rejection, enum membership (by identifier or numeric value),
+//! fixed array lengths, read-only custom-getter properties, parent-chain
+//! property inheritance and update-callback recording. Neighbour types
+//! are duplicated locally; module wiring is a later phase.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_tracking.cc";
+pub const ORIGINAL_LINES: usize = 2632;
+pub const STATUS: &str = "written-partial: runtime accessors and function bodies needing movie-clip DNA, tracking solver, depsgraph and notifiers; enum tables defined in other files referenced by name only";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 2632;
+use std::collections::HashMap;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One entry of an RNA enum item table. Heading/separator rows have an
+/// empty identifier, matching the upstream convention.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EnumItem {
+    /// Numeric value, when it could be resolved from the DNA/RNA headers.
+    pub value: Option<i64>,
+    /// Original C++ value expression, kept for unresolved constants.
+    pub value_expr: &'static str,
+    pub identifier: &'static str,
+    pub icon: Option<i64>,
+    pub name: &'static str,
+    pub description: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] rna_tracking_path
-// - [ ] rna_trackingSettings_path
-// - [ ] rna_tracking_defaultSettings_patternUpdate
-// - [ ] rna_tracking_defaultSettings_searchUpdate
-// - [ ] rna_trackingTrack_path
-// - [ ] rna_trackingTracks_begin
-// - [ ] rna_trackingPlaneTracks_begin
-// - [ ] rna_trackingReconstruction_get
-// - [ ] rna_trackingObjects_begin
-// - [ ] rna_tracking_active_object_index_get
-// - [ ] rna_tracking_active_object_index_set
-// - [ ] rna_tracking_active_object_index_range
-// - [ ] rna_tracking_active_track_get
-// - [ ] rna_tracking_active_track_set
-// - [ ] rna_tracking_active_plane_track_get
-// - [ ] rna_tracking_active_plane_track_set
-// - [ ] rna_tracking_object_active_track_get
-// - [ ] rna_tracking_object_active_track_set
-// - [ ] rna_tracking_object_active_plane_track_get
-// - [ ] rna_tracking_object_active_plane_track_set
-// - [ ] rna_trackingTrack_name_set
-// - [ ] rna_trackingTrack_select_get
-// - [ ] rna_trackingTrack_select_set
-// - [ ] rna_trackingPlaneMarker_frame_set
-// - [ ] rna_trackingPlaneTrack_path
-// - [ ] rna_trackingPlaneTrack_name_set
-// - [ ] rna_trackingCamera_path
-// - [ ] rna_trackingCamera_focal_mm_get
-// - [ ] rna_trackingCamera_focal_mm_set
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PropKind {
+    Bool, Int, Float, String, Enum, Pointer, Collection,
+    BoolArray, IntArray, FloatArray,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum DefaultValue {
+    None,
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(&'static str),
+}
+
+/// Static description of one RNA property (or function parameter).
+#[derive(Debug, Clone, Copy)]
+pub struct PropertyDef {
+    pub identifier: &'static str,
+    pub kind: PropKind,
+    pub subtype: &'static str,
+    pub array_len: Option<usize>,
+    pub label: &'static str,
+    pub description: &'static str,
+    /// DNA field this property maps to, when declared via sdna().
+    pub sdna: &'static str,
+    /// Flag-bit expression for boolean sdna mappings.
+    pub sdna_flag_expr: &'static str,
+    pub range: (Option<f64>, Option<f64>),
+    pub soft_range: (Option<f64>, Option<f64>),
+    pub default: DefaultValue,
+    pub default_expr: &'static str,
+    /// Name of the enum item table, for enum properties.
+    pub enum_items: &'static str,
+    /// Target struct name, for pointer/collection properties.
+    pub struct_type: &'static str,
+    /// Update callback / notifier expression declared upstream.
+    pub update: &'static str,
+    /// Custom getter/setter/length function expressions, when declared.
+    pub funcs: &'static [&'static str],
+    /// Remaining builder flags verbatim (editable, animatable, required,
+    /// function_output, never_null, path_func, ...).
+    pub flags: &'static [&'static str],
+    pub translation_context: &'static str,
+    pub icon_expr: &'static str,
+    pub step: &'static str,
+    pub precision: &'static str,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct FunctionDef {
+    pub identifier: &'static str,
+    /// C++ implementation function name.
+    pub callback: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub params: &'static [PropertyDef],
+    pub flags: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct StructDef {
+    pub name: &'static str,
+    pub parent: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub sdna: &'static str,
+    pub icon_expr: &'static str,
+    pub extra: &'static [&'static str],
+    pub properties: &'static [PropertyDef],
+    pub functions: &'static [FunctionDef],
+}
+
+/// A property whose identifier is generated by a loop upstream and so
+/// cannot be a static table row; the generating expression is recorded.
+#[derive(Debug, Clone, Copy)]
+pub struct DynamicPropertyTemplate {
+    pub struct_name: &'static str,
+    pub kind: PropKind,
+    pub identifier_expr: &'static str,
+    pub chain: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(String),
+    /// Enum stored by identifier; validated against the item table.
+    Enum(String),
+    /// Pointer to another struct instance, by struct name + id.
+    Pointer(Option<(String, u64)>),
+    Collection(Vec<u64>),
+    BoolArray(Vec<bool>),
+    IntArray(Vec<i64>),
+    FloatArray(Vec<f64>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RnaError {
+    UnknownStruct(String),
+    UnknownProperty(String),
+    TypeMismatch { property: String, expected: PropKind },
+    OutOfRange { property: String },
+    UnknownEnumItem { property: String, item: String },
+    WrongArrayLength { property: String, expected: usize, got: usize },
+    ReadOnly(String),
+}
+
+/// Look up a struct definition by name.
+pub fn struct_def(name: &str) -> Option<&'static StructDef> {
+    STRUCTS.iter().find(|s| s.name == name)
+}
+
+/// Look up a property on a struct, walking the parent chain declared in
+/// this file (parents defined in other files stop the walk).
+pub fn property_def(struct_name: &str, identifier: &str) -> Option<&'static PropertyDef> {
+    let mut cur = struct_def(struct_name)?;
+    loop {
+        if let Some(p) = cur.properties.iter().find(|p| p.identifier == identifier) {
+            return Some(p);
+        }
+        if cur.parent.is_empty() {
+            return None;
+        }
+        cur = struct_def(cur.parent)?;
+    }
+}
+
+/// Resolve an enum item table by its upstream table name.
+pub fn enum_table(name: &str) -> Option<&'static [EnumItem]> {
+    ENUM_TABLES.iter().find(|(n, _)| *n == name).map(|(_, items)| *items)
+}
+
+pub fn enum_item_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.identifier == identifier && !identifier.is_empty())
+}
+
+pub fn enum_item_by_value<'a>(items: &'a [EnumItem], value: i64) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.value == Some(value) && !i.identifier.is_empty())
+}
+
+fn zero_value(p: &PropertyDef) -> Value {
+    match p.kind {
+        PropKind::Bool => Value::Bool(matches!(p.default, DefaultValue::Bool(true))),
+        PropKind::Int => Value::Int(match p.default { DefaultValue::Int(v) => v, _ => 0 }),
+        PropKind::Float => Value::Float(match p.default { DefaultValue::Float(v) => v, _ => 0.0 }),
+        PropKind::String => Value::Str(match p.default {
+            DefaultValue::Str(s) => s.to_string(),
+            _ => String::new(),
+        }),
+        PropKind::Enum => {
+            // Default enum: declared default value if it matches an item,
+            // otherwise the first real (non-heading) item.
+            if let Some(items) = enum_table(p.enum_items) {
+                if let DefaultValue::Int(v) = p.default {
+                    if let Some(item) = enum_item_by_value(items, v) {
+                        return Value::Enum(item.identifier.to_string());
+                    }
+                }
+                if let Some(item) = items.iter().find(|i| !i.identifier.is_empty()) {
+                    return Value::Enum(item.identifier.to_string());
+                }
+            }
+            Value::Enum(String::new())
+        }
+        PropKind::Pointer => Value::Pointer(None),
+        PropKind::Collection => Value::Collection(Vec::new()),
+        PropKind::BoolArray => Value::BoolArray(vec![false; p.array_len.unwrap_or(0)]),
+        PropKind::IntArray => Value::IntArray(vec![0; p.array_len.unwrap_or(0)]),
+        PropKind::FloatArray => Value::FloatArray(vec![0.0; p.array_len.unwrap_or(0)]),
+    }
+}
+
+/// A local stand-in instance: property values keyed by identifier, with
+/// the same validation the RNA layer applies (kind, hard range, enum
+/// membership, fixed array length) and update-callback recording in
+/// place of the real depsgraph/notifier dispatch.
+#[derive(Debug, Clone)]
+pub struct Instance {
+    pub struct_name: String,
+    pub values: HashMap<String, Value>,
+    /// Update expressions fired by successful sets, in order.
+    pub pending_updates: Vec<String>,
+}
+
+impl Instance {
+    pub fn new(struct_name: &str) -> Result<Self, RnaError> {
+        let def = struct_def(struct_name)
+            .ok_or_else(|| RnaError::UnknownStruct(struct_name.to_string()))?;
+        let mut values = HashMap::new();
+        let mut chain = vec![def];
+        let mut cur = def;
+        while !cur.parent.is_empty() {
+            match struct_def(cur.parent) {
+                Some(parent) => { chain.push(parent); cur = parent; }
+                None => break,
+            }
+        }
+        for s in chain.iter().rev() {
+            for p in s.properties {
+                values.insert(p.identifier.to_string(), zero_value(p));
+            }
+        }
+        Ok(Self { struct_name: struct_name.to_string(), values, pending_updates: Vec::new() })
+    }
+
+    pub fn get(&self, identifier: &str) -> Result<&Value, RnaError> {
+        if property_def(&self.struct_name, identifier).is_none() {
+            return Err(RnaError::UnknownProperty(identifier.to_string()));
+        }
+        self.values.get(identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))
+    }
+
+    pub fn set(&mut self, identifier: &str, value: Value) -> Result<(), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        // Properties with custom getters but no setter/editable flag are
+        // read-only through RNA; sdna-backed and editable ones are not.
+        let has_setter = p.funcs.len() > 1 && p.funcs[1] != "nullptr";
+        let editable = p.flags.iter().any(|f| f.starts_with("editable"));
+        if !p.funcs.is_empty() && !has_setter && !editable && p.sdna.is_empty() {
+            return Err(RnaError::ReadOnly(identifier.to_string()));
+        }
+        let value = validate(p, value)?;
+        self.values.insert(identifier.to_string(), value);
+        if !p.update.is_empty() {
+            self.pending_updates.push(p.update.to_string());
+        }
+        Ok(())
+    }
+
+    /// Boolean flag view of an sdna bitfield property: the stored bool
+    /// plus its declared flag expression.
+    pub fn flag_state(&self, identifier: &str) -> Result<(bool, &'static str), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        match self.get(identifier)? {
+            Value::Bool(b) => Ok((*b, p.sdna_flag_expr)),
+            _ => Err(RnaError::TypeMismatch { property: identifier.to_string(), expected: PropKind::Bool }),
+        }
+    }
+}
+
+/// Validate (and clamp-free reject) a value against a property def.
+/// Hard ranges reject; soft ranges are UI-only and do not reject.
+pub fn validate(p: &PropertyDef, value: Value) -> Result<Value, RnaError> {
+    let mismatch = || RnaError::TypeMismatch { property: p.identifier.to_string(), expected: p.kind };
+    let in_range = |v: f64| {
+        p.range.0.map_or(true, |lo| v >= lo) && p.range.1.map_or(true, |hi| v <= hi)
+    };
+    match (p.kind, &value) {
+        (PropKind::Bool, Value::Bool(_)) => Ok(value),
+        (PropKind::Int, Value::Int(v)) => {
+            if in_range(*v as f64) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Float(v)) => {
+            if in_range(*v) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Int(v)) => {
+            let f = *v as f64;
+            if in_range(f) { Ok(Value::Float(f)) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::String, Value::Str(_)) => Ok(value),
+        (PropKind::Enum, Value::Enum(item)) => {
+            match enum_table(p.enum_items) {
+                Some(items) if enum_item_by_identifier(items, item).is_none() => {
+                    Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: item.clone() })
+                }
+                _ => Ok(value),
+            }
+        }
+        (PropKind::Enum, Value::Int(v)) => {
+            // Setting an enum by numeric value resolves to its identifier.
+            match enum_table(p.enum_items).and_then(|items| enum_item_by_value(items, *v)) {
+                Some(item) => Ok(Value::Enum(item.identifier.to_string())),
+                None => Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: v.to_string() }),
+            }
+        }
+        (PropKind::Pointer, Value::Pointer(_)) => Ok(value),
+        (PropKind::Collection, Value::Collection(_)) => Ok(value),
+        (PropKind::BoolArray, Value::BoolArray(a)) => check_len(p, a.len()).map(|_| value),
+        (PropKind::IntArray, Value::IntArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v as f64)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::FloatArray, Value::FloatArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        _ => Err(mismatch()),
+    }
+}
+
+fn check_len(p: &PropertyDef, got: usize) -> Result<(), RnaError> {
+    match p.array_len {
+        Some(expected) if expected != got => Err(RnaError::WrongArrayLength {
+            property: p.identifier.to_string(), expected, got,
+        }),
+        _ => Ok(()),
+    }
+}
+
+/// Enum item tables defined in this file (aliases included).
+pub static ENUM_TABLES: &[(&str, &[EnumItem])] = &[
+    ("camera_units_items", &[
+        EnumItem { value: Some(0), value_expr: "CAMERA_UNITS_PX", identifier: "PIXELS", icon: Some(0), name: "px", description: "Use pixels for units of focal length" },
+        EnumItem { value: Some(1), value_expr: "CAMERA_UNITS_MM", identifier: "MILLIMETERS", icon: Some(0), name: "mm", description: "Use millimeters for units of focal length" },
+    ]),
+    ("cleanup_items", &[
+        EnumItem { value: Some(0), value_expr: "int(TrackingCleanAction::Select)", identifier: "SELECT", icon: Some(0), name: "Select", description: "Select unclean tracks" },
+        EnumItem { value: Some(1), value_expr: "int(TrackingCleanAction::DeleteTrack)", identifier: "DELETE_TRACK", icon: Some(0), name: "Delete Track", description: "Delete unclean tracks" },
+        EnumItem { value: Some(2), value_expr: "int(TrackingCleanAction::DeleteSegment)", identifier: "DELETE_SEGMENTS", icon: Some(0), name: "Delete Segments", description: "Delete unclean segments of tracks" },
+    ]),
+    ("distortion_model_items", &[
+        EnumItem { value: Some(0), value_expr: "TRACKING_DISTORTION_MODEL_POLYNOMIAL", identifier: "POLYNOMIAL", icon: Some(0), name: "Polynomial", description: "Radial distortion model which fits common cameras" },
+        EnumItem { value: Some(1), value_expr: "TRACKING_DISTORTION_MODEL_DIVISION", identifier: "DIVISION", icon: Some(0), name: "Divisions", description: "" },
+        EnumItem { value: Some(2), value_expr: "TRACKING_DISTORTION_MODEL_NUKE", identifier: "NUKE", icon: Some(0), name: "Nuke", description: "Nuke distortion model" },
+        EnumItem { value: Some(3), value_expr: "TRACKING_DISTORTION_MODEL_BROWN", identifier: "BROWN", icon: Some(0), name: "Brown", description: "Brown-Conrady distortion model" },
+    ]),
+    ("filter_items", &[
+        EnumItem { value: Some(0), value_expr: "TRACKING_FILTER_NEAREST", identifier: "NEAREST", icon: Some(0), name: "Nearest", description: "No interpolation, use nearest neighbor pixel" },
+        EnumItem { value: Some(1), value_expr: "TRACKING_FILTER_BILINEAR", identifier: "BILINEAR", icon: Some(0), name: "Bilinear", description: "Simple interpolation between adjacent pixels" },
+        EnumItem { value: Some(2), value_expr: "TRACKING_FILTER_BICUBIC", identifier: "BICUBIC", icon: Some(0), name: "Bicubic", description: "High quality pixel interpolation" },
+    ]),
+    ("pattern_match_items", &[
+        EnumItem { value: Some(0), value_expr: "TRACK_MATCH_KEYFRAME", identifier: "KEYFRAME", icon: Some(0), name: "Keyframe", description: "Track pattern from keyframe to next frame" },
+        EnumItem { value: Some(1), value_expr: "TRACK_MATCH_PREVIOUS_FRAME", identifier: "PREV_FRAME", icon: Some(0), name: "Previous frame", description: "Track pattern from current frame to next frame" },
+    ]),
+    ("sort_items", &[
+        EnumItem { value: Some(0), value_expr: "TRACKING_DOPE_SORT_NAME", identifier: "NAME", icon: Some(0), name: "Name", description: "Sort channels by their names" },
+        EnumItem { value: Some(1), value_expr: "TRACKING_DOPE_SORT_LONGEST", identifier: "LONGEST", icon: Some(0), name: "Longest", description: "Sort channels by longest tracked segment" },
+        EnumItem { value: Some(2), value_expr: "TRACKING_DOPE_SORT_TOTAL", identifier: "TOTAL", icon: Some(0), name: "Total", description: "Sort channels by overall amount of tracked segments" },
+        EnumItem { value: Some(3), value_expr: "TRACKING_DOPE_SORT_AVERAGE_ERROR", identifier: "AVERAGE_ERROR", icon: Some(0), name: "Average Error", description: "Sort channels by average reprojection error of tracks after solve" },
+        EnumItem { value: Some(4), value_expr: "TRACKING_DOPE_SORT_START", identifier: "START", icon: Some(0), name: "Start Frame", description: "Sort channels by first frame number" },
+        EnumItem { value: Some(5), value_expr: "TRACKING_DOPE_SORT_END", identifier: "END", icon: Some(0), name: "End Frame", description: "Sort channels by last frame number" },
+    ]),
+    ("speed_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "FASTEST", icon: Some(0), name: "Fastest", description: "Track as fast as possible" },
+        EnumItem { value: Some(5), value_expr: "TRACKING_SPEED_DOUBLE", identifier: "DOUBLE", icon: Some(0), name: "Double", description: "Track with double speed" },
+        EnumItem { value: Some(1), value_expr: "TRACKING_SPEED_REALTIME", identifier: "REALTIME", icon: Some(0), name: "Realtime", description: "Track with realtime speed" },
+        EnumItem { value: Some(2), value_expr: "TRACKING_SPEED_HALF", identifier: "HALF", icon: Some(0), name: "Half", description: "Track with half of realtime speed" },
+        EnumItem { value: Some(4), value_expr: "TRACKING_SPEED_QUARTER", identifier: "QUARTER", icon: Some(0), name: "Quarter", description: "Track with quarter of realtime speed" },
+    ]),
+    ("tracker_motion_model", &[
+        EnumItem { value: Some(5), value_expr: "TRACK_MOTION_MODEL_HOMOGRAPHY", identifier: "Perspective", icon: Some(0), name: "Perspective", description: "Search for markers that are perspectively deformed (homography) between frames" },
+        EnumItem { value: Some(4), value_expr: "TRACK_MOTION_MODEL_AFFINE", identifier: "Affine", icon: Some(0), name: "Affine", description: "Search for markers that are affine-deformed (t, r, k, and skew) between frames" },
+        EnumItem { value: Some(3), value_expr: "TRACK_MOTION_MODEL_TRANSLATION_ROTATION_SCALE", identifier: "LocRotScale", icon: Some(0), name: "Location, Rotation & Scale", description: "Search for markers that are translated, rotated, and scaled between frames" },
+        EnumItem { value: Some(2), value_expr: "TRACK_MOTION_MODEL_TRANSLATION_SCALE", identifier: "LocScale", icon: Some(0), name: "Location & Scale", description: "Search for markers that are translated and scaled between frames" },
+        EnumItem { value: Some(1), value_expr: "TRACK_MOTION_MODEL_TRANSLATION_ROTATION", identifier: "LocRot", icon: Some(0), name: "Location & Rotation", description: "Search for markers that are translated and rotated between frames" },
+        EnumItem { value: Some(0), value_expr: "TRACK_MOTION_MODEL_TRANSLATION", identifier: "Loc", icon: Some(0), name: "Location", description: "Search for markers that are translated between frames" },
+    ]),
+];
+
+/// Struct definitions declared in this file, in declaration order.
+pub static STRUCTS: &[StructDef] = &[
+    StructDef {
+        name: "MovieTrackingSettings", parent: "", label: "Movie tracking settings",
+        description: "Match moving settings", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_trackingSettings_path\")"],
+        properties: &[
+            PropertyDef { identifier: "speed", kind: PropKind::Enum, subtype: "", array_len: None, label: "Speed", description: "\"Limit speed of tracking to make visual feedback easier \"\n          \"(this does not affect the tracking quality)\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "speed_items", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_keyframe_selection", kind: PropKind::Bool, subtype: "", array_len: None, label: "Keyframe Selection", description: "Automatically select keyframes when solving camera/object motion", sdna: "reconstruction_flag", sdna_flag_expr: "TRACKING_USE_KEYFRAME_SELECTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "refine_intrinsics_focal_length", kind: PropKind::Bool, subtype: "", array_len: None, label: "Refine Focal Length", description: "Refine focal length during camera solving", sdna: "refine_camera_intrinsics", sdna_flag_expr: "REFINE_FOCAL_LENGTH", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "refine_intrinsics_principal_point", kind: PropKind::Bool, subtype: "", array_len: None, label: "Refine Principal Point", description: "Refine principal point during camera solving", sdna: "refine_camera_intrinsics", sdna_flag_expr: "REFINE_PRINCIPAL_POINT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "refine_intrinsics_radial_distortion", kind: PropKind::Bool, subtype: "", array_len: None, label: "Refine Radial", description: "Refine radial coefficients of distortion model during camera solving", sdna: "refine_camera_intrinsics", sdna_flag_expr: "REFINE_RADIAL_DISTORTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "refine_intrinsics_tangential_distortion", kind: PropKind::Bool, subtype: "", array_len: None, label: "Refine Tangential", description: "Refine tangential coefficients of distortion model during camera solving", sdna: "refine_camera_intrinsics", sdna_flag_expr: "REFINE_TANGENTIAL_DISTORTION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "distance", kind: PropKind::Float, subtype: "", array_len: None, label: "Distance", description: "Distance between two bundles used for scene scaling", sdna: "dist", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::Float(1.0), default_expr: "1.0f", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clean_frames", kind: PropKind::Int, subtype: "", array_len: None, label: "Tracked Frames", description: "Effect on tracks which are tracked less than the specified amount of frames", sdna: "clean_frames", sdna_flag_expr: "", range: (Some(0.0), Some(2147483647.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0, INT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clean_error", kind: PropKind::Float, subtype: "", array_len: None, label: "Reprojection Error", description: "Effect on tracks which have a larger re-projection error", sdna: "clean_error", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "clean_action", kind: PropKind::Enum, subtype: "", array_len: None, label: "Action", description: "Cleanup action to execute", sdna: "clean_action", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "cleanup_items", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_tripod_solver", kind: PropKind::Bool, subtype: "", array_len: None, label: "Tripod Motion", description: "Use special solver to track a stable camera position, such as a tripod", sdna: "motion_flag", sdna_flag_expr: "TRACKING_MOTION_TRIPOD", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_frames_limit", kind: PropKind::Int, subtype: "", array_len: None, label: "Frames Limit", description: "Every tracking cycle, this number of frames are tracked", sdna: "default_frames_limit", sdna_flag_expr: "", range: (Some(0.0), Some(32767.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0, SHRT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_pattern_match", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pattern Match", description: "Track pattern from given frame when tracking marker to next frame", sdna: "default_pattern_match", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "pattern_match_items", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_margin", kind: PropKind::Int, subtype: "PROP_PIXEL", array_len: None, label: "Margin", description: "Default distance from image boundary at which marker stops tracking", sdna: "default_margin", sdna_flag_expr: "", range: (Some(0.0), Some(300.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0, 300"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_motion_model", kind: PropKind::Enum, subtype: "", array_len: None, label: "Motion Model", description: "Default motion model to use for tracking", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "tracker_motion_model", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_brute", kind: PropKind::Bool, subtype: "", array_len: None, label: "Prepass", description: "Use a brute-force translation-only initialization when tracking", sdna: "default_algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_BRUTE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_mask", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Mask", description: "\"Use a Grease Pencil data-block as a mask to use only specified areas of pattern \"\n          \"when tracking\"", sdna: "default_algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_MASK", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_normalization", kind: PropKind::Bool, subtype: "", array_len: None, label: "Normalize", description: "Normalize light intensities while tracking (slower)", sdna: "default_algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_NORMALIZATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_correlation_min", kind: PropKind::Float, subtype: "", array_len: None, label: "Correlation", description: "\"Default minimum value of correlation between matched pattern and reference \"\n          \"that is still treated as successful tracking\"", sdna: "default_minimum_correlation", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "0.05", precision: "" },
+            PropertyDef { identifier: "default_pattern_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Pattern Size", description: "Size of pattern area for newly created tracks", sdna: "default_pattern_size", sdna_flag_expr: "", range: (Some(5.0), Some(1000.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_tracking_defaultSettings_patternUpdate\"", funcs: &[], flags: &["animatable(false)", "range_expr:5, 1000"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_search_size", kind: PropKind::Int, subtype: "", array_len: None, label: "Search Size", description: "Size of search area for newly created tracks", sdna: "default_search_size", sdna_flag_expr: "", range: (Some(5.0), Some(1000.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_tracking_defaultSettings_searchUpdate\"", funcs: &[], flags: &["animatable(false)", "range_expr:5, 1000"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_red_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Red Channel", description: "Use red channel from footage for tracking", sdna: "default_flag", sdna_flag_expr: "TRACK_DISABLE_RED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_green_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Green Channel", description: "Use green channel from footage for tracking", sdna: "default_flag", sdna_flag_expr: "TRACK_DISABLE_GREEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_default_blue_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Blue Channel", description: "Use blue channel from footage for tracking", sdna: "default_flag", sdna_flag_expr: "TRACK_DISABLE_BLUE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_weight", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Weight", description: "Influence of newly created track on a final solution", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "object_distance", kind: PropKind::Float, subtype: "", array_len: None, label: "Distance", description: "Distance between two bundles used for object scaling", sdna: "object_distance", sdna_flag_expr: "", range: (Some(0.001), Some(10000.0)), soft_range: (None, None), default: DefaultValue::Float(1.0), default_expr: "1.0f", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0.001, 10000"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingCamera", parent: "", label: "Movie tracking camera data",
+        description: "Match-moving camera data for tracking", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_trackingCamera_path\")"],
+        properties: &[
+            PropertyDef { identifier: "distortion_model", kind: PropKind::Enum, subtype: "", array_len: None, label: "Distortion Model", description: "Distortion model used for camera lenses", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "distortion_model_items", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_resetIntrinsics\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "sensor_width", kind: PropKind::Float, subtype: "", array_len: None, label: "Sensor", description: "Width of CCD sensor in millimeters", sdna: "sensor_width", sdna_flag_expr: "", range: (Some(0.0), Some(500.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &["animatable(false)", "range_expr:0.0f, 500.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "focal_length", kind: PropKind::Float, subtype: "", array_len: None, label: "Focal Length", description: "Camera's focal length", sdna: "focal", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(5000.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["\"rna_trackingCamera_focal_mm_get\"", "\"rna_trackingCamera_focal_mm_set\""], flags: &["animatable(false)", "range_expr:0.0001f, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "focal_length_pixels", kind: PropKind::Float, subtype: "", array_len: None, label: "Focal Length", description: "Camera's focal length", sdna: "focal", sdna_flag_expr: "", range: (Some(0.0), None), soft_range: (Some(0.0), Some(5000.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &["animatable(false)", "range_expr:0.0f, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "units", kind: PropKind::Enum, subtype: "", array_len: None, label: "Units", description: "Units used for camera focal length", sdna: "units", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "camera_units_items", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "principal_point", kind: PropKind::FloatArray, subtype: "", array_len: Some(2), label: "Principal Point", description: "Optical center of lens", sdna: "principal_point", sdna_flag_expr: "", range: (Some(-1.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &["range_expr:-1, 1", "animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "principal_point_pixels", kind: PropKind::FloatArray, subtype: "PROP_PIXEL", array_len: Some(2), label: "Principal Point", description: "Optical center of lens in pixels", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["\"rna_trackingCamera_principal_point_pixels_get\"", "\"rna_trackingCamera_principal_point_pixels_set\""], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "k1", kind: PropKind::Float, subtype: "", array_len: None, label: "K1", description: "First coefficient of third order polynomial radial distortion", sdna: "k1", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "k2", kind: PropKind::Float, subtype: "", array_len: None, label: "K2", description: "Second coefficient of third order polynomial radial distortion", sdna: "k2", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "k3", kind: PropKind::Float, subtype: "", array_len: None, label: "K3", description: "Third coefficient of third order polynomial radial distortion", sdna: "k3", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "division_k1", kind: PropKind::Float, subtype: "", array_len: None, label: "K1", description: "First coefficient of second order division distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "division_k2", kind: PropKind::Float, subtype: "", array_len: None, label: "K2", description: "Second coefficient of second order division distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "nuke_k1", kind: PropKind::Float, subtype: "", array_len: None, label: "K1", description: "First coefficient of second order Nuke distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "nuke_k2", kind: PropKind::Float, subtype: "", array_len: None, label: "K2", description: "Second coefficient of second order Nuke distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "nuke_p1", kind: PropKind::Float, subtype: "", array_len: None, label: "P1", description: "First coefficient of tangential Nuke distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "nuke_p2", kind: PropKind::Float, subtype: "", array_len: None, label: "P2", description: "Second coefficient of tangential Nuke distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_k1", kind: PropKind::Float, subtype: "", array_len: None, label: "K1", description: "First coefficient of fourth order Brown-Conrady radial distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_k2", kind: PropKind::Float, subtype: "", array_len: None, label: "K2", description: "Second coefficient of fourth order Brown-Conrady radial distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_k3", kind: PropKind::Float, subtype: "", array_len: None, label: "K3", description: "Third coefficient of fourth order Brown-Conrady radial distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_k4", kind: PropKind::Float, subtype: "", array_len: None, label: "K4", description: "Fourth coefficient of fourth order Brown-Conrady radial distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_p1", kind: PropKind::Float, subtype: "", array_len: None, label: "P1", description: "First coefficient of second order Brown-Conrady tangential distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "brown_p2", kind: PropKind::Float, subtype: "", array_len: None, label: "P2", description: "Second coefficient of second order Brown-Conrady tangential distortion", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "0.1", precision: "" },
+            PropertyDef { identifier: "pixel_aspect", kind: PropKind::Float, subtype: "PROP_XYZ", array_len: None, label: "Pixel Aspect Ratio", description: "Pixel aspect ratio", sdna: "pixel_aspect", sdna_flag_expr: "", range: (Some(0.1), None), soft_range: (Some(0.1), Some(5000.0)), default: DefaultValue::Float(1.0), default_expr: "1.0f", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)", "range_expr:0.1f, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingMarker", parent: "", label: "Movie tracking marker data",
+        description: "Match-moving marker data for tracking", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "co", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(2), label: "Position", description: "Marker position at frame in normalized coordinates", sdna: "pos", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number marker is keyframed on", sdna: "framenr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["nullptr", "\"rna_trackingMarker_frame_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mute", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mode", description: "Is marker muted for current frame", sdna: "flag", sdna_flag_expr: "MARKER_DISABLED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pattern_corners", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Pattern Corners", description: "\"Array of coordinates which represents pattern's corners in \"\n          \"normalized coordinates relative to marker position\"", sdna: "pattern_corners", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_markerPattern_update\"", funcs: &[], flags: &["add_arg:{4, 2}", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "pattern_bound_box", kind: PropKind::FloatArray, subtype: "", array_len: None, label: "Pattern Bounding Box", description: "Pattern area bounding box in normalized coordinates", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_tracking_markerPattern_boundbox_get\""], flags: &["add_arg:{2, 2}", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "search_min", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(2), label: "Search Min", description: "\"Left-bottom corner of search area in normalized coordinates relative \"\n          \"to marker position\"", sdna: "search_min", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_markerSearch_update\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "search_max", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(2), label: "Search Max", description: "\"Right-bottom corner of search area in normalized coordinates relative \"\n          \"to marker position\"", sdna: "search_max", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_tracking_markerSearch_update\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "is_keyed", kind: PropKind::Bool, subtype: "", array_len: None, label: "Keyframed", description: "Whether the position of the marker is keyframed or tracked", sdna: "flag", sdna_flag_expr: "MARKER_TRACKED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingMarkers", parent: "", label: "Movie Tracking Markers",
+        description: "Collection of markers for movie tracking track", sdna: "MovieTrackingTrack", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "find_frame", callback: "rna_trackingMarkers_find_frame", label: "", description: "Get marker for specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to find marker for", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "exact", kind: PropKind::Bool, subtype: "", array_len: None, label: "Exact", description: "Get marker at exact frame number rather than get estimated marker", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "marker", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Marker for specified frame", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingMarker", update: "", funcs: &[], flags: &["function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "insert_frame", callback: "rna_trackingMarkers_insert_frame", label: "", description: "Insert a new marker at the specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to insert marker to", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "co", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(2), label: "Coordinate", description: "Place new marker at the given frame using specified in normalized space coordinates", sdna: "", sdna_flag_expr: "", range: (Some(-1.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:-1.0, 1.0"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+                    PropertyDef { identifier: "marker", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Newly created marker", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingMarker", update: "", funcs: &[], flags: &["never_null", "function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "delete_frame", callback: "rna_trackingMarkers_delete_frame", label: "", description: "Delete marker at specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to delete marker from", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingTrack", parent: "", label: "Movie tracking track data",
+        description: "Match-moving track data for tracking", sdna: "", icon_expr: "ICON_ANIM_DATA",
+        extra: &["path_func(\"rna_trackingTrack_path\")"],
+        properties: &[
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "Name", description: "Unique name of track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["nullptr", "nullptr", "\"rna_trackingTrack_name_set\""], flags: &["editable_func(\"rna_ID_owner_editable_if_in_bmain\")", "maxlength(MAX_ID_NAME - 2)", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "frames_limit", kind: PropKind::Int, subtype: "", array_len: None, label: "Frames Limit", description: "Every tracking cycle, this number of frames are tracked", sdna: "frames_limit", sdna_flag_expr: "", range: (Some(0.0), Some(32767.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "animatable(false)", "range_expr:0, SHRT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "pattern_match", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pattern Match", description: "Track pattern from given frame when tracking marker to next frame", sdna: "pattern_match", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "pattern_match_items", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "margin", kind: PropKind::Int, subtype: "PROP_PIXEL", array_len: None, label: "Margin", description: "Distance from image boundary at which marker stops tracking", sdna: "margin", sdna_flag_expr: "", range: (Some(0.0), Some(300.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "animatable(false)", "range_expr:0, 300"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "motion_model", kind: PropKind::Enum, subtype: "", array_len: None, label: "Motion Model", description: "Default motion model to use for tracking", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "tracker_motion_model", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "correlation_min", kind: PropKind::Float, subtype: "", array_len: None, label: "Correlation", description: "\"Minimal value of correlation between matched pattern and reference \"\n          \"that is still treated as successful tracking\"", sdna: "minimum_correlation", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)", "range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "0.05", precision: "" },
+            PropertyDef { identifier: "use_brute", kind: PropKind::Bool, subtype: "", array_len: None, label: "Prepass", description: "Use a brute-force translation only pre-track before refinement", sdna: "algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_BRUTE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_mask", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Mask", description: "\"Use a Grease Pencil data-block as a mask to use only specified areas of pattern \"\n          \"when tracking\"", sdna: "algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_MASK", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_normalization", kind: PropKind::Bool, subtype: "", array_len: None, label: "Normalize", description: "Normalize light intensities while tracking (slower)", sdna: "algorithm_flag", sdna_flag_expr: "TRACK_ALGORITHM_FLAG_USE_NORMALIZATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_red_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Red Channel", description: "Use red channel from footage for tracking", sdna: "flag", sdna_flag_expr: "TRACK_DISABLE_RED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_green_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Green Channel", description: "Use green channel from footage for tracking", sdna: "flag", sdna_flag_expr: "TRACK_DISABLE_GREEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_blue_channel", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Blue Channel", description: "Use blue channel from footage for tracking", sdna: "flag", sdna_flag_expr: "TRACK_DISABLE_BLUE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["sdna_negative", "animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_grayscale_preview", kind: PropKind::Bool, subtype: "", array_len: None, label: "Grayscale", description: "Display what the tracking algorithm sees in the preview", sdna: "flag", sdna_flag_expr: "TRACK_PREVIEW_GRAYSCALE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_alpha_preview", kind: PropKind::Bool, subtype: "", array_len: None, label: "Alpha", description: "Apply track's mask on displaying preview", sdna: "flag", sdna_flag_expr: "TRACK_PREVIEW_ALPHA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "has_bundle", kind: PropKind::Bool, subtype: "", array_len: None, label: "Has Bundle", description: "True if track has a valid bundle", sdna: "flag", sdna_flag_expr: "TRACK_HAS_BUNDLE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "bundle", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(3), label: "Bundle", description: "Position of bundle reconstructed from this track", sdna: "bundle_pos", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "hide", kind: PropKind::Bool, subtype: "", array_len: None, label: "Hide", description: "Track is hidden", sdna: "flag", sdna_flag_expr: "TRACK_HIDDEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select", kind: PropKind::Bool, subtype: "", array_len: None, label: "Select", description: "Track is selected", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &["\"rna_trackingTrack_select_get\"", "\"rna_trackingTrack_select_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select_anchor", kind: PropKind::Bool, subtype: "", array_len: None, label: "Select Anchor", description: "Track's anchor point is selected", sdna: "flag", sdna_flag_expr: "SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select_pattern", kind: PropKind::Bool, subtype: "", array_len: None, label: "Select Pattern", description: "Track's pattern area is selected", sdna: "pat_flag", sdna_flag_expr: "SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select_search", kind: PropKind::Bool, subtype: "", array_len: None, label: "Select Search", description: "Track's search area is selected", sdna: "search_flag", sdna_flag_expr: "SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "lock", kind: PropKind::Bool, subtype: "", array_len: None, label: "Lock", description: "Track is locked and all changes to it are disabled", sdna: "flag", sdna_flag_expr: "TRACK_LOCKED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_custom_color", kind: PropKind::Bool, subtype: "", array_len: None, label: "Custom Color", description: "Use custom color instead of theme-defined", sdna: "flag", sdna_flag_expr: "TRACK_CUSTOMCOLOR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "color", kind: PropKind::FloatArray, subtype: "PROP_COLOR_GAMMA", array_len: Some(3), label: "Color", description: "Color of the track in the Movie Clip Editor and the 3D viewport after a solve", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "average_error", kind: PropKind::Float, subtype: "", array_len: None, label: "Average Error", description: "Average error of re-projection", sdna: "error", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "annotation", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Annotation", description: "Annotation data for this track", sdna: "gpd", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Annotation", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_GPencil_datablocks_annotations_poll\""], flags: &["editable", "id_refcount"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Weight", description: "Influence of this track on a final solution", sdna: "weight", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight_stab", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Stab Weight", description: "Influence of this track on 2D stabilization", sdna: "weight_stab", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "offset", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(2), label: "Offset", description: "Offset of track from the parenting point", sdna: "offset", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingPlaneMarker", parent: "", label: "Movie Tracking Plane Marker Data",
+        description: "Match-moving plane marker data for tracking", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number marker is keyframed on", sdna: "framenr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["nullptr", "\"rna_trackingPlaneMarker_frame_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "corners", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Corners", description: "\"Array of coordinates which represents UI rectangle corners in \"\n          \"frame normalized coordinates\"", sdna: "corners", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &["add_arg:{4, 2}", "animatable(false)"], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "mute", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mode", description: "Is marker muted for current frame", sdna: "flag", sdna_flag_expr: "PLANE_MARKER_DISABLED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingPlaneMarkers", parent: "", label: "Movie Tracking Plane Markers",
+        description: "Collection of markers for movie tracking plane track", sdna: "MovieTrackingPlaneTrack", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "find_frame", callback: "rna_trackingPlaneMarkers_find_frame", label: "", description: "Get plane marker for specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to find marker for", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "exact", kind: PropKind::Bool, subtype: "", array_len: None, label: "Exact", description: "Get plane marker at exact frame number rather than get estimated marker", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "true", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "plane_marker", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Plane marker for specified frame", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingPlaneMarker", update: "", funcs: &[], flags: &["function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "insert_frame", callback: "rna_trackingPlaneMarkers_insert_frame", label: "", description: "Insert a new plane marker at the specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to insert marker to", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "plane_marker", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Newly created plane marker", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingPlaneMarker", update: "", funcs: &[], flags: &["never_null", "function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "delete_frame", callback: "rna_trackingPlaneMarkers_delete_frame", label: "", description: "Delete plane marker at specified frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to delete plane marker from", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME", "required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingPlaneTrack", parent: "", label: "Movie tracking plane track data",
+        description: "Match-moving plane track data for tracking", sdna: "", icon_expr: "ICON_ANIM_DATA",
+        extra: &["path_func(\"rna_trackingPlaneTrack_path\")"],
+        properties: &[
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "Name", description: "Unique name of track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["nullptr", "nullptr", "\"rna_trackingPlaneTrack_name_set\""], flags: &["editable_func(\"rna_ID_owner_editable_if_in_bmain\")", "maxlength(MAX_ID_NAME - 2)", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "select", kind: PropKind::Bool, subtype: "", array_len: None, label: "Select", description: "Plane track is selected", sdna: "flag", sdna_flag_expr: "SELECT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_auto_keying", kind: PropKind::Bool, subtype: "", array_len: None, label: "Auto Keyframe", description: "Automatic keyframe insertion when moving plane corners", sdna: "flag", sdna_flag_expr: "PLANE_TRACK_AUTOKEY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "ICON_REC", step: "", precision: "" },
+            PropertyDef { identifier: "image", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Image", description: "Image displayed in the track during editing in clip editor", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Image", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_Image_no_renderresult_or_viewer_poll\""], flags: &["editable"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "image_opacity", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Image Opacity", description: "Opacity of the image", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)", "range_expr:0.0, 1.0"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingStabilization", parent: "", label: "Movie tracking stabilization data",
+        description: "2D stabilization based on tracking markers", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_trackingStabilization_path\")"],
+        properties: &[
+            PropertyDef { identifier: "use_2d_stabilization", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use 2D Stabilization", description: "Use 2D stabilization for footage", sdna: "flag", sdna_flag_expr: "TRACKING_2D_STABILIZATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_stabilize_rotation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Stabilize Rotation", description: "Stabilize detected rotation around center of frame", sdna: "flag", sdna_flag_expr: "TRACKING_STABILIZE_ROTATION", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_stabilize_scale", kind: PropKind::Bool, subtype: "", array_len: None, label: "Stabilize Scale", description: "Compensate any scale changes relative to center of rotation", sdna: "flag", sdna_flag_expr: "TRACKING_STABILIZE_SCALE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Translation Tracks", description: "Collection of tracks used for 2D stabilization (translation)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &["\"rna_tracking_stabTracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "active_track_index", kind: PropKind::Int, subtype: "", array_len: None, label: "Active Track Index", description: "Index of active track in translation stabilization tracks list", sdna: "act_track", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_tracking_stabTracks_active_index_get\"", "\"rna_tracking_stabTracks_active_index_set\"", "\"rna_tracking_stabTracks_active_index_range\""], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "rotation_tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Rotation Tracks", description: "Collection of tracks used for 2D stabilization (translation)", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &["\"rna_tracking_stabRotTracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "active_rotation_track_index", kind: PropKind::Int, subtype: "", array_len: None, label: "Active Rotation Track Index", description: "Index of active track in rotation stabilization tracks list", sdna: "act_rot_track", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &["\"rna_tracking_stabRotTracks_active_index_get\"", "\"rna_tracking_stabRotTracks_active_index_set\"", "\"rna_tracking_stabRotTracks_active_index_range\""], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "anchor_frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Anchor Frame", description: "\"Reference point to anchor stabilization \"\n          \"(other frames will be adjusted relative to this frame's position)\"", sdna: "anchor_frame", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)", "range_expr:MINFRAME, MAXFRAME"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "target_position", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(2), label: "Expected Position", description: "\"Known relative offset of original shot, will be subtracted \"\n          \"(e.g. for panning shot, can be animated)\"", sdna: "target_pos", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "target_rotation", kind: PropKind::Float, subtype: "PROP_ANGLE", array_len: None, label: "Expected Rotation", description: "Rotation present on original shot, will be compensated (e.g. for deliberate tilting)", sdna: "target_rot", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["range_expr:-FLT_MAX, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "target_scale", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Expected Scale", description: "Explicitly scale resulting frame to compensate zoom of original shot", sdna: "scale", sdna_flag_expr: "", range: (None, None), soft_range: (Some(0.01), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["range_expr:FLT_EPSILON, FLT_MAX"], translation_context: "", icon_expr: "", step: "0.001f", precision: "" },
+            PropertyDef { identifier: "use_autoscale", kind: PropKind::Bool, subtype: "", array_len: None, label: "Autoscale", description: "Automatically scale footage to cover unfilled areas when stabilizing", sdna: "flag", sdna_flag_expr: "TRACKING_AUTOSCALE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scale_max", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Maximal Scale", description: "Limit the amount of automatic scaling", sdna: "maxscale", sdna_flag_expr: "", range: (Some(0.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["range_expr:0.0f, 10.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "influence_location", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Location Influence", description: "Influence of stabilization algorithm on footage location", sdna: "locinf", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "influence_scale", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Scale Influence", description: "Influence of stabilization algorithm on footage scale", sdna: "scaleinf", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "influence_rotation", kind: PropKind::Float, subtype: "PROP_FACTOR", array_len: None, label: "Rotation Influence", description: "Influence of stabilization algorithm on footage rotation", sdna: "rotinf", sdna_flag_expr: "", range: (Some(0.0), Some(1.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &["range_expr:0.0f, 1.0f"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "filter_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Interpolate", description: "Interpolation to use for sub-pixel shifts and rotations due to stabilization", sdna: "filter", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "filter_items", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY, \"rna_tracking_flushUpdate\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_tracks_expanded", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Tracks", description: "Show UI list of tracks participating in stabilization", sdna: "flag", sdna_flag_expr: "TRACKING_SHOW_STAB_TRACKS", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "ICON_RIGHTARROW, 1", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieReconstructedCamera", parent: "", label: "Movie tracking reconstructed camera data",
+        description: "Match-moving reconstructed camera data from tracker", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number marker is keyframed on", sdna: "framenr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "matrix", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Matrix", description: "Worldspace transformation matrix", sdna: "mat", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["add_arg:{4, 4}", "editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "average_error", kind: PropKind::Float, subtype: "", array_len: None, label: "Average Error", description: "Average error of reconstruction", sdna: "error", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingReconstructedCameras", parent: "", label: "Reconstructed Cameras",
+        description: "Collection of solved cameras", sdna: "MovieTrackingReconstruction", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "find_frame", callback: "rna_trackingCameras_find_frame", label: "", description: "Find a reconstructed camera for a give frame number",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to find camera for", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "camera", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Camera for a given frame", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieReconstructedCamera", update: "", funcs: &[], flags: &["function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_self_id()"],
+            },
+            FunctionDef {
+                identifier: "matrix_from_frame", callback: "rna_trackingCameras_matrix_from_frame", label: "", description: "Return interpolated camera matrix for a given frame",
+                params: &[
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to find camera for", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "matrix", kind: PropKind::FloatArray, subtype: "PROP_MATRIX", array_len: None, label: "Matrix", description: "Interpolated camera matrix for a given frame", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["add_arg:{4, 4}", "range_expr:-FLT_MAX, FLT_MAX", "function_output"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+                ],
+                flags: &["use_self_id()"],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingReconstruction", parent: "", label: "Movie tracking reconstruction data",
+        description: "Match-moving reconstruction data from tracker", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "is_valid", kind: PropKind::Bool, subtype: "", array_len: None, label: "Reconstructed", description: "Whether the tracking data contains valid reconstruction information", sdna: "flag", sdna_flag_expr: "TRACKING_RECONSTRUCTED", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "average_error", kind: PropKind::Float, subtype: "", array_len: None, label: "Average Error", description: "Average error of reconstruction", sdna: "error", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cameras", kind: PropKind::Collection, subtype: "", array_len: None, label: "Cameras", description: "Collection of solved cameras", sdna: "cameras", sdna_flag_expr: "\"camnr\"", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieReconstructedCamera", update: "", funcs: &[], flags: &["srna(\"MovieTrackingReconstructedCameras\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingTracks", parent: "", label: "Movie Tracks",
+        description: "Collection of movie tracking tracks", sdna: "MovieTracking", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Track", description: "\"Active track in this tracking data object. \"\n          \"Deprecated, use objects[name].tracks.active\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "NC_MOVIECLIP | ND_SELECT", funcs: &["\"rna_tracking_active_track_get\"", "\"rna_tracking_active_track_set\""], flags: &["editable", "never_unlink"], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "new", callback: "rna_trackingTracks_new", label: "", description: "Create new motion track in this movie clip",
+                params: &[
+                    PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "Name of new track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to add track on", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "track", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Newly created track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "", funcs: &[], flags: &["never_null", "function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_self_id()"],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingPlaneTracks", parent: "", label: "Movie Plane Tracks",
+        description: "Collection of movie tracking plane tracks", sdna: "MovieTracking", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Plane Track", description: "\"Active plane track in this tracking data object. \"\n          \"Deprecated, use objects[name].plane_tracks.active\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingPlaneTrack", update: "NC_MOVIECLIP | ND_SELECT", funcs: &["\"rna_tracking_active_plane_track_get\"", "\"rna_tracking_active_plane_track_set\""], flags: &["editable", "never_unlink"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingObjectTracks", parent: "", label: "Movie Tracks",
+        description: "Collection of movie tracking tracks", sdna: "MovieTrackingObject", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Track", description: "Active track in this tracking data object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "NC_MOVIECLIP | ND_SELECT", funcs: &["\"rna_tracking_object_active_track_get\"", "\"rna_tracking_object_active_track_set\""], flags: &["editable", "never_unlink"], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "new", callback: "rna_trackingObject_tracks_new", label: "", description: "create new motion track in this movie clip",
+                params: &[
+                    PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "Name of new track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "frame", kind: PropKind::Int, subtype: "", array_len: None, label: "Frame", description: "Frame number to add tracks on", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(1048574.0)), soft_range: (None, None), default: DefaultValue::Int(1), default_expr: "1", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["range_expr:MINFRAME, MAXFRAME"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "track", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Newly created track", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "", funcs: &[], flags: &["never_null", "function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_self_id()"],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingObjectPlaneTracks", parent: "", label: "Plane Tracks",
+        description: "Collection of tracking plane tracks", sdna: "MovieTrackingObject", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Track", description: "Active track in this tracking data object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "NC_MOVIECLIP | ND_SELECT", funcs: &["\"rna_tracking_object_active_plane_track_get\"", "\"rna_tracking_object_active_plane_track_set\""], flags: &["editable", "never_unlink"], translation_context: "BLT_I18NCONTEXT_ID_MOVIECLIP", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingObject", parent: "", label: "Movie tracking object data",
+        description: "Match-moving object tracking and reconstruction data", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "Name", description: "Unique name of object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED", funcs: &["nullptr", "nullptr", "\"rna_trackingObject_name_set\""], flags: &["maxlength(MAX_ID_NAME - 2)", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "is_camera", kind: PropKind::Bool, subtype: "", array_len: None, label: "Camera", description: "Object is used for camera tracking", sdna: "flag", sdna_flag_expr: "TRACKING_OBJECT_CAMERA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["editable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Tracks", description: "Collection of tracks in this tracking data object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "", funcs: &["\"rna_trackingObject_tracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &["srna(\"MovieTrackingObjectTracks\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "plane_tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Plane Tracks", description: "Collection of plane tracks in this tracking data object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingPlaneTrack", update: "", funcs: &["\"rna_trackingObject_plane_tracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &["srna(\"MovieTrackingObjectPlaneTracks\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "reconstruction", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingReconstruction", update: "", funcs: &["\"rna_trackingObject_reconstruction_get\""], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Scale", description: "Scale of object solution in camera space", sdna: "scale", sdna_flag_expr: "", range: (Some(0.0001), Some(10000.0)), soft_range: (None, None), default: DefaultValue::Float(1.0), default_expr: "1.0f", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_trackingObject_flushUpdate\"", funcs: &[], flags: &["animatable(false)", "range_expr:0.0001f, 10000.0f"], translation_context: "", icon_expr: "", step: "1", precision: "4" },
+            PropertyDef { identifier: "keyframe_a", kind: PropKind::Int, subtype: "", array_len: None, label: "Keyframe A", description: "First keyframe used for reconstruction initialization", sdna: "keyframe1", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "keyframe_b", kind: PropKind::Int, subtype: "", array_len: None, label: "Keyframe B", description: "Second keyframe used for reconstruction initialization", sdna: "keyframe2", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &[], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingObjects", parent: "", label: "Movie Objects",
+        description: "Collection of movie tracking objects", sdna: "MovieTracking", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "active", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Active Object", description: "Active object in this tracking data object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingObject", update: "", funcs: &["\"rna_tracking_active_object_get\"", "\"rna_tracking_active_object_set\""], flags: &["editable", "never_unlink"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+            FunctionDef {
+                identifier: "new", callback: "rna_trackingObject_new", label: "", description: "Add tracking object to this movie clip",
+                params: &[
+                    PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "", description: "Name of new object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "", funcs: &[], flags: &["required"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                    PropertyDef { identifier: "object", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "New motion tracking object", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingObject", update: "", funcs: &[], flags: &["never_null", "function_return"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &[],
+            },
+            FunctionDef {
+                identifier: "remove", callback: "rna_trackingObject_remove", label: "", description: "Remove tracking object from this movie clip",
+                params: &[
+                    PropertyDef { identifier: "object", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "Motion tracking object to be removed", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingObject", update: "", funcs: &[], flags: &["never_null", "required", "rna_pointer_ref"], translation_context: "", icon_expr: "", step: "", precision: "" },
+                ],
+                flags: &["use_reports()"],
+            },
+        ],
+    },
+    StructDef {
+        name: "MovieTrackingDopesheet", parent: "", label: "Movie Tracking Dopesheet",
+        description: "Match-moving dopesheet data", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_trackingDopesheet_path\")"],
+        properties: &[
+            PropertyDef { identifier: "sort_method", kind: PropKind::Enum, subtype: "", array_len: None, label: "Dopesheet Sort Field", description: "Method to be used to sort channels in dopesheet view", sdna: "sort_method", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "sort_items", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_trackingDopesheet_tagUpdate\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_invert_sort", kind: PropKind::Bool, subtype: "", array_len: None, label: "Invert Dopesheet Sort", description: "Invert sort order of dopesheet channels", sdna: "flag", sdna_flag_expr: "TRACKING_DOPE_SORT_INVERSE", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_trackingDopesheet_tagUpdate\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "show_only_selected", kind: PropKind::Bool, subtype: "", array_len: None, label: "Only Show Selected", description: "Only include channels relating to selected objects and data", sdna: "flag", sdna_flag_expr: "TRACKING_DOPE_SELECTED_ONLY", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_trackingDopesheet_tagUpdate\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_RESTRICT_SELECT_OFF", step: "", precision: "" },
+            PropertyDef { identifier: "show_hidden", kind: PropKind::Bool, subtype: "", array_len: None, label: "Display Hidden", description: "Include channels from objects/bone that are not visible", sdna: "flag", sdna_flag_expr: "TRACKING_DOPE_SHOW_HIDDEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | NA_EDITED, \"rna_trackingDopesheet_tagUpdate\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "ICON_GHOST_ENABLED", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MovieTracking", parent: "", label: "Movie tracking data",
+        description: "Match-moving data for tracking", sdna: "", icon_expr: "",
+        extra: &["path_func(\"rna_tracking_path\")"],
+        properties: &[
+            PropertyDef { identifier: "settings", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingSettings", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "camera", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingCamera", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Tracks", description: "\"Collection of tracks in this tracking data object. \"\n          \"Deprecated, use objects[name].tracks\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingTrack", update: "", funcs: &["\"rna_trackingTracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &["srna(\"MovieTrackingTracks\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "plane_tracks", kind: PropKind::Collection, subtype: "", array_len: None, label: "Plane Tracks", description: "\"Collection of plane tracks in this tracking data object. \"\n          \"Deprecated, use objects[name].plane_tracks\"", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingPlaneTrack", update: "", funcs: &["\"rna_trackingPlaneTracks_begin\"", "\"rna_iterator_listbase_next\"", "\"rna_iterator_listbase_end\"", "\"rna_iterator_listbase_get\""], flags: &["srna(\"MovieTrackingPlaneTracks\")"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stabilization", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingStabilization", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "reconstruction", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "reconstruction_legacy", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingReconstruction", update: "", funcs: &["\"rna_trackingReconstruction_get\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "active_object_index", kind: PropKind::Int, subtype: "", array_len: None, label: "Active Object Index", description: "Index of active object", sdna: "objectnr", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "NC_MOVIECLIP | ND_DISPLAY", funcs: &["\"rna_tracking_active_object_index_get\"", "\"rna_tracking_active_object_index_set\"", "\"rna_tracking_active_object_index_range\""], flags: &["animatable(false)"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "dopesheet", kind: PropKind::Pointer, subtype: "", array_len: None, label: "", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "MovieTrackingDopesheet", update: "", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+];
+
+/// Loop-generated properties that cannot be static rows.
+pub static DYNAMIC_TEMPLATES: &[DynamicPropertyTemplate] = &[
+];
+
+/// Runtime callback/accessor function names defined in this file;
+/// their bodies need the real RNA runtime (see STATUS omissions).
+pub static RUNTIME_CALLBACKS: &[&str] = &[
+    "rna_tracking_path",
+    "rna_trackingSettings_path",
+    "rna_tracking_defaultSettings_patternUpdate",
+    "rna_tracking_defaultSettings_searchUpdate",
+    "rna_trackingTrack_path",
+    "rna_trackingTracks_begin",
+    "rna_trackingPlaneTracks_begin",
+    "rna_trackingReconstruction_get",
+    "rna_trackingObjects_begin",
+    "rna_tracking_active_object_index_get",
+    "rna_tracking_active_object_index_set",
+    "rna_tracking_active_object_index_range",
+    "rna_tracking_active_track_get",
+    "rna_tracking_active_track_set",
+    "rna_tracking_active_plane_track_get",
+    "rna_tracking_active_plane_track_set",
+    "rna_tracking_object_active_track_get",
+    "rna_tracking_object_active_track_set",
+    "rna_tracking_object_active_plane_track_get",
+    "rna_tracking_object_active_plane_track_set",
+    "rna_trackingTrack_name_set",
+    "rna_trackingTrack_select_get",
+    "rna_trackingTrack_select_set",
+    "rna_trackingPlaneMarker_frame_set",
+    "rna_trackingPlaneTrack_path",
+    "rna_trackingPlaneTrack_name_set",
+    "rna_trackingCamera_path",
+    "rna_trackingCamera_focal_mm_get",
+    "rna_trackingCamera_focal_mm_set",
+    "rna_trackingCamera_principal_point_pixels_get",
+    "rna_trackingCamera_principal_point_pixels_set",
+    "rna_trackingStabilization_path",
+    "rna_track_2d_stabilization",
+    "rna_track_2d_stabilization_rotation",
+    "rna_tracking_stabTracks_begin",
+    "rna_tracking_stabTracks_active_index_get",
+    "rna_tracking_stabTracks_active_index_set",
+    "rna_tracking_stabTracks_active_index_range",
+    "rna_tracking_stabRotTracks_begin",
+    "rna_tracking_stabRotTracks_active_index_get",
+    "rna_tracking_stabRotTracks_active_index_set",
+    "rna_tracking_stabRotTracks_active_index_range",
+    "rna_tracking_flushUpdate",
+    "rna_tracking_resetIntrinsics",
+    "rna_trackingObject_tracks_begin",
+    "rna_trackingObject_plane_tracks_begin",
+    "rna_trackingObject_reconstruction_get",
+    "rna_tracking_active_object_get",
+    "rna_tracking_active_object_set",
+    "rna_trackingObject_name_set",
+    "rna_trackingObject_flushUpdate",
+    "rna_trackingMarker_frame_set",
+    "rna_tracking_markerPattern_update",
+    "rna_tracking_markerSearch_update",
+    "rna_tracking_markerPattern_boundbox_get",
+    "rna_trackingDopesheet_path",
+    "rna_trackingDopesheet_tagUpdate",
+    "rna_trackingTracks_new",
+    "rna_trackingObject_tracks_new",
+    "rna_trackingObject_new",
+    "rna_trackingObject_remove",
+    "rna_trackingMarkers_find_frame",
+    "rna_trackingMarkers_insert_frame",
+    "rna_trackingMarkers_delete_frame",
+    "rna_trackingPlaneMarkers_find_frame",
+    "rna_trackingPlaneMarkers_insert_frame",
+    "rna_trackingPlaneMarkers_delete_frame",
+    "rna_trackingCameras_find_frame",
+    "rna_trackingCameras_matrix_from_frame",
+    "rna_def_trackingSettings",
+    "rna_def_trackingCamera",
+    "rna_def_trackingMarker",
+    "rna_def_trackingMarkers",
+    "rna_def_trackingTrack",
+    "rna_def_trackingPlaneMarker",
+    "rna_def_trackingPlaneMarkers",
+    "rna_def_trackingPlaneTrack",
+    "rna_def_trackingStabilization",
+    "rna_def_reconstructedCamera",
+    "rna_def_trackingReconstructedCameras",
+    "rna_def_trackingReconstruction",
+    "rna_def_trackingTracks",
+    "rna_def_trackingPlaneTracks",
+    "rna_def_trackingObjectTracks",
+    "rna_def_trackingObjectPlaneTracks",
+    "rna_def_trackingObject",
+    "rna_def_trackingObjects",
+    "rna_def_trackingDopesheet",
+    "rna_def_tracking",
+    "RNA_def_tracking",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tables_are_populated() {
+        assert_eq!(STRUCTS.len(), 20);
+        assert_eq!(STRUCTS.iter().map(|s| s.properties.len()).sum::<usize>(), 143);
+        assert_eq!(STRUCTS.iter().map(|s| s.functions.len()).sum::<usize>(), 12);
+        for s in STRUCTS {
+            for p in s.properties { assert!(!p.identifier.is_empty()); }
+        }
+    }
+
+    #[test]
+    fn instance_defaults_and_validation() {
+        let mut inst = Instance::new("MovieTrackingSettings").unwrap();
+        // Unknown properties are rejected, known ones readable.
+        assert!(inst.get("__no_such_property__").is_err());
+        for p in STRUCTS[0].properties {
+            assert!(inst.get(p.identifier).is_ok(), "{}", p.identifier);
+        }
+        // A wrong-kind set is rejected without mutating state.
+        if let Some(p) = STRUCTS[0].properties.iter().find(|p| p.kind == PropKind::Bool) {
+            let before = inst.get(p.identifier).unwrap().clone();
+            assert!(inst.set(p.identifier, Value::Str("x".into())).is_err());
+            assert_eq!(inst.get(p.identifier).unwrap(), &before);
+        }
+    }
+
+    #[test]
+    fn enum_tables_have_unique_identifiers() {
+        for (_, items) in ENUM_TABLES {
+            let mut seen = std::collections::HashSet::new();
+            for item in *items {
+                if !item.identifier.is_empty() {
+                    assert!(seen.insert(item.identifier), "duplicate {}", item.identifier);
+                }
+            }
+        }
+    }
+}

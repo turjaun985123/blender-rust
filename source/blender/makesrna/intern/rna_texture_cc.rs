@@ -1,47 +1,842 @@
-//! Scaffold stub for upstream Blender file `source/blender/makesrna/intern/rna_texture.cc`.
+//! Rust port of upstream `source/blender/makesrna/intern/rna_texture.cc` (RNA definitions).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! The upstream file has two halves: runtime accessor/update callbacks
+//! (compiled with RNA_RUNTIME) and the builder calls that declare structs,
+//! properties, enum tables and functions. This port carries the full
+//! declaration surface as static tables plus a validating local value
+//! store (`Instance`) implementing get/set semantics: kind checks, hard
+//! range rejection, enum membership (by identifier or numeric value),
+//! fixed array lengths, read-only custom-getter properties, parent-chain
+//! property inheritance and update-callback recording. Neighbour types
+//! are duplicated locally; module wiring is a later phase.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesrna/intern/rna_texture.cc";
+pub const ORIGINAL_LINES: usize = 1661;
+pub const STATUS: &str = "written-partial: runtime update/accessor bodies needing depsgraph, node trees and image users; enum tables defined in other files (prop_noise_*, blend_type_items, mapping tables) referenced by name only";
 
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 1661;
+use std::collections::HashMap;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One entry of an RNA enum item table. Heading/separator rows have an
+/// empty identifier, matching the upstream convention.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EnumItem {
+    /// Numeric value, when it could be resolved from the DNA/RNA headers.
+    pub value: Option<i64>,
+    /// Original C++ value expression, kept for unresolved constants.
+    pub value_expr: &'static str,
+    pub identifier: &'static str,
+    pub icon: Option<i64>,
+    pub name: &'static str,
+    pub description: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] rna_Texture_refine
-// - [ ] rna_Texture_update
-// - [ ] rna_Texture_mapping_update
-// - [ ] rna_Color_mapping_update
-// - [ ] rna_Texture_nodes_update
-// - [ ] rna_Texture_type_set
-// - [ ] rna_TextureSlotTexture_update
-// - [ ] rna_TextureSlot_update
-// - [ ] rna_TextureSlot_path
-// - [ ] rna_TextureSlot_name_length
-// - [ ] rna_TextureSlot_name_get
-// - [ ] rna_TextureSlot_output_node_get
-// - [ ] rna_TextureSlot_output_node_itemf
-// - [ ] rna_Texture_use_color_ramp_set
-// - [ ] rna_Texture_use_nodes_update
-// - [ ] rna_def_texmapping
-// - [ ] rna_def_colormapping
-// - [ ] rna_def_mtex
-// - [ ] rna_def_filter_common
-// - [ ] rna_def_texture_clouds
-// - [ ] rna_def_texture_wood
-// - [ ] rna_def_texture_marble
-// - [ ] rna_def_texture_magic
-// - [ ] rna_def_texture_blend
-// - [ ] rna_def_texture_stucci
-// - [ ] rna_def_texture_noise
-// - [ ] rna_def_texture_image
-// - [ ] rna_def_texture_musgrave
-// - [ ] rna_def_texture_voronoi
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PropKind {
+    Bool, Int, Float, String, Enum, Pointer, Collection,
+    BoolArray, IntArray, FloatArray,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum DefaultValue {
+    None,
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(&'static str),
+}
+
+/// Static description of one RNA property (or function parameter).
+#[derive(Debug, Clone, Copy)]
+pub struct PropertyDef {
+    pub identifier: &'static str,
+    pub kind: PropKind,
+    pub subtype: &'static str,
+    pub array_len: Option<usize>,
+    pub label: &'static str,
+    pub description: &'static str,
+    /// DNA field this property maps to, when declared via sdna().
+    pub sdna: &'static str,
+    /// Flag-bit expression for boolean sdna mappings.
+    pub sdna_flag_expr: &'static str,
+    pub range: (Option<f64>, Option<f64>),
+    pub soft_range: (Option<f64>, Option<f64>),
+    pub default: DefaultValue,
+    pub default_expr: &'static str,
+    /// Name of the enum item table, for enum properties.
+    pub enum_items: &'static str,
+    /// Target struct name, for pointer/collection properties.
+    pub struct_type: &'static str,
+    /// Update callback / notifier expression declared upstream.
+    pub update: &'static str,
+    /// Custom getter/setter/length function expressions, when declared.
+    pub funcs: &'static [&'static str],
+    /// Remaining builder flags verbatim (editable, animatable, required,
+    /// function_output, never_null, path_func, ...).
+    pub flags: &'static [&'static str],
+    pub translation_context: &'static str,
+    pub icon_expr: &'static str,
+    pub step: &'static str,
+    pub precision: &'static str,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct FunctionDef {
+    pub identifier: &'static str,
+    /// C++ implementation function name.
+    pub callback: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub params: &'static [PropertyDef],
+    pub flags: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct StructDef {
+    pub name: &'static str,
+    pub parent: &'static str,
+    pub label: &'static str,
+    pub description: &'static str,
+    pub sdna: &'static str,
+    pub icon_expr: &'static str,
+    pub extra: &'static [&'static str],
+    pub properties: &'static [PropertyDef],
+    pub functions: &'static [FunctionDef],
+}
+
+/// A property whose identifier is generated by a loop upstream and so
+/// cannot be a static table row; the generating expression is recorded.
+#[derive(Debug, Clone, Copy)]
+pub struct DynamicPropertyTemplate {
+    pub struct_name: &'static str,
+    pub kind: PropKind,
+    pub identifier_expr: &'static str,
+    pub chain: &'static [&'static str],
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Str(String),
+    /// Enum stored by identifier; validated against the item table.
+    Enum(String),
+    /// Pointer to another struct instance, by struct name + id.
+    Pointer(Option<(String, u64)>),
+    Collection(Vec<u64>),
+    BoolArray(Vec<bool>),
+    IntArray(Vec<i64>),
+    FloatArray(Vec<f64>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RnaError {
+    UnknownStruct(String),
+    UnknownProperty(String),
+    TypeMismatch { property: String, expected: PropKind },
+    OutOfRange { property: String },
+    UnknownEnumItem { property: String, item: String },
+    WrongArrayLength { property: String, expected: usize, got: usize },
+    ReadOnly(String),
+}
+
+/// Look up a struct definition by name.
+pub fn struct_def(name: &str) -> Option<&'static StructDef> {
+    STRUCTS.iter().find(|s| s.name == name)
+}
+
+/// Look up a property on a struct, walking the parent chain declared in
+/// this file (parents defined in other files stop the walk).
+pub fn property_def(struct_name: &str, identifier: &str) -> Option<&'static PropertyDef> {
+    let mut cur = struct_def(struct_name)?;
+    loop {
+        if let Some(p) = cur.properties.iter().find(|p| p.identifier == identifier) {
+            return Some(p);
+        }
+        if cur.parent.is_empty() {
+            return None;
+        }
+        cur = struct_def(cur.parent)?;
+    }
+}
+
+/// Resolve an enum item table by its upstream table name.
+pub fn enum_table(name: &str) -> Option<&'static [EnumItem]> {
+    ENUM_TABLES.iter().find(|(n, _)| *n == name).map(|(_, items)| *items)
+}
+
+pub fn enum_item_by_identifier<'a>(items: &'a [EnumItem], identifier: &str) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.identifier == identifier && !identifier.is_empty())
+}
+
+pub fn enum_item_by_value<'a>(items: &'a [EnumItem], value: i64) -> Option<&'a EnumItem> {
+    items.iter().find(|i| i.value == Some(value) && !i.identifier.is_empty())
+}
+
+fn zero_value(p: &PropertyDef) -> Value {
+    match p.kind {
+        PropKind::Bool => Value::Bool(matches!(p.default, DefaultValue::Bool(true))),
+        PropKind::Int => Value::Int(match p.default { DefaultValue::Int(v) => v, _ => 0 }),
+        PropKind::Float => Value::Float(match p.default { DefaultValue::Float(v) => v, _ => 0.0 }),
+        PropKind::String => Value::Str(match p.default {
+            DefaultValue::Str(s) => s.to_string(),
+            _ => String::new(),
+        }),
+        PropKind::Enum => {
+            // Default enum: declared default value if it matches an item,
+            // otherwise the first real (non-heading) item.
+            if let Some(items) = enum_table(p.enum_items) {
+                if let DefaultValue::Int(v) = p.default {
+                    if let Some(item) = enum_item_by_value(items, v) {
+                        return Value::Enum(item.identifier.to_string());
+                    }
+                }
+                if let Some(item) = items.iter().find(|i| !i.identifier.is_empty()) {
+                    return Value::Enum(item.identifier.to_string());
+                }
+            }
+            Value::Enum(String::new())
+        }
+        PropKind::Pointer => Value::Pointer(None),
+        PropKind::Collection => Value::Collection(Vec::new()),
+        PropKind::BoolArray => Value::BoolArray(vec![false; p.array_len.unwrap_or(0)]),
+        PropKind::IntArray => Value::IntArray(vec![0; p.array_len.unwrap_or(0)]),
+        PropKind::FloatArray => Value::FloatArray(vec![0.0; p.array_len.unwrap_or(0)]),
+    }
+}
+
+/// A local stand-in instance: property values keyed by identifier, with
+/// the same validation the RNA layer applies (kind, hard range, enum
+/// membership, fixed array length) and update-callback recording in
+/// place of the real depsgraph/notifier dispatch.
+#[derive(Debug, Clone)]
+pub struct Instance {
+    pub struct_name: String,
+    pub values: HashMap<String, Value>,
+    /// Update expressions fired by successful sets, in order.
+    pub pending_updates: Vec<String>,
+}
+
+impl Instance {
+    pub fn new(struct_name: &str) -> Result<Self, RnaError> {
+        let def = struct_def(struct_name)
+            .ok_or_else(|| RnaError::UnknownStruct(struct_name.to_string()))?;
+        let mut values = HashMap::new();
+        let mut chain = vec![def];
+        let mut cur = def;
+        while !cur.parent.is_empty() {
+            match struct_def(cur.parent) {
+                Some(parent) => { chain.push(parent); cur = parent; }
+                None => break,
+            }
+        }
+        for s in chain.iter().rev() {
+            for p in s.properties {
+                values.insert(p.identifier.to_string(), zero_value(p));
+            }
+        }
+        Ok(Self { struct_name: struct_name.to_string(), values, pending_updates: Vec::new() })
+    }
+
+    pub fn get(&self, identifier: &str) -> Result<&Value, RnaError> {
+        if property_def(&self.struct_name, identifier).is_none() {
+            return Err(RnaError::UnknownProperty(identifier.to_string()));
+        }
+        self.values.get(identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))
+    }
+
+    pub fn set(&mut self, identifier: &str, value: Value) -> Result<(), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        // Properties with custom getters but no setter/editable flag are
+        // read-only through RNA; sdna-backed and editable ones are not.
+        let has_setter = p.funcs.len() > 1 && p.funcs[1] != "nullptr";
+        let editable = p.flags.iter().any(|f| f.starts_with("editable"));
+        if !p.funcs.is_empty() && !has_setter && !editable && p.sdna.is_empty() {
+            return Err(RnaError::ReadOnly(identifier.to_string()));
+        }
+        let value = validate(p, value)?;
+        self.values.insert(identifier.to_string(), value);
+        if !p.update.is_empty() {
+            self.pending_updates.push(p.update.to_string());
+        }
+        Ok(())
+    }
+
+    /// Boolean flag view of an sdna bitfield property: the stored bool
+    /// plus its declared flag expression.
+    pub fn flag_state(&self, identifier: &str) -> Result<(bool, &'static str), RnaError> {
+        let p = property_def(&self.struct_name, identifier)
+            .ok_or_else(|| RnaError::UnknownProperty(identifier.to_string()))?;
+        match self.get(identifier)? {
+            Value::Bool(b) => Ok((*b, p.sdna_flag_expr)),
+            _ => Err(RnaError::TypeMismatch { property: identifier.to_string(), expected: PropKind::Bool }),
+        }
+    }
+}
+
+/// Validate (and clamp-free reject) a value against a property def.
+/// Hard ranges reject; soft ranges are UI-only and do not reject.
+pub fn validate(p: &PropertyDef, value: Value) -> Result<Value, RnaError> {
+    let mismatch = || RnaError::TypeMismatch { property: p.identifier.to_string(), expected: p.kind };
+    let in_range = |v: f64| {
+        p.range.0.map_or(true, |lo| v >= lo) && p.range.1.map_or(true, |hi| v <= hi)
+    };
+    match (p.kind, &value) {
+        (PropKind::Bool, Value::Bool(_)) => Ok(value),
+        (PropKind::Int, Value::Int(v)) => {
+            if in_range(*v as f64) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Float(v)) => {
+            if in_range(*v) { Ok(value) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::Float, Value::Int(v)) => {
+            let f = *v as f64;
+            if in_range(f) { Ok(Value::Float(f)) } else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::String, Value::Str(_)) => Ok(value),
+        (PropKind::Enum, Value::Enum(item)) => {
+            match enum_table(p.enum_items) {
+                Some(items) if enum_item_by_identifier(items, item).is_none() => {
+                    Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: item.clone() })
+                }
+                _ => Ok(value),
+            }
+        }
+        (PropKind::Enum, Value::Int(v)) => {
+            // Setting an enum by numeric value resolves to its identifier.
+            match enum_table(p.enum_items).and_then(|items| enum_item_by_value(items, *v)) {
+                Some(item) => Ok(Value::Enum(item.identifier.to_string())),
+                None => Err(RnaError::UnknownEnumItem { property: p.identifier.to_string(), item: v.to_string() }),
+            }
+        }
+        (PropKind::Pointer, Value::Pointer(_)) => Ok(value),
+        (PropKind::Collection, Value::Collection(_)) => Ok(value),
+        (PropKind::BoolArray, Value::BoolArray(a)) => check_len(p, a.len()).map(|_| value),
+        (PropKind::IntArray, Value::IntArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v as f64)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        (PropKind::FloatArray, Value::FloatArray(a)) => {
+            check_len(p, a.len())?;
+            if a.iter().all(|v| in_range(*v)) { Ok(value) }
+            else { Err(RnaError::OutOfRange { property: p.identifier.to_string() }) }
+        }
+        _ => Err(mismatch()),
+    }
+}
+
+fn check_len(p: &PropertyDef, got: usize) -> Result<(), RnaError> {
+    match p.array_len {
+        Some(expected) if expected != got => Err(RnaError::WrongArrayLength {
+            property: p.identifier.to_string(), expected, got,
+        }),
+        _ => Ok(()),
+    }
+}
+
+/// Enum item tables defined in this file (aliases included).
+pub static ENUM_TABLES: &[(&str, &[EnumItem])] = &[
+    ("blend_type_items", &[
+        EnumItem { value: Some(0), value_expr: "MTEX_BLEND", identifier: "MIX", icon: Some(0), name: "Mix", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(5), value_expr: "MTEX_DARK", identifier: "DARKEN", icon: Some(0), name: "Darken", description: "" },
+        EnumItem { value: Some(1), value_expr: "MTEX_MUL", identifier: "MULTIPLY", icon: Some(0), name: "Multiply", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(7), value_expr: "MTEX_LIGHT", identifier: "LIGHTEN", icon: Some(0), name: "Lighten", description: "" },
+        EnumItem { value: Some(8), value_expr: "MTEX_SCREEN", identifier: "SCREEN", icon: Some(0), name: "Screen", description: "" },
+        EnumItem { value: Some(2), value_expr: "MTEX_ADD", identifier: "ADD", icon: Some(0), name: "Add", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(9), value_expr: "MTEX_OVERLAY", identifier: "OVERLAY", icon: Some(0), name: "Overlay", description: "" },
+        EnumItem { value: Some(15), value_expr: "MTEX_SOFT_LIGHT", identifier: "SOFT_LIGHT", icon: Some(0), name: "Soft Light", description: "" },
+        EnumItem { value: Some(16), value_expr: "MTEX_LIN_LIGHT", identifier: "LINEAR_LIGHT", icon: Some(0), name: "Linear Light", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(6), value_expr: "MTEX_DIFF", identifier: "DIFFERENCE", icon: Some(0), name: "Difference", description: "" },
+        EnumItem { value: Some(3), value_expr: "MTEX_SUB", identifier: "SUBTRACT", icon: Some(0), name: "Subtract", description: "" },
+        EnumItem { value: Some(4), value_expr: "MTEX_DIV", identifier: "DIVIDE", icon: Some(0), name: "Divide", description: "" },
+        EnumItem { value: Some(0), value_expr: "0", identifier: "", icon: Some(0), name: "", description: "" },
+        EnumItem { value: Some(10), value_expr: "MTEX_BLEND_HUE", identifier: "HUE", icon: Some(0), name: "Hue", description: "" },
+        EnumItem { value: Some(11), value_expr: "MTEX_BLEND_SAT", identifier: "SATURATION", icon: Some(0), name: "Saturation", description: "" },
+        EnumItem { value: Some(13), value_expr: "MTEX_BLEND_COLOR", identifier: "COLOR", icon: Some(0), name: "Color", description: "" },
+        EnumItem { value: Some(12), value_expr: "MTEX_BLEND_VAL", identifier: "VALUE", icon: Some(0), name: "Value", description: "" },
+    ]),
+    ("prop_blend_progression", &[
+        EnumItem { value: Some(0), value_expr: "TEX_LIN", identifier: "LINEAR", icon: Some(0), name: "Linear", description: "Create a linear progression" },
+        EnumItem { value: Some(1), value_expr: "TEX_QUAD", identifier: "QUADRATIC", icon: Some(0), name: "Quadratic", description: "Create a quadratic progression" },
+        EnumItem { value: Some(2), value_expr: "TEX_EASE", identifier: "EASING", icon: Some(0), name: "Easing", description: "Create a progression easing from one step to the next" },
+        EnumItem { value: Some(3), value_expr: "TEX_DIAG", identifier: "DIAGONAL", icon: Some(0), name: "Diagonal", description: "Create a diagonal progression" },
+        EnumItem { value: Some(4), value_expr: "TEX_SPHERE", identifier: "SPHERICAL", icon: Some(0), name: "Spherical", description: "Create a spherical progression" },
+        EnumItem { value: Some(5), value_expr: "TEX_HALO", identifier: "QUADRATIC_SPHERE", icon: Some(0), name: "Quadratic Sphere", description: "Create a quadratic progression in the shape of a sphere" },
+        EnumItem { value: Some(6), value_expr: "TEX_RAD", identifier: "RADIAL", icon: Some(0), name: "Radial", description: "Create a radial progression" },
+    ]),
+    ("prop_clouds_stype", &[
+        EnumItem { value: Some(0), value_expr: "TEX_DEFAULT", identifier: "GRAYSCALE", icon: Some(0), name: "Grayscale", description: "" },
+        EnumItem { value: Some(1), value_expr: "TEX_COLOR", identifier: "COLOR", icon: Some(0), name: "Color", description: "" },
+    ]),
+    ("prop_coloring_items", &[
+        EnumItem { value: Some(0), value_expr: "TEX_INTENSITY", identifier: "INTENSITY", icon: Some(0), name: "Intensity", description: "Only calculate intensity" },
+        EnumItem { value: Some(1), value_expr: "TEX_COL1", identifier: "POSITION", icon: Some(0), name: "Position", description: "Color cells by position" },
+        EnumItem { value: Some(2), value_expr: "TEX_COL2", identifier: "POSITION_OUTLINE", icon: Some(0), name: "Position and Outline", description: "Use position plus an outline based on F2-F1" },
+        EnumItem { value: Some(3), value_expr: "TEX_COL3", identifier: "POSITION_OUTLINE_INTENSITY", icon: Some(0), name: "Position, Outline, and Intensity", description: "Multiply position and outline by intensity" },
+    ]),
+    ("prop_distance_metric_items", &[
+        EnumItem { value: Some(0), value_expr: "TEX_DISTANCE", identifier: "DISTANCE", icon: Some(0), name: "Actual Distance", description: "sqrt(x*x+y*y+z*z)" },
+        EnumItem { value: Some(1), value_expr: "TEX_DISTANCE_SQUARED", identifier: "DISTANCE_SQUARED", icon: Some(0), name: "Distance Squared", description: "(x*x+y*y+z*z)" },
+        EnumItem { value: Some(2), value_expr: "TEX_MANHATTAN", identifier: "MANHATTAN", icon: Some(0), name: "Manhattan", description: "The length of the distance in axial directions" },
+        EnumItem { value: Some(3), value_expr: "TEX_CHEBYCHEV", identifier: "CHEBYCHEV", icon: Some(0), name: "Chebychev", description: "The length of the longest Axial journey" },
+        EnumItem { value: Some(4), value_expr: "TEX_MINKOVSKY_HALF", identifier: "MINKOVSKY_HALF", icon: Some(0), name: "Minkowski 1/2", description: "Set Minkowski variable to 0.5" },
+        EnumItem { value: Some(5), value_expr: "TEX_MINKOVSKY_FOUR", identifier: "MINKOVSKY_FOUR", icon: Some(0), name: "Minkowski 4", description: "Set Minkowski variable to 4" },
+        EnumItem { value: Some(6), value_expr: "TEX_MINKOVSKY", identifier: "MINKOVSKY", icon: Some(0), name: "Minkowski", description: "" },
+    ]),
+    ("prop_flip_axis_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "HORIZONTAL", icon: Some(0), name: "Horizontal", description: "No flipping" },
+        EnumItem { value: Some(2), value_expr: "TEX_FLIPBLEND", identifier: "VERTICAL", icon: Some(0), name: "Vertical", description: "Flip the texture's X and Y axis" },
+    ]),
+    ("prop_image_extension", &[
+        EnumItem { value: Some(1), value_expr: "TEX_EXTEND", identifier: "EXTEND", icon: Some(0), name: "Extend", description: "Extend by repeating edge pixels of the image" },
+        EnumItem { value: Some(2), value_expr: "TEX_CLIP", identifier: "CLIP", icon: Some(0), name: "Clip", description: "Clip to image size and set exterior pixels as transparent" },
+        EnumItem { value: Some(4), value_expr: "TEX_CLIPCUBE", identifier: "CLIP_CUBE", icon: Some(0), name: "Clip Cube", description: "Clip to cubic-shaped area around the image and set exterior pixels as transparent" },
+        EnumItem { value: Some(3), value_expr: "TEX_REPEAT", identifier: "REPEAT", icon: Some(0), name: "Repeat", description: "Cause the image to repeat horizontally and vertically" },
+        EnumItem { value: Some(5), value_expr: "TEX_CHECKER", identifier: "CHECKER", icon: Some(0), name: "Checker", description: "Cause the image to repeat in checker board pattern" },
+    ]),
+    ("prop_mapping_items", &[
+        EnumItem { value: Some(0), value_expr: "MTEX_FLAT", identifier: "FLAT", icon: Some(0), name: "Flat", description: "Map X and Y coordinates directly" },
+        EnumItem { value: Some(1), value_expr: "MTEX_CUBE", identifier: "CUBE", icon: Some(0), name: "Cube", description: "Map using the normal vector" },
+        EnumItem { value: Some(2), value_expr: "MTEX_TUBE", identifier: "TUBE", icon: Some(0), name: "Tube", description: "Map with Z as central axis" },
+        EnumItem { value: Some(3), value_expr: "MTEX_SPHERE", identifier: "SPHERE", icon: Some(0), name: "Sphere", description: "Map with Z as central axis" },
+    ]),
+    ("prop_marble_noisebasis2", &[
+        EnumItem { value: Some(0), value_expr: "TEX_SIN", identifier: "SIN", icon: Some(0), name: "Sin", description: "Use a sine wave to produce bands" },
+        EnumItem { value: Some(1), value_expr: "TEX_SAW", identifier: "SAW", icon: Some(0), name: "Saw", description: "Use a saw wave to produce bands" },
+        EnumItem { value: Some(2), value_expr: "TEX_TRI", identifier: "TRI", icon: Some(0), name: "Tri", description: "Use a triangle wave to produce bands" },
+    ]),
+    ("prop_marble_stype", &[
+        EnumItem { value: Some(0), value_expr: "TEX_SOFT", identifier: "SOFT", icon: Some(0), name: "Soft", description: "Use soft marble" },
+        EnumItem { value: Some(1), value_expr: "TEX_SHARP", identifier: "SHARP", icon: Some(0), name: "Sharp", description: "Use more clearly defined marble" },
+        EnumItem { value: Some(2), value_expr: "TEX_SHARPER", identifier: "SHARPER", icon: Some(0), name: "Sharper", description: "Use very clearly defined marble" },
+    ]),
+    ("prop_musgrave_type", &[
+        EnumItem { value: Some(0), value_expr: "TEX_MFRACTAL", identifier: "MULTIFRACTAL", icon: Some(0), name: "Multifractal", description: "Use Perlin noise as a basis" },
+        EnumItem { value: Some(1), value_expr: "TEX_RIDGEDMF", identifier: "RIDGED_MULTIFRACTAL", icon: Some(0), name: "Ridged Multifractal", description: "Use Perlin noise with inflection as a basis" },
+        EnumItem { value: Some(2), value_expr: "TEX_HYBRIDMF", identifier: "HYBRID_MULTIFRACTAL", icon: Some(0), name: "Hybrid Multifractal", description: "Use Perlin noise as a basis, with extended controls" },
+        EnumItem { value: Some(3), value_expr: "TEX_FBM", identifier: "FBM", icon: Some(0), name: "fBM", description: "Fractal Brownian Motion, use Brownian noise as a basis" },
+        EnumItem { value: Some(4), value_expr: "TEX_HTERRAIN", identifier: "HETERO_TERRAIN", icon: Some(0), name: "Hetero Terrain", description: "Similar to multifractal" },
+    ]),
+    ("prop_noise_basis_items", &[
+        EnumItem { value: Some(0), value_expr: "TEX_BLENDER", identifier: "BLENDER_ORIGINAL", icon: Some(0), name: "Blender Original", description: "Noise algorithm - Blender original: Smooth interpolated noise" },
+        EnumItem { value: Some(1), value_expr: "TEX_STDPERLIN", identifier: "ORIGINAL_PERLIN", icon: Some(0), name: "Original Perlin", description: "Noise algorithm - Original Perlin: Smooth interpolated noise" },
+        EnumItem { value: Some(2), value_expr: "TEX_NEWPERLIN", identifier: "IMPROVED_PERLIN", icon: Some(0), name: "Improved Perlin", description: "Noise algorithm - Improved Perlin: Smooth interpolated noise" },
+        EnumItem { value: Some(3), value_expr: "TEX_VORONOI_F1", identifier: "VORONOI_F1", icon: Some(0), name: "Voronoi F1", description: "Noise algorithm - Voronoi F1: Returns distance to the closest feature point" },
+        EnumItem { value: Some(4), value_expr: "TEX_VORONOI_F2", identifier: "VORONOI_F2", icon: Some(0), name: "Voronoi F2", description: "Noise algorithm - Voronoi F2: Returns distance to the 2nd closest feature point" },
+        EnumItem { value: Some(5), value_expr: "TEX_VORONOI_F3", identifier: "VORONOI_F3", icon: Some(0), name: "Voronoi F3", description: "Noise algorithm - Voronoi F3: Returns distance to the 3rd closest feature point" },
+        EnumItem { value: Some(6), value_expr: "TEX_VORONOI_F4", identifier: "VORONOI_F4", icon: Some(0), name: "Voronoi F4", description: "Noise algorithm - Voronoi F4: Returns distance to the 4th closest feature point" },
+        EnumItem { value: Some(7), value_expr: "TEX_VORONOI_F2F1", identifier: "VORONOI_F2_F1", icon: Some(0), name: "Voronoi F2-F1", description: "Noise algorithm - Voronoi F1-F2" },
+        EnumItem { value: Some(8), value_expr: "TEX_VORONOI_CRACKLE", identifier: "VORONOI_CRACKLE", icon: Some(0), name: "Voronoi Crackle", description: "Noise algorithm - Voronoi Crackle: Voronoi tessellation with sharp edges" },
+        EnumItem { value: Some(14), value_expr: "TEX_CELLNOISE", identifier: "CELL_NOISE", icon: Some(0), name: "Cell Noise", description: "Noise algorithm - Cell Noise: Square cell tessellation" },
+    ]),
+    ("prop_noise_type", &[
+        EnumItem { value: Some(0), value_expr: "TEX_NOISESOFT", identifier: "SOFT_NOISE", icon: Some(0), name: "Soft", description: "Generate soft noise (smooth transitions)" },
+        EnumItem { value: Some(1), value_expr: "TEX_NOISEPERL", identifier: "HARD_NOISE", icon: Some(0), name: "Hard", description: "Generate hard noise (sharp transitions)" },
+    ]),
+    ("prop_stucci_stype", &[
+        EnumItem { value: Some(0), value_expr: "TEX_PLASTIC", identifier: "PLASTIC", icon: Some(0), name: "Plastic", description: "Use standard stucci" },
+        EnumItem { value: Some(1), value_expr: "TEX_WALLIN", identifier: "WALL_IN", icon: Some(0), name: "Wall In", description: "Create Dimples" },
+        EnumItem { value: Some(2), value_expr: "TEX_WALLOUT", identifier: "WALL_OUT", icon: Some(0), name: "Wall Out", description: "Create Ridges" },
+    ]),
+    ("prop_wood_noisebasis2", &[
+        EnumItem { value: Some(0), value_expr: "TEX_SIN", identifier: "SIN", icon: Some(0), name: "Sine", description: "Use a sine wave to produce bands" },
+        EnumItem { value: Some(1), value_expr: "TEX_SAW", identifier: "SAW", icon: Some(0), name: "Saw", description: "Use a saw wave to produce bands" },
+        EnumItem { value: Some(2), value_expr: "TEX_TRI", identifier: "TRI", icon: Some(0), name: "Tri", description: "Use a triangle wave to produce bands" },
+    ]),
+    ("prop_wood_stype", &[
+        EnumItem { value: Some(0), value_expr: "TEX_BAND", identifier: "BANDS", icon: Some(0), name: "Bands", description: "Use standard wood texture in bands" },
+        EnumItem { value: Some(1), value_expr: "TEX_RING", identifier: "RINGS", icon: Some(0), name: "Rings", description: "Use wood texture in rings" },
+        EnumItem { value: Some(2), value_expr: "TEX_BANDNOISE", identifier: "BANDNOISE", icon: Some(0), name: "Band Noise", description: "Add noise to standard wood" },
+        EnumItem { value: Some(3), value_expr: "TEX_RINGNOISE", identifier: "RINGNOISE", icon: Some(0), name: "Ring Noise", description: "Add noise to rings" },
+    ]),
+    ("prop_xyz_mapping_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "NONE", icon: Some(0), name: "None", description: "" },
+        EnumItem { value: Some(1), value_expr: "1", identifier: "X", icon: Some(0), name: "X", description: "" },
+        EnumItem { value: Some(2), value_expr: "2", identifier: "Y", icon: Some(0), name: "Y", description: "" },
+        EnumItem { value: Some(3), value_expr: "3", identifier: "Z", icon: Some(0), name: "Z", description: "" },
+    ]),
+    ("rna_enum_texture_type_items", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "NONE", icon: Some(0), name: "None", description: "" },
+        EnumItem { value: Some(5), value_expr: "TEX_BLEND", identifier: "BLEND", icon: None, name: "Blend", description: "Procedural - create a ramp texture" },
+        EnumItem { value: Some(1), value_expr: "TEX_CLOUDS", identifier: "CLOUDS", icon: None, name: "Clouds", description: "Procedural - create a cloud-like fractal noise texture" },
+        EnumItem { value: Some(13), value_expr: "TEX_DISTNOISE", identifier: "DISTORTED_NOISE", icon: None, name: "Distorted Noise", description: "Procedural - noise texture distorted by two noise algorithms" },
+        EnumItem { value: Some(8), value_expr: "TEX_IMAGE", identifier: "IMAGE", icon: None, name: "Image or Movie", description: "Allow for images or movies to be used as textures" },
+        EnumItem { value: Some(4), value_expr: "TEX_MAGIC", identifier: "MAGIC", icon: None, name: "Magic", description: "Procedural - color texture based on trigonometric functions" },
+        EnumItem { value: Some(3), value_expr: "TEX_MARBLE", identifier: "MARBLE", icon: None, name: "Marble", description: "Procedural - marble-like noise texture with wave generated bands" },
+        EnumItem { value: Some(11), value_expr: "TEX_MUSGRAVE", identifier: "MUSGRAVE", icon: None, name: "Musgrave", description: "Procedural - highly flexible fractal noise texture" },
+        EnumItem { value: Some(7), value_expr: "TEX_NOISE", identifier: "NOISE", icon: None, name: "Noise", description: "" },
+        EnumItem { value: Some(6), value_expr: "TEX_STUCCI", identifier: "STUCCI", icon: None, name: "Stucci", description: "Procedural - create a fractal noise texture" },
+        EnumItem { value: Some(12), value_expr: "TEX_VORONOI", identifier: "VORONOI", icon: None, name: "Voronoi", description: "Procedural - create cell-like patterns based on Worley noise" },
+        EnumItem { value: Some(2), value_expr: "TEX_WOOD", identifier: "WOOD", icon: None, name: "Wood", description: "Procedural - wave generated bands or rings, with optional noise" },
+    ]),
+    ("rna_enum_texture_type_items_data", &[
+        EnumItem { value: Some(0), value_expr: "0", identifier: "NONE", icon: Some(0), name: "None", description: "" },
+        EnumItem { value: Some(5), value_expr: "TEX_BLEND", identifier: "BLEND", icon: None, name: "Blend", description: "Procedural - create a ramp texture" },
+        EnumItem { value: Some(1), value_expr: "TEX_CLOUDS", identifier: "CLOUDS", icon: None, name: "Clouds", description: "Procedural - create a cloud-like fractal noise texture" },
+        EnumItem { value: Some(13), value_expr: "TEX_DISTNOISE", identifier: "DISTORTED_NOISE", icon: None, name: "Distorted Noise", description: "Procedural - noise texture distorted by two noise algorithms" },
+        EnumItem { value: Some(8), value_expr: "TEX_IMAGE", identifier: "IMAGE", icon: None, name: "Image or Movie", description: "Allow for images or movies to be used as textures" },
+        EnumItem { value: Some(4), value_expr: "TEX_MAGIC", identifier: "MAGIC", icon: None, name: "Magic", description: "Procedural - color texture based on trigonometric functions" },
+        EnumItem { value: Some(3), value_expr: "TEX_MARBLE", identifier: "MARBLE", icon: None, name: "Marble", description: "Procedural - marble-like noise texture with wave generated bands" },
+        EnumItem { value: Some(11), value_expr: "TEX_MUSGRAVE", identifier: "MUSGRAVE", icon: None, name: "Musgrave", description: "Procedural - highly flexible fractal noise texture" },
+        EnumItem { value: Some(7), value_expr: "TEX_NOISE", identifier: "NOISE", icon: None, name: "Noise", description: "" },
+        EnumItem { value: Some(6), value_expr: "TEX_STUCCI", identifier: "STUCCI", icon: None, name: "Stucci", description: "Procedural - create a fractal noise texture" },
+        EnumItem { value: Some(12), value_expr: "TEX_VORONOI", identifier: "VORONOI", icon: None, name: "Voronoi", description: "Procedural - create cell-like patterns based on Worley noise" },
+        EnumItem { value: Some(2), value_expr: "TEX_WOOD", identifier: "WOOD", icon: None, name: "Wood", description: "Procedural - wave generated bands or rings, with optional noise" },
+    ]),
+];
+
+/// Struct definitions declared in this file, in declaration order.
+pub static STRUCTS: &[StructDef] = &[
+    StructDef {
+        name: "TexMapping", parent: "", label: "Texture Mapping",
+        description: "Texture coordinate mapping settings", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "vector_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "Type of vector that the mapping transforms", sdna: "type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_mapping_type_items", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "translation", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(3), label: "Location", description: "", sdna: "loc", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "1", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "rotation", kind: PropKind::FloatArray, subtype: "PROP_EULER", array_len: Some(3), label: "Rotation", description: "", sdna: "rot", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "100", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "scale", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(3), label: "Scale", description: "", sdna: "size", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &["proportional"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "min", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(3), label: "Minimum", description: "Minimum value for clipping", sdna: "min", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "max", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(3), label: "Maximum", description: "Maximum value for clipping", sdna: "max", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_min", kind: PropKind::Bool, subtype: "", array_len: None, label: "Has Minimum", description: "Whether to use minimum clipping value", sdna: "flag", sdna_flag_expr: "TEXMAP_CLIP_MIN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_max", kind: PropKind::Bool, subtype: "", array_len: None, label: "Has Maximum", description: "Whether to use maximum clipping value", sdna: "flag", sdna_flag_expr: "TEXMAP_CLIP_MAX", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mapping_x", kind: PropKind::Enum, subtype: "", array_len: None, label: "X Mapping", description: "", sdna: "projx", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_xyz_mapping_items", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mapping_y", kind: PropKind::Enum, subtype: "", array_len: None, label: "Y Mapping", description: "", sdna: "projy", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_xyz_mapping_items", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mapping_z", kind: PropKind::Enum, subtype: "", array_len: None, label: "Z Mapping", description: "", sdna: "projz", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_xyz_mapping_items", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "mapping", kind: PropKind::Enum, subtype: "", array_len: None, label: "Mapping", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_mapping_items", struct_type: "", update: "\"rna_Texture_mapping_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_IMAGE", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ColorMapping", parent: "", label: "Color Mapping",
+        description: "Color mapping settings", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "use_color_ramp", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Color Ramp", description: "Toggle color ramp operations", sdna: "flag", sdna_flag_expr: "COLORMAP_USE_RAMP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "color_ramp", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Color Ramp", description: "", sdna: "coba", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ColorRamp", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "brightness", kind: PropKind::Float, subtype: "", array_len: None, label: "Brightness", description: "Adjust the brightness of the texture", sdna: "bright", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "contrast", kind: PropKind::Float, subtype: "", array_len: None, label: "Contrast", description: "Adjust the contrast of the texture", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(5.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &["range_expr:0.0, 5"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "saturation", kind: PropKind::Float, subtype: "", array_len: None, label: "Saturation", description: "Adjust the saturation of colors in the texture", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "blend_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Blend Type", description: "Mode used to mix with texture output color", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "blend_type_items", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_COLOR", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "blend_color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Color", description: "Blend color to mix with texture output color", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "blend_factor", kind: PropKind::Float, subtype: "", array_len: None, label: "Blend Factor", description: "", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Color_mapping_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "TextureSlot", parent: "", label: "Texture Slot",
+        description: "Texture slot defining the mapping and influence of a texture", sdna: "MTex", icon_expr: "ICON_TEXTURE_DATA",
+        extra: &["path_func(\"rna_TextureSlot_path\")"],
+        properties: &[
+            PropertyDef { identifier: "texture", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Texture", description: "Texture data-block used by this texture slot", sdna: "tex", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Texture", update: "NC_MATERIAL | ND_SHADING_LINKS, \"rna_TextureSlotTexture_update\"", funcs: &[], flags: &["editable", "context_update", "overridable_library"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "name", kind: PropKind::String, subtype: "", array_len: None, label: "Name", description: "Texture slot name", sdna: "", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &["\"rna_TextureSlot_name_get\"", "\"rna_TextureSlot_name_length\""], flags: &["editable(false)", "context_update", "name_property"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "offset", kind: PropKind::FloatArray, subtype: "PROP_TRANSLATION", array_len: Some(3), label: "Offset", description: "Fine tune of the texture mapping X, Y and Z locations", sdna: "ofs", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-10.0), Some(10.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "RNA_TRANSLATION_PREC_DEFAULT" },
+            PropertyDef { identifier: "scale", kind: PropKind::FloatArray, subtype: "PROP_XYZ", array_len: Some(3), label: "Size", description: "Set scaling for the texture's X, Y and Z sizes", sdna: "size", sdna_flag_expr: "", range: (None, None), soft_range: (Some(-100.0), Some(100.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &[], flags: &["proportional", "context_update"], translation_context: "", icon_expr: "", step: "", precision: "2" },
+            PropertyDef { identifier: "color", kind: PropKind::FloatArray, subtype: "PROP_COLOR", array_len: Some(3), label: "Color", description: "Default color for textures that don't return RGB or when RGB to intensity is enabled", sdna: "r", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "blend_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Blend Type", description: "Mode used to apply the texture", sdna: "blendtype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "blend_type_items", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &[], flags: &["context_update"], translation_context: "BLT_I18NCONTEXT_COLOR", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "default_value", kind: PropKind::Float, subtype: "", array_len: None, label: "Default Value", description: "Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard", sdna: "def_var", sdna_flag_expr: "", range: (None, None), soft_range: (Some(0.0), Some(1.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "output_node", kind: PropKind::Enum, subtype: "", array_len: None, label: "Output Node", description: "Which output node to use, for node-based textures", sdna: "which_output", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_dummy_DEFAULT_items", struct_type: "", update: "\"rna_TextureSlot_update\"", funcs: &["\"rna_TextureSlot_output_node_get\"", "nullptr", "\"rna_TextureSlot_output_node_itemf\""], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "helper:rna_def_filter_common", parent: "", label: "",
+        description: "", sdna: "", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "filter_size", kind: PropKind::Float, subtype: "", array_len: None, label: "Filter Size", description: "Multiply the filter size used by interpolation", sdna: "filtersize", sdna_flag_expr: "", range: (Some(0.1), Some(50.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.1, 50.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "CloudsTexture", parent: "Texture", label: "Clouds Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_depth", kind: PropKind::Int, subtype: "", array_len: None, label: "Noise Depth", description: "Depth of the cloud calculation", sdna: "noisedepth", sdna_flag_expr: "", range: (Some(0.0), Some(30.0)), soft_range: (Some(0.0), Some(24.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &["range_expr:0, 30"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Type", description: "", sdna: "noisetype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_type", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "cloud_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Color", description: "Determine whether Noise returns grayscale or RGB values", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_clouds_stype", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "WoodTexture", parent: "Texture", label: "Wood Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "turbulence", kind: PropKind::Float, subtype: "", array_len: None, label: "Turbulence", description: "Turbulence of the bandnoise and ringnoise types", sdna: "turbul", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(200.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "2" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Type", description: "", sdna: "noisetype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_type", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "wood_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pattern", description: "", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_wood_stype", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_TEXTURE", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_basis_2", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis 2", description: "", sdna: "noisebasis2", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_wood_noisebasis2", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MarbleTexture", parent: "Texture", label: "Marble Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "turbulence", kind: PropKind::Float, subtype: "", array_len: None, label: "Turbulence", description: "Turbulence of the bandnoise and ringnoise types", sdna: "turbul", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(200.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "2" },
+            PropertyDef { identifier: "noise_depth", kind: PropKind::Int, subtype: "", array_len: None, label: "Noise Depth", description: "Depth of the cloud calculation", sdna: "noisedepth", sdna_flag_expr: "", range: (Some(0.0), Some(30.0)), soft_range: (Some(0.0), Some(24.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 30"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Type", description: "", sdna: "noisetype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_type", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "marble_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pattern", description: "", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_marble_stype", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_TEXTURE", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_basis_2", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis 2", description: "", sdna: "noisebasis2", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_marble_noisebasis2", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MagicTexture", parent: "Texture", label: "Magic Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "turbulence", kind: PropKind::Float, subtype: "", array_len: None, label: "Turbulence", description: "Turbulence of the noise", sdna: "turbul", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(200.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "2" },
+            PropertyDef { identifier: "noise_depth", kind: PropKind::Int, subtype: "", array_len: None, label: "Noise Depth", description: "Depth of the noise", sdna: "noisedepth", sdna_flag_expr: "", range: (Some(0.0), Some(30.0)), soft_range: (Some(0.0), Some(24.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 30"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "BlendTexture", parent: "Texture", label: "Blend Texture",
+        description: "Procedural color blending texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "progression", kind: PropKind::Enum, subtype: "", array_len: None, label: "Progression", description: "Style of the color blending", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_blend_progression", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_flip_axis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Flip Axis", description: "Flip the texture's X and Y axis", sdna: "flag", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_flip_axis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &["sdna_bitflag"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "StucciTexture", parent: "Texture", label: "Stucci Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "turbulence", kind: PropKind::Float, subtype: "", array_len: None, label: "Turbulence", description: "Turbulence of the noise", sdna: "turbul", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(200.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "", precision: "2" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Type", description: "", sdna: "noisetype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_type", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "stucci_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Pattern", description: "", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_stucci_stype", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_TEXTURE", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "NoiseTexture", parent: "Texture", label: "Noise Texture",
+        description: "Procedural noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "ImageTexture", parent: "Texture", label: "Image Texture",
+        description: "", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "use_interpolation", kind: PropKind::Bool, subtype: "", array_len: None, label: "Interpolation", description: "Interpolate pixels using selected filter", sdna: "imaflag", sdna_flag_expr: "TEX_INTERPOL", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_flip_axis", kind: PropKind::Bool, subtype: "", array_len: None, label: "Flip Axis", description: "Flip the texture's X and Y axis", sdna: "imaflag", sdna_flag_expr: "TEX_IMAROT", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_alpha", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Alpha", description: "Use the alpha channel information in the image", sdna: "imaflag", sdna_flag_expr: "TEX_USEALPHA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_calculate_alpha", kind: PropKind::Bool, subtype: "", array_len: None, label: "Calculate Alpha", description: "Calculate an alpha channel based on RGB values in the image", sdna: "imaflag", sdna_flag_expr: "TEX_CALCALPHA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "invert_alpha", kind: PropKind::Bool, subtype: "", array_len: None, label: "Invert Alpha", description: "Invert all the alpha values in the image", sdna: "flag", sdna_flag_expr: "TEX_NEGALPHA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "extension", kind: PropKind::Enum, subtype: "", array_len: None, label: "Extension", description: "How the image is extrapolated past its original bounds", sdna: "extend", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_image_extension", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "BLT_I18NCONTEXT_ID_IMAGE", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "repeat_x", kind: PropKind::Int, subtype: "", array_len: None, label: "Repeat X", description: "Repetition multiplier in the X direction", sdna: "xrepeat", sdna_flag_expr: "", range: (Some(1.0), Some(512.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:1, 512"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "repeat_y", kind: PropKind::Int, subtype: "", array_len: None, label: "Repeat Y", description: "Repetition multiplier in the Y direction", sdna: "yrepeat", sdna_flag_expr: "", range: (Some(1.0), Some(512.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:1, 512"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_mirror_x", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mirror X", description: "Mirror the image repetition on the X direction", sdna: "flag", sdna_flag_expr: "TEX_REPEAT_XMIR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_mirror_y", kind: PropKind::Bool, subtype: "", array_len: None, label: "Mirror Y", description: "Mirror the image repetition on the Y direction", sdna: "flag", sdna_flag_expr: "TEX_REPEAT_YMIR", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_checker_odd", kind: PropKind::Bool, subtype: "", array_len: None, label: "Checker Odd", description: "Odd checker tiles", sdna: "flag", sdna_flag_expr: "TEX_CHECKER_ODD", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_checker_even", kind: PropKind::Bool, subtype: "", array_len: None, label: "Checker Even", description: "Even checker tiles", sdna: "flag", sdna_flag_expr: "TEX_CHECKER_EVEN", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "checker_distance", kind: PropKind::Float, subtype: "", array_len: None, label: "Checker Distance", description: "Distance between checker tiles", sdna: "checkerdist", sdna_flag_expr: "", range: (Some(0.0), Some(0.99)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0, 0.99"], translation_context: "", icon_expr: "", step: "0.1", precision: "2" },
+            PropertyDef { identifier: "crop_min_x", kind: PropKind::Float, subtype: "", array_len: None, label: "Crop Minimum X", description: "Minimum X value to crop the image", sdna: "cropxmin", sdna_flag_expr: "", range: (Some(-10.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-10.0, 10.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "crop_min_y", kind: PropKind::Float, subtype: "", array_len: None, label: "Crop Minimum Y", description: "Minimum Y value to crop the image", sdna: "cropymin", sdna_flag_expr: "", range: (Some(-10.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-10.0, 10.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "crop_max_x", kind: PropKind::Float, subtype: "", array_len: None, label: "Crop Maximum X", description: "Maximum X value to crop the image", sdna: "cropxmax", sdna_flag_expr: "", range: (Some(-10.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-10.0, 10.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "crop_max_y", kind: PropKind::Float, subtype: "", array_len: None, label: "Crop Maximum Y", description: "Maximum Y value to crop the image", sdna: "cropymax", sdna_flag_expr: "", range: (Some(-10.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-10.0, 10.0"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "image", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Image", description: "", sdna: "ima", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "Image", update: "\"rna_Texture_update\"", funcs: &["nullptr", "nullptr", "nullptr", "\"rna_Image_no_renderresult_or_viewer_poll\""], flags: &["editable", "overridable_library"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "image_user", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Image User", description: "Parameters defining which layer, pass and frame of the image is displayed", sdna: "iuser", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["never_null"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_normal_map", kind: PropKind::Bool, subtype: "", array_len: None, label: "Normal Map", description: "Use image RGB values for normal mapping", sdna: "imaflag", sdna_flag_expr: "TEX_NORMALMAP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "MusgraveTexture", parent: "Texture", label: "Musgrave",
+        description: "Procedural musgrave texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "musgrave_type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "Fractal noise algorithm", sdna: "stype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_musgrave_type", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "dimension_max", kind: PropKind::Float, subtype: "", array_len: None, label: "Highest Dimension", description: "Highest fractal dimension", sdna: "mg_H", sdna_flag_expr: "", range: (Some(0.0001), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, 2"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "lacunarity", kind: PropKind::Float, subtype: "", array_len: None, label: "Lacunarity", description: "Gap between successive frequencies", sdna: "mg_lacunarity", sdna_flag_expr: "", range: (Some(0.0), Some(6.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 6"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "octaves", kind: PropKind::Float, subtype: "", array_len: None, label: "Octaves", description: "Number of frequencies used", sdna: "mg_octaves", sdna_flag_expr: "", range: (Some(0.0), Some(8.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 8"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "offset", kind: PropKind::Float, subtype: "", array_len: None, label: "Offset", description: "The fractal offset", sdna: "mg_offset", sdna_flag_expr: "", range: (Some(0.0), Some(6.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 6"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "gain", kind: PropKind::Float, subtype: "", array_len: None, label: "Gain", description: "The gain multiplier", sdna: "mg_gain", sdna_flag_expr: "", range: (Some(0.0), Some(6.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 6"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_intensity", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Intensity", description: "Intensity of the noise", sdna: "ns_outscale", sdna_flag_expr: "", range: (Some(0.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 10"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "VoronoiTexture", parent: "Texture", label: "Voronoi",
+        description: "Procedural voronoi texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "weight_1", kind: PropKind::Float, subtype: "", array_len: None, label: "Weight 1", description: "Voronoi feature weight 1", sdna: "vn_w1", sdna_flag_expr: "", range: (Some(-2.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-2, 2"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight_2", kind: PropKind::Float, subtype: "", array_len: None, label: "Weight 2", description: "Voronoi feature weight 2", sdna: "vn_w2", sdna_flag_expr: "", range: (Some(-2.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-2, 2"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight_3", kind: PropKind::Float, subtype: "", array_len: None, label: "Weight 3", description: "Voronoi feature weight 3", sdna: "vn_w3", sdna_flag_expr: "", range: (Some(-2.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-2, 2"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "weight_4", kind: PropKind::Float, subtype: "", array_len: None, label: "Weight 4", description: "Voronoi feature weight 4", sdna: "vn_w4", sdna_flag_expr: "", range: (Some(-2.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:-2, 2"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "minkovsky_exponent", kind: PropKind::Float, subtype: "", array_len: None, label: "Minkowski Exponent", description: "Minkowski exponent", sdna: "vn_mexp", sdna_flag_expr: "", range: (Some(0.01), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.01, 10"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "distance_metric", kind: PropKind::Enum, subtype: "", array_len: None, label: "Distance Metric", description: "Algorithm used to calculate distance of sample points to feature points", sdna: "vn_distm", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_distance_metric_items", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "color_mode", kind: PropKind::Enum, subtype: "", array_len: None, label: "Coloring", description: "", sdna: "vn_coltype", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_coloring_items", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_intensity", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Intensity", description: "Scales the intensity of the noise", sdna: "ns_outscale", sdna_flag_expr: "", range: (Some(0.01), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.01, 10"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "DistortedNoiseTexture", parent: "Texture", label: "Distorted Noise",
+        description: "Procedural distorted noise texture", sdna: "Tex", icon_expr: "",
+        extra: &[],
+        properties: &[
+            PropertyDef { identifier: "distortion", kind: PropKind::Float, subtype: "", array_len: None, label: "Distortion Amount", description: "Amount of distortion", sdna: "dist_amount", sdna_flag_expr: "", range: (Some(0.0), Some(10.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 10"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_scale", kind: PropKind::Float, subtype: "", array_len: None, label: "Noise Size", description: "Scaling for noise input", sdna: "noisesize", sdna_flag_expr: "", range: (Some(0.0001), None), soft_range: (Some(0.0001), Some(2.0)), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0001, FLT_MAX"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+            PropertyDef { identifier: "noise_basis", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Basis", description: "Noise basis used for turbulence", sdna: "noisebasis2", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "noise_distortion", kind: PropKind::Enum, subtype: "", array_len: None, label: "Noise Distortion", description: "Noise basis for the distortion", sdna: "noisebasis", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "prop_noise_basis_items", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "nabla", kind: PropKind::Float, subtype: "", array_len: None, label: "Nabla", description: "Size of derivative offset used for calculating normal", sdna: "", sdna_flag_expr: "", range: (Some(0.001), Some(0.1)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.001, 0.1"], translation_context: "", icon_expr: "", step: "1", precision: "2" },
+        ],
+        functions: &[
+        ],
+    },
+    StructDef {
+        name: "Texture", parent: "ID", label: "Texture",
+        description: "Texture data-block used by materials, lights, worlds and brushes", sdna: "Tex", icon_expr: "ICON_TEXTURE_DATA",
+        extra: &["refine_func(\"rna_Texture_refine\")"],
+        properties: &[
+            PropertyDef { identifier: "type", kind: PropKind::Enum, subtype: "", array_len: None, label: "Type", description: "", sdna: "type", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "rna_enum_texture_type_items", struct_type: "", update: "\"rna_Texture_update\"", funcs: &["nullptr", "\"rna_Texture_type_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_clamp", kind: PropKind::Bool, subtype: "", array_len: None, label: "Clamp", description: "\"Set negative texture RGB and intensity values to zero, for some uses \"\n          \"like displacement this option can be disabled to get the full range\"", sdna: "flag", sdna_flag_expr: "TEX_NO_CLAMP", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["sdna_negative"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_color_ramp", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Color Ramp", description: "\"Map the texture intensity to the color ramp. \"\n          \"Note that the alpha value is used for image textures, \"\n          \"enable \\\"Calculate Alpha\\\" for images without an alpha channel.\"", sdna: "flag", sdna_flag_expr: "TEX_COLORBAND", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &["nullptr", "\"rna_Texture_use_color_ramp_set\""], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "color_ramp", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Color Ramp", description: "", sdna: "coba", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "ColorRamp", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "intensity", kind: PropKind::Float, subtype: "", array_len: None, label: "Brightness", description: "Adjust the brightness of the texture", sdna: "bright", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "contrast", kind: PropKind::Float, subtype: "", array_len: None, label: "Contrast", description: "Adjust the contrast of the texture", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(5.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0.0, 5"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "saturation", kind: PropKind::Float, subtype: "", array_len: None, label: "Saturation", description: "Adjust the saturation of colors in the texture", sdna: "", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "factor_red", kind: PropKind::Float, subtype: "", array_len: None, label: "Factor Red", description: "", sdna: "rfac", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "factor_green", kind: PropKind::Float, subtype: "", array_len: None, label: "Factor Green", description: "", sdna: "gfac", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "factor_blue", kind: PropKind::Float, subtype: "", array_len: None, label: "Factor Blue", description: "", sdna: "bfac", sdna_flag_expr: "", range: (Some(0.0), Some(2.0)), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &["range_expr:0, 2"], translation_context: "", icon_expr: "", step: "1", precision: "" },
+            PropertyDef { identifier: "use_preview_alpha", kind: PropKind::Bool, subtype: "", array_len: None, label: "Show Alpha", description: "Show Alpha in Preview Render", sdna: "flag", sdna_flag_expr: "TEX_PRV_ALPHA", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_update\"", funcs: &[], flags: &[], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "use_nodes", kind: PropKind::Bool, subtype: "", array_len: None, label: "Use Nodes", description: "Make this a node-based texture", sdna: "use_nodes", sdna_flag_expr: "1", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_use_nodes_update\"", funcs: &[], flags: &["context_update"], translation_context: "", icon_expr: "", step: "", precision: "" },
+            PropertyDef { identifier: "node_tree", kind: PropKind::Pointer, subtype: "", array_len: None, label: "Node Tree", description: "Node tree for node-based textures", sdna: "nodetree", sdna_flag_expr: "", range: (None, None), soft_range: (None, None), default: DefaultValue::None, default_expr: "", enum_items: "", struct_type: "", update: "\"rna_Texture_nodes_update\"", funcs: &[], flags: &["no_ownership(false)", "overridable_library"], translation_context: "", icon_expr: "", step: "", precision: "" },
+        ],
+        functions: &[
+        ],
+    },
+];
+
+/// Loop-generated properties that cannot be static rows.
+pub static DYNAMIC_TEMPLATES: &[DynamicPropertyTemplate] = &[
+];
+
+/// Runtime callback/accessor function names defined in this file;
+/// their bodies need the real RNA runtime (see STATUS omissions).
+pub static RUNTIME_CALLBACKS: &[&str] = &[
+    "rna_Texture_refine",
+    "rna_Texture_update",
+    "rna_Texture_mapping_update",
+    "rna_Color_mapping_update",
+    "rna_Texture_nodes_update",
+    "rna_Texture_type_set",
+    "rna_TextureSlotTexture_update",
+    "rna_TextureSlot_update",
+    "rna_TextureSlot_path",
+    "rna_TextureSlot_name_length",
+    "rna_TextureSlot_name_get",
+    "rna_TextureSlot_output_node_get",
+    "rna_TextureSlot_output_node_itemf",
+    "rna_Texture_use_color_ramp_set",
+    "rna_Texture_use_nodes_update",
+    "rna_def_texmapping",
+    "rna_def_colormapping",
+    "rna_def_mtex",
+    "rna_def_filter_common",
+    "rna_def_texture_clouds",
+    "rna_def_texture_wood",
+    "rna_def_texture_marble",
+    "rna_def_texture_magic",
+    "rna_def_texture_blend",
+    "rna_def_texture_stucci",
+    "rna_def_texture_noise",
+    "rna_def_texture_image",
+    "rna_def_texture_musgrave",
+    "rna_def_texture_voronoi",
+    "rna_def_texture_distorted_noise",
+    "rna_def_texture",
+    "RNA_def_texture",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tables_are_populated() {
+        assert_eq!(STRUCTS.len(), 16);
+        assert_eq!(STRUCTS.iter().map(|s| s.properties.len()).sum::<usize>(), 117);
+        assert_eq!(STRUCTS.iter().map(|s| s.functions.len()).sum::<usize>(), 0);
+        for s in STRUCTS {
+            for p in s.properties { assert!(!p.identifier.is_empty()); }
+        }
+    }
+
+    #[test]
+    fn instance_defaults_and_validation() {
+        let mut inst = Instance::new("TexMapping").unwrap();
+        // Unknown properties are rejected, known ones readable.
+        assert!(inst.get("__no_such_property__").is_err());
+        for p in STRUCTS[0].properties {
+            assert!(inst.get(p.identifier).is_ok(), "{}", p.identifier);
+        }
+        // A wrong-kind set is rejected without mutating state.
+        if let Some(p) = STRUCTS[0].properties.iter().find(|p| p.kind == PropKind::Bool) {
+            let before = inst.get(p.identifier).unwrap().clone();
+            assert!(inst.set(p.identifier, Value::Str("x".into())).is_err());
+            assert_eq!(inst.get(p.identifier).unwrap(), &before);
+        }
+    }
+
+    #[test]
+    fn enum_tables_have_unique_identifiers() {
+        for (_, items) in ENUM_TABLES {
+            let mut seen = std::collections::HashSet::new();
+            for item in *items {
+                if !item.identifier.is_empty() {
+                    assert!(seen.insert(item.identifier), "duplicate {}", item.identifier);
+                }
+            }
+        }
+    }
+}
