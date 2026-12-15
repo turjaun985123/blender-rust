@@ -71,14 +71,10 @@ pub fn gaussian_blur_1d<T: SmoothValue>(src: &[T], iterations: i32, influence: &
             dst[i] = dst[i].add_scaled(src[after as usize], w_after);
             total_weight[i] += w_before + w_after;
         }
-        // Advance binomial weights toward the center.
-        let ratio = (iterations - step) as f64 / (iterations + step + 1) as f64;
-        w *= ratio;
-        if keep_shape {
-            // Second, wider Gaussian for keep-shape subtraction.
-            let r2 = (3*iterations - step) as f64 / (3*iterations + step + 1) as f64;
-            w2 *= r2;
-        }
+        // Advance weights toward the center (upstream recurrence; offset
+        // decreases as step increases, so weights grow toward the center).
+        w *= (n_half + offset as i32) as f64 / (n_half + 1 - offset as i32) as f64;
+        w2 *= (3*n_half + offset as i32) as f64 / (3*n_half + 1 - offset as i32) as f64;
     }
     // Center contribution with the final (largest) weight.
     let center_w = w - w2;

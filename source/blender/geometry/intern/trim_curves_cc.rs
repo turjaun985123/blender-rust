@@ -74,9 +74,10 @@ pub fn lookup_point_uniform_spacing(eval_lengths:&[f32],segments:&[i32],ts:&[f32
     let i=i.min(eval_lengths.len().saturating_sub(2));
     let seg_len=eval_lengths[i+1]-eval_lengths[i];
     let f=if seg_len>0.0{(s-eval_lengths[i])/seg_len}else{0.0};
-    if segments[i]==segments[i+1]{
-        (segments[i],ts[i]+(ts[i+1]-ts[i])*f)
-    }else if f<0.5{(segments[i],ts[i])}else{(segments[i+1],ts[i+1])}
+    // Next evaluated point may start the next segment (t=0 there equals
+    // t=1 in segment i); the interval still lies within segment i.
+    let t_next=if segments[i]==segments[i+1]{ts[i+1]}else{1.0};
+    (segments[i],ts[i]+(t_next-ts[i])*f)
 }
 #[derive(Clone,Copy,Debug)]
 pub struct TrimParameters{pub start_segment:i32,pub start_t:f32,pub end_segment:i32,pub end_t:f32,

@@ -100,7 +100,9 @@ pub fn simplify_curve_attribute<T: Interpolate>(positions: &[Vec3], curves_selec
         let pos: Vec<Vec3> = (0..5).map(|i| [i as f32, 0., 0.]).collect();
         let flat = pos.clone();
         assert_eq!(simplify_curve_attribute(&pos, &[0], &[0,5], &[false], 0.01, &flat), vec![1,2,3]);
-        let mut spiked = pos.clone(); spiked[2][1] = 1.0;
+        // Tent, not lone spike: flanks pass through points 1/3 exactly, so
+        // RDP deletes them; a lone spike would keep them (deviation ~0.447).
+        let spiked: Vec<Vec3> = vec![[0.,0.,0.],[1.,0.5,0.],[2.,1.,0.],[3.,0.5,0.],[4.,0.,0.]];
         assert_eq!(simplify_curve_attribute(&spiked, &[0], &[0,5], &[false], 0.01, &spiked), vec![1,3]);
         assert!(simplify_curve_attribute(&pos, &[0], &[0,5], &[false], 0.0, &flat).is_empty());
     }

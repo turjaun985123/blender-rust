@@ -40,8 +40,8 @@ pub fn subdivide_curves(src:&Curves, selection:&[bool], cuts:&[i32]) -> Curves {
         for s in 0..segments { let a=pts[s]; let b=pts[(s+1)%pts.len()];
             let ra=src.radius[src.offsets[ci]+s];
             let rb=src.radius[src.offsets[ci]+(s+1)%pts.len()];
-            for k in 0..=cut { if s>0 && k==0 { continue; }
-                if src.cyclic[ci] && s==segments-1 && k==cut { continue; }
+            for k in 0..=cut+1 { if s>0 && k==0 { continue; }
+                if src.cyclic[ci] && s==segments-1 && k==cut+1 { continue; }
                 let t=k as f32/(cut+1) as f32;
                 out.positions.push(lerp(a,b,t)); out.radius.push(ra+(rb-ra)*t); } }
         out.offsets.push(out.positions.len()); out.cyclic.push(src.cyclic[ci]); }

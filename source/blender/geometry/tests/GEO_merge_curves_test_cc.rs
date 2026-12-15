@@ -21,48 +21,105 @@ impl CurvesGeometry{
   self.offsets[curve] as usize..self.offsets[curve+1] as usize}}
 
 pub fn create_test_curves(offsets:&[i32],cyclic:&[bool])->CurvesGeometry{CurvesGeometry::new(offsets,cyclic)}
-/// Merge curves by connecting each curve's end to another curve's start.
-/// The first claim on a target curve wins; later branching claims are
-/// ignored. Closed connection loops become cyclic curves.
+/// Port of upstream `intern/merge_curves.cc`: topological sort puts
+/// connected curves into contiguous ranges (open chains are found from
+/// start curves first; curves only reachable through a cycle are emitted
+/// in index order, so a closed loop keeps its place relative to chains
+/// that precede it), then connected ranges are joined. A joined range is
+/// cyclic only when its last curve connects back to its first; a lone
+/// unconnected curve keeps its source cyclic flag, while a curve whose
+/// connection does not continue its range (e.g. the losing branch) ends
+/// a chain and becomes non-cyclic.
+const ON_STACK:u8=1;
+const INSERTED:u8=2;
+fn foreach_connected_curve(connect_to_curve:&[i32],flags:&mut[u8],start:usize,
+ mut f:impl FnMut(usize)){
+ let n=connect_to_curve.len();
+ let mut stack:Vec<usize>=Vec::new();
+ let mut push_curve=|curve_i:usize,stack:&mut Vec<usize>,flags:&mut[u8],
+  f:&mut dyn FnMut(usize)|->bool{
+  if flags[curve_i]&INSERTED!=0{return false;}
+  if flags[curve_i]&ON_STACK!=0{return false;} // cycle
+  stack.push(curve_i);
+  flags[curve_i]|=ON_STACK;
+  f(curve_i);
+  true};
+ push_curve(start,&mut stack,flags,&mut f);
+ while let Some(&current)=stack.last(){
+  let next=connect_to_curve[current];
+  if next>=0&&(next as usize)<n
+   &&push_curve(next as usize,&mut stack,flags,&mut f){continue;}
+  flags[current]|=INSERTED;
+  stack.pop();}}
+fn toposort_connected_curves(connect_to_curve:&[i32])->Vec<usize>{
+ let n=connect_to_curve.len();
+ // Start curves are those no other curve connects into.
+ let mut is_start_curve=vec![true;n];
+ for&next in connect_to_curve{
+  if next>=0&&(next as usize)<n{is_start_curve[next as usize]=false;}}
+ // Curves reachable from a start curve must not be added before it.
+ let mut flags=vec![0u8;n];
+ let mut is_reachable=vec![false;n];
+ for curve_i in 0..n{
+  if is_start_curve[curve_i]{
+   foreach_connected_curve(connect_to_curve,&mut flags,curve_i,
+    |index|is_reachable[index]=true);}}
+ let mut sorted_curves=Vec::with_capacity(n);
+ flags.fill(0);
+ for curve_i in 0..n{
+  if is_start_curve[curve_i]||!is_reachable[curve_i]{
+   foreach_connected_curve(connect_to_curve,&mut flags,curve_i,
+    |index|sorted_curves.push(index));}}
+ debug_assert_eq!(sorted_curves.len(),n);
+ sorted_curves}
+/// Returns (joined ranges as offsets into the sorted curve order, cyclic
+/// flag per joined range); port of upstream `find_connected_ranges`.
+fn find_connected_ranges(src:&CurvesGeometry,old_by_new_map:&[usize],
+ connect_to_curve:&[i32])->(Vec<usize>,Vec<bool>){
+ let n=src.curves_num();
+ let mut new_by_old_map=vec![0usize;n];
+ for(dst_i,&src_i)in old_by_new_map.iter().enumerate(){new_by_old_map[src_i]=dst_i;}
+ let mut joined_curve_offsets:Vec<usize>=Vec::new();
+ let mut joined_cyclic:Vec<bool>=Vec::new();
+ let mut start_index:Option<usize>=None;
+ for dst_i in 0..n{
+  let src_i=old_by_new_map[dst_i];
+  if start_index.is_none(){
+   joined_curve_offsets.push(0);
+   joined_cyclic.push(src.cyclic[src_i]);
+   start_index=Some(dst_i);}
+  *joined_curve_offsets.last_mut().unwrap()+=1;
+  let src_connect_to=connect_to_curve[src_i];
+  let is_connected=src_connect_to>=0&&(src_connect_to as usize)<n;
+  let dst_connect_to=if is_connected{new_by_old_map[src_connect_to as usize] as i32}
+   else{-1};
+  // End of chain unless the connection continues to the next curve.
+  if dst_connect_to!=dst_i as i32+1{
+   let is_chain=is_connected||dst_i!=start_index.unwrap();
+   if is_chain{
+    *joined_cyclic.last_mut().unwrap()=dst_connect_to==start_index.unwrap() as i32;}
+   start_index=None;}}
+ joined_curve_offsets.push(0);
+ // Accumulate counts to offsets.
+ let mut accumulated=0usize;
+ for offset in &mut joined_curve_offsets{
+  let count=*offset;*offset=accumulated;accumulated+=count;}
+ (joined_curve_offsets,joined_cyclic)}
 pub fn curves_merge_endpoints(src:&CurvesGeometry,connect_to_curve:&[i32],flip_direction:&[bool])
  ->CurvesGeometry{
- let n=src.curves_num();
- let mut successor:Vec<Option<usize>>=vec![None;n];
- let mut claimed=vec![false;n];
- let mut self_connected=vec![false;n];
- for i in 0..n{
-  let target=connect_to_curve[i];
-  if target<0{continue;}
-  let target=target as usize;
-  if target==i{self_connected[i]=true;continue;}
-  if claimed[target]{continue;}
-  claimed[target]=true;successor[i]=Some(target);}
- let mut visited=vec![false;n];
- let mut chains:Vec<(Vec<usize>,bool)>=Vec::new();
- // Open chains start at curves nobody connects into, in index order.
- for start in 0..n{
-  if claimed[start]||visited[start]{continue;}
-  let mut chain=Vec::new();let mut cur=start;
-  loop{visited[cur]=true;chain.push(cur);
-   match successor[cur]{Some(next)if!visited[next]=>cur=next,_=>{break;}}}
-  let cyclic=if chain.len()==1{src.cyclic[start]||self_connected[start]}else{false};
-  chains.push((chain,cyclic));}
- // Remaining curves form closed loops.
- for start in 0..n{
-  if visited[start]{continue;}
-  let mut chain=Vec::new();let mut cur=start;
-  while!visited[cur]{visited[cur]=true;chain.push(cur);
-   match successor[cur]{Some(next)=>cur=next,None=>{break;}}}
-  chains.push((chain,true));}
- let mut dst=CurvesGeometry{offsets:vec![0],cyclic:Vec::new(),test_index:Vec::new(),positions:Vec::new()};
- for(chain,cyclic)in chains{
-  for curve in chain{
+ debug_assert_eq!(connect_to_curve.len(),src.curves_num());
+ let old_by_new_map=toposort_connected_curves(connect_to_curve);
+ let(joined_curve_offsets,joined_cyclic)=
+  find_connected_ranges(src,&old_by_new_map,connect_to_curve);
+ let mut dst=CurvesGeometry{offsets:vec![0],cyclic:joined_cyclic,
+  test_index:Vec::new(),positions:Vec::new()};
+ for range_i in 0..joined_curve_offsets.len()-1{
+  for&curve in &old_by_new_map[joined_curve_offsets[range_i]..joined_curve_offsets[range_i+1]]{
    let range=src.points_by_curve(curve);
    let mut indices:Vec<usize>=range.collect();
    if flip_direction[curve]{indices.reverse();}
    for p in indices{dst.test_index.push(src.test_index[p]);dst.positions.push(src.positions[p]);}}
-  dst.offsets.push(dst.test_index.len() as i32);
-  dst.cyclic.push(cyclic);}
+  dst.offsets.push(dst.test_index.len() as i32);}
  dst}
 #[cfg(test)]mod tests{use super::*;
 fn run(connect:&[i32],flip:&[bool],cyclic:&[bool])->CurvesGeometry{

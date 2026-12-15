@@ -815,7 +815,14 @@ mod tests{
   assert!(area>0.5&&area<2.0);}
  #[test]
  fn seam_splits_charts(){
-  let mut handle=quad_handle();
+  // Seam the shared edge 0-2 of two explicit triangles: 0-2 is only a
+  // diagonal of the quad, and upstream seams flag existing edges only.
+  let mut handle=ParamHandle::new();
+  let co=[[0.0,0.0,0.0],[1.0,0.0,0.0],[1.0,1.0,0.0],[0.0,1.0,0.0]];
+  let uv=[[0.0,0.0],[1.0,0.0],[1.0,1.0],[0.0,1.0]];
+  uv_parametrizer_face_add(&mut handle,0,&[0,1,2],&co[0..3],&uv[0..3],None,None,None);
+  uv_parametrizer_face_add(&mut handle,1,&[0,2,3],&[co[0],co[2],co[3]],
+   &[uv[0],uv[2],uv[3]],None,None,None);
   uv_parametrizer_edge_set_seam(&mut handle,[0,2]);
   uv_parametrizer_construct_end(&mut handle,false,false);
   assert_eq!(handle.charts.len(),2);}

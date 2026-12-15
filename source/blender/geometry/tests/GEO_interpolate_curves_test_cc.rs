@@ -39,37 +39,104 @@ pub fn create_test_curves(offsets:&[i32],cyclic:&[bool],shape:TestCurveShape)->C
  curves}
 fn dist(a:[f32;3],b:[f32;3])->f32{
  ((a[0]-b[0]).powi(2)+(a[1]-b[1]).powi(2)+(a[2]-b[2]).powi(2)).sqrt()}
-/// Resample one curve by arc length into `indices`/`factors` (segment start
-/// index within the curve and interpolation factor along that segment).
+/// Port of upstream `intern/interpolate_curves.cc`: this is *padded*
+/// sampling, not plain arc-length resampling. When the destination has at
+/// least as many points as the source, every source point keeps a sample
+/// (factor 0) and the excess samples are distributed over the segments in
+/// proportion to segment length (rounded); when it is shorter, samples are
+/// placed equidistantly in sample-index space via `ceil` segment ranges.
+fn build_point_to_sample_map(positions:&[[f32;3]],cyclic:bool,samples_num:usize)->Vec<f32>{
+ let n=positions.len();
+ let mut sample_by_point=vec![0.0f32;n+1];
+ for i in 1..n{sample_by_point[i]=sample_by_point[i-1]+dist(positions[i-1],positions[i]);}
+ sample_by_point[n]=if cyclic{sample_by_point[n-1]+dist(positions[n-1],positions[0])}
+  else{sample_by_point[n-1]};
+ // Zero-length source: uniform mapping by index as a fallback.
+ if sample_by_point[n]<=1e-4{
+  for(i,v)in sample_by_point.iter_mut().enumerate(){*v=i as f32;}}
+ let total_length=sample_by_point[n];
+ let length_to_sample_count=if total_length==0.0{0.0}
+  else{samples_num as f32/total_length};
+ for v in &mut sample_by_point{*v*=length_to_sample_count;}
+ sample_by_point}
+fn assign_samples_to_segments(num_dst_points:usize,positions:&[[f32;3]],cyclic:bool)
+ ->Vec<usize>{
+ let n=positions.len();
+ debug_assert!(num_dst_points>=n);
+ let num_free_samples=num_dst_points-n;
+ let sample_by_point=build_point_to_sample_map(positions,cyclic,num_free_samples);
+ let mut dst_sample_offsets=vec![0usize;n+1];
+ let mut samples_start=0i32;
+ for src_point_i in 0..n{
+  dst_sample_offsets[src_point_i]=samples_start as usize;
+  // Rounding distributes the free samples equally over all segments.
+  let free_samples=sample_by_point[src_point_i+1].round() as i32
+   -sample_by_point[src_point_i].round() as i32;
+  samples_start+=1+free_samples;}
+ // Also assigns any remaining samples in case of rounding error.
+ dst_sample_offsets[n]=num_dst_points;
+ dst_sample_offsets}
+fn sample_positions_padded(positions:&[[f32;3]],cyclic:bool,
+ indices:&mut[i32],factors:&mut[f32]){
+ let num_dst_points=indices.len();
+ debug_assert_eq!(factors.len(),num_dst_points);
+ if num_dst_points==0{return;}
+ if num_dst_points==1{indices[0]=0;factors[0]=0.0;return;}
+ if positions.is_empty(){return;}
+ if positions.len()==1{indices.fill(0);factors.fill(0.0);return;}
+ if num_dst_points>=positions.len(){
+  let dst_sample_offsets=assign_samples_to_segments(num_dst_points,positions,cyclic);
+  for src_point_i in 0..positions.len(){
+   let samples=dst_sample_offsets[src_point_i]..dst_sample_offsets[src_point_i+1];
+   let count=samples.end-samples.start;
+   for(sample_i,sample)in samples.enumerate(){
+    indices[sample]=src_point_i as i32;
+    factors[sample]=sample_i as f32/count as f32;}}}
+ else{
+  let sample_by_point=build_point_to_sample_map(positions,cyclic,
+   num_dst_points-if cyclic{0}else{1});
+  for src_point_i in 0..positions.len(){
+   let sample_start=sample_by_point[src_point_i];
+   let sample_end=sample_by_point[src_point_i+1];
+   for sample in (sample_start.ceil() as i32)..(sample_end.ceil() as i32){
+    let sample=sample as usize;
+    indices[sample]=src_point_i as i32;
+    factors[sample]=if sample_end==sample_start{0.0}
+     else{(sample as f32-sample_start)/(sample_end-sample_start)};}}
+  if !cyclic{
+   *indices.last_mut().unwrap()=positions.len() as i32-1;
+   *factors.last_mut().unwrap()=0.0;}}}
+/// Upstream `reverse_samples`: remap samples taken on the reversed curve
+/// back into the original index space (factor `f` in segment `i` becomes
+/// factor `1-f` in segment `points_num-2-i`; factor-0 samples land on the
+/// mirrored point; the last/cyclic segment is handled first).
+fn reverse_samples(points_num:usize,indices:&mut[i32],factors:&mut[f32]){
+ let mut reverse_indices=Vec::with_capacity(indices.len());
+ let mut reverse_factors=Vec::with_capacity(factors.len());
+ for(&index,&factor)in indices.iter().zip(factors.iter()){
+  if index>=points_num as i32-1&&factor>0.0{
+   reverse_indices.push(points_num as i32-1);
+   reverse_factors.push(1.0-factor);}}
+ for(&index,&factor)in indices.iter().zip(factors.iter()){
+  let is_last_segment=index>=points_num as i32-1;
+  if factor>0.0{
+   if is_last_segment{continue;}
+   reverse_indices.push(points_num as i32-2-index);
+   reverse_factors.push(1.0-factor);}
+  else{
+   reverse_indices.push(points_num as i32-1-index);
+   reverse_factors.push(0.0);}}
+ indices.copy_from_slice(&reverse_indices);
+ factors.copy_from_slice(&reverse_factors);}
 pub fn sample_curve_padded(curves:&CurvesGeometry,curve_index:usize,cyclic:bool,reverse:bool,
  indices:&mut[i32],factors:&mut[f32]){
  let range=curves.points_by_curve(curve_index);
- let src_len=range.end-range.start;
- let dst_len=indices.len();
- if dst_len==0||src_len==0{return;}
- let order:Vec<usize>=if reverse{(0..src_len).rev().collect()}else{(0..src_len).collect()};
- let pos=|local:usize|curves.positions[range.start+local];
- let seg_count=if cyclic{src_len}else{src_len-1};
- let mut lengths=Vec::new();let mut total=0.0f32;
- for s in 0..seg_count{
-  let a=order[s];let b=order[(s+1)%src_len];
-  let l=dist(pos(a),pos(b));lengths.push(l);total+=l;}
- if total<=0.0{
-  for k in 0..dst_len{indices[k]=order[(k*src_len/dst_len).min(src_len-1)] as i32;factors[k]=0.0;}
-  return;}
- for k in 0..dst_len{
-  let fraction=if cyclic{k as f32/dst_len as f32}
-   else if dst_len==1{0.0}else{k as f32/(dst_len-1) as f32};
-  let target=fraction*total;
-  let mut accumulated=0.0f32;let mut placed=false;
-  for s in 0..seg_count{
-   if target<accumulated+lengths[s]||s+1==seg_count{
-    if !cyclic&&k+1==dst_len{indices[k]=order[src_len-1] as i32;factors[k]=0.0;}
-    else{indices[k]=order[s] as i32;
-     factors[k]=if lengths[s]>0.0{(target-accumulated)/lengths[s]}else{0.0};}
-    placed=true;break;}
-   accumulated+=lengths[s];}
-  if !placed{indices[k]=order[src_len-1] as i32;factors[k]=0.0;}}}
+ let positions=&curves.positions[range];
+ if reverse{
+  let reverse_positions:Vec<[f32;3]>=positions.iter().rev().copied().collect();
+  sample_positions_padded(&reverse_positions,cyclic,indices,factors);
+  reverse_samples(positions.len(),indices,factors);}
+ else{sample_positions_padded(positions,cyclic,indices,factors);}}
 pub fn test_sample_curve(curves:&CurvesGeometry,curve_index:usize,reverse:bool,
  expected_indices:&[i32],expected_factors:&[f32])->Result<(),String>{
  let cyclic=curves.cyclic[curve_index];
@@ -86,23 +153,44 @@ fn curves()->CurvesGeometry{create_test_curves(&[0,1,3,13,14,16,26],
 #[test]fn empty_output(){let c=create_test_curves(&[0,1,3],&[false,false],TestCurveShape::Eight);
  test_sample_curve(&c,0,false,&[],&[]).unwrap();test_sample_curve(&c,1,false,&[],&[]).unwrap();}
 #[test]fn same_length(){let c=curves();
+ test_sample_curve(&c,0,false,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,0,true,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,1,false,&[0,1],&[0.0,0.0]).unwrap();
  test_sample_curve(&c,1,true,&[1,0],&[0.0,0.0]).unwrap();
  test_sample_curve(&c,2,false,&[0,1,2,3,4,5,6,7,8,9],&[0.0;10]).unwrap();
+ test_sample_curve(&c,2,true,&[9,8,7,6,5,4,3,2,1,0],&[0.0;10]).unwrap();
+ test_sample_curve(&c,3,false,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,3,true,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,4,false,&[0,1],&[0.0,0.0]).unwrap();
+ test_sample_curve(&c,4,true,&[1,0],&[0.0,0.0]).unwrap();
+ test_sample_curve(&c,5,false,&[0,1,2,3,4,5,6,7,8,9],&[0.0;10]).unwrap();
  test_sample_curve(&c,5,true,&[9,8,7,6,5,4,3,2,1,0],&[0.0;10]).unwrap();}
 #[test]fn shorter(){let c=curves();
+ test_sample_curve(&c,1,false,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,1,true,&[1],&[0.0]).unwrap();
  test_sample_curve(&c,2,false,&[0,2,5,9],&[0.0,0.82178,0.88113,0.0]).unwrap();
  test_sample_curve(&c,2,true,&[9,5,2,0],&[0.0,0.88113,0.82178,0.0]).unwrap();
+ test_sample_curve(&c,4,false,&[0],&[0.0]).unwrap();
+ test_sample_curve(&c,4,true,&[1],&[0.0]).unwrap();
  test_sample_curve(&c,5,false,&[0,2,5,7],&[0.0,0.5,0.0,0.5]).unwrap();
  test_sample_curve(&c,5,true,&[9,6,4,1],&[0.0,0.50492,0.0,0.50492]).unwrap();}
 #[test]fn longer(){let c=curves();
  test_sample_curve(&c,1,false,&[0,0,0,0,0,0,0,0,0,0,0,1],
   &[0.0,0.09091,0.18182,0.27273,0.36364,0.45455,0.54545,0.63636,0.72727,0.81818,0.90909,0.0]).unwrap();
+ test_sample_curve(&c,1,true,&[1,0,0,0,0,0,0,0,0,0,0,0],
+  &[0.0,0.90909,0.81818,0.72727,0.63636,0.54545,0.45455,0.36364,0.27273,0.18182,0.09091,0.0]).unwrap();
  test_sample_curve(&c,2,false,&[0,1,2,2,3,4,5,6,6,7,8,9],
+  &[0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,0.0]).unwrap();
+ test_sample_curve(&c,2,true,&[9,8,7,6,6,5,4,3,2,2,1,0],
   &[0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,0.0]).unwrap();
  test_sample_curve(&c,4,false,&[0,0,0,0,0,0,1,1,1,1,1,1],
   &[0.0,0.16667,0.33333,0.5,0.66667,0.83333,0.0,0.16667,0.33333,0.5,0.66667,0.83333]).unwrap();
+ test_sample_curve(&c,4,true,&[1,1,1,1,1,1,0,0,0,0,0,0],
+  &[0.83333,0.66667,0.5,0.33333,0.16667,0.0,0.83333,0.66667,0.5,0.33333,0.16667,0.0]).unwrap();
+ test_sample_curve(&c,5,false,&[0,1,2,2,3,4,5,6,7,7,8,9],
+  &[0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.0]).unwrap();
  test_sample_curve(&c,5,true,&[9,8,7,6,6,5,4,3,2,1,1,0],
-  &[0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.0]).unwrap();}
+  &[0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.0]).unwrap();}
 #[test]fn zero_length(){let c=create_test_curves(&[0,10,20],&[false,true],TestCurveShape::Zero);
  test_sample_curve(&c,0,false,&[0,1,2,3,4,5,6,7,8,9],&[0.0;10]).unwrap();
  test_sample_curve(&c,1,false,&[0,1,2,3,4,5,6,7,8,9],&[0.0;10]).unwrap();}}

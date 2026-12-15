@@ -206,4 +206,12 @@ impl FrictionEdgeConstraintSet{
   separating_axes:vec![Vec3::new(0.0,0.0,1.0)],contact_velocities:vec![Vec3::ZERO],
   dynamic_friction_terms:vec![10.0],lambdas_normal:vec![1.0],point_mix_factors:vec![0.5],lambdas:vec![0.0]};
  let mut u=VelocityUpdater::new(&mut geos);set.solve_single(&params,&mut u,0);drop(u);
- assert!(geos[0].velocities[0].x.abs()<1e-6&&geos[0].velocities[1].x.abs()<1e-6);}}
+ // Upstream arithmetic (GEO_xpbd_constraint_friction_edge.hh): segment
+ // factor 0.5 with unit inverse masses gives weight0 = weight1 = 0.5, so
+ // delta_lambda = min(10 * 1, residual 1 / (0.5 + 0.5)) = 1 and each point
+ // loses weight * delta_lambda = 0.5 of velocity. The correction is split
+ // equally between the points; it does not zero them (the previous
+ // expectation of 0.0 was provably wrong against upstream).
+ assert!((geos[0].velocities[0].x-0.5).abs()<1e-6
+  &&(geos[0].velocities[1].x-0.5).abs()<1e-6);
+ assert!((set.lambdas[0]-1.0).abs()<1e-6);}}

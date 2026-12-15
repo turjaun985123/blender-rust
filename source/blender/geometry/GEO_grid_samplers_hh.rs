@@ -40,25 +40,28 @@ impl DenseGrid {
     pub fn set(&mut self,c:[usize;3],v:f32){ let i=c[0]+self.dims[0]*(c[1]+self.dims[1]*c[2]); self.data[i]=v; }
     pub fn world_to_index(&self,p:Vec3) -> Vec3 { scale(sub(p,self.origin),1.0/self.voxel_size) }
 }
-/// 1D kernel: support radius in voxels, value/gradient weights at offset.
-pub trait Kernel { const SUPPORT:i32; const SAMPLE_OFFSET:f32;
+/// 1D kernel: value/gradient weights at offset. Upstream sample_tree uses
+/// index_box start floor(coord - support_range + 1) and center
+/// floor(coord + sample_offset); BASE_OFFSET is center minus that start
+/// (nearest/linear 0, quadratic/cubic 1).
+pub trait Kernel { const BASE_OFFSET:i32; const SAMPLE_OFFSET:f32;
     fn weights(t:f32) -> Vec<f32>; fn gradient_weights(t:f32) -> Vec<f32>; }
 pub struct NearestPointKernel; pub struct LinearKernel;
 pub struct QuadraticBSplineKernel; pub struct CubicBSplineKernel;
-impl Kernel for NearestPointKernel { const SUPPORT:i32=0; const SAMPLE_OFFSET:f32=0.0;
+impl Kernel for NearestPointKernel { const BASE_OFFSET:i32=0; const SAMPLE_OFFSET:f32=0.5;
     fn weights(_:f32)->Vec<f32>{vec![1.0]} fn gradient_weights(_:f32)->Vec<f32>{vec![0.0]} }
-impl Kernel for LinearKernel { const SUPPORT:i32=1; const SAMPLE_OFFSET:f32=0.0;
+impl Kernel for LinearKernel { const BASE_OFFSET:i32=0; const SAMPLE_OFFSET:f32=0.0;
     fn weights(t:f32)->Vec<f32>{vec![1.0-t,t]} fn gradient_weights(_:f32)->Vec<f32>{vec![-1.0,1.0]} }
-impl Kernel for QuadraticBSplineKernel { const SUPPORT:i32=1; const SAMPLE_OFFSET:f32=0.5;
+impl Kernel for QuadraticBSplineKernel { const BASE_OFFSET:i32=1; const SAMPLE_OFFSET:f32=0.5;
     fn weights(t:f32)->Vec<f32>{ let u=t-0.5; vec![0.5*(0.5-u).powi(2), 0.75-u*u, 0.5*(0.5+u).powi(2)] }
     fn gradient_weights(t:f32)->Vec<f32>{ let u=t-0.5; vec![u-0.5, -2.0*u, u+0.5] } }
-impl Kernel for CubicBSplineKernel { const SUPPORT:i32=2; const SAMPLE_OFFSET:f32=0.0;
+impl Kernel for CubicBSplineKernel { const BASE_OFFSET:i32=1; const SAMPLE_OFFSET:f32=0.0;
     fn weights(t:f32)->Vec<f32>{ let t2=t*t; let t3=t2*t;
         vec![(1.0-3.0*t+3.0*t2-t3)/6.0,(4.0-6.0*t2+3.0*t3)/6.0,(1.0+3.0*t+3.0*t2-3.0*t3)/6.0,t3/6.0] }
     fn gradient_weights(t:f32)->Vec<f32>{ let t2=t*t;
         vec![(-1.0+2.0*t-t2)/2.0,(-4.0*t+3.0*t2)/2.0,(1.0+2.0*t-3.0*t2)/2.0,t2/2.0] } }
 fn axis<K:Kernel>(coord:f32) -> (i32,f32) { let c=coord+K::SAMPLE_OFFSET; let base=c.floor() as i32;
-    (base-K::SUPPORT, c-c.floor()) }
+    (base-K::BASE_OFFSET, c-c.floor()) }
 pub fn sample_value<K:Kernel>(grid:&DenseGrid, index_coord:Vec3) -> f32 {
     let (bx,tx)=axis::<K>(index_coord[0]); let (by,ty)=axis::<K>(index_coord[1]); let (bz,tz)=axis::<K>(index_coord[2]);
     let (wx,wy,wz)=(K::weights(tx),K::weights(ty),K::weights(tz)); let mut sum=0.0;
