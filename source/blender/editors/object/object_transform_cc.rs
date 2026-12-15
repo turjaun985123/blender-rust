@@ -680,7 +680,7 @@ mod tests {
         child.parent = Some(0);
         child.parent_inverse = mat4_translation([0.0, 3.0, 0.0]);
         let mut objects = vec![parent, child];
-        assert_eq!(parent_inverse_apply(&mut objects), 1);
+        assert_eq!(super::parent_inverse_apply(&mut objects), 1);
         assert_eq!(objects[1].points[0], [1.0, 3.0, 0.0]);
     }
 }

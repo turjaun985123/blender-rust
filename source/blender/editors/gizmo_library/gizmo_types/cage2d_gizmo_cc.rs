@@ -988,7 +988,7 @@ mod tests {
             part::ROTATE
         );
         assert_eq!(gz.test_select(Some([5.0, 5.0]), margin), -1);
-        assert_eq!(gz.test_select(None), -1);
+        assert_eq!(gz.test_select(None, margin), -1);
     }
 
     #[test]

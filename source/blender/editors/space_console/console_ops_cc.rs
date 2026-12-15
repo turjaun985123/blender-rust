@@ -205,7 +205,7 @@ mod tests { use super::*;
         assert_eq!(sc.history[0].cursor, 6);
         console_delete_exec(&mut sc, DeleteType::NextWord);
         assert_eq!(sc.history[0].text, "print ");
-        console_history_add_str(&mut sc, "x = 1", false);
+        sc.console_history_add_str("x = 1", false);
         assert!(console_history_cycle_exec(&mut sc, true));
         assert_eq!(sc.history[0].text, "x = 1");
         console_select_word_exec(&mut sc, 0);

@@ -870,7 +870,7 @@ mod tests {
             transform_event(&mut t, TransEvent::Modal(modal::CONFIRM)),
             OperatorStatus::Finished
         );
-        assert_eq!(transform_end(&t), OperatorStatus::Finished);
+        assert_eq!(transform_end(&mut t), OperatorStatus::Finished);
         assert_eq!(MODAL_KEYMAP_ITEMS.len(), 40);
     }
 

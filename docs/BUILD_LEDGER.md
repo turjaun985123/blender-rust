@@ -182,3 +182,4 @@ Isolated crates per module.
 | 2026-12-16 | 7a674e2b | 49625626126 | cargo check + test | editors check 1/1 parse (mask_select extra brace x2) | 0 | 1 | failure |
 | 2026-12-16 | f118b979 | 49626617545 | cargo check + test | editors check 1/1 parse (mask_shapekey); delimiter scan found 1 more masked file | 0 | 2 | failure |
 | 2026-12-16 | b1b15f51 | 49627658453 | cargo check + test | editors check 125/58 semantic layer, test-compile 134/59 | 7 | 59 | failure |
+| 2026-12-16 | f7e24a0d | 49629195544 | cargo check + test | editors check 3/3, test-compile 24/15 | 10 | 15 | failure |

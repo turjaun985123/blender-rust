@@ -1722,7 +1722,7 @@ pub fn list_item_padding_width(unit_x: i32) -> i32 {
 mod tests {
     use super::*;
 
-    fn root() -> LayoutRoot {
+    fn make_root() -> LayoutRoot {
         LayoutRoot::new(LayoutType::Panel, UNIT_X, UNIT_Y)
     }
 
@@ -1744,7 +1744,7 @@ mod tests {
 
     #[test]
     fn row_estimate_and_resolve() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let row = root.layout.row(true);
             row.label("A", 0);
@@ -1760,7 +1760,7 @@ mod tests {
         assert_eq!(buttons[2].rect.xmax(), 300);
         assert!(buttons[0].rect.w < buttons[1].rect.w);
         // Unknown operator becomes a disabled placeholder.
-        let mut root = root();
+        let mut root = make_root();
         root.layout.op("nope.nope", Some("Nope"), 0, false);
         assert_eq!(
             root.layout.buttons_recursive()[0].kind,
@@ -1771,7 +1771,7 @@ mod tests {
 
     #[test]
     fn column_stacking_and_separator() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let col = root.layout.column(false);
             col.label("One", 0);
@@ -1788,7 +1788,7 @@ mod tests {
 
     #[test]
     fn split_percentage_and_property_split() {
-        let mut root = root();
+        let mut root = make_root();
         root.layout.set_use_property_split(true);
         let options = PropOptions::new("location", "Location");
         root.layout.prop(&options);
@@ -1803,7 +1803,7 @@ mod tests {
         assert!(buttons[1].rect.x >= 150 && buttons[1].rect.x <= 170);
 
         // Boolean properties skip the split.
-        let mut root = root();
+        let mut root = make_root();
         root.layout.set_use_property_split(true);
         let mut boolean = PropOptions::new("hide", "Hide");
         boolean.is_boolean = true;
@@ -1813,7 +1813,7 @@ mod tests {
 
     #[test]
     fn grid_flow_and_column_flow() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let grid = root.layout.grid_flow(true, true, false, 3, true);
             for i in 0..7 {
@@ -1829,7 +1829,7 @@ mod tests {
         // Even columns: equal widths.
         assert_eq!(buttons[0].rect.w, buttons[1].rect.w);
 
-        let mut root = root();
+        let mut root = make_root();
         {
             let flow = root.layout.column_flow(2, true);
             for i in 0..5 {
@@ -1845,7 +1845,7 @@ mod tests {
 
     #[test]
     fn overlap_radial_and_absolute() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let overlap = root.layout.overlap();
             overlap.label("under", 0);
@@ -1872,7 +1872,7 @@ mod tests {
 
     #[test]
     fn enum_expand_and_array() {
-        let mut root = root();
+        let mut root = make_root();
         let options = PropOptions::new("mode", "Mode");
         let items = vec![
             EnumItem::new(0, "Object"),
@@ -1888,7 +1888,7 @@ mod tests {
         assert!(!buttons[0].active);
         assert_eq!(buttons[3].enum_value, Some(2));
 
-        let mut root = root();
+        let mut root = make_root();
         root.layout.prop_array(&options, 3);
         root.resolve(300);
         let buttons = root.layout.buttons_recursive();
@@ -1898,7 +1898,7 @@ mod tests {
 
     #[test]
     fn panel_open_closed_and_search_filter() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let body = root.layout.panel("PT_test", "Test Panel", true);
             body.label("Hidden content", 0);
@@ -1908,7 +1908,7 @@ mod tests {
         // Closed: header only.
         assert_eq!(h_closed, UNIT_Y);
 
-        let mut root = root();
+        let mut root = make_root();
         {
             let body = root.layout.panel("PT_test", "Test Panel", false);
             body.label("Location X", 0);
@@ -1941,7 +1941,7 @@ mod tests {
         assert_eq!(layout.context_ptr_get("ptr"), Some("Image"));
         assert_eq!(layout.context_string_get("missing"), None);
 
-        let mut root = root();
+        let mut root = make_root();
         root.layout.label("Hello", 0);
         root.resolve(200);
         let dump = root.layout.introspect();
@@ -1951,7 +1951,7 @@ mod tests {
 
     #[test]
     fn scale_and_alignment_propagation() {
-        let mut root = root();
+        let mut root = make_root();
         {
             let row = root.layout.row(true);
             row.label("A", 0);

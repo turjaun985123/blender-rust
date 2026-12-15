@@ -408,7 +408,7 @@ impl DropTarget {
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn view() -> AbstractView {
+    fn make_view() -> AbstractView {
         let mut view = AbstractView::new();
         view.view_height = 40;
         for (id, label) in [("a", "Alpha"), ("b", "Beta"), ("c", "Gamma")] {
@@ -420,7 +420,7 @@ mod tests {
     }
     #[test]
     fn activate_filter_rename() {
-        let mut view = view();
+        let mut view = make_view();
         view.activate("a");
         view.activate("b");
         assert_eq!(view.active_item().map(|i| i.identifier.as_str()), Some("b"));
@@ -435,12 +435,12 @@ mod tests {
     }
     #[test]
     fn scroll_and_reconstruct() {
-        let mut view = view();
+        let mut view = make_view();
         view.activate("c");
         view.scroll_active_into_view(false);
         assert_eq!(view.scroll_offset, 20);
         let state = view.persistent_state();
-        let mut fresh = view();
+        let mut fresh = make_view();
         fresh.update_from_old(&view);
         assert!(fresh.is_reconstructed());
         assert_eq!(fresh.active_item().map(|i| i.identifier.as_str()), Some("c"));

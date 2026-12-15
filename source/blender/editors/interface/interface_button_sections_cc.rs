@@ -245,7 +245,7 @@ mod tests {
             pixel_rect: Rcti::minmax() };
         Region { winx: 400, winy: 26, region_type: RegionType::Header, is_drawing: true,
             blocks: vec![SectionBlock { active: true,
-                buttons: vec![but(4, 60), but(64, 120), spacer, but(200, 260), spacer,
+                buttons: vec![but(4, 60), but(64, 120), spacer.clone(), but(200, 260), spacer,
                               but(392, 398)] }],
             v2d_cur_size_x: 400.0, v2d_mask_size_x: 399 }
     }

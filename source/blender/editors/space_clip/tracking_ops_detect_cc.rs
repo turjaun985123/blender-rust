@@ -15,7 +15,7 @@ pub const OPERATOR: (&str, &str, &str) = ("CLIP_OT_detect_features", "Detect Fea
     "Automatically detect features and place markers to track");
 pub const OP_FLAG_REGISTER_UNDO: u32 = 0b11;
 /// A detector candidate in pixel coordinates with a Harris response.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Candidate { pub x: f32, pub y: f32, pub response: f32, pub inside_annotation: bool }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DetectError { NoClipFrame }

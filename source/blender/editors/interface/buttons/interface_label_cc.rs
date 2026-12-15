@@ -147,11 +147,11 @@ mod tests {
             wrapped_lines: vec!["hello world".into()] });
         label_multiline_wrap_lines(&mut b, 0);
         assert!(b.old_block_caches.is_empty());
-        assert_eq!(b.wrap_cache.unwrap().wrapped_lines, ["hello world"]);
+        assert_eq!(b.wrap_cache.as_ref().unwrap().wrapped_lines, ["hello world"]);
         // Width change invalidates.
         b.rect_width = 40.0;
         label_multiline_wrap_lines(&mut b, 0);
-        assert_eq!(b.wrap_cache.unwrap().wrap_width, 40);
+        assert_eq!(b.wrap_cache.as_ref().unwrap().wrap_width, 40);
     }
     #[test]
     fn hard_breaks_long_words() {

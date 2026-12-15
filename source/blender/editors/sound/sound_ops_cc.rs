@@ -88,7 +88,11 @@ pub fn sound_update_animation_flags_fn(strip: &mut StripAnim) -> bool {
     strip.animation_flag = new; changed
 }
 pub fn sound_update_animation_flags(strips: &mut [StripAnim]) -> usize {
-    strips.iter_mut().filter(|s| sound_update_animation_flags_fn(&mut **s)).count()
+    let mut n = 0;
+    for s in strips.iter_mut() {
+        if sound_update_animation_flags_fn(s) { n += 1; }
+    }
+    n
 }
 pub fn sound_update_animation_flags_exec(strips: &mut [StripAnim]) -> OpStatus {
     sound_update_animation_flags(strips); OpStatus::Finished

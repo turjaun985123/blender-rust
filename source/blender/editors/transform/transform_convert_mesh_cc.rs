@@ -291,7 +291,7 @@ pub struct TransData { pub vert_index: usize, pub iloc: Vec3, pub center: Vec3,
     pub flag: u32, pub dist: f32, pub mtx: Mat3, pub smtx: Mat3 }
 #[derive(Clone, Debug)]
 pub struct TransDataMirror { pub vert_index: usize, pub src_index: usize, pub flag: u32 }
-#[derive(Clone, Debug, Default)]
+#[derive(Debug, Default)]
 pub struct TransDataContainer { pub data: Vec<TransData>,
     pub data_mirror: Vec<TransDataMirror>, pub custom: Option<TransCustomDataMesh>,
     pub islands: TransIslandData }

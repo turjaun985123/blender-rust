@@ -112,7 +112,7 @@ mod tests {
         assert_eq!(t.rows.last().unwrap().value, "1.000");
     }
     #[test] fn translation_and_shear() {
-        let mut m = identity(); m[3] = [1.0, 2.0, 3.0]; m[1][0] = 0.5;
+        let mut m = identity(); m[3] = [1.0, 2.0, 3.0, 1.0]; m[1][0] = 0.5;
         let d = decompose(&m);
         assert_eq!(d.location, [1.0,2.0,3.0]); assert!(d.shear);
     }

@@ -344,7 +344,7 @@ mod tests {
         let space = topbar_create();
         assert_eq!(space.regions.len(), 3);
         assert_eq!(space.regions[1].alignment, RGN_ALIGN_RIGHT | RGN_SPLIT_PREV);
-        let mut region = space.regions[1];
+        let mut region = space.regions[1].clone();
         topbar_header_region_init(&mut region);
         assert_ne!(region.flag & RGN_FLAG_DYNAMIC_SIZE, 0);
         assert_eq!(topbar_duplicate(&space), space);

@@ -11,7 +11,7 @@ pub const SNODE_BACKDRAW: i32 = 1 << 1; // DNA_space_types.h SpaceNode flag
 #[derive(Debug, Clone, PartialEq)]
 pub struct PropertyDef { pub identifier: &'static str, pub label: &'static str, pub kind: &'static str,
     pub default_value: &'static str, pub range: Option<(f32, f32)> }
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct OperatorDef { pub name: &'static str, pub idname: &'static str, pub description: &'static str,
     pub poll: &'static str, pub exec: Option<&'static str>, pub invoke: Option<&'static str>,
     pub modal: Option<&'static str>, pub cancel: Option<&'static str>, pub flags: u32,

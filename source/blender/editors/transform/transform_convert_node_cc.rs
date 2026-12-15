@@ -204,7 +204,7 @@ mod tests { use super::*;
         let mut tc = create_trans_node_data(&t, &tr);
         tc.data[1].loc = [13.0, 7.0, 0.0];
         node_snap_grid_apply(&t, &mut tc);
-        assert_eq!(tc.data[1].loc, [10.0,10.0]); }
+        assert_eq!(tc.data[1].loc, [10.0,10.0,0.0]); }
     #[test] fn dpi_scaling() {
         let tr = tree();
         let td = create_transform_data_for_node(&tr, 1, 2.0);

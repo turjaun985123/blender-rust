@@ -56,8 +56,11 @@ pub fn object_add_exec(ob: &mut SceneObject, ty: RigidBodyType) -> Result<(), &'
     if !ob.in_scene { return Err("No object in the scene to add Rigid Body to"); }
     if ed_rigidbody_object_add(ob, ty) { Ok(()) } else { Err("OPERATOR_CANCELLED") } }
 pub fn objects_add_exec(objects: &mut [SceneObject], ty: RigidBodyType) -> usize {
-    objects.iter_mut().filter(|o| o.selected && o.is_mesh)
-        .filter(|o| ed_rigidbody_object_add(&mut **o, ty)).count() }
+    let mut n = 0;
+    for o in objects.iter_mut().filter(|o| o.selected && o.is_mesh) {
+        if ed_rigidbody_object_add(o, ty) { n += 1; }
+    }
+    n }
 pub fn objects_remove_exec(objects: &mut [SceneObject]) -> usize {
     let mut n = 0; for o in objects.iter_mut().filter(|o| o.selected) {
         if o.rigidbody.take().is_some() { n += 1; } } n }
