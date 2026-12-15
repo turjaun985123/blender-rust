@@ -1,18 +1,32 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/kernel/integrator/intersect_subsurface.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
-pub const ORIGINAL_PATH: &str = "intern/cycles/kernel/integrator/intersect_subsurface.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
-pub const ORIGINAL_LINES: u32 = 24;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] integrator_intersect_subsurface
+//! Subsurface intersection kernel entry point.
+//! Own-word Rust mirror of `intern/cycles/kernel/integrator/intersect_subsurface.h`;
+//! kernel logic over stand-ins, constants checked against the original.
+pub const ORIGINAL_PATH:&str="intern/cycles/kernel/integrator/intersect_subsurface.h";
+pub const ORIGINAL_LINES:u32=24;
+pub const STATUS:&str="written";
+pub const DEVICE_KERNEL_INTEGRATOR_INTERSECT_SUBSURFACE:u32=4;
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum SubsurfaceOutcome{
+    /// Scattering scheduled its own continuation; kernel is done.
+    Scattered,
+    /// Feature disabled or scatter failed: terminate with this kernel
+    /// recorded as the current kernel.
+    Terminate{current_kernel:u32}}
+/// `subsurface_enabled` models the compile-time feature guard: when off,
+/// the scatter routine is not even attempted.
+pub fn integrator_intersect_subsurface(subsurface_enabled:bool,
+    scatter:&mut dyn FnMut()->bool)->SubsurfaceOutcome{
+    if subsurface_enabled&&scatter(){return SubsurfaceOutcome::Scattered;}
+    SubsurfaceOutcome::Terminate{
+        current_kernel:DEVICE_KERNEL_INTEGRATOR_INTERSECT_SUBSURFACE}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn outcomes(){
+   assert_eq!(integrator_intersect_subsurface(true,&mut||true),
+              SubsurfaceOutcome::Scattered);
+   assert_eq!(integrator_intersect_subsurface(true,&mut||false),
+              SubsurfaceOutcome::Terminate{current_kernel:4});
+   let mut called=false;
+   let out=integrator_intersect_subsurface(false,
+       &mut||{called=true;true});
+   assert!(!called);
+   assert_eq!(out,SubsurfaceOutcome::Terminate{current_kernel:4});}}
