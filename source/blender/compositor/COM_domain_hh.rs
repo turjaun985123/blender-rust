@@ -160,7 +160,15 @@ impl Domain {
         let max_x = corners.iter().map(|p| p[0]).fold(f32::NEG_INFINITY, f32::max);
         let min_y = corners.iter().map(|p| p[1]).fold(f32::INFINITY, f32::min);
         let max_y = corners.iter().map(|p| p[1]).fold(f32::NEG_INFINITY, f32::max);
-        let size = [((max_x - min_x).ceil() as i32).max(1), ((max_y - min_y).ceil() as i32).max(1)];
+        // Snap extents that are integral up to float error (e.g. an exact
+        // quarter turn, where cos(pi/2) is ~-4.4e-8 in f32 and would
+        // otherwise inflate a 50x100 extent to 51x101) before ceiling.
+        let extent_size = |extent: f32| -> i32 {
+            let snapped = extent.round();
+            let size = if (extent - snapped).abs() <= 1e-4 { snapped } else { extent.ceil() };
+            (size as i32).max(1)
+        };
+        let size = [extent_size(max_x - min_x), extent_size(max_y - min_y)];
         let mut out = Self::new(size);
         out.display_size = size;
         out.pixel_size = self.pixel_size;

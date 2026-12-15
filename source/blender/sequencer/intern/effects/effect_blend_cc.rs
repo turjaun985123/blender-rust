@@ -387,8 +387,9 @@ fn run(context: &RenderData, src1: &SeqResult, src2: &SeqResult,
             _ => {}
         }
     }
+    let is_opaque_before_transform = !dst_image.can_contain_alpha();
     SeqResult { image: Some(dst_image),
-                is_opaque_before_transform: !dst_image.can_contain_alpha(),
+                is_opaque_before_transform,
                 translation: [0.0, 0.0] }
 }
 

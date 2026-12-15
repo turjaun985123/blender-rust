@@ -91,13 +91,15 @@ impl<K: Eq + Hash + Clone> ImBufCache<K> {
     fn check_unused_keys(&mut self) {
         self.items.retain(|_, item| item.added_empty || item.ibuf.is_some());
     }
-    fn enforce_limits(&mut self) {
+    fn enforce_limits(&mut self, protected: &K) {
         // Evict lowest priority (then least recently touched) destroyable
-        // items until within the limit; the just-inserted item is
-        // protected by its fresh timestamp/priority handling upstream.
+        // items until within the limit. The just-inserted item is exempt:
+        // upstream refs its limiter handle before enforce_limits and
+        // unrefs after, and a ref'd handle cannot be destroyed.
         while self.memory_in_use() > self.memory_limit {
             let victim = self.items.iter()
-                .filter(|(_, item)| item.destroyable() && item.ibuf.is_some())
+                .filter(|(k, item)| *k != protected
+                    && item.destroyable() && item.ibuf.is_some())
                 .min_by_key(|(_, item)| (self.priority_of(item, 0), item.last_touched))
                 .map(|(k, _)| k.clone());
             match victim {
@@ -117,8 +119,8 @@ impl<K: Eq + Hash + Clone> ImBufCache<K> {
         if let Some(b) = ibuf.as_mut() { b.refcounter += 1; }
         self.items.insert(userkey.clone(), CacheItem {
             ibuf, priority_data, added_empty, last_touched: self.clock });
-        self.last_userkey = Some(userkey);
-        self.enforce_limits();
+        self.last_userkey = Some(userkey.clone());
+        self.enforce_limits(&userkey);
         self.check_unused_keys();
         self.cached_points = None;
     }
@@ -173,7 +175,9 @@ impl<K: Eq + Hash + Clone> ImBufCache<K> {
             self.cached_points = None;
         }
         if self.cached_points.is_none() {
-            let mut frames: Vec<i32> = self.items.keys().map(|k| getdata(k)).collect();
+            let mut frames: Vec<i32> = self.items.iter()
+                .filter(|(_, item)| item.ibuf.is_some())
+                .map(|(k, _)| getdata(k)).collect();
             frames.sort_unstable();
             let mut points = Vec::new();
             for frame in frames {
@@ -199,7 +203,9 @@ mod tests {
             has_byte_data: false, has_float_data: true, userflags, refcounter: 0 }
     }
     #[test] fn put_get_evict() {
-        let mut cache = ImBufCache::<i32>::create("test", 200_000);
+        // Each 100x100 float RGBA buffer is ~160_320 bytes with item
+        // overhead, so two fit in 400_000 but a third real one does not.
+        let mut cache = ImBufCache::<i32>::create("test", 400_000);
         cache.put(1, Some(buf(0)));
         cache.put(2, Some(buf(0)));
         assert!(cache.has_frame(&1));
@@ -208,9 +214,12 @@ mod tests {
         cache.put(3, None); // cached-empty placeholder
         let (got, empty) = cache.get(&3);
         assert!(got.is_none() && empty);
-        // Third real buffer exceeds the limit: LRU victim evicted.
+        // Third real buffer exceeds the limit: key 2 is the LRU victim
+        // (key 1 was touched by get, key 4 is the protected insertion).
         cache.put(4, Some(buf(0)));
-        assert!(cache.memory_in_use() <= 200_000 || cache.len() <= 3);
+        assert!(cache.has_frame(&1) && cache.has_frame(&4));
+        assert!(!cache.has_frame(&2));
+        assert!(cache.memory_in_use() <= 400_000);
         cache.remove(&4);
         assert!(!cache.has_frame(&4));
     }

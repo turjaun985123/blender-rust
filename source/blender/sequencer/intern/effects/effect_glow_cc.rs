@@ -237,8 +237,9 @@ pub fn do_glow_effect(
         }
         _ => {}
     }
+    let is_opaque_before_transform = !out_image.can_contain_alpha();
     SeqResult { image: Some(out_image),
-                is_opaque_before_transform: !out_image.can_contain_alpha(),
+                is_opaque_before_transform,
                 translation: [0.0, 0.0] }
 }
 

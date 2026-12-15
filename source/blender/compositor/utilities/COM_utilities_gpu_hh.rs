@@ -30,7 +30,12 @@ impl GpuTexture {
     /// Stand-in for `GPU_texture_free`; returns true when the last
     /// reference was released and the texture would be destroyed.
     pub fn free(&mut self) -> bool {
-        self.ref_count = self.ref_count.saturating_sub(1);
+        // Upstream deletes only on the 1 -> 0 transition; a further
+        // free is an error there and must not report destruction again.
+        if self.ref_count == 0 {
+            return false;
+        }
+        self.ref_count -= 1;
         self.ref_count == 0
     }
     pub fn ref_count(&self) -> u32 {

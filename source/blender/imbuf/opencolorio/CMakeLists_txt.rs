@@ -67,7 +67,7 @@ pub fn shader_source_symbol(path: &str) -> String {
 mod tests {
     use super::*;
     #[test] fn lists() {
-        assert_eq!(SOURCES.len(), 48);
+        assert_eq!(SOURCES.len(), 50);
         assert_eq!(GLSL_SOURCES.len(), 5);
         assert_eq!(shader_source_symbol(GLSL_SOURCES[0]),
                    "gpu_shader_display_transform_vert_glsl_tmp");

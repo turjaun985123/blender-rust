@@ -165,3 +165,4 @@ Wired 2026-12-16 after draw+gpu green. Isolated crates per module.
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-16 | b966a0c6 | 49617059335 | cargo check + test | baselines: compositor 1/1, sequencer 2/2, io 14/7, imbuf 10/9 | 1 | 19 | failure |
+| 2026-12-16 | 8750da73 | 49618035126 | cargo check + test | compositor check 0 tests 502/5, imbuf check 0 tests 299/11, io check 0 test-compile 2/2, sequencer check 5/5 | 1 | 7 | failure |

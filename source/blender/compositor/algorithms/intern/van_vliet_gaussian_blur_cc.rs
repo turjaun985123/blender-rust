@@ -109,7 +109,7 @@ fn scaled_poles_variance_derivative(poles: &[C64; 4], scale: f64) -> f64 {
         let m2 = C64::new(magnitude, 0.0) + C64::polar(1.0, phase);
         let m3 = C64::new(pole.abs().ln(), -pole.arg());
         let d1 = (C64::new(magnitude, 0.0) - C64::polar(1.0, phase)).powi(3);
-        deriv = deriv + m1 * m2 * m3 / (d1 * (scale * scale));
+        deriv = deriv + m1 * m2 * m3 / (d1 * (scale * scale)) * 2.0;
     }
     deriv.re
 }
@@ -182,36 +182,46 @@ fn run_section(line: &[[f32; 4]], section: &Section, causal: bool) -> Vec<[f32; 
     let (ff, boundary) = if causal { (section.causal_feedforward, section.causal_boundary) }
                          else { (section.non_causal_feedforward, section.non_causal_boundary) };
     let fb = section.feedback;
-    let idx = |i: i32| -> usize {
-        if causal { i.max(0) as usize } else { (n as i32 - 1 - i.max(0)) as usize }
-    };
     let order: Vec<usize> = if causal { (0..n).collect() } else { (0..n).rev().collect() };
-    // Previous outputs seeded from the boundary value (Neumann condition).
-    let first = line[order[0]];
-    let mut prev1 = [first[0] * boundary as f32, first[1] * boundary as f32,
-                     first[2] * boundary as f32, first[3] * boundary as f32];
-    let mut prev2 = prev1;
-    for (step, &i) in order.iter().enumerate() {
-        let cur_in = line[i];
-        let prev_in = if step == 0 { cur_in } else { line[idx(step as i32 - 1)] };
+    // Neumann boundary condition, as upstream: previous inputs are the
+    // boundary pixel and previous outputs are that pixel scaled by the
+    // boundary coefficient. Index 0 is current, higher indices are older.
+    let boundary_pixel = line[order[0]];
+    let output_boundary = boundary_pixel.map(|c| c * boundary as f32);
+    let mut inputs = [boundary_pixel; 3];
+    let mut outputs = [output_boundary; 3];
+    // The non-causal filter ignores the current input and starts from
+    // the previous one, hence the shifted first input index.
+    let first_input_index = if causal { 0 } else { 1 };
+    for &i in &order {
+        inputs[0] = line[i];
         let mut value = [0.0f32; 4];
-        for c in 0..4 {
-            value[c] = (ff[0] as f32) * cur_in[c] + (ff[1] as f32) * prev_in[c]
-                - (fb[0] as f32) * prev1[c] - (fb[1] as f32) * prev2[c];
+        for k in 0..2 {
+            for c in 0..4 {
+                value[c] += (ff[k] as f32) * inputs[first_input_index + k][c]
+                    - (fb[k] as f32) * outputs[k + 1][c];
+            }
         }
+        outputs[0] = value;
         out[i] = value;
-        prev2 = prev1; prev1 = value;
+        inputs[2] = inputs[1];
+        inputs[1] = inputs[0];
+        outputs[2] = outputs[1];
+        outputs[1] = outputs[0];
     }
     out
 }
 fn blur_line(line: &[[f32; 4]], coeff: &Coefficients) -> Vec<[f32; 4]> {
-    // Parallel bank: each section runs causal then non-causal; sum results.
+    // Parallel bank, as upstream: the causal and non-causal filters of
+    // both sections each run on the original input, and the output is
+    // the sum of all four results (not a causal/non-causal cascade).
     let mut total = vec![[0.0f32; 4]; line.len()];
     for section in [&coeff.first, &coeff.second] {
-        let causal = run_section(line, section, true);
-        let both = run_section(&causal, section, false);
-        for (t, v) in total.iter_mut().zip(both) {
-            for c in 0..4 { t[c] += v[c]; }
+        for causal in [true, false] {
+            let result = run_section(line, section, causal);
+            for (t, v) in total.iter_mut().zip(result) {
+                for c in 0..4 { t[c] += v[c]; }
+            }
         }
     }
     total

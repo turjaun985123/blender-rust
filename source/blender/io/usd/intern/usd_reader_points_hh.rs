@@ -22,4 +22,4 @@ impl UsdPointsReader{
  pub fn create_object(&mut self){let n=self.prim.name().to_string();self.pointcloud=Some(PointCloud{name:n.clone(),..Default::default()});self.object=Some(Object{name:n.clone(),kind:"POINTCLOUD".into(),data_name:Some(n)});}
  pub fn is_animated(&self,flags:&[bool])->bool{self.valid()&&flags.iter().any(|f|*f)}
 }
-#[cfg(test)] mod tests{use super::*;#[test] fn valid_type(){let mut r=UsdPointsReader::new(Prim{path:"/P".into(),type_name:"Points".into(),valid:true},Default::default(),Default::default());assert!(r.valid());r.create_object();assert_eq!(r.object.unwrap().kind,"POINTCLOUD");assert!(r.is_animated(&[false,true]));}}
+#[cfg(test)] mod tests{use super::*;#[test] fn valid_type(){let mut r=UsdPointsReader::new(Prim{path:"/P".into(),type_name:"Points".into(),valid:true},Default::default(),Default::default());assert!(r.valid());r.create_object();assert_eq!(r.object.as_ref().unwrap().kind,"POINTCLOUD");assert!(r.is_animated(&[false,true]));}}

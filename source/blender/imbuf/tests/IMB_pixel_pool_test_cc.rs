@@ -41,8 +41,11 @@ impl PixelPool {
     pub fn allocate(&mut self, size: usize, alignment: usize,
                     initialize: bool, use_pool: bool) -> PooledBuffer {
         if use_pool && size >= MIN_POOLED_SIZE {
+            // Upstream prefers the most recently returned compatible
+            // storage (searches entries back to front), while budget
+            // eviction drops the oldest (front) first.
             if let Some(pos) = self.unused.iter()
-                .position(|b| b.data.len() == size && b.alignment == alignment) {
+                .rposition(|b| b.data.len() == size && b.alignment == alignment) {
                 let mut buffer = self.unused.remove(pos).unwrap();
                 if initialize { buffer.data.iter_mut().for_each(|b| *b = 0); }
                 return buffer;

@@ -455,9 +455,13 @@ mod tests {
         imb_rectfill(&mut img, [1.0, 0.0, 0.0, 1.0]);
         imb_crop(&mut img, [1, 1], [2, 2]);
         assert_eq!((img.x, img.y), (2, 2));
+        // dest x=-1 shifts src x to 1 and shrinks width to 3; clipping
+        // against the 2-wide dest gives 2, against src (2-1) gives 1.
         let mut c = RectClip { dest: [-1, 0], src: [0, 0], size: [4, 4] };
         imb_rectclip(Some(&img), Some(&img), &mut c);
-        assert_eq!(c.size, [2, 2]);
+        assert_eq!(c.dest, [0, 0]);
+        assert_eq!(c.src, [1, 0]);
+        assert_eq!(c.size, [1, 2]);
     }
     #[test]
     fn fill_area_alpha() {

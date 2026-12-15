@@ -105,7 +105,7 @@ pub enum SingleValue {
 }
 
 /// Stand-in for an RNA property bag of one interface input.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct InputProps {
     /// CompositorNodesInputType: only "Value" inputs are read.
     pub is_value_type: bool,

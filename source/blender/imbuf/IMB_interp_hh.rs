@@ -8,33 +8,36 @@ pub const STATUS: &str = "written";
 
 // Pixel sampling over RGBA buffers: nearest / bilinear / cubic B-spline /
 // cubic Mitchell, with border (clamp), wrap, and transparent-border modes.
-// Coordinates are pixel-space (u, v); pixel centers sit at integers.
+// Coordinates are pixel-space (u, v) ranging (0,0)..(width,height);
+// texel index is floor(u,v) (subtract 0.5 first for center-based filtering).
 
 fn clampi(v: i32, hi: i32) -> usize { v.clamp(0, hi.max(0)) as usize }
 fn wrapi(v: i32, n: i32) -> usize { v.rem_euclid(n.max(1)) as usize }
 
+/// Nearest with transparent-black border: texel at trunc(u,v) (upstream
+/// `int(u)`), outside the image is transparent black, not clamped.
 pub fn interpolate_nearest_border_byte(data: &[u8], w: i32, h: i32, u: f32, v: f32) -> [u8; 4] {
     if w <= 0 || h <= 0 || data.len() < 4 { return [0; 4]; }
-    let x = clampi(u.round() as i32, w - 1);
-    let y = clampi(v.round() as i32, h - 1);
-    let i = (y * w as usize + x) * 4;
+    let (x, y) = (u as i32, v as i32);
+    if x < 0 || x >= w || y < 0 || y >= h { return [0; 4]; }
+    let i = (y as usize * w as usize + x as usize) * 4;
     [data[i], data[i + 1], data[i + 2], data[i + 3]]
 }
 pub fn interpolate_nearest_border_fl(data: &[f32], w: i32, h: i32, u: f32, v: f32) -> [f32; 4] {
     if w <= 0 || h <= 0 || data.len() < 4 { return [0.0; 4]; }
-    let x = clampi(u.round() as i32, w - 1);
-    let y = clampi(v.round() as i32, h - 1);
-    let i = (y * w as usize + x) * 4;
+    let (x, y) = (u as i32, v as i32);
+    if x < 0 || x >= w || y < 0 || y >= h { return [0.0; 4]; }
+    let i = (y as usize * w as usize + x as usize) * 4;
     [data[i], data[i + 1], data[i + 2], data[i + 3]]
 }
 pub fn interpolate_nearest_wrap_byte(data: &[u8], w: i32, h: i32, u: f32, v: f32) -> [u8; 4] {
     if w <= 0 || h <= 0 || data.len() < 4 { return [0; 4]; }
-    let i = (wrapi(v.round() as i32, h) * w as usize + wrapi(u.round() as i32, w)) * 4;
+    let i = (wrapi(v.floor() as i32, h) * w as usize + wrapi(u.floor() as i32, w)) * 4;
     [data[i], data[i + 1], data[i + 2], data[i + 3]]
 }
 pub fn interpolate_nearest_wrap_fl(data: &[f32], w: i32, h: i32, u: f32, v: f32) -> [f32; 4] {
     if w <= 0 || h <= 0 || data.len() < 4 { return [0.0; 4]; }
-    let i = (wrapi(v.round() as i32, h) * w as usize + wrapi(u.round() as i32, w)) * 4;
+    let i = (wrapi(v.floor() as i32, h) * w as usize + wrapi(u.floor() as i32, w)) * 4;
     [data[i], data[i + 1], data[i + 2], data[i + 3]]
 }
 
@@ -130,7 +133,8 @@ fn cubic_weights(t: f32, b: f32, c: f32) -> [f32; 4] {
     }
     w
 }
-fn cubic_fl(data: &[f32], w: i32, h: i32, u: f32, v: f32, b: f32, c: f32) -> [f32; 4] {
+fn cubic_fl(data: &[f32], w: i32, h: i32, u: f32, v: f32, b: f32, c: f32,
+            clamp_negative: bool) -> [f32; 4] {
     let x0 = u.floor() as i32; let y0 = v.floor() as i32;
     let wx = cubic_weights(u - x0 as f32, b, c);
     let wy = cubic_weights(v - y0 as f32, b, c);
@@ -139,6 +143,7 @@ fn cubic_fl(data: &[f32], w: i32, h: i32, u: f32, v: f32, b: f32, c: f32) -> [f3
         let p = fetch_fl(data, w, h, x0 + i as i32 - 1, y0 + j as i32 - 1, Edge::Clamp);
         for ch in 0..4 { out[ch] += p[ch] * wx[i] * wy[j]; }
     } }
+    if clamp_negative { for ch in &mut out { *ch = ch.max(0.0); } }
     out
 }
 fn cubic_byte(data: &[u8], w: i32, h: i32, u: f32, v: f32, b: f32, c: f32) -> [u8; 4] {
@@ -153,13 +158,13 @@ fn cubic_byte(data: &[u8], w: i32, h: i32, u: f32, v: f32, b: f32, c: f32) -> [u
     out.map(|v| v.round().clamp(0.0, 255.0) as u8)
 }
 pub fn interpolate_cubic_bspline_fl(d: &[f32], w: i32, h: i32, u: f32, v: f32) -> [f32; 4] {
-    cubic_fl(d, w, h, u, v, 1.0, 0.0)
+    cubic_fl(d, w, h, u, v, 1.0, 0.0, false)
 }
 pub fn interpolate_cubic_bspline_byte(d: &[u8], w: i32, h: i32, u: f32, v: f32) -> [u8; 4] {
     cubic_byte(d, w, h, u, v, 1.0, 0.0)
 }
 pub fn interpolate_cubic_mitchell_fl(d: &[f32], w: i32, h: i32, u: f32, v: f32) -> [f32; 4] {
-    cubic_fl(d, w, h, u, v, 1.0 / 3.0, 1.0 / 3.0)
+    cubic_fl(d, w, h, u, v, 1.0 / 3.0, 1.0 / 3.0, true)
 }
 pub fn interpolate_cubic_mitchell_byte(d: &[u8], w: i32, h: i32, u: f32, v: f32) -> [u8; 4] {
     cubic_byte(d, w, h, u, v, 1.0 / 3.0, 1.0 / 3.0)
@@ -177,7 +182,9 @@ mod tests {
         // Transparent border halves alpha outside.
         assert_eq!(interpolate_bilinear_border_byte(&d,2,1,-0.5,0.0)[3], 128);
         let f = [0.0f32,0.0,0.0,1.0, 1.0,1.0,1.0,1.0];
-        assert!((interpolate_cubic_mitchell_fl(&f,2,1,0.0,0.0)[0]).abs() < 0.01);
+        // Mitchell (B=C=1/3) is not interpolating: at f=0 the weights are
+        // [1/18, 8/9, 1/18, 0], so the white neighbour contributes 1/18.
+        assert!((interpolate_cubic_mitchell_fl(&f,2,1,0.0,0.0)[0] - 1.0 / 18.0).abs() < 1e-6);
         assert!(interpolate_cubic_bspline_fl(&f,2,1,0.5,0.0)[0] > 0.4);
     }
 }

@@ -96,13 +96,13 @@ pub fn proxy_freejob(job: &mut ProxyJob) {
 /// progress to total progress. `process` returns false to request stop.
 pub fn proxy_startjob(
     job: &mut ProxyJob,
-    process: &dyn Fn(&ProxyJobContext, &dyn Fn(f32)) -> bool,
+    process: &mut dyn FnMut(&ProxyJobContext, &mut dyn FnMut(f32)) -> bool,
 ) {
     let total = job.queue.len();
     for i in 0..total {
         let context = job.queue[i].clone();
         let mut progress = job.progress;
-        let keep_going = process(&context, &|new_progress| {
+        let keep_going = process(&context, &mut |new_progress| {
             progress = (i as f32 + new_progress) / total as f32;
         });
         job.progress = progress;
@@ -166,7 +166,7 @@ mod tests {
             queue: vec![ProxyJobContext::default(), ProxyJobContext::default()],
             ..Default::default()
         };
-        proxy_startjob(&mut job, &|_, report| {
+        proxy_startjob(&mut job, &mut |_, report| {
             report(1.0);
             true
         });
@@ -182,7 +182,7 @@ mod tests {
             ..Default::default()
         };
         let mut calls = 0;
-        proxy_startjob(&mut job, &|_, _| {
+        proxy_startjob(&mut job, &mut |_, _| {
             calls += 1;
             false
         });

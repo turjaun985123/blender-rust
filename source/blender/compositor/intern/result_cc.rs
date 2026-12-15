@@ -341,11 +341,20 @@ impl FullResult {
     pub fn set_reference_count(&mut self, count: i32) { self.inner.set_reference_count(count); }
     pub fn decrement_reference_count(&mut self) -> bool { self.inner.decrement_reference_count() }
     pub fn release(&mut self, pool: &mut TexturePool) {
-        if self.inner.decrement_reference_count() && !self.inner.texels.is_empty() {
+        // Mirror upstream Result::release: decrement, and only when the
+        // count reaches zero free the data, returning pooled texture
+        // storage to the pool. The texels must be taken before freeing,
+        // since free() clears them.
+        self.inner.reference_count -= 1;
+        if self.inner.reference_count != 0 {
+            return;
+        }
+        if !self.inner.texels.is_empty() {
             let format = self.gpu_texture_format().map(|f| f.name).unwrap_or("none");
             let texels = std::mem::take(&mut self.inner.texels);
             pool.release(format, self.inner.domain.size, texels);
         }
+        self.inner.free();
     }
     pub fn should_compute(&self) -> bool { self.inner.should_compute() }
 }

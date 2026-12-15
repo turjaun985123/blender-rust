@@ -197,7 +197,7 @@ mod tests {
         }
         fn warn(&mut self, m: &str) { self.warnings.push(m.to_string()); }
     }
-    fn context() -> HierarchyContext {
+    fn make_context() -> HierarchyContext {
         HierarchyContext {
             object_name: "Emitter".into(),
             mesh: Some(MeshData {
@@ -220,7 +220,7 @@ mod tests {
         let mut w = AbcHairWriter::new(AbcWriterConstructorArgs::default());
         let mut provider = Fake::default();
         assert!(w.check_is_animated());
-        w.do_write(&mut provider, &context());
+        w.do_write(&mut provider, &make_context());
         let sample = &provider.samples[0];
         assert_eq!(sample.hvertices, vec![2]);
         assert_eq!(sample.verts[1], [0.0, 0.0, -1.0]);
@@ -231,7 +231,7 @@ mod tests {
     fn children_replace_parents_without_draw_flag() {
         let mut w = AbcHairWriter::new(AbcWriterConstructorArgs::default());
         let mut provider = Fake::default();
-        let mut context = context();
+        let mut context = make_context();
         context.has_childcache = true;
         context.childtype = PART_CHILD_PARTICLES;
         context.children = vec![ChildParticle {
@@ -249,11 +249,11 @@ mod tests {
     fn missing_mesh_and_uv_warning() {
         let mut w = AbcHairWriter::new(AbcWriterConstructorArgs::default());
         let mut provider = Fake::default();
-        let mut context = context();
+        let mut context = make_context();
         context.mesh = None;
         w.do_write(&mut provider, &context);
         assert!(provider.samples.is_empty());
-        let mut context2 = context();
+        let mut context2 = make_context();
         context2.mesh.as_mut().unwrap().face_uvs = None;
         w.do_write(&mut provider, &context2);
         w.do_write(&mut provider, &context2);

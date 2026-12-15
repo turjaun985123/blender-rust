@@ -181,9 +181,11 @@ impl SceneLinearMatrices {
             acescg_to_scene_linear,
         }
     }
-    /// Default working space: scene-linear == linear Rec.709.
+    /// Default working space: scene-linear == linear Rec.709, so
+    /// xyz->scene-linear is XYZ_TO_REC709 itself (upstream fallback
+    /// config default), not its inverse.
     pub fn rec709_default() -> Self {
-        Self::update(XYZ_TO_REC709.invert(), [0.2126, 0.7152, 0.0722])
+        Self::update(XYZ_TO_REC709, [0.2126, 0.7152, 0.0722])
     }
     pub fn luminance(&self, rgb: [f32; 3]) -> f32 {
         rgb[0] * self.luma_coefficients[0]
