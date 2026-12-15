@@ -70,10 +70,12 @@ impl LineartStaticMemPool {
 }
 
 /// Allocate a fresh chunk of at least 1 MiB and push it to the head.
-pub fn lineart_mem_new_static_pool(smp: &mut LineartStaticMemPool, size: usize) -> usize {
+/// Pools-only core so the thread variant can hold `lock_mem` while
+/// mutating `pools` (disjoint fields of the same struct).
+fn mem_new_static_pool_pools(pools: &mut Vec<LineartStaticMemPoolNode>, size: usize) -> usize {
     let set_size = size.max(LRT_MEMORY_POOL_1MB);
     let total_size = set_size + POOL_HEADER_BYTES;
-    smp.pools.insert(
+    pools.insert(
         0,
         LineartStaticMemPoolNode {
             size: total_size,
@@ -84,25 +86,33 @@ pub fn lineart_mem_new_static_pool(smp: &mut LineartStaticMemPool, size: usize) 
     0
 }
 
+pub fn lineart_mem_new_static_pool(smp: &mut LineartStaticMemPool, size: usize) -> usize {
+    mem_new_static_pool_pools(&mut smp.pools, size)
+}
+
 /// Bump-allocate `size` zeroed bytes from the newest chunk.
-pub fn lineart_mem_acquire(smp: &mut LineartStaticMemPool, size: usize) -> PoolPtr {
-    let need_new = match smp.pools.first() {
+fn mem_acquire_pools(pools: &mut Vec<LineartStaticMemPoolNode>, size: usize) -> PoolPtr {
+    let need_new = match pools.first() {
         None => true,
         Some(node) => node.used_byte + size > node.size,
     };
     if need_new {
-        lineart_mem_new_static_pool(smp, size);
+        mem_new_static_pool_pools(pools, size);
     }
-    let node = &mut smp.pools[0];
+    let node = &mut pools[0];
     let offset = node.used_byte;
     node.used_byte += size;
     PoolPtr { pool: 0, offset, size }
 }
 
+pub fn lineart_mem_acquire(smp: &mut LineartStaticMemPool, size: usize) -> PoolPtr {
+    mem_acquire_pools(&mut smp.pools, size)
+}
+
 /// Thread-safe variant; the spin lock becomes a mutex around the bump.
 pub fn lineart_mem_acquire_thread(smp: &mut LineartStaticMemPool, size: usize) -> PoolPtr {
     let _guard = smp.lock_mem.lock().unwrap_or_else(|e| e.into_inner());
-    lineart_mem_acquire(smp, size)
+    mem_acquire_pools(&mut smp.pools, size)
 }
 
 /// Free every chunk at once.

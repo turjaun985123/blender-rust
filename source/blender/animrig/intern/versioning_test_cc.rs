@@ -29,26 +29,26 @@ mod tests {
     fn action_is_layered() {
         // Animato action, only FCurves (Blender [2.5, 4.4)).
         let action = Action { curve_count: 1, ..Default::default() };
-        assert!(!action_is_layered(&action),
+        assert!(!super::action_is_layered(&action),
                 "animato actions should not be considered layered");
         // Animato with FCurves + groups.
         let action = Action { curve_count: 1, group_count: 1, ..Default::default() };
-        assert!(!action_is_layered(&action));
+        assert!(!super::action_is_layered(&action));
         // Animato with only groups.
         let action = Action { group_count: 1, ..Default::default() };
-        assert!(!action_is_layered(&action));
+        assert!(!super::action_is_layered(&action));
         // Layered, only layers (4.4+).
         let action = Action { layer_array_num: 1, ..Default::default() };
-        assert!(action_is_layered(&action));
+        assert!(super::action_is_layered(&action));
         // Layered, only slots.
         let action = Action { slot_array_num: 1, ..Default::default() };
-        assert!(action_is_layered(&action));
+        assert!(super::action_is_layered(&action));
         // Layered as on disk, with forward-compatible legacy curves.
         let action = Action { layer_array_num: 1, curve_count: 1, ..Default::default() };
-        assert!(action_is_layered(&action),
+        assert!(super::action_is_layered(&action),
                 "layered actions with forward-compat data are layered");
         // Completely zeroed action.
-        assert!(action_is_layered(&Action::default()),
+        assert!(super::action_is_layered(&Action::default()),
                 "zeroed actions should be considered layered");
     }
 }

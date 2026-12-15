@@ -199,9 +199,9 @@ fn apply_fcurves(object: &mut Object, fcurves: &[FCurve], blend_factor: f32) {
             || (fcurve_mode >= ROT_MODE_EUL && channel.rotmode >= ROT_MODE_EUL);
         if same_mode && fcurve_mode != ROT_MODE_QUAT {
             for fcu in &group {
-                let target = match property.as_str() {
-                    "rotation_euler" => &mut channel.rot_euler,
-                    _ => &mut channel.rot_axis_angle,
+                let target: &mut [f32] = match property.as_str() {
+                    "rotation_euler" => &mut channel.rot_euler[..],
+                    _ => &mut channel.rot_axis_angle[..],
                 };
                 let i = fcu.array_index as usize;
                 if i < target.len() {

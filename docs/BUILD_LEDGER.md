@@ -128,3 +128,4 @@ Wired 2026-12-15 after geometry green. Isolated crate `crates/animrig`.
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | c8aca8e2 | 49600400133 | cargo check + test | modifiers check 2, animrig check 1; test-compile modifiers 4, animrig 16 | 0 | 2/1 | baselines — tiny; deref/borrow/match-arms/test-shadow |

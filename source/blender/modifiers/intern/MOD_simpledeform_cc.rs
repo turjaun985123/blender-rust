@@ -86,7 +86,7 @@ fn deform_one(d:&SimpleDeformModifierData,bounds:(Vec3,Vec3),p:Vec3)->Vec3{
   }
   Mode::Taper=>{
    let s=1.0+d.factor*local;let mut out=clamped;
-   for &a in &map[1..]{if d.axis==0||(*a as i8)!=d.axis-1{out[a]*=s;}}
+   for &a in &map[1..]{if d.axis==0||(a as i8)!=d.axis-1{out[a]*=s;}}
    out
   }
   Mode::Stretch=>{
