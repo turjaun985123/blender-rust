@@ -1,19 +1,44 @@
-//! Scaffold stub for upstream Blender file `source/blender/blenkernel/BKE_image_wrappers.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_wrappers.hh`.
+//! Upstream commit: 7d892b4e. Status: written (written, unverified).
+//! UDIM image tile wrapper: tile number and x/y offsets.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image_wrappers.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 47;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub type TileNumber = i32;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] ImageTileWrapper
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ImageTile {
+    pub tile_number: TileNumber,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ImageTileWrapper {
+    pub tile_number: TileNumber,
+}
+impl ImageTileWrapper {
+    pub fn new(image_tile: &ImageTile) -> Self {
+        Self { tile_number: image_tile.tile_number }
+    }
+    pub fn get_tile_number(&self) -> TileNumber { self.tile_number }
+    pub fn get_tile_offset(&self) -> [i32; 2] {
+        [self.get_tile_x_offset(), self.get_tile_y_offset()]
+    }
+    pub fn get_tile_x_offset(&self) -> i32 { (self.tile_number - 1001) % 10 }
+    pub fn get_tile_y_offset(&self) -> i32 { (self.tile_number - 1001) / 10 }
+    pub fn from_offset(x: i32, y: i32) -> Self {
+        Self { tile_number: 1001 + x + y * 10 }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn udim_offsets() {
+        let wrapper = ImageTileWrapper::new(&ImageTile { tile_number: 1012 });
+        assert_eq!(wrapper.get_tile_offset(), [1, 1]);
+        assert_eq!(ImageTileWrapper::from_offset(1, 1).tile_number, 1012);
+        assert_eq!(ImageTileWrapper::from_offset(0, 0).get_tile_offset(), [0, 0]);
+    }
+}

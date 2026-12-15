@@ -15,6 +15,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 | source/blender/blenlib (Wave 1) | 303 | 214 | 0 | 139,045 | see WAVE1.md |
 | source/blender/bmesh (Wave 2) | 69 | 81 | 0 | 67,001 | b10 `0e8f1cf3`, b1 `de191899`, b5 `b5b91cc1`, b3 `289628af`, b7 `a7bc6580`, b8 `0ec32f6b`, b6 `03dc3f03`, b4 `b77516a9`, b9 `cf1544bf`, b2 log/marking/mesh/normals — bmesh complete |
 
-Cumulative: 393 written + 416 written-partial + 10,973 stub = 11,782.
 
-| source/blender/blenkernel (Wave 3) | 21 | 121 | 456 | 16,771 | BK9 `f05eba9f`, BK4 `99ec2eb9`, BK5 `c7c45fec`, BK6 screen/subdiv/volume headers |
+| source/blender/blenkernel (Wave 3) | 43 | 230 | 321 | 61,324 | BK9 `f05eba9f`, BK4 `99ec2eb9`, BK5 `c7c45fec`, BK6 screen/subdiv/volume headers, BK3 geometry/grease-pencil/image/lib headers |
+
+Cumulative: 415 written + 525 written-partial + 10838 stub = 11,778.
