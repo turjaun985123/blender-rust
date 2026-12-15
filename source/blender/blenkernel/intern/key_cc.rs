@@ -1,6 +1,6 @@
-//! Shape keys: key-block storage, interpolation weights, relative and
-//! absolute evaluation, conversion to/from mesh, curve and lattice data,
-//! reordering and dependency queries.
+// Shape keys: key-block storage, interpolation weights, relative and
+// absolute evaluation, conversion to/from mesh, curve and lattice data,
+// reordering and dependency queries.
 
 use std::collections::HashMap;
 

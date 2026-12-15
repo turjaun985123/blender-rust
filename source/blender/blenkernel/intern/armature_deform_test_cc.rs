@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature_deform_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Parameterized armature-deform tests over
-//! target type (mesh/editmesh/curves/grease-pencil), interpolation
-//! (linear/dual-quaternion), output (position / position+deform matrix),
-//! weighting (none/envelope/vertex-groups/both), masking, and weight
-//! source. The fixture matches upstream: two bones translated by
-//! (5,0,1) and (0,-2,0), eight cube vertices, bone1 weight 1 everywhere,
-//! bone2 weight 1 on the top half, envelopes large enough to include all
-//! vertices. Expected positions are the upstream values.
-//!
-//! Omissions (written-partial): Main/object/mesh/curves/grease-pencil
-//! datablock construction is reduced to coordinate/weight arrays (all four
-//! target types share the deform path, as upstream); the deform itself is a
-//! compact local implementation of the same math, since files are
-//! self-contained. Tests are `#[cfg(test)]` and not run in write-only mode.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature_deform_test.cc`.
+//
+// Upstream commit: 7d892b4e. Parameterized armature-deform tests over
+// target type (mesh/editmesh/curves/grease-pencil), interpolation
+// (linear/dual-quaternion), output (position / position+deform matrix),
+// weighting (none/envelope/vertex-groups/both), masking, and weight
+// source. The fixture matches upstream: two bones translated by
+// (5,0,1) and (0,-2,0), eight cube vertices, bone1 weight 1 everywhere,
+// bone2 weight 1 on the top half, envelopes large enough to include all
+// vertices. Expected positions are the upstream values.
+//
+// Omissions (written-partial): Main/object/mesh/curves/grease-pencil
+// datablock construction is reduced to coordinate/weight arrays (all four
+// target types share the deform path, as upstream); the deform itself is a
+// compact local implementation of the same math, since files are
+// self-contained. Tests are `#[cfg(test)]` and not run in write-only mode.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature_deform_test.cc";
 pub const ORIGINAL_LINES: u32 = 873;

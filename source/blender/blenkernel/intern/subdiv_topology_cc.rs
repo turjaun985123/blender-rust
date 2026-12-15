@@ -1,4 +1,4 @@
-//! Querying the topology refiner for face-varying channel count.
+// Querying the topology refiner for face-varying channel count.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_topology.cc";
 pub const ORIGINAL_LINES: u32 = 32;

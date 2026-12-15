@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `CurvesGeometry`: offset-based multi-curve geometry (positions, radii,
-//! cyclic flags, per-curve type/resolution, Bezier handles, NURBS data)
-//! with evaluated-point generation for poly/Bezier/Catmull-Rom/NURBS,
-//! tangents, normals, lengths and topology edits.
-//! Omissions: generic attribute storage (named attributes beyond the
-//! built-ins), surface UV / deform-vert attachment, blend IO, and the
-//! basis-cache acceleration structure (evaluation is direct).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `CurvesGeometry`: offset-based multi-curve geometry (positions, radii,
+// cyclic flags, per-curve type/resolution, Bezier handles, NURBS data)
+// with evaluated-point generation for poly/Bezier/Catmull-Rom/NURBS,
+// tangents, normals, lengths and topology edits.
+// Omissions: generic attribute storage (named attributes beyond the
+// built-ins), surface UV / deform-vert attachment, blend IO, and the
+// basis-cache acceleration structure (evaluation is direct).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curves.hh";

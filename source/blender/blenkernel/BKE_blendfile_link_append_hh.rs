@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blendfile_link_append.hh` (commit 7d892b4e).
-//! Link/append data-blocks from other blend-files.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blendfile_link_append.hh` (commit 7d892b4e).
+// Link/append data-blocks from other blend-files.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blendfile_link_append.hh";
 pub const ORIGINAL_LINES: u32 = 471;
 pub const STATUS: &str = "written-partial: Main reduced to an ID list; linking reads no blend blocks (items resolve against a provided library ID list), liboverride is a flagged copy";

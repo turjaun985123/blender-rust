@@ -1,6 +1,6 @@
-//! Mesh runtime caches: lazily built connectivity maps, loose geometry
-//! masks and corner triangles, plus the tag_* invalidation methods that
-//! keep them consistent when geometry changes.
+// Mesh runtime caches: lazily built connectivity maps, loose geometry
+// masks and corner triangles, plus the tag_* invalidation methods that
+// keep them consistent when geometry changes.
 
 use std::cell::RefCell;
 use std::rc::Rc;

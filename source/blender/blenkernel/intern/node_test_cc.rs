@@ -1,11 +1,11 @@
-//! Tests for batch node removal and shader-node deduplication during
-//! inlining, mirroring the upstream cases: link/index repair after
-//! removal, multi-input sort-id compaction, ID user counts, canonical
-//! source reuse, and socket-default/storage equality hashing rules
-//! (signed zero, unused vector components, unknown storage types).
-//!
-//! Self-contained: a local node-tree model implements removal and
-//! deduplication over the node shapes the tests use.
+// Tests for batch node removal and shader-node deduplication during
+// inlining, mirroring the upstream cases: link/index repair after
+// removal, multi-input sort-id compaction, ID user counts, canonical
+// source reuse, and socket-default/storage equality hashing rules
+// (signed zero, unused vector components, unknown storage types).
+//
+// Self-contained: a local node-tree model implements removal and
+// deduplication over the node shapes the tests use.
 
 use std::cell::Cell;
 use std::collections::hash_map::DefaultHasher;

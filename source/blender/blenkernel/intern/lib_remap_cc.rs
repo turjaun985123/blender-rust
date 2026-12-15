@@ -1,11 +1,11 @@
-//! ID remapping: replacing every usage of an old ID with a new one (or
-//! null), honouring never-null, indirect, override-reference and
-//! edit-mode exceptions, and keeping user counts and link tags coherent.
-//!
-//! Self-contained graph model: IDs are indices, each ID lists its pointer
-//! slots with callback flags. Depsgraph tagging, collection/object
-//! post-processing and editor callbacks are recorded as events in
-//! [`RemapReport`] instead of calling those subsystems.
+// ID remapping: replacing every usage of an old ID with a new one (or
+// null), honouring never-null, indirect, override-reference and
+// edit-mode exceptions, and keeping user counts and link tags coherent.
+//
+// Self-contained graph model: IDs are indices, each ID lists its pointer
+// slots with callback flags. Depsgraph tagging, collection/object
+// post-processing and editor callbacks are recorded as events in
+// [`RemapReport`] instead of calling those subsystems.
 
 use std::collections::{HashMap, HashSet};
 

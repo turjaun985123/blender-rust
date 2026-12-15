@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_user_menu.hh` (commit 7d892b4e).
-//! User-defined quick menus stored in preferences.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_user_menu.hh` (commit 7d892b4e).
+// User-defined quick menus stored in preferences.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_user_menu.hh";
 pub const ORIGINAL_LINES: u32 = 31;
 pub const STATUS: &str = "written-partial: bUserMenu/bUserMenuItem reduced to the fields this header operations touch (DNA layout is DNA_userdef_types.h)";

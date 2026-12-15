@@ -1,7 +1,7 @@
-//! Plane tracking from existing point-track motion: estimate a
-//! homography between consecutive frames from the plane's point
-//! tracks and warp the plane corners through it, segment by segment
-//! between keyframes.
+// Plane tracking from existing point-track motion: estimate a
+// homography between consecutive frames from the plane's point
+// tracks and warp the plane corners through it, segment by segment
+// between keyframes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_plane_tracker.cc";
 pub const ORIGINAL_LINES: u32 = 229;

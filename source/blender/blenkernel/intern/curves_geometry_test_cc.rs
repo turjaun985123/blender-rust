@@ -1,11 +1,11 @@
-//! Port of upstream CurvesGeometry / knot-vector tests. Self-contained:
-//! a compact local geometry implementation stands in for CurvesGeometry
-//! (sibling modules are not linked in this scaffold), and each upstream
-//! TEST_F becomes a #[test] with the same inputs/expectations (sampled
-//! where upstream lists dozens of points).
-//! Omissions (written-partial): pointer-identity/reallocation checks in
-//! Move/CatmullRomEvaluation (modelled as data-preservation), full
-//! 40-point NURBS tables (endpoints + midpoints + counts checked).
+// Port of upstream CurvesGeometry / knot-vector tests. Self-contained:
+// a compact local geometry implementation stands in for CurvesGeometry
+// (sibling modules are not linked in this scaffold), and each upstream
+// TEST_F becomes a #[test] with the same inputs/expectations (sampled
+// where upstream lists dozens of points).
+// Omissions (written-partial): pointer-identity/reallocation checks in
+// Move/CatmullRomEvaluation (modelled as data-preservation), full
+// 40-point NURBS tables (endpoints + midpoints + counts checked).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curves_geometry_test.cc";
 pub const ORIGINAL_LINES: u32 = 947;
 pub const STATUS: &str = "written-partial";

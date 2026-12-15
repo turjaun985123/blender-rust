@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_text.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Text datablock editing operations (cursor/selection/indent/find).
-//! Omissions: file I/O, undo buffer storage and DNA Text; the editing
-//! model over lines is implemented.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_text.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Text datablock editing operations (cursor/selection/indent/find).
+// Omissions: file I/O, undo buffer storage and DNA Text; the editing
+// model over lines is implemented.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_text.h";
 pub const ORIGINAL_LINES: u32 = 160;

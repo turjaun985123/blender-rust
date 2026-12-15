@@ -1,11 +1,11 @@
-//! UV island construction for paint-BVH pixel extraction.
-//!
-//! Corner triangles are grouped into islands through manifold edges
-//! whose UVs agree on both sides; every other used edge is a border.
-//! Each island is then materialised as UV verts/edges/primitives,
-//! its border loops are extracted and oriented counter-clockwise,
-//! and a per-tile mask rasterizes island coverage (dilated by the
-//! seam margin) for pixel encoding and border extension.
+// UV island construction for paint-BVH pixel extraction.
+//
+// Corner triangles are grouped into islands through manifold edges
+// whose UVs agree on both sides; every other used edge is a border.
+// Each island is then materialised as UV verts/edges/primitives,
+// its border loops are extracted and oriented counter-clockwise,
+// and a per-tile mask rasterizes island coverage (dilated by the
+// seam margin) for pixel encoding and border extension.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_uv_islands.cc";
 pub const ORIGINAL_LINES: usize = 1681;

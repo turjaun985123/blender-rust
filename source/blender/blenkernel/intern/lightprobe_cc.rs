@@ -1,10 +1,10 @@
-//! Rust port of `lightprobe.cc`: light-probe data-block defaults, type
-//! switching, and the baked irradiance-grid cache (create / copy / free,
-//! sample counting, and blend read validation).
-//!
-//! Cache arrays are owned `Vec`s, so freeing is dropping; the copy
-//! semantics that matter (baking data and surfels are never copied) are
-//! preserved explicitly.
+// Rust port of `lightprobe.cc`: light-probe data-block defaults, type
+// switching, and the baked irradiance-grid cache (create / copy / free,
+// sample counting, and blend read validation).
+//
+// Cache arrays are owned `Vec`s, so freeing is dropping; the copy
+// semantics that matter (baking data and surfels are never copied) are
+// preserved explicitly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lightprobe.cc";
 pub const ORIGINAL_LINES: usize = 316;

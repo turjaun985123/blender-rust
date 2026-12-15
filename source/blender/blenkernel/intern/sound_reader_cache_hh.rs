@@ -1,10 +1,10 @@
-//! Reusable sound-reader cache interface.
-//!
-//! A lease owns one reader exclusively. Dropping the lease returns the
-//! reader to a small idle pool (at most two readers); discarding it drops
-//! the reader instead, for use after a failed read may have corrupted its
-//! position. The shared state outlives the cache object itself, so a lease
-//! can still return its reader after the cache was replaced.
+// Reusable sound-reader cache interface.
+//
+// A lease owns one reader exclusively. Dropping the lease returns the
+// reader to a small idle pool (at most two readers); discarding it drops
+// the reader instead, for use after a failed read may have corrupted its
+// position. The shared state outlives the cache object itself, so a lease
+// can still return its reader after the cache was replaced.
 
 use std::sync::{Arc, Mutex};
 

@@ -1,9 +1,9 @@
-//! Curve modifier deformation: map coordinates along a curve path
-//! (stretch or arc-length parameterisation, optional path radius,
-//! vertex-group weights, six deform axes). DNA Object/Curve, BMesh
-//! and the evaluated curve cache are plain data here: the path is a
-//! list of samples with quaternions and radii, and object matrices
-//! are given directly. Those integrations are the named omission.
+// Curve modifier deformation: map coordinates along a curve path
+// (stretch or arc-length parameterisation, optional path radius,
+// vertex-group weights, six deform axes). DNA Object/Curve, BMesh
+// and the evaluated curve cache are plain data here: the path is a
+// list of samples with quaternions and radii, and object matrices
+// are given directly. Those integrations are the named omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_deform.cc";
 pub const ORIGINAL_LINES: u32 = 447;

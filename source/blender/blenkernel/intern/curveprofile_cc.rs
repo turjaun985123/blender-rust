@@ -1,6 +1,6 @@
-//! Curve profile widget data: presets, editing, sampling tables, evaluation.
-//! Omissions (written-partial): blend file IO, IDProperty registration,
-//! changed-timestamp/undo integration (modelled as a counter only).
+// Curve profile widget data: presets, editing, sampling tables, evaluation.
+// Omissions (written-partial): blend file IO, IDProperty registration,
+// changed-timestamp/undo integration (modelled as a counter only).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curveprofile.cc";
 pub const ORIGINAL_LINES: u32 = 1270;
 pub const STATUS: &str = "written-partial";

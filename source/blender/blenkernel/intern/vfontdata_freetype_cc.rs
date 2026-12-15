@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/vfontdata_freetype.cc`.
-//! Bridges FreeType (via BLF) and the vector-font data structures: font
-//! metrics, per-character bezier outlines, and copying.
-//!
-//! Self-contained model: the FreeType side is a trait (`FreeTypeFont`) that
-//! a real BLF/FreeType binding can implement; the caching, fallback and
-//! copy logic from upstream is implemented against it. A tiny built-in
-//! stub font is included so the logic is exercisable in tests.
+// Rust port of upstream `source/blender/blenkernel/intern/vfontdata_freetype.cc`.
+// Bridges FreeType (via BLF) and the vector-font data structures: font
+// metrics, per-character bezier outlines, and copying.
+//
+// Self-contained model: the FreeType side is a trait (`FreeTypeFont`) that
+// a real BLF/FreeType binding can implement; the caching, fallback and
+// copy logic from upstream is implemented against it. A tiny built-in
+// stub font is included so the logic is exercisable in tests.
 
 use std::collections::HashMap;
 

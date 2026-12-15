@@ -1,6 +1,6 @@
-//! Rust conversion of `idprop_serialize.cc`: IDProperty <-> generic
-//! serialize `Value` tree (the shape JSON asset metadata uses).
-//! Self-contained: property model and value tree duplicated locally.
+// Rust conversion of `idprop_serialize.cc`: IDProperty <-> generic
+// serialize `Value` tree (the shape JSON asset metadata uses).
+// Self-contained: property model and value tree duplicated locally.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/idprop_serialize.cc";
 pub const ORIGINAL_LINES: u32 = 935;

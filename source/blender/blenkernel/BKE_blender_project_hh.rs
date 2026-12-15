@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_project.hh` (commit 7d892b4e).
-//! Blender projects: variables, root path, recent projects.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_project.hh` (commit 7d892b4e).
+// Blender projects: variables, root path, recent projects.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_project.hh";
 pub const ORIGINAL_LINES: u32 = 491;
 pub const STATUS: &str = "written-partial: project config is a line-based stand-in for the TOML/JSON project file; recent projects kept in memory, locks are no-ops (single-threaded reduction)";

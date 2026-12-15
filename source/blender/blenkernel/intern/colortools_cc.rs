@@ -1,11 +1,11 @@
-//! Rust port of upstream `colortools.cc` (Blender, GPL-2.0-or-later).
-//! Curve mappings (up to 4 channels: R, G, B, combined) built from Bezier
-//! control points, baked into lookup tables and evaluated with clipping,
-//! extrapolation or wrapping; plus histogram/scopes accumulation and
-//! color-managed display/view setting defaults.
-//! Named omissions: blend-file IO, IDProperty registration, OCIO-backed
-//! display transforms (settings are plain data), filmic tone evaluation
-//! is approximated by a rational curve, threaded scopes update is serial.
+// Rust port of upstream `colortools.cc` (Blender, GPL-2.0-or-later).
+// Curve mappings (up to 4 channels: R, G, B, combined) built from Bezier
+// control points, baked into lookup tables and evaluated with clipping,
+// extrapolation or wrapping; plus histogram/scopes accumulation and
+// color-managed display/view setting defaults.
+// Named omissions: blend-file IO, IDProperty registration, OCIO-backed
+// display transforms (settings are plain data), filmic tone evaluation
+// is approximated by a rational curve, threaded scopes update is serial.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/colortools.cc";
 pub const ORIGINAL_LINES: u32 = 2314;

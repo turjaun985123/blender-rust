@@ -1,5 +1,5 @@
-//! Generated-image fills: solid colour, the grey UV checker with coloured
-//! crosses, and the colour checker board (hue ramp, tint steps, grid, labels).
+// Generated-image fills: solid colour, the grey UV checker with coloured
+// crosses, and the colour checker board (hue ramp, tint steps, grid, labels).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/image_gen.cc";
 pub const ORIGINAL_LINES: u32 = 387;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_addon.h` (commit 7d892b4e).
-//! Add-on preference-type registry and per-user add-on list operations.
-//! The global registry upstream lives in the `.cc`; here it is a
-//! thread-local registry with the same find/add/remove semantics.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_addon.h` (commit 7d892b4e).
+// Add-on preference-type registry and per-user add-on list operations.
+// The global registry upstream lives in the `.cc`; here it is a
+// thread-local registry with the same find/add/remove semantics.
 use std::cell::RefCell;
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_addon.h";
 pub const ORIGINAL_LINES: u32 = 42;

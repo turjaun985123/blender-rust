@@ -1,11 +1,11 @@
-//! Grease-pencil shader effects: type registry plus list operations
-//! (create, copy, find, rename-uniquely, walk ID links).
-//!
-//! Each effect type registers static info (name, whether it is a
-//! grease-pencil effect, edit-mode support, time dependence and which
-//! ID slots it holds). Instances carry the common header plus a small
-//! payload; user counts on referenced IDs are adjusted through caller
-//! supplied counters so this file stays independent of the ID system.
+// Grease-pencil shader effects: type registry plus list operations
+// (create, copy, find, rename-uniquely, walk ID links).
+//
+// Each effect type registers static info (name, whether it is a
+// grease-pencil effect, edit-mode support, time dependence and which
+// ID slots it holds). Instances carry the common header plus a small
+// payload; user counts on referenced IDs are adjusted through caller
+// supplied counters so this file stays independent of the ID system.
 
 use std::collections::HashMap;
 

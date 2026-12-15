@@ -1,9 +1,9 @@
-//! Report list: typed user-facing messages with print/store levels.
-//!
-//! Rust port of the upstream report module. Messages are owned strings in a
-//! mutex-guarded vector (upstream used an intrusive list plus a heap mutex).
-//! Translation lookup and the C log backend are represented by a small sink
-//! callback so callers can route output without this file depending on them.
+// Report list: typed user-facing messages with print/store levels.
+//
+// Rust port of the upstream report module. Messages are owned strings in a
+// mutex-guarded vector (upstream used an intrusive list plus a heap mutex).
+// Translation lookup and the C log backend are represented by a small sink
+// callback so callers can route output without this file depending on them.
 
 use std::io::Write;
 use std::sync::atomic::{AtomicI32, Ordering};

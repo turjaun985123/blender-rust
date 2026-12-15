@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_compute_contexts.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Concrete compute contexts: the chain of scopes (data block, modifier,
-//! group node, zones, closure evaluation...) a node executes inside.
-//! Each context hashes itself from its parent so caches keyed by hash
-//! distinguish the same node reached through different paths.
-//! Omission: node-tree pointers are ids; no lazy-function graph access.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_compute_contexts.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Concrete compute contexts: the chain of scopes (data block, modifier,
+// group node, zones, closure evaluation...) a node executes inside.
+// Each context hashes itself from its parent so caches keyed by hash
+// distinguish the same node reached through different paths.
+// Omission: node-tree pointers are ids; no lazy-function graph access.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_compute_contexts.hh";

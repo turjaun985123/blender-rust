@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/blenkernel/intern/bvhutils.cc`.
-//! Mesh BVH construction (verts / edges / legacy faces / corner tris)
-//! with nearest-point and sphere-cast queries, plus loose-geometry
-//! masks. Self-contained linear/BVH search over element bounds.
-//! Omitted (named): kdop BVH tree internals, Mesh/PointCloud runtime
-//! caches, watertight ray-triangle variant.
+// Rust port of `source/blender/blenkernel/intern/bvhutils.cc`.
+// Mesh BVH construction (verts / edges / legacy faces / corner tris)
+// with nearest-point and sphere-cast queries, plus loose-geometry
+// masks. Self-contained linear/BVH search over element bounds.
+// Omitted (named): kdop BVH tree internals, Mesh/PointCloud runtime
+// caches, watertight ray-triangle variant.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bvhutils.cc";
 pub const ORIGINAL_LINES: u32 = 812;
 pub const STATUS: &str = "written-partial";

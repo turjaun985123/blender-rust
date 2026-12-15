@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve_to_mesh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Sweeping a profile curve along path curves (`curve_to_mesh_sweep`)
-//! and loose-edge wire meshes (`curve_to_wire_mesh`), with per-point
-//! scales, caps and miter limiting at profile corners.
-//! Omission: attribute transfer/filtering and normal calculation
-//! (deferred upstream too).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve_to_mesh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Sweeping a profile curve along path curves (`curve_to_mesh_sweep`)
+// and loose-edge wire meshes (`curve_to_wire_mesh`), with per-point
+// scales, caps and miter limiting at profile corners.
+// Omission: attribute transfer/filtering and normal calculation
+// (deferred upstream too).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curve_to_mesh.hh";

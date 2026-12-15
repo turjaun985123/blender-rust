@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/fluid.cc` (commit 7d892b4e).
-//! Self-contained subset: domain/flow/effector settings, grid field storage,
-//! bounding-box maps, field application, cache/setter logic and sampling.
-//! Omissions (all Mantaflow/Depsgraph/BVH-bound): the solver step and
-//! guiding, obstacle/flow/effector emission from meshes and particles,
-//! adaptive-domain adjustment, liquid/smoke geometry creation, modifier
-//! process orchestration, and on-disk cache deletion (the flag updates and
-//! directory list are returned instead). Without `WITH_FLUID` upstream only
-//! the setter/sanitize/modifier-data API exists; that part is complete here.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/fluid.cc` (commit 7d892b4e).
+// Self-contained subset: domain/flow/effector settings, grid field storage,
+// bounding-box maps, field application, cache/setter logic and sampling.
+// Omissions (all Mantaflow/Depsgraph/BVH-bound): the solver step and
+// guiding, obstacle/flow/effector emission from meshes and particles,
+// adaptive-domain adjustment, liquid/smoke geometry creation, modifier
+// process orchestration, and on-disk cache deletion (the flag updates and
+// directory list are returned instead). Without `WITH_FLUID` upstream only
+// the setter/sanitize/modifier-data API exists; that part is complete here.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/fluid.cc";
 pub const ORIGINAL_LINES: u32 = 5072;
 pub const STATUS: &str = "written-partial";

@@ -1,12 +1,12 @@
-//! Recursive visiting of everything nested inside a socket value:
-//! geometry components and their attributes, instances, grease-pencil
-//! layers, bundles, closures, fields and lists.
-//!
-//! Two passes mirror upstream: a read-only `check_recursive` that
-//! reports whether anything needs editing (so shared data is only
-//! copied when necessary), and `edit_recursive` that applies the
-//! edit callbacks, descending only into branches the check approved
-//! for geometry sets.
+// Recursive visiting of everything nested inside a socket value:
+// geometry components and their attributes, instances, grease-pencil
+// layers, bundles, closures, fields and lists.
+//
+// Two passes mirror upstream: a read-only `check_recursive` that
+// reports whether anything needs editing (so shared data is only
+// copied when necessary), and `edit_recursive` that applies the
+// edit callbacks, descending only into branches the check approved
+// for geometry sets.
 
 use std::collections::BTreeMap;
 

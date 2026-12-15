@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_compare.cc` (commit 7d892b4e).
-//! Self-contained: geometries are reduced to topology arrays plus named
-//! attributes (per-element scalar components), which is all the comparison
-//! algorithm reads. Attribute iteration order is insertion order.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_compare.cc` (commit 7d892b4e).
+// Self-contained: geometries are reduced to topology arrays plus named
+// attributes (per-element scalar components), which is all the comparison
+// algorithm reads. Attribute iteration order is insertion order.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/geometry_compare.cc";
 pub const ORIGINAL_LINES: u32 = 1231;
 pub const STATUS: &str = "written";

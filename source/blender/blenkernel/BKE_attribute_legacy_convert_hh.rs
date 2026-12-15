@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_legacy_convert.hh` (commit 7d892b4e).
-//! Conversion between legacy CustomData layers and attribute storage.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_legacy_convert.hh` (commit 7d892b4e).
+// Conversion between legacy CustomData layers and attribute storage.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_legacy_convert.hh";
 pub const ORIGINAL_LINES: u32 = 77;
 pub const STATUS: &str = "written-partial: CustomData/AttrType mapping tables covered for common types; geometry conversion operates on name/type layer lists instead of full Mesh/Curves/PointCloud/GreasePencil; interpolator copies/mixes f32 layers";

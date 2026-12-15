@@ -1,12 +1,12 @@
-//! Evaluated-object update steps driven by the dependency graph.
-//!
-//! Transform evaluation (local, parent, constraints hook, final
-//! inverse/negative-scale), data-update dispatch by object type,
-//! particle-system housekeeping, sync back to the original object,
-//! batch-cache dirty tagging, base-flag evaluation and update stamps.
-//! The per-type data evaluators and solvers themselves belong to other
-//! subsystems; here dispatch returns explicit [`EvalAction`]s and the
-//! state transitions around them are performed for real.
+// Evaluated-object update steps driven by the dependency graph.
+//
+// Transform evaluation (local, parent, constraints hook, final
+// inverse/negative-scale), data-update dispatch by object type,
+// particle-system housekeeping, sync back to the original object,
+// batch-cache dirty tagging, base-flag evaluation and update stamps.
+// The per-type data evaluators and solvers themselves belong to other
+// subsystems; here dispatch returns explicit [`EvalAction`]s and the
+// state transitions around them are performed for real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/object_update.cc";
 pub const ORIGINAL_LINES: usize = 505;

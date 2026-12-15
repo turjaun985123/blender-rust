@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_annotations.h` (commit 7d892b4e).
-//! Annotation data: layers, frames, strokes and their lifecycle.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_annotations.h` (commit 7d892b4e).
+// Annotation data: layers, frames, strokes and their lifecycle.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_annotations.h";
 pub const ORIGINAL_LINES: u32 = 224;
 pub const STATUS: &str = "written-partial: bGPdata layer/frame/stroke tree reduced to points+weights; blend read is placeholder, palette/curve payloads omitted";

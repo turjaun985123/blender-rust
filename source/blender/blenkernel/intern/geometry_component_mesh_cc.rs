@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_mesh.cc` (commit 7d892b4e).
-//! Self-contained: mesh payload and attribute domains are modelled locally.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_mesh.cc` (commit 7d892b4e).
+// Self-contained: mesh payload and attribute domains are modelled locally.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/geometry_component_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 197;
 pub const STATUS: &str = "written";

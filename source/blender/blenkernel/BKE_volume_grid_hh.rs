@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Volume grid data with lazy loading, implicit sharing and typed
-//! access. Omissions: OpenVDB tree storage; lazy-load, cache counters,
-//! access-token and typed-wrapper logic ported over voxel maps.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Volume grid data with lazy loading, implicit sharing and typed
+// access. Omissions: OpenVDB tree storage; lazy-load, cache counters,
+// access-token and typed-wrapper logic ported over voxel maps.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid.hh";
 pub const ORIGINAL_LINES: u32 = 548;

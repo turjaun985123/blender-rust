@@ -1,21 +1,21 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/annotations.cc`.
-//!
-//! Upstream commit: 7d892b4e. Legacy grease-pencil / annotation data:
-//! layers containing frames (sorted by frame number) containing strokes.
-//! Ported faithfully: frame add-new (sorted insert, existing frame returned
-//! on duplicate), frame add-copy of the active frame (refused on duplicate),
-//! layer add-new defaults for annotation vs grease-pencil data, unique
-//! naming, duplication, editable test, frame find/get with the
-//! USE_PREV / ADD_NEW / ADD_COPY modes including frame-lock and paint-frame
-//! shortcuts and the "don't select a first frame after the current frame"
-//! rule, frame delete (previous becomes active), frame sort with duplicate
-//! detection (selected frames sort last among equals), active-layer
-//! get/set with autolock, and layer delete.
-//!
-//! Omissions (written-partial): ID/Main datablock registration, .blend
-//! read/write and library foreach-id, depsgraph tagging (`BKE_annotations_tag`
-//! only records the recalc flags), icon deletion, and user-preference layer
-//! colour (a fixed default is used). Free functions become `clear`/drop.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/annotations.cc`.
+//
+// Upstream commit: 7d892b4e. Legacy grease-pencil / annotation data:
+// layers containing frames (sorted by frame number) containing strokes.
+// Ported faithfully: frame add-new (sorted insert, existing frame returned
+// on duplicate), frame add-copy of the active frame (refused on duplicate),
+// layer add-new defaults for annotation vs grease-pencil data, unique
+// naming, duplication, editable test, frame find/get with the
+// USE_PREV / ADD_NEW / ADD_COPY modes including frame-lock and paint-frame
+// shortcuts and the "don't select a first frame after the current frame"
+// rule, frame delete (previous becomes active), frame sort with duplicate
+// detection (selected frames sort last among equals), active-layer
+// get/set with autolock, and layer delete.
+//
+// Omissions (written-partial): ID/Main datablock registration, .blend
+// read/write and library foreach-id, depsgraph tagging (`BKE_annotations_tag`
+// only records the recalc flags), icon deletion, and user-preference layer
+// colour (a fixed default is used). Free functions become `clear`/drop.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/annotations.cc";
 pub const ORIGINAL_LINES: u32 = 1152;

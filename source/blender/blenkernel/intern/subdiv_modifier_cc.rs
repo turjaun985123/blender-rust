@@ -1,8 +1,8 @@
-//! Subdivision Surface modifier glue: translating DNA modifier settings
-//! into subdiv `Settings`, runtime-data lifecycle, custom-normal
-//! detection and GPU-evaluation eligibility.
-//!
-//! Constants verified against DNA_modifier_types.h / DNA_userdef_types.h.
+// Subdivision Surface modifier glue: translating DNA modifier settings
+// into subdiv `Settings`, runtime-data lifecycle, custom-normal
+// detection and GPU-evaluation eligibility.
+//
+// Constants verified against DNA_modifier_types.h / DNA_userdef_types.h.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_modifier.cc";
 pub const ORIGINAL_LINES: u32 = 155;

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_bvh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! BVH over edit-mesh faces for ray casting, closest vert/face queries
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_bvh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// BVH over edit-mesh faces for ray casting, closest vert/face queries
 /// and overlap tests (snapping, knife, shrinkwrap).
 /// Omission: the real `BVHTree` acceleration structure — queries are
 /// brute force over loop triangles with identical results.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_editmesh_bvh.hh";

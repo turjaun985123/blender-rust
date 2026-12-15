@@ -1,5 +1,5 @@
-//! Tests for the sound-reader cache, mirroring the upstream cases:
-//! reuse with an idle cap, discard, move semantics, lease outliving cache.
+// Tests for the sound-reader cache, mirroring the upstream cases:
+// reuse with an idle cap, discard, move semantics, lease outliving cache.
 
 use std::sync::{Arc, Mutex};
 

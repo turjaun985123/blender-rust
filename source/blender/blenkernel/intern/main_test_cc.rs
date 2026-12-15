@@ -1,7 +1,7 @@
-//! Rust port of `main_test.cc`: all-IDs iterator ordering and the
-//! Main merge scenarios (basics, linked data, packed archive
-//! libraries), run against a self-contained model of Main/merge (the
-//! full implementation lives in the `main_cc` port).
+// Rust port of `main_test.cc`: all-IDs iterator ordering and the
+// Main merge scenarios (basics, linked data, packed archive
+// libraries), run against a self-contained model of Main/merge (the
+// full implementation lives in the `main_cc` port).
 
 use std::collections::HashMap;
 

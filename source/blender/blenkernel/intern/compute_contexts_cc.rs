@@ -1,11 +1,11 @@
-//! Rust port of upstream `compute_contexts.cc` (Blender, GPL-2.0-or-later).
-//! A compute context identifies where node evaluation happens: a chain of
-//! nested scopes (data-block, modifier, node, zone) whose hash keys caches.
-//! Self-contained: parents are arena indices, hash is deterministic FNV-1a
-//! over parent hash + kind tag + payload, mirroring
-//! `ComputeContextHash::from(parent, "TAG", payload...)`.
-//! Named omissions: exact upstream BLI hash values (equality semantics kept);
-//! depsgraph original-ID resolution is caller-supplied `orig_session_uid`.
+// Rust port of upstream `compute_contexts.cc` (Blender, GPL-2.0-or-later).
+// A compute context identifies where node evaluation happens: a chain of
+// nested scopes (data-block, modifier, node, zone) whose hash keys caches.
+// Self-contained: parents are arena indices, hash is deterministic FNV-1a
+// over parent hash + kind tag + payload, mirroring
+// `ComputeContextHash::from(parent, "TAG", payload...)`.
+// Named omissions: exact upstream BLI hash values (equality semantics kept);
+// depsgraph original-ID resolution is caller-supplied `orig_session_uid`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/compute_contexts.cc";
 pub const ORIGINAL_LINES: u32 = 444;

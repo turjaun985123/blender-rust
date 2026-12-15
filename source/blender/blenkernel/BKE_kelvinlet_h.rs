@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_kelvinlet.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Regularized Kelvinlet sculpt brushes: grab (1/2/3-scale), scale and twist displacements.
-//! Omissions: exact upstream coefficient derivation; the regularized falloff form and multi-scale iteration are modelled from the cited formulation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_kelvinlet.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Regularized Kelvinlet sculpt brushes: grab (1/2/3-scale), scale and twist displacements.
+// Omissions: exact upstream coefficient derivation; the regularized falloff form and multi-scale iteration are modelled from the cited formulation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_kelvinlet.h";
 pub const ORIGINAL_LINES: u32 = 61;

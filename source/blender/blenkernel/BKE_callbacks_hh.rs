@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_callbacks.hh` (commit 7d892b4e).
-//! Application handler callbacks (frame change, render, load, ...).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_callbacks.hh` (commit 7d892b4e).
+// Application handler callbacks (frame change, render, load, ...).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_callbacks.hh";
 pub const ORIGINAL_LINES: u32 = 143;
 pub const STATUS: &str = "written-partial: PointerRNA reduced to a typed pointer stand-in; registry thread-local";

@@ -1,10 +1,10 @@
-//! Packed files: external file data embedded in a blend file.
-//!
-//! Core buffer handling (seek/read/duplicate), packing from disk, writing
-//! back out with backup/restore on failure, comparison, and the
-//! pack/unpack sweeps over images, fonts, sounds, volumes, libraries and
-//! geometry-nodes bakes. `Main` and its datablocks are duplicated in
-//! minimal form; reports collect into a list instead of the report system.
+// Packed files: external file data embedded in a blend file.
+//
+// Core buffer handling (seek/read/duplicate), packing from disk, writing
+// back out with backup/restore on failure, comparison, and the
+// pack/unpack sweeps over images, fonts, sounds, volumes, libraries and
+// geometry-nodes bakes. `Main` and its datablocks are duplicated in
+// minimal form; reports collect into a list instead of the report system.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;

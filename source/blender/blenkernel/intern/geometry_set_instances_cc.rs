@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_set_instances.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Evaluated geometry lookup for objects and the two `Instances` walks that
-//! resolve object/collection references into geometry sets. Depsgraph
-//! evaluation, modifier/subdivision mesh production and collection traversal
-//! are external in Blender; here they are supplied as data on [`Object`] /
-//! [`Collection`] (already-evaluated mesh ids, recursive object lists), and
-//! the decision logic of the original is reproduced over that data.
-//!
-//! Omissions: live `Object`/`Collection` DNA, depsgraph queries, modifier
-//! evaluation and mesh-wrapper materialisation (modelled as inputs).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_set_instances.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Evaluated geometry lookup for objects and the two `Instances` walks that
+// resolve object/collection references into geometry sets. Depsgraph
+// evaluation, modifier/subdivision mesh production and collection traversal
+// are external in Blender; here they are supplied as data on [`Object`] /
+// [`Collection`] (already-evaluated mesh ids, recursive object lists), and
+// the decision logic of the original is reproduced over that data.
+//
+// Omissions: live `Object`/`Collection` DNA, depsgraph queries, modifier
+// evaluation and mesh-wrapper materialisation (modelled as inputs).
 
 use std::collections::HashMap;
 

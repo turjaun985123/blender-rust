@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_shrinkwrap.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Shrinkwrap boundary data, tree data and parameters. Omissions: BVH
-//! queries and modifier deformation internals (intern/shrinkwrap.cc).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_shrinkwrap.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Shrinkwrap boundary data, tree data and parameters. Omissions: BVH
+// queries and modifier deformation internals (intern/shrinkwrap.cc).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_shrinkwrap.hh";
 pub const ORIGINAL_LINES: u32 = 262;

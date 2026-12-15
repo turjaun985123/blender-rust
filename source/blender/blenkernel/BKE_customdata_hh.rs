@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_customdata.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `CustomData`: the layered attribute container behind meshes — typed
-//! named layers with flags, active/render color layers, masks, copying,
-//! interpolation between elements and domain conversion helpers.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_customdata.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `CustomData`: the layered attribute container behind meshes — typed
+// named layers with flags, active/render color layers, masks, copying,
+// interpolation between elements and domain conversion helpers.
 /// Omissions: BMesh loop/vert storage integration, blend IO, external
 /// file layers and the C++ type registry (values are a typed enum).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_customdata.hh";

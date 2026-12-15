@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_types.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Paint mode / asset category enums, overlay flags, paint runtime.
-//! Omissions: GPU texture handles in snapshots (presence flags).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_types.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Paint mode / asset category enums, overlay flags, paint runtime.
+// Omissions: GPU texture handles in snapshots (presence flags).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_paint_types.hh";
 pub const ORIGINAL_LINES: u32 = 180;

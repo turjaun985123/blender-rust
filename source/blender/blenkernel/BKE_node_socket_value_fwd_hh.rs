@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_fwd.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Forward declaration of the socket value variant type.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_fwd.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Forward declaration of the socket value variant type.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_socket_value_fwd.hh";
 pub const ORIGINAL_LINES: u32 = 13;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_gpu.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! GPU texture cache bookkeeping for images (acquire/assign/free, UDIM tile mapping).
-//! Omissions: gpu::Texture and ImBuf upload; textures are handles with size/format, cache invalidation logic is modelled.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_gpu.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// GPU texture cache bookkeeping for images (acquire/assign/free, UDIM tile mapping).
+// Omissions: gpu::Texture and ImBuf upload; textures are handles with size/format, cache invalidation logic is modelled.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image_gpu.hh";
 pub const ORIGINAL_LINES: u32 = 113;

@@ -1,12 +1,12 @@
-//! Instance ("dupli") generation for objects.
-//!
-//! Generators cover collection instances, vertex/face instancing of
-//! child objects, font family objects, geometry-set instances and
-//! particle instances, all recursing through a shared context that
-//! tracks space transform, persistent IDs, instance attributes and
-//! the generator-type stack. Scene/object/geometry data is duplicated
-//! locally in index-based form; evaluated particle states and font
-//! character transforms arrive precomputed.
+// Instance ("dupli") generation for objects.
+//
+// Generators cover collection instances, vertex/face instancing of
+// child objects, font family objects, geometry-set instances and
+// particle instances, all recursing through a shared context that
+// tracks space transform, persistent IDs, instance attributes and
+// the generator-type stack. Scene/object/geometry data is duplicated
+// locally in index-based form; evaluated particle states and font
+// character transforms arrive precomputed.
 
 use std::collections::{HashMap, HashSet};
 

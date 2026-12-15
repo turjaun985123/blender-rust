@@ -1,5 +1,5 @@
-//! Key-config preferences: per-keyconfig property groups on the user
-//! definition, the runtime preference-type registry, and item filtering.
+// Key-config preferences: per-keyconfig property groups on the user
+// definition, the runtime preference-type registry, and item filtering.
 
 use std::collections::HashMap;
 

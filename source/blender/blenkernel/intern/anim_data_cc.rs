@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_data.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! The `AnimData` API: ensure/free/copy/merge, action assignment with the
-//! NLA-tweak editability guard, copying F-Curves/drivers by RNA base path,
-//! RNA-path rename fixing across actions, NLA strips and driver targets,
-//! path-prefix removal, F-Curve iteration callbacks, and .blend snapshot
-//! write/read.
-//! Omissions: DNA `ID`/`Main` are local values; actions are
-//! `Rc<RefCell<Action>>` so copy-vs-reference semantics stay observable;
-//! RNA path validity is a caller-supplied predicate (upstream resolves
-//! against the real RNA); depsgraph tagging and ID user-counting are
-//! recorded as counters/flags instead of performed; the slot-user cache is
-//! an invalidation counter. One upstream bug is preserved and marked: in
-//! `BKE_animdata_fix_paths_remove` the tmp-action branch removes from
-//! `adt->action` with the tmp slot handle.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_data.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// The `AnimData` API: ensure/free/copy/merge, action assignment with the
+// NLA-tweak editability guard, copying F-Curves/drivers by RNA base path,
+// RNA-path rename fixing across actions, NLA strips and driver targets,
+// path-prefix removal, F-Curve iteration callbacks, and .blend snapshot
+// write/read.
+// Omissions: DNA `ID`/`Main` are local values; actions are
+// `Rc<RefCell<Action>>` so copy-vs-reference semantics stay observable;
+// RNA path validity is a caller-supplied predicate (upstream resolves
+// against the real RNA); depsgraph tagging and ID user-counting are
+// recorded as counters/flags instead of performed; the slot-user cache is
+// an invalidation counter. One upstream bug is preserved and marked: in
+// `BKE_animdata_fix_paths_remove` the tmp-action branch removes from
+// `adt->action` with the tmp slot handle.
 
 use std::cell::RefCell;
 use std::collections::HashMap;

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_colortools.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! CurveMapping (per-channel tone curves), histogram/scopes sampling and
-//! color-managed display/view/colorspace settings.
-//! Omissions: OCIO transforms behind the settings (names/flags only),
-//! blend read/write, and ImBuf access — histograms take pixel slices.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_colortools.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// CurveMapping (per-channel tone curves), histogram/scopes sampling and
+// color-managed display/view/colorspace settings.
+// Omissions: OCIO transforms behind the settings (names/flags only),
+// blend read/write, and ImBuf access — histograms take pixel slices.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_colortools.hh";

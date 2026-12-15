@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_curves.cc` (commit 7d892b4e).
-//! Self-contained: curves geometry, evaluated data and field input are
-//! modelled locally; threading is sequential (same results).
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_curves.cc` (commit 7d892b4e).
+// Self-contained: curves geometry, evaluated data and field input are
+// modelled locally; threading is sequential (same results).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/geometry_component_curves.cc";
 pub const ORIGINAL_LINES: u32 = 327;
 pub const STATUS: &str = "written";

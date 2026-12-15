@@ -1,12 +1,12 @@
-//! Internal data-transfer declarations: fake layer types and the
-//! layer-mapping record shared by `data_transfer.cc`, `customdata.cc`
-//! and `deform.cc`.
-//!
-//! Self-contained: the mapping record is expressed over owned byte
-//! buffers / typed float slices instead of raw pointers and GVArrays.
-//! Omissions: none for declarations; the three functions declared here
-//! are implemented in their home files, and local stand-ins with the
-//! same semantics are provided so this file is usable alone.
+// Internal data-transfer declarations: fake layer types and the
+// layer-mapping record shared by `data_transfer.cc`, `customdata.cc`
+// and `deform.cc`.
+//
+// Self-contained: the mapping record is expressed over owned byte
+// buffers / typed float slices instead of raw pointers and GVArrays.
+// Omissions: none for declarations; the three functions declared here
+// are implemented in their home files, and local stand-ins with the
+// same semantics are provided so this file is usable alone.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/data_transfer_intern.hh";
 pub const ORIGINAL_LINES: u32 = 94;

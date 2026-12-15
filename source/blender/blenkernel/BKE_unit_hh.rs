@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_unit.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Unit systems (metric/imperial/none) and conversions. Omissions:
-//! the full upstream unit tables for every type; core length/mass/time
-//! tables and the conversion API shape are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_unit.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Unit systems (metric/imperial/none) and conversions. Omissions:
+// the full upstream unit tables for every type; core length/mass/time
+// tables and the conversion API shape are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_unit.hh";
 pub const ORIGINAL_LINES: u32 = 189;

@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_visualization.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Animation-visualization settings defaults and the motion-path cache
-//! lifecycle: ensure (with reuse when the frame range still fits), copy,
-//! free-cache, and .blend write/read of the point array.
-//! Omissions: GPU vertex buffers/batches (the `points_vbo`, `batch_line`,
-//! `batch_points` and preview batch handles) are modelled as presence flags
-//! that are discarded exactly where upstream discards them; the actual
-//! `BlendWriter`/`BlendDataReader` byte format is a plain snapshot struct.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_visualization.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Animation-visualization settings defaults and the motion-path cache
+// lifecycle: ensure (with reuse when the frame range still fits), copy,
+// free-cache, and .blend write/read of the point array.
+// Omissions: GPU vertex buffers/batches (the `points_vbo`, `batch_line`,
+// `batch_points` and preview batch handles) are modelled as presence flags
+// that are discarded exactly where upstream discards them; the actual
+// `BlendWriter`/`BlendDataReader` byte format is a plain snapshot struct.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/anim_visualization.cc";
 pub const ORIGINAL_LINES: u32 = 253;

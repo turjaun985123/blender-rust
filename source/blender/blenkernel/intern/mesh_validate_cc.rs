@@ -1,7 +1,7 @@
-//! Mesh validation and repair: finds bad/duplicate edges and faces,
-//! missing edges, invalid vertex groups, material indices, selection
-//! history and non-finite attribute values, and fixes what it can by
-//! removing invalid elements and regenerating edges.
+// Mesh validation and repair: finds bad/duplicate edges and faces,
+// missing edges, invalid vertex groups, material indices, selection
+// history and non-finite attribute values, and fixes what it can by
+// removing invalid elements and regenerating edges.
 
 use std::collections::{HashMap, HashSet};
 

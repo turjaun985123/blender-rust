@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_data_transfer.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Data transfer between meshes (the Data Transfer modifier core):
-//! mapping types, layer layout computation and nearest-element value
-//! copying for vertex/edge/face/corner domains.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_data_transfer.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Data transfer between meshes (the Data Transfer modifier core):
+// mapping types, layer layout computation and nearest-element value
+// copying for vertex/edge/face/corner domains.
 /// Omission: BVH nearest search (brute force here) and modifier stack.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_data_transfer.h";

@@ -1,8 +1,8 @@
-//! Selection / grouping utilities over curve offsets.
-//! Omissions (written-partial): IndexMask/LinearAllocator internals
-//! (selections are sorted Vec<usize>), GPointer typed fill (generic T),
-//! attribute copying in copy_only_curve_domain (curve-domain arrays only),
-//! threading.
+// Selection / grouping utilities over curve offsets.
+// Omissions (written-partial): IndexMask/LinearAllocator internals
+// (selections are sorted Vec<usize>), GPointer typed fill (generic T),
+// attribute copying in copy_only_curve_domain (curve-domain arrays only),
+// threading.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curves_utils.cc";
 pub const ORIGINAL_LINES: u32 = 318;
 pub const STATUS: &str = "written-partial";

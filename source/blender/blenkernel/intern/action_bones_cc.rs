@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/action_bones.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Find action F-Curves that animate pose bones. Omissions: DNA
-//! bAction/animrig slot storage; quoted-substring bone extraction and
-//! callback iteration ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/action_bones.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Find action F-Curves that animate pose bones. Omissions: DNA
+// bAction/animrig slot storage; quoted-substring bone extraction and
+// callback iteration ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/action_bones.cc";
 pub const ORIGINAL_LINES: u32 = 45;

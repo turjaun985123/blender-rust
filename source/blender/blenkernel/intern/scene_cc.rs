@@ -1,11 +1,11 @@
-//! Scene data: creation defaults, frame/time handling, markers and
-//! camera switching, render settings, multiview, orientation slots and
-//! depsgraph storage keyed by view layer.
-//!
-//! Subsystems that live elsewhere (depsgraph evaluation, sequencer,
-//! compositor, color management, blend IO) are represented by the data
-//! this file owns and by explicit reference lists for ID walking, so the
-//! logic that is local to scenes is implemented for real.
+// Scene data: creation defaults, frame/time handling, markers and
+// camera switching, render settings, multiview, orientation slots and
+// depsgraph storage keyed by view layer.
+//
+// Subsystems that live elsewhere (depsgraph evaluation, sequencer,
+// compositor, color management, blend IO) are represented by the data
+// this file owns and by explicit reference lists for ID walking, so the
+// logic that is local to scenes is implemented for real.
 
 use std::collections::HashMap;
 

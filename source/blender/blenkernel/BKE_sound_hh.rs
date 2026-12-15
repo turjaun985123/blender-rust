@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Sound system/scene/strip API surface. Omissions: Audaspace device,
-//! sequencer and JACK internals; channel specs, waveform and scene
-//! state logic are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Sound system/scene/strip API surface. Omissions: Audaspace device,
+// sequencer and JACK internals; channel specs, waveform and scene
+// state logic are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_sound.hh";
 pub const ORIGINAL_LINES: u32 = 398;

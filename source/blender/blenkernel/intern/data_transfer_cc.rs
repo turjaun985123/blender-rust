@@ -1,15 +1,15 @@
-//! Object data transfer: mapping transferable data types (vertex
-//! groups, UVs, colours, sharp/seam/crease flags, custom normals,
-//! skin, bevel weights, freestyle marks) between two meshes,
-//! generating layer pairings, and interpolating values through a
-//! source->destination element remap with mix modes.
-//!
-//! Self-contained mesh/attribute stand-ins replace DNA Mesh,
-//! AttributeAccessor and Depsgraph. Omissions (named): evaluated
-//! object/depsgraph handling and BVH-based remap generation (the
-//! caller supplies `MeshPairRemap`), tangent-space custom-normal
-//! baking in postprocess (normals are renormalised instead), and
-//! loop-island computation (only the generator choice is modelled).
+// Object data transfer: mapping transferable data types (vertex
+// groups, UVs, colours, sharp/seam/crease flags, custom normals,
+// skin, bevel weights, freestyle marks) between two meshes,
+// generating layer pairings, and interpolating values through a
+// source->destination element remap with mix modes.
+//
+// Self-contained mesh/attribute stand-ins replace DNA Mesh,
+// AttributeAccessor and Depsgraph. Omissions (named): evaluated
+// object/depsgraph handling and BVH-based remap generation (the
+// caller supplies `MeshPairRemap`), tangent-space custom-normal
+// baking in postprocess (normals are renormalised instead), and
+// loop-island computation (only the generator choice is modelled).
 
 use std::collections::HashMap;
 

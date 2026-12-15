@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_viewer_path.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Viewer path (geometry-nodes viewer identification). Omissions:
-//! blend-file I/O and ID remapping internals; element model, equality
-//! and hashing ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_viewer_path.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Viewer path (geometry-nodes viewer identification). Omissions:
+// blend-file I/O and ID remapping internals; element model, equality
+// and hashing ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_viewer_path.hh";
 pub const ORIGINAL_LINES: u32 = 75;

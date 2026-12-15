@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_set.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! GeometrySet: one component per type (mesh, point cloud, instances, volume, curve, edit, grease pencil) plus name and bundle.
-//! Omissions: implicit sharing, real DNA component data and attribute accessors; components hold counts, positions and attribute names.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_set.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// GeometrySet: one component per type (mesh, point cloud, instances, volume, curve, edit, grease pencil) plus name and bundle.
+// Omissions: implicit sharing, real DNA component data and attribute accessors; components hold counts, positions and attribute names.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_set.hh";
 pub const ORIGINAL_LINES: u32 = 852;

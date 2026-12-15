@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_global.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Global runtime state (the upstream `G`) and its flag groups.
-//! Omissions: Main/RecentFile are name/handle stand-ins; no process-wide mutable singleton is exposed unsafely (a locked accessor is provided).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_global.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Global runtime state (the upstream `G`) and its flag groups.
+// Omissions: Main/RecentFile are name/handle stand-ins; no process-wide mutable singleton is exposed unsafely (a locked accessor is provided).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_global.hh";
 pub const ORIGINAL_LINES: u32 = 504;

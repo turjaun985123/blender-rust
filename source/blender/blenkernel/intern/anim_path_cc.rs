@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_path.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Curve-follow paths: accumulated segment lengths over the first bevel list,
-//! binary search by arc length, and `where_on_path` interpolation of
-//! position/tilt, direction, quaternion, radius and weight with the same
-//! key-curve weight selection (linear for poly/bezier/NURBS splines,
-//! cardinal at a duplicated end point, B-spline otherwise; direction always
-//! B-spline tangent weights, negated for `vec_to_quat` compatibility).
-//! Omissions: the `Object`/`Curve`/`CurveCache` DNA plumbing is a local
-//! [`CurvePath`] value; the weight polynomials come from `BKE_key`
-//! (`key_curve_*_weights`) and are reproduced here.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_path.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Curve-follow paths: accumulated segment lengths over the first bevel list,
+// binary search by arc length, and `where_on_path` interpolation of
+// position/tilt, direction, quaternion, radius and weight with the same
+// key-curve weight selection (linear for poly/bezier/NURBS splines,
+// cardinal at a duplicated end point, B-spline otherwise; direction always
+// B-spline tangent weights, negated for `vec_to_quat` compatibility).
+// Omissions: the `Object`/`Curve`/`CurveCache` DNA plumbing is a local
+// [`CurvePath`] value; the weight polynomials come from `BKE_key`
+// (`key_curve_*_weights`) and are reproduced here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/anim_path.cc";
 pub const ORIGINAL_LINES: u32 = 399;

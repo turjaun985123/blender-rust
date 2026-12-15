@@ -1,12 +1,12 @@
-//! The dynamic icon registry: maps icon ids to their backing data
-//! (ID preview, image buffer, preview image, vector geometry,
-//! studio light, GP layer colour), allocates ids, and owns the
-//! geometry/image payloads it is handed.
-//!
-//! Self-contained: external objects are opaque handles plus the
-//! small amount of state this file itself reads/writes (their stored
-//! icon id, preview buffers). A registry value is the core; a
-//! process-wide instance behind a mutex mirrors the original globals.
+// The dynamic icon registry: maps icon ids to their backing data
+// (ID preview, image buffer, preview image, vector geometry,
+// studio light, GP layer colour), allocates ids, and owns the
+// geometry/image payloads it is handed.
+//
+// Self-contained: external objects are opaque handles plus the
+// small amount of state this file itself reads/writes (their stored
+// icon id, preview buffers). A registry value is the core; a
+// process-wide instance behind a mutex mirrors the original globals.
 
 use std::collections::HashMap;
 use std::sync::Mutex;

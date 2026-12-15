@@ -1,11 +1,11 @@
-//! Private NLA evaluation data types and snapshot blending.
-//!
-//! Channels accumulate values for one RNA property each; snapshots
-//! hold a value set per channel plus bitmasks saying which array
-//! elements participate in blending or keyframe remapping.  The
-//! blend/inversion math and strip time conversion declared by the
-//! header are implemented here over owned vectors instead of the
-//! upstream over-allocated C structs.
+// Private NLA evaluation data types and snapshot blending.
+//
+// Channels accumulate values for one RNA property each; snapshots
+// hold a value set per channel plus bitmasks saying which array
+// elements participate in blending or keyframe remapping.  The
+// blend/inversion math and strip time conversion declared by the
+// header are implemented here over owned vectors instead of the
+// upstream over-allocated C structs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/nla_private.h";
 pub const ORIGINAL_LINES: usize = 313;

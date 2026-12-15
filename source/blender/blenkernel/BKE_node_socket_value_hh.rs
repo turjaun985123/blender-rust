@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! `SocketValueVariant`: type-erased socket value holding a single
-//! value, a field, a list, or a volume grid, with conversions.
-//! Omissions: CPPType-driven generic conversions, GField/GVolumeGrid
-//! internals (opaque payloads), small-buffer Any storage (boxed here).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// `SocketValueVariant`: type-erased socket value holding a single
+// value, a field, a list, or a volume grid, with conversions.
+// Omissions: CPPType-driven generic conversions, GField/GVolumeGrid
+// internals (opaque payloads), small-buffer Any storage (boxed here).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_socket_value.hh";
 pub const ORIGINAL_LINES: u32 = 434;

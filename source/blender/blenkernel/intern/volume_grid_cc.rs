@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/volume_grid.cc`.
-//! The volume grid datablock wrapper: lazy loading, implicit sharing with
-//! copy-on-write, cached statistics, topology traversal (leaf/voxel/tile
-//! batches), value setters, sampling and field evaluation into a grid.
-//!
-//! Self-contained kernel: the OpenVDB tree is a sparse hash tree here
-//! (active voxels + active tiles + background, 8^3 leaves for batching).
-//! Named omissions: real OpenVDB tree layout/point grids, the fn::Field
-//! system (a closure over voxel coords stands in), parallel execution
-//! (batches are produced in the same shapes, serially).
+// Rust port of upstream `source/blender/blenkernel/intern/volume_grid.cc`.
+// The volume grid datablock wrapper: lazy loading, implicit sharing with
+// copy-on-write, cached statistics, topology traversal (leaf/voxel/tile
+// batches), value setters, sampling and field evaluation into a grid.
+//
+// Self-contained kernel: the OpenVDB tree is a sparse hash tree here
+// (active voxels + active tiles + background, 8^3 leaves for batching).
+// Named omissions: real OpenVDB tree layout/point grids, the fn::Field
+// system (a closure over voxel coords stands in), parallel execution
+// (batches are produced in the same shapes, serially).
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};

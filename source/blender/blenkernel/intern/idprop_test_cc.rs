@@ -1,7 +1,7 @@
-//! Rust conversion of `idprop_test.cc`: the upstream gtest cases, ported
-//! as Rust tests over a self-contained IDProperty model implementing the
-//! exercised operations (string truncation, byte strings, group edits,
-//! group sync/lookup, repr).
+// Rust conversion of `idprop_test.cc`: the upstream gtest cases, ported
+// as Rust tests over a self-contained IDProperty model implementing the
+// exercised operations (string truncation, byte strings, group edits,
+// group sync/lookup, repr).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/idprop_test.cc";
 pub const ORIGINAL_LINES: u32 = 263;

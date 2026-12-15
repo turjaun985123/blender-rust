@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_anonymous_attribute_make.hh` (commit 7d892b4e).
-//! Generates anonymous attribute names by hashing a descriptive string.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_anonymous_attribute_make.hh` (commit 7d892b4e).
+// Generates anonymous attribute names by hashing a descriptive string.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_anonymous_attribute_make.hh";
 pub const ORIGINAL_LINES: u32 = 24;
 pub const STATUS: &str = "written-partial: FNV-1a 128-bit stand-in instead of XXH3-128 (no xxhash dependency); name format `.a_{low:x}{high:x}` matches, hash values differ from upstream";

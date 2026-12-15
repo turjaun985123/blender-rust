@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_customdata_file.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! External custom-data files (`CDataFile`): named typed layers stored
-//! outside the .blend (paint masks, sculpt data) with a simple binary
-//! container format implemented here over byte buffers / files.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_customdata_file.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// External custom-data files (`CDataFile`): named typed layers stored
+// outside the .blend (paint masks, sculpt data) with a simple binary
+// container format implemented here over byte buffers / files.
 /// Omission: byte-compatibility with upstream's on-disk layout.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_customdata_file.h";

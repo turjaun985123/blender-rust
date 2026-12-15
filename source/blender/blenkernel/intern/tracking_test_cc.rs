@@ -1,5 +1,5 @@
-//! Unit tests for marker lookup and interpolation: a self-contained
-//! fixture plus the scenarios the upstream gtest suite exercises.
+// Unit tests for marker lookup and interpolation: a self-contained
+// fixture plus the scenarios the upstream gtest suite exercises.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_test.cc";
 pub const ORIGINAL_LINES: u32 = 213;

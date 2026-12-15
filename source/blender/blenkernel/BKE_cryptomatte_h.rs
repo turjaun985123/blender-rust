@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_cryptomatte.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Cryptomatte session API: layers collected during rendering, hash
-//! lookup by object/material/asset name, matte extraction from ranked
-//! (hash, coverage) entries, and metadata storage.
-//! Omission: ImBuf/render-result access; entries are plain pairs.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_cryptomatte.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Cryptomatte session API: layers collected during rendering, hash
+// lookup by object/material/asset name, matte extraction from ranked
+// (hash, coverage) entries, and metadata storage.
+// Omission: ImBuf/render-result access; entries are plain pairs.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_cryptomatte.h";

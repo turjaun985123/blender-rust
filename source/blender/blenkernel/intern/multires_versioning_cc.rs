@@ -1,11 +1,11 @@
-//! Versioning: convert old "simple" subdivision multires data to
-//! Catmull-Clark tangent displacement when loading old files.
-//!
-//! The trick upstream: build a subdiv surface whose every edge/vertex is
-//! infinitely sharp, which makes Catmull-Clark evaluation reproduce the
-//! old simple-subdivision limit surface. Object-space grid positions are
-//! read against that surface, then re-expressed as tangent displacement
-//! against the real (smooth) Catmull-Clark surface.
+// Versioning: convert old "simple" subdivision multires data to
+// Catmull-Clark tangent displacement when loading old files.
+//
+// The trick upstream: build a subdiv surface whose every edge/vertex is
+// infinitely sharp, which makes Catmull-Clark evaluation reproduce the
+// old simple-subdivision limit surface. Object-space grid positions are
+// read against that surface, then re-expressed as tangent displacement
+// against the real (smooth) Catmull-Clark surface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_versioning.cc";
 pub const ORIGINAL_LINES: usize = 97;

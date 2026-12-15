@@ -1,13 +1,13 @@
-//! Core object data-block behaviour.
-//!
-//! Lifecycle and copying of the local object model, modifier-stack
-//! rules, mode/visibility queries, the full transform matrix API
-//! (euler orders, quaternion, axis-angle, delta channels, protected
-//! channels, parenting), bounds/dimensions, shape keys, point-cache
-//! IDs, modification queries and relational collection. Neighbour
-//! types (object data, modifiers, pose, keys) are duplicated locally
-//! in index/flag form; subsystems that evaluate them are named in
-//! the status line.
+// Core object data-block behaviour.
+//
+// Lifecycle and copying of the local object model, modifier-stack
+// rules, mode/visibility queries, the full transform matrix API
+// (euler orders, quaternion, axis-angle, delta channels, protected
+// channels, parenting), bounds/dimensions, shape keys, point-cache
+// IDs, modification queries and relational collection. Neighbour
+// types (object data, modifiers, pose, keys) are duplicated locally
+// in index/flag form; subsystems that evaluate them are named in
+// the status line.
 
 use std::collections::{HashMap, HashSet};
 

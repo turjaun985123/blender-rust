@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/bake_items_paths.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/bake_items_paths.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bake_items_paths.cc";
 pub const ORIGINAL_LINES: u32 = 84;
 pub const STATUS: &str = "written";

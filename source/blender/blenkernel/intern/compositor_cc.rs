@@ -1,14 +1,14 @@
-//! Rust port of upstream `compositor.cc` (Blender, GPL-2.0-or-later).
-//! Scene compositor effects: an ordered effect list per scene (one active),
-//! a frame cache with a memory limit and distance-based eviction, used-pass
-//! discovery over node trees, viewport/viewer visibility queries, depsgraph
-//! relation derivation and viewer compute-context chain construction.
-//! Self-contained data model: images are sized buffers, node trees are
-//! plain node lists, IDs are `u64` session uids.
-//! Named omissions: blend-file IO, RNA property ancestor search, animation
-//! path fixing on rename (old/new names are returned for the caller),
-//! node-group interface syncing into IDProperties, real depsgraph wiring
-//! (relations are returned as data).
+// Rust port of upstream `compositor.cc` (Blender, GPL-2.0-or-later).
+// Scene compositor effects: an ordered effect list per scene (one active),
+// a frame cache with a memory limit and distance-based eviction, used-pass
+// discovery over node trees, viewport/viewer visibility queries, depsgraph
+// relation derivation and viewer compute-context chain construction.
+// Self-contained data model: images are sized buffers, node trees are
+// plain node lists, IDs are `u64` session uids.
+// Named omissions: blend-file IO, RNA property ancestor search, animation
+// path fixing on rename (old/new names are returned for the caller),
+// node-group interface syncing into IDProperties, real depsgraph wiring
+// (relations are returned as data).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/compositor.cc";
 pub const ORIGINAL_LINES: u32 = 936;

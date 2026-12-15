@@ -1,9 +1,9 @@
-//! Tangent-frame construction for multires grid corners.
-//!
-//! A displacement grid sits on one corner of a base face. Depending on which
-//! corner, the grid's local axes point along (or against) the surface
-//! derivatives `dP/du` and `dP/dv`; this builds the orthonormal frame that
-//! maps tangent-space displacement back to object space.
+// Tangent-frame construction for multires grid corners.
+//
+// A displacement grid sits on one corner of a base face. Depending on which
+// corner, the grid's local axes point along (or against) the surface
+// derivatives `dP/du` and `dP/dv`; this builds the orthonormal frame that
+// maps tangent-space displacement back to object space.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_inline.hh";
 pub const ORIGINAL_LINES: usize = 49;

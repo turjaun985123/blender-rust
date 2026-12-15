@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_uvproject.h`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Camera/view UV projection helpers.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_uvproject.h`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Camera/view UV projection helpers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_uvproject.h";
 pub const ORIGINAL_LINES: u32 = 60;

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_displist.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Display lists: evaluated curve/surface geometry as polylines and
-//! filled faces (`DispList`), with taper/bevel radius computation and
-//! bounds. Omission: modifier-stack evaluation producing the lists.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_displist.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Display lists: evaluated curve/surface geometry as polylines and
+// filled faces (`DispList`), with taper/bevel radius computation and
+// bounds. Omission: modifier-stack evaluation producing the lists.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_displist.h";

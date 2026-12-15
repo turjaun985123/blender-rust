@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_runtime.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Runtime (non-DNA) data for node trees, nodes, sockets and panels:
-//! topology caches, toposort, link indices, interface caches.
-//! Omissions: lazy-function/SRNA/gizmo/eval-dependency payloads (held as
-//! opaque presence flags), structure-type inferencing internals, and
-//! pointer identity (ids are indices into the tree's node/socket lists).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_runtime.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Runtime (non-DNA) data for node trees, nodes, sockets and panels:
+// topology caches, toposort, link indices, interface caches.
+// Omissions: lazy-function/SRNA/gizmo/eval-dependency payloads (held as
+// opaque presence flags), structure-type inferencing internals, and
+// pointer identity (ids are indices into the tree's node/socket lists).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_runtime.hh";
 pub const ORIGINAL_LINES: u32 = 1191;

@@ -1,12 +1,12 @@
-//! Ocean simulation: spectral wave generation, sampling and baking.
-//!
-//! The height field is seeded from a wave spectrum (Phillips by default,
-//! or Pierson-Moskowitz / JONSWAP / TMA), evolved in frequency space, and
-//! transformed back for displacement, normals and Jacobian (foam/spray)
-//! grids. Upstream uses FFTW complex-to-real plans; here a direct inverse
-//! DFT over the Hermitian-completed spectrum gives the same unnormalised
-//! result for the grid sizes used in tests, at quadratic cost. Neighbour
-//! types are duplicated locally to keep the file self-contained.
+// Ocean simulation: spectral wave generation, sampling and baking.
+//
+// The height field is seeded from a wave spectrum (Phillips by default,
+// or Pierson-Moskowitz / JONSWAP / TMA), evolved in frequency space, and
+// transformed back for displacement, normals and Jacobian (foam/spray)
+// grids. Upstream uses FFTW complex-to-real plans; here a direct inverse
+// DFT over the Hermitian-completed spectrum gives the same unnormalised
+// result for the grid sizes used in tests, at quadratic cost. Neighbour
+// types are duplicated locally to keep the file self-contained.
 
 use std::f32::consts::PI;
 

@@ -1,11 +1,11 @@
-//! ID-usage querying: walking every ID pointer an ID owns, counting users,
-//! and detecting unused (orphaned) data-blocks.
-//!
-//! Upstream drives per-type `foreach_id` callbacks over raw pointers. Here
-//! the same algorithms run over an explicit graph: each [`Id`] owns a list
-//! of [`IdLink`] slots (the pointers its type callback would report), IDs
-//! are addressed by index, and callbacks may rewrite the slot when the
-//! walk is not read-only.
+// ID-usage querying: walking every ID pointer an ID owns, counting users,
+// and detecting unused (orphaned) data-blocks.
+//
+// Upstream drives per-type `foreach_id` callbacks over raw pointers. Here
+// the same algorithms run over an explicit graph: each [`Id`] owns a list
+// of [`IdLink`] slots (the pointers its type callback would report), IDs
+// are addressed by index, and callbacks may rewrite the slot when the
+// walk is not read-only.
 
 use std::collections::{HashMap, HashSet};
 

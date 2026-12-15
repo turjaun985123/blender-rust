@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Grease pencil drawings, layer tree (layers/groups/masks/frames), runtime caches and ID-level operations.
-//! Omissions: DNA layout/wrap reinterpretation, CurvesGeometry, depsgraph evaluation, materials and draw caches; geometry is curve point data and IDs are handles.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Grease pencil drawings, layer tree (layers/groups/masks/frames), runtime caches and ID-level operations.
+// Omissions: DNA layout/wrap reinterpretation, CurvesGeometry, depsgraph evaluation, materials and draw caches; geometry is curve point data and IDs are handles.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil.hh";
 pub const ORIGINAL_LINES: u32 = 1265;

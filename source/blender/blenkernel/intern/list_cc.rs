@@ -1,12 +1,12 @@
-//! Rust port of Blender's generic list (`list.cc`, `bke::GList`).
-//!
-//! The C++ type is a type-erased list that either stores every element in
-//! an array or stores a single value that stands for all elements, with
-//! implicit sharing between copies and copy-on-write on mutable access.
-//! Here the element type is a generic parameter instead of a runtime
-//! `CPPType`, and implicit sharing is expressed with [`Rc`]: cloning is
-//! cheap, and the first mutable access through a shared list copies the
-//! storage, mirroring `span_for_write` / `value_for_write`.
+// Rust port of Blender's generic list (`list.cc`, `bke::GList`).
+//
+// The C++ type is a type-erased list that either stores every element in
+// an array or stores a single value that stands for all elements, with
+// implicit sharing between copies and copy-on-write on mutable access.
+// Here the element type is a generic parameter instead of a runtime
+// `CPPType`, and implicit sharing is expressed with [`Rc`]: cloning is
+// cheap, and the first mutable access through a shared list copies the
+// storage, mirroring `span_for_write` / `value_for_write`.
 
 use std::rc::Rc;
 

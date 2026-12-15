@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/CMakeLists.txt`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Build definition for bf_blenkernel: sources, includes, libraries,
-//! conditional options/definitions and the gtest suite.
+// Rust port of upstream Blender file `source/blender/blenkernel/CMakeLists.txt`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Build definition for bf_blenkernel: sources, includes, libraries,
+// conditional options/definitions and the gtest suite.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 836;

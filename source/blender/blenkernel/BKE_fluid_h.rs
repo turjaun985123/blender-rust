@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_fluid.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Fluid simulation (Mantaflow) modifier settings: domain/flow/effector
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_fluid.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Fluid simulation (Mantaflow) modifier settings: domain/flow/effector
 /// types, cache configuration and field sanitization.
 /// Omission: the solver itself and cache file IO.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_fluid.h";

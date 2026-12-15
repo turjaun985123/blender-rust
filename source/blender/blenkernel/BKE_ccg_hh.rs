@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_ccg.hh` (commit 7d892b4e).
-//! Catmull-Clark grid (CCG) element layout and accessors.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_ccg.hh` (commit 7d892b4e).
+// Catmull-Clark grid (CCG) element layout and accessors.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_ccg.hh";
 pub const ORIGINAL_LINES: u32 = 119;
 pub const STATUS: &str = "written";

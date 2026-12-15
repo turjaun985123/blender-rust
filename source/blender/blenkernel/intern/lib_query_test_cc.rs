@@ -1,12 +1,12 @@
-//! Tests for ID querying: basic / recursive / sub-data walks and direct
-//! vs recursive unused-ID detection, mirroring the upstream fixtures
-//! (scene + master collection + object/target/mesh; material with an
-//! embedded node tree whose node holds an ID custom property; and the
-//! unused-ID fixture with local, linked and mixed disconnected islands).
-//!
-//! Self-contained: a small graph engine stands in for Main and the
-//! per-type foreach_id callbacks, so the assertions exercise the same
-//! walk and unused-detection semantics.
+// Tests for ID querying: basic / recursive / sub-data walks and direct
+// vs recursive unused-ID detection, mirroring the upstream fixtures
+// (scene + master collection + object/target/mesh; material with an
+// embedded node tree whose node holds an ID custom property; and the
+// unused-ID fixture with local, linked and mixed disconnected islands).
+//
+// Self-contained: a small graph engine stands in for Main and the
+// per-type foreach_id callbacks, so the assertions exercise the same
+// walk and unused-detection semantics.
 
 use std::collections::{HashMap, HashSet};
 

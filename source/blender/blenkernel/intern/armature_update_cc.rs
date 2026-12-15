@@ -1,20 +1,20 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature_update.cc`.
-//!
-//! Upstream commit: 7d892b4e. Spline-IK solver and depsgraph pose
-//! evaluation callbacks. Ported: chain discovery/binding (even splits or
-//! length-proportional joint parameters), curve-length scaling modes,
-//! tail placement by sphere/polyline intersection with secant refinement,
-//! shortest-arc bone re-aiming with influence and roll-off blending, Y/XZ
-//! scale modes including volumetric bulge with soft min/max clamps, curve
-//! radius scaling, root/no-root location handling, and the pose-eval
-//! callback sequence (init, init-IK, bone, constraints, bone-done with
-//! deform dual quaternion, B-Bone segments, IK/spline-IK execute, cleanup)
-//! over plain channel structs.
-//!
-//! Omissions (written-partial): depsgraph/scene/object plumbing and the
-//! standard IK solver (`BIK_*`) are caller hooks; curve data is a
-//! tessellated polyline with per-point radius instead of CurveCache/BevList;
-//! B-Bone cache computation itself lives in the armature port and is a hook.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature_update.cc`.
+//
+// Upstream commit: 7d892b4e. Spline-IK solver and depsgraph pose
+// evaluation callbacks. Ported: chain discovery/binding (even splits or
+// length-proportional joint parameters), curve-length scaling modes,
+// tail placement by sphere/polyline intersection with secant refinement,
+// shortest-arc bone re-aiming with influence and roll-off blending, Y/XZ
+// scale modes including volumetric bulge with soft min/max clamps, curve
+// radius scaling, root/no-root location handling, and the pose-eval
+// callback sequence (init, init-IK, bone, constraints, bone-done with
+// deform dual quaternion, B-Bone segments, IK/spline-IK execute, cleanup)
+// over plain channel structs.
+//
+// Omissions (written-partial): depsgraph/scene/object plumbing and the
+// standard IK solver (`BIK_*`) are caller hooks; curve data is a
+// tessellated polyline with per-point radius instead of CurveCache/BevList;
+// B-Bone cache computation itself lives in the armature port and is a hook.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature_update.cc";
 pub const ORIGINAL_LINES: u32 = 1067;

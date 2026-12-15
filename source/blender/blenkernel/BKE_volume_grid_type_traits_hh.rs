@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_type_traits.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Traits mapping Blender types to OpenVDB tree/grid types.
-//! Omissions: OpenVDB types themselves; trait mapping and value
-//! conversion (incl. bool/int/float/float3) ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_type_traits.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Traits mapping Blender types to OpenVDB tree/grid types.
+// Omissions: OpenVDB types themselves; trait mapping and value
+// conversion (incl. bool/int/float/float3) ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_type_traits.hh";
 pub const ORIGINAL_LINES: u32 = 118;

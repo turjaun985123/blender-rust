@@ -1,13 +1,13 @@
-//! Rust mirror of upstream `bpath.cc` (commit 7d892b4e): generic file-path
-//! traversal over data-blocks and the operations built on it (missing-file
-//! check/find, relative rebase, relative/absolute conversion, path
-//! backup/restore).
-//!
-//! Self-contained model: a `Main` is a list of `Id`s, each owning the paths
-//! its ID-type `foreach_path` would visit. Omitted (named): per-ID-type
-//! path enumeration in DNA, depsgraph tagging of modified IDs, packed-file
-//! and token/UDIM expansion handling behind the flags (flags are carried
-//! and honoured where this file itself checks them).
+// Rust mirror of upstream `bpath.cc` (commit 7d892b4e): generic file-path
+// traversal over data-blocks and the operations built on it (missing-file
+// check/find, relative rebase, relative/absolute conversion, path
+// backup/restore).
+//
+// Self-contained model: a `Main` is a list of `Id`s, each owning the paths
+// its ID-type `foreach_path` would visit. Omitted (named): per-ID-type
+// path enumeration in DNA, depsgraph tagging of modified IDs, packed-file
+// and token/UDIM expansion handling behind the flags (flags are carried
+// and honoured where this file itself checks them).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bpath.cc";

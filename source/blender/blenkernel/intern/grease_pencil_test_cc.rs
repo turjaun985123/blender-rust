@@ -1,9 +1,9 @@
-//! Grease-pencil data-block tests, converted as a self-contained
-//! model of the behaviour under test (drawing array with user
-//! counts, layer tree, layer frames, fill cache) plus the test
-//! cases themselves. The model implements the semantics the
-//! original tests pin down; the real ID/Main/DNA storage is the
-//! neighbouring module's job (see STATUS).
+// Grease-pencil data-block tests, converted as a self-contained
+// model of the behaviour under test (drawing array with user
+// counts, layer tree, layer frames, fill cache) plus the test
+// cases themselves. The model implements the semantics the
+// original tests pin down; the real ID/Main/DNA storage is the
+// neighbouring module's job (see STATUS).
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 

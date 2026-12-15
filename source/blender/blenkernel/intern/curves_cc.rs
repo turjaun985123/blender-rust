@@ -1,9 +1,9 @@
-//! Curves ID datablock: parameters, surface transforms, edit hints,
-//! modifier-evaluation mode logic, material remap, batch-cache hooks.
-//! Omissions (written-partial): Main/ID allocation & library linking,
-//! blend IO, depsgraph/modifier execution (mode selection modelled),
-//! geometry-set/bundle storage (surface bundle as a plain map),
-//! field evaluation for normals (tangent-derived approximation).
+// Curves ID datablock: parameters, surface transforms, edit hints,
+// modifier-evaluation mode logic, material remap, batch-cache hooks.
+// Omissions (written-partial): Main/ID allocation & library linking,
+// blend IO, depsgraph/modifier execution (mode selection modelled),
+// geometry-set/bundle storage (surface bundle as a plain map),
+// field evaluation for normals (tangent-derived approximation).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curves.cc";
 pub const ORIGINAL_LINES: u32 = 423;
 pub const STATUS: &str = "written-partial";

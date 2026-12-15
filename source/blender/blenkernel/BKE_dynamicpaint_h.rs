@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_dynamicpaint.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Dynamic paint: canvas surfaces (paint/wave/displace) and brush
-//! settings, surface point data, baking state and per-frame updates.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_dynamicpaint.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Dynamic paint: canvas surfaces (paint/wave/displace) and brush
+// settings, surface point data, baking state and per-frame updates.
 /// Omission: the full solver (wave propagation is a damped grid step,
 /// paint accumulation is per-point) and image-sequence output.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_dynamicpaint.h";

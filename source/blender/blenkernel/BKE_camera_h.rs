@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_camera.h` (commit 7d892b4e).
-//! Camera parameters, viewplane and projection matrix computation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_camera.h` (commit 7d892b4e).
+// Camera parameters, viewplane and projection matrix computation.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_camera.h";
 pub const ORIGINAL_LINES: u32 = 234;
 pub const STATUS: &str = "written-partial: Camera/Object/Scene reduced to lens/sensor/clip fields; view3d params and multiview matrices simplified to shift/offset math, background images are name/opacity entries";

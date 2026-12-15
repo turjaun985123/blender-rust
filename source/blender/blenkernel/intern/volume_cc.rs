@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/volume.cc`.
-//! The Volume datablock: file/sequence loading state, velocity-grid
-//! detection, bounds, simplify levels, modifier-evaluation plumbing,
-//! grid accessors, transform validity and resolution change.
-//!
-//! Self-contained kernel: grids are sparse hash trees (active voxels +
-//! tiles + background), VDB file IO is injected through a loader callback,
-//! depsgraph/scene are plain parameter structs, blend IO is a snapshot.
+// Rust port of upstream `source/blender/blenkernel/intern/volume.cc`.
+// The Volume datablock: file/sequence loading state, velocity-grid
+// detection, bounds, simplify levels, modifier-evaluation plumbing,
+// grid accessors, transform validity and resolution change.
+//
+// Self-contained kernel: grids are sparse hash trees (active voxels +
+// tiles + background), VDB file IO is injected through a loader callback,
+// depsgraph/scene are plain parameter structs, blend IO is a snapshot.
 
 use std::collections::HashMap;
 

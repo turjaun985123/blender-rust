@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/fcurve_driver.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Channel drivers: variable types (single property, rotation /
-//! location difference, transform channel, context property),
-//! variable naming/validation, simple-expression compilation and
-//! evaluation, and driver evaluation (average/sum/min/max/scripted).
-//! Omissions: RNA/depsgraph target resolution is caller-supplied
-//! values and matrices on each target; full Python expressions are
-//! not executed — only the simple-expression subset (arithmetic,
-//! comparisons are rejected, common math functions, `frame`), which
-//! is also what upstream tries first. Pose-space conversion is the
-//! caller's job; matrices here are already in the target space.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/fcurve_driver.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Channel drivers: variable types (single property, rotation /
+// location difference, transform channel, context property),
+// variable naming/validation, simple-expression compilation and
+// evaluation, and driver evaluation (average/sum/min/max/scripted).
+// Omissions: RNA/depsgraph target resolution is caller-supplied
+// values and matrices on each target; full Python expressions are
+// not executed — only the simple-expression subset (arithmetic,
+// comparisons are rejected, common math functions, `frame`), which
+// is also what upstream tries first. Pose-space conversion is the
+// caller's job; matrices here are already in the target space.
 
 use std::collections::HashMap;
 

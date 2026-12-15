@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_pointcache.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Point cache: baked simulation data (particles/cloth/softbody/
-//! smoke/dynamic-paint/rigid-body) in memory or on disk, bake state,
-//! edit points and undo.
-//! Omissions: on-disk cache file format and solver bake loops;
-//! in-memory frames, id lookup and path logic are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_pointcache.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Point cache: baked simulation data (particles/cloth/softbody/
+// smoke/dynamic-paint/rigid-body) in memory or on disk, bake state,
+// edit points and undo.
+// Omissions: on-disk cache file format and solver bake loops;
+// in-memory frames, id lookup and path logic are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_pointcache.h";
 pub const ORIGINAL_LINES: u32 = 440;

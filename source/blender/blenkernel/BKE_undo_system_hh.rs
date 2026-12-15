@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_undo_system.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Undo stack/types/steps. Omissions: memfile encode/decode and ID
-//! remapping internals; stack navigation, grouping and limits ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_undo_system.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Undo stack/types/steps. Omissions: memfile encode/decode and ID
+// remapping internals; stack navigation, grouping and limits ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_undo_system.hh";
 pub const ORIGINAL_LINES: u32 = 423;

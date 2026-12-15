@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_modifier.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Subsurf modifier runtime data and GPU-subdiv eligibility.
-//! Omissions: GPU cache/SSBO management; runtime state and mode
-//! selection ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_modifier.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Subsurf modifier runtime data and GPU-subdiv eligibility.
+// Omissions: GPU cache/SSBO management; runtime state and mode
+// selection ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_modifier.hh";
 pub const ORIGINAL_LINES: u32 = 107;

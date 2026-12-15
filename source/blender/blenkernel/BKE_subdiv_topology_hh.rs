@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_topology.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Topology queries on a Subdiv. Omissions: OpenSubdiv refiner; the
-//! face-varying layer count is modelled on stored topology info.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_topology.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Topology queries on a Subdiv. Omissions: OpenSubdiv refiner; the
+// face-varying layer count is modelled on stored topology info.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_topology.hh";
 pub const ORIGINAL_LINES: u32 = 17;

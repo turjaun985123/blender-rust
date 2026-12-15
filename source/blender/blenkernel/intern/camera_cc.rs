@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/blenkernel/intern/camera.cc`.
-//! Camera datablock defaults, CameraParams/viewplane/projection matrix,
-//! view border + render border, view frame, frame-fit to coords,
-//! multi-view (stereo) matrices/shift, background images, DOF distance.
-//! Matrices are column-major [col][row] as in Blender (`float[4][4]`).
-//! Omitted (named): blend-file IO + Cycles compatibility IDProps,
-//! depsgraph/scene display-point iteration for fit-to-scene (coords
-//! variant implemented), pose-channel lookup (caller passes position).
+// Rust port of `source/blender/blenkernel/intern/camera.cc`.
+// Camera datablock defaults, CameraParams/viewplane/projection matrix,
+// view border + render border, view frame, frame-fit to coords,
+// multi-view (stereo) matrices/shift, background images, DOF distance.
+// Matrices are column-major [col][row] as in Blender (`float[4][4]`).
+// Omitted (named): blend-file IO + Cycles compatibility IDProps,
+// depsgraph/scene display-point iteration for fit-to-scene (coords
+// variant implemented), pose-channel lookup (caller passes position).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/camera.cc";
 pub const ORIGINAL_LINES: u32 = 1484;
 pub const STATUS: &str = "written-partial";

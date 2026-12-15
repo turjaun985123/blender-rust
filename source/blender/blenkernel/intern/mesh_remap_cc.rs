@@ -1,9 +1,9 @@
-//! Mapping data between meshes: for each destination vertex/edge/corner/
-//! face, find source elements and interpolation weights, by nearest
-//! search or normal projection. Searches here are brute force over
-//! source triangles/edges/verts (upstream uses BVH trees); the island
-//! and A* loop-mapping refinement is simplified to per-face best-source
-//! selection without island separation.
+// Mapping data between meshes: for each destination vertex/edge/corner/
+// face, find source elements and interpolation weights, by nearest
+// search or normal projection. Searches here are brute force over
+// source triangles/edges/verts (upstream uses BVH trees); the island
+// and A* loop-mapping refinement is simplified to per-face best-source
+// selection without island separation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_remap.cc";
 pub const ORIGINAL_LINES: usize = 2225;

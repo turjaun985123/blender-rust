@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_fields.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Field contexts/inputs over volume voxels and tiles. Omissions:
-//! geometry-nodes field evaluation; context data and per-voxel input
-//! values (coordinate/extent/is-tile) are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_fields.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Field contexts/inputs over volume voxels and tiles. Omissions:
+// geometry-nodes field evaluation; context data and per-voxel input
+// values (coordinate/extent/is-tile) are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_fields.hh";
 pub const ORIGINAL_LINES: u32 = 95;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_key.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Shape keys: key blocks, interpolation weights, evaluation, mesh/curve/lattice conversion helpers.
-//! Omissions: DNA Key/KeyBlock and object data; blocks hold float3 data, evaluation is relative/absolute blending over block values.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_key.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Shape keys: key blocks, interpolation weights, evaluation, mesh/curve/lattice conversion helpers.
+// Omissions: DNA Key/KeyBlock and object data; blocks hold float3 data, evaluation is relative/absolute blending over block values.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_key.hh";
 pub const ORIGINAL_LINES: u32 = 220;

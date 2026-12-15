@@ -1,7 +1,7 @@
-//! Mesh normal calculation: face normals (Newell), angle-weighted vertex
-//! normals, split corner normals grouped into smooth fans around each
-//! vertex, sharp-edge tagging from angle, and the tangent-space
-//! (lnor-space) encoding of custom split normals as short pairs.
+// Mesh normal calculation: face normals (Newell), angle-weighted vertex
+// normals, split corner normals grouped into smooth fans around each
+// vertex, sharp-edge tagging from angle, and the tangent-space
+// (lnor-space) encoding of custom split normals as short pairs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_normals.cc";
 pub const ORIGINAL_LINES: usize = 1841;

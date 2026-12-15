@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bpath.hh` (commit 7d892b4e).
-//! External file paths in a blend-file: traversal, missing files, rebase.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bpath.hh` (commit 7d892b4e).
+// External file paths in a blend-file: traversal, missing files, rebase.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bpath.hh";
 pub const ORIGINAL_LINES: u32 = 306;
 pub const STATUS: &str = "written-partial: Main reduced to IDs with external paths; UDIM/sequence/cache expansion covers sequence frames only, token resolution is <UDIM>/<frame> substitution";

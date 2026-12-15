@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_instances.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Instances: references (object/collection/geometry set), transforms, ids and attribute storage.
-//! Omissions: real Object/Collection/GeometrySet payloads and attribute accessor machinery; references carry names/geometry summaries, attributes are named columns.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_instances.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Instances: references (object/collection/geometry set), transforms, ids and attribute storage.
+// Omissions: real Object/Collection/GeometrySet payloads and attribute accessor machinery; references carry names/geometry summaries, attributes are named columns.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_instances.hh";
 pub const ORIGINAL_LINES: u32 = 325;

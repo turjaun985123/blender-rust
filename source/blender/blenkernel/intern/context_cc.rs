@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/context.cc` (commit 7d892b4e).
-//! `bContext`: window-manager + data context, the override store
-//! (`temp_override`), member lookup chain (Python dict -> store -> region
-//! -> area -> screen callbacks with recursion guards), and the typed
-//! `CTX_wm_*` / `CTX_data_*` accessors.
-//!
-//! External DNA/RNA objects are reduced to owned value structs / `u64`
-//! handles; `PointerRNA` carries owner id, RNA type name and data handle.
-//! Lookup, precedence, clearing and mode-derivation logic is ported as-is.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/context.cc` (commit 7d892b4e).
+// `bContext`: window-manager + data context, the override store
+// (`temp_override`), member lookup chain (Python dict -> store -> region
+// -> area -> screen callbacks with recursion guards), and the typed
+// `CTX_wm_*` / `CTX_data_*` accessors.
+//
+// External DNA/RNA objects are reduced to owned value structs / `u64`
+// handles; `PointerRNA` carries owner id, RNA type name and data handle.
+// Lookup, precedence, clearing and mode-derivation logic is ported as-is.
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/dynamic_override.cc` (commit
-//! 7d892b4e): dynamic-override ID data — rules targeting one ID, each
-//! holding RNA-path properties with override/original values.
-//! Self-contained: IDs are name+type handles, IDProperty values are the
-//! local `Value`, and RNA resolution is a path->value target map.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/dynamic_override.cc` (commit
+// 7d892b4e): dynamic-override ID data — rules targeting one ID, each
+// holding RNA-path properties with override/original values.
+// Self-contained: IDs are name+type handles, IDProperty values are the
+// local `Value`, and RNA resolution is a path->value target map.
 use std::collections::{HashMap, HashSet};
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/dynamic_override.cc";
 pub const ORIGINAL_LINES: u32 = 1716;

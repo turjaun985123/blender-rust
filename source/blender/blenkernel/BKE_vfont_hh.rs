@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_vfont.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Vector-font text editing state and curve conversion API.
-//! Omissions: FreeType glyph building and DNA Curve; edit-font state,
-//! selection and clipboard logic ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_vfont.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Vector-font text editing state and curve conversion API.
+// Omissions: FreeType glyph building and DNA Curve; edit-font state,
+// selection and clipboard logic ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_vfont.hh";
 pub const ORIGINAL_LINES: u32 = 175;

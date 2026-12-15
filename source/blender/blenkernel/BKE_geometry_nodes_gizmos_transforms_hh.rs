@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_nodes_gizmos_transforms.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Node gizmo identity and per-gizmo edit-hint transforms.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_nodes_gizmos_transforms.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Node gizmo identity and per-gizmo edit-hint transforms.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_nodes_gizmos_transforms.hh";
 pub const ORIGINAL_LINES: u32 = 46;

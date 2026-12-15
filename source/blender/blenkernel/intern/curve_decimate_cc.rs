@@ -1,7 +1,7 @@
-//! Bezier curve decimation: greedily remove knots whose removal
-//! (refitting the neighbouring handles along their tangents by
-//! least squares) introduces the least error, until an error bound
-//! or a target knot count is reached.
+// Bezier curve decimation: greedily remove knots whose removal
+// (refitting the neighbouring handles along their tangents by
+// least squares) introduces the least error, until an error bound
+// or a target knot count is reached.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_decimate.cc";
 pub const ORIGINAL_LINES: u32 = 324;

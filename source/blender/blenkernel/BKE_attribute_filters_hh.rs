@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_filters.hh` (commit 7d892b4e).
-//! Attribute filters built from closures and skip sets.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_filters.hh` (commit 7d892b4e).
+// Attribute filters built from closures and skip sets.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_filters.hh";
 pub const ORIGINAL_LINES: u32 = 87;
 pub const STATUS: &str = "written";

@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_compute_context_cache.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `ComputeContextCache`: memoizes compute contexts by their parent and
-//! the node/zone that created them, so repeated evaluation reuses the
-//! same context identity (and its hash) instead of rebuilding it.
-//! Omission: contexts are stored as hash+kind records, not the full
-//! `ComputeContext` objects of `BKE_compute_contexts_hh`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_compute_context_cache.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `ComputeContextCache`: memoizes compute contexts by their parent and
+// the node/zone that created them, so repeated evaluation reuses the
+// same context identity (and its hash) instead of rebuilding it.
+// Omission: contexts are stored as hash+kind records, not the full
+// `ComputeContext` objects of `BKE_compute_contexts_hh`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_compute_context_cache.hh";

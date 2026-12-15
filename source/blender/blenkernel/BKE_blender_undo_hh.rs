@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_undo.hh` (commit 7d892b4e).
-//! Memfile (in-memory blend-file) undo encode/decode interface.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_undo.hh` (commit 7d892b4e).
+// Memfile (in-memory blend-file) undo encode/decode interface.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_undo.hh";
 pub const ORIGINAL_LINES: u32 = 27;
 pub const STATUS: &str = "written-partial: memfile payload is opaque bytes with a step name; actual blend-file serialization is BKE_blendfile/BKE_undo_system territory";

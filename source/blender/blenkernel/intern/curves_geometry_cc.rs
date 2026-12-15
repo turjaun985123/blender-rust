@@ -1,10 +1,10 @@
-//! CurvesGeometry: storage, evaluation (poly/Catmull-Rom/Bezier/NURBS),
-//! tangents/normals/lengths, selection copy/remove/reverse, domain adaption.
-//! Omissions (written-partial): attribute storage/CustomData/vertex groups
-//! (only named builtin arrays modelled), implicit sharing & runtime caches
-//! (evaluation recomputes), blend IO, threading, exact cyclic Bezier-knot
-//! multiplicity placement, minimum-twist normal exactness (parallel-transport
-//! approximation), surface UV / deform verts beyond storage.
+// CurvesGeometry: storage, evaluation (poly/Catmull-Rom/Bezier/NURBS),
+// tangents/normals/lengths, selection copy/remove/reverse, domain adaption.
+// Omissions (written-partial): attribute storage/CustomData/vertex groups
+// (only named builtin arrays modelled), implicit sharing & runtime caches
+// (evaluation recomputes), blend IO, threading, exact cyclic Bezier-knot
+// multiplicity placement, minimum-twist normal exactness (parallel-transport
+// approximation), surface UV / deform verts beyond storage.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curves_geometry.cc";
 pub const ORIGINAL_LINES: u32 = 2105;
 pub const STATUS: &str = "written-partial";

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_layer.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! View layers and layer collections: sync, visibility/selection, iterators-as-collectors, AOVs and light groups.
-//! Omissions: DNA Scene/ViewLayer/Collection and depsgraph; collections are a local tree, objects are records with flags/mode.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_layer.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// View layers and layer collections: sync, visibility/selection, iterators-as-collectors, AOVs and light groups.
+// Omissions: DNA Scene/ViewLayer/Collection and depsgraph; collections are a local tree, objects are records with flags/mode.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_layer.hh";
 pub const ORIGINAL_LINES: u32 = 737;

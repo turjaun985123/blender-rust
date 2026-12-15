@@ -1,6 +1,6 @@
-//! Studio lights for the 3D view: registry of internal/external lights,
-//! solid-light (.sl) text format, equirect/matcap image state, lighting
-//! evaluation for previews, and 96x96 preview icon rendering.
+// Studio lights for the 3D view: registry of internal/external lights,
+// solid-light (.sl) text format, equirect/matcap image state, lighting
+// evaluation for previews, and 96x96 preview icon rendering.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/studiolight.cc";
 pub const ORIGINAL_LINES: u32 = 1038;

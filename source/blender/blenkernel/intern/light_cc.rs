@@ -1,12 +1,12 @@
-//! Rust port of Blender's light data-block kernel (`light.cc`).
-//!
-//! Covers the DNA defaults, copy/free/foreach bookkeeping that can be
-//! expressed without the ID runtime, the forward-compatibility fields
-//! prepared before blend writing, and the power / colour / emitting-area
-//! queries. Node-tree construction, preview images, icons and the actual
-//! blend-file serialisation belong to subsystems that are not available in
-//! this self-contained file; those parts are represented by owned
-//! placeholders and named in [`STATUS`].
+// Rust port of Blender's light data-block kernel (`light.cc`).
+//
+// Covers the DNA defaults, copy/free/foreach bookkeeping that can be
+// expressed without the ID runtime, the forward-compatibility fields
+// prepared before blend writing, and the power / colour / emitting-area
+// queries. Node-tree construction, preview images, icons and the actual
+// blend-file serialisation belong to subsystems that are not available in
+// this self-contained file; those parts are represented by owned
+// placeholders and named in [`STATUS`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/light.cc";
 pub const ORIGINAL_LINES: usize = 278;

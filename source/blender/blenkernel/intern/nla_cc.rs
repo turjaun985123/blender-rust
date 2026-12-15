@@ -1,24 +1,24 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/nla.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Non-linear animation: strips referencing actions, grouped into
-//! tracks on an `AnimData`. Lists are owned vectors and strips/tracks
-//! carry stable ids where upstream compares pointers (active strip,
-//! tweaked track). Covered: copy/free (as clone/drop), track insertion
-//! including library-override placement, strip creation, time mapping,
-//! space checks, sorting, meta-strips, active/solo handling, bounds and
-//! blend recalculation, resize-overlap fixing, F-curve validation, name
-//! validation, auto-blends, state validation, action stash/push-down,
-//! tweak mode enter/exit, debug flag printing and strip iteration.
-//!
-//! Omissions: blend-file write/read; ID user refcounting and animrig
-//! action/slot assignment (actions are plain values here, slot
-//! suitability is a membership test); Audaspace sound length for sound
-//! strips (10-frame default only); RNA property identity in
-//! `nlastrip_has_curves_for_property` (matched by property name); RNA
-//! `frame_start`/`frame_end` updates during meta transform flushing
-//! (scale is recomputed directly); F-modifier internals (cloned as
-//! named placeholders).
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/nla.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Non-linear animation: strips referencing actions, grouped into
+// tracks on an `AnimData`. Lists are owned vectors and strips/tracks
+// carry stable ids where upstream compares pointers (active strip,
+// tweaked track). Covered: copy/free (as clone/drop), track insertion
+// including library-override placement, strip creation, time mapping,
+// space checks, sorting, meta-strips, active/solo handling, bounds and
+// blend recalculation, resize-overlap fixing, F-curve validation, name
+// validation, auto-blends, state validation, action stash/push-down,
+// tweak mode enter/exit, debug flag printing and strip iteration.
+//
+// Omissions: blend-file write/read; ID user refcounting and animrig
+// action/slot assignment (actions are plain values here, slot
+// suitability is a membership test); Audaspace sound length for sound
+// strips (10-frame default only); RNA property identity in
+// `nlastrip_has_curves_for_property` (matched by property name); RNA
+// `frame_start`/`frame_end` updates during meta transform flushing
+// (scale is recomputed directly); F-modifier internals (cloned as
+// named placeholders).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/nla.cc";
 pub const ORIGINAL_LINES: u32 = 2838;

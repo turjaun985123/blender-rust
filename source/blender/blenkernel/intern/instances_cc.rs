@@ -1,5 +1,5 @@
-//! `Instances` component: references (object / collection / geometry set),
-//! per-instance transforms and reference handles, removal, unique ids.
+// `Instances` component: references (object / collection / geometry set),
+// per-instance transforms and reference handles, removal, unique ids.
 
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};

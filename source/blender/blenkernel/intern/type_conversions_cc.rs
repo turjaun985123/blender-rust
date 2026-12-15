@@ -1,6 +1,6 @@
-//! Implicit conversions between attribute data types: the registry
-//! of pairwise converters, single/span conversion, and lazy
-//! converted array views (read-only and mutable write-back).
+// Implicit conversions between attribute data types: the registry
+// of pairwise converters, single/span conversion, and lazy
+// converted array views (read-only and mutable write-back).
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

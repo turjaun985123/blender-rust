@@ -1,7 +1,7 @@
-//! Camera/object reconstruction glue: build solver observations
-//! from tracks, check solvability, run the backend, and fold the
-//! result (cameras, bundle points, refined intrinsics) back into
-//! the tracking data with the first camera as origin.
+// Camera/object reconstruction glue: build solver observations
+// from tracks, check solvability, run the backend, and fold the
+// result (cameras, bundle points, refined intrinsics) back into
+// the tracking data with the first camera as origin.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_solver.cc";
 pub const ORIGINAL_LINES: u32 = 551;

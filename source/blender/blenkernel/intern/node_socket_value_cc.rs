@@ -1,13 +1,13 @@
-//! Type-erased socket values passed between nodes: a single value, a
-//! field, a list, or a volume grid, with implicit conversions between
-//! compatible base types (int/float/vector/colour/bool/string...),
-//! conversion to/from fields and lists, ownership of direct data, and
-//! memory accounting.
-//!
-//! The upstream implementation is built on a runtime type registry;
-//! here the value kinds are an explicit enum and conversions are a
-//! match, which keeps the same observable behaviour for the supported
-//! types in a self-contained file.
+// Type-erased socket values passed between nodes: a single value, a
+// field, a list, or a volume grid, with implicit conversions between
+// compatible base types (int/float/vector/colour/bool/string...),
+// conversion to/from fields and lists, ownership of direct data, and
+// memory accounting.
+//
+// The upstream implementation is built on a runtime type registry;
+// here the value kinds are an explicit enum and conversions are a
+// match, which keeps the same observable behaviour for the supported
+// types in a self-contained file.
 
 use std::collections::BTreeMap;
 use std::rc::Rc;

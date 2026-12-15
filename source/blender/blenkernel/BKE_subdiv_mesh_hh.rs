@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_mesh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Subdivision-to-mesh conversion settings. Omissions: OpenSubdiv
-//! mesh generation; limit-position calculation plumbing ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_mesh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Subdivision-to-mesh conversion settings. Omissions: OpenSubdiv
+// mesh generation; limit-position calculation plumbing ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_mesh.hh";
 pub const ORIGINAL_LINES: u32 = 58;

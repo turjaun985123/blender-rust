@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_pointcloud.cc` (commit 7d892b4e).
-//! Self-contained: the payload data type and ownership bookkeeping that
-//! upstream borrows from neighbouring modules are modelled locally.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_pointcloud.cc` (commit 7d892b4e).
+// Self-contained: the payload data type and ownership bookkeeping that
+// upstream borrows from neighbouring modules are modelled locally.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/geometry_component_pointcloud.cc";
 pub const ORIGINAL_LINES: u32 = 144;
 pub const STATUS: &str = "written";

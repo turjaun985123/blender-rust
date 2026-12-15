@@ -1,9 +1,9 @@
-//! Ocean wave spectra: Pierson-Moskowitz, JONSWAP and TMA models.
-//!
-//! All three share an alpha/beta spectral shape; JONSWAP adds peak
-//! sharpening and TMA adds a shallow-water depth correction on top of
-//! JONSWAP. A common wind-alignment/reflection-damping factor is applied
-//! last. Self-contained: the few ocean parameters used are duplicated here.
+// Ocean wave spectra: Pierson-Moskowitz, JONSWAP and TMA models.
+//
+// All three share an alpha/beta spectral shape; JONSWAP adds peak
+// sharpening and TMA adds a shallow-water depth correction on top of
+// JONSWAP. A common wind-alignment/reflection-damping factor is applied
+// last. Self-contained: the few ocean parameters used are duplicated here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/ocean_spectrum.cc";
 pub const ORIGINAL_LINES: u32 = 207;

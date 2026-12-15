@@ -1,6 +1,6 @@
-//! Region tracking glue: extract grayscale search patches, configure
-//! tracker options from track settings, and refine a marker against
-//! its reference frame.
+// Region tracking glue: extract grayscale search patches, configure
+// tracker options from track settings, and refine a marker against
+// its reference frame.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_region_tracker.cc";
 pub const ORIGINAL_LINES: u32 = 381;

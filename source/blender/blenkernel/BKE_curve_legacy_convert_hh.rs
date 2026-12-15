@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve_legacy_convert.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Conversion from legacy `Curve`/`Nurb` splines to the modern
-//! offset-based `CurvesGeometry`, including knot-mode mapping from
-//! legacy flags. Self-contained mini-models of both sides.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve_legacy_convert.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Conversion from legacy `Curve`/`Nurb` splines to the modern
+// offset-based `CurvesGeometry`, including knot-mode mapping from
+// legacy flags. Self-contained mini-models of both sides.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curve_legacy_convert.hh";

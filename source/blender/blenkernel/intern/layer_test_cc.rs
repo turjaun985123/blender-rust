@@ -1,9 +1,9 @@
-//! View-layer AOV tests: unique naming and render-pass name conflicts.
-//!
-//! Self-contained: the AOV add/remove/verify logic under test is duplicated
-//! in miniature (unique `_001` suffixing, conflict flag when an enabled
-//! render pass shares the AOV name, `Combined` also reserving `Alpha`).
-//! The render engine is replaced by the set of enabled pass names.
+// View-layer AOV tests: unique naming and render-pass name conflicts.
+//
+// Self-contained: the AOV add/remove/verify logic under test is duplicated
+// in miniature (unique `_001` suffixing, conflict flag when an enabled
+// render pass shares the AOV name, `Combined` also reserving `Alpha`).
+// The render engine is replaced by the set of enabled pass names.
 
 use std::collections::HashMap;
 

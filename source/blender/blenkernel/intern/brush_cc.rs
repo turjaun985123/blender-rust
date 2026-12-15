@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/blenkernel/intern/brush.cc`.
-//! Brush datablock defaults, unified paint settings accessors, distance
-//! falloff presets, pressure-curve bookkeeping, texture sampling
-//! coordinate transforms (evaluator supplied by caller), jitter RNG,
-//! radial-control image generation, and sculpt-brush capability tables.
-//! Omitted (named): blend-file IO, preview images, asset metadata,
-//! library make-local/duplicate ID remapping, RE_texture_evaluate /
-//! ImBuf allocation, debug-print of DNA diffs.
+// Rust port of `source/blender/blenkernel/intern/brush.cc`.
+// Brush datablock defaults, unified paint settings accessors, distance
+// falloff presets, pressure-curve bookkeeping, texture sampling
+// coordinate transforms (evaluator supplied by caller), jitter RNG,
+// radial-control image generation, and sculpt-brush capability tables.
+// Omitted (named): blend-file IO, preview images, asset metadata,
+// library make-local/duplicate ID remapping, RE_texture_evaluate /
+// ImBuf allocation, debug-print of DNA diffs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/brush.cc";
 pub const ORIGINAL_LINES: u32 = 2204;
 pub const STATUS: &str = "written-partial";

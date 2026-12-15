@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_multi_function_eval.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Multi-function evaluation over volume grids. Omissions: the
-//! multi-function machinery; input variants and result type ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_multi_function_eval.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Multi-function evaluation over volume grids. Omissions: the
+// multi-function machinery; input variants and result type ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_multi_function_eval.hh";
 pub const ORIGINAL_LINES: u32 = 50;

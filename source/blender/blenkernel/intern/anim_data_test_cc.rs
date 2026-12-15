@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_data_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! The single upstream test, `AnimDataTest.BKE_fcurves_id_cb_test`: one
-//! slotted action assigned to two objects, two F-Curves per slot, and
-//! `BKE_fcurves_id_cb` must report exactly the curves of the queried ID's
-//! slot — including for the second slot, which legacy code paths could miss.
-//! The gtest fixture, `Main`, and animrig assignment are a local model with
-//! the same shape; the scenario is runnable outside `cfg(test)` via
-//! [`run_fcurves_id_cb_scenario`] and asserted in the test module.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_data_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// The single upstream test, `AnimDataTest.BKE_fcurves_id_cb_test`: one
+// slotted action assigned to two objects, two F-Curves per slot, and
+// `BKE_fcurves_id_cb` must report exactly the curves of the queried ID's
+// slot — including for the second slot, which legacy code paths could miss.
+// The gtest fixture, `Main`, and animrig assignment are a local model with
+// the same shape; the scenario is runnable outside `cfg(test)` via
+// [`run_fcurves_id_cb_scenario`] and asserted in the test module.
 
 use std::collections::HashSet;
 

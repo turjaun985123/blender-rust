@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_tracking.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Movie-clip tracking: tracks, markers, plane tracks, objects,
-//! camera/distortion and reconstruction state. Omissions: libmv solver,
-//! auto-track/detect internals; data model and marker/track logic ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_tracking.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Movie-clip tracking: tracks, markers, plane tracks, objects,
+// camera/distortion and reconstruction state. Omissions: libmv solver,
+// auto-track/detect internals; data model and marker/track logic ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_tracking.hh";
 pub const ORIGINAL_LINES: u32 = 804;

@@ -1,11 +1,11 @@
-//! Particle system simulation core: emission/reset, integrators, SPH fluid
-//! (double-density-relaxation and classical), basic forces/rotation,
-//! sphere collision response, adaptive timestepping and system bookkeeping.
-//!
-//! Self-contained conversion. Emitter-mesh sampling, textures, effectors,
-//! guides, point-cache IO, hair dynamics and depsgraph evaluation are
-//! represented by caller-supplied data/callbacks; the numerical kernels
-//! that consume them are implemented here.
+// Particle system simulation core: emission/reset, integrators, SPH fluid
+// (double-density-relaxation and classical), basic forces/rotation,
+// sphere collision response, adaptive timestepping and system bookkeeping.
+//
+// Self-contained conversion. Emitter-mesh sampling, textures, effectors,
+// guides, point-cache IO, hair dynamics and depsgraph evaluation are
+// represented by caller-supplied data/callbacks; the numerical kernels
+// that consume them are implemented here.
 
 use std::collections::HashMap;
 

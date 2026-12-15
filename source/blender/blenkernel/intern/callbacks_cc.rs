@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/blenkernel/intern/callbacks.cc`.
-//! Global per-event callback registry. Handlers may remove themselves
-//! during dispatch (snapshot of ids, re-checked before each call).
+// Rust port of `source/blender/blenkernel/intern/callbacks.cc`.
+// Global per-event callback registry. Handlers may remove themselves
+// during dispatch (snapshot of ids, re-checked before each call).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/callbacks.cc";
 pub const ORIGINAL_LINES: u32 = 136;
 pub const STATUS: &str = "written";

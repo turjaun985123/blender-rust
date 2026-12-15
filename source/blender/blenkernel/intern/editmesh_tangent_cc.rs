@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/editmesh_tangent.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Per-loop tangent-space calculation for UV layers and for ORCO
-//! (object coordinates mapped to a sphere), including the
-//! looptris-as-quads mapping so quad faces produce one tangent frame.
-//! Omission: upstream delegates to MikkTSpace; here tangents come
-//! from the standard per-face UV-gradient accumulation, averaged per
-//! loop and orthonormalized against the loop normal, with the
-//! handedness sign in `w`. Results are close in spirit but not
-//! bit-identical to MikkTSpace (no degenerate-triangle repair pass,
-//! no welding of identical corners across faces beyond loop identity).
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/editmesh_tangent.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Per-loop tangent-space calculation for UV layers and for ORCO
+// (object coordinates mapped to a sphere), including the
+// looptris-as-quads mapping so quad faces produce one tangent frame.
+// Omission: upstream delegates to MikkTSpace; here tangents come
+// from the standard per-face UV-gradient accumulation, averaged per
+// loop and orthonormalized against the loop normal, with the
+// handedness sign in `w`. Results are close in spirit but not
+// bit-identical to MikkTSpace (no degenerate-triangle repair pass,
+// no welding of identical corners across faces beyond loop identity).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/editmesh_tangent.cc";
 pub const ORIGINAL_LINES: u32 = 285;

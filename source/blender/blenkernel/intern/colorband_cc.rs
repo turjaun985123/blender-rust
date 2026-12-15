@@ -1,11 +1,11 @@
-//! Rust port of upstream `colorband.cc` (Blender, GPL-2.0-or-later).
-//! A color ramp: sorted RGBA stops evaluated with linear/ease/constant/
-//! B-spline/cardinal interpolation, optionally blending in HSV/HSL space
-//! with hue-direction control. Also table import (simple + Gaussian
-//! resampling down to the stop limit) and a 257-entry evaluation table.
-//! Named omissions: IDProperty type registration and blend-file IO;
-//! working-space color conversion hook (`foreach_working_space_color`)
-//! is provided as a plain callback over stop RGB.
+// Rust port of upstream `colorband.cc` (Blender, GPL-2.0-or-later).
+// A color ramp: sorted RGBA stops evaluated with linear/ease/constant/
+// B-spline/cardinal interpolation, optionally blending in HSV/HSL space
+// with hue-direction control. Also table import (simple + Gaussian
+// resampling down to the stop limit) and a 257-entry evaluation table.
+// Named omissions: IDProperty type registration and blend-file IO;
+// working-space color conversion hook (`foreach_working_space_color`)
+// is provided as a plain callback over stop RGB.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/colorband.cc";
 pub const ORIGINAL_LINES: u32 = 760;

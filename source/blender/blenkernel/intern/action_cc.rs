@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/action.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Two halves: the Action datablock (init/copy/free/foreach-id, layered
-//! layers/strips/slots/channelbags, legacy group/curve lists, .blend
-//! write/read including the legacy-listbase conversion for old readers,
-//! asset metadata) and the Pose API that shares the file (channel
-//! find/ensure/active/mirrored, copy, IK-chain and constraint-flag scans,
-//! bone groups, rest pose, result copy, action evaluation into a work
-//! pose, UID uniqueness, pose .blend I/O and liblink rebuild rules).
-//! Omissions: DNA/Main/RNA/depsgraph are local values and counters;
-//! constraints are reduced to the fields the flag/IK scans read; preview
-//! images and IDProperties are presence flags / string maps; the actual
-//! .blend byte format is a snapshot struct; `what_does_obaction` evaluates
-//! F-Curves linearly into pose-channel fields instead of through RNA.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/action.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Two halves: the Action datablock (init/copy/free/foreach-id, layered
+// layers/strips/slots/channelbags, legacy group/curve lists, .blend
+// write/read including the legacy-listbase conversion for old readers,
+// asset metadata) and the Pose API that shares the file (channel
+// find/ensure/active/mirrored, copy, IK-chain and constraint-flag scans,
+// bone groups, rest pose, result copy, action evaluation into a work
+// pose, UID uniqueness, pose .blend I/O and liblink rebuild rules).
+// Omissions: DNA/Main/RNA/depsgraph are local values and counters;
+// constraints are reduced to the fields the flag/IK scans read; preview
+// images and IDProperties are presence flags / string maps; the actual
+// .blend byte format is a snapshot struct; `what_does_obaction` evaluates
+// F-Curves linearly into pose-channel fields instead of through RNA.
 
 use std::collections::{HashMap, HashSet};
 

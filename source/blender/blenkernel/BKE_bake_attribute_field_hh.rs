@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_attribute_field.hh` (commit 7d892b4e).
-//! Bake attribute field input whose type is resolved later.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_attribute_field.hh` (commit 7d892b4e).
+// Bake attribute field input whose type is resolved later.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_attribute_field.hh";
 pub const ORIGINAL_LINES: u32 = 37;
 pub const STATUS: &str = "written-partial: fn::FieldInput base reduced to name + dummy-typed value production; full field system is FN_field.hh";

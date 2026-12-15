@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_ocean.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Ocean surface simulation (FFT heightfield) interface and cache.
-//! Omissions: the FFT simulation itself; spectrum models are
-//! implemented in closed form, sampling reads a supplied heightfield.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_ocean.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Ocean surface simulation (FFT heightfield) interface and cache.
+// Omissions: the FFT simulation itself; spectrum models are
+// implemented in closed form, sampling reads a supplied heightfield.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_ocean.h";
 pub const ORIGINAL_LINES: u32 = 167;

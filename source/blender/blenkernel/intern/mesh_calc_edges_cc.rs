@@ -1,9 +1,9 @@
-//! Mesh edge calculation: derive the deduplicated edge list from faces
-//! (and optionally pre-existing loose edges) and rewrite per-corner edge
-//! indices. Upstream parallelises hash maps keyed by an ordered-edge hash;
-//! the same partitioning is kept here, executed sequentially, with a
-//! deterministic serialisation order (existing edges first, then new face
-//! edges in first-seen order).
+// Mesh edge calculation: derive the deduplicated edge list from faces
+// (and optionally pre-existing loose edges) and rewrite per-corner edge
+// indices. Upstream parallelises hash maps keyed by an ordered-edge hash;
+// the same partitioning is kept here, executed sequentially, with a
+// deterministic serialisation order (existing edges first, then new face
+// edges in first-seen order).
 
 use std::collections::HashMap;
 

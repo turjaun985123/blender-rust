@@ -1,4 +1,4 @@
-//! Converter cleanup and settings-to-OpenSubdiv enum translation.
+// Converter cleanup and settings-to-OpenSubdiv enum translation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_converter.cc";
 pub const ORIGINAL_LINES: u32 = 57;

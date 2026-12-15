@@ -1,8 +1,8 @@
-//! Copying non-geometry parameters onto an evaluated (copy-on-write) ID.
-//!
-//! Only meshes support parameter updates without a full COW copy upstream;
-//! every other type is unreachable here.  The mesh parameter set below
-//! mirrors the fields copied by the mesh parameter-copy helper.
+// Copying non-geometry parameters onto an evaluated (copy-on-write) ID.
+//
+// Only meshes support parameter updates without a full COW copy upstream;
+// every other type is unreachable here.  The mesh parameter set below
+// mirrors the fields copied by the mesh parameter-copy helper.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lib_id_eval.cc";
 pub const ORIGINAL_LINES: usize = 33;

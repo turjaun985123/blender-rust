@@ -1,5 +1,5 @@
-//! Lattice data-block: grid indexing, resize, outside-lattice projection,
-//! transforms, bounds and selection queries.
+// Lattice data-block: grid indexing, resize, outside-lattice projection,
+// transforms, bounds and selection queries.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lattice.cc";
 pub const ORIGINAL_LINES: u32 = 732;

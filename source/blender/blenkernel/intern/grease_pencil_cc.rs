@@ -1,22 +1,22 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/grease_pencil.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! The Grease Pencil data-block: drawings (strokes with fill/triangle/
-//! plane-normal/texture-matrix caches), the layer tree (layers with frame
-//! maps, groups, masks), frame insert/duplicate/remove/move/copy with
-//! drawing user counts, layer add/duplicate/remove/reorder, evaluation
-//! helpers (invisible-layer removal, radius/tint layer adjustments),
-//! bounds, material index handling, point-coordinate access, and the ID
-//! lifecycle helpers (init/copy/free/foreach-id, end-frame conversion and
-//! user-count initialisation after read).
-//!
-//! Omissions: DNA/blend file read-write and undo, depsgraph/modifier
-//! evaluation, RNA/animation visibility queries (supplied as flags), the
-//! CDT/polyfill fill triangulation (single-stroke fan triangulation here;
-//! multi-stroke fills with holes/intersections are not reproduced),
-//! evaluated-curve interpolation, palette/brush material creation, batch
-//! cache callbacks, and working-space colour management. The layer tree is
-//! an arena of nodes instead of intrusive linked lists.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/grease_pencil.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// The Grease Pencil data-block: drawings (strokes with fill/triangle/
+// plane-normal/texture-matrix caches), the layer tree (layers with frame
+// maps, groups, masks), frame insert/duplicate/remove/move/copy with
+// drawing user counts, layer add/duplicate/remove/reorder, evaluation
+// helpers (invisible-layer removal, radius/tint layer adjustments),
+// bounds, material index handling, point-coordinate access, and the ID
+// lifecycle helpers (init/copy/free/foreach-id, end-frame conversion and
+// user-count initialisation after read).
+//
+// Omissions: DNA/blend file read-write and undo, depsgraph/modifier
+// evaluation, RNA/animation visibility queries (supplied as flags), the
+// CDT/polyfill fill triangulation (single-stroke fan triangulation here;
+// multi-stroke fills with holes/intersections are not reproduced),
+// evaluated-curve interpolation, palette/brush material creation, batch
+// cache callbacks, and working-space colour management. The layer tree is
+// an arena of nodes instead of intrusive linked lists.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 

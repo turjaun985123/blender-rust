@@ -1,5 +1,5 @@
-//! Lattice deformation of coordinates: build the deform-space offset
-//! table once, then evaluate points with tensor-product key weights.
+// Lattice deformation of coordinates: build the deform-space offset
+// table once, then evaluate points with tensor-product key weights.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lattice_deform.cc";
 pub const ORIGINAL_LINES: u32 = 498;

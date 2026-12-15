@@ -1,11 +1,11 @@
-//! Rust mirror of upstream `boids.cc` (commit 7d892b4e): boid particle
-//! brain (rules) and body (integration, landing/climbing/falling modes).
-//!
-//! Self-contained model: particles, effectors, colliders and target systems
-//! are plain data. Omitted (named): KD-tree acceleration (neighbour search
-//! is a linear scan with identical ordering), BVH ray-casting against
-//! deflector meshes (collision/ground hits are supplied as data), and the
-//! effector force-field evaluation itself (per-effector data is supplied).
+// Rust mirror of upstream `boids.cc` (commit 7d892b4e): boid particle
+// brain (rules) and body (integration, landing/climbing/falling modes).
+//
+// Self-contained model: particles, effectors, colliders and target systems
+// are plain data. Omitted (named): KD-tree acceleration (neighbour search
+// is a linear scan with identical ordering), BVH ray-casting against
+// deflector meshes (collision/ground hits are supplied as data), and the
+// effector force-field evaluation itself (per-effector data is supplied).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/boids.cc";

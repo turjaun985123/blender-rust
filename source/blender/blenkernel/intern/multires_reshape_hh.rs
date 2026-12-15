@@ -1,9 +1,9 @@
-//! Shared types for multires reshape: the context that carries base-mesh
-//! topology, displacement/mask grids at reshape and top levels, and the
-//! grid <-> ptex coordinate mapping used by every reshape stage.
-//!
-//! Ownership replaces the upstream raw pointers: grids are owned vectors,
-//! one entry per base-mesh corner.
+// Shared types for multires reshape: the context that carries base-mesh
+// topology, displacement/mask grids at reshape and top levels, and the
+// grid <-> ptex coordinate mapping used by every reshape stage.
+//
+// Ownership replaces the upstream raw pointers: grids are owned vectors,
+// one entry per base-mesh corner.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape.hh";
 pub const ORIGINAL_LINES: usize = 439;

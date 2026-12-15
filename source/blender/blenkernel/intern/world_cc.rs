@@ -1,9 +1,9 @@
-//! World datablock lifecycle: defaults, copying, ID traversal,
-//! blend-file read/write preparation, creation and evaluation.
-//!
-//! Node tree, preview image, GPU material and light-group membership
-//! are owned local stand-ins; the flag handling and field semantics
-//! (defaults verified in `DNA_world_types.h`) match upstream.
+// World datablock lifecycle: defaults, copying, ID traversal,
+// blend-file read/write preparation, creation and evaluation.
+//
+// Node tree, preview image, GPU material and light-group membership
+// are owned local stand-ins; the flag handling and field semantics
+// (defaults verified in `DNA_world_types.h`) match upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/world.cc";
 pub const ORIGINAL_LINES: usize = 239;

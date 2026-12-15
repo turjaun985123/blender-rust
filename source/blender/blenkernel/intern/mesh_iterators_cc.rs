@@ -1,6 +1,6 @@
-//! Mapped mesh iteration: walk verts/edges/corners/face centers of an
-//! evaluated mesh while reporting original-element indices (through the
-//! CD_ORIGINDEX layers) when present, skipping unmapped elements.
+// Mapped mesh iteration: walk verts/edges/corners/face centers of an
+// evaluated mesh while reporting original-element indices (through the
+// CD_ORIGINDEX layers) when present, skipping unmapped elements.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_iterators.cc";
 pub const ORIGINAL_LINES: usize = 381;

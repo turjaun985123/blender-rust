@@ -1,12 +1,12 @@
-//! Pose backup: snapshot pose channels animated by an action so an operator
-//! can restore them afterwards.
-//!
-//! Upstream stores raw pointers to live pose channels plus shallow copies of
-//! their data and deep copies of their ID properties. Here channels are
-//! addressed by (object index, bone name) and the snapshot is an owned clone,
-//! which keeps the same create/restore semantics without aliasing. The action
-//! side is reduced to the list of bone names its FCurves target, in order,
-//! duplicates included (deduplication happens here, as upstream).
+// Pose backup: snapshot pose channels animated by an action so an operator
+// can restore them afterwards.
+//
+// Upstream stores raw pointers to live pose channels plus shallow copies of
+// their data and deep copies of their ID properties. Here channels are
+// addressed by (object index, bone name) and the snapshot is an owned clone,
+// which keeps the same create/restore semantics without aliasing. The action
+// side is reduced to the list of bone names its FCurves target, in order,
+// duplicates included (deduplication happens here, as upstream).
 
 use std::collections::{BTreeMap, HashSet};
 

@@ -1,6 +1,6 @@
-//! First multires level creation: linear (object-space) grids built from
-//! face centers and edge midpoints, then converted to tangent displacement
-//! by the reshape machinery.
+// First multires level creation: linear (object-space) grids built from
+// face centers and edge midpoints, then converted to tangent displacement
+// by the reshape machinery.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_subdivide.cc";
 pub const ORIGINAL_LINES: usize = 90;

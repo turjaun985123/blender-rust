@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/node_enum_definition.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! Menu-socket enum definitions: a DNA-side definition holding an owned
-//! item array, the runtime (shared) item list, and the conflict flag on
-//! a menu socket value. Item lookup is a linear scan by identifier,
-//! matching upstream.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/node_enum_definition.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// Menu-socket enum definitions: a DNA-side definition holding an owned
+// item array, the runtime (shared) item list, and the conflict flag on
+// a menu socket value. Item lookup is a linear scan by identifier,
+// matching upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/node_enum_definition.cc";
 pub const ORIGINAL_LINES: u32 = 47;

@@ -1,12 +1,12 @@
-//! Metaball polygonization: evaluate the summed density field of all
-//! elements and extract the threshold iso-surface as a triangle mesh.
-//!
-//! The density function, element bounding boxes, stiffness clamping and
-//! negative-element handling follow the original. Surface extraction uses
-//! marching tetrahedra over a regular lattice (each cube split into six
-//! tetrahedra) with edge-vertex deduplication and gradient normals,
-//! instead of upstream's Bloomenthal cube-table lattice tracking, which
-//! produces the same iso-surface with different triangulation.
+// Metaball polygonization: evaluate the summed density field of all
+// elements and extract the threshold iso-surface as a triangle mesh.
+//
+// The density function, element bounding boxes, stiffness clamping and
+// negative-element handling follow the original. Surface extraction uses
+// marching tetrahedra over a regular lattice (each cube split into six
+// tetrahedra) with edge-vertex deduplication and gradient normals,
+// instead of upstream's Bloomenthal cube-table lattice tracking, which
+// produces the same iso-surface with different triangulation.
 
 use std::collections::HashMap;
 

@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/editmesh.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! EditMesh lifecycle (create/copy/free), BMesh access rules for
-//! original vs evaluated meshes, shape-key position selection,
-//! vertex-reference remapping for parent/hook users, looptri
-//! tessellation, and cage/deformed coordinate gathering.
-//! Omissions: depsgraph evaluation and modifier stacks are reduced
-//! to caller-supplied evaluated/cage meshes and flags; tessellation
-//! is fan triangulation (upstream uses ear-clipping with partial
-//! updates); loop-normal spaces are a dirty flag, not real lnorspace.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/editmesh.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// EditMesh lifecycle (create/copy/free), BMesh access rules for
+// original vs evaluated meshes, shape-key position selection,
+// vertex-reference remapping for parent/hook users, looptri
+// tessellation, and cage/deformed coordinate gathering.
+// Omissions: depsgraph evaluation and modifier stacks are reduced
+// to caller-supplied evaluated/cage meshes and flags; tessellation
+// is fan triangulation (upstream uses ear-clipping with partial
+// updates); loop-normal spaces are a dirty flag, not real lnorspace.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/editmesh.cc";
 pub const ORIGINAL_LINES: u32 = 389;

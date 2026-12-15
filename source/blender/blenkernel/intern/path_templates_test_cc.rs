@@ -1,6 +1,6 @@
-//! Tests for the path-template engine, converted from the upstream gtest
-//! suite. The engine under test is included from the sibling conversion so
-//! this file stays runnable before module wiring exists.
+// Tests for the path-template engine, converted from the upstream gtest
+// suite. The engine under test is included from the sibling conversion so
+// this file stays runnable before module wiring exists.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/path_templates_test.cc";
 pub const ORIGINAL_LINES: usize = 572;

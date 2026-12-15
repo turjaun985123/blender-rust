@@ -1,5 +1,5 @@
-//! Paint-mask evaluation over CCG grids: maps a ptex face + UV to the
-//! per-corner grid paint mask and samples it nearest-neighbour.
+// Paint-mask evaluation over CCG grids: maps a ptex face + UV to the
+// per-corner grid paint mask and samples it nearest-neighbour.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_ccg_mask.cc";
 pub const ORIGINAL_LINES: u32 = 168;

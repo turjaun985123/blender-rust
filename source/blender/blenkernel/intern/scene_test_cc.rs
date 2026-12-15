@@ -1,11 +1,11 @@
-//! Scene unit tests: second-based frame snapping and ID remapping on a
-//! linked scene copy.
-//!
-//! The snapping arithmetic is implemented directly. The copy test is
-//! modelled with a small ID store: duplicating a scene duplicates the
-//! action its animation data points at, and every ID-valued custom
-//! property that referenced a duplicated block is rewritten to the copy,
-//! while properties on the source blocks keep pointing at the sources.
+// Scene unit tests: second-based frame snapping and ID remapping on a
+// linked scene copy.
+//
+// The snapping arithmetic is implemented directly. The copy test is
+// modelled with a small ID store: duplicating a scene duplicates the
+// action its animation data points at, and every ID-valued custom
+// property that referenced a duplicated block is rewritten to the copy,
+// while properties on the source blocks keep pointing at the sources.
 
 use std::collections::HashMap;
 

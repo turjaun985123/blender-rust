@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_access.hh` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_access.hh` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/attribute_storage_access.hh";
 pub const ORIGINAL_LINES: u32 = 115;
 pub const STATUS: &str = "written";
@@ -53,7 +53,7 @@ impl AttrValue{
     }
 }
 
-//! Header port: declarations + typed convenience wrappers.
+// Header port: declarations + typed convenience wrappers.
 use std::collections::{HashMap,HashSet};
 use std::rc::Rc;
 #[derive(Clone, Debug, PartialEq)]

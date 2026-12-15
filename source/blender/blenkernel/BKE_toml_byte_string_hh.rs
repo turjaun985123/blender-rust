@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_toml_byte_string.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Byte-string TOML conversion: valid UTF-8 stays a string, invalid
-//! bytes become an array of string spans and byte integers (RFC 3629
-//! sequence validation, rejecting overlong/surrogate forms).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_toml_byte_string.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Byte-string TOML conversion: valid UTF-8 stays a string, invalid
+// bytes become an array of string spans and byte integers (RFC 3629
+// sequence validation, rejecting overlong/surrogate forms).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_toml_byte_string.hh";
 pub const ORIGINAL_LINES: u32 = 174;

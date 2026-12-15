@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/asset_metadata_test.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/asset_metadata_test.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/asset_metadata_test.cc";
 pub const ORIGINAL_LINES: u32 = 58;
 pub const STATUS: &str = "written";
 
-//! Port of the gtest: catalog-id set/clear semantics it exercises.
+// Port of the gtest: catalog-id set/clear semantics it exercises.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct AssetMetaData { pub catalog_id: [u8;16], pub catalog_simple_name: String }
 pub fn uuid_is_nil(u:&[u8;16])->bool{ u.iter().all(|&b|b==0) }

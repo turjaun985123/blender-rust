@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_object.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Object API: transforms, parenting, modifiers presence, evaluation
-//! flags, bounds/dimensions, protected channels.
-//! Omissions: depsgraph evaluation, modifier stack execution, mesh/
-//! curve conversion, particle/softbody payloads — represented as
-//! state on an object record; transform math is implemented.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_object.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Object API: transforms, parenting, modifiers presence, evaluation
+// flags, bounds/dimensions, protected channels.
+// Omissions: depsgraph evaluation, modifier stack execution, mesh/
+// curve conversion, particle/softbody payloads — represented as
+// state on an object record; transform math is implemented.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_object.hh";
 pub const ORIGINAL_LINES: u32 = 770;

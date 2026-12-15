@@ -1,4 +1,4 @@
-//! Translation of multires modifier settings into subdivision settings.
+// Translation of multires modifier settings into subdivision settings.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_subdiv.cc";
 pub const ORIGINAL_LINES: usize = 43;

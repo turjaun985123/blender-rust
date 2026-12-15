@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_id.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! ID data-block management: allocation, naming, user counts, copy/free/delete, tagging and library linking state.
-//! Omissions: Main listbases and per-type copy/free callbacks; IDs are records in a local Main with name/library/user/tag state.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_id.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// ID data-block management: allocation, naming, user counts, copy/free/delete, tagging and library linking state.
+// Omissions: Main listbases and per-type copy/free callbacks; IDs are records in a local Main with name/library/user/tag state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_lib_id.hh";
 pub const ORIGINAL_LINES: u32 = 1135;

@@ -1,7 +1,7 @@
-//! Mesh fairing: solve a Laplacian-power system so affected vertices move
-//! to a smooth (position- or tangency-continuous) configuration while
-//! unaffected vertices act as fixed boundary conditions. A uniform-weight
-//! pre-fair pass runs first, then a Voronoi-area-weighted pass.
+// Mesh fairing: solve a Laplacian-power system so affected vertices move
+// to a smooth (position- or tangency-continuous) configuration while
+// unaffected vertices act as fixed boundary conditions. A uniform-weight
+// pre-fair pass runs first, then a Voronoi-area-weighted pass.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_fair.cc";
 pub const ORIGINAL_LINES: usize = 380;

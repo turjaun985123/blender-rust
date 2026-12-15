@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_geometry_nodes_modifier.hh` (commit 7d892b4e).
-//! Geometry-nodes modifier bake/simulation caches and bake paths.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_geometry_nodes_modifier.hh` (commit 7d892b4e).
+// Geometry-nodes modifier bake/simulation caches and bake paths.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_geometry_nodes_modifier.hh";
 pub const ORIGINAL_LINES: u32 = 156;
 pub const STATUS: &str = "written-partial: BakeValues/SubFrame/BakePath duplicated in minimal form; blob readers reduced to directory/buffer sources, mutex omitted (single-threaded reduction)";

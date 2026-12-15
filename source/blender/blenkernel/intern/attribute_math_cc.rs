@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/attribute_math.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/attribute_math.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/attribute_math.cc";
 pub const ORIGINAL_LINES: u32 = 422;
 pub const STATUS: &str = "written";
 
-//! Mixing math for attribute interpolation (quaternions, matrices, colors).
+// Mixing math for attribute interpolation (quaternions, matrices, colors).
 pub type Quat=[f32;4]; // w,x,y,z
 pub type Mat4=[f32;16]; // column-major
 fn q_normalize(q:Quat)->Quat{let l=(q.iter().map(|x|x*x).sum::<f32>()).sqrt();if l>0.0{q.map(|x|x/l)}else{[1.0,0.0,0.0,0.0]}}

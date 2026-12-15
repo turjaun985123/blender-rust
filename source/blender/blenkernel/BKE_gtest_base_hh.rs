@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_gtest_base.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Base class for blenkernel tests: suite setup/teardown around each test case.
-//! Omissions: googletest fixture inheritance; modelled as a guard struct with suite hooks.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_gtest_base.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Base class for blenkernel tests: suite setup/teardown around each test case.
+// Omissions: googletest fixture inheritance; modelled as a guard struct with suite hooks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_gtest_base.hh";
 pub const ORIGINAL_LINES: u32 = 30;

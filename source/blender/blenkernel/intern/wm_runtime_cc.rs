@@ -1,11 +1,11 @@
-//! Window-manager runtime ownership and teardown.
-//!
-//! The upstream file only constructs the report list and, in the
-//! destructors, releases every runtime collection in a fixed order.
-//! Here each collection is an owned `Vec`/`Option`, so dropping the
-//! struct performs the same releases; the explicit `shutdown` method
-//! mirrors the upstream order and records it for callers/tests that
-//! need deterministic teardown before the value itself is dropped.
+// Window-manager runtime ownership and teardown.
+//
+// The upstream file only constructs the report list and, in the
+// destructors, releases every runtime collection in a fixed order.
+// Here each collection is an owned `Vec`/`Option`, so dropping the
+// struct performs the same releases; the explicit `shutdown` method
+// mirrors the upstream order and records it for callers/tests that
+// need deterministic teardown before the value itself is dropped.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/wm_runtime.cc";
 pub const ORIGINAL_LINES: usize = 77;

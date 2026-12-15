@@ -1,7 +1,7 @@
-//! Cryptomatte session, layer, hash and manifest handling.
-//! DNA Main/Scene/ViewLayer/Object/Material, ImBuf metadata and
-//! RenderResult stamp storage are plain name lists / key-value pairs
-//! here; those live integrations are the named omission.
+// Cryptomatte session, layer, hash and manifest handling.
+// DNA Main/Scene/ViewLayer/Object/Material, ImBuf metadata and
+// RenderResult stamp storage are plain name lists / key-value pairs
+// here; those live integrations are the named omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/cryptomatte.cc";
 pub const ORIGINAL_LINES: u32 = 656;

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curveprofile.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `CurveProfile`: the 2D profile curve used by bevels (mesh bevel,
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curveprofile.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `CurveProfile`: the 2D profile curve used by bevels (mesh bevel,
 /// curve bevel) — control points with handles, a baked length table,
 /// and evaluation by arc-length portion.
 /// Omission: blend IO and ID-property registration.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curveprofile.h";

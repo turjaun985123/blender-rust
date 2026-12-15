@@ -1,15 +1,15 @@
-//! Point cache: per-frame simulation data in memory or on disk
-//! (`blendcache_<blend>/<name>_<frame>_<index>.bphys`), with interpolation
-//! between cached frames, clearing/resetting, baking bookkeeping and
-//! disk<->memory conversion.
-//!
-//! The cache core is generic over a callback trait (the upstream function
-//! pointer table): soft body, cloth and rigid body adapters are included,
-//! particle data is handled through the same point view. File blocks are
-//! written with the uncompressed block marker, which upstream readers
-//! accept; reading zstd-compressed blocks needs the zstd library and is
-//! reported as an error. Depsgraph baking, blend-file IO, smoke/dynamic
-//! paint stream formats and object/modifier traversal are external.
+// Point cache: per-frame simulation data in memory or on disk
+// (`blendcache_<blend>/<name>_<frame>_<index>.bphys`), with interpolation
+// between cached frames, clearing/resetting, baking bookkeeping and
+// disk<->memory conversion.
+//
+// The cache core is generic over a callback trait (the upstream function
+// pointer table): soft body, cloth and rigid body adapters are included,
+// particle data is handled through the same point view. File blocks are
+// written with the uncompressed block marker, which upstream readers
+// accept; reading zstd-compressed blocks needs the zstd library and is
+// reported as an error. Depsgraph baking, blend-file IO, smoke/dynamic
+// paint stream formats and object/modifier traversal are external.
 
 use std::fs::File;
 use std::io::{Read, Write};

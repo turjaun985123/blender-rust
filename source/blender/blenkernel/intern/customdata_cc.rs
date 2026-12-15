@@ -1,18 +1,18 @@
-//! CustomData: typed per-element data layers for geometry
-//! (vertex groups, UVs, colours, normals, shape keys, generic
-//! attributes, ...), with layer lookup/active/render selection,
-//! copying, interpolation, corner swapping, collapse math
-//! (equal/multiply/add/min-max/mix), merging layouts, BMesh-style
-//! per-element blocks, external-file layers, and data transfer.
-//!
-//! Self-contained: layer payloads are owned typed values instead of
-//! raw buffers with C callbacks; the per-type behaviour table
-//! (`layer_type_info`) drives defaults, sizes, interpolation and
-//! math. Omissions (named): .blend serialisation (only the
-//! write-preparation filtering is modelled), implicit-sharing
-//! refcounts (clone-on-write via `Rc` + `make_mut` instead),
-//! Python BMesh element pointers (stored as opaque ids), and
-//! versioning fixups for ancient files beyond name/flag sanitation.
+// CustomData: typed per-element data layers for geometry
+// (vertex groups, UVs, colours, normals, shape keys, generic
+// attributes, ...), with layer lookup/active/render selection,
+// copying, interpolation, corner swapping, collapse math
+// (equal/multiply/add/min-max/mix), merging layouts, BMesh-style
+// per-element blocks, external-file layers, and data transfer.
+//
+// Self-contained: layer payloads are owned typed values instead of
+// raw buffers with C callbacks; the per-type behaviour table
+// (`layer_type_info`) drives defaults, sizes, interpolation and
+// math. Omissions (named): .blend serialisation (only the
+// write-preparation filtering is modelled), implicit-sharing
+// refcounts (clone-on-write via `Rc` + `make_mut` instead),
+// Python BMesh element pointers (stored as opaque ids), and
+// versioning fixups for ancient files beyond name/flag sanitation.
 
 use std::collections::HashMap;
 use std::rc::Rc;

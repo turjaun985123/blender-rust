@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/fcurve_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! The upstream gtest cases as `#[cfg(test)]` tests over a compact
-//! local F-Curve implementation (self-contained; sibling modules are
-//! not wired together yet). Evaluation covers constant/linear/bezier/
-//! bounce interpolation and linear/constant extrapolation; subdivide,
-//! active-keyframe, move, range/bounds, stable sort and dedupe
-//! follow the upstream semantics and expected values. Omission:
-//! default auto-handle positions from `insert_vert_fcurve` are
-//! approximated (horizontal handles), so the default-handles bezier
-//! case asserts shape/midpoint instead of upstream's exact values;
-//! cases with explicit handles keep upstream numbers.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/fcurve_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// The upstream gtest cases as `#[cfg(test)]` tests over a compact
+// local F-Curve implementation (self-contained; sibling modules are
+// not wired together yet). Evaluation covers constant/linear/bezier/
+// bounce interpolation and linear/constant extrapolation; subdivide,
+// active-keyframe, move, range/bounds, stable sort and dedupe
+// follow the upstream semantics and expected values. Omission:
+// default auto-handle positions from `insert_vert_fcurve` are
+// approximated (horizontal handles), so the default-handles bezier
+// case asserts shape/midpoint instead of upstream's exact values;
+// cases with explicit handles keep upstream numbers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/fcurve_test.cc";
 pub const ORIGINAL_LINES: u32 = 764;

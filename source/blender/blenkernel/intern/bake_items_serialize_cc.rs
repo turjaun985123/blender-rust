@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/bake_items_serialize.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/bake_items_serialize.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bake_items_serialize.cc";
 pub const ORIGINAL_LINES: u32 = 2277;
 pub const STATUS: &str = "written-partial: OpenVDB volume grids and field/volume-grid socket types modelled as typed records; geometry components as data records, JSON meta + blob files as upstream";

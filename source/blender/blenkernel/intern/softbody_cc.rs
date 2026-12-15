@@ -1,11 +1,11 @@
-//! Soft-body dynamics: body points joined by edge/bend/shear/handle
-//! springs, goal springs, gravity and media friction, ball self
-//! collision, and force-field style deflection against cached collider
-//! meshes, integrated with an adaptive Heun (RK2) stepper.
-//!
-//! Self-contained conversion: object/scene/depsgraph/point-cache access
-//! is replaced by caller-supplied geometry, transforms and per-point
-//! effector samples; all simulation state is owned by [`SoftBodySim`].
+// Soft-body dynamics: body points joined by edge/bend/shear/handle
+// springs, goal springs, gravity and media friction, ball self
+// collision, and force-field style deflection against cached collider
+// meshes, integrated with an adaptive Heun (RK2) stepper.
+//
+// Self-contained conversion: object/scene/depsgraph/point-cache access
+// is replaced by caller-supplied geometry, transforms and per-point
+// effector samples; all simulation state is owned by [`SoftBodySim`].
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/softbody.cc";
 pub const ORIGINAL_LINES: usize = 3534;

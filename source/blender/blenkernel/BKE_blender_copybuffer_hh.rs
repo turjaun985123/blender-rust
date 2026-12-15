@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_copybuffer.hh` (commit 7d892b4e).
-//! Copy/paste buffer between Blender instances (via a temp blend-file).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_copybuffer.hh` (commit 7d892b4e).
+// Copy/paste buffer between Blender instances (via a temp blend-file).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_copybuffer.hh";
 pub const ORIGINAL_LINES: u32 = 60;
 pub const STATUS: &str = "written-partial: copy buffer is an in-memory Main stand-in keyed by library name; blend-file IO and ID remapping are outside this header";

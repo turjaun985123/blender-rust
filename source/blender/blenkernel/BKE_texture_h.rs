@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_texture.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Legacy texture datablock API. Omissions: image sampling/pool and
-//! DNA Tex/MTex storage; defaults, mapping/color mapping and active
-//! slot logic are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_texture.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Legacy texture datablock API. Omissions: image sampling/pool and
+// DNA Tex/MTex storage; defaults, mapping/color mapping and active
+// slot logic are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_texture.h";
 pub const ORIGINAL_LINES: u32 = 87;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_keyconfig.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Keyconfig preferences: per-keyconfig pref storage, RNA type registry and keymap item filtering.
-//! Omissions: UserDef/wmKeyMap DNA and RNA extension; prefs and keymaps are local records.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_keyconfig.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Keyconfig preferences: per-keyconfig pref storage, RNA type registry and keymap item filtering.
+// Omissions: UserDef/wmKeyMap DNA and RNA extension; prefs and keymaps are local records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_keyconfig.h";
 pub const ORIGINAL_LINES: u32 = 75;

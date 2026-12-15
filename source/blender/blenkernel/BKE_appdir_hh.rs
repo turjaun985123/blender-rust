@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_appdir.hh` (commit 7d892b4e).
-//! Application directories: config, datafiles, scripts, temp dir.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_appdir.hh` (commit 7d892b4e).
+// Application directories: config, datafiles, scripts, temp dir.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_appdir.hh";
 pub const ORIGINAL_LINES: u32 = 201;
 pub const STATUS: &str = "written-partial: platform folders resolved from HOME/XDG/program path instead of per-OS APIs; app templates scanned from the user config dir";

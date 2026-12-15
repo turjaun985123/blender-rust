@@ -1,12 +1,12 @@
-//! Shrinkwrap projection kernels: nearest vertex, nearest surface,
-//! axis/normal ray projection, and target-normal projection solved with
-//! Newton's method on each candidate triangle (plus boundary-edge
-//! handling for open meshes).
-//!
-//! Self-contained conversion: the target mesh, its derived topology and
-//! the space transform are owned local types. Searches that upstream
-//! accelerates with a BVH are exact brute-force scans here, which give
-//! the same nearest hit (ties resolve to the lowest index).
+// Shrinkwrap projection kernels: nearest vertex, nearest surface,
+// axis/normal ray projection, and target-normal projection solved with
+// Newton's method on each candidate triangle (plus boundary-edge
+// handling for open meshes).
+//
+// Self-contained conversion: the target mesh, its derived topology and
+// the space transform are owned local types. Searches that upstream
+// accelerates with a BVH are exact brute-force scans here, which give
+// the same nearest hit (ties resolve to the lowest index).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/shrinkwrap.cc";
 pub const ORIGINAL_LINES: usize = 1511;

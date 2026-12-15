@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_math.hh` (commit 7d892b4e).
-//! Attribute value mixing: mix2/mix3/mix4, SimpleMixer, type dispatch.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_math.hh` (commit 7d892b4e).
+// Attribute value mixing: mix2/mix3/mix4, SimpleMixer, type dispatch.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_math.hh";
 pub const ORIGINAL_LINES: u32 = 1005;
 pub const STATUS: &str = "written-partial: quaternion/matrix mixing is component-wise (upstream slerp/normalize in DefaultMixer), string type excluded from AttributeTypes as upstream";

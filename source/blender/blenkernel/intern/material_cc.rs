@@ -1,10 +1,10 @@
-//! Material data-block logic: material slots on objects/data, slot
-//! assignment/remapping/removal, grease-pencil material defaults,
-//! texture-paint slot collection from a node graph, the color-ramp blend
-//! modes, and the built-in default materials.
-//!
-//! Materials are referenced by name (stand-in for ID pointers); user
-//! counting is modelled explicitly so slot operations can be verified.
+// Material data-block logic: material slots on objects/data, slot
+// assignment/remapping/removal, grease-pencil material defaults,
+// texture-paint slot collection from a node graph, the color-ramp blend
+// modes, and the built-in default materials.
+//
+// Materials are referenced by name (stand-in for ID pointers); user
+// counting is modelled explicitly so slot operations can be verified.
 
 use std::collections::HashMap;
 

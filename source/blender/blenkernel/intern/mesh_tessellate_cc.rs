@@ -1,6 +1,6 @@
-//! Face tessellation: turning polygons into corner triangles. Triangles
-//! pass through, quads split on a diagonal (flipped when that diagonal is
-//! degenerate), and n-gons are projected to 2D and ear-clipped.
+// Face tessellation: turning polygons into corner triangles. Triangles
+// pass through, quads split on a diagonal (flipped when that diagonal is
+// degenerate), and n-gons are projected to 2D and ear-clipped.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_tessellate.cc";
 pub const ORIGINAL_LINES: usize = 267;

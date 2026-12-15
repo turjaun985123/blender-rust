@@ -1,8 +1,8 @@
-//! Displacement smoothing/propagation: when displacement is assigned at a
-//! lower (reshape/sculpt) level, propagate it to the top level as a
-//! smooth subdivided surface, optionally adding back the original
-//! high-frequency detail delta. Paint masks propagate as a linearly
-//! interpolated delta, clamped to [0, 1].
+// Displacement smoothing/propagation: when displacement is assigned at a
+// lower (reshape/sculpt) level, propagate it to the top level as a
+// smooth subdivided surface, optionally adding back the original
+// high-frequency detail delta. Paint masks propagate as a linearly
+// interpolated delta, clamped to [0, 1].
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_smooth.cc";
 pub const ORIGINAL_LINES: usize = 1158;

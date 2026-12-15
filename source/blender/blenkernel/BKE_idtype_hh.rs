@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_idtype.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! ID type registry: per-type info, flags, filter bits, listbase indices and callback slots.
-//! Omissions: per-type callback implementations and exact struct sizes/dependency filters; names/flags for preset-like types are approximated.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_idtype.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// ID type registry: per-type info, flags, filter bits, listbase indices and callback slots.
+// Omissions: per-type callback implementations and exact struct sizes/dependency filters; names/flags for preset-like types are approximated.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_idtype.hh";
 pub const ORIGINAL_LINES: u32 = 549;

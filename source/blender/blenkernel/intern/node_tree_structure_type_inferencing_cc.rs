@@ -1,11 +1,11 @@
-//! Structure-type inferencing: decides for every socket whether its
-//! value is a single, a field, a grid, a list, or dynamic. Declared
-//! types come from node declarations; `Auto` interface sockets (group
-//! and closure inputs/outputs, bundle items) are inferred from how
-//! they are used: data requirements propagate right-to-left from
-//! consumers, concrete structure types propagate left-to-right from
-//! producers, and simulation/repeat zone in/out sockets are kept in
-//! sync in both directions.
+// Structure-type inferencing: decides for every socket whether its
+// value is a single, a field, a grid, a list, or dynamic. Declared
+// types come from node declarations; `Auto` interface sockets (group
+// and closure inputs/outputs, bundle items) are inferred from how
+// they are used: data requirements propagate right-to-left from
+// consumers, concrete structure types propagate left-to-right from
+// producers, and simulation/repeat zone in/out sockets are kept in
+// sync in both directions.
 
 use std::collections::HashSet;
 

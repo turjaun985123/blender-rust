@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_report.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Report lists: typed user-facing messages with print/store levels.
-//! Omissions: console logging backend and timer; filtering is real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_report.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Report lists: typed user-facing messages with print/store levels.
+// Omissions: console logging backend and timer; filtering is real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_report.hh";
 pub const ORIGINAL_LINES: u32 = 161;

@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_test.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_test.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/attribute_storage_test.cc";
 pub const ORIGINAL_LINES: u32 = 211;
 pub const STATUS: &str = "written";
 
-//! Port of the gtest suite over a minimal shared-array storage model.
+// Port of the gtest suite over a minimal shared-array storage model.
 use std::rc::Rc;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AttrDomain{Point,Edge,Face,Corner}

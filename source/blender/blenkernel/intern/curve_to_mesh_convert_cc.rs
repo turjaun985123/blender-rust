@@ -1,7 +1,7 @@
-//! Curve-to-mesh sweep / wire conversion (self-contained Rust port).
-//! Omissions (written-partial): AttributeAccessor/AttributeFilter plumbing,
-//! implicit-sharing fast paths, parallel threading, evaluated-curve caches
-//! (inputs are already-evaluated point lists), material/UV special cases.
+// Curve-to-mesh sweep / wire conversion (self-contained Rust port).
+// Omissions (written-partial): AttributeAccessor/AttributeFilter plumbing,
+// implicit-sharing fast paths, parallel threading, evaluated-curve caches
+// (inputs are already-evaluated point lists), material/UV special cases.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_to_mesh_convert.cc";
 pub const ORIGINAL_LINES: u32 = 1098;
 pub const STATUS: &str = "written-partial";

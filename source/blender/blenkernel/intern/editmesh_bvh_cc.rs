@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/editmesh_bvh.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Spatial queries over edit-mesh looptris: ray cast (plain and
-//! face-filtered), closest vertex, closest face, and triangle
-//! overlap pairs (two trees and self), with optional cage coordinates
-//! and select/hidden face filtering at build time.
-//! Omissions: the kdop BVH itself is replaced by a linear scan over
-//! the included triangles (same results, no acceleration structure);
-//! ray radius uses barycentric tolerance instead of the epsilon
-//! ray-triangle test; overlap is AABB-level, where upstream reports
-//! BVH node overlaps that callers refine themselves.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/editmesh_bvh.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Spatial queries over edit-mesh looptris: ray cast (plain and
+// face-filtered), closest vertex, closest face, and triangle
+// overlap pairs (two trees and self), with optional cage coordinates
+// and select/hidden face filtering at build time.
+// Omissions: the kdop BVH itself is replaced by a linear scan over
+// the included triangles (same results, no acceleration structure);
+// ray radius uses barycentric tolerance instead of the epsilon
+// ray-triangle test; overlap is AABB-level, where upstream reports
+// BVH node overlaps that callers refine themselves.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/editmesh_bvh.cc";
 pub const ORIGINAL_LINES: u32 = 586;

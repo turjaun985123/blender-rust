@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_path.h` (commit 7d892b4e).
-//! Curve-path (follow-path) evaluation over a cached polyline.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_path.h` (commit 7d892b4e).
+// Curve-path (follow-path) evaluation over a cached polyline.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_anim_path.h";
 pub const ORIGINAL_LINES: u32 = 44;
 pub const STATUS: &str = "written-partial: path cache is a plain polyline with accumulated lengths; upstream CurveCache/displist population (BKE_displist_make_curveTypes) is outside this header";

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_file_cache.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Cache of volume grids loaded from files. Omissions: OpenVDB file
-//! reading; cache keying and unused-entry unloading ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_file_cache.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Cache of volume grids loaded from files. Omissions: OpenVDB file
+// reading; cache keying and unused-entry unloading ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_file_cache.hh";
 pub const ORIGINAL_LINES: u32 = 59;

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `Curves` ID-level API: creation, required-attribute queries,
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `Curves` ID-level API: creation, required-attribute queries,
 /// material remapping and eval-copy / batch-cache dirty tagging.
 /// Omission: depsgraph and GPU batch cache internals.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curves.h";

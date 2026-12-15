@@ -1,9 +1,9 @@
-//! Mapping from old data-blocks to their replacements (or to nothing).
-//!
-//! Upstream keys the map by raw `ID *`.  Here IDs live in an arena and are
-//! referenced by index (`IdRef`), which keeps identity semantics without
-//! pointers.  Applying a mapping optionally maintains user counts and the
-//! "extra user" real-user bookkeeping, exactly as upstream does.
+// Mapping from old data-blocks to their replacements (or to nothing).
+//
+// Upstream keys the map by raw `ID *`.  Here IDs live in an arena and are
+// referenced by index (`IdRef`), which keeps identity semantics without
+// pointers.  Applying a mapping optionally maintains user counts and the
+// "extra user" real-user bookkeeping, exactly as upstream does.
 
 use std::collections::{HashMap, HashSet};
 

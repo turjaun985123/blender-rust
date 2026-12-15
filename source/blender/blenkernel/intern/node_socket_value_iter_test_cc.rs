@@ -1,10 +1,10 @@
-//! Tests for recursive socket-value visiting, mirroring the upstream
-//! cases: attribute discovery on a plain mesh, editing an attribute
-//! deep inside bundle -> list -> instances -> mesh without copying
-//! shared data, and ownership of an empty bundle list.
-//!
-//! Self-contained: a small local geometry/value model stands in for
-//! the real geometry and nodes subsystems.
+// Tests for recursive socket-value visiting, mirroring the upstream
+// cases: attribute discovery on a plain mesh, editing an attribute
+// deep inside bundle -> list -> instances -> mesh without copying
+// shared data, and ownership of an empty bundle list.
+//
+// Self-contained: a small local geometry/value model stands in for
+// the real geometry and nodes subsystems.
 
 use std::collections::BTreeMap;
 use std::rc::Rc;

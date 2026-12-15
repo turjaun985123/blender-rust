@@ -1,11 +1,11 @@
-//! Freeing and deleting data-blocks, singly and in batches.
-//!
-//! IDs live in a `Main` arena; references between them are arena indices
-//! recorded on each ID (`uses`, with a `never_null_uses` subset for
-//! pointers that may not be nulled, e.g. object data).  Batch deletion
-//! follows the upstream shape: pull targets (plus everything linked from a
-//! deleted library, plus shape keys) out of Main, repeatedly absorb
-//! never-null users, then free what remains.
+// Freeing and deleting data-blocks, singly and in batches.
+//
+// IDs live in a `Main` arena; references between them are arena indices
+// recorded on each ID (`uses`, with a `never_null_uses` subset for
+// pointers that may not be nulled, e.g. object data).  Batch deletion
+// follows the upstream shape: pull targets (plus everything linked from a
+// deleted library, plus shape keys) out of Main, repeatedly absorb
+// never-null users, then free what remains.
 
 use std::collections::HashSet;
 

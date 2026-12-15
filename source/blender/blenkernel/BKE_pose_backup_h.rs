@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_pose_backup.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Backup/restore of pose channel transforms around action edits.
-//! Omissions: action channel traversal; backup records are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_pose_backup.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Backup/restore of pose channel transforms around action edits.
+// Omissions: action channel traversal; backup records are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_pose_backup.h";
 pub const ORIGINAL_LINES: u32 = 68;

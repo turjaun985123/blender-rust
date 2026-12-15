@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_vfontdata.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Vector-font glyph data (outlines as nurbs, metrics). Omissions:
-//! FreeType parsing; metrics defaults and copy/lookup ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_vfontdata.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Vector-font glyph data (outlines as nurbs, metrics). Omissions:
+// FreeType parsing; metrics defaults and copy/lookup ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_vfontdata.hh";
 pub const ORIGINAL_LINES: u32 = 84;

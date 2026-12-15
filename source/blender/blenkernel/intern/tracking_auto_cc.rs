@@ -1,9 +1,9 @@
-//! Automatic movie-clip tracking context: converts DNA markers to
-//! libmv markers, steps all trackable tracks one frame at a time
-//! (forward or backward), and synchronises results back into DNA
-//! tracks, inserting disabled markers at segment ends.
-//!
-//! Flag values verified against DNA_tracking_types.h.
+// Automatic movie-clip tracking context: converts DNA markers to
+// libmv markers, steps all trackable tracks one frame at a time
+// (forward or backward), and synchronises results back into DNA
+// tracks, inserting disabled markers at segment ends.
+//
+// Flag values verified against DNA_tracking_types.h.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_auto.cc";
 pub const ORIGINAL_LINES: u32 = 903;

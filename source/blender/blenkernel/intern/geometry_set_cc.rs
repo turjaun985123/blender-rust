@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_set.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! `GeometryComponent` / `GeometrySet`: the fixed array of typed components
-//! (mesh, point cloud, instances, volume, curve, edit data, grease pencil),
-//! ownership and implicit-sharing handling, bounds merging, attribute
-//! gathering, bundle handling and the debug-print format. Component payloads
-//! are owned summary structs (counts, bounds, attribute lists, referenced
-//! sets) instead of the real `Mesh`/`Curves`/`Volume`/... data-blocks.
-//!
-//! Omissions: real geometry data-blocks and their bounds/attribute
-//! computation (supplied as payload fields), subdivision evaluation, volume
-//! grid access, and the node bundle implementation (a name/value map here).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_set.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// `GeometryComponent` / `GeometrySet`: the fixed array of typed components
+// (mesh, point cloud, instances, volume, curve, edit data, grease pencil),
+// ownership and implicit-sharing handling, bounds merging, attribute
+// gathering, bundle handling and the debug-print format. Component payloads
+// are owned summary structs (counts, bounds, attribute lists, referenced
+// sets) instead of the real `Mesh`/`Curves`/`Volume`/... data-blocks.
+//
+// Omissions: real geometry data-blocks and their bounds/attribute
+// computation (supplied as payload fields), subdivision evaluation, volume
+// grid access, and the node bundle implementation (a name/value map here).
 
 use std::collections::HashMap;
 use std::fmt;

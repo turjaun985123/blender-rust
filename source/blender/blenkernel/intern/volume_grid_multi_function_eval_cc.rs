@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/volume_grid_multi_function_eval.cc`.
-//! Evaluate a multi-function (node math) over volume grids: inputs may be
-//! single values, grids, or fields; output topology is the union of input
-//! grid topologies; leaves, gathered voxels, tiles and the background are
-//! processed in batches; unused outputs are skipped.
-//!
-//! Self-contained kernel: grids are sparse hash trees, the multi-function
-//! is a closure over batched input columns, fields are closures over voxel
-//! coordinates. Batch shapes mirror upstream (dense leaves, sparse voxel
-//! gathers, one tile batch, one background call).
+// Rust port of upstream `source/blender/blenkernel/intern/volume_grid_multi_function_eval.cc`.
+// Evaluate a multi-function (node math) over volume grids: inputs may be
+// single values, grids, or fields; output topology is the union of input
+// grid topologies; leaves, gathered voxels, tiles and the background are
+// processed in batches; unused outputs are skipped.
+//
+// Self-contained kernel: grids are sparse hash trees, the multi-function
+// is a closure over batched input columns, fields are closures over voxel
+// coordinates. Batch shapes mirror upstream (dense leaves, sparse voxel
+// gathers, one tile batch, one background call).
 
 use std::collections::{HashMap, HashSet};
 

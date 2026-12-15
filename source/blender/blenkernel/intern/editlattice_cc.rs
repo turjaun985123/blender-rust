@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/editlattice.cc` (commit 7d892b4e):
-//! entering/leaving lattice edit mode — snapshot the lattice (points and
-//! deform weights) into an edit copy, then write it back, updating the
-//! active shape key when one is being edited. Self-contained: DNA
-//! Lattice/Object/Key are reduced to the local types below.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/editlattice.cc` (commit 7d892b4e):
+// entering/leaving lattice edit mode — snapshot the lattice (points and
+// deform weights) into an edit copy, then write it back, updating the
+// active shape key when one is being edited. Self-contained: DNA
+// Lattice/Object/Key are reduced to the local types below.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/editlattice.cc";
 pub const ORIGINAL_LINES: u32 = 140;
 pub const STATUS: &str = "written";

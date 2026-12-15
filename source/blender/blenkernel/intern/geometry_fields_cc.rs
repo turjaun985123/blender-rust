@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_fields.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Geometry field contexts and the geometry field inputs defined in this
-//! file: attribute / attribute-exists / ID / named-layer-selection / normal
-//! inputs, evaluate-at-index, sample-index, evaluate-on-domain, field
-//! capture onto geometry (`try_capture_fields_on_geometry`) and native /
-//! preferred domain detection. The generic field graph (`fn::Field`,
-//! `CPPType`, `GVArray`, evaluators) is modelled with owned [`Value`]s,
-//! attribute tables and field closures; domain adaptation uses explicit
-//! index mappings supplied on the table.
-//!
-//! Omissions: the real field-node graph and evaluator, implicit-sharing
-//! storage (a shared-id marker instead), mesh/curve normal computation
-//! (supplied per domain), and parallel capture over grease-pencil layers
-//! (sequential here, same result).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/geometry_fields.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Geometry field contexts and the geometry field inputs defined in this
+// file: attribute / attribute-exists / ID / named-layer-selection / normal
+// inputs, evaluate-at-index, sample-index, evaluate-on-domain, field
+// capture onto geometry (`try_capture_fields_on_geometry`) and native /
+// preferred domain detection. The generic field graph (`fn::Field`,
+// `CPPType`, `GVArray`, evaluators) is modelled with owned [`Value`]s,
+// attribute tables and field closures; domain adaptation uses explicit
+// index mappings supplied on the table.
+//
+// Omissions: the real field-node graph and evaluator, implicit-sharing
+// storage (a shared-id marker instead), mesh/curve normal computation
+// (supplied per domain), and parallel capture over grease-pencil layers
+// (sequential here, same result).
 
 use std::cell::RefCell;
 use std::collections::HashMap;

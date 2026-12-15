@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_brush.hh` (commit 7d892b4e).
-//! Brush settings, falloff curves, unified paint settings.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_brush.hh` (commit 7d892b4e).
+// Brush settings, falloff curves, unified paint settings.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_brush.hh";
 pub const ORIGINAL_LINES: u32 = 297;
 pub const STATUS: &str = "written-partial: Brush/Paint reduced to size/strength/color/curve fields; texture sampling is a procedural stand-in, radial-control image is a byte buffer";

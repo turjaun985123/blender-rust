@@ -1,10 +1,10 @@
-//! Rust port of `main_idmap.cc`: cached ID lookups by (type, name,
-//! library) and by session UID, for code doing many lookups against a
-//! Main that is not changing underneath it.
-//!
-//! Name maps are built lazily per ID type on first lookup, exactly as
-//! upstream. IDs are handles; the caller supplies the current ID list
-//! when creating the map and when a lazy type map is first built.
+// Rust port of `main_idmap.cc`: cached ID lookups by (type, name,
+// library) and by session UID, for code doing many lookups against a
+// Main that is not changing underneath it.
+//
+// Name maps are built lazily per ID type on first lookup, exactly as
+// upstream. IDs are handles; the caller supplies the current ID list
+// when creating the map and when a lazy type map is first built.
 
 use std::collections::{HashMap, HashSet};
 

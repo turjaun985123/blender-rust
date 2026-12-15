@@ -1,8 +1,8 @@
-//! Builtin attribute registry + accessor logic for CurvesGeometry.
-//! Omissions (written-partial): GVArray/GList storage internals and
-//! multi-function validators (modelled as plain clamp functions),
-//! implicit sharing, and the generic AttributeStorage type (a local
-//! typed store stands in).
+// Builtin attribute registry + accessor logic for CurvesGeometry.
+// Omissions (written-partial): GVArray/GList storage internals and
+// multi-function validators (modelled as plain clamp functions),
+// implicit sharing, and the generic AttributeStorage type (a local
+// typed store stands in).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curves_attributes.cc";
 pub const ORIGINAL_LINES: u32 = 471;
 pub const STATUS: &str = "written-partial";

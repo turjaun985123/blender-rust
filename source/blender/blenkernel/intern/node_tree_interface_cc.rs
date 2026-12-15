@@ -1,10 +1,10 @@
-//! Node-tree interface: the ordered tree of interface sockets and
-//! panels that defines a node group's inputs and outputs, socket data
-//! (default values) per type, insert-position constraints (outputs
-//! above inputs, sockets above panels), item copy/move/remove with
-//! fresh identifiers, the flattened items cache, pixel-subtype
-//! forward-compatibility mapping, and proxy-node selection for
-//! converting interface sockets to constant/implicit input nodes.
+// Node-tree interface: the ordered tree of interface sockets and
+// panels that defines a node group's inputs and outputs, socket data
+// (default values) per type, insert-position constraints (outputs
+// above inputs, sockets above panels), item copy/move/remove with
+// fresh identifiers, the flattened items cache, pixel-subtype
+// forward-compatibility mapping, and proxy-node selection for
+// converting interface sockets to constant/implicit input nodes.
 
 use std::collections::BTreeMap;
 

@@ -1,9 +1,9 @@
-//! PBVH tree over a triangle BMesh: node building/splitting, dyntopo edge
-//! split/collapse queues, raycasts and original-coordinate snapshots.
-//!
-//! Self-contained conversion: BMesh elements are index-addressed records in
-//! vectors (dead elements are tombstoned), custom-data layers become plain
-//! fields (`node`, `mask`), and the sculpt log is a simple record list.
+// PBVH tree over a triangle BMesh: node building/splitting, dyntopo edge
+// split/collapse queues, raycasts and original-coordinate snapshots.
+//
+// Self-contained conversion: BMesh elements are index-addressed records in
+// vectors (dead elements are tombstoned), custom-data layers become plain
+// fields (`node`, `mask`), and the sculpt log is a simple record list.
 
 use std::cmp::Ordering;
 use std::collections::{BTreeSet, BinaryHeap, HashMap};

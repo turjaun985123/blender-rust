@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_fills.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Grouping grease-pencil curves into fill shapes by the fill_id attribute.
-//! Omissions: CurvesGeometry/IndexMask are local index lists; FillCache construction from real drawing data is reduced to shape grouping.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_fills.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Grouping grease-pencil curves into fill shapes by the fill_id attribute.
+// Omissions: CurvesGeometry/IndexMask are local index lists; FillCache construction from real drawing data is reduced to shape grouping.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil_fills.hh";
 pub const ORIGINAL_LINES: u32 = 67;

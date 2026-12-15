@@ -1,8 +1,8 @@
-//! Modifier stack core: type registry metadata, stack queries (find,
-//! cage index, enabled, data masks), virtual modifiers, persistent UIDs,
-//! error strings and deform dispatch. Per-type evaluation callbacks live
-//! in the modifiers module; here they are trait objects supplied by the
-//! caller, keyed by the same type ids as DNA.
+// Modifier stack core: type registry metadata, stack queries (find,
+// cage index, enabled, data masks), virtual modifiers, persistent UIDs,
+// error strings and deform dispatch. Per-type evaluation callbacks live
+// in the modifiers module; here they are trait objects supplied by the
+// caller, keyed by the same type ids as DNA.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/modifier.cc";
 pub const ORIGINAL_LINES: usize = 1597;

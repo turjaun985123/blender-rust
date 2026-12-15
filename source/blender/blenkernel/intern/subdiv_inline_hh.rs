@@ -1,5 +1,5 @@
-//! Coordinate helpers shared by subdivision code: ptex/grid/quad-corner
-//! UV conversions, crease/sharpness conversion, bilinear quad weights.
+// Coordinate helpers shared by subdivision code: ptex/grid/quad-corner
+// UV conversions, crease/sharpness conversion, bilinear quad weights.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_inline.hh";
 pub const ORIGINAL_LINES: u32 = 131;

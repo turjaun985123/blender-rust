@@ -1,7 +1,7 @@
-//! Core Mesh data-block: lifecycle (init/copy/clear), required attributes,
-//! UV/color attribute bookkeeping, spatial reordering for cache locality,
-//! texture space + orco, material-index ops, smooth/sharp flags,
-//! bounds, transforms and ordered-selection (mselect) handling.
+// Core Mesh data-block: lifecycle (init/copy/clear), required attributes,
+// UV/color attribute bookkeeping, spatial reordering for cache locality,
+// texture space + orco, material-index ops, smooth/sharp flags,
+// bounds, transforms and ordered-selection (mselect) handling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh.cc";
 pub const ORIGINAL_LINES: usize = 2295;

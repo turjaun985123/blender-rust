@@ -1,6 +1,6 @@
-//! Shape-key tests: creation from a mesh, relative and absolute
-//! evaluation, and unequal element counts. The key evaluation logic is
-//! duplicated locally in miniature so the tests are self-contained.
+// Shape-key tests: creation from a mesh, relative and absolute
+// evaluation, and unequal element counts. The key evaluation logic is
+// duplicated locally in miniature so the tests are self-contained.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/key_test.cc";
 pub const ORIGINAL_LINES: u32 = 362;

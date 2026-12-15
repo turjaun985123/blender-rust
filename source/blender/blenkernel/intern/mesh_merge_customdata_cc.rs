@@ -1,6 +1,6 @@
-//! Merging near-duplicate UV values at shared vertices before a modifier
-//! result is applied, so seams differing only by float noise collapse to
-//! one exact value.
+// Merging near-duplicate UV values at shared vertices before a modifier
+// result is applied, so seams differing only by float noise collapse to
+// one exact value.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_merge_customdata.cc";
 pub const ORIGINAL_LINES: usize = 143;

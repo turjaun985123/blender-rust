@@ -1,4 +1,4 @@
-//! Timing statistics for subdivision construction/evaluation.
+// Timing statistics for subdivision construction/evaluation.
 
 use std::time::Instant;
 

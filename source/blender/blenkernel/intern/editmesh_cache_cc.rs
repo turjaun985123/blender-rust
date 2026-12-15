@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/editmesh_cache.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! `MeshWrapperCacheData`: lazily derived face/vert normals, face
-//! centers and bounds for an edit-mesh wrapper, computed from an
-//! optional overridden vertex-position array (`vert_positions`).
-//! BMesh is a local value type (verts + face corner vert indices);
-//! element-index bookkeeping upstream is plain indexing here.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/editmesh_cache.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// `MeshWrapperCacheData`: lazily derived face/vert normals, face
+// centers and bounds for an edit-mesh wrapper, computed from an
+// optional overridden vertex-position array (`vert_positions`).
+// BMesh is a local value type (verts + face corner vert indices);
+// element-index bookkeeping upstream is plain indexing here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/editmesh_cache.cc";
 pub const ORIGINAL_LINES: u32 = 129;

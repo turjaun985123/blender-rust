@@ -1,6 +1,6 @@
-//! Deforming coarse vertices to the subdivision limit surface: collect
-//! ptex coordinates per used vertex, evaluate limit points (plus averaged
-//! displacement), and scatter back, leaving loose vertices untouched.
+// Deforming coarse vertices to the subdivision limit surface: collect
+// ptex coordinates per used vertex, evaluate limit points (plus averaged
+// displacement), and scatter back, leaving loose vertices untouched.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_deform.cc";
 pub const ORIGINAL_LINES: u32 = 116;

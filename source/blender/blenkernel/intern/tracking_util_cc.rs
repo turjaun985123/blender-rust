@@ -1,7 +1,7 @@
-//! Tracking utilities: the working-copy track map used while a
-//! tracking job runs, marker coordinate-space transforms, camera
-//! intrinsics conversion, and the frame accessor serving images and
-//! masks to the solver backend.
+// Tracking utilities: the working-copy track map used while a
+// tracking job runs, marker coordinate-space transforms, camera
+// intrinsics conversion, and the frame accessor serving images and
+// masks to the solver backend.
 
 use std::collections::HashMap;
 use std::sync::Mutex;

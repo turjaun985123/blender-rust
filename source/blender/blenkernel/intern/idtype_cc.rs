@@ -1,8 +1,8 @@
-//! Rust conversion of `idtype.cc`: the data-block type registry —
-//! code/index/filter conversions, name lookups, linkability queries and
-//! embedded-ID / cache traversal dispatch. Self-contained: the per-type
-//! table (name, plural, flags, filter, index) is duplicated locally from
-//! the DNA headers and the `IDType_ID_*` definitions.
+// Rust conversion of `idtype.cc`: the data-block type registry —
+// code/index/filter conversions, name lookups, linkability queries and
+// embedded-ID / cache traversal dispatch. Self-contained: the per-type
+// table (name, plural, flags, filter, index) is duplicated locally from
+// the DNA headers and the `IDType_ID_*` definitions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/idtype.cc";
 pub const ORIGINAL_LINES: u32 = 571;

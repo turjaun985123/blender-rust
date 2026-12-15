@@ -1,7 +1,7 @@
-//! Lattice-deform performance test harness (disabled upstream behind
-//! DO_PERF_TESTS): random points in [-5, 5]^3 deformed by a default
-//! 2x2x2 lattice at several scales. The deform kernel is duplicated
-//! locally in miniature.
+// Lattice-deform performance test harness (disabled upstream behind
+// DO_PERF_TESTS): random points in [-5, 5]^3 deformed by a default
+// 2x2x2 lattice at several scales. The deform kernel is duplicated
+// locally in miniature.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lattice_deform_test.cc";
 pub const ORIGINAL_LINES: u32 = 134;

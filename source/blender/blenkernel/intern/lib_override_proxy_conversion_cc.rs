@@ -1,9 +1,9 @@
-//! Conversion of legacy proxy objects into library overrides, run while
-//! reading blend files that still contain proxies.
-//!
-//! Self-contained graph model: objects carry `proxy` / `proxy_group` /
-//! `instance_collection` slots; the actual override-hierarchy creation
-//! and scene-collection removal are caller hooks recorded in the report.
+// Conversion of legacy proxy objects into library overrides, run while
+// reading blend files that still contain proxies.
+//
+// Self-contained graph model: objects carry `proxy` / `proxy_group` /
+// `instance_collection` slots; the actual override-hierarchy creation
+// and scene-collection removal are caller hooks recorded in the report.
 
 use std::collections::HashSet;
 

@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_tangent.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Tangent-space calculation for edit meshes: UV tangents and
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_tangent.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Tangent-space calculation for edit meshes: UV tangents and
 /// object-space (orco) tangents per loop, for normal mapping.
 /// Omission: MikkTSpace; tangents are the standard derivative-based
 /// computation with handedness sign.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_editmesh_tangent.hh";

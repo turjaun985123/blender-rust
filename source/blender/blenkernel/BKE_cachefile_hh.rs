@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_cachefile.hh` (commit 7d892b4e).
-//! Cache files (Alembic/USD): layers, readers, time offsets.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_cachefile.hh` (commit 7d892b4e).
+// Cache files (Alembic/USD): layers, readers, time offsets.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_cachefile.hh";
 pub const ORIGINAL_LINES: u32 = 53;
 pub const STATUS: &str = "written-partial: Alembic/USD cache reading reduced to layer/path bookkeeping; reader is an opaque handle";

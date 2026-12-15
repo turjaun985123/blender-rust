@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_geometry_nodes_modifier_pack.hh` (commit 7d892b4e).
-//! Packing geometry-nodes bakes into the blend-file and unpacking them.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_geometry_nodes_modifier_pack.hh` (commit 7d892b4e).
+// Packing geometry-nodes bakes into the blend-file and unpacking them.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_geometry_nodes_modifier_pack.hh";
 pub const ORIGINAL_LINES: u32 = 56;
 pub const STATUS: &str = "written-partial: packed bake is a name-to-bytes map read/written with std::fs; modifier/bake DNA reduced to path+packed fields";

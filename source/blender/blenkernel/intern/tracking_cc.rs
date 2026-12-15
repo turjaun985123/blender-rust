@@ -1,6 +1,6 @@
-//! Core movie-tracking data operations: tracks, markers, plane
-//! tracks, tracking objects, reconstruction cameras, lens
-//! distortion, pattern/search image extraction, and the dopesheet.
+// Core movie-tracking data operations: tracks, markers, plane
+// tracks, tracking objects, reconstruction cameras, lens
+// distortion, pattern/search image extraction, and the dopesheet.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};

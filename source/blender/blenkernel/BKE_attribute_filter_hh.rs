@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_filter.hh` (commit 7d892b4e).
-//! Attribute filter interface: process or allow skipping by name.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_filter.hh` (commit 7d892b4e).
+// Attribute filter interface: process or allow skipping by name.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_filter.hh";
 pub const ORIGINAL_LINES: u32 = 61;
 pub const STATUS: &str = "written";

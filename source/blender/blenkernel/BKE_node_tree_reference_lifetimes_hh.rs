@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_reference_lifetimes.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Analysis of which reference sets node-tree values may belong to,
-//! used to decide when referenced data can be freed.
-//! Omissions: the graph analysis itself (analyse is a caller-supplied
-//! result container); set/containment logic is ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_reference_lifetimes.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Analysis of which reference sets node-tree values may belong to,
+// used to decide when referenced data can be freed.
+// Omissions: the graph analysis itself (analyse is a caller-supplied
+// result container); set/containment logic is ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_reference_lifetimes.hh";
 pub const ORIGINAL_LINES: u32 = 115;

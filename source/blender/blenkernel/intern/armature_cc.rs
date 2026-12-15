@@ -1,24 +1,24 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature.cc`.
-//!
-//! Upstream commit: 7d892b4e. The armature/bone/pose core: bone tree with
-//! rest matrices (`arm_mat = parent * y-offset * root * bone_mat`), pose
-//! channels, vec/roll conversion (including the near -Y singularity
-//! handling), bone parent transforms with hinge / inherit-scale modes,
-//! rotation-mode conversions, protected channel setters, B-Bone spline
-//! parameters/handles/segment matrices and segment-index mapping (straight
-//! and curved/BSP), armature transform by matrix, bone collections with
-//! hierarchy validation, empty-name repair, pose rebuild and bone indices,
-//! pose evaluation without constraints, bounds, and IK root finders.
-//! Matrices are column-major `[[f32; 4]; 4]` indexed `[col][row]`, as in
-//! Blender; bones/channels/collections are index-linked instead of
-//! pointer-linked.
-//!
-//! Omissions (written-partial): .blend read/write and ID/Main registration
-//! (represented by copy/free/foreach-id over link names), constraint and
-//! IK-tree execution inside pose evaluation (a caller hook instead),
-//! custom-shape object bounds (head/tail bounds only), depsgraph tagging,
-//! and exact `orthogonalize_m4_stable` / circle-tangent-factor internals
-//! (documented approximations with the same contracts).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature.cc`.
+//
+// Upstream commit: 7d892b4e. The armature/bone/pose core: bone tree with
+// rest matrices (`arm_mat = parent * y-offset * root * bone_mat`), pose
+// channels, vec/roll conversion (including the near -Y singularity
+// handling), bone parent transforms with hinge / inherit-scale modes,
+// rotation-mode conversions, protected channel setters, B-Bone spline
+// parameters/handles/segment matrices and segment-index mapping (straight
+// and curved/BSP), armature transform by matrix, bone collections with
+// hierarchy validation, empty-name repair, pose rebuild and bone indices,
+// pose evaluation without constraints, bounds, and IK root finders.
+// Matrices are column-major `[[f32; 4]; 4]` indexed `[col][row]`, as in
+// Blender; bones/channels/collections are index-linked instead of
+// pointer-linked.
+//
+// Omissions (written-partial): .blend read/write and ID/Main registration
+// (represented by copy/free/foreach-id over link names), constraint and
+// IK-tree execution inside pose evaluation (a caller hook instead),
+// custom-shape object bounds (head/tail bounds only), depsgraph tagging,
+// and exact `orthogonalize_m4_stable` / circle-tangent-factor internals
+// (documented approximations with the same contracts).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature.cc";
 pub const ORIGINAL_LINES: u32 = 3670;

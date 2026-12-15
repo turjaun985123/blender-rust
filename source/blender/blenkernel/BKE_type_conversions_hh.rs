@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_type_conversions.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Implicit data-type conversion registry. Omissions: multi-function
-//! field conversion internals; registry, lookup and single-value/span
-//! conversion are implemented over typed value tags.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_type_conversions.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Implicit data-type conversion registry. Omissions: multi-function
+// field conversion internals; registry, lookup and single-value/span
+// conversion are implemented over typed value tags.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_type_conversions.hh";
 pub const ORIGINAL_LINES: u32 = 94;

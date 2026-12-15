@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/appdir.cc`.
-//!
-//! Upstream commit: 7d892b4e. Application directory resolution: folder-id
-//! lookup with the upstream search order (environment override, user area,
-//! system area, local/portable area next to the executable), user-folder
-//! creation, resource paths with version, program path discovery via
-//! `argv[0]`/PATH search, Python search, app-template directories, and the
-//! session temp directory lifecycle (create `blender_XXXXXX`, purge only
-//! when Blender created it).
-//!
-//! Omissions (written-partial): GHOST system-path queries are approximated
-//! with the conventional Linux layout (`$XDG_CONFIG_HOME`/`~/.config/blender`,
-//! `/usr/share/blender`, XDG caches/documents); Windows/macOS special
-//! folders, binreloc, `PATHEXT`/8.3 handling and the Python-module build
-//! variant are not ported. Paths are `PathBuf` instead of fixed buffers.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/appdir.cc`.
+//
+// Upstream commit: 7d892b4e. Application directory resolution: folder-id
+// lookup with the upstream search order (environment override, user area,
+// system area, local/portable area next to the executable), user-folder
+// creation, resource paths with version, program path discovery via
+// `argv[0]`/PATH search, Python search, app-template directories, and the
+// session temp directory lifecycle (create `blender_XXXXXX`, purge only
+// when Blender created it).
+//
+// Omissions (written-partial): GHOST system-path queries are approximated
+// with the conventional Linux layout (`$XDG_CONFIG_HOME`/`~/.config/blender`,
+// `/usr/share/blender`, XDG caches/documents); Windows/macOS special
+// folders, binreloc, `PATHEXT`/8.3 handling and the Python-module build
+// variant are not ported. Paths are `PathBuf` instead of fixed buffers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/appdir.cc";
 pub const ORIGINAL_LINES: u32 = 1257;

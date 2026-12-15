@@ -1,13 +1,13 @@
-//! Unit-test process bootstrap: the ordered list of subsystems that
-//! must be initialised before blenkernel tests run, and the matching
-//! teardown. Order matters (logging/threads first, RNA after the ID
-//! types it describes, icons last with a first-dynamic-id above every
-//! static icon id).
-//!
-//! Self-contained conversion: the registry, ordering, idempotence and
-//! partial-teardown logic are real; the subsystem entry points
-//! themselves belong to their own modules and are invoked through the
-//! `SubsystemHooks` trait supplied by the caller.
+// Unit-test process bootstrap: the ordered list of subsystems that
+// must be initialised before blenkernel tests run, and the matching
+// teardown. Order matters (logging/threads first, RNA after the ID
+// types it describes, icons last with a first-dynamic-id above every
+// static icon id).
+//
+// Self-contained conversion: the registry, ordering, idempotence and
+// partial-teardown logic are real; the subsystem entry points
+// themselves belong to their own modules and are invoked through the
+// `SubsystemHooks` trait supplied by the caller.
 
 use std::collections::HashSet;
 use std::sync::Mutex;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_items_paths.hh` (commit 7d892b4e).
-//! On-disk paths and file naming for baked frames.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_items_paths.hh` (commit 7d892b4e).
+// On-disk paths and file naming for baked frames.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_items_paths.hh";
 pub const ORIGINAL_LINES: u32 = 47;
 pub const STATUS: &str = "written-partial: SubFrame duplicated as frame+subframe; meta-file scan uses std::fs";

@@ -1,5 +1,5 @@
-//! Internal interface shared between the image modules of blenkernel:
-//! UDIM texture kind, sentinel indices and the image-cache key.
+// Internal interface shared between the image modules of blenkernel:
+// UDIM texture kind, sentinel indices and the image-cache key.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

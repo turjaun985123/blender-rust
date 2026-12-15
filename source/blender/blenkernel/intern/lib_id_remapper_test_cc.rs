@@ -1,8 +1,8 @@
-//! Tests for the ID remapper, mirroring the upstream test cases:
-//! unavailable, not-mappable, mapped, unassigned, and unassign-on-self.
-//!
-//! Self-contained: a minimal remapper with the same apply semantics is
-//! duplicated here so the tests exercise real behaviour in this file.
+// Tests for the ID remapper, mirroring the upstream test cases:
+// unavailable, not-mappable, mapped, unassigned, and unassign-on-self.
+//
+// Self-contained: a minimal remapper with the same apply semantics is
+// duplicated here so the tests exercise real behaviour in this file.
 
 use std::collections::HashMap;
 

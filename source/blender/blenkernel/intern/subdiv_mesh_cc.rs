@@ -1,8 +1,8 @@
-//! Building a subdivided mesh from a subdiv descriptor: evaluating
-//! boundary/inner/loose-edge vertices on the limit surface (plus
-//! displacement), interpolating vertex/corner attributes bilinearly
-//! inside coarse faces, and propagating origindex / deform weights /
-//! UVs / orco.
+// Building a subdivided mesh from a subdiv descriptor: evaluating
+// boundary/inner/loose-edge vertices on the limit surface (plus
+// displacement), interpolating vertex/corner attributes bilinearly
+// inside coarse faces, and propagating origindex / deform weights /
+// UVs / orco.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 1294;

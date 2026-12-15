@@ -1,6 +1,6 @@
-//! GPU texture management for images: UDIM atlas + tile mapping, single
-//! textures, error fallback, partial updates and cache freeing. Texture
-//! objects are local stand-ins; the decision logic is implemented.
+// GPU texture management for images: UDIM atlas + tile mapping, single
+// textures, error fallback, partial updates and cache freeing. Texture
+// objects are local stand-ins; the decision logic is implemented.
 
 use std::collections::HashMap;
 

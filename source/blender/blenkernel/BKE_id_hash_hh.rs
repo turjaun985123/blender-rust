@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_id_hash.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Deep hashes of linked IDs including dependencies, with missing/updated file reporting.
-//! Omissions: reading .blend files and the real dependency walk; inputs are ID records with dependency names and file state.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_id_hash.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Deep hashes of linked IDs including dependencies, with missing/updated file reporting.
+// Omissions: reading .blend files and the real dependency walk; inputs are ID records with dependency names and file state.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_id_hash.hh";
 pub const ORIGINAL_LINES: u32 = 59;

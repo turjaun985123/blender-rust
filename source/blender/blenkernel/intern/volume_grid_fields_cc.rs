@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/volume_grid_fields.cc`.
-//! Field contexts/inputs that expose voxel and tile coordinates to geometry
-//! -nodes style field evaluation over a volume grid.
-//!
-//! Self-contained model: a field input is an enum, a context is voxel or
-//! tile coordinates plus the index-to-world transform (affine, column-major
-//! `[col][row]`), and values come back as a typed vector. The upstream
-//! dynamic dispatch through `fn::FieldInput` becomes enum matching here;
-//! unknown inputs fall through to the input's own context evaluation, which
-//! for the inputs defined in this file means "no values".
+// Rust port of upstream `source/blender/blenkernel/intern/volume_grid_fields.cc`.
+// Field contexts/inputs that expose voxel and tile coordinates to geometry
+// -nodes style field evaluation over a volume grid.
+//
+// Self-contained model: a field input is an enum, a context is voxel or
+// tile coordinates plus the index-to-world transform (affine, column-major
+// `[col][row]`), and values come back as a typed vector. The upstream
+// dynamic dispatch through `fn::FieldInput` becomes enum matching here;
+// unknown inputs fall through to the input's own context evaluation, which
+// for the inputs defined in this file means "no values".
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/volume_grid_fields.cc";
 pub const ORIGINAL_LINES: u32 = 141;

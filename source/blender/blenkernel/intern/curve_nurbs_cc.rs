@@ -1,6 +1,6 @@
-//! NURBS curve evaluation: knot generation for every knots mode,
-//! basis-function cache (de Boor) and rational/non-rational
-//! attribute interpolation.
+// NURBS curve evaluation: knot generation for every knots mode,
+// basis-function cache (de Boor) and rational/non-rational
+// attribute interpolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_nurbs.cc";
 pub const ORIGINAL_LINES: u32 = 383;

@@ -1,11 +1,11 @@
-//! Tests for Main ID sorting, unique naming (per-library and global),
-//! rename collision modes, numeric-suffix assignment and make-local.
-//!
-//! Self-contained: a miniature Main with the same naming/sorting rules is
-//! duplicated here — alphabetical (case-insensitive) order within each
-//! type+library group, local group first, lowest free `.NNN` suffix
-//! starting at 001, names unique per type and library unless the global
-//! name map is enabled.
+// Tests for Main ID sorting, unique naming (per-library and global),
+// rename collision modes, numeric-suffix assignment and make-local.
+//
+// Self-contained: a miniature Main with the same naming/sorting rules is
+// duplicated here — alphabetical (case-insensitive) order within each
+// type+library group, local group first, lowest free `.NNN` suffix
+// starting at 001, names unique per type and library unless the global
+// name map is enabled.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lib_id_test.cc";
 pub const ORIGINAL_LINES: usize = 806;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bvh.hh` (commit 7d892b4e).
-//! BVH tree over mesh tris/points/edges for ray and closest queries.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bvh.hh` (commit 7d892b4e).
+// BVH tree over mesh tris/points/edges for ray and closest queries.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bvh.hh";
 pub const ORIGINAL_LINES: u32 = 179;
 pub const STATUS: &str = "written-partial: Embree backend replaced by brute-force queries over owned geometry; index mapping and query semantics preserved";

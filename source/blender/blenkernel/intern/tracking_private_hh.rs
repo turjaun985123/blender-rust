@@ -1,6 +1,6 @@
-//! Private declarations shared between the motion-tracking units:
-//! track map, coordinate-space helpers, intrinsics option records,
-//! and the frame accessor interface.
+// Private declarations shared between the motion-tracking units:
+// track map, coordinate-space helpers, intrinsics option records,
+// and the frame accessor interface.
 
 use std::collections::HashMap;
 use std::sync::Mutex;

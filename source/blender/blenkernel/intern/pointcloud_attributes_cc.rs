@@ -1,11 +1,11 @@
-//! Attribute accessor for point clouds.
-//!
-//! A point cloud has a single domain (its points) and two built-in
-//! attributes: `position` (float3, not deletable, always array storage) and
-//! `radius` (float). Writing either tags the corresponding cached data
-//! dirty. This file implements that accessor over a small owned attribute
-//! storage; the generic virtual-array machinery of the full attribute
-//! system is reduced to typed vectors / single values.
+// Attribute accessor for point clouds.
+//
+// A point cloud has a single domain (its points) and two built-in
+// attributes: `position` (float3, not deletable, always array storage) and
+// `radius` (float). Writing either tags the corresponding cached data
+// dirty. This file implements that accessor over a small owned attribute
+// storage; the generic virtual-array machinery of the full attribute
+// system is reduced to typed vectors / single values.
 
 use std::collections::{HashMap, HashSet};
 

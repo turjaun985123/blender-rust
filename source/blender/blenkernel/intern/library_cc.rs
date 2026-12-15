@@ -1,10 +1,10 @@
-//! The `Library` ID type: runtime data, filepath handling, rebuilding the
-//! indirectly-linked library hierarchy, archive libraries and packing
-//! linked ID hierarchies into archive libraries.
-//!
-//! Self-contained model: libraries and IDs live in one indexed [`Main`];
-//! ID usages are explicit links. Blend-file IO, packed-file bytes, deep
-//! hashing and ID copying are represented by data fields / caller hooks.
+// The `Library` ID type: runtime data, filepath handling, rebuilding the
+// indirectly-linked library hierarchy, archive libraries and packing
+// linked ID hierarchies into archive libraries.
+//
+// Self-contained model: libraries and IDs live in one indexed [`Main`];
+// ID usages are explicit links. Blend-file IO, packed-file bytes, deep
+// hashing and ID copying are represented by data fields / caller hooks.
 
 use std::collections::{HashMap, HashSet};
 

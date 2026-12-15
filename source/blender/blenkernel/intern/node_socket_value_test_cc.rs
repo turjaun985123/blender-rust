@@ -1,10 +1,10 @@
-//! Tests for socket-value variants, mirroring the upstream cases:
-//! scalar/field/list conversions, bundles, volume grids, and
-//! unpacking lists of variants (shared, single-data, empty, and
-//! bundle-element ownership).
-//!
-//! Self-contained: a compact local variant model implements the
-//! conversion rules the tests exercise.
+// Tests for socket-value variants, mirroring the upstream cases:
+// scalar/field/list conversions, bundles, volume grids, and
+// unpacking lists of variants (shared, single-data, empty, and
+// bundle-element ownership).
+//
+// Self-contained: a compact local variant model implements the
+// conversion rules the tests exercise.
 
 use std::collections::BTreeMap;
 use std::rc::Rc;

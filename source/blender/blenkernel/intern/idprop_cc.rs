@@ -1,14 +1,14 @@
-//! IDProperties: the dynamically-typed custom-property tree stored
-//! on data-blocks. Scalars, strings (UTF-8 or raw bytes), typed
-//! arrays, groups (ordered name-keyed children), arrays of
-//! properties, ID references, and registered struct payloads
-//! (curve mapping / colour band / curve profile), each optionally
-//! carrying RNA UI data (ranges, defaults, enum items).
-//!
-//! Self-contained owned-tree model: no raw pointers, group lookup
-//! is a linear scan over the ordered children (the upstream hash
-//! map is a cache over the same list). Constants verified against
-//! DNA_ID_enums.h / BKE_idprop.hh.
+// IDProperties: the dynamically-typed custom-property tree stored
+// on data-blocks. Scalars, strings (UTF-8 or raw bytes), typed
+// arrays, groups (ordered name-keyed children), arrays of
+// properties, ID references, and registered struct payloads
+// (curve mapping / colour band / curve profile), each optionally
+// carrying RNA UI data (ranges, defaults, enum items).
+//
+// Self-contained owned-tree model: no raw pointers, group lookup
+// is a linear scan over the ordered children (the upstream hash
+// map is a cache over the same list). Constants verified against
+// DNA_ID_enums.h / BKE_idprop.hh.
 
 use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;

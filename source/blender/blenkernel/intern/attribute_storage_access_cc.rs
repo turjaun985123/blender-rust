@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_access.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/attribute_storage_access.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/attribute_storage_access.cc";
 pub const ORIGINAL_LINES: u32 = 336;
 pub const STATUS: &str = "written-partial: vertex-group deletion/rename modelled on name list; reader/writer over modelled storage";

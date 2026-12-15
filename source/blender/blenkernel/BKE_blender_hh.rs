@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender.hh` (commit 7d892b4e).
-//! Blender globals lifecycle: Main, user preferences, atexit hooks.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender.hh` (commit 7d892b4e).
+// Blender globals lifecycle: Main, user preferences, atexit hooks.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender.hh";
 pub const ORIGINAL_LINES: u32 = 60;
 pub const STATUS: &str = "written-partial: globals (G.main/G.userdef) are thread-local stand-ins; UserDef reduced to identity fields";

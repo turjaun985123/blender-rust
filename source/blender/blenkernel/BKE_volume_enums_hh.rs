@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_enums.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Volume grid element types.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_enums.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Volume grid element types.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_enums.hh";
 pub const ORIGINAL_LINES: u32 = 29;

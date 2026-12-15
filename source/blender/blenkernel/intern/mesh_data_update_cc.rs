@@ -1,7 +1,7 @@
-//! Evaluated-mesh construction: run the modifier stack (leading deform
-//! modifiers cached separately), maintain orco/cloth-orco layers in
-//! parallel, rest position, edit-mesh cage evaluation, datamask
-//! computation and mapped-vertex coordinate extraction.
+// Evaluated-mesh construction: run the modifier stack (leading deform
+// modifiers cached separately), maintain orco/cloth-orco layers in
+// parallel, rest position, edit-mesh cage evaluation, datamask
+// computation and mapped-vertex coordinate extraction.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_data_update.cc";
 pub const ORIGINAL_LINES: usize = 1326;

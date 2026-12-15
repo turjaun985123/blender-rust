@@ -1,6 +1,6 @@
-//! Mesh evaluation helpers: face centers/areas/angles, mesh centers
-//! (median, surface, volume), signed volume, displacement-grid flip,
-//! hide/select flush between domains, selection ops and relative deform.
+// Mesh evaluation helpers: face centers/areas/angles, mesh centers
+// (median, surface, volume), signed volume, displacement-grid flip,
+// hide/select flush between domains, selection ops and relative deform.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_evaluate.cc";
 pub const ORIGINAL_LINES: usize = 931;

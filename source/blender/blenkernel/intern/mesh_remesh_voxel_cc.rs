@@ -1,8 +1,8 @@
-//! Voxel remeshing and attribute reprojection. The voxel remesher here
-//! builds a signed-distance grid over the mesh (sign from ray parity)
-//! and extracts the isosurface with marching tetrahedra; upstream uses
-//! OpenVDB level sets. Quadriflow remeshing is unavailable without the
-//! library and reports failure, as in a build without it.
+// Voxel remeshing and attribute reprojection. The voxel remesher here
+// builds a signed-distance grid over the mesh (sign from ray parity)
+// and extracts the isosurface with marching tetrahedra; upstream uses
+// OpenVDB level sets. Quadriflow remeshing is unavailable without the
+// library and reports failure, as in a build without it.
 
 use std::collections::HashMap;
 

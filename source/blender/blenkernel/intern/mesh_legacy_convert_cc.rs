@@ -1,8 +1,8 @@
-//! Legacy mesh conversion for old blend files: MFace/MPoly/MLoop/MVert/
-//! MEdge era data to modern offset-index faces + generic attributes,
-//! tessellation back to MFaces, and flag-to-attribute migrations
-//! (sharp, seam, hide, select, crease, bevel weight, material, UV,
-//! face sets/maps, sculpt mask, freestyle, skin, custom normals).
+// Legacy mesh conversion for old blend files: MFace/MPoly/MLoop/MVert/
+// MEdge era data to modern offset-index faces + generic attributes,
+// tessellation back to MFaces, and flag-to-attribute migrations
+// (sharp, seam, hide, select, crease, bevel weight, material, UV,
+// face sets/maps, sculpt mask, freestyle, skin, custom normals).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_legacy_convert.cc";
 pub const ORIGINAL_LINES: usize = 2821;

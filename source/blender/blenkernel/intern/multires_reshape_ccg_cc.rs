@@ -1,5 +1,5 @@
-//! Assign final object-space coordinates into displacement grids from a
-//! sculpt-mode CCG (the subdivided grid mesh), including paint masks.
+// Assign final object-space coordinates into displacement grids from a
+// sculpt-mode CCG (the subdivided grid mesh), including paint masks.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_ccg.cc";
 pub const ORIGINAL_LINES: usize = 89;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_lattice.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Lattice data: grid points, index math, bounds, transforms and deformation data.
-//! Omissions: DNA Lattice/BPoint, depsgraph evaluation and draw batch cache; points are positions+flags, deform uses trilinear interpolation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_lattice.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Lattice data: grid points, index math, bounds, transforms and deformation data.
+// Omissions: DNA Lattice/BPoint, depsgraph evaluation and draw batch cache; points are positions+flags, deform uses trilinear interpolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_lattice.hh";
 pub const ORIGINAL_LINES: u32 = 119;

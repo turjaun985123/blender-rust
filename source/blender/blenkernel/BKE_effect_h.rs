@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_effect.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Force fields / effectors for particles and physics: field types,
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_effect.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Force fields / effectors for particles and physics: field types,
 /// falloff, effector weights, applying fields to points, and the
 /// simulation debug-data store.
 /// Omission: depsgraph relation building and surface-collision fields
 /// beyond closest-point distance.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_effect.h";

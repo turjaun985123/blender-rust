@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_data_block_map.hh` (commit 7d892b4e).
-//! Maps bake data-block IDs to actual data-blocks during evaluation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_data_block_map.hh` (commit 7d892b4e).
+// Maps bake data-block IDs to actual data-blocks during evaluation.
 use std::collections::HashMap;
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_data_block_map.hh";
 pub const ORIGINAL_LINES: u32 = 36;

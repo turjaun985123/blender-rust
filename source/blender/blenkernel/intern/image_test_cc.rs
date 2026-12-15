@@ -1,5 +1,5 @@
-//! UDIM filename tests: token detection/insertion, tile-number parsing
-//! and formatting, plus the multilayer layer/pass expectations.
+// UDIM filename tests: token detection/insertion, tile-number parsing
+// and formatting, plus the multilayer layer/pass expectations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/image_test.cc";
 pub const ORIGINAL_LINES: u32 = 370;

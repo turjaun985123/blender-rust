@@ -1,13 +1,13 @@
-//! Rust mirror of upstream `blendfile.cc` (commit 7d892b4e): blend-file
-//! path handling, load setup (UI/undo modes, reusing old-Main data),
-//! preferences read/write defaults, workspace config, and the partial-write
-//! (copy/paste buffer) context.
-//!
-//! Self-contained model over ID records. Omitted (named): the `BLO_*` DNA
-//! reader/writer (injected as closures), window-manager/screen runtime
-//! refresh internals, colour-management file-read post-processing, and
-//! depsgraph tagging. The decision logic and ID bookkeeping of this file
-//! are implemented.
+// Rust mirror of upstream `blendfile.cc` (commit 7d892b4e): blend-file
+// path handling, load setup (UI/undo modes, reusing old-Main data),
+// preferences read/write defaults, workspace config, and the partial-write
+// (copy/paste buffer) context.
+//
+// Self-contained model over ID records. Omitted (named): the `BLO_*` DNA
+// reader/writer (injected as closures), window-manager/screen runtime
+// refresh internals, colour-management file-read post-processing, and
+// depsgraph tagging. The decision logic and ID bookkeeping of this file
+// are implemented.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blendfile.cc";

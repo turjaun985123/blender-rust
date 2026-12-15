@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/effect.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Force-field effectors: weights, `PartDeflect` defaults, effector
-//! relevance/relations, falloff (sphere/tube/cone), visibility,
-//! closest-surface queries, physical/texture effector forces applied
-//! to points, and the simulation debug-data store.
-//! Omissions: depsgraph/collection traversal is caller-supplied
-//! object lists; curve-guide and boid steering are pass-through
-//! (their data comes from curve/boid systems); texture and fluid
-//! sampling are caller-supplied values; turbulence uses a local
-//! value-noise stand-in; surface/points shapes use supplied
-//! triangles/points instead of evaluated meshes + BVH.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/effect.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Force-field effectors: weights, `PartDeflect` defaults, effector
+// relevance/relations, falloff (sphere/tube/cone), visibility,
+// closest-surface queries, physical/texture effector forces applied
+// to points, and the simulation debug-data store.
+// Omissions: depsgraph/collection traversal is caller-supplied
+// object lists; curve-guide and boid steering are pass-through
+// (their data comes from curve/boid systems); texture and fluid
+// sampling are caller-supplied values; turbulence uses a local
+// value-noise stand-in; surface/points shapes use supplied
+// triangles/points instead of evaluated meshes + BVH.
 
 use std::collections::HashMap;
 

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_animsys.hh` (commit 7d892b4e).
-//! Animation system: keying sets, drivers, NLA evaluation, time markers.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_animsys.hh` (commit 7d892b4e).
+// Animation system: keying sets, drivers, NLA evaluation, time markers.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_animsys.hh";
 pub const ORIGINAL_LINES: u32 = 412;
 pub const STATUS: &str = "written-partial: RNA paths resolve against a name-to-value property map; action/NLA/driver evaluation interpolates keyframes linearly, keying sets and time markers are data-level";

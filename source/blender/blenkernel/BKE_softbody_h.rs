@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_softbody.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Soft-body particle point and simulation entry points. Omissions:
-//! the solver itself (intern/softbody.cc); point state and transform
-//! estimation helpers are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_softbody.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Soft-body particle point and simulation entry points. Omissions:
+// the solver itself (intern/softbody.cc); point state and transform
+// estimation helpers are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_softbody.h";
 pub const ORIGINAL_LINES: u32 = 88;

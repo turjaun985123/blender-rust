@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_vertex_groups.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Vertex-group utilities for grease-pencil drawings.
-//! Omissions: Drawing/CurvesGeometry reduced to per-point group weights; selection is an index mask.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_vertex_groups.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Vertex-group utilities for grease-pencil drawings.
+// Omissions: Drawing/CurvesGeometry reduced to per-point group weights; selection is an index mask.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil_vertex_groups.hh";
 pub const ORIGINAL_LINES: u32 = 41;

@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/view3d_runtime.cc`.
-//! Runtime-only 3D-view region state: the extra view-lock flags OR-ed with
-//! the DNA-stored flags when queried.
+// Rust port of upstream `source/blender/blenkernel/intern/view3d_runtime.cc`.
+// Runtime-only 3D-view region state: the extra view-lock flags OR-ed with
+// the DNA-stored flags when queried.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/view3d_runtime.cc";
 pub const ORIGINAL_LINES: u32 = 25;

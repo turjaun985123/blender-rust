@@ -1,7 +1,7 @@
-//! Building the OpenSubdiv converter payload from a mesh: manifold
-//! (non-loose) index remapping, edge/vertex sharpness from creases, and
-//! face-varying UV layers. The simple-scheme workaround (Catmark with
-//! infinitely sharp edges/verts) is preserved.
+// Building the OpenSubdiv converter payload from a mesh: manifold
+// (non-loose) index remapping, edge/vertex sharpness from creases, and
+// face-varying UV layers. The simple-scheme workaround (Catmark with
+// infinitely sharp edges/verts) is preserved.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_converter_mesh.cc";
 pub const ORIGINAL_LINES: u32 = 366;

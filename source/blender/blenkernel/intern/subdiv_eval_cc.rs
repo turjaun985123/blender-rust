@@ -1,7 +1,7 @@
-//! Subdivision evaluation front-end: owns the evaluator lifecycle,
-//! feeds coarse positions / face-varying UVs / orco vertex data into
-//! it, and answers limit-point, derivative, displacement and
-//! face-varying queries (single and batched).
+// Subdivision evaluation front-end: owns the evaluator lifecycle,
+// feeds coarse positions / face-varying UVs / orco vertex data into
+// it, and answers limit-point, derivative, displacement and
+// face-varying queries (single and batched).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_eval.cc";
 pub const ORIGINAL_LINES: u32 = 544;

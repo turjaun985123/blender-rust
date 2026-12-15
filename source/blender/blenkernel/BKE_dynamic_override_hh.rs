@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_dynamic_override.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Dynamic overrides: rules that retarget library-override properties
-//! at evaluation time — rule/property management, RNA-path parsing and
-//! rename fixups, and gathering targets per ID.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_dynamic_override.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Dynamic overrides: rules that retarget library-override properties
+// at evaluation time — rule/property management, RNA-path parsing and
+// rename fixups, and gathering targets per ID.
 /// Omission: RNA struct access; property values are a small enum and
 /// paths are parsed textually.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_dynamic_override.hh";

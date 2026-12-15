@@ -1,11 +1,11 @@
-//! Non-manifold seam bleeding fix for texture painting.
-//!
-//! Pixels just outside a UV island near a non-manifold edge would
-//! otherwise sample unpainted texels. For each image tile this unit
-//! finds destination pixels within the seam margin of a non-manifold
-//! edge, picks the closest painted ("brush") pixels as sources, and
-//! packs the copies as delta-encoded command groups bucketed by
-//! 64x64 seam tiles so painting only replays affected groups.
+// Non-manifold seam bleeding fix for texture painting.
+//
+// Pixels just outside a UV island near a non-manifold edge would
+// otherwise sample unpainted texels. For each image tile this unit
+// finds destination pixels within the seam margin of a non-manifold
+// edge, picks the closest painted ("brush") pixels as sources, and
+// packs the copies as delta-encoded command groups bucketed by
+// 64x64 seam tiles so painting only replays affected groups.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_pixels_copy.cc";
 pub const ORIGINAL_LINES: usize = 711;

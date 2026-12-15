@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_crazyspace.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Crazy-space: mapping between original (edit) coordinates and the
-//! deformed coordinates modifiers produce, via per-vertex deformation
-//! matrices/quaternions — used so sculpt/edit brushes act in deformed
-//! space but write back to the original mesh.
-//! Omission: building the deformation from a real modifier stack /
-//! depsgraph; matrices are supplied by the caller.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_crazyspace.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Crazy-space: mapping between original (edit) coordinates and the
+// deformed coordinates modifiers produce, via per-vertex deformation
+// matrices/quaternions — used so sculpt/edit brushes act in deformed
+// space but write back to the original mesh.
+// Omission: building the deformation from a real modifier stack /
+// depsgraph; matrices are supplied by the caller.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_crazyspace.hh";

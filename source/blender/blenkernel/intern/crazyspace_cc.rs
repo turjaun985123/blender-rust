@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/crazyspace.cc` (commit 7d892b4e).
-//! "Crazy space": per-vertex deformation matrices/quaternions that map
-//! sculpt/edit displacements between original and modifier-deformed space,
-//! plus evaluated curves/grease-pencil deformation lookup.
-//!
-//! Matrices are Blender column-major (`m[col][row]`); quaternions are
-//! `[w, x, y, z]`. Modifier evaluation itself is supplied by the caller as
-//! callbacks (upstream calls through `ModifierTypeInfo`); the selection,
-//! ordering and counting logic around those calls is ported faithfully.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/crazyspace.cc` (commit 7d892b4e).
+// "Crazy space": per-vertex deformation matrices/quaternions that map
+// sculpt/edit displacements between original and modifier-deformed space,
+// plus evaluated curves/grease-pencil deformation lookup.
+//
+// Matrices are Blender column-major (`m[col][row]`); quaternions are
+// `[w, x, y, z]`. Modifier evaluation itself is supplied by the caller as
+// callbacks (upstream calls through `ModifierTypeInfo`); the selection,
+// ordering and counting logic around those calls is ported faithfully.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/crazyspace.cc";
 pub const ORIGINAL_LINES: u32 = 750;

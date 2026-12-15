@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_interface_convert.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Proxy node creation when converting node-tree interface items.
-//! Omissions: real bNode creation / DNA socket storage; proxies are
-//! described as data records the caller can materialise.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_interface_convert.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Proxy node creation when converting node-tree interface items.
+// Omissions: real bNode creation / DNA socket storage; proxies are
+// described as data records the caller can materialise.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_interface_convert.hh";
 pub const ORIGINAL_LINES: u32 = 50;

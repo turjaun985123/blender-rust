@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_path_templates.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Path templates like `{blend_name}_{frame:04}` substituted from a
-//! typed variable map, with validation errors.
-//! Omissions: RNA/project/scene/node variable harvesting (callers add
-//! variables); format-specifier support is a common subset
-//! (zero-pad width, sign, `.Nf`, width) of the upstream grammar.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_path_templates.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Path templates like `{blend_name}_{frame:04}` substituted from a
+// typed variable map, with validation errors.
+// Omissions: RNA/project/scene/node variable harvesting (callers add
+// variables); format-specifier support is a common subset
+// (zero-pad width, sign, `.Nf`, width) of the upstream grammar.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_path_templates.hh";
 pub const ORIGINAL_LINES: u32 = 489;

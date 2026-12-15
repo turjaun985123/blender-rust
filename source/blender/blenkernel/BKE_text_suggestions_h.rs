@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_text_suggestions.h`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Autocomplete suggestion list for the text editor.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_text_suggestions.h`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Autocomplete suggestion list for the text editor.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_text_suggestions.h";
 pub const ORIGINAL_LINES: u32 = 58;

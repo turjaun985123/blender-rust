@@ -1,17 +1,17 @@
-//! Node-tree zone discovery.
-//!
-//! A zone is the region between a paired input/output node (simulation,
-//! repeat, closure, ...). Discovery propagates, in topological order,
-//! two bitsets per node: zones the node is inside (depends on the zone
-//! input) and zones it is after (depends on the zone output). From
-//! those bits the nesting tree, per-node zone, border links and link
-//! legality rules are derived. Invalid configurations (link cycles,
-//! incomplete pairs, a node both inside and after a zone, cyclic or
-//! overlapping nesting, tree outputs inside a zone) yield `None`.
-//!
-//! The node/socket model is duplicated locally: a node carries its
-//! idname, legacy type and, for zone input nodes, the identifier of its
-//! corresponding output node (the upstream per-type callback).
+// Node-tree zone discovery.
+//
+// A zone is the region between a paired input/output node (simulation,
+// repeat, closure, ...). Discovery propagates, in topological order,
+// two bitsets per node: zones the node is inside (depends on the zone
+// input) and zones it is after (depends on the zone output). From
+// those bits the nesting tree, per-node zone, border links and link
+// legality rules are derived. Invalid configurations (link cycles,
+// incomplete pairs, a node both inside and after a zone, cyclic or
+// overlapping nesting, tree outputs inside a zone) yield `None`.
+//
+// The node/socket model is duplicated locally: a node carries its
+// idname, legacy type and, for zone input nodes, the identifier of its
+// corresponding output node (the upstream per-type callback).
 
 use std::collections::{HashMap, HashSet};
 use std::fmt;

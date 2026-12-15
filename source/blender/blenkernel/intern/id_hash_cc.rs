@@ -1,12 +1,12 @@
-//! Deep hashing of linked data-blocks: a linked ID's hash covers its
-//! source file's bytes, its name, and recursively the deep hashes of
-//! everything it references, so a change anywhere in the dependency
-//! closure changes the root hash. Missing/changed source files are
-//! reported by category instead of producing a hash.
-//!
-//! Self-contained: the ID graph is an explicit node list, file bytes
-//! come through a small trait (real files by default), and the
-//! 128-bit hash is a local streaming construction (see STATUS).
+// Deep hashing of linked data-blocks: a linked ID's hash covers its
+// source file's bytes, its name, and recursively the deep hashes of
+// everything it references, so a change anywhere in the dependency
+// closure changes the root hash. Missing/changed source files are
+// reported by category instead of producing a hash.
+//
+// Self-contained: the ID graph is an explicit node list, file bytes
+// come through a small trait (real files by default), and the
+// 128-bit hash is a local streaming construction (see STATUS).
 
 use std::collections::{HashMap, HashSet};
 use std::path::Path;

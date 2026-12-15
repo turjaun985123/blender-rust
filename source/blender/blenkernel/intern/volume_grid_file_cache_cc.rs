@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/volume_grid_file_cache.cc`.
-//! Global cache of VDB files: per-file metadata, per-grid lazy handles by
-//! simplify level, and a memory cache of loaded trees keyed by
-//! (file, grid, simplify level) so reloads after unload are cheap.
-//!
-//! Self-contained kernel: grids are sparse hash trees, disk reads are an
-//! injected reader trait, simplify uses box-average downsampling.
+// Rust port of upstream `source/blender/blenkernel/intern/volume_grid_file_cache.cc`.
+// Global cache of VDB files: per-file metadata, per-grid lazy handles by
+// simplify level, and a memory cache of loaded trees keyed by
+// (file, grid, simplify level) so reloads after unload are cheap.
+//
+// Self-contained kernel: grids are sparse hash trees, disk reads are an
+// injected reader trait, simplify uses box-average downsampling.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

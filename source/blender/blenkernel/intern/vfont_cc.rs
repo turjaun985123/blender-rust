@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/vfont.cc`.
-//! The VFont datablock: lifecycle, loading (built-in or from file, with
-//! auto-pack), selection range helpers and the text clipboard.
-//!
-//! Self-contained model: `Main` is a Vec of fonts, file reading and the
-//! FreeType parse are injected callbacks, blend IO is a snapshot record.
+// Rust port of upstream `source/blender/blenkernel/intern/vfont.cc`.
+// The VFont datablock: lifecycle, loading (built-in or from file, with
+// auto-pack), selection range helpers and the text clipboard.
+//
+// Self-contained model: `Main` is a Vec of fonts, file reading and the
+// FreeType parse are injected callbacks, blend IO is a snapshot record.
 
 use std::collections::HashMap;
 use std::sync::Mutex;

@@ -1,5 +1,5 @@
-//! OpenSubdiv converter interface: the data handed to the topology
-//! refiner plus the settings-to-OpenSubdiv enum mapping declarations.
+// OpenSubdiv converter interface: the data handed to the topology
+// refiner plus the settings-to-OpenSubdiv enum mapping declarations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_converter.hh";
 pub const ORIGINAL_LINES: u32 = 43;

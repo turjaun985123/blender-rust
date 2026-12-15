@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/bake_geometry_nodes_modifier_pack.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/bake_geometry_nodes_modifier_pack.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bake_geometry_nodes_modifier_pack.cc";
 pub const ORIGINAL_LINES: u32 = 281;
 pub const STATUS: &str = "written-partial: packed bake modelled as in-memory file list; disk pack/unpack uses std::fs";

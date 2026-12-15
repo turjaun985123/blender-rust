@@ -1,6 +1,6 @@
-//! Mesh wrapper: a mesh may carry edit-mesh (BMesh) data or subdivision
-//! data instead of plain mesh arrays, postponing conversion until the
-//! arrays are actually needed. Accessors dispatch on the wrapper type.
+// Mesh wrapper: a mesh may carry edit-mesh (BMesh) data or subdivision
+// data instead of plain mesh arrays, postponing conversion until the
+// arrays are actually needed. Accessors dispatch on the wrapper type.
 
 use std::sync::Mutex;
 

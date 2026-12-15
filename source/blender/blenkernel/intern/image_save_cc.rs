@@ -1,5 +1,5 @@
-//! Image saving: save-option setup/update, post-save state transitions,
-//! single/UDIM/multiview dispatch planning and OpenEXR pass planning.
+// Image saving: save-option setup/update, post-save state transitions,
+// single/UDIM/multiview dispatch planning and OpenEXR pass planning.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/image_save.cc";
 pub const ORIGINAL_LINES: u32 = 1284;

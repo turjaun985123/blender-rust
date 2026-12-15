@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_enums.hh` (commit 7d892b4e).
-//! Attribute storage/type/domain enumerations.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_enums.hh` (commit 7d892b4e).
+// Attribute storage/type/domain enumerations.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_enums.hh";
 pub const ORIGINAL_LINES: u32 = 73;
 pub const STATUS: &str = "written";

@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/asset_weak_reference.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/asset_weak_reference.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/asset_weak_reference.cc";
 pub const ORIGINAL_LINES: u32 = 218;
 pub const STATUS: &str = "written-partial: blend DNA read/write modelled as explicit field encode/decode; Main traversal over modelled ID list";

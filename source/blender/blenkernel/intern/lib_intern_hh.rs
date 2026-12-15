@@ -1,9 +1,9 @@
-//! Internal declarations shared by the library-ID implementation files.
-//!
-//! The upstream header only declares two editor callback slots and one
-//! helper that makes a copied data-block fully local.  In Rust the callback
-//! slots become an explicit registry value (no mutable globals), and the
-//! helper operates on a minimal local `Id` record.
+// Internal declarations shared by the library-ID implementation files.
+//
+// The upstream header only declares two editor callback slots and one
+// helper that makes a copied data-block fully local.  In Rust the callback
+// slots become an explicit registry value (no mutable globals), and the
+// helper operates on a minimal local `Id` record.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/lib_intern.hh";
 pub const ORIGINAL_LINES: usize = 27;

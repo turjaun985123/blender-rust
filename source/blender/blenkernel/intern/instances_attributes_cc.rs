@@ -1,5 +1,5 @@
-//! Attribute accessor for `Instances`: built-in attributes, change tags and
-//! the add/remove/rename/assign rules for the instance domain.
+// Attribute accessor for `Instances`: built-in attributes, change tags and
+// the add/remove/rename/assign rules for the instance domain.
 
 use std::collections::{HashMap, HashSet};
 

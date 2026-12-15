@@ -1,11 +1,11 @@
-//! Private particle child-modifier context and the kink/clump
-//! strand deformations declared by the header.
-//!
-//! Parent strand data is passed by value/reference instead of raw
-//! pointers.  Curl and radial kinks and the clump falloff follow the
-//! upstream formulas; wave/braid use the same shaped-time sine
-//! displacement family, and clump noise uses a deterministic hash
-//! jitter in place of Voronoi noise.
+// Private particle child-modifier context and the kink/clump
+// strand deformations declared by the header.
+//
+// Parent strand data is passed by value/reference instead of raw
+// pointers.  Curl and radial kinks and the clump falloff follow the
+// upstream formulas; wave/braid use the same shaped-time sine
+// displacement family, and clump noise uses a deterministic hash
+// jitter in place of Voronoi noise.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/particle_private.h";
 pub const ORIGINAL_LINES: usize = 58;

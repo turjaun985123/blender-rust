@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/displist.cc`
-//! (commit 7d892b4e): display lists for legacy curves/surfaces — sampling
-//! splines into polylines, surface grid indexing, polygon filling and
-//! bounds. Self-contained: DNA curve data is reduced to the local types
-//! below and triangulation is an ear-clipping fill.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/displist.cc`
+// (commit 7d892b4e): display lists for legacy curves/surfaces — sampling
+// splines into polylines, surface grid indexing, polygon filling and
+// bounds. Self-contained: DNA curve data is reduced to the local types
+// below and triangulation is an ear-clipping fill.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/displist.cc";
 pub const ORIGINAL_LINES: u32 = 1766;
 pub const STATUS: &str = "written-partial: depsgraph/modifier evaluation (BKE_displist_make_curveTypes, curve_calc_modifiers_pre/post, surface object eval), bevel/extrude generation (rotateBevelPiece, fillBevelCap, bevfac mapping), exact CDT/scanfill fill with holes, taper-object evaluation and font conversion omitted (need Depsgraph/GeometrySet/BLI scanfill+delaunay); spline sampling, surf indexing, ear-clip fill, taper interpolation and minmax implemented";

@@ -1,14 +1,14 @@
-//! Rust port of upstream `collision.cc` (Blender, GPL-2.0-or-later).
-//! Cloth/hair collision against collider meshes and self-collision:
-//! a triangle BVH for broad-phase overlap, edge/triangle and
-//! triangle/triangle closest-point queries, barycentric interpolation,
-//! impulse response pushing cloth vertices out of colliders, collider
-//! motion interpolation and relation/cache construction from objects.
-//! Self-contained: vectors are `[f32; 3]`, the BVH is a simple
-//! median-split AABB tree with the same overlap contract as BLI kdopbvh.
-//! Named omissions: ElTopo continuous collision, threaded task pools,
-//! depsgraph object gathering (relations take plain object records),
-//! exact upstream impulse tuning constants are approximated.
+// Rust port of upstream `collision.cc` (Blender, GPL-2.0-or-later).
+// Cloth/hair collision against collider meshes and self-collision:
+// a triangle BVH for broad-phase overlap, edge/triangle and
+// triangle/triangle closest-point queries, barycentric interpolation,
+// impulse response pushing cloth vertices out of colliders, collider
+// motion interpolation and relation/cache construction from objects.
+// Self-contained: vectors are `[f32; 3]`, the BVH is a simple
+// median-split AABB tree with the same overlap contract as BLI kdopbvh.
+// Named omissions: ElTopo continuous collision, threaded task pools,
+// depsgraph object gathering (relations take plain object records),
+// exact upstream impulse tuning constants are approximated.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/collision.cc";
 pub const ORIGINAL_LINES: u32 = 1752;

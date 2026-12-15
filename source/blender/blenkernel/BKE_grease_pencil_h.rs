@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Low-level grease-pencil batch-cache callbacks (draw engine hooks).
-//! Omissions: GreasePencil is an id handle; callbacks are registered function pointers instead of extern globals.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Low-level grease-pencil batch-cache callbacks (draw engine hooks).
+// Omissions: GreasePencil is an id handle; callbacks are registered function pointers instead of extern globals.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil.h";
 pub const ORIGINAL_LINES: u32 = 26;

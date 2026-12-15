@@ -1,10 +1,10 @@
-//! Tests for deform-weight normalisation (`BKE_defvert_normalize_ex`
-//! semantics): empty, single, two and four weights across subset /
-//! locked / soft-locked flag combinations.
-//!
-//! Self-contained: a local copy of the normalisation routine (same
-//! semantics as `deform_cc.rs`) so the tests stand alone.
-//! Omissions: none; every upstream case is reproduced.
+// Tests for deform-weight normalisation (`BKE_defvert_normalize_ex`
+// semantics): empty, single, two and four weights across subset /
+// locked / soft-locked flag combinations.
+//
+// Self-contained: a local copy of the normalisation routine (same
+// semantics as `deform_cc.rs`) so the tests stand alone.
+// Omissions: none; every upstream case is reproduced.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/deform_test.cc";
 pub const ORIGINAL_LINES: u32 = 230;

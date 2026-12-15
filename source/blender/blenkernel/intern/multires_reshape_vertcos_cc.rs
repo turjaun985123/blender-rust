@@ -1,7 +1,7 @@
-//! Assign final object-space coordinates into displacement grids from a
-//! flat array of subdivided vertex positions (reshape from object /
-//! deform modifier). Boundary vertices are shared between grids, so edge
-//! and corner elements are written into every grid that touches them.
+// Assign final object-space coordinates into displacement grids from a
+// flat array of subdivided vertex positions (reshape from object /
+// deform modifier). Boundary vertices are shared between grids, so edge
+// and corner elements are written into every grid that touches them.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_vertcos.cc";
 pub const ORIGINAL_LINES: usize = 131;

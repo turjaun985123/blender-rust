@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_set_instances.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Extracting the evaluated geometry set (with instances) from an object.
-//! Omissions: real Object/depsgraph evaluation and the dupli system; the object carries its evaluated set directly.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_set_instances.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Extracting the evaluated geometry set (with instances) from an object.
+// Omissions: real Object/depsgraph evaluation and the dupli system; the object carries its evaluated set directly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_set_instances.hh";
 pub const ORIGINAL_LINES: u32 = 27;

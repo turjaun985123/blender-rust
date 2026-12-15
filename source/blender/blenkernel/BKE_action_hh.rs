@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_action.hh` (commit 7d892b4e).
-//! Actions, pose channels, bone groups.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_action.hh` (commit 7d892b4e).
+// Actions, pose channels, bone groups.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_action.hh";
 pub const ORIGINAL_LINES: u32 = 341;
 pub const STATUS: &str = "written-partial: pose/action reduced to channels with loc/rot/scale and fcurves; constraint/IK evaluation and blend IO are placeholders, mirroring flips x components";

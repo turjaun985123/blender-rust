@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/uvproject.cc`.
-//! Projecting 3D points to UVs from a camera or from the current view
-//! (used by "Project from View" UV unwrapping).
-//!
-//! Matrices are column-major `[[f32; 4]; 4]` indexed `[col][row]`, matching
-//! Blender's `float[4][4]` layout, so `mul_m4_v4` semantics carry over.
+// Rust port of upstream `source/blender/blenkernel/intern/uvproject.cc`.
+// Projecting 3D points to UVs from a camera or from the current view
+// (used by "Project from View" UV unwrapping).
+//
+// Matrices are column-major `[[f32; 4]; 4]` indexed `[col][row]`, matching
+// Blender's `float[4][4]` layout, so `mul_m4_v4` semantics carry over.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/uvproject.cc";
 pub const ORIGINAL_LINES: u32 = 203;

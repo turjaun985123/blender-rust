@@ -1,11 +1,11 @@
-//! Rust port of `main_invariants.cc`: after edits, propagate node-tree
-//! changes (window-manager notifiers + depsgraph tags) and dynamic
-//! override changes so the rest of the system observes a consistent Main.
-//!
-//! The notifier/tag *decisions* are implemented exactly; actually posting
-//! to the window manager, tagging the depsgraph, recomputing which trees
-//! changed (`BKE_ntree_update`) and applying dynamic overrides are
-//! subsystem effects, returned here as data for the caller to apply.
+// Rust port of `main_invariants.cc`: after edits, propagate node-tree
+// changes (window-manager notifiers + depsgraph tags) and dynamic
+// override changes so the rest of the system observes a consistent Main.
+//
+// The notifier/tag *decisions* are implemented exactly; actually posting
+// to the window manager, tagging the depsgraph, recomputing which trees
+// changed (`BKE_ntree_update`) and applying dynamic overrides are
+// subsystem effects, returned here as data for the caller to apply.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/main_invariants.cc";
 pub const ORIGINAL_LINES: usize = 112;

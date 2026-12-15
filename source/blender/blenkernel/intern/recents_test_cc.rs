@@ -1,10 +1,10 @@
-//! Tests for the recents module, mirroring the upstream test cases:
-//! defaults lookup order, round-trips per type, section isolation,
-//! removal fallbacks, byte-string encoding and background-mode save.
-//!
-//! Self-contained: a compact local store with the same semantics stands in
-//! for the module under test (files are not module-wired yet), and each
-//! test gets a fresh store in background mode so nothing touches disk.
+// Tests for the recents module, mirroring the upstream test cases:
+// defaults lookup order, round-trips per type, section isolation,
+// removal fallbacks, byte-string encoding and background-mode save.
+//
+// Self-contained: a compact local store with the same semantics stands in
+// for the module under test (files are not module-wired yet), and each
+// test gets a fresh store in background mode so nothing touches disk.
 
 use std::collections::BTreeMap;
 

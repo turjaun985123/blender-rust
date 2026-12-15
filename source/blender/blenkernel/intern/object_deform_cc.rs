@@ -1,11 +1,11 @@
-//! Vertex-group (deform group) management on objects.
-//!
-//! Groups live in an ordered list; per-vertex weights reference groups
-//! by index, so removal renumbers weights and every index-based user
-//! (soft body, explode/cloth modifiers, particle systems). The object
-//! model is duplicated locally: mesh/lattice/grease-pencil data is a
-//! flat weight array plus selection flags, armature pose channels are
-//! plain name/flag records.
+// Vertex-group (deform group) management on objects.
+//
+// Groups live in an ordered list; per-vertex weights reference groups
+// by index, so removal renumbers weights and every index-based user
+// (soft body, explode/cloth modifiers, particle systems). The object
+// model is duplicated locally: mesh/lattice/grease-pencil data is a
+// flat weight array plus selection flags, armature pose channels are
+// plain name/flag records.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/object_deform.cc";
 pub const ORIGINAL_LINES: usize = 844;

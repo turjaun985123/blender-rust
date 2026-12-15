@@ -1,11 +1,11 @@
-//! Rasterising vector icon geometry (`Icon_Geom`: triangles of
-//! byte coordinates in a 256-space with a colour per corner) into a
-//! byte image, plus lightness inversion for dark/light themes.
-//!
-//! Self-contained: the image is a plain RGBA byte buffer; triangle
-//! filling is a scanline walk with barycentric interpolation for
-//! smooth (per-corner colour) triangles, matching the original's
-//! flat-vs-smooth split and its 2x supersample-then-box-downscale.
+// Rasterising vector icon geometry (`Icon_Geom`: triangles of
+// byte coordinates in a 256-space with a colour per corner) into a
+// byte image, plus lightness inversion for dark/light themes.
+//
+// Self-contained: the image is a plain RGBA byte buffer; triangle
+// filling is a scanline walk with barycentric interpolation for
+// smooth (per-corner colour) triangles, matching the original's
+// flat-vs-smooth split and its 2x supersample-then-box-downscale.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/icons_rasterize.cc";
 pub const ORIGINAL_LINES: usize = 145;

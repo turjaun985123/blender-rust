@@ -1,14 +1,14 @@
-//! Vertex groups and per-vertex deform weights: group list
-//! management, weight lookup/editing, normalisation with locked and
-//! soft-locked groups, mirroring/flipping, extraction to
-//! edge/loop/face weights, data-transfer mapping for groups, the
-//! weight colour ramp, and gather/mix helpers.
-//!
-//! Self-contained owned types replace DNA structs and ListBase.
-//! Omissions (named): .blend file read/write (BlendWriter/Reader),
-//! the VArray virtual-array wrapper (replaced by plain slices /
-//! `VertexWeights` accessor with the same get/set semantics), and
-//! Object/ID dispatch (replaced by `IdKind` + `DefGroupOwner`).
+// Vertex groups and per-vertex deform weights: group list
+// management, weight lookup/editing, normalisation with locked and
+// soft-locked groups, mirroring/flipping, extraction to
+// edge/loop/face weights, data-transfer mapping for groups, the
+// weight colour ramp, and gather/mix helpers.
+//
+// Self-contained owned types replace DNA structs and ListBase.
+// Omissions (named): .blend file read/write (BlendWriter/Reader),
+// the VArray virtual-array wrapper (replaced by plain slices /
+// `VertexWeights` accessor with the same get/set semantics), and
+// Object/ID dispatch (replaced by `IdKind` + `DefGroupOwner`).
 
 use std::collections::HashMap;
 

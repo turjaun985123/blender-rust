@@ -1,5 +1,5 @@
-//! Apply-base: move base-mesh vertices to where the multires displacement
-//! puts them, then refit so subdivision lands back on the sculpted shape.
+// Apply-base: move base-mesh vertices to where the multires displacement
+// puts them, then refit so subdivision lands back on the sculpted shape.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_apply_base.cc";
 pub const ORIGINAL_LINES: usize = 173;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_storage.hh` (commit 7d892b4e).
-//! Attribute storage: named typed attributes on domains.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_storage.hh` (commit 7d892b4e).
+// Attribute storage: named typed attributes on domains.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_storage.hh";
 pub const ORIGINAL_LINES: u32 = 320;
 pub const STATUS: &str = "written-partial: GList/CPPType reduced to a typed value enum with Array/Single storage; blend IO is a name/type/domain placeholder, color-space iteration covers color attributes by name";

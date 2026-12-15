@@ -1,6 +1,6 @@
-//! Poly curve tangents and normals: bisect tangents robust to
-//! duplicate points and sharp turns, Z-up normals and minimum-twist
-//! normals with cyclic correction.
+// Poly curve tangents and normals: bisect tangents robust to
+// duplicate points and sharp turns, Z-up normals and minimum-twist
+// normals with cyclic correction.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_poly.cc";
 pub const ORIGINAL_LINES: u32 = 218;

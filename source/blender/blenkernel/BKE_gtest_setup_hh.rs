@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_gtest_setup.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Test-suite setup/teardown hooks for blenkernel gtest binaries.
-//! Omissions: actual Blender global init/clear; this port tracks setup state idempotently.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_gtest_setup.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Test-suite setup/teardown hooks for blenkernel gtest binaries.
+// Omissions: actual Blender global init/clear; this port tracks setup state idempotently.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_gtest_setup.hh";
 pub const ORIGINAL_LINES: u32 = 16;

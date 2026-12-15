@@ -1,11 +1,11 @@
-//! Rust port of `light_linking.cc`: per-emitter receiver/blocker
-//! collections for light and shadow linking.
-//!
-//! Collections and objects are identified by handles held in a [`Store`]
-//! that also tracks collection user counts, replacing the ID refcounting
-//! of the original. Depsgraph tagging is returned as effect data; the
-//! geometry-component queries the original asks the depsgraph are inputs
-//! on [`ReceiverInfo`].
+// Rust port of `light_linking.cc`: per-emitter receiver/blocker
+// collections for light and shadow linking.
+//
+// Collections and objects are identified by handles held in a [`Store`]
+// that also tracks collection user counts, replacing the ID refcounting
+// of the original. Depsgraph tagging is returned as effect data; the
+// geometry-component queries the original asks the depsgraph are inputs
+// on [`ReceiverInfo`].
 
 use std::collections::HashMap;
 

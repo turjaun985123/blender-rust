@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute.hh` (commit 7d892b4e).
-//! Attribute accessor: lookup, readers/writers, domain adaptation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute.hh` (commit 7d892b4e).
+// Attribute accessor: lookup, readers/writers, domain adaptation.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute.hh";
 pub const ORIGINAL_LINES: u32 = 1111;
 pub const STATUS: &str = "written-partial: accessor owns an attribute list instead of vtable over Mesh/PointCloud/Curves/GreasePencil; domain adaptation averages by index mapping, fields/validators reduced to type checks";

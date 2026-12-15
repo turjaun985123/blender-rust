@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_modifiers.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Grease-pencil modifier list lifetime and ID-link walking.
-//! Omissions: DNA modifier structs and blend reading are local records; walk flags mirror BKE_lib_query values used here.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_modifiers.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Grease-pencil modifier list lifetime and ID-link walking.
+// Omissions: DNA modifier structs and blend reading are local records; walk flags mirror BKE_lib_query values used here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil_modifiers.h";
 pub const ORIGINAL_LINES: u32 = 55;

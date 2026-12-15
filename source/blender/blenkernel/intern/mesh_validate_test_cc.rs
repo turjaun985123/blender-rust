@@ -1,8 +1,8 @@
-//! Test for mesh validation with missing edges: a triangle whose edges
-//! are absent (or present but with an invalid corner-to-edge mapping)
-//! must validate successfully when missing edges are allowed, ending
-//! with a full edge array and a valid mesh. Self-contained: includes
-//! the minimal validate/repair logic the test exercises.
+// Test for mesh validation with missing edges: a triangle whose edges
+// are absent (or present but with an invalid corner-to-edge mapping)
+// must validate successfully when missing edges are allowed, ending
+// with a full edge array and a valid mesh. Self-contained: includes
+// the minimal validate/repair logic the test exercises.
 
 use std::collections::{HashMap, HashSet};
 

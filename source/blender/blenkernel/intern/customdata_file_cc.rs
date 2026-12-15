@@ -1,13 +1,13 @@
-//! External custom-data file ("BCDF") read/write: a small binary
-//! container holding named float layers for an image or a mesh,
-//! used for externally stored multires / paint data.
-//!
-//! Layout is reproduced byte-for-byte (little-endian, C struct
-//! sizes including padding): header 20 B, image header 16 B, mesh
-//! header 4 B, layer record 88 B, then layer payloads back to back.
-//! Readers honour each record's `structbytes` when seeking, exactly
-//! like the original, so newer files with larger records still load.
-//! Omissions: none.
+// External custom-data file ("BCDF") read/write: a small binary
+// container holding named float layers for an image or a mesh,
+// used for externally stored multires / paint data.
+//
+// Layout is reproduced byte-for-byte (little-endian, C struct
+// sizes including padding): header 20 B, image header 16 B, mesh
+// header 4 B, layer record 88 B, then layer payloads back to back.
+// Readers honour each record's `structbytes` when seeking, exactly
+// like the original, so newer files with larger records still load.
+// Omissions: none.
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom, Write};

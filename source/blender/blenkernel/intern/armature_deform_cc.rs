@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature_deform.cc`.
-//!
-//! Upstream commit: 7d892b4e. Armature deformation of coordinates:
-//! envelope falloff (`distfactor_to_bone`), vertex-group weights with
-//! optional envelope multiplication, masking vertex group with inversion
-//! and previous-coordinate blending (multi-modifier), linear-blend and
-//! dual-quaternion mixers, B-Bone segment blending, target/armature space
-//! transforms, and the mesh/curves/editmesh entry points (all reduced to
-//! coordinate + deform-weight slices here). Contribution threshold and
-//! finalization scaling match upstream.
-//!
-//! Omissions (written-partial): threading (serial loop, same results),
-//! BMesh/CustomData access (editmesh takes plain slices), and object
-//! datablock plumbing (pose/bones are plain structs).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature_deform.cc`.
+//
+// Upstream commit: 7d892b4e. Armature deformation of coordinates:
+// envelope falloff (`distfactor_to_bone`), vertex-group weights with
+// optional envelope multiplication, masking vertex group with inversion
+// and previous-coordinate blending (multi-modifier), linear-blend and
+// dual-quaternion mixers, B-Bone segment blending, target/armature space
+// transforms, and the mesh/curves/editmesh entry points (all reduced to
+// coordinate + deform-weight slices here). Contribution threshold and
+// finalization scaling match upstream.
+//
+// Omissions (written-partial): threading (serial loop, same results),
+// BMesh/CustomData access (editmesh takes plain slices), and object
+// datablock plumbing (pose/bones are plain structs).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature_deform.cc";
 pub const ORIGINAL_LINES: u32 = 747;

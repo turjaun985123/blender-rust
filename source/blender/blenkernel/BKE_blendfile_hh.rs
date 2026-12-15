@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blendfile.hh` (commit 7d892b4e).
-//! Blend-file read/write entry points and partial write context.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blendfile.hh` (commit 7d892b4e).
+// Blend-file read/write entry points and partial write context.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blendfile.hh";
 pub const ORIGINAL_LINES: u32 = 450;
 pub const STATUS: &str = "written-partial: blend-file reading parses the 12-byte header and yields an empty Main stand-in (full DNA block reading is blenloader); PartialWriteContext collects IDs and writes a header-only file";

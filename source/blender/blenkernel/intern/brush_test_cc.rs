@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/blenkernel/intern/brush_test.cc`.
-//! Deep-copy tests for brushes, modelled on a minimal ID registry:
-//! linked IDs are duplicated with fresh identity + one user, embedded
-//! IDs are duplicated with zero users and the embedded flag, and no
-//! embedded copy leaks into the main registry.
-//! Omitted (named): real Main/BKE_id_new/BKE_brush_duplicate machinery.
+// Rust port of `source/blender/blenkernel/intern/brush_test.cc`.
+// Deep-copy tests for brushes, modelled on a minimal ID registry:
+// linked IDs are duplicated with fresh identity + one user, embedded
+// IDs are duplicated with zero users and the embedded flag, and no
+// embedded copy leaks into the main registry.
+// Omitted (named): real Main/BKE_id_new/BKE_brush_duplicate machinery.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/brush_test.cc";
 pub const ORIGINAL_LINES: u32 = 115;
 pub const STATUS: &str = "written-partial";

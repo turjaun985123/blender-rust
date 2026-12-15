@@ -1,11 +1,11 @@
-//! Point cloud data-block: positions/radii attributes, bounds caching,
-//! material slots, resizing, translation and the draw-cache tag callbacks.
-//!
-//! ID/libblock management, depsgraph modifier evaluation, blend-file IO and
-//! the BVH cache belong to subsystems outside a self-contained file; the
-//! geometry logic itself (including the modifier-evaluation shape: copy,
-//! run modifiers over a geometry set, take ownership back, fall back to an
-//! empty cloud) is implemented here with local stand-in types.
+// Point cloud data-block: positions/radii attributes, bounds caching,
+// material slots, resizing, translation and the draw-cache tag callbacks.
+//
+// ID/libblock management, depsgraph modifier evaluation, blend-file IO and
+// the BVH cache belong to subsystems outside a self-contained file; the
+// geometry logic itself (including the modifier-evaluation shape: copy,
+// run modifiers over a geometry set, take ownership back, fall back to an
+// empty cloud) is implemented here with local stand-in types.
 
 use std::collections::HashMap;
 

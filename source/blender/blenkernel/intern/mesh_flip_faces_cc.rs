@@ -1,5 +1,5 @@
-//! Face winding flip: reverse selected faces in place, keeping the first
-//! corner fixed so corner-domain data stays aligned with its vertex.
+// Face winding flip: reverse selected faces in place, keeping the first
+// corner fixed so corner-domain data stays aligned with its vertex.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_flip_faces.cc";
 pub const ORIGINAL_LINES: usize = 107;

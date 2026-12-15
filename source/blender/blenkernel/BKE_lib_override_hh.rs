@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_override.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Library overrides: override property/operation storage, hierarchy checks, resync/reset bookkeeping.
-//! Omissions: RNA path resolution and real Main hierarchy; properties are RNA-path records with operation lists.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_override.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Library overrides: override property/operation storage, hierarchy checks, resync/reset bookkeeping.
+// Omissions: RNA path resolution and real Main hierarchy; properties are RNA-path records with operation lists.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_lib_override.hh";
 pub const ORIGINAL_LINES: u32 = 654;

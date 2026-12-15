@@ -1,11 +1,11 @@
-//! Legacy grease-pencil modifier bookkeeping: which ID links each
-//! modifier type holds, which owned sub-data must be released with
-//! it, and the sanitising applied after blend-file read.
-//!
-//! Self-contained: IDs are opaque `u64` handles, owned sub-data
-//! (curve mappings, colour bands, segment arrays, deform caches) is
-//! modelled as owned payloads whose drop is the free. Exact DNA
-//! struct sizes / blend IO belong to the DNA layer (see STATUS).
+// Legacy grease-pencil modifier bookkeeping: which ID links each
+// modifier type holds, which owned sub-data must be released with
+// it, and the sanitising applied after blend-file read.
+//
+// Self-contained: IDs are opaque `u64` handles, owned sub-data
+// (curve mappings, colour bands, segment arrays, deform caches) is
+// modelled as owned payloads whose drop is the free. Exact DNA
+// struct sizes / blend IO belong to the DNA layer (see STATUS).
 
 use std::collections::HashMap;
 

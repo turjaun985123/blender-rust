@@ -1,7 +1,7 @@
-//! Multires modifier core data handling: level bookkeeping, displacement
-//! grid downsampling/deletion, bilinear sampling of legacy grids, and
-//! displacement scaling. Sculpt/CCG/depsgraph interaction is represented
-//! by the dirty-flag and callback surface at the bottom.
+// Multires modifier core data handling: level bookkeeping, displacement
+// grid downsampling/deletion, bilinear sampling of legacy grids, and
+// displacement scaling. Sculpt/CCG/depsgraph interaction is represented
+// by the dirty-flag and callback surface at the bottom.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires.cc";
 pub const ORIGINAL_LINES: usize = 805;

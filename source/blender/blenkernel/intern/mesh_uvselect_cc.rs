@@ -1,5 +1,5 @@
-//! Gathering every mesh array UV selection needs: face layout, corner
-//! mappings, hidden-face flags and the active UV map.
+// Gathering every mesh array UV selection needs: face layout, corner
+// mappings, hidden-face flags and the active UV map.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_uvselect.cc";
 pub const ORIGINAL_LINES: usize = 34;

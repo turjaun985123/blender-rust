@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/asset.cc`.
-//!
-//! Upstream commit: 7d892b4e. Asset metadata: catalog id + simple name,
-//! author/description/copyright/license strings, an ordered tag list with a
-//! cached count and active index, and a property group. Tag add uniquifies
-//! with `.001`-style suffixes (upstream `BLI_uniquename`), ensure is
-//! find-or-add (empty name rejected), catalog set trims and truncates the
-//! simple name.
-//!
-//! Omissions (written-partial): .blend serialization is represented as a
-//! plain field snapshot ([`AssetMetaData::write_snapshot`] /
-//! [`AssetMetaData::read_snapshot`]) rather than the BLO writer/reader;
-//! IDProperty is a typed value map instead of the full IDP tree; preview
-//! lookup from the owner ID (`BKE_previewimg_id_get`) is not ported.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/asset.cc`.
+//
+// Upstream commit: 7d892b4e. Asset metadata: catalog id + simple name,
+// author/description/copyright/license strings, an ordered tag list with a
+// cached count and active index, and a property group. Tag add uniquifies
+// with `.001`-style suffixes (upstream `BLI_uniquename`), ensure is
+// find-or-add (empty name rejected), catalog set trims and truncates the
+// simple name.
+//
+// Omissions (written-partial): .blend serialization is represented as a
+// plain field snapshot ([`AssetMetaData::write_snapshot`] /
+// [`AssetMetaData::read_snapshot`]) rather than the BLO writer/reader;
+// IDProperty is a typed value map instead of the full IDP tree; preview
+// lookup from the owner ID (`BKE_previewimg_id_get`) is not ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/asset.cc";
 pub const ORIGINAL_LINES: u32 = 238;

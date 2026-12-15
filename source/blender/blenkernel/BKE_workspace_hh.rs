@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_workspace.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Workspaces, layouts, instance hooks and status items. Omissions:
-//! DNA WorkSpace/screen storage; layout management, active-layout
-//! tracking and status logic ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_workspace.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Workspaces, layouts, instance hooks and status items. Omissions:
+// DNA WorkSpace/screen storage; layout management, active-layout
+// tracking and status logic ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_workspace.hh";
 pub const ORIGINAL_LINES: u32 = 198;

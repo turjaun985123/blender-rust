@@ -1,8 +1,8 @@
-//! Volume grid ownership tests, translated from the upstream gtest
-//! fixture.  The fixture's `Main` and the shared, copy-on-write grid
-//! data are modelled locally: a grid is mutable exactly while it has
-//! a single user, and asking a volume for write access to a shared
-//! grid detaches a private copy for that volume.
+// Volume grid ownership tests, translated from the upstream gtest
+// fixture.  The fixture's `Main` and the shared, copy-on-write grid
+// data are modelled locally: a grid is mutable exactly while it has
+// a single user, and asking a volume for write access to a shared
+// grid detaches a private copy for that volume.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/volume_test.cc";
 pub const ORIGINAL_LINES: usize = 72;

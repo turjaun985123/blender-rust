@@ -1,8 +1,8 @@
-//! Sampling mesh surface data at barycentric locations: attribute
-//! interpolation on point/corner/face domains, random surface points in
-//! a sphere or projected through a view, and nearest-corner lookup.
-//! Ray casts and nearest searches are brute force over corner triangles
-//! in this self-contained version (upstream uses a BVH tree).
+// Sampling mesh surface data at barycentric locations: attribute
+// interpolation on point/corner/face domains, random surface points in
+// a sphere or projected through a view, and nearest-corner lookup.
+// Ray casts and nearest searches are brute force over corner triangles
+// in this self-contained version (upstream uses a BVH tree).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_sample.cc";
 pub const ORIGINAL_LINES: usize = 476;

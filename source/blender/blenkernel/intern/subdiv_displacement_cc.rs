@@ -1,4 +1,4 @@
-//! Detaching a displacement evaluator from a subdivision surface.
+// Detaching a displacement evaluator from a subdivision surface.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_displacement.cc";
 pub const ORIGINAL_LINES: u32 = 27;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_data_block_id.hh` (commit 7d892b4e).
-//! Weak data-block reference stored in baked data.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_data_block_id.hh` (commit 7d892b4e).
+// Weak data-block reference stored in baked data.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_data_block_id.hh";
 pub const ORIGINAL_LINES: u32 = 60;
 pub const STATUS: &str = "written-partial: ID_Type reduced to its two-char code; hash is FNV-1a instead of upstream default hash";

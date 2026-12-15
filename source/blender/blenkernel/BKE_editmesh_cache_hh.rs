@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_cache.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Edit-mesh derived caches: face/vert normals, face centers and
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh_cache.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Edit-mesh derived caches: face/vert normals, face centers and
 /// bounds, computed lazily and invalidated on edit.
 /// Omission: mesh-wrapper sharing with evaluated meshes.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_editmesh_cache.hh";

@@ -1,6 +1,6 @@
-//! CCG (Catmull-Clark grid) representation of a subdivision surface:
-//! grid evaluation from ptex coordinates, normal recalculation, boundary
-//! stitching/averaging, neighbor lookup, and coarse-mesh adjacency info.
+// CCG (Catmull-Clark grid) representation of a subdivision surface:
+// grid evaluation from ptex coordinates, normal recalculation, boundary
+// stitching/averaging, neighbor lookup, and coarse-mesh adjacency info.
 
 use std::collections::HashSet;
 

@@ -1,7 +1,7 @@
-//! Creating a new legacy curve from a font or curve object.
-//! Depsgraph evaluation, ID copying, vfont glyph-to-curve conversion
-//! and modifier evaluation are caller-supplied closures here; those
-//! live integrations are the named omission.
+// Creating a new legacy curve from a font or curve object.
+// Depsgraph evaluation, ID copying, vfont glyph-to-curve conversion
+// and modifier evaluation are caller-supplied closures here; those
+// live integrations are the named omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_convert.cc";
 pub const ORIGINAL_LINES: u32 = 73;

@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_process.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Processing volume-grid voxels/tiles/leaves. Omissions: OpenVDB
-//! tree iteration; set/prune/background operations over voxel maps and
-//! type dispatch are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_process.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Processing volume-grid voxels/tiles/leaves. Omissions: OpenVDB
+// tree iteration; set/prune/background operations over voxel maps and
+// type dispatch are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_process.hh";
 pub const ORIGINAL_LINES: u32 = 175;

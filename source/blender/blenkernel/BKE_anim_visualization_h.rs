@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_visualization.h` (commit 7d892b4e).
-//! Animation visualization settings and motion paths.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_visualization.h` (commit 7d892b4e).
+// Animation visualization settings and motion paths.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_anim_visualization.h";
 pub const ORIGINAL_LINES: u32 = 90;
 pub const STATUS: &str = "written-partial: bAnimVizSettings/bMotionPath reduced to settings+points; GPU batch/vbo handles opaque, blend IO is byte-level placeholder";

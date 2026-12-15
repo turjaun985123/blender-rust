@@ -1,11 +1,11 @@
-//! Rust port of `mask_evaluate.cc`: turning mask splines into outline
-//! and feather point lists, feather self-intersection collapse, and
-//! layer animation/deform evaluation.
-//!
-//! Mask types are duplicated locally (self-contained file). Bezier
-//! segments are sampled by direct cubic evaluation, which yields the
-//! same points as the original forward-difference sampler. Depsgraph
-//! time/update counts and parent matrices are caller inputs.
+// Rust port of `mask_evaluate.cc`: turning mask splines into outline
+// and feather point lists, feather self-intersection collapse, and
+// layer animation/deform evaluation.
+//
+// Mask types are duplicated locally (self-contained file). Bezier
+// segments are sampled by direct cubic evaluation, which yields the
+// same points as the original forward-difference sampler. Depsgraph
+// time/update counts and parent matrices are caller inputs.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mask_evaluate.cc";
 pub const ORIGINAL_LINES: usize = 927;

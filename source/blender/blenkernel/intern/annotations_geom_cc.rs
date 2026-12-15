@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/annotations_geom.cc`.
-//!
-//! Upstream commit: 7d892b4e. Legacy grease-pencil/annotation stroke
-//! geometry: flatten the stroke to its best-fit 2D plane (axes from the
-//! first segment and the point at 3/4 length), triangulate the fill polygon,
-//! compute fill UVs (normalize to the [-1,1] box, translate, rotate about
-//! the centre, scale by 1/uv_scale), and accumulate arc length into
-//! `uv_fac`. Triangulation is an ear-clipping implementation standing in
-//! for `BLI_polyfill_calc`, honouring the same winding direction input.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/annotations_geom.cc`.
+//
+// Upstream commit: 7d892b4e. Legacy grease-pencil/annotation stroke
+// geometry: flatten the stroke to its best-fit 2D plane (axes from the
+// first segment and the point at 3/4 length), triangulate the fill polygon,
+// compute fill UVs (normalize to the [-1,1] box, translate, rotate about
+// the centre, scale by 1/uv_scale), and accumulate arc length into
+// `uv_fac`. Triangulation is an ear-clipping implementation standing in
+// for `BLI_polyfill_calc`, honouring the same winding direction input.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/annotations_geom.cc";
 pub const ORIGINAL_LINES: u32 = 246;

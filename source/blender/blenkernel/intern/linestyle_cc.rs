@@ -1,11 +1,11 @@
-//! Rust port of `linestyle.cc`: Freestyle line style data-block and its
-//! four modifier stacks (colour, alpha, thickness, geometry).
-//!
-//! Modifiers are a tagged union instead of the original's
-//! struct-per-type allocation; defaults per type, unique naming, copy /
-//! remove / move semantics, colour-ramp listing and RNA path lookup, and
-//! texture-use detection follow the original. Blend IO and the node
-//! system behind the default shader are represented as data.
+// Rust port of `linestyle.cc`: Freestyle line style data-block and its
+// four modifier stacks (colour, alpha, thickness, geometry).
+//
+// Modifiers are a tagged union instead of the original's
+// struct-per-type allocation; defaults per type, unique naming, copy /
+// remove / move semantics, colour-ramp listing and RNA path lookup, and
+// texture-use detection follow the original. Blend IO and the node
+// system behind the default shader are represented as data.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/linestyle.cc";
 pub const ORIGINAL_LINES: usize = 2172;

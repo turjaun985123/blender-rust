@@ -1,5 +1,5 @@
-//! Speaker data-block: defaults, ID type registration data, ID walking,
-//! blend-write record, and creation in a Main-like list.
+// Speaker data-block: defaults, ID type registration data, ID walking,
+// blend-write record, and creation in a Main-like list.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/speaker.cc";
 pub const ORIGINAL_LINES: u32 = 93;

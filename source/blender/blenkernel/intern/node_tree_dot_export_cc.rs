@@ -1,6 +1,6 @@
-//! Node-tree export to Graphviz DOT text: nodes become table-shaped
-//! vertices whose ports are sockets, links become directed edges.
-//! Unavailable sockets and unused links are greyed out.
+// Node-tree export to Graphviz DOT text: nodes become table-shaped
+// vertices whose ports are sockets, links become directed edges.
+// Unavailable sockets and unused links are greyed out.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/node_tree_dot_export.cc";
 pub const ORIGINAL_LINES: usize = 78;

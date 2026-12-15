@@ -1,8 +1,8 @@
-//! Scene selection from an editor context.
-//!
-//! When the active space is a sequencer, callers that ask for "the scene"
-//! actually want the scene the sequencer is editing, which may differ from
-//! the window's scene. Everywhere else the window scene is the answer.
+// Scene selection from an editor context.
+//
+// When the active space is a sequencer, callers that ask for "the scene"
+// actually want the scene the sequencer is editing, which may differ from
+// the window's scene. Everywhere else the window scene is the answer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/scene_context.cc";
 pub const ORIGINAL_LINES: usize = 22;

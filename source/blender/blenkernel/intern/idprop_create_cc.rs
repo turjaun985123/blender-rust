@@ -1,11 +1,11 @@
-//! Typed constructors for IDProperties (custom properties): one
-//! `create_*` per storable value kind, arrays included. Ownership is
-//! plain `Box`/value ownership here instead of a deleter-guarded
-//! unique pointer.
-//!
-//! Self-contained: the property representation is duplicated locally
-//! (module wiring/dedupe is a later phase). Type/flag constants are
-//! verified against DNA_ID_enums.h.
+// Typed constructors for IDProperties (custom properties): one
+// `create_*` per storable value kind, arrays included. Ownership is
+// plain `Box`/value ownership here instead of a deleter-guarded
+// unique pointer.
+//
+// Self-contained: the property representation is duplicated locally
+// (module wiring/dedupe is a later phase). Type/flag constants are
+// verified against DNA_ID_enums.h.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/idprop_create.cc";
 pub const ORIGINAL_LINES: usize = 178;

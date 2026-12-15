@@ -1,12 +1,12 @@
-//! Screens, areas, regions and space types.
-//!
-//! A screen is a tiling of rectangular areas whose corners are shared
-//! vertices joined by edges. This file implements the space/region type
-//! registry, area/region lookup, the vertex/edge cleanup passes that
-//! keep the tiling consistent, panel/state bookkeeping with LRU
-//! eviction, header alignment and the 3D-view zoom conversion.
-//! Vertices are referenced by index instead of pointer; the cleanup
-//! passes remap indices exactly where upstream rewrites pointers.
+// Screens, areas, regions and space types.
+//
+// A screen is a tiling of rectangular areas whose corners are shared
+// vertices joined by edges. This file implements the space/region type
+// registry, area/region lookup, the vertex/edge cleanup passes that
+// keep the tiling consistent, panel/state bookkeeping with LRU
+// eviction, header alignment and the 3D-view zoom conversion.
+// Vertices are referenced by index instead of pointer; the cleanup
+// passes remap indices exactly where upstream rewrites pointers.
 
 use std::collections::HashMap;
 

@@ -1,7 +1,7 @@
-//! Rust conversion of `image_format.cc`: image format settings —
-//! imtype/ftype conversion, channel/depth validity, output path
-//! construction, and ImageFormatData <-> ImBuf option translation.
-//! Self-contained: format enums and option flags duplicated locally.
+// Rust conversion of `image_format.cc`: image format settings —
+// imtype/ftype conversion, channel/depth validity, output path
+// construction, and ImageFormatData <-> ImBuf option translation.
+// Self-contained: format enums and option flags duplicated locally.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/image_format.cc";
 pub const ORIGINAL_LINES: u32 = 1187;

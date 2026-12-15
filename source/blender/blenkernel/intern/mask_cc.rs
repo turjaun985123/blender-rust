@@ -1,10 +1,10 @@
-//! Rust port of `mask.cc`: mask data-block, layers, Bezier splines with
-//! feather weights, shape-key animation data, coordinate conversion,
-//! handle calculation, parenting matrices and the spline clipboard.
-//!
-//! Points are addressed by index instead of pointer. Movie-clip/image
-//! size and tracking lookups are caller inputs; blend IO and RNA path
-//! fixing are named in [`STATUS`].
+// Rust port of `mask.cc`: mask data-block, layers, Bezier splines with
+// feather weights, shape-key animation data, coordinate conversion,
+// handle calculation, parenting matrices and the spline clipboard.
+//
+// Points are addressed by index instead of pointer. Movie-clip/image
+// size and tracking lookups are caller inputs; blend IO and RNA path
+// fixing are named in [`STATUS`].
 
 use std::collections::HashMap;
 

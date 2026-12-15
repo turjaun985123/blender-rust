@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene_runtime.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Scene runtime: compositor, sequencer and audio runtime state.
-//! Omissions: compositor cache/eval-log and audio device handles
-//! (presence flags / counts).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene_runtime.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Scene runtime: compositor, sequencer and audio runtime state.
+// Omissions: compositor cache/eval-log and audio device handles
+// (presence flags / counts).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_scene_runtime.hh";
 pub const ORIGINAL_LINES: u32 = 107;

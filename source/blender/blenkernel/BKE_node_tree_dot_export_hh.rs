@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_dot_export.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Options for exporting a node tree as Graphviz DOT text.
-//! Omissions: actual DOT graph construction (dot_export types) not ported;
-//! only the options/callback surface and a minimal DOT emitter are here.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_dot_export.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Options for exporting a node tree as Graphviz DOT text.
+// Omissions: actual DOT graph construction (dot_export types) not ported;
+// only the options/callback surface and a minimal DOT emitter are here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_dot_export.hh";
 pub const ORIGINAL_LINES: u32 = 43;

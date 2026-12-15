@@ -1,16 +1,16 @@
-//! Paint BVH (PBVH): spatial tree over mesh faces / multires grids
-//! used by sculpt and texture painting.
-//!
-//! Implemented here on plain owned data: recursive midpoint build
-//! with material-split leaves, unique/shared leaf vertices, bounds
-//! maintenance with dirty tagging, node search, ray casting and
-//! nearest-to-ray against mesh triangles and grid quads, frustum
-//! tests, mask/visibility summaries and normal recomputation.
-//!
-//! Flag values match `Node::Flags` in BKE_paint_bvh.hh
-//! (Leaf=1<<0, FullyHidden=1<<10, FullyMasked=1<<11,
-//! FullyUnmasked=1<<12, UpdateTopology=1<<13, TopologyUpdated=1<<17)
-//! and the mesh leaf limit is 2500 faces.
+// Paint BVH (PBVH): spatial tree over mesh faces / multires grids
+// used by sculpt and texture painting.
+//
+// Implemented here on plain owned data: recursive midpoint build
+// with material-split leaves, unique/shared leaf vertices, bounds
+// maintenance with dirty tagging, node search, ray casting and
+// nearest-to-ray against mesh triangles and grid quads, frustum
+// tests, mask/visibility summaries and normal recomputation.
+//
+// Flag values match `Node::Flags` in BKE_paint_bvh.hh
+// (Leaf=1<<0, FullyHidden=1<<10, FullyMasked=1<<11,
+// FullyUnmasked=1<<12, UpdateTopology=1<<13, TopologyUpdated=1<<17)
+// and the mesh leaf limit is 2500 faces.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh.cc";
 pub const ORIGINAL_LINES: usize = 2576;

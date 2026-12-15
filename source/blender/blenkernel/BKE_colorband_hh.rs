@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_colorband.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! ColorBand: sorted color-ramp stops with interpolation modes
-//! (mirrors the DNA `ColorBand`/`CBData` the header operates on).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_colorband.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// ColorBand: sorted color-ramp stops with interpolation modes
+// (mirrors the DNA `ColorBand`/`CBData` the header operates on).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_colorband.hh";

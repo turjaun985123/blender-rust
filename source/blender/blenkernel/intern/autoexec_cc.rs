@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/autoexec.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/autoexec.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/autoexec.cc";
 pub const ORIGINAL_LINES: u32 = 117;
 pub const STATUS: &str = "written";
 
-//! Trusted-path matching for script auto-execution.
+// Trusted-path matching for script auto-execution.
 #[derive(Clone, Debug, Default)]
 pub struct PathCompare { pub path:String, pub glob:bool }
 #[derive(Clone, Debug, Default)]

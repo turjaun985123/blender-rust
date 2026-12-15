@@ -1,8 +1,8 @@
-//! Mesh tangent-space calculation from UV maps (or original coordinates
-//! mapped to a sphere). Tangents are accumulated per corner from the UV
-//! gradient of each face, averaged across corners that share a vertex,
-//! near-equal UVs and near-equal normals, then orthonormalized against
-//! the corner normal; the fourth component stores handedness.
+// Mesh tangent-space calculation from UV maps (or original coordinates
+// mapped to a sphere). Tangents are accumulated per corner from the UV
+// gradient of each face, averaged across corners that share a vertex,
+// near-equal UVs and near-equal normals, then orthonormalized against
+// the corner normal; the fourth component stores handedness.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_tangent.cc";
 pub const ORIGINAL_LINES: usize = 398;

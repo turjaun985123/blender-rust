@@ -1,7 +1,7 @@
-//! Rust conversion of `image.cc` (core): Image/ImageUser/Tile/View/
-//! RenderSlot model, UDIM tile logic, image cache + pool, frame
-//! calculation, stamp data, generated-image fill, alpha-mode guessing,
-//! tile-token paths and Cycles texture-cache discovery. Self-contained.
+// Rust conversion of `image.cc` (core): Image/ImageUser/Tile/View/
+// RenderSlot model, UDIM tile logic, image cache + pool, frame
+// calculation, stamp data, generated-image fill, alpha-mode guessing,
+// tile-token paths and Cycles texture-cache discovery. Self-contained.
 
 use std::collections::HashMap;
 

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_view3d_runtime.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! RegionView3D runtime state. Omissions: nodes eval-log storage and
-//! GPU view render; matrices, tags and lock flags ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_view3d_runtime.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// RegionView3D runtime state. Omissions: nodes eval-log storage and
+// GPU view render; matrices, tags and lock flags ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_view3d_runtime.hh";
 pub const ORIGINAL_LINES: u32 = 89;

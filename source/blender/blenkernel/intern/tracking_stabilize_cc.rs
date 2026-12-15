@@ -1,6 +1,6 @@
-//! 2D stabilization: average the motion of opted-in tracks relative
-//! to an anchor frame (translation, rotation, log-scale), then
-//! produce the compensating transform and optionally warp a frame.
+// 2D stabilization: average the motion of opted-in tracks relative
+// to an anchor frame (translation, rotation, log-scale), then
+// produce the compensating transform and optionally warp a frame.
 
 use std::collections::HashMap;
 

@@ -1,6 +1,6 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/attribute_access.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/attribute_access.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/attribute_access.cc";
 pub const ORIGINAL_LINES: u32 = 1036;
 pub const STATUS: &str = "written-partial: geometry-component providers (mesh/curves/etc.) modelled as domain-size maps + storage; field evaluation modelled as value vectors";

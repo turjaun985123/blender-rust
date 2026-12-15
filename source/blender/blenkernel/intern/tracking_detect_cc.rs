@@ -1,6 +1,6 @@
-//! Feature detection glue: run a corner detector over a frame and
-//! turn surviving features into new tracks, optionally filtered by
-//! a grease-pencil mask layer.
+// Feature detection glue: run a corner detector over a frame and
+// turn surviving features into new tracks, optionally filtered by
+// a grease-pencil mask layer.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/tracking_detect.cc";
 pub const ORIGINAL_LINES: u32 = 178;

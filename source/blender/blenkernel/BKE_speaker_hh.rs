@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_speaker.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Speaker ID creation. Omissions: DNA/Main storage; the add operation
-//! is modelled over a name registry with unique naming.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_speaker.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Speaker ID creation. Omissions: DNA/Main storage; the add operation
+// is modelled over a name registry with unique naming.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_speaker.hh";
 pub const ORIGINAL_LINES: u32 = 19;

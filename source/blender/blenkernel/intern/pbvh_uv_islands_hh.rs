@@ -1,11 +1,11 @@
-//! UV-island data model for paint-BVH pixel extraction.
-//!
-//! Primitives sharing a UV edge belong to one island. Polygons enter
-//! as corner triangles. This header unit owns the types and the
-//! geometry queries that need only the island itself; construction,
-//! border extraction/extension and mask rasterization are in the
-//! companion `.cc` unit. Linked border edges use indices instead of
-//! pointers, so an island stays a plain owned value.
+// UV-island data model for paint-BVH pixel extraction.
+//
+// Primitives sharing a UV edge belong to one island. Polygons enter
+// as corner triangles. This header unit owns the types and the
+// geometry queries that need only the island itself; construction,
+// border extraction/extension and mask rasterization are in the
+// companion `.cc` unit. Linked border edges use indices instead of
+// pointers, so an island stays a plain owned value.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_uv_islands.hh";
 pub const ORIGINAL_LINES: usize = 311;

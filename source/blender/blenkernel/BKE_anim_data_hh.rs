@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_data.hh` (commit 7d892b4e).
-//! Animation data attached to data-blocks: actions, drivers, NLA.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_anim_data.hh` (commit 7d892b4e).
+// Animation data attached to data-blocks: actions, drivers, NLA.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_anim_data.hh";
 pub const ORIGINAL_LINES: u32 = 220;
 pub const STATUS: &str = "written-partial: AnimData/ID reduced to action+drivers+fcurves; library override and blend IO are placeholders, action slots cache is a flag";

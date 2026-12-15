@@ -1,8 +1,8 @@
-//! Grease-pencil fill grouping: curves sharing a non-zero `fill_id`
-//! form one filled shape; id 0 means "no fill".
-//!
-//! Self-contained conversion. Index masks are sorted `Vec<i32>` here,
-//! point/curve conversion uses explicit point offsets per curve.
+// Grease-pencil fill grouping: curves sharing a non-zero `fill_id`
+// form one filled shape; id 0 means "no fill".
+//
+// Self-contained conversion. Index masks are sorted `Vec<i32>` here,
+// point/curve conversion uses explicit point offsets per curve.
 
 use std::collections::{HashMap, HashSet};
 

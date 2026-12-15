@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `EditMesh`: the edit-mode mesh wrapper — creation/copying, loop
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_editmesh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `EditMesh`: the edit-mode mesh wrapper — creation/copying, loop
 /// triangle tessellation (with partial-update ranges), vertex
 /// coordinate extraction and object vert-reference remapping.
 /// Omission: BMesh operators, shape-key and orig-index layers.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_editmesh.hh";

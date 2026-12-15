@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_ccg.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! CCG (Catmull-Clark grid) subdivision data and coordinate math.
-//! Omissions: OpenSubdiv evaluation, mask painting and mesh building;
-//! grid indexing, adjacency and hidden-vert iteration are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_ccg.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// CCG (Catmull-Clark grid) subdivision data and coordinate math.
+// Omissions: OpenSubdiv evaluation, mask painting and mesh building;
+// grid indexing, adjacency and hidden-vert iteration are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_ccg.hh";
 pub const ORIGINAL_LINES: u32 = 385;

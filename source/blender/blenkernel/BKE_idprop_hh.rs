@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_idprop.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! IDProperty custom properties: typed values, groups, arrays, UI data, coercion, sync/merge and serialization conversion.
-//! Omissions: blend read/write, struct-type registry payloads and RNA; ID pointers are names, serialization is a local value enum.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_idprop.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// IDProperty custom properties: typed values, groups, arrays, UI data, coercion, sync/merge and serialization conversion.
+// Omissions: blend read/write, struct-type registry payloads and RNA; ID pointers are names, serialization is a local value enum.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_idprop.hh";
 pub const ORIGINAL_LINES: u32 = 625;

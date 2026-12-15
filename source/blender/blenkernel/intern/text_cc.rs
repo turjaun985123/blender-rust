@@ -1,12 +1,12 @@
-//! Text data-block and text-editor operations: line storage, cursor
-//! movement (UTF-8 aware, tab-aware), selection, insertion/deletion,
-//! word operations, find, comment/indent, line moving, buffer
-//! import/export with cleanup, and identifier classification.
-//!
-//! Cursor model mirrors the original: `cur` is one end of the
-//! selection, `sel` is the active end that moves when extending.
-//! Offsets are byte offsets into the line, always on char boundaries.
-//! Flag values verified against DNA_text_types.h.
+// Text data-block and text-editor operations: line storage, cursor
+// movement (UTF-8 aware, tab-aware), selection, insertion/deletion,
+// word operations, find, comment/indent, line moving, buffer
+// import/export with cleanup, and identifier classification.
+//
+// Cursor model mirrors the original: `cur` is one end of the
+// selection, `sel` is the active end that moves when extending.
+// Offsets are byte offsets into the line, always on char boundaries.
+// Flag values verified against DNA_text_types.h.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/text.cc";
 pub const ORIGINAL_LINES: u32 = 2400;

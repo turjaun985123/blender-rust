@@ -1,5 +1,5 @@
-//! Types for multires unsubdivide ("rebuild subdivisions"): recovering a
-//! coarser base mesh plus displacement grids from a subdivided mesh.
+// Types for multires unsubdivide ("rebuild subdivisions"): recovering a
+// coarser base mesh plus displacement grids from a subdivided mesh.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_unsubdivide.hh";
 pub const ORIGINAL_LINES: usize = 82;

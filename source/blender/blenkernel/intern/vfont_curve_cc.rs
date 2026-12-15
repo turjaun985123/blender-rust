@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/vfont_curve.cc`.
-//! Converting text to curve geometry: glyph cache lookup with placeholder
-//! fallback, character building (shear/rotation/smallcaps/offset), underline
-//! shapes, and the text layout engine (word wrap, alignment, text boxes,
-//! scale-to-fit bisection, cursor and selection boxes).
-//!
-//! Self-contained kernel: glyph outlines come from an injected cache
-//! (FreeType in production). Named omissions: text-on-curve deformation,
-//! exact upstream line-breaking minutiae (simplified wrap with the same
-//! inputs/outputs), depsgraph/Object plumbing.
+// Rust port of upstream `source/blender/blenkernel/intern/vfont_curve.cc`.
+// Converting text to curve geometry: glyph cache lookup with placeholder
+// fallback, character building (shear/rotation/smallcaps/offset), underline
+// shapes, and the text layout engine (word wrap, alignment, text boxes,
+// scale-to-fit bisection, cursor and selection boxes).
+//
+// Self-contained kernel: glyph outlines come from an injected cache
+// (FreeType in production). Named omissions: text-on-curve deformation,
+// exact upstream line-breaking minutiae (simplified wrap with the same
+// inputs/outputs), depsgraph/Object plumbing.
 
 use std::collections::HashMap;
 use std::sync::RwLock;

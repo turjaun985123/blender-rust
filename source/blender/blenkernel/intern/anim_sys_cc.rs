@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_sys.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! The animation system evaluator: keying sets, RNA-path read/write with
-//! type coercion, F-Curve/driver/action evaluation, and the NLA stack —
-//! strip selection by time (extend modes, muted, influence), strip-time
-//! mapping (scale/repeat/reverse), channel snapshots with blend/combine
-//! modes and their exact inverses (for keyframe remapping), transition and
-//! meta strips, tweak/action-track synthesis, domain flushing back to
-//! properties, overrides, and time markers.
-//! Omissions: RNA/depsgraph are a local property store ([`AnimTarget`]);
-//! F-Curve evaluation is linear between keys and driver values are supplied
-//! pre-evaluated; F-Modifiers are value/time transforms from a small enum
-//! instead of the full modifier stack; .blend I/O is snapshot structs.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_sys.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// The animation system evaluator: keying sets, RNA-path read/write with
+// type coercion, F-Curve/driver/action evaluation, and the NLA stack —
+// strip selection by time (extend modes, muted, influence), strip-time
+// mapping (scale/repeat/reverse), channel snapshots with blend/combine
+// modes and their exact inverses (for keyframe remapping), transition and
+// meta strips, tweak/action-track synthesis, domain flushing back to
+// properties, overrides, and time markers.
+// Omissions: RNA/depsgraph are a local property store ([`AnimTarget`]);
+// F-Curve evaluation is linear between keys and driver values are supplied
+// pre-evaluated; F-Modifiers are value/time transforms from a small enum
+// instead of the full modifier stack; .blend I/O is snapshot structs.
 
 use std::collections::{HashMap, HashSet};
 

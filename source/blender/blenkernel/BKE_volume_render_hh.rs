@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_render.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Dense-float grid extraction, wireframe/selection-surface callbacks
-//! and density scale for rendering. Omissions: OpenVDB sampling;
-//! dense grid storage and density-scale math ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_render.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Dense-float grid extraction, wireframe/selection-surface callbacks
+// and density scale for rendering. Omissions: OpenVDB sampling;
+// dense grid storage and density-scale math ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_render.hh";
 pub const ORIGINAL_LINES: u32 = 60;

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_preferences.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! User preferences: asset libraries (local/project/remote/extension),
-//! extension repositories and asset-shelf settings.
-//! Omissions: UserDef DNA storage and blend read/write; records and
-//! lookup/validation logic are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_preferences.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// User preferences: asset libraries (local/project/remote/extension),
+// extension repositories and asset-shelf settings.
+// Omissions: UserDef DNA storage and blend read/write; records and
+// lookup/validation logic are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_preferences.h";
 pub const ORIGINAL_LINES: u32 = 293;

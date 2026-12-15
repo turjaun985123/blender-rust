@@ -1,7 +1,7 @@
-//! Internal declarations shared between paint-BVH units.
-//! Upstream this header only declares ray/face helpers (defined in
-//! pbvh.cc) and BMesh helpers (pbvh_bmesh.cc); here that surface is a
-//! trait plus the small value types its signatures need.
+// Internal declarations shared between paint-BVH units.
+// Upstream this header only declares ray/face helpers (defined in
+// pbvh.cc) and BMesh helpers (pbvh_bmesh.cc); here that surface is a
+// trait plus the small value types its signatures need.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_intern.hh";
 pub const ORIGINAL_LINES: usize = 58;

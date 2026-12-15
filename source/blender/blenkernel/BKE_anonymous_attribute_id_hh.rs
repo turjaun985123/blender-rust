@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_anonymous_attribute_id.hh` (commit 7d892b4e).
-//! Anonymous attribute name detection (`.a_` prefix) and its filter.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_anonymous_attribute_id.hh` (commit 7d892b4e).
+// Anonymous attribute name detection (`.a_` prefix) and its filter.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_anonymous_attribute_id.hh";
 pub const ORIGINAL_LINES: u32 = 40;
 pub const STATUS: &str = "written";

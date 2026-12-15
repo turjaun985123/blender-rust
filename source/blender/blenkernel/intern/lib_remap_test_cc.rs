@@ -1,9 +1,9 @@
-//! Tests for ID remapping: embedded IDs, remap-to-self, user refcounting
-//! and never-null handling, mirroring the upstream fixtures (material
-//! with embedded node tree; mesh/object pairs).
-//!
-//! Self-contained: a small graph remapper stands in for Main and the
-//! per-type foreach_id callbacks, exercising the same slot decisions.
+// Tests for ID remapping: embedded IDs, remap-to-self, user refcounting
+// and never-null handling, mirroring the upstream fixtures (material
+// with embedded node tree; mesh/object pairs).
+//
+// Self-contained: a small graph remapper stands in for Main and the
+// per-type foreach_id callbacks, exercising the same slot decisions.
 
 use std::collections::HashSet;
 

@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound_sample.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Frequency sampler over a sound (windowed FFT magnitude queries).
-//! Omissions: Audaspace reader cache; windowing, interpolation and
-//! cumulative-amplitude sampling are implemented over supplied spectra.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound_sample.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Frequency sampler over a sound (windowed FFT magnitude queries).
+// Omissions: Audaspace reader cache; windowing, interpolation and
+// cumulative-amplitude sampling are implemented over supplied spectra.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_sound_sample.hh";
 pub const ORIGINAL_LINES: u32 = 133;

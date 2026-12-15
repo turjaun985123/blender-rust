@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Paint/sculpt settings access, palettes, paint curves, brush
-//! selection, symmetry areas, stroke tracking and SculptSession.
-//! Omissions: DNA Paint/Brush/Palette storage, BMesh/SubdivCCG/PBVH
-//! payloads, asset-system brush lookup; records + logic are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Paint/sculpt settings access, palettes, paint curves, brush
+// selection, symmetry areas, stroke tracking and SculptSession.
+// Omissions: DNA Paint/Brush/Palette storage, BMesh/SubdivCCG/PBVH
+// payloads, asset-system brush lookup; records + logic are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_paint.hh";
 pub const ORIGINAL_LINES: u32 = 656;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_query.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Library ID query: foreach-ID walking flags, usage tests and unused-ID tagging.
-//! Omissions: per-type foreach callbacks and Main; IDs declare their used ID names with callback flags.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_lib_query.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Library ID query: foreach-ID walking flags, usage tests and unused-ID tagging.
+// Omissions: per-type foreach callbacks and Main; IDs declare their used ID names with callback flags.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_lib_query.hh";
 pub const ORIGINAL_LINES: u32 = 518;

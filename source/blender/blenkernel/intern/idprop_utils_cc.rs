@@ -1,6 +1,6 @@
-//! Rust conversion of `idprop_utils.cc`: Python-literal representation
-//! (`IDP_repr*`) and type naming (`IDP_type_str`) for ID properties.
-//! Self-contained: property model and ID plural table duplicated locally.
+// Rust conversion of `idprop_utils.cc`: Python-literal representation
+// (`IDP_repr*`) and type naming (`IDP_type_str`) for ID properties.
+// Self-contained: property model and ID plural table duplicated locally.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/idprop_utils.cc";
 pub const ORIGINAL_LINES: u32 = 365;

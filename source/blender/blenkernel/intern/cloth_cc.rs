@@ -1,13 +1,13 @@
-//! Rust port of `source/blender/blenkernel/intern/cloth.cc`.
-//! Cloth object construction from a mesh: vertex-group application,
-//! spring network building (structural / shear / bending incl. angular
-//! bend springs across shared edges / sewing / goal / internal),
-//! spring stiffness + rest-length updates, shrink factors, hair-frame
-//! parallel transport, bounds tree over cloth tris, and an explicit
-//! Verlet step standing in for the solver call.
-//! Omitted (named): implicit solver, point-cache IO, collision
-//! response, effectors, hair bending-target dynamics, modifier
-//! evaluation/depsgraph plumbing.
+// Rust port of `source/blender/blenkernel/intern/cloth.cc`.
+// Cloth object construction from a mesh: vertex-group application,
+// spring network building (structural / shear / bending incl. angular
+// bend springs across shared edges / sewing / goal / internal),
+// spring stiffness + rest-length updates, shrink factors, hair-frame
+// parallel transport, bounds tree over cloth tris, and an explicit
+// Verlet step standing in for the solver call.
+// Omitted (named): implicit solver, point-cache IO, collision
+// response, effectors, hair bending-target dynamics, modifier
+// evaluation/depsgraph plumbing.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/cloth.cc";
 pub const ORIGINAL_LINES: u32 = 1919;
 pub const STATUS: &str = "written-partial";

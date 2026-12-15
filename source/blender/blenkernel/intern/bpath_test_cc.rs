@@ -1,11 +1,11 @@
-//! Rust mirror of upstream `bpath_test.cc` (commit 7d892b4e): the
-//! `BPathTest` fixture exercising relative rebase, relative/absolute
-//! conversion and path-list backup/restore over a `Text` and a `MovieClip`
-//! data-block.
-//!
-//! Self-contained: the small path model below reproduces the `//`
-//! blend-relative semantics the upstream tests assert (the full traversal
-//! implementation lives in `bpath_cc.rs`).
+// Rust mirror of upstream `bpath_test.cc` (commit 7d892b4e): the
+// `BPathTest` fixture exercising relative rebase, relative/absolute
+// conversion and path-list backup/restore over a `Text` and a `MovieClip`
+// data-block.
+//
+// Self-contained: the small path model below reproduces the `//`
+// blend-relative semantics the upstream tests assert (the full traversal
+// implementation lives in `bpath_cc.rs`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bpath_test.cc";

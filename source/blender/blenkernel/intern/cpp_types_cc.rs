@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/cpp_types.cc` (commit 7d892b4e).
-//! One-time registration of the C++-type descriptors blenkernel/nodes code
-//! looks up by type identity. Here type identity is the registered name
-//! (the self-contained stand-in for `BLI_CPP_TYPE_REGISTER`'s typeid key);
-//! the registered set and flags match upstream exactly, including the
-//! OpenVDB-gated volume-grid types (behind `with_openvdb`).
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/cpp_types.cc` (commit 7d892b4e).
+// One-time registration of the C++-type descriptors blenkernel/nodes code
+// looks up by type identity. Here type identity is the registered name
+// (the self-contained stand-in for `BLI_CPP_TYPE_REGISTER`'s typeid key);
+// the registered set and flags match upstream exactly, including the
+// OpenVDB-gated volume-grid types (behind `with_openvdb`).
 use std::sync::{Mutex, OnceLock};
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/cpp_types.cc";

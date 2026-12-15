@@ -1,6 +1,6 @@
-//! Implementation of the reusable sound-reader cache: a mutex-guarded
-//! idle pool capped at two readers, leases that return their reader on
-//! drop, and discard for readers left in an invalid state.
+// Implementation of the reusable sound-reader cache: a mutex-guarded
+// idle pool capped at two readers, leases that return their reader on
+// drop, and discard for readers left in an invalid state.
 
 use std::sync::{Arc, Mutex};
 

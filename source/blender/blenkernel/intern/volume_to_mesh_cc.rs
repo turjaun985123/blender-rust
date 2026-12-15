@@ -1,10 +1,10 @@
-//! Converting a scalar volume grid to a triangle/quad mesh.
-//!
-//! Resolution handling (grid / voxel-amount / voxel-size), the
-//! mesh-filling step with reversed winding, and edge derivation
-//! follow the upstream structure.  The isosurface itself is a
-//! marching-tetrahedra kernel over a dense scalar grid instead of
-//! OpenVDB's adaptive dual contouring, so output is triangles only.
+// Converting a scalar volume grid to a triangle/quad mesh.
+//
+// Resolution handling (grid / voxel-amount / voxel-size), the
+// mesh-filling step with reversed winding, and edge derivation
+// follow the upstream structure.  The isosurface itself is a
+// marching-tetrahedra kernel over a dense scalar grid instead of
+// OpenVDB's adaptive dual contouring, so output is triangles only.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/volume_to_mesh.cc";
 pub const ORIGINAL_LINES: usize = 215;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_version.h` (commit 7d892b4e).
-//! Blender version constants and version strings.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_version.h` (commit 7d892b4e).
+// Blender version constants and version strings.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_version.h";
 pub const ORIGINAL_LINES: u32 = 74;
 pub const STATUS: &str = "written";

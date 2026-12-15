@@ -1,6 +1,6 @@
-//! Catmull-Rom curve evaluation: basis weights, segment evaluation
-//! and attribute interpolation, cyclic and non-cyclic, including the
-//! one- and two-point special cases.
+// Catmull-Rom curve evaluation: basis weights, segment evaluation
+// and attribute interpolation, cyclic and non-cyclic, including the
+// one- and two-point special cases.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_catmull_rom.cc";
 pub const ORIGINAL_LINES: u32 = 171;

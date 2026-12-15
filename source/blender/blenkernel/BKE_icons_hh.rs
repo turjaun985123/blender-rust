@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_icons.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Icon registry: dynamic icon ids for IDs, previews, image buffers, geometry and studio lights.
-//! Omissions: ImBuf/PreviewImage/StudioLight payloads and GPU rasterisation; buffers are byte vectors, geometry rasterisation is a bounds-checked copy.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_icons.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Icon registry: dynamic icon ids for IDs, previews, image buffers, geometry and studio lights.
+// Omissions: ImBuf/PreviewImage/StudioLight payloads and GPU rasterisation; buffers are byte vectors, geometry rasterisation is a bounds-checked copy.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_icons.hh";
 pub const ORIGINAL_LINES: u32 = 187;

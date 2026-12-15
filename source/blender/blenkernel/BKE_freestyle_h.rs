@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_freestyle.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Freestyle NPR rendering configuration: line sets with selection
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_freestyle.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Freestyle NPR rendering configuration: line sets with selection
 /// criteria and style modules, per view layer.
 /// Omission: the Freestyle stroke rendering engine itself.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_freestyle.h";

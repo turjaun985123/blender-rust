@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/file_handler_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! The upstream gtest cases (add/find/remove/label_with_extensions)
-//! as `#[cfg(test)]` tests. Self-contained: a minimal local copy of
-//! the registry/label logic under test lives here, since sibling
-//! modules are not wired together yet. Upstream's tests share one
-//! process-global registry across cases in order; here each test
-//! builds its own registry with the same sequence of operations.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/file_handler_test.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// The upstream gtest cases (add/find/remove/label_with_extensions)
+// as `#[cfg(test)]` tests. Self-contained: a minimal local copy of
+// the registry/label logic under test lives here, since sibling
+// modules are not wired together yet. Upstream's tests share one
+// process-global registry across cases in order; here each test
+// builds its own registry with the same sequence of operations.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/file_handler_test.cc";
 pub const ORIGINAL_LINES: u32 = 166;

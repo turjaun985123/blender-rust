@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Scene API: frame/time, playback range, render settings helpers,
-//! multiview, markers, orientation slots, duplication.
-//! Omissions: depsgraph update, collections/view-layer storage and
-//! render engine queries (name-based checks only).
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Scene API: frame/time, playback range, render settings helpers,
+// multiview, markers, orientation slots, duplication.
+// Omissions: depsgraph update, collections/view-layer storage and
+// render engine queries (name-based checks only).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_scene.hh";
 pub const ORIGINAL_LINES: u32 = 370;

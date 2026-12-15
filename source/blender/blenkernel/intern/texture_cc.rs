@@ -1,10 +1,10 @@
-//! Legacy texture data-block handling: Tex/MTex defaults, texture
-//! mapping matrix construction, colour mapping defaults, MTex slot
-//! management on linestyle/particle/brush owners, and texture value
-//! evaluation dispatch.
-//!
-//! Constants verified against DNA_texture_types.h,
-//! DNA_material_types.h and DNA_linestyle_types.h.
+// Legacy texture data-block handling: Tex/MTex defaults, texture
+// mapping matrix construction, colour mapping defaults, MTex slot
+// management on linestyle/particle/brush owners, and texture value
+// evaluation dispatch.
+//
+// Constants verified against DNA_texture_types.h,
+// DNA_material_types.h and DNA_linestyle_types.h.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/texture.cc";
 pub const ORIGINAL_LINES: u32 = 677;

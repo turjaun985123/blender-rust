@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_interface.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Node-tree interface runtime cache and static socket subtype table.
-//! Omissions: DNA item structs (items are id records), RNA subtype
-//! registration; the subtype table is abbreviated to representative
-//! entries per base type rather than every upstream row.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_interface.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Node-tree interface runtime cache and static socket subtype table.
+// Omissions: DNA item structs (items are id records), RNA subtype
+// registration; the subtype table is abbreviated to representative
+// entries per base type rather than every upstream row.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_interface.hh";
 pub const ORIGINAL_LINES: u32 = 378;

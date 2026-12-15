@@ -1,10 +1,10 @@
-//! Rust mirror of upstream `blender_project_config.h` (commit 7d892b4e).
-//!
-//! The upstream header is only a forward declaration of `Main` inside the
-//! `blender` namespace (plus `<string>`); the actual project-config API is
-//! declared in `BKE_blender_project.hh` and implemented in
-//! `blender_project_config.cc`. This file therefore only provides the opaque
-//! `Main` marker type that config code refers to.
+// Rust mirror of upstream `blender_project_config.h` (commit 7d892b4e).
+//
+// The upstream header is only a forward declaration of `Main` inside the
+// `blender` namespace (plus `<string>`); the actual project-config API is
+// declared in `BKE_blender_project.hh` and implemented in
+// `blender_project_config.cc`. This file therefore only provides the opaque
+// `Main` marker type that config code refers to.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_project_config.h";

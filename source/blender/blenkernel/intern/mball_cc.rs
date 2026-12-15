@@ -1,7 +1,7 @@
-//! MetaBall data-block logic: element creation with upstream defaults,
-//! display radius, basis/group queries, bounds/centers, transforms and
-//! selection operations. Object/Main/depsgraph interaction is represented
-//! by small local stand-ins (name + data reference).
+// MetaBall data-block logic: element creation with upstream defaults,
+// display radius, basis/group queries, bounds/centers, transforms and
+// selection operations. Object/Main/depsgraph interaction is represented
+// by small local stand-ins (name + data reference).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mball.cc";
 pub const ORIGINAL_LINES: usize = 686;

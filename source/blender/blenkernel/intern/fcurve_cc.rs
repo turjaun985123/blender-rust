@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/fcurve.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! F-Curve data and operations: create/copy/find, keyframe binary
-//! search, bounds/range/keyed frames, active keyframe, status checks,
-//! sampling, cycle detection, handle recalculation, sorting, bezier
-//! correction/subdivision, key deletion/merging/deduplication, and
-//! evaluation (constant/linear/bezier/easing interpolation,
-//! extrapolation, sampled curves, modifier stack).
-//! Omissions: RNA path resolution and NLA/driver plumbing are plain
-//! strings/flags; modifier evaluation covers generator, function
-//! generator, cycles, limits, stepped and noise (envelope is a
-//! pass-through); auto handles use the standard clamped-slope rule
-//! rather than the full NURB handle solver; .blend I/O is a snapshot
-//! struct, not the binary format.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/fcurve.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// F-Curve data and operations: create/copy/find, keyframe binary
+// search, bounds/range/keyed frames, active keyframe, status checks,
+// sampling, cycle detection, handle recalculation, sorting, bezier
+// correction/subdivision, key deletion/merging/deduplication, and
+// evaluation (constant/linear/bezier/easing interpolation,
+// extrapolation, sampled curves, modifier stack).
+// Omissions: RNA path resolution and NLA/driver plumbing are plain
+// strings/flags; modifier evaluation covers generator, function
+// generator, cycles, limits, stepped and noise (envelope is a
+// pass-through); auto handles use the standard clamped-slope rule
+// rather than the full NURB handle solver; .blend I/O is a snapshot
+// struct, not the binary format.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/fcurve.cc";
 pub const ORIGINAL_LINES: u32 = 2754;

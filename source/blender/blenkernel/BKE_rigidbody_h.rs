@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_rigidbody.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Rigid-body world/objects/constraints interface.
-//! Omissions: Bullet dynamics world and depsgraph sync; records,
-//! validation, volume/center-of-mass and cache state are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_rigidbody.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Rigid-body world/objects/constraints interface.
+// Omissions: Bullet dynamics world and depsgraph sync; records,
+// validation, volume/center-of-mass and cache state are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_rigidbody.h";
 pub const ORIGINAL_LINES: u32 = 246;

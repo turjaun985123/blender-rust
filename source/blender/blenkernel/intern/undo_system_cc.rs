@@ -1,7 +1,7 @@
-//! Generic undo system: a registry of undo types (memfile, sculpt,
-//! text, ...) and a step stack that encodes/decodes through the
-//! type callbacks, with grouping, skip steps, and step/memory
-//! limits.
+// Generic undo system: a registry of undo types (memfile, sculpt,
+// text, ...) and a step stack that encodes/decodes through the
+// type callbacks, with grouping, skip steps, and step/memory
+// limits.
 
 use std::rc::Rc;
 

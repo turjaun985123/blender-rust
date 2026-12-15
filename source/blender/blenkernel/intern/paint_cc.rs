@@ -1,11 +1,11 @@
-//! Paint system core: palettes, paint curves, per-mode paint settings,
-//! brush selection (including essentials-library defaults), overlay
-//! invalidation, stroke tracking, colour jitter, rake rotation and the
-//! sculpt-session bookkeeping that does not need the depsgraph/PBVH.
-//!
-//! Neighbour types (Brush, ToolSettings, Object, CurveMapping, asset
-//! references) are duplicated in minimal form. Brushes are identified by
-//! name + mode mask instead of ID pointers.
+// Paint system core: palettes, paint curves, per-mode paint settings,
+// brush selection (including essentials-library defaults), overlay
+// invalidation, stroke tracking, colour jitter, rake rotation and the
+// sculpt-session bookkeeping that does not need the depsgraph/PBVH.
+//
+// Neighbour types (Brush, ToolSettings, Object, CurveMapping, asset
+// references) are duplicated in minimal form. Brushes are identified by
+// name + mode mask instead of ID pointers.
 
 use std::sync::Arc;
 

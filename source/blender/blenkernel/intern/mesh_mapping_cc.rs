@@ -1,6 +1,6 @@
-//! Mesh connectivity mapping: inverted index maps (vertex to faces,
-//! edge to corners, ...), UV-vertex grouping, smooth groups and UV
-//! islands built by flood-filling faces across non-boundary edges.
+// Mesh connectivity mapping: inverted index maps (vertex to faces,
+// edge to corners, ...), UV-vertex grouping, smooth groups and UV
+// islands built by flood-filling faces across non-boundary edges.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_mapping.cc";
 pub const ORIGINAL_LINES: usize = 937;

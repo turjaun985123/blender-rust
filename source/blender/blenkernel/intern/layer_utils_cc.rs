@@ -1,10 +1,10 @@
-//! Collecting objects/bases from a view layer: selected, in a given mode,
-//! optionally de-duplicated by object data, optionally filtered.
-//!
-//! Bases and objects are arena indices.  Visibility/selection/mode state is
-//! carried on the records below; the upstream `ID_TAG_DOIT` marking trick
-//! for unique-data filtering becomes an explicit seen-set here (same result,
-//! no tag side effects).
+// Collecting objects/bases from a view layer: selected, in a given mode,
+// optionally de-duplicated by object data, optionally filtered.
+//
+// Bases and objects are arena indices.  Visibility/selection/mode state is
+// carried on the records below; the upstream `ID_TAG_DOIT` marking trick
+// for unique-data filtering becomes an explicit seen-set here (same result,
+// no tag side effects).
 
 use std::collections::HashSet;
 

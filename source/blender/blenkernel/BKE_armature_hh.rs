@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_armature.hh` (commit 7d892b4e).
-//! Armature bones, edit bones, pose evaluation, bone roll math.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_armature.hh` (commit 7d892b4e).
+// Armature bones, edit bones, pose evaluation, bone roll math.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_armature.hh";
 pub const ORIGINAL_LINES: u32 = 788;
 pub const STATUS: &str = "written-partial: bones are a flat list with parent indices; pose evaluation composes parent*channel matrices without constraints/IK, bbone spline parameters are data only";

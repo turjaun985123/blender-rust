@@ -1,7 +1,7 @@
-//! Sound data-blocks and scene audio: runtime generations, framed audio
-//! animation cache (automatic/explicit), recording of sequence state for
-//! render mixdown, device lifecycle, waveform extraction, and the FFT
-//! frequency sampler used by the Sample Sound node.
+// Sound data-blocks and scene audio: runtime generations, framed audio
+// animation cache (automatic/explicit), recording of sequence state for
+// render mixdown, device lifecycle, waveform extraction, and the FFT
+// frequency sampler used by the Sample Sound node.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Mutex, Weak};

@@ -1,12 +1,12 @@
-//! Node-tree update: change tagging (`BKE_ntree_update_tag_*`), tree
-//! relations (group users, modifier/strip/compositor users), update
-//! ordering so used trees update before their users, and the per-tree
-//! update pass — socket link/use tags, individual node updates,
-//! internal (mute) links by type priority, socket values, runtime
-//! flag propagation, menu enum propagation, socket shapes, link
-//! validation, output-change detection, nested node references and
-//! panel toggle names. Interface/output changes propagate to
-//! dependent trees and modifier interfaces.
+// Node-tree update: change tagging (`BKE_ntree_update_tag_*`), tree
+// relations (group users, modifier/strip/compositor users), update
+// ordering so used trees update before their users, and the per-tree
+// update pass — socket link/use tags, individual node updates,
+// internal (mute) links by type priority, socket values, runtime
+// flag propagation, menu enum propagation, socket shapes, link
+// validation, output-change detection, nested node references and
+// panel toggle names. Interface/output changes propagate to
+// dependent trees and modifier interfaces.
 
 use std::collections::{HashMap, HashSet};
 

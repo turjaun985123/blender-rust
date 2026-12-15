@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Legacy `Curve`/`Nurb` data: Bezier and B-spline splines, handle
-//! calculation, knot generation/validation, length and bounds queries,
-//! bevel/profile helpers and coordinate extraction.
-//! Omissions: text curves, edit-mode key indexing, modifier deformation
-//! and depsgraph evaluation; splines are owned vectors.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curve.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Legacy `Curve`/`Nurb` data: Bezier and B-spline splines, handle
+// calculation, knot generation/validation, length and bounds queries,
+// bevel/profile helpers and coordinate extraction.
+// Omissions: text curves, edit-mode key indexing, modifier deformation
+// and depsgraph evaluation; splines are owned vectors.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curve.hh";

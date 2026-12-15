@@ -1,8 +1,8 @@
-//! Ocean simulation state (internal layout).
-//!
-//! Parameter block plus spectral/spatial work arrays. FFTW plans and raw
-//! buffers become owned `Vec`s; a read/write lock guards concurrent
-//! sampling the way the upstream thread mutex did.
+// Ocean simulation state (internal layout).
+//
+// Parameter block plus spectral/spatial work arrays. FFTW plans and raw
+// buffers become owned `Vec`s; a read/write lock guards concurrent
+// sampling the way the upstream thread mutex did.
 
 use std::sync::RwLock;
 

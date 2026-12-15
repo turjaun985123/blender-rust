@@ -1,12 +1,12 @@
-//! View layers: the layer-collection tree mirroring a scene's collections,
-//! object bases with selection/visibility state, syncing, isolation,
-//! iterators, AOVs and light groups.
-//!
-//! Collections and objects live in arenas referenced by index; the layer
-//! tree is an owned recursive structure.  Sync rebuilds the tree from the
-//! collection hierarchy while preserving per-collection flags and
-//! per-object base state, then recomputes base flags from collection and
-//! object restrictions.
+// View layers: the layer-collection tree mirroring a scene's collections,
+// object bases with selection/visibility state, syncing, isolation,
+// iterators, AOVs and light groups.
+//
+// Collections and objects live in arenas referenced by index; the layer
+// tree is an owned recursive structure.  Sync rebuilds the tree from the
+// collection hierarchy while preserving per-collection flags and
+// per-object base state, then recomputes base flags from collection and
+// object restrictions.
 
 use std::collections::{HashMap, HashSet};
 

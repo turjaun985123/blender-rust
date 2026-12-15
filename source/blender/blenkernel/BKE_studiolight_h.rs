@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_studiolight.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Studio-light (HDRI/matcap/solid) registry. Omissions: GPU textures,
-//! icon rendering and file loading; flags, lookup and defaults ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_studiolight.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Studio-light (HDRI/matcap/solid) registry. Omissions: GPU textures,
+// icon rendering and file loading; flags, lookup and defaults ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_studiolight.h";
 pub const ORIGINAL_LINES: u32 = 129;

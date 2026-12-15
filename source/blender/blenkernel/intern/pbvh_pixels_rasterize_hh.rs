@@ -1,7 +1,7 @@
-//! Watertight triangle rasterization in image-pixel space.
-//! Edge functions use canonically ordered endpoints, so neighbours
-//! sharing an edge evaluate it identically and a pixel centre on the
-//! shared edge is claimed by exactly one triangle.
+// Watertight triangle rasterization in image-pixel space.
+// Edge functions use canonically ordered endpoints, so neighbours
+// sharing an edge evaluate it identically and a pixel centre on the
+// shared edge is claimed by exactly one triangle.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_pixels_rasterize.hh";
 pub const ORIGINAL_LINES: usize = 85;

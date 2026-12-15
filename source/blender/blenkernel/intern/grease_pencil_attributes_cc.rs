@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/grease_pencil_attributes.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! The attribute accessor function table for a Grease Pencil data-block.
-//! Only the layer domain is supported; the builtin-attribute table, the
-//! changed-tag table and the array-storage-required set are all empty
-//! upstream, and they are empty here too (the tables are fields so the
-//! generic logic stays testable, but [`get_attribute_accessor_functions`]
-//! returns them empty exactly like the original). Attribute values are an
-//! owned typed enum instead of the generic `GList`/`GVArray` machinery.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/grease_pencil_attributes.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// The attribute accessor function table for a Grease Pencil data-block.
+// Only the layer domain is supported; the builtin-attribute table, the
+// changed-tag table and the array-storage-required set are all empty
+// upstream, and they are empty here too (the tables are fields so the
+// generic logic stays testable, but [`get_attribute_accessor_functions`]
+// returns them empty exactly like the original). Attribute values are an
+// owned typed enum instead of the generic `GList`/`GVArray` machinery.
 
 use std::collections::{HashMap, HashSet};
 

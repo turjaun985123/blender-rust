@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_object_deform.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Vertex-group (deform group) management on objects.
-//! Omissions: DNA Object/MDeformVert storage; groups and per-vertex
-//! weights are plain records, lock/mirror logic is ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_object_deform.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Vertex-group (deform group) management on objects.
+// Omissions: DNA Object/MDeformVert storage; groups and per-vertex
+// weights are plain records, lock/mirror logic is ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_object_deform.h";
 pub const ORIGINAL_LINES: u32 = 169;

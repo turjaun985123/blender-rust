@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_update.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Tagging node trees/nodes/sockets/links as needing updates.
-//! Omissions: Main/depsgraph propagation; tags accumulate in a record.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_update.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Tagging node trees/nodes/sockets/links as needing updates.
+// Omissions: Main/depsgraph propagation; tags accumulate in a record.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_update.hh";
 pub const ORIGINAL_LINES: u32 = 110;

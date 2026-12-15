@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/anim_data_bmain_utils.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! One function: walk every ID list in `Main` that can carry `AnimData`, in
-//! upstream order, invoking a callback for each ID that actually has some.
-//! Textures, lights, materials, worlds and scenes additionally report the
-//! animation data of their embedded node tree, *before* their own. The DNA
-//! `Main`/`ID`/`AnimData` types are modelled locally so the traversal order
-//! and the embedded-tree rule are the real behaviour under test.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/anim_data_bmain_utils.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// One function: walk every ID list in `Main` that can carry `AnimData`, in
+// upstream order, invoking a callback for each ID that actually has some.
+// Textures, lights, materials, worlds and scenes additionally report the
+// animation data of their embedded node tree, *before* their own. The DNA
+// `Main`/`ID`/`AnimData` types are modelled locally so the traversal order
+// and the embedded-tree rule are the real behaviour under test.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/anim_data_bmain_utils.cc";
 pub const ORIGINAL_LINES: u32 = 137;

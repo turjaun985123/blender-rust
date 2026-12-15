@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_compositor.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Scene compositor effects list, frame cache with ranges/eviction, and
-//! viewport-compositor enablement queries.
-//! Omissions: node-tree execution, depsgraph relations and GPU viewport
-//! drawing; effects hold node-group names and used passes only.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_compositor.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Scene compositor effects list, frame cache with ranges/eviction, and
+// viewport-compositor enablement queries.
+// Omissions: node-tree execution, depsgraph relations and GPU viewport
+// drawing; effects hold node-group names and used passes only.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_compositor.hh";

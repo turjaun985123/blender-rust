@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_save.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Image/render saving options and entry points.
-//! Omissions: actual file encoding (ImBuf/EXR) and Main/Scene; saving validates options and records the target path.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_save.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Image/render saving options and entry points.
+// Omissions: actual file encoding (ImBuf/EXR) and Main/Scene; saving validates options and records the target path.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image_save.hh";
 pub const ORIGINAL_LINES: u32 = 86;

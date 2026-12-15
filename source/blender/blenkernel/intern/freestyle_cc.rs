@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/freestyle.cc` (commit 7d892b4e).
-//! Self-contained: ID references (collection group, line style, script) are
-//! modelled as handles with user counts, mirroring `id_us_plus/min`.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/freestyle.cc` (commit 7d892b4e).
+// Self-contained: ID references (collection group, line style, script) are
+// modelled as handles with user counts, mirroring `id_us_plus/min`.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/freestyle.cc";
 pub const ORIGINAL_LINES: u32 = 252;
 pub const STATUS: &str = "written";

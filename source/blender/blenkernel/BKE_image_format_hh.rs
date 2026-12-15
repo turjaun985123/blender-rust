@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_format.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Image format data: imtype classification, extensions, channels/depths and filepath construction.
-//! Omissions: ImBuf/OCIO and path-template engine; formats are a local table, templates support frame number substitution only.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_format.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Image format data: imtype classification, extensions, channels/depths and filepath construction.
+// Omissions: ImBuf/OCIO and path-template engine; formats are a local table, templates support frame number substitution only.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image_format.hh";
 pub const ORIGINAL_LINES: u32 = 152;

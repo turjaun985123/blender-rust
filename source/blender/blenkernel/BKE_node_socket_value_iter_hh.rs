@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_iter.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Recursive visiting/editing of values nested in socket values
-//! (fields, lists, geometry attributes).
-//! Omissions: GeometrySet/attribute traversal internals; the recursive
-//! visit protocol over a generic value tree is ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_socket_value_iter.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Recursive visiting/editing of values nested in socket values
+// (fields, lists, geometry attributes).
+// Omissions: GeometrySet/attribute traversal internals; the recursive
+// visit protocol over a generic value tree is ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_socket_value_iter.hh";
 pub const ORIGINAL_LINES: u32 = 82;

@@ -1,7 +1,7 @@
-//! Conversion from legacy curve data (Nurb/BezTriple/BPoint lists)
-//! to the modern Curves geometry attribute layout. DNA structs are
-//! plain data here; ID allocation and attribute storage are the
-//! named omission.
+// Conversion from legacy curve data (Nurb/BezTriple/BPoint lists)
+// to the modern Curves geometry attribute layout. DNA structs are
+// plain data here; ID allocation and attribute storage are the
+// named omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_legacy_convert.cc";
 pub const ORIGINAL_LINES: u32 = 249;

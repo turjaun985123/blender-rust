@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_autoexec.hh` (commit 7d892b4e).
-//! Trusted-path matching for automatic script execution in blend-files.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_autoexec.hh` (commit 7d892b4e).
+// Trusted-path matching for automatic script execution in blend-files.
 use std::path::{Path, PathBuf};
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_autoexec.hh";
 pub const ORIGINAL_LINES: u32 = 43;

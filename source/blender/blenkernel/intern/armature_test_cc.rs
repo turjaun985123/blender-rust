@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature_test.cc`.
-//!
-//! Upstream commit: 7d892b4e. Tests for `mat3_vec_to_roll`,
-//! `vec_roll_to_mat3_normalized` (flipped/-Y boundary, 90-degree cases,
-//! generic cases, roll, orthogonality sweeps near -Y), selected-bone
-//! finding, and armature/pose bone-index generation counts. The functions
-//! under test are implemented locally (files are self-contained) with the
-//! same math as the armature port; expected matrices are upstream values.
-//!
-//! Omissions (written-partial): Main/object datablock fixtures are reduced
-//! to plain bone/channel structs. Tests are `#[cfg(test)]`, not run in
-//! write-only mode.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature_test.cc`.
+//
+// Upstream commit: 7d892b4e. Tests for `mat3_vec_to_roll`,
+// `vec_roll_to_mat3_normalized` (flipped/-Y boundary, 90-degree cases,
+// generic cases, roll, orthogonality sweeps near -Y), selected-bone
+// finding, and armature/pose bone-index generation counts. The functions
+// under test are implemented locally (files are self-contained) with the
+// same math as the armature port; expected matrices are upstream values.
+//
+// Omissions (written-partial): Main/object datablock fixtures are reduced
+// to plain bone/channel structs. Tests are `#[cfg(test)]`, not run in
+// write-only mode.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature_test.cc";
 pub const ORIGINAL_LINES: u32 = 629;

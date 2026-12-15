@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_legacy_convert.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Converting legacy GPData / lineart modifiers to the current grease-pencil format.
-//! Omissions: Main, blend-file reports and DNA structs are local records; conversion copies the fields the header names.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_grease_pencil_legacy_convert.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Converting legacy GPData / lineart modifiers to the current grease-pencil format.
+// Omissions: Main, blend-file reports and DNA structs are local records; conversion copies the fields the header names.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_grease_pencil_legacy_convert.hh";
 pub const ORIGINAL_LINES: u32 = 44;

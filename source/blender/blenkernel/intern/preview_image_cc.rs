@@ -1,10 +1,10 @@
-//! Preview images: two icon sizes per data-block, deferred thumbnail
-//! loading, a name-keyed cache with user counting, and render-job state.
-//!
-//! Pixel buffers are owned `Vec<u32>` (RGBA8 packed). GPU textures, the icon
-//! registry, ImBuf thumbnail generation and blend IO are external; the
-//! thumbnail step is a caller-supplied loader that returns a decoded image,
-//! and this file performs the premultiply/scale-to-icon logic around it.
+// Preview images: two icon sizes per data-block, deferred thumbnail
+// loading, a name-keyed cache with user counting, and render-job state.
+//
+// Pixel buffers are owned `Vec<u32>` (RGBA8 packed). GPU textures, the icon
+// registry, ImBuf thumbnail generation and blend IO are external; the
+// thumbnail step is a caller-supplied loader that returns a decoded image,
+// and this file performs the premultiply/scale-to-icon logic around it.
 
 use std::collections::HashMap;
 

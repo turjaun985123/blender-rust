@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_to_mesh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Volume-to-mesh (marching cubes) settings and result data.
-//! Omissions: OpenVDB meshing; resolution modes, result data and
-//! mesh filling from verts/tris/quads are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_to_mesh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Volume-to-mesh (marching cubes) settings and result data.
+// Omissions: OpenVDB meshing; resolution modes, result data and
+// mesh filling from verts/tris/quads are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_to_mesh.hh";
 pub const ORIGINAL_LINES: u32 = 88;

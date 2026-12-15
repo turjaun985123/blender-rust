@@ -1,10 +1,10 @@
-//! Paint runtime state: construction/destruction.
-//!
-//! Upstream this file is only a default constructor and a destructor that
-//! frees the previous-brush asset reference. In Rust the owned
-//! `Option<AssetWeakReference>` frees itself on drop, so the work here is
-//! the type definition (duplicated from the paint types header) with its
-//! default values, plus small accessors for the previous-brush reference.
+// Paint runtime state: construction/destruction.
+//
+// Upstream this file is only a default constructor and a destructor that
+// frees the previous-brush asset reference. In Rust the owned
+// `Option<AssetWeakReference>` frees itself on drop, so the work here is
+// the type definition (duplicated from the paint types header) with its
+// default values, plus small accessors for the previous-brush reference.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/paint_runtime.cc";
 pub const ORIGINAL_LINES: u32 = 21;

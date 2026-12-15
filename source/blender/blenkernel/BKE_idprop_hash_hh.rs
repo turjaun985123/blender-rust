@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_idprop_hash.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Recursive value hashing of IDProperties (values only, not UI data).
-//! Omissions: xxhash state and the full IDProperty type; a local value enum and FNV-style state stand in.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_idprop_hash.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Recursive value hashing of IDProperties (values only, not UI data).
+// Omissions: xxhash state and the full IDProperty type; a local value enum and FNV-style state stand in.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_idprop_hash.hh";
 pub const ORIGINAL_LINES: u32 = 26;

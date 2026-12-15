@@ -1,10 +1,10 @@
-//! Vertex groups on grease-pencil drawings: each drawing carries its
-//! own group-name list plus per-point deform weights; the data-block
-//! owns the authoritative name list used for validation.
-//!
-//! Self-contained: names are owned strings truncated like the DNA
-//! fixed-size name field (64 bytes incl. terminator for deform groups
-//! is 64; group names here use the same cap).
+// Vertex groups on grease-pencil drawings: each drawing carries its
+// own group-name list plus per-point deform weights; the data-block
+// owns the authoritative name list used for validation.
+//
+// Self-contained: names are owned strings truncated like the DNA
+// fixed-size name field (64 bytes incl. terminator for deform groups
+// is 64; group names here use the same cap).
 
 use std::collections::HashSet;
 

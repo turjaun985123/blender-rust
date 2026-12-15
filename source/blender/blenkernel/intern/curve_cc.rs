@@ -1,13 +1,13 @@
-//! Legacy curve data and operations: Nurb/BezTriple/BPoint storage,
-//! bounds, length, knots, curve/face evaluation, bevel lists, handle
-//! calculation, direction switching, validation, type conversion,
-//! transforms and material indices.
-//!
-//! Named omissions: DNA ID lifecycle and blend file read/write,
-//! edit-font/edit-nurb key-index structures, depsgraph geometry
-//! evaluation and batch-cache callbacks, bevel-list self-intersection
-//! sorting, the F-curve tridiagonal handle solver, and full NURBS
-//! surface face generation (a basis-weighted grid is provided).
+// Legacy curve data and operations: Nurb/BezTriple/BPoint storage,
+// bounds, length, knots, curve/face evaluation, bevel lists, handle
+// calculation, direction switching, validation, type conversion,
+// transforms and material indices.
+//
+// Named omissions: DNA ID lifecycle and blend file read/write,
+// edit-font/edit-nurb key-index structures, depsgraph geometry
+// evaluation and batch-cache callbacks, bevel-list self-intersection
+// sorting, the F-curve tridiagonal handle solver, and full NURBS
+// surface face generation (a basis-weighted grid is provided).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve.cc";
 pub const ORIGINAL_LINES: u32 = 5552;

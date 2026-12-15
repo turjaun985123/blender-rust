@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_asset_edit.hh` (commit 7d892b4e).
-//! Editing assets in their library files from the asset browser.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_asset_edit.hh` (commit 7d892b4e).
+// Editing assets in their library files from the asset browser.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_asset_edit.hh";
 pub const ORIGINAL_LINES: u32 = 97;
 pub const STATUS: &str = "written-partial: Main reduced to an ID list with library paths; save/revert/delete operate on that list instead of blend-files on disk";

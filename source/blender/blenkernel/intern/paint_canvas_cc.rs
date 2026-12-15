@@ -1,10 +1,10 @@
-//! Paint canvas resolution: which image and UV map texture painting
-//! targets, and a cache key describing that setup.
-//!
-//! The canvas is either an explicit image or the active texture-paint slot
-//! of the object's material. Neighbour types (object/material/mesh/image)
-//! are duplicated in minimal form; image buffers are represented by tile
-//! dimensions instead of acquired `ImBuf`s.
+// Paint canvas resolution: which image and UV map texture painting
+// targets, and a cache key describing that setup.
+//
+// The canvas is either an explicit image or the active texture-paint slot
+// of the object's material. Neighbour types (object/material/mesh/image)
+// are duplicated in minimal form; image buffers are represented by tile
+// dimensions instead of acquired `ImBuf`s.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/paint_canvas.cc";
 pub const ORIGINAL_LINES: u32 = 160;

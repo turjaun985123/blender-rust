@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_particle.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Particle systems: simulation data, SPH, seams, cache keys,
-//! child particles, collision and path/state helpers.
-//! Omissions: emitter mesh sampling, BVH collision, hair dynamics
-//! integration and depsgraph plumbing; data + math helpers are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_particle.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Particle systems: simulation data, SPH, seams, cache keys,
+// child particles, collision and path/state helpers.
+// Omissions: emitter mesh sampling, BVH collision, hair dynamics
+// integration and depsgraph plumbing; data + math helpers are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_particle.h";
 pub const ORIGINAL_LINES: u32 = 753;

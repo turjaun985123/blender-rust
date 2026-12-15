@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves_utils.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Curve utilities: segment/point references with cyclic ordering,
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_curves_utils.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Curve utilities: segment/point references with cyclic ordering,
 /// selection conversion between point and curve domains, per-type
 /// iteration helpers and custom-knot gathering.
 /// Omission: the templated attribute-span machinery; selections and
 /// values are plain slices.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_curves_utils.hh";

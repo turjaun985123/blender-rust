@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_boids.h` (commit 7d892b4e).
-//! Boid (flocking particle) brain: rules, states, settings.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_boids.h` (commit 7d892b4e).
+// Boid (flocking particle) brain: rules, states, settings.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_boids.h";
 pub const ORIGINAL_LINES: u32 = 55;
 pub const STATUS: &str = "written-partial: boid rules reduced to goal/avoid/separate steering over particle positions; full particle system and RNG are outside this header";

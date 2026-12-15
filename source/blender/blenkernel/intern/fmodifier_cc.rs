@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/fmodifier.cc` (commit 7d892b4e).
-//! Self-contained: modifier data is an enum instead of `void *`, the F-Curve
-//! is reduced to key extents plus an evaluation closure where needed.
-//! Omissions: exact BLI Perlin/turbulence noise values (a deterministic
-//! value-noise fbm with the same parameters/combination modes is used);
-//! unique naming / flag-ensuring helpers from fcurve.cc are approximated.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/fmodifier.cc` (commit 7d892b4e).
+// Self-contained: modifier data is an enum instead of `void *`, the F-Curve
+// is reduced to key extents plus an evaluation closure where needed.
+// Omissions: exact BLI Perlin/turbulence noise values (a deterministic
+// value-noise fbm with the same parameters/combination modes is used);
+// unique naming / flag-ensuring helpers from fcurve.cc are approximated.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/fmodifier.cc";
 pub const ORIGINAL_LINES: u32 = 1635;
 pub const STATUS: &str = "written-partial";

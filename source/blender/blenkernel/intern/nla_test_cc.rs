@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/nla_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! The upstream GoogleTest cases, ported one-to-one as Rust tests. The
-//! functions under test live in `nla.cc`; because each ported file is
-//! self-contained, the small slice they exercise (blend recalculation,
-//! clip-length helpers, strip/track list insertion and removal) is
-//! duplicated here in miniature with the same semantics. Strips and
-//! tracks are identified by a caller-supplied id instead of a pointer,
-//! which is what the upstream index lookups effectively check.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/nla_test.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// The upstream GoogleTest cases, ported one-to-one as Rust tests. The
+// functions under test live in `nla.cc`; because each ported file is
+// self-contained, the small slice they exercise (blend recalculation,
+// clip-length helpers, strip/track list insertion and removal) is
+// duplicated here in miniature with the same semantics. Strips and
+// tracks are identified by a caller-supplied id instead of a pointer,
+// which is what the upstream index lookups effectively check.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/nla_test.cc";
 pub const ORIGINAL_LINES: u32 = 196;

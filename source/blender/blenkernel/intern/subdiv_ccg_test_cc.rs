@@ -1,4 +1,4 @@
-//! Tests for CCG grid coordinate indexing.
+// Tests for CCG grid coordinate indexing.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_ccg_test.cc";
 pub const ORIGINAL_LINES: u32 = 66;

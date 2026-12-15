@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/armature_selection.cc`.
-//!
-//! Upstream commit: 7d892b4e. Depth-first walk of the bone tree (roots in
-//! order, children recursively), callback per selected bone, and an
-//! all/none-selected aggregate. The upstream `animrig::bone_is_selected`
-//! predicate (selection + collection visibility) is injected as a closure
-//! to keep the file self-contained; traversal/aggregation are faithful.
+// Rust port of upstream Blender `source/blender/blenkernel/intern/armature_selection.cc`.
+//
+// Upstream commit: 7d892b4e. Depth-first walk of the bone tree (roots in
+// order, children recursively), callback per selected bone, and an
+// all/none-selected aggregate. The upstream `animrig::bone_is_selected`
+// predicate (selection + collection visibility) is injected as a closure
+// to keep the file self-contained; traversal/aggregation are faithful.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/armature_selection.cc";
 pub const ORIGINAL_LINES: u32 = 81;

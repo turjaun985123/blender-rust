@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_bvh.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! PBVH: spatial BVH over mesh/grids/BMesh elements for sculpt/paint.
-//! Omissions: BMesh/grids node payloads, draw cache GPU buffers, and
-//! raycast detail; tree build, bounds, search and ray-AABB are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_bvh.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// PBVH: spatial BVH over mesh/grids/BMesh elements for sculpt/paint.
+// Omissions: BMesh/grids node payloads, draw cache GPU buffers, and
+// raycast detail; tree build, bounds, search and ray-AABB are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_paint_bvh.hh";
 pub const ORIGINAL_LINES: u32 = 679;

@@ -1,11 +1,11 @@
-//! Rust mirror of upstream `blender_user_menu.cc` (commit 7d892b4e):
-//! the user-defined (quick favourites / pie) menu API.
-//!
-//! Upstream stores menus in intrusive `ListBase`s and allocates the item
-//! payload by reinterpret-casting between `bUserMenuItem` and its `_Op`,
-//! `_Menu` and `_Prop` extensions. Here the payload is a plain enum, which
-//! gives the same observable behaviour (including freeing the operator
-//! properties with the item) without unsafe casts.
+// Rust mirror of upstream `blender_user_menu.cc` (commit 7d892b4e):
+// the user-defined (quick favourites / pie) menu API.
+//
+// Upstream stores menus in intrusive `ListBase`s and allocates the item
+// payload by reinterpret-casting between `bUserMenuItem` and its `_Op`,
+// `_Menu` and `_Prop` extensions. Here the payload is a plain enum, which
+// gives the same observable behaviour (including freeing the operator
+// properties with the item) without unsafe casts.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_user_menu.cc";

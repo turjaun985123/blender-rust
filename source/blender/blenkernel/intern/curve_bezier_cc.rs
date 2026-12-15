@@ -1,6 +1,6 @@
-//! Bezier curve evaluation and handle calculation: evaluated
-//! offsets, de Casteljau insertion, auto/aligned/vector handles,
-//! forward-difference segment evaluation and attribute interpolation.
+// Bezier curve evaluation and handle calculation: evaluated
+// offsets, de Casteljau insertion, auto/aligned/vector handles,
+// forward-difference segment evaluation and attribute interpolation.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_bezier.cc";
 pub const ORIGINAL_LINES: u32 = 452;

@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute.h` (commit 7d892b4e).
-//! Attribute owner abstraction and attribute list operations.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute.h` (commit 7d892b4e).
+// Attribute owner abstraction and attribute list operations.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute.h";
 pub const ORIGINAL_LINES: u32 = 152;
 pub const STATUS: &str = "written-partial: AttributeOwner owns a name/type/domain attribute list instead of pointing into Mesh/PointCloud/Curves/GreasePencil storage; BMesh layer creation reduced to list insertion";

@@ -1,7 +1,7 @@
-//! Rust port of `main_namemap_test.cc`: the global name-map uniqueness
-//! scenario, run against a self-contained model of ID creation and the
-//! global name map (the full implementation lives in the
-//! `main_namemap_cc` port; files here are self-contained).
+// Rust port of `main_namemap_test.cc`: the global name-map uniqueness
+// scenario, run against a self-contained model of ID creation and the
+// global name map (the full implementation lives in the
+// `main_namemap_cc` port; files here are self-contained).
 
 use std::collections::HashMap;
 

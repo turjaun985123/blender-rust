@@ -1,13 +1,13 @@
-//! Rust mirror of upstream `blender_project.cc` (commit 7d892b4e): the
-//! single active Blender project, its variables, path templating helpers
-//! and the recent-projects list.
-//!
-//! Omitted (named): purging project-defined asset libraries from the global
-//! preferences on clear, persisting recents to the recents TOML file (the
-//! list logic itself is implemented over an in-memory store), and the full
-//! path-template grammar (only `{project_root}` and `{variable}` substitution
-//! plus brace escaping are modelled). Project variables are backed by a
-//! value enum instead of an embedded `IDProperty`.
+// Rust mirror of upstream `blender_project.cc` (commit 7d892b4e): the
+// single active Blender project, its variables, path templating helpers
+// and the recent-projects list.
+//
+// Omitted (named): purging project-defined asset libraries from the global
+// preferences on clear, persisting recents to the recents TOML file (the
+// list logic itself is implemented over an in-memory store), and the full
+// path-template grammar (only `{project_root}` and `{variable}` substitution
+// plus brace escaping are modelled). Project variables are backed by a
+// value enum instead of an embedded `IDProperty`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_project.cc";

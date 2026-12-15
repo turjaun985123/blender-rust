@@ -1,12 +1,12 @@
-//! Rust mirror of upstream `blendfile_link_append.cc` (commit 7d892b4e):
-//! the link/append context and the link, append, pack, liboverride,
-//! loose-data instantiation and library-relocate operations built on it.
-//!
-//! Self-contained model over ID records; a library file is represented by
-//! its catalogue of IDs. Omitted (named): `BLO_blendhandle` file reading
-//! (catalogues are supplied), DNA-level ID copying/remapping internals,
-//! RNA callback execution (recorded as events), and depsgraph updates.
-//! The context/item bookkeeping and action decisions are implemented.
+// Rust mirror of upstream `blendfile_link_append.cc` (commit 7d892b4e):
+// the link/append context and the link, append, pack, liboverride,
+// loose-data instantiation and library-relocate operations built on it.
+//
+// Self-contained model over ID records; a library file is represented by
+// its catalogue of IDs. Omitted (named): `BLO_blendhandle` file reading
+// (catalogues are supplied), DNA-level ID copying/remapping internals,
+// RNA callback execution (recorded as events), and depsgraph updates.
+// The context/item bookkeeping and action decisions are implemented.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str =

@@ -1,7 +1,7 @@
-//! Subdivision surface descriptor lifecycle: settings translation,
-//! creation/reuse decisions, stats, and the face-to-ptex offset cache.
-//! The OpenSubdiv topology refiner/evaluator themselves are represented
-//! by a local topology snapshot so reuse comparison stays real.
+// Subdivision surface descriptor lifecycle: settings translation,
+// creation/reuse decisions, stats, and the face-to-ptex offset cache.
+// The OpenSubdiv topology refiner/evaluator themselves are represented
+// by a local topology snapshot so reuse comparison stays real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv.cc";
 pub const ORIGINAL_LINES: u32 = 243;

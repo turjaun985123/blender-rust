@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/dynamicpaint.cc` (commit 7d892b4e):
-//! dynamic paint canvas/brush simulation over surface points — painting,
-//! dissolve/dry, smudge/spread/shrink/drip effects and wave propagation.
-//! Self-contained: mesh/UV/image-sequence surfaces are reduced to point
-//! clouds with adjacency; brushes act by proximity to those points.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/dynamicpaint.cc` (commit 7d892b4e):
+// dynamic paint canvas/brush simulation over surface points — painting,
+// dissolve/dry, smudge/spread/shrink/drip effects and wave propagation.
+// Self-contained: mesh/UV/image-sequence surfaces are reduced to point
+// clouds with adjacency; brushes act by proximity to those points.
 use std::collections::HashMap;
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/dynamicpaint.cc";
 pub const ORIGINAL_LINES: u32 = 6344;

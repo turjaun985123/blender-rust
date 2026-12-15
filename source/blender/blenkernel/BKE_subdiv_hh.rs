@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Subdivision settings, statistics, displacement hooks and inline
-//! ptex/grid math. Omissions: OpenSubdiv topology refiner/evaluator
-//! creation; settings, stats timing and all inline formulas ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Subdivision settings, statistics, displacement hooks and inline
+// ptex/grid math. Omissions: OpenSubdiv topology refiner/evaluator
+// creation; settings, stats timing and all inline formulas ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv.hh";
 pub const ORIGINAL_LINES: u32 = 432;

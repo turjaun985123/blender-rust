@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Volume datablock: grids, loading, velocity grids, bounds.
-//! Omissions: OpenVDB file I/O and depsgraph evaluation; grid list
-//! management and validity checks ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Volume datablock: grids, loading, velocity grids, bounds.
+// Omissions: OpenVDB file I/O and depsgraph evaluation; grid list
+// management and validity checks ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume.hh";
 pub const ORIGINAL_LINES: u32 = 157;

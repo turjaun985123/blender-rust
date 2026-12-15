@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_screen.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Screen/area/region/panel/menu/header/asset-shelf type registries and
-//! runtime state. Omissions: DNA ScrArea/bScreen storage, RNA, blend-file
-//! I/O, gizmo/UI drawing internals; callback tables are typed as named
-//! hook slots and registry/lookup logic is implemented.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_screen.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Screen/area/region/panel/menu/header/asset-shelf type registries and
+// runtime state. Omissions: DNA ScrArea/bScreen storage, RNA, blend-file
+// I/O, gizmo/UI drawing internals; callback tables are typed as named
+// hook slots and registry/lookup logic is implemented.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_screen.hh";
 pub const ORIGINAL_LINES: u32 = 1154;

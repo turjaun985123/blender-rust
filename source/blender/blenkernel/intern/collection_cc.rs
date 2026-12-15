@@ -1,12 +1,12 @@
-//! Rust port of upstream `collection.cc` (Blender, GPL-2.0-or-later).
-//! Collections form a DAG over objects and child collections, with parent
-//! back-links, per-collection object caches (direct and instanced),
-//! cycle detection/fixing, duplication, deletion and scene iterators.
-//! Self-contained arena model: collections and objects are indices into
-//! [`Main`]; flags mirror the DNA collection/object bits that matter here.
-//! Named omissions: blend-file IO and lib-linking, depsgraph tagging,
-//! view-layer sync, USD/Alembic importer/exporter execution (their
-//! records and list management are implemented).
+// Rust port of upstream `collection.cc` (Blender, GPL-2.0-or-later).
+// Collections form a DAG over objects and child collections, with parent
+// back-links, per-collection object caches (direct and instanced),
+// cycle detection/fixing, duplication, deletion and scene iterators.
+// Self-contained arena model: collections and objects are indices into
+// [`Main`]; flags mirror the DNA collection/object bits that matter here.
+// Named omissions: blend-file IO and lib-linking, depsgraph tagging,
+// view-layer sync, USD/Alembic importer/exporter execution (their
+// records and list management are implemented).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/collection.cc";
 pub const ORIGINAL_LINES: u32 = 2667;

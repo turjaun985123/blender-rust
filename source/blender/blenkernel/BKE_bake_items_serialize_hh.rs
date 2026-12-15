@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_items_serialize.hh` (commit 7d892b4e).
-//! Serializing bake values to meta stream + blob files/memory.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_items_serialize.hh` (commit 7d892b4e).
+// Serializing bake values to meta stream + blob files/memory.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_items_serialize.hh";
 pub const ORIGINAL_LINES: u32 = 272;
 pub const STATUS: &str = "written-partial: BakeValues reduced to id->float map; meta format is a line-based stand-in for io::serialize JSON, blob sharing dedupes by content hash";

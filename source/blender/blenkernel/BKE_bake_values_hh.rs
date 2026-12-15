@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_values.hh` (commit 7d892b4e).
-//! Values stored in a geometry-nodes bake, by node input id.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bake_values.hh` (commit 7d892b4e).
+// Values stored in a geometry-nodes bake, by node input id.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bake_values.hh";
 pub const ORIGINAL_LINES: u32 = 93;
 pub const STATUS: &str = "written-partial: SocketValueVariant reduced to a small value enum; field capture on previous geometry and data-block remapping are identity here";

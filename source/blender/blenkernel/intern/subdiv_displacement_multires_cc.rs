@@ -1,7 +1,7 @@
-//! Multires displacement as a subdiv displacement evaluator: reads
-//! per-corner displacement grids (MDisps), converts tangent-space
-//! displacement to object space, and averages across grid boundaries
-//! so neighbouring ptex faces agree on shared edges/corners.
+// Multires displacement as a subdiv displacement evaluator: reads
+// per-corner displacement grids (MDisps), converts tangent-space
+// displacement to object space, and averages across grid boundaries
+// so neighbouring ptex faces agree on shared edges/corners.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/blenkernel/intern/subdiv_displacement_multires.cc";

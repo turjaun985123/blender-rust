@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_bvhutils.hh` (commit 7d892b4e).
-//! BVH trees built from mesh verts/edges/corner-tris, triangle intersection.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_bvhutils.hh` (commit 7d892b4e).
+// BVH trees built from mesh verts/edges/corner-tris, triangle intersection.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_bvhutils.hh";
 pub const ORIGINAL_LINES: u32 = 86;
 pub const STATUS: &str = "written-partial: BVH tree reduced to element lists with brute-force nearest/ray queries; k-DOP tree construction is BLI_kdopbvh";

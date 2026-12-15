@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_editlattice.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Edit-lattice: the editable copy of a lattice's control points,
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_editlattice.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Edit-lattice: the editable copy of a lattice's control points,
 /// made on entering edit mode and loaded back on exit.
 /// Omission: object/mode plumbing.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_editlattice.h";

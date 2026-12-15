@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_packedFile.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Packed files: external data embedded in the .blend file.
-//! Omissions: Main/ID traversal for pack/unpack-all and blend I/O;
-//! the in-memory packed-file record and file compare/write are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_packedFile.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Packed files: external data embedded in the .blend file.
+// Omissions: Main/ID traversal for pack/unpack-all and blend I/O;
+// the in-memory packed-file record and file compare/write are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_packedFile.hh";
 pub const ORIGINAL_LINES: u32 = 162;

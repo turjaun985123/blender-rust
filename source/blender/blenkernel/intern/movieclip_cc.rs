@@ -1,8 +1,8 @@
-//! Movie clip data-block: source detection inputs, sequence/proxy path
-//! construction, frame mapping, image-buffer cache with distance-based
-//! priority, proxy sizing, scopes data and stabilization transform.
-//! Actual image/movie decoding, tracking data and GPU textures are
-//! caller subsystems; frames here are owned byte buffers.
+// Movie clip data-block: source detection inputs, sequence/proxy path
+// construction, frame mapping, image-buffer cache with distance-based
+// priority, proxy sizing, scopes data and stabilization transform.
+// Actual image/movie decoding, tracking data and GPU textures are
+// caller subsystems; frames here are owned byte buffers.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/movieclip.cc";
 pub const ORIGINAL_LINES: usize = 1990;

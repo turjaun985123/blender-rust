@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_deform.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Push coarse vertices to the subdivision limit surface.
-//! Omissions: OpenSubdiv limit evaluation; the deform operation is
-//! modelled with a caller-supplied limit-position evaluator.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_deform.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Push coarse vertices to the subdivision limit surface.
+// Omissions: OpenSubdiv limit evaluation; the deform operation is
+// modelled with a caller-supplied limit-position evaluator.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_deform.hh";
 pub const ORIGINAL_LINES: u32 = 36;

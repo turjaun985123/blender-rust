@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene_context.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Scene-or-sequencer-scene resolution from context.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_scene_context.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Scene-or-sequencer-scene resolution from context.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_scene_context.hh";
 pub const ORIGINAL_LINES: u32 = 27;

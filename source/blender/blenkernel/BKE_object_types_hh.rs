@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_object_types.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! `ObjectRuntime`: evaluated-object runtime data.
-//! Omissions: pointer payloads (data_eval, geometry set, sculpt
-//! session, temp mesh/curve) are presence flags / ids.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_object_types.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// `ObjectRuntime`: evaluated-object runtime data.
+// Omissions: pointer payloads (data_eval, geometry set, sculpt
+// session, temp mesh/curve) are presence flags / ids.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_object_types.hh";
 pub const ORIGINAL_LINES: u32 = 151;

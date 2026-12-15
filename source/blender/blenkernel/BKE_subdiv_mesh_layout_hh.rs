@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_mesh_layout.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Layout of a subdivided mesh (element ranges per base face/edge).
-//! Omissions: none of the layout math; mesh filling helpers modelled
-//! on plain spans.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_subdiv_mesh_layout.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Layout of a subdivided mesh (element ranges per base face/edge).
+// Omissions: none of the layout math; mesh filling helpers modelled
+// on plain spans.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_subdiv_mesh_layout.hh";
 pub const ORIGINAL_LINES: u32 = 190;

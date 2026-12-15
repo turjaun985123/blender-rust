@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_cli_command.hh` (commit 7d892b4e).
-//! Registered `--command` CLI handlers.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_blender_cli_command.hh` (commit 7d892b4e).
+// Registered `--command` CLI handlers.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_blender_cli_command.hh";
 pub const ORIGINAL_LINES: u32 = 71;
 pub const STATUS: &str = "written-partial: registry is thread-local; context is an opaque stand-in";

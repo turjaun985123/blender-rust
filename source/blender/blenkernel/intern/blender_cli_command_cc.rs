@@ -1,12 +1,12 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/blender_cli_command.cc` (commit 7d892b4e).
-//! Self-contained model of the original logic; no verbatim C++.
-//! Omissions (if any) are named in `STATUS` / module docs.
+// Rust port of upstream `source/blender/blenkernel/intern/blender_cli_command.cc` (commit 7d892b4e).
+// Self-contained model of the original logic; no verbatim C++.
+// Omissions (if any) are named in `STATUS` / module docs.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_cli_command.cc";
 pub const ORIGINAL_LINES: u32 = 186;
 pub const STATUS: &str = "written";
 
-//! Generic CLI `--command` registry. Duplicate ids disable *both*
-//! registrations (destructive actions must not run the wrong handler).
+// Generic CLI `--command` registry. Duplicate ids disable *both*
+// registrations (destructive actions must not run the wrong handler).
 use std::sync::Mutex;
 pub struct CommandHandler{
     pub id:String,

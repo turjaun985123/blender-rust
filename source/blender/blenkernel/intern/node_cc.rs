@@ -1,23 +1,23 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/node.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Core node-tree data: type registries (tree/node/socket types and
-//! aliases), nodes, sockets with typed default values, links, and the
-//! editing operations over them (add/copy/remove, unique names and ids,
-//! chain/parent iteration, internal relinking, output selection,
-//! instance keys, static socket-type naming, and the socket-type
-//! conversion tables). Nodes/sockets are identified by stable ids
-//! where upstream compares pointers; registries are explicit values
-//! instead of process globals.
-//!
-//! Omissions: blend-file read/write including legacy socket storage and
-//! forward-compat pixel subtypes; ID foreach/liblink, path foreach and
-//! working-space colour callbacks; RNA struct registration, asset
-//! metadata properties and socket declaration updates; node storage
-//! copy/free callbacks and ID-property copying; depsgraph update
-//! tagging; localized node groups; experimental-type renaming;
-//! implicit type conversion when moving socket default values
-//! (same-type move only); zone-aware backwards chain iteration.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/node.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Core node-tree data: type registries (tree/node/socket types and
+// aliases), nodes, sockets with typed default values, links, and the
+// editing operations over them (add/copy/remove, unique names and ids,
+// chain/parent iteration, internal relinking, output selection,
+// instance keys, static socket-type naming, and the socket-type
+// conversion tables). Nodes/sockets are identified by stable ids
+// where upstream compares pointers; registries are explicit values
+// instead of process globals.
+//
+// Omissions: blend-file read/write including legacy socket storage and
+// forward-compat pixel subtypes; ID foreach/liblink, path foreach and
+// working-space colour callbacks; RNA struct registration, asset
+// metadata properties and socket declaration updates; node storage
+// copy/free callbacks and ID-property copying; depsgraph update
+// tagging; localized node groups; experimental-type renaming;
+// implicit type conversion when moving socket default values
+// (same-type move only); zone-aware backwards chain iteration.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/node.cc";
 pub const ORIGINAL_LINES: u32 = 6652;

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_pose.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Pose runtime: channel hash/array and the pose-channel+bone pair.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_pose.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Pose runtime: channel hash/array and the pose-channel+bone pair.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_pose.hh";
 pub const ORIGINAL_LINES: u32 = 91;

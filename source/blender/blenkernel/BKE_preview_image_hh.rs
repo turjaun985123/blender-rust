@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_preview_image.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Preview images (thumbnails) per ID, icon sizes, deferred loading
-//! and render job state.
-//! Omissions: GPU textures, image loading and preview render jobs;
-//! buffers and state transitions are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_preview_image.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Preview images (thumbnails) per ID, icon sizes, deferred loading
+// and render job state.
+// Omissions: GPU textures, image loading and preview render jobs;
+// buffers and state transitions are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_preview_image.hh";
 pub const ORIGINAL_LINES: u32 = 220;

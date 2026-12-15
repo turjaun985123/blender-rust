@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_outliner_treehash_hh.rs`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Outliner tree-store hash: reuse of TreeStoreElems across rebuilds
-//! keyed by (type, nr, id).
-! Omissions: mempool storage; elements are records in groups.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_outliner_treehash.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Outliner tree-store hash: reuse of TreeStoreElems across rebuilds
+// keyed by (type, nr, id).
+// Omissions: mempool storage; elements are records in groups.
 
-pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_outliner_treehash_hh.rs";
+pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_outliner_treehash.hh";
 pub const ORIGINAL_LINES: u32 = 81;
 pub const STATUS: &str = "written-partial";
 

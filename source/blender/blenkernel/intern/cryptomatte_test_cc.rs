@@ -1,9 +1,9 @@
-//! Cryptomatte tests: metadata keys, layer-name extraction, manifest
-//! round-trips (including quoted and malformed manifests) and a
-//! session rebuilt from stamp data. ImBuf/RenderResult are plain
-//! key/value maps here; that live integration is the named omission.
-//! A minimal local implementation is included so the file is
-//! self-contained.
+// Cryptomatte tests: metadata keys, layer-name extraction, manifest
+// round-trips (including quoted and malformed manifests) and a
+// session rebuilt from stamp data. ImBuf/RenderResult are plain
+// key/value maps here; that live integration is the named omission.
+// A minimal local implementation is included so the file is
+// self-contained.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/cryptomatte_test.cc";
 pub const ORIGINAL_LINES: u32 = 170;

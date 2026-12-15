@@ -1,5 +1,5 @@
-//! Capturing the identity of a mesh's topology arrays so later code can
-//! tell whether topology is still the same shared data, not merely equal.
+// Capturing the identity of a mesh's topology arrays so later code can
+// tell whether topology is still the same shared data, not merely equal.
 
 use std::rc::Rc;
 

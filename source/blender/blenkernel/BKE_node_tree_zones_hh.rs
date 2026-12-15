@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_zones.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Zones (simulation/repeat/closure bodies) inside a node tree and
-//! the rules for links crossing zone borders.
-//! Omissions: zone discovery from the tree (zones are supplied);
-//! containment and link-allowance logic is ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_node_tree_zones.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Zones (simulation/repeat/closure bodies) inside a node tree and
+// the rules for links crossing zone borders.
+// Omissions: zone discovery from the tree (zones are supplied);
+// containment and link-allowance logic is ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_node_tree_zones.hh";
 pub const ORIGINAL_LINES: u32 = 122;

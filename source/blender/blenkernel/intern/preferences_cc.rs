@@ -1,10 +1,10 @@
-//! User preferences data: asset libraries, extension repositories, asset
-//! shelf settings and the active-section enum filtering.
-//!
-//! Lists upstream are intrusive DNA lists; here they are owned vectors and
-//! entries are addressed by index. App-directory lookup, path variable
-//! expansion and remote-library cache locations come from an [`Env`] the
-//! caller supplies, since those belong to the appdir/asset-system layers.
+// User preferences data: asset libraries, extension repositories, asset
+// shelf settings and the active-section enum filtering.
+//
+// Lists upstream are intrusive DNA lists; here they are owned vectors and
+// entries are addressed by index. App-directory lookup, path variable
+// expansion and remote-library cache locations come from an [`Env`] the
+// caller supplies, since those belong to the appdir/asset-system layers.
 
 use std::path::{Path, PathBuf};
 

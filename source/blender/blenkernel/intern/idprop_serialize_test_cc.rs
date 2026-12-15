@@ -1,6 +1,6 @@
-//! Rust conversion of `idprop_serialize_test.cc`: upstream gtest cases
-//! ported as Rust tests over a self-contained serialize value tree, a
-//! minimal JSON reader/writer, and the IDProperty conversion logic.
+// Rust conversion of `idprop_serialize_test.cc`: upstream gtest cases
+// ported as Rust tests over a self-contained serialize value tree, a
+// minimal JSON reader/writer, and the IDProperty conversion logic.
 
 pub const ORIGINAL_PATH: &str =
     "source/blender/blenkernel/intern/idprop_serialize_test.cc";

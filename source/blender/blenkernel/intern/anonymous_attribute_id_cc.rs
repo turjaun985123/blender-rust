@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender `source/blender/blenkernel/intern/anonymous_attribute_id.cc`.
-//!
-//! Upstream commit: 7d892b4e. The original translation unit is an empty
-//! `blender::bke` namespace (11 lines, license + namespace only); the actual
-//! anonymous-attribute-id type lives in headers. This port keeps that empty
-//! module's contract and provides the small value type those headers
-//! describe: an opaque identity for an anonymous attribute, comparable by
-//! identity only (there is no name).
+// Rust port of upstream Blender `source/blender/blenkernel/intern/anonymous_attribute_id.cc`.
+//
+// Upstream commit: 7d892b4e. The original translation unit is an empty
+// `blender::bke` namespace (11 lines, license + namespace only); the actual
+// anonymous-attribute-id type lives in headers. This port keeps that empty
+// module's contract and provides the small value type those headers
+// describe: an opaque identity for an anonymous attribute, comparable by
+// identity only (there is no name).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/anonymous_attribute_id.cc";
 pub const ORIGINAL_LINES: u32 = 11;

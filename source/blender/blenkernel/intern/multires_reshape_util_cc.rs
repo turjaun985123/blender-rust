@@ -1,7 +1,7 @@
-//! Reshape context construction and grid utilities: ptex/grid coordinate
-//! conversion, grid allocation, storing original grids, and converting
-//! grids between object space and tangent displacement via limit-surface
-//! samples supplied by the caller (OpenSubdiv evaluation upstream).
+// Reshape context construction and grid utilities: ptex/grid coordinate
+// conversion, grid allocation, storing original grids, and converting
+// grids between object space and tangent displacement via limit-surface
+// samples supplied by the caller (OpenSubdiv evaluation upstream).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape_util.cc";
 pub const ORIGINAL_LINES: usize = 881;

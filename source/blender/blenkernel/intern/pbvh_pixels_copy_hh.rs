@@ -1,6 +1,6 @@
-//! Declaration of the seam-bleed pixel-copy update. Upstream declares
-//! one function; the value types are the minimal local shapes its
-//! signature needs (tree/image/mesh-data proper live elsewhere).
+// Declaration of the seam-bleed pixel-copy update. Upstream declares
+// one function; the value types are the minimal local shapes its
+// signature needs (tree/image/mesh-data proper live elsewhere).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_pixels_copy.hh";
 pub const ORIGINAL_LINES: usize = 22;

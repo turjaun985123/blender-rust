@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Image data-block operations: buffers, tiles/UDIM, image users, packing, stamps and render slots.
-//! Omissions: ImBuf/MovieReader/OCIO and file IO; buffers are dimensions+flags, paths and tile math are real.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_image.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Image data-block operations: buffers, tiles/UDIM, image users, packing, stamps and render slots.
+// Omissions: ImBuf/MovieReader/OCIO and file IO; buffers are dimensions+flags, paths and tile math are real.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image.hh";
 pub const ORIGINAL_LINES: u32 = 634;

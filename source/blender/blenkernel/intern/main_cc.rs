@@ -1,13 +1,13 @@
-//! Rust port of `main.cc`: the Main database — per-type ID lists,
-//! merging one Main into another, ID relations graph, library weak
-//! references, thumbnails, and the all-IDs iterator.
-//!
-//! IDs are owned values in per-type lists, identified by handles.
-//! Library identity is by absolute filepath, packed IDs by deep hash,
-//! exactly the matching rules the merge uses upstream. Blend-path
-//! rebasing is implemented for library filepaths (the only paths this
-//! model carries); depsgraph/ID-remap side effects beyond reference
-//! rewriting are named in [`STATUS`].
+// Rust port of `main.cc`: the Main database — per-type ID lists,
+// merging one Main into another, ID relations graph, library weak
+// references, thumbnails, and the all-IDs iterator.
+//
+// IDs are owned values in per-type lists, identified by handles.
+// Library identity is by absolute filepath, packed IDs by deep hash,
+// exactly the matching rules the merge uses upstream. Blend-path
+// rebasing is implemented for library filepaths (the only paths this
+// model carries); depsgraph/ID-remap side effects beyond reference
+// rewriting are named in [`STATUS`].
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, MutexGuard};

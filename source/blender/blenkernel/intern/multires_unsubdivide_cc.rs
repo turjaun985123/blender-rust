@@ -1,7 +1,7 @@
-//! Multires unsubdivide ("rebuild subdivisions"): find a coarser base
-//! mesh inside an all-quad subdivided mesh by tagging face-center
-//! vertices via diagonal flood fill, dissolve centers and edge midpoints,
-//! then extract object-space grids by walking the original mesh lattice.
+// Multires unsubdivide ("rebuild subdivisions"): find a coarser base
+// mesh inside an all-quad subdivided mesh by tagging face-center
+// vertices via diagonal flood fill, dissolve centers and edge midpoints,
+// then extract object-space grids by walking the original mesh lattice.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_unsubdivide.cc";
 pub const ORIGINAL_LINES: usize = 1361;

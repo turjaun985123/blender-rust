@@ -1,12 +1,12 @@
-//! Rust mirror of upstream `blender_undo.cc` (commit 7d892b4e): global
-//! (memfile) undo encode/decode.
-//!
-//! The actual DNA serialisation lives in the `BLO_*` read/write-file code,
-//! which is outside this file; here it is injected as reader/writer closures
-//! so the undo bookkeeping of this file — flag juggling, filepath restore,
-//! memfile future clearing, disk-counter naming — is implemented for real.
-//! Omitted: the `UNDO_DISK` compile-time branch is modelled as a runtime
-//! option instead of a preprocessor switch (upstream it is hard-coded off).
+// Rust mirror of upstream `blender_undo.cc` (commit 7d892b4e): global
+// (memfile) undo encode/decode.
+//
+// The actual DNA serialisation lives in the `BLO_*` read/write-file code,
+// which is outside this file; here it is injected as reader/writer closures
+// so the undo bookkeeping of this file — flag juggling, filepath restore,
+// memfile future clearing, disk-counter naming — is implemented for real.
+// Omitted: the `UNDO_DISK` compile-time branch is modelled as a runtime
+// option instead of a preprocessor switch (upstream it is hard-coded off).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_undo.cc";

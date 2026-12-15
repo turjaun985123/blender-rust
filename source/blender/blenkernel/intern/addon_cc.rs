@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/addon.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Add-on entries (module name + optional ID-property bag) and the global
-//! registry of add-on preference types, keyed by idname. The C version keeps
-//! the registry in a file-static hash table; here it is a `OnceLock<Mutex<_>>`
-//! with the same init/add/find/remove/free lifecycle. ID properties are a
-//! small owned tree instead of the DNA `IDProperty` graph.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/addon.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Add-on entries (module name + optional ID-property bag) and the global
+// registry of add-on preference types, keyed by idname. The C version keeps
+// the registry in a file-static hash table; here it is a `OnceLock<Mutex<_>>`
+// with the same init/add/find/remove/free lifecycle. ID properties are a
+// small owned tree instead of the DNA `IDProperty` graph.
 
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};

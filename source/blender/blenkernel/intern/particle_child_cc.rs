@@ -1,10 +1,10 @@
-//! Child-particle path deformation: kink, clump, rough and twist.
-//!
-//! Rust counterpart of Blender's `particle_child.cc`. A child strand is a
-//! polyline of cache keys derived from a parent strand; the functions here
-//! displace those keys in place. Everything is self-contained: the small
-//! vector/quaternion/curve/noise kernels the original borrows from BLI and
-//! BKE_colortools are duplicated locally (module wiring is a later phase).
+// Child-particle path deformation: kink, clump, rough and twist.
+//
+// Rust counterpart of Blender's `particle_child.cc`. A child strand is a
+// polyline of cache keys derived from a parent strand; the functions here
+// displace those keys in place. Everything is self-contained: the small
+// vector/quaternion/curve/noise kernels the original borrows from BLI and
+// BKE_colortools are duplicated locally (module wiring is a later phase).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/particle_child.cc";
 pub const ORIGINAL_LINES: usize = 900;

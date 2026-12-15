@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_collection.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Collections: named hierarchies grouping objects and child collections.
-//! IDs are plain `u64` handles here and ownership is by value (`Vec`)
-//! instead of intrusive lists / `Main` database pointers.
-//! Omissions: depsgraph relation rebuild, library/override sync, blend
-//! read/write and view-layer `Base` cache invalidation are modelled only
-//! as flags/caches; no global `Main` registry.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_collection.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Collections: named hierarchies grouping objects and child collections.
+// IDs are plain `u64` handles here and ownership is by value (`Vec`)
+// instead of intrusive lists / `Main` database pointers.
+// Omissions: depsgraph relation rebuild, library/override sync, blend
+// read/write and view-layer `Base` cache invalidation are modelled only
+// as flags/caches; no global `Main` registry.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_collection.hh";

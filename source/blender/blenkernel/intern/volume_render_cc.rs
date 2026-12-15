@@ -1,12 +1,12 @@
-//! Dense-grid extraction, wireframe/selection geometry and density
-//! scaling for volume grids.
-//!
-//! Upstream these read an OpenVDB tree.  This self-contained version
-//! keeps the same algorithms over a sparse voxel map (`SparseGrid`):
-//! dense extraction in x-fastest layout, the texture-to-object matrix,
-//! bounding-box wireframe/points, cube selection surface grown by a
-//! small factor, and the object-space density scale.  Matrices are
-//! column-major `[[f32; 4]; 4]` (column, then row), as in Blender.
+// Dense-grid extraction, wireframe/selection geometry and density
+// scaling for volume grids.
+//
+// Upstream these read an OpenVDB tree.  This self-contained version
+// keeps the same algorithms over a sparse voxel map (`SparseGrid`):
+// dense extraction in x-fastest layout, the texture-to-object matrix,
+// bounding-box wireframe/points, cube selection surface grown by a
+// small factor, and the object-space density scale.  Matrices are
+// column-major `[[f32; 4]; 4]` (column, then row), as in Blender.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/volume_render.cc";
 pub const ORIGINAL_LINES: usize = 478;

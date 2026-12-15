@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_fwd.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Forward declarations and free functions for volume grids.
-//! Omissions: OpenVDB grid storage (see BKE_volume_grid.hh port);
-//! type/name/transform accessors modelled on grid metadata.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_grid_fwd.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Forward declarations and free functions for volume grids.
+// Omissions: OpenVDB grid storage (see BKE_volume_grid.hh port);
+// type/name/transform accessors modelled on grid metadata.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_grid_fwd.hh";
 pub const ORIGINAL_LINES: u32 = 120;

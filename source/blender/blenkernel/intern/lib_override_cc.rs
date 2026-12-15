@@ -1,13 +1,13 @@
-//! Library overrides: local editable copies of linked data-blocks, their
-//! property operations, hierarchy creation, resync after the linked
-//! library changes, validation, update (apply) and deletion.
-//!
-//! Self-contained graph model: IDs are indices; an ID's overridable
-//! property values live in a value map keyed by RNA path, so diffing
-//! (operations create), restoring and applying overrides are real
-//! computations over that map. RNA reflection, depsgraph, blend IO and
-//! the full group-tagging machinery are represented by link flags and
-//! report events.
+// Library overrides: local editable copies of linked data-blocks, their
+// property operations, hierarchy creation, resync after the linked
+// library changes, validation, update (apply) and deletion.
+//
+// Self-contained graph model: IDs are indices; an ID's overridable
+// property values live in a value map keyed by RNA path, so diffing
+// (operations create), restoring and applying overrides are real
+// computations over that map. RNA reflection, depsgraph, blend IO and
+// the full group-tagging machinery are represented by link flags and
+// report events.
 
 use std::collections::{HashMap, HashSet};
 

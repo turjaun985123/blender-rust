@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/constraint.cc` (commit 7d892b4e).
-//! The constraint system: type-info registry, target extraction/flushing,
-//! space conversion, target-matrix computation, every constraint type's
-//! evaluation, and the solve loop with influence blending.
-//!
-//! Matrices are Blender column-major (`m[col][row]`, translation in
-//! `m[3]`); quaternions are `[w, x, y, z]`; Euler orders use the DNA
-//! values (XYZ=1 .. ZYX=6). DNA objects/bones are reduced to a registry
-//! of transform data keyed by `u64` handle. Evaluation math is ported
-//! per constraint; subsystems that live elsewhere (IK/SplineIK solvers,
-//! action evaluation, movie tracking reconstruction, Alembic/USD cache
-//! readers, shrinkwrap BVH queries, geometry-attribute sampling, curve
-//! path evaluation) receive their result matrices through the target /
-//! environment, exactly where upstream `get_target_matrix` produces them.
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/constraint.cc` (commit 7d892b4e).
+// The constraint system: type-info registry, target extraction/flushing,
+// space conversion, target-matrix computation, every constraint type's
+// evaluation, and the solve loop with influence blending.
+//
+// Matrices are Blender column-major (`m[col][row]`, translation in
+// `m[3]`); quaternions are `[w, x, y, z]`; Euler orders use the DNA
+// values (XYZ=1 .. ZYX=6). DNA objects/bones are reduced to a registry
+// of transform data keyed by `u64` handle. Evaluation math is ported
+// per constraint; subsystems that live elsewhere (IK/SplineIK solvers,
+// action evaluation, movie tracking reconstruction, Alembic/USD cache
+// readers, shrinkwrap BVH queries, geometry-attribute sampling, curve
+// path evaluation) receive their result matrices through the target /
+// environment, exactly where upstream `get_target_matrix` produces them.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/constraint.cc";
 pub const ORIGINAL_LINES: u32 = 6973;

@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound_types.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Audaspace shared-pointer type aliases (opaque when Audaspace is off)
-//! and the NLA strip runtime speaker handle.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_sound_types.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Audaspace shared-pointer type aliases (opaque when Audaspace is off)
+// and the NLA strip runtime speaker handle.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_sound_types.hh";
 pub const ORIGINAL_LINES: u32 = 45;

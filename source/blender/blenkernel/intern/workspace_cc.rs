@@ -1,9 +1,9 @@
-//! WorkSpace datablock lifecycle and layout/hook bookkeeping.
-//!
-//! Screens, scenes, windows and workspaces live in a local `Main`
-//! arena and refer to each other by index; layouts carry stable ids
-//! so hook relations survive list edits the way upstream pointers do.
-//! Relation lists keep the most recently used entry at the head.
+// WorkSpace datablock lifecycle and layout/hook bookkeeping.
+//
+// Screens, scenes, windows and workspaces live in a local `Main`
+// arena and refer to each other by index; layouts carry stable ids
+// so hook relations survive list edits the way upstream pointers do.
+// Relation lists keep the most recently used entry at the head.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/workspace.cc";
 pub const ORIGINAL_LINES: usize = 732;

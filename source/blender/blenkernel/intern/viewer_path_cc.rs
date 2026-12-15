@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/viewer_path.cc`.
-//! A viewer path identifies where geometry-node viewer data came from: a
-//! chain of elements (datablock, modifier, group node, zones, viewer node,
-//! closure evaluation). Equality, hashing, ID iteration/remapping and
-//! blend-file serialisation (as a snapshot record) are implemented here;
-//! IDs are session UIDs instead of pointers.
+// Rust port of upstream `source/blender/blenkernel/intern/viewer_path.cc`.
+// A viewer path identifies where geometry-node viewer data came from: a
+// chain of elements (datablock, modifier, group node, zones, viewer node,
+// closure evaluation). Equality, hashing, ID iteration/remapping and
+// blend-file serialisation (as a snapshot record) are implemented here;
+// IDs are session UIDs instead of pointers.
 
 use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;

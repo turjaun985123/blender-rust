@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_cloth.hh` (commit 7d892b4e).
-//! Cloth simulation data: vertices, springs, solver result.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_cloth.hh` (commit 7d892b4e).
+// Cloth simulation data: vertices, springs, solver result.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_cloth.hh";
 pub const ORIGINAL_LINES: u32 = 247;
 pub const STATUS: &str = "written-partial: implicit solver replaced by explicit spring relaxation step; BVH collision trees reduced to position lists, hair parallel transport implemented";

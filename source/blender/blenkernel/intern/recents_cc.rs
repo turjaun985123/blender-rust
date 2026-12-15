@@ -1,15 +1,15 @@
-//! Recents: persisted UI state stored as TOML, organised in named sections
-//! with built-in defaults.
-//!
-//! Lookup order for a key: user value, per-key built-in default, the user's
-//! section-level `_default`, the built-in section-level `_default`, then the
-//! type's default. A present-but-wrong-typed value yields the type default
-//! immediately (no fall-through), matching upstream.
-//!
-//! The TOML reader/writer here covers the subset this module produces and
-//! consumes: tables (including quoted section names), strings, booleans,
-//! integers, floats, arrays and inline tables. Non-UTF8 byte strings are
-//! stored as arrays of string spans and byte values, as upstream.
+// Recents: persisted UI state stored as TOML, organised in named sections
+// with built-in defaults.
+//
+// Lookup order for a key: user value, per-key built-in default, the user's
+// section-level `_default`, the built-in section-level `_default`, then the
+// type's default. A present-but-wrong-typed value yields the type default
+// immediately (no fall-through), matching upstream.
+//
+// The TOML reader/writer here covers the subset this module produces and
+// consumes: tables (including quoted section names), strings, booleans,
+// integers, floats, arrays and inline tables. Non-UTF8 byte strings are
+// stored as arrays of string spans and byte values, as upstream.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;

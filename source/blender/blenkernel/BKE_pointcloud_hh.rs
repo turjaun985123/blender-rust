@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_pointcloud.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Point cloud data-block: positions/radii, bounds caches, resize,
-//! material remap, batch-cache dirty tagging.
-//! Omissions: attribute storage system and BVH cache payload.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_pointcloud.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Point cloud data-block: positions/radii, bounds caches, resize,
+// material remap, batch-cache dirty tagging.
+// Omissions: attribute storage system and BVH cache payload.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_pointcloud.hh";
 pub const ORIGINAL_LINES: u32 = 105;

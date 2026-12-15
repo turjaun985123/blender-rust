@@ -1,13 +1,13 @@
-//! Reference-lifetime analysis for geometry node trees: which
-//! referenced data (attributes behind fields, bundles, closures,
-//! geometry) may flow to which sockets, and which of it is actually
-//! required by group/closure outputs. The result lets evaluation keep
-//! referenced data alive exactly as long as needed.
-//!
-//! Model: sockets and nodes are index-addressed, per-node relations
-//! (available/use/propagation) are supplied as data (upstream they
-//! come from node declarations and zone handling), and the analysis is
-//! a bitset fixpoint with left-to-right and right-to-left passes.
+// Reference-lifetime analysis for geometry node trees: which
+// referenced data (attributes behind fields, bundles, closures,
+// geometry) may flow to which sockets, and which of it is actually
+// required by group/closure outputs. The result lets evaluation keep
+// referenced data alive exactly as long as needed.
+//
+// Model: sockets and nodes are index-addressed, per-node relations
+// (available/use/propagation) are supplied as data (upstream they
+// come from node declarations and zone handling), and the analysis is
+// a bitset fixpoint with left-to-right and right-to-left passes.
 
 use std::fmt;
 

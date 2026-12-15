@@ -1,12 +1,12 @@
-//! Rust port of upstream `source/blender/blenkernel/intern/unit.cc`.
-//! Unit systems (metric/imperial/natural), value formatting with adaptive
-//! or preferred units and split pairs ("5' 2\""), scene scale application,
-//! and replacing unit names in user-typed expressions with scale factors
-//! so an expression evaluator can resolve them ("5'2\"" -> arithmetic).
-//!
-//! Strings are owned `String`s instead of fixed buffers; the replacement
-//! algorithm (separator markers, negative distribution, temperature bias
-//! parenthesisation) follows upstream.
+// Rust port of upstream `source/blender/blenkernel/intern/unit.cc`.
+// Unit systems (metric/imperial/natural), value formatting with adaptive
+// or preferred units and split pairs ("5' 2\""), scene scale application,
+// and replacing unit names in user-typed expressions with scale factors
+// so an expression evaluator can resolve them ("5'2\"" -> arithmetic).
+//
+// Strings are owned `String`s instead of fixed buffers; the replacement
+// algorithm (separator markers, negative distribution, temperature bias
+// parenthesisation) follows upstream.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/unit.cc";
 pub const ORIGINAL_LINES: u32 = 2741;

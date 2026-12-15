@@ -1,9 +1,9 @@
-//! Rust port of `main_namemap.cc`: per-type unique ID name allocation.
-//!
-//! Names are tracked in three scopes: local IDs, each library's IDs, and
-//! a global map over everything. For each base name the used numeric
-//! suffixes are tracked exactly up to 1023 (bit mask) and by maximum
-//! above that, so collisions get the smallest free `.NNN` suffix.
+// Rust port of `main_namemap.cc`: per-type unique ID name allocation.
+//
+// Names are tracked in three scopes: local IDs, each library's IDs, and
+// a global map over everything. For each base name the used numeric
+// suffixes are tracked exactly up to 1023 (bit mask) and by maximum
+// above that, so collisions get the smallest free `.NNN` suffix.
 
 use std::collections::HashMap;
 

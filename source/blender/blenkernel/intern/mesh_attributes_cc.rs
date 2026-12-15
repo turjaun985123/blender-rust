@@ -1,11 +1,11 @@
-//! Mesh attribute domain adaptation: convert attribute values between the
-//! point / edge / face / corner domains by averaging over the topology,
-//! plus the built-in attribute registry and changed-tag bookkeeping.
-//!
-//! Generic over the value type through the [`Blend`] trait, mirroring how
-//! upstream instantiates the same code for every attribute type. Bool
-//! attributes adapt by majority (any-true for gather, as upstream uses
-//! boolean OR when spreading), numeric/vector types by arithmetic mean.
+// Mesh attribute domain adaptation: convert attribute values between the
+// point / edge / face / corner domains by averaging over the topology,
+// plus the built-in attribute registry and changed-tag bookkeeping.
+//
+// Generic over the value type through the [`Blend`] trait, mirroring how
+// upstream instantiates the same code for every attribute type. Bool
+// attributes adapt by majority (any-true for gather, as upstream uses
+// boolean OR when spreading), numeric/vector types by arithmetic mean.
 
 use std::collections::HashMap;
 

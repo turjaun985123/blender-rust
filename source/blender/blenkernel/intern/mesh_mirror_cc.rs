@@ -1,8 +1,8 @@
-//! Mirror modifier geometry: bisecting a mesh on the mirror plane and
-//! duplicating it mirrored across an axis, with vertex merge mapping,
-//! UV mirroring, shape-key mirroring and vertex-group flipping.
-//! Bisect here is polygon clipping against the plane (real, but without
-//! BMesh's exact edge splitting / origindex propagation).
+// Mirror modifier geometry: bisecting a mesh on the mirror plane and
+// duplicating it mirrored across an axis, with vertex merge mapping,
+// UV mirroring, shape-key mirroring and vertex-group flipping.
+// Bisect here is polygon clipping against the plane (real, but without
+// BMesh's exact edge splitting / origindex propagation).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_mirror.cc";
 pub const ORIGINAL_LINES: usize = 450;

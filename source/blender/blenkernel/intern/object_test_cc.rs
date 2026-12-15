@@ -1,9 +1,9 @@
-//! Object-to-mesh material-slot behaviour.
-//!
-//! Self-contained model of the upstream test fixture: a mesh carries its
-//! own material slots, an object may override individual slots, and
-//! converting the object to a fresh mesh resolves each slot to the
-//! object-linked material when present and to the data material otherwise.
+// Object-to-mesh material-slot behaviour.
+//
+// Self-contained model of the upstream test fixture: a mesh carries its
+// own material slots, an object may override individual slots, and
+// converting the object to a fresh mesh resolves each slot to the
+// object-linked material when present and to the data material otherwise.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/object_test.cc";
 pub const ORIGINAL_LINES: usize = 79;

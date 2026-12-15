@@ -1,11 +1,11 @@
-//! Texture-paint pixel encoding for the paint BVH.
-//!
-//! For each leaf node, the UV triangles of its faces (plus border-
-//! extension duplicates from neighbouring islands) are rasterized
-//! into image tiles; covered pixels are packed as row runs, each
-//! run segment tagged with the UV primitive that owns it, and each
-//! primitive carries an affine pixel->object-position map so brushes
-//! can evaluate position/normal per pixel without barycentrics.
+// Texture-paint pixel encoding for the paint BVH.
+//
+// For each leaf node, the UV triangles of its faces (plus border-
+// extension duplicates from neighbouring islands) are rasterized
+// into image tiles; covered pixels are packed as row runs, each
+// run segment tagged with the UV primitive that owns it, and each
+// primitive carries an affine pixel->object-position map so brushes
+// can evaluate position/normal per pixel without barycentrics.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/pbvh_pixels.cc";
 pub const ORIGINAL_LINES: usize = 639;

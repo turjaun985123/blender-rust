@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_asset.hh` (commit 7d892b4e).
-//! Asset metadata: catalogs, tags, weak references, catalog paths.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_asset.hh` (commit 7d892b4e).
+// Asset metadata: catalogs, tags, weak references, catalog paths.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_asset.hh";
 pub const ORIGINAL_LINES: u32 = 108;
 pub const STATUS: &str = "written-partial: AssetMetaData reduced to catalog/tags/idprops; blend write/read are in-memory placeholders, preview lookup returns stored preview";

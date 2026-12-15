@@ -1,11 +1,11 @@
-//! Outliner tree hash: groups saved tree-store elements by identity so a
-//! rebuilt outliner tree can reclaim its previous elements (and their
-//! open/selected flags) instead of starting fresh.
-//!
-//! Elements are owned values identified by an opaque id handle (`u64`, 0 =
-//! none) standing in for the upstream `ID*`. Groups keep a scan cursor so
-//! repeated "find an unused element" lookups stay near-linear, with the
-//! upstream throttling of cursor resets preserved.
+// Outliner tree hash: groups saved tree-store elements by identity so a
+// rebuilt outliner tree can reclaim its previous elements (and their
+// open/selected flags) instead of starting fresh.
+//
+// Elements are owned values identified by an opaque id handle (`u64`, 0 =
+// none) standing in for the upstream `ID*`. Groups keep a scan cursor so
+// repeated "find an unused element" lookups stay near-linear, with the
+// upstream throttling of cursor resets preserved.
 
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};

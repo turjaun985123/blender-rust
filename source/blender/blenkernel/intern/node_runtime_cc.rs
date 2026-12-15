@@ -1,11 +1,11 @@
-//! Runtime topology cache for a node tree: socket/node indexing,
-//! directly and logically linked sockets (through reroutes and muted
-//! nodes), topological sorts in both directions with cycle detection,
-//! frame children, group output selection, dangling reroutes, nested
-//! node references and stable link keys.
-//!
-//! Index-based model: nodes, sockets and links are addressed by position
-//! in the tree vectors instead of raw pointers.
+// Runtime topology cache for a node tree: socket/node indexing,
+// directly and logically linked sockets (through reroutes and muted
+// nodes), topological sorts in both directions with cycle detection,
+// frame children, group output selection, dangling reroutes, nested
+// node references and stable link keys.
+//
+// Index-based model: nodes, sockets and links are addressed by position
+// in the tree vectors instead of raw pointers.
 
 use std::collections::HashMap;
 

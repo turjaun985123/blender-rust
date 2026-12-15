@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_world.h`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! World datablock creation/evaluation. Omissions: DNA World and
-//! depsgraph; creation registry and eval state ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_world.h`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// World datablock creation/evaluation. Omissions: DNA World and
+// depsgraph; creation registry and eval state ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_world.h";
 pub const ORIGINAL_LINES: u32 = 19;

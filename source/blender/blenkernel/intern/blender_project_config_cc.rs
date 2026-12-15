@@ -1,13 +1,13 @@
-//! Rust mirror of upstream `blender_project_config.cc` (commit 7d892b4e):
-//! reading/writing `.blender_project/project.toml`.
-//!
-//! Upstream uses the toml11 library, RNA enum tables and the global
-//! preferences asset-library list. Here a small TOML subset parser/writer
-//! covering exactly this schema is implemented instead, asset libraries are
-//! returned as data rather than registered in preferences, and non-UTF-8
-//! paths use the same byte-array encoding as upstream `TomlByteString`.
-//! Omitted: full TOML grammar (inline tables, dotted keys, datetimes as
-//! values are recognised only for error messages), RNA/preferences hooks.
+// Rust mirror of upstream `blender_project_config.cc` (commit 7d892b4e):
+// reading/writing `.blender_project/project.toml`.
+//
+// Upstream uses the toml11 library, RNA enum tables and the global
+// preferences asset-library list. Here a small TOML subset parser/writer
+// covering exactly this schema is implemented instead, asset libraries are
+// returned as data rather than registered in preferences, and non-UTF-8
+// paths use the same byte-array encoding as upstream `TomlByteString`.
+// Omitted: full TOML grammar (inline tables, dotted keys, datetimes as
+// values are recognised only for error messages), RNA/preferences hooks.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_project_config.cc";

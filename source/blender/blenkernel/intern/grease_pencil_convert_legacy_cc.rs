@@ -1,14 +1,14 @@
-//! Legacy grease-pencil (GPv2) to grease-pencil (GPv3) conversion:
-//! strokes become curves with point/curve attributes, layers and
-//! frames carry over, legacy modifiers become object modifiers,
-//! layer tint/thickness adjustments and the thickness factor become
-//! modifiers, animation RNA paths are rebased/transferred, and
-//! annotation data is separated from object data first.
-//!
-//! Self-contained model: legacy and new data are explicit structs,
-//! modifiers are descriptors with a field map, animation is an
-//! F-curve list. Main/ID creation, node-tree building and the
-//! depsgraph are external (see STATUS).
+// Legacy grease-pencil (GPv2) to grease-pencil (GPv3) conversion:
+// strokes become curves with point/curve attributes, layers and
+// frames carry over, legacy modifiers become object modifiers,
+// layer tint/thickness adjustments and the thickness factor become
+// modifiers, animation RNA paths are rebased/transferred, and
+// annotation data is separated from object data first.
+//
+// Self-contained model: legacy and new data are explicit structs,
+// modifiers are descriptors with a field map, animation is an
+// F-curve list. Main/ID creation, node-tree building and the
+// depsgraph are external (see STATUS).
 
 use std::collections::{HashMap, HashSet};
 

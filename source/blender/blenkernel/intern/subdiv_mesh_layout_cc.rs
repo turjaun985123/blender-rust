@@ -1,7 +1,7 @@
-//! Layout of a subdivided mesh: how many verts/edges/faces/corners a
-//! given resolution produces, where each coarse face's inner elements
-//! live, and traversals filling ptex coords, edges and face corners
-//! for both regular (quad) and special (non-quad) coarse faces.
+// Layout of a subdivided mesh: how many verts/edges/faces/corners a
+// given resolution produces, where each coarse face's inner elements
+// live, and traversals filling ptex coords, edges and face corners
+// for both regular (quad) and special (non-quad) coarse faces.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/subdiv_mesh_layout.cc";
 pub const ORIGINAL_LINES: u32 = 1227;

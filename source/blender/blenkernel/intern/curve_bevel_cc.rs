@@ -1,8 +1,8 @@
-//! Bevel profile construction for legacy curves: extrude/fill
-//! quarters, full circle, extrude-only segment and bevel-object
-//! profiles. DNA Curve/Object and the evaluated DispList cache are
-//! plain structs here; fetching a bevel object's evaluated display
-//! list is the named omission.
+// Bevel profile construction for legacy curves: extrude/fill
+// quarters, full circle, extrude-only segment and bevel-object
+// profiles. DNA Curve/Object and the evaluated DispList cache are
+// plain structs here; fetching a bevel object's evaluated display
+// list is the named omission.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/curve_bevel.cc";
 pub const ORIGINAL_LINES: u32 = 314;

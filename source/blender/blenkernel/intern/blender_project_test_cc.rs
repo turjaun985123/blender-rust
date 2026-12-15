@@ -1,12 +1,12 @@
-//! Rust mirror of upstream `blender_project_test.cc` (commit 7d892b4e):
-//! the `BlenderProjectTest` fixture covering project init/clear/replace,
-//! name and root path, `{project_root}` relativisation, variable creation,
-//! naming, renaming, subtypes, values, descriptions, moving, removal, and
-//! the non-UTF-8 project-config round trip.
-//!
-//! Self-contained compact model of the project API under test (the full
-//! implementation lives in `blender_project_cc.rs` /
-//! `blender_project_config_cc.rs`); the test cases mirror upstream.
+// Rust mirror of upstream `blender_project_test.cc` (commit 7d892b4e):
+// the `BlenderProjectTest` fixture covering project init/clear/replace,
+// name and root path, `{project_root}` relativisation, variable creation,
+// naming, renaming, subtypes, values, descriptions, moving, removal, and
+// the non-UTF-8 project-config round trip.
+//
+// Self-contained compact model of the project API under test (the full
+// implementation lives in `blender_project_cc.rs` /
+// `blender_project_config_cc.rs`); the test cases mirror upstream.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/blender_project_test.cc";

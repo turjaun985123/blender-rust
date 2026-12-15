@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/action_mirror.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Flipping an action across the armature X axis using the rest pose:
-//! per pose channel, transform F-Curves are evaluated (modifiers off) at
-//! every rounded keyed frame, composed into a matrix, conjugated by the
-//! X-flip in pose space, decomposed back into the (possibly mirrored) bone's
-//! space, and written back as a delta on existing keyframes only. Afterwards
-//! `pose.bones["..."]` RNA paths and tagged group names swap sides.
-//! Omissions: F-Curve evaluation is linear between keys (upstream evaluates
-//! the full Bezier curve); Euler orders other than XYZ decompose through
-//! XYZ; handle recalculation after the flip is a no-op on the linear model;
-//! slot auto-assignment is the caller's slot index.
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/action_mirror.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Flipping an action across the armature X axis using the rest pose:
+// per pose channel, transform F-Curves are evaluated (modifiers off) at
+// every rounded keyed frame, composed into a matrix, conjugated by the
+// X-flip in pose space, decomposed back into the (possibly mirrored) bone's
+// space, and written back as a delta on existing keyframes only. Afterwards
+// `pose.bones["..."]` RNA paths and tagged group names swap sides.
+// Omissions: F-Curve evaluation is linear between keys (upstream evaluates
+// the full Bezier curve); Euler orders other than XYZ decompose through
+// XYZ; handle recalculation after the flip is a no-op on the linear model;
+// slot auto-assignment is the caller's slot index.
 
 use std::collections::{HashMap, HashSet};
 

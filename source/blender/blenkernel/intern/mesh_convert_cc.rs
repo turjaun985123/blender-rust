@@ -1,7 +1,7 @@
-//! Conversions between mesh and other geometry: curve display lists to
-//! mesh, mesh boundary/loose edges to curve polylines, mesh <-> point
-//! cloud attribute transfer, object-type dispatch for "mesh from object",
-//! and moving an evaluated (nomain) mesh into a Main mesh / shape key.
+// Conversions between mesh and other geometry: curve display lists to
+// mesh, mesh boundary/loose edges to curve polylines, mesh <-> point
+// cloud attribute transfer, object-type dispatch for "mesh from object",
+// and moving an evaluated (nomain) mesh into a Main mesh / shape key.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_convert.cc";
 pub const ORIGINAL_LINES: usize = 1227;

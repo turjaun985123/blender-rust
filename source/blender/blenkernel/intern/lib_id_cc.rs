@@ -1,10 +1,10 @@
-//! Data-block (ID) management: user counting, linked/local status, making
-//! local, copying, allocation, naming/sorting, renaming, refcount repair.
-//!
-//! IDs live in a `Main` arena; references are arena indices recorded in
-//! `uses`.  List order in the arena is the Main list order, grouped by
-//! type and library as upstream maintains it.  Per-type payloads are
-//! represented by the reference list plus presence flags.
+// Data-block (ID) management: user counting, linked/local status, making
+// local, copying, allocation, naming/sorting, renaming, refcount repair.
+//
+// IDs live in a `Main` arena; references are arena indices recorded in
+// `uses`.  List order in the arena is the Main list order, grouped by
+// type and library as upstream maintains it.  Per-type payloads are
+// represented by the reference list plus presence flags.
 
 use std::collections::{HashMap, HashSet};
 

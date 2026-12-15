@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_wrappers.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! UDIM image tile wrapper: tile number and x/y offsets.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_image_wrappers.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// UDIM image tile wrapper: tile number and x/y offsets.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_image_wrappers.hh";
 pub const ORIGINAL_LINES: u32 = 47;

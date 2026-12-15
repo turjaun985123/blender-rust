@@ -1,12 +1,12 @@
-//! Particle distribution: choosing where particles are born on a mesh.
-//!
-//! Rust counterpart of Blender's `particle_distribute.cc`. Parents are
-//! assigned to emitter elements (verts, tessellated faces, volume, grid)
-//! by cumulative-weight sampling, then given face-interpolation weights;
-//! children are either scattered in a sphere around a parent or placed on
-//! faces with nearest-parent interpolation weights. Self-contained: mesh,
-//! RNG and nearest-neighbour search are local copies (the original uses
-//! CustomData layers, BLI_rng and a KD-tree; threading is sequential here).
+// Particle distribution: choosing where particles are born on a mesh.
+//
+// Rust counterpart of Blender's `particle_distribute.cc`. Parents are
+// assigned to emitter elements (verts, tessellated faces, volume, grid)
+// by cumulative-weight sampling, then given face-interpolation weights;
+// children are either scattered in a sphere around a parent or placed on
+// faces with nearest-parent interpolation weights. Self-contained: mesh,
+// RNG and nearest-neighbour search are local copies (the original uses
+// CustomData layers, BLI_rng and a KD-tree; threading is sequential here).
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/particle_distribute.cc";
 pub const ORIGINAL_LINES: usize = 1390;

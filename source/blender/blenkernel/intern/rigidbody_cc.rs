@@ -1,12 +1,12 @@
-//! Rigid-body simulation setup and stepping.
-//!
-//! Covers world/object/constraint creation with upstream defaults,
-//! collision-shape derivation from bounds and meshes, volume and
-//! center-of-mass calculation, validation, collection membership,
-//! transform synchronisation rules and the frame-stepping schedule.
-//! The solver here is a small impulse-free integrator (gravity,
-//! damping, sleep, spring/limit/motor constraints); contact detection
-//! and constraint solving in the Bullet sense are the named omission.
+// Rigid-body simulation setup and stepping.
+//
+// Covers world/object/constraint creation with upstream defaults,
+// collision-shape derivation from bounds and meshes, volume and
+// center-of-mass calculation, validation, collection membership,
+// transform synchronisation rules and the frame-stepping schedule.
+// The solver here is a small impulse-free integrator (gravity,
+// damping, sleep, spring/limit/motor constraints); contact detection
+// and constraint solving in the Bullet sense are the named omission.
 
 use std::collections::HashMap;
 

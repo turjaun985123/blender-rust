@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_annotations_geom.h` (commit 7d892b4e).
-//! Annotation (grease-pencil legacy) stroke geometry recalculation.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_annotations_geom.h` (commit 7d892b4e).
+// Annotation (grease-pencil legacy) stroke geometry recalculation.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_annotations_geom.h";
 pub const ORIGINAL_LINES: u32 = 25;
 pub const STATUS: &str = "written-partial: stroke reduced to points with computed segment lengths/bounds; full bGPDstroke triangulation data is DNA-side";

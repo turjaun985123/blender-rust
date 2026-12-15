@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/blenkernel/intern/cachefile.cc`.
-//! Cache-file datablock: layers, sequence frame remapping, filepath
-//! resolution. Omitted (named): Alembic/USD native handle + reader
-//! open/free (external libraries), depsgraph tagging, blend-file IO.
+// Rust port of `source/blender/blenkernel/intern/cachefile.cc`.
+// Cache-file datablock: layers, sequence frame remapping, filepath
+// resolution. Omitted (named): Alembic/USD native handle + reader
+// open/free (external libraries), depsgraph tagging, blend-file IO.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/cachefile.cc";
 pub const ORIGINAL_LINES: u32 = 446;
 pub const STATUS: &str = "written-partial";

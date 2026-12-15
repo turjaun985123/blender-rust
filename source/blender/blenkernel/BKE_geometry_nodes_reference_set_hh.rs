@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_nodes_reference_set.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Cheap-to-copy set of anonymous attribute names passed through geometry nodes.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_nodes_reference_set.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Cheap-to-copy set of anonymous attribute names passed through geometry nodes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_nodes_reference_set.hh";
 pub const ORIGINAL_LINES: u32 = 31;

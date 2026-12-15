@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_compare.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Geometry comparison for tests: classify how two meshes / curves /
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_compare.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Geometry comparison for tests: classify how two meshes / curves /
 /// lattices / grease-pencil geometries differ (counts, topology,
 /// attributes, or only index order), with a float threshold.
 /// Omission: full graph-isomorphism matching — index-order detection
 /// uses sorted position/attribute signatures.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_compare.hh";

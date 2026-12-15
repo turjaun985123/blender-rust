@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_openvdb.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! OpenVDB interop: metadata, grid bounds, transform conversion and
-//! grid-type dispatch. Omissions: OpenVDB types; axis conversion
-//! (Y-up/Z-up) and dispatch ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_volume_openvdb.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// OpenVDB interop: metadata, grid bounds, transform conversion and
+// grid-type dispatch. Omissions: OpenVDB types; axis conversion
+// (Y-up/Z-up) and dispatch ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_volume_openvdb.hh";
 pub const ORIGINAL_LINES: u32 = 155;

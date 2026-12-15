@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/blenkernel/intern/bvh.cc`.
-//! Upstream wraps Embree; here a self-contained median-split BVH over
-//! triangles / points / edges provides the same query surface:
-//! nearest ray hit, all ray hits, closest point, range query, with
-//! optional global-index mapping for masked subsets.
-//! Omitted (named): Embree device/scene, user-geometry bounds callbacks,
-//! fallback BVHTreeFromMesh interop.
+// Rust port of `source/blender/blenkernel/intern/bvh.cc`.
+// Upstream wraps Embree; here a self-contained median-split BVH over
+// triangles / points / edges provides the same query surface:
+// nearest ray hit, all ray hits, closest point, range query, with
+// optional global-index mapping for masked subsets.
+// Omitted (named): Embree device/scene, user-geometry bounds callbacks,
+// fallback BVHTreeFromMesh interop.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/bvh.cc";
 pub const ORIGINAL_LINES: u32 = 830;
 pub const STATUS: &str = "written-partial";

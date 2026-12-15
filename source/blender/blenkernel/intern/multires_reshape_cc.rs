@@ -1,9 +1,9 @@
-//! High-level multires reshape operations: reshape from object / deform
-//! modifier / sculpt CCG, subdivide to a new level, and apply base.
-//! Each is a fixed pipeline over reshape-context stages; the stages
-//! themselves (context creation, smoothing, tangent conversion) are
-//! supplied by their own conversions, so this file owns the sequencing,
-//! level bookkeeping and early-out rules.
+// High-level multires reshape operations: reshape from object / deform
+// modifier / sculpt CCG, subdivide to a new level, and apply base.
+// Each is a fixed pipeline over reshape-context stages; the stages
+// themselves (context creation, smoothing, tangent conversion) are
+// supplied by their own conversions, so this file owns the sequencing,
+// level bookkeeping and early-out rules.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/multires_reshape.cc";
 pub const ORIGINAL_LINES: usize = 296;

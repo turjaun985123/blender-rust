@@ -1,5 +1,5 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_storage_blend_write.hh` (commit 7d892b4e).
-//! Preparing attribute storage for blend-file writing.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_attribute_storage_blend_write.hh` (commit 7d892b4e).
+// Preparing attribute storage for blend-file writing.
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_attribute_storage_blend_write.hh";
 pub const ORIGINAL_LINES: u32 = 29;
 pub const STATUS: &str = "written-partial: AttributeStorage/BlendWriteData duplicated in minimal form; 5.0 compatibility renames only";

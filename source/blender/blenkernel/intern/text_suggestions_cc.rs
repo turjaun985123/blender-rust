@@ -1,7 +1,7 @@
-//! Text-editor autocomplete suggestions: a case-insensitively sorted
-//! list of names with a prefix-match window and a selected entry.
-//! The original keeps this in file-static globals tied to one active
-//! Text block; here it is an owned struct with the same semantics.
+// Text-editor autocomplete suggestions: a case-insensitively sorted
+// list of names with a prefix-match window and a selected entry.
+// The original keeps this in file-static globals tied to one active
+// Text block; here it is an owned struct with the same semantics.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/text_suggestions.cc";
 pub const ORIGINAL_LINES: u32 = 212;

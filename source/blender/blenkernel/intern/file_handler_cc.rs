@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file
-//! `source/blender/blenkernel/intern/file_handler.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! File-handler registry (add/find/remove, drop polling), extension
-//! parsing/filtering, default filename, label collapsing, filter glob.
-//! The process-global vector is a `OnceLock<Mutex<..>>`; `poll_drop`
-//! is supplied at poll time instead of stored with a `bContext`, and
-//! label translation is identity (no i18n catalogue in this port).
+// Rust port of upstream Blender file
+// `source/blender/blenkernel/intern/file_handler.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// File-handler registry (add/find/remove, drop polling), extension
+// parsing/filtering, default filename, label collapsing, filter glob.
+// The process-global vector is a `OnceLock<Mutex<..>>`; `poll_drop`
+// is supplied at poll time instead of stored with a `bContext`, and
+// label translation is identity (no i18n catalogue in this port).
 
 use std::sync::{Mutex, OnceLock};
 

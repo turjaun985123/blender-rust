@@ -1,13 +1,13 @@
-//! Core particle system: settings, lifetime queries, path caching,
-//! interpolation on the emitter, texture influence and state evaluation.
-//!
-//! Rust counterpart of Blender's `particle.cc` (the largest blenkernel
-//! file). Ownership replaces the C arrays: particles, children, hair keys
-//! and path caches are `Vec`s inside [`ParticleSystem`]. Neighbouring
-//! subsystems that cannot live in one file (depsgraph, blend-file IO,
-//! point-cache disk format, effector fields, lattice deformation, texture
-//! evaluation, cloth hair dynamics) enter through caller-supplied data or
-//! callbacks; the numeric kernels themselves are implemented here.
+// Core particle system: settings, lifetime queries, path caching,
+// interpolation on the emitter, texture influence and state evaluation.
+//
+// Rust counterpart of Blender's `particle.cc` (the largest blenkernel
+// file). Ownership replaces the C arrays: particles, children, hair keys
+// and path caches are `Vec`s inside [`ParticleSystem`]. Neighbouring
+// subsystems that cannot live in one file (depsgraph, blend-file IO,
+// point-cache disk format, effector fields, lattice deformation, texture
+// evaluation, cloth hair dynamics) enter through caller-supplied data or
+// callbacks; the numeric kernels themselves are implemented here.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/particle.cc";
 pub const ORIGINAL_LINES: usize = 5764;

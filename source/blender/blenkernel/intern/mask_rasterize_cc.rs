@@ -1,13 +1,13 @@
-//! Mask rasterization: turn mask splines (closed shapes with feathered
-//! edges) into a sampled coverage field. Layers combine by blend mode;
-//! each spline contributes coverage 1 inside, falling off across its
-//! feather width outside the boundary.
-//!
-//! Upstream triangulates feather quads (scanfill / constrained Delaunay)
-//! and samples barycentric depth; here coverage is evaluated analytically
-//! from signed distance to the sampled spline polyline, which reproduces
-//! the same feather profile. Bucket acceleration, AABB/triangle tests and
-//! depth interpolation helpers are ported directly.
+// Mask rasterization: turn mask splines (closed shapes with feathered
+// edges) into a sampled coverage field. Layers combine by blend mode;
+// each spline contributes coverage 1 inside, falling off across its
+// feather width outside the boundary.
+//
+// Upstream triangulates feather quads (scanfill / constrained Delaunay)
+// and samples barycentric depth; here coverage is evaluated analytically
+// from signed distance to the sampled spline polyline, which reproduces
+// the same feather profile. Bucket acceleration, AABB/triangle tests and
+// depth interpolation helpers are ported directly.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mask_rasterize.cc";
 pub const ORIGINAL_LINES: usize = 2001;

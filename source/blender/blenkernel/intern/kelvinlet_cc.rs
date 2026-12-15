@@ -1,5 +1,5 @@
-//! Regularized Kelvinlet sculpt brushes: grab (single/bi/tri-scale),
-//! scale and twist displacements from the elasticity fundamental solution.
+// Regularized Kelvinlet sculpt brushes: grab (single/bi/tri-scale),
+// scale and twist displacements from the elasticity fundamental solution.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/kelvinlet.cc";
 pub const ORIGINAL_LINES: u32 = 206;

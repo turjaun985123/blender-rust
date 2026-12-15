@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_fields.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Geometry field contexts and field inputs evaluated against attribute stores.
-//! Omissions: fn::Field/MultiFunction machinery, CPPType and real Mesh/Curves/Instances data; values are a local enum and geometry is an attribute store.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_geometry_fields.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Geometry field contexts and field inputs evaluated against attribute stores.
+// Omissions: fn::Field/MultiFunction machinery, CPPType and real Mesh/Curves/Instances data; values are a local enum and geometry is an attribute store.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_geometry_fields.hh";
 pub const ORIGINAL_LINES: u32 = 572;

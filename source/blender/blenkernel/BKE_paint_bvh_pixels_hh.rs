@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_bvh_pixels.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! PBVH pixel data for texture painting: per-node UDIM tile pixel
-//! rows, dirty regions, seam pixel copying.
-//! Omissions: image-buffer partial-update calls and KD-tree search
-//! internals (linear nearest search); data structures are ported.
+// Rust port of upstream Blender file `source/blender/blenkernel/BKE_paint_bvh_pixels.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// PBVH pixel data for texture painting: per-node UDIM tile pixel
+// rows, dirty regions, seam pixel copying.
+// Omissions: image-buffer partial-update calls and KD-tree search
+// internals (linear nearest search); data structures are ported.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/BKE_paint_bvh_pixels.hh";
 pub const ORIGINAL_LINES: u32 = 294;

@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_edit_data.cc` (commit 7d892b4e).
-//! Self-contained: edit-hint payloads and shared-attribute storage are
-//! modelled locally (shared data is cloned, same observable values).
+// Rust port of upstream Blender file `source/blender/blenkernel/intern/geometry_component_edit_data.cc` (commit 7d892b4e).
+// Self-contained: edit-hint payloads and shared-attribute storage are
+// modelled locally (shared data is cloned, same observable values).
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/geometry_component_edit_data.cc";
 pub const ORIGINAL_LINES: u32 = 153;
 pub const STATUS: &str = "written";

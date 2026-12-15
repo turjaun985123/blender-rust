@@ -1,5 +1,5 @@
-//! Mesh debug-info formatting: a Python-literal-shaped summary of counts,
-//! runtime flags and custom-data layer names, for diffing evaluated meshes.
+// Mesh debug-info formatting: a Python-literal-shaped summary of counts,
+// runtime flags and custom-data layer names, for diffing evaluated meshes.
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/mesh_debug.cc";
 pub const ORIGINAL_LINES: usize = 85;
