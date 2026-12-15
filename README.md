@@ -3,7 +3,7 @@
 An unofficial, file-by-file, folder-by-folder **scaffold mirror of Blender**,
 created as the starting point for a future Rust conversion.
 
-> **Status: Wave 1 (blenlib) + Wave 2 (bmesh) written — 667/11,782 code files (372 written, 295 written-partial), unverified.** See `docs/WAVES.md`. Writing continues end-to-end, module after module, pushed continuously.
+> **Status: 100% written — all 11,782 code files (5,283 written, 6,499 written-partial with named omissions, 0 stub), 3,219,844 Rust lines, unverified.** See `docs/WAVES.md`. Written end-to-end, module after module, pushed continuously, 2026-12-15.
 > Every upstream file has exactly one counterpart here, so the conversion
 > can proceed module by module against a complete map of the tree.
 
@@ -12,11 +12,13 @@ created as the starting point for a future Rust conversion.
 > mirrors Blender's file/folder structure for conversion planning.
 
 > **Standing order — write-only mode:** no build and no CI until 100% of the
-> code is written ("no build untill write 100% of codes", 2026-12-15). There
-> is deliberately no CI workflow in this repository, nothing is compiled,
-> and everything is unverified until that point. Write-only does not mean
-> holding work locally: code is written file by file and **pushed
-> continuously** as waves complete ("but push continuous", 2026-12-15).
+> code is written ("no build untill write 100% of codes", 2026-12-15). That
+> point is now reached; there is still deliberately no CI workflow in this
+> repository, nothing has been compiled, and everything is unverified. The
+> build/wiring phase starts only on the project owner's word. Code was
+> written file by file and **pushed continuously** as waves completed
+> ("but push continuous", "kno thama thama thami nai sudhu push hobe eke eke
+> end to end", 2026-12-15).
 
 ## What is in here
 
@@ -27,10 +29,10 @@ The tree mirrors upstream Blender (`main` at commit `7d892b4e`, 2026-12-15)
 upstream files have exactly one scaffold counterpart:
 
 - **Code files** (`.cc .cpp .c .h .hh .hpp .py .glsl .osl .mm .cmake`,
-  `CMakeLists.txt`) become Rust stubs named `<stem>_<ext>.rs`
+  `CMakeLists.txt`) become Rust files named `<stem>_<ext>.rs`
   (e.g. `BKE_mesh.cc` → `BKE_mesh_cc.rs`, `mesh.hh` → `mesh_hh.rs`), each
-  carrying the original path, its line count, `STATUS = "stub"`, and a TODO
-  checklist of declared symbol names extracted from the original.
+  carrying the original path, its line count, and
+  `STATUS = "written"` or `"written-partial: <named omissions>"`.
 - **Data/binary files** (`.blend .png .svg .exr .fbx .po …`) become
   `<original_name>.stub` placeholders recording the original path and byte
   size. The binary/data content itself is **not** copied; it remains an
@@ -41,11 +43,12 @@ the full 1:1 map is [`docs/manifest.tsv`](docs/manifest.tsv). Mapping rules
 are documented in [`docs/SCAFFOLD.md`](docs/SCAFFOLD.md), and the proposed
 conversion order in [`docs/CONVERSION.md`](docs/CONVERSION.md).
 
-The mirrored stubs are **not** wired into the crate module tree yet. A small
-root CLI (`src/main.rs`) is written to print the scaffold statistics and
-conversion progress, but per the standing order above it is **not built or
-run** until 100% of the code is written. Wiring stubs into the crate happens
-per-module during the conversion waves.
+The mirrored files are **not** wired into the crate module tree yet: each
+is self-contained, with cross-file types duplicated locally. A small root
+CLI (`src/main.rs`) is written to print the scaffold statistics and
+conversion progress, but per the standing order above nothing has been
+**built or run**. Module wiring, dedupe and compile-error fixing are the
+next phase, on the project owner's word.
 
 ## Regenerating the scaffold
 

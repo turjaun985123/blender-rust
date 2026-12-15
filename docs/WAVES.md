@@ -32,7 +32,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/functions (Wave 7) | 9 | 35 | 0 | 13,472 | FN1 multi-function/field/lazy-function, FN2 field/lazy/multi-function (functions complete) |
 
-| source/blender/gpu (Wave 12) | 211 | 492 | 0 | 161,148 | GPU1 vulkan ray-tracing..work-in-flight, GPU2 vulkan context..query, GPU3 vulkan render_graph/common, GPU4 tests/render_graph nodes, GPU5 material/nodes/python shaders, GPU6 shaders/material, GPU7 shaders common/compat, GPU8 shader_tool tests/common shaders, GPU9 shader_tool preprocessor/processor, GPU10, GPU11, GPU12, gpu, gpu, gpu, gpu, GPU17, GPU19, GPU18 |
+| source/blender/gpu (Wave 12) | 213 | 492 | 0 | 161,148 | GPU1 vulkan ray-tracing..work-in-flight, GPU2 vulkan context..query, GPU3 vulkan render_graph/common, GPU4 tests/render_graph nodes, GPU5 material/nodes/python shaders, GPU6 shaders/material, GPU7 shaders common/compat, GPU8 shader_tool tests/common shaders, GPU9 shader_tool preprocessor/processor, GPU10, GPU11, GPU12, gpu, gpu, gpu, gpu, GPU17, GPU19, GPU18 |
 
 | source/blender/compositor (Wave 15) | 251 | 124 | 0 | 100,596 | COM1 shaders/infos/library/utilities, COM2 intern/shaders, COM3 algorithms/cached_resources/intern, COM4 algorithms/headers (module complete) |
 
@@ -132,7 +132,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/blenfont (Wave 27) | 4 | 11 | 0 | 4,972 | SRC_blenfont |
 
-| source/blender/blenloader (Wave 27) | 22 | 28 | 0 | 28,845 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3, SRC_blenloader4, SRC_blenloader5, SRC_blenloader6 |
+| source/blender/blenloader (Wave 27) | 15 | 28 | 0 | 27,232 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3, SRC_blenloader4, SRC_blenloader5, SRC_blenloader6 |
 
 | source/blender/blentranslation (Wave 27) | 12 | 0 | 0 | 3,245 | SRC_blentranslation |
 
@@ -140,16 +140,18 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/ikplugin (Wave 27) | 6 | 2 | 0 | 2,144 | SRC_ikplugin |
 
-| source/blender/SRC_blendthumb (Wave 27) | 0 | 0 | 0 | 0 | SRC_blendthumb |
+| source/blender/blendthumb (Wave 27) | 2 | 7 | 0 | 901 | SRC_blendthumb |
 
-| source/blender/SRC_cpucheck (Wave 27) | 0 | 0 | 0 | 0 | SRC_cpucheck |
+| source/blender/cpucheck (Wave 27) | 0 | 2 | 0 | 150 | SRC_cpucheck |
 
-| source/blender/SRC_datatoc (Wave 27) | 0 | 0 | 0 | 0 | SRC_datatoc |
+| source/blender/datatoc (Wave 27) | 1 | 1 | 0 | 116 | SRC_datatoc |
 
-| source/blender/SRC_shader_fx (Wave 27) | 0 | 0 | 0 | 0 | SRC_shader_fx |
+| source/blender/shader_fx (Wave 27) | 3 | 12 | 0 | 987 | SRC_shader_fx |
 
-| root/misc (Wave 27) | 0 | 0 | 0 | 0 | ROOT2 (4 files) |
+| root/misc CMakeLists (Wave 27) | 4 | 0 | 0 | 2,965 | ROOT2 (4 files: root, source, source/blender, intern) |
 
 | source/creator (Wave 27) | 3 | 4 | 0 | 6,611 | ROOT1 (7 files) |
 
-Cumulative: 5281 written + 6499 written-partial + 0 stub = 11,782.
+Cumulative: 5,283 written (incl. 2 gpu files with `STATUS = "written: <note>"`) + 6,499 written-partial + 0 stub = 11,782 code files, 3,219,844 Rust lines.
+
+**100% written, 2026-12-15.** Clean-tree recount on the final commit: every one of the 11,782 code files carries `STATUS = "written"` or `"written-partial: <named omissions>"`; zero stubs remain. Nothing has been built, tested or run, and there is no CI workflow — per the standing order, the build/wiring phase starts only on the user's word. Files are self-contained (cross-file types duplicated locally); module wiring, dedupe and compile-error fixing are that next phase.
