@@ -1,18 +1,34 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_view3d/drawobject.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Placeholder translation unit. The original only declares two
+//! globals behind the (never enabled in-tree) camera-border hack
+//! preprocessor guard; with the guard off it contributes nothing.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_view3d/drawobject.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Whether the camera-border hack globals exist in this build.
+pub const VIEW3D_CAMERA_BORDER_HACK: bool = false;
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// State of the hack when enabled: border colour and its test flag.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CameraBorderHack {
+    pub col: [u8; 3],
+    pub test: bool,
+}
+
+impl CameraBorderHack {
+    /// The globals as declared: zeroed colour, test flag cleared.
+    pub const fn declared() -> Self {
+        Self { col: [0; 3], test: false }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn hack_is_off_and_zeroed() {
+        assert!(!VIEW3D_CAMERA_BORDER_HACK);
+        assert_eq!(CameraBorderHack::declared(), CameraBorderHack::default());
+    }
+}

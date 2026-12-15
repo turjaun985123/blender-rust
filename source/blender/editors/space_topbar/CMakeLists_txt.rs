@@ -1,18 +1,53 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/space_topbar/CMakeLists.txt`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Build description mirror: include paths, sources and link libraries
+//! for the `bf_editor_space_topbar` editor library, including conditional additions.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/space_topbar/CMakeLists.txt";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LibrarySpec {
+    pub name: &'static str,
+    pub include_dirs: &'static [&'static str],
+    pub system_include_dirs: &'static [&'static str],
+    pub sources: &'static [&'static str],
+    /// Link libraries; `PRIVATE` entries keep their visibility prefix.
+    pub libraries: &'static [&'static str],
+    /// Targets that must be built first (generated RNA headers).
+    pub dependencies: &'static [&'static str],
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const SPEC: LibrarySpec = LibrarySpec {
+    name: "bf_editor_space_topbar",
+    include_dirs: &[
+        "../include",
+        "../../makesrna",
+        "${CMAKE_BINARY_DIR}/source/blender/makesrna",
+    ],
+    system_include_dirs: &[],
+    sources: &[
+        "space_topbar.cc",
+    ],
+    libraries: &[
+        "PRIVATE bf::blenkernel",
+        "PRIVATE bf::blenlib",
+        "PRIVATE bf::blenloader",
+        "PRIVATE bf::blentranslation",
+        "PRIVATE bf::dna",
+        "PRIVATE bf::gpu",
+        "PRIVATE bf::intern::guardedalloc",
+        "PRIVATE bf::windowmanager",
+    ],
+    dependencies: &["bf_rna"],
+};
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn spec_is_complete() {
+        assert!(!SPEC.sources.is_empty());
+        assert!(SPEC.dependencies.contains(&"bf_rna"));
+        assert_eq!(SPEC.sources, &["space_topbar.cc"]);
+    }
+}
