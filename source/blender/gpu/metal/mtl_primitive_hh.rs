@@ -1,22 +1,64 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/metal/mtl_primitive.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust conversion of upstream Blender `source/blender/gpu/metal/mtl_primitive.hh` (commit 7d892b4e).
+//! Backend logic over stand-in handles; native Metal calls recorded as actions.
+//! No verbatim upstream code.
+#![allow(dead_code)]
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/metal/mtl_primitive.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 102;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+//! Primitive-type translation between the GPU abstraction and Metal.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GpuPrimType { None, Points, Lines, LineStrip, LineLoop, LinesAdj,
+    LineStripAdj, Tris, TriStrip, TriFan, TrisAdj }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MtlPrimitiveType { Point, Line, LineStrip, Triangle, TriangleStrip }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MtlPrimitiveTopologyClass { Unspecified, Point, Line, Triangle }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] mtl_prim_type_to_topology_class
-// - [ ] gpu_prim_type_to_metal
-// - [ ] mtl_needs_topology_emulation
-// - [ ] mtl_vertex_count_fits_primitive_type
+pub fn mtl_prim_type_to_topology_class(p: MtlPrimitiveType) -> MtlPrimitiveTopologyClass {
+    use MtlPrimitiveType as M; use MtlPrimitiveTopologyClass as C;
+    match p { M::Point => C::Point, M::Line | M::LineStrip => C::Line,
+        M::Triangle | M::TriangleStrip => C::Triangle }
+}
+pub fn gpu_prim_type_to_metal(p: GpuPrimType) -> MtlPrimitiveType {
+    use GpuPrimType as G; use MtlPrimitiveType as M;
+    match p { G::Points | G::None => M::Point, G::Lines | G::LinesAdj => M::Line,
+        G::LineStrip | G::LineStripAdj | G::LineLoop => M::LineStrip,
+        G::Tris | G::TriFan | G::TrisAdj => M::Triangle, G::TriStrip => M::TriangleStrip }
+}
+/// Only line loops and triangle fans need index-buffer emulation.
+pub fn mtl_needs_topology_emulation(p: GpuPrimType) -> bool {
+    debug_assert!(p != GpuPrimType::None);
+    matches!(p, GpuPrimType::LineLoop | GpuPrimType::TriFan)
+}
+pub fn mtl_vertex_count_fits_primitive_type(count: u32, p: MtlPrimitiveType) -> bool {
+    use MtlPrimitiveType as M;
+    if count == 0 { return false; }
+    match p { M::LineStrip => count > 1, M::Line => count % 2 == 0,
+        M::Point => count > 0, M::Triangle => count % 3 == 0,
+        M::TriangleStrip => count > 2 }
+}
+/// Adjacency primitives lose their adjacency vertices on Metal.
+pub fn gpu_prim_has_adjacency(p: GpuPrimType) -> bool {
+    matches!(p, GpuPrimType::LinesAdj | GpuPrimType::LineStripAdj | GpuPrimType::TrisAdj)
+}
+
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn translations() {
+        assert_eq!(gpu_prim_type_to_metal(GpuPrimType::TriFan), MtlPrimitiveType::Triangle);
+        assert_eq!(gpu_prim_type_to_metal(GpuPrimType::LineLoop), MtlPrimitiveType::LineStrip);
+        assert_eq!(mtl_prim_type_to_topology_class(MtlPrimitiveType::LineStrip),
+            MtlPrimitiveTopologyClass::Line);
+        assert!(mtl_needs_topology_emulation(GpuPrimType::TriFan));
+        assert!(!mtl_needs_topology_emulation(GpuPrimType::Tris));
+    }
+    #[test] fn counts() {
+        assert!(!mtl_vertex_count_fits_primitive_type(0, MtlPrimitiveType::Point));
+        assert!(mtl_vertex_count_fits_primitive_type(6, MtlPrimitiveType::Triangle));
+        assert!(!mtl_vertex_count_fits_primitive_type(5, MtlPrimitiveType::Triangle));
+        assert!(!mtl_vertex_count_fits_primitive_type(2, MtlPrimitiveType::TriangleStrip));
+        assert!(mtl_vertex_count_fits_primitive_type(3, MtlPrimitiveType::TriangleStrip));
+    }
+}
