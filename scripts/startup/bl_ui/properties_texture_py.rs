@@ -1,47 +1,924 @@
-//! Scaffold stub for upstream Blender file `scripts/startup/bl_ui/properties_texture.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust data-model equivalent of upstream Blender script `scripts/startup/bl_ui/properties_texture.py`.
+//! Registration records, property declarations, draw layout trees (in
+//! source order), poll comparisons and call sequences are preserved as
+//! data over local stand-in types; no Blender host is required.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/startup/bl_ui/properties_texture.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 1000;
+pub const STATUS: &str = "written-partial: draw/poll bodies captured as layout/call/check data, not executable host behaviour; bpy texture objects not modelled";
+pub const IMPORTS: &[&str] = &["bpy", "bpy.types: Menu, Panel, UIList", "bpy.types: Brush, FreestyleLineStyle, ParticleSettings, Texture", "bpy.app.translations: contexts as i18n_contexts", "rna_prop_ui: PropertyPanel", "bl_ui.properties_paint_common: brush_texture_settings", "bl_ui.space_properties: PropertiesAnimationMixin"];
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One node of a draw/layout tree, in source order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LayoutNode {
+    pub kind: &'static str,
+    pub receiver: &'static str,
+    pub target: &'static str,
+    pub text: &'static str,
+    pub icon: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] TEXTURE_MT_context_menu
-// - [ ] TEXTURE_UL_texslots
-// - [ ] TextureButtonsPanel
-// - [ ] TEXTURE_PT_preview
-// - [ ] TEXTURE_PT_context
-// - [ ] TEXTURE_PT_node
-// - [ ] TextureTypePanel
-// - [ ] TEXTURE_PT_clouds
-// - [ ] TEXTURE_PT_wood
-// - [ ] TEXTURE_PT_marble
-// - [ ] TEXTURE_PT_magic
-// - [ ] TEXTURE_PT_blend
-// - [ ] TEXTURE_PT_stucci
-// - [ ] TEXTURE_PT_image
-// - [ ] TEXTURE_PT_image_settings
-// - [ ] TEXTURE_PT_image_sampling
-// - [ ] TEXTURE_PT_image_alpha
-// - [ ] TEXTURE_PT_image_mapping
-// - [ ] TEXTURE_PT_image_mapping_crop
-// - [ ] TEXTURE_PT_musgrave
-// - [ ] TEXTURE_PT_voronoi
-// - [ ] TEXTURE_PT_voronoi_feature_weights
-// - [ ] TEXTURE_PT_distortednoise
-// - [ ] TextureSlotPanel
-// - [ ] TEXTURE_PT_mapping
-// - [ ] TEXTURE_PT_influence
-// - [ ] TextureColorsPoll
-// - [ ] TEXTURE_PT_colors
-// - [ ] TEXTURE_PT_colors_ramp
-// - [ ] TEXTURE_PT_animation
+/// A declared RNA-style property with its literal keyword arguments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PropertyDef {
+    pub name: &'static str,
+    pub kind: &'static str,
+    pub args: &'static [(&'static str, &'static str)],
+}
+
+/// A method/function: signature, call sequence, layout tree, poll-style
+/// comparisons, assignments and the control-flow constructs it uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MethodDef {
+    pub name: &'static str,
+    pub args: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub calls: &'static [&'static str],
+    pub layout: &'static [LayoutNode],
+    pub checks: &'static [(&'static str, &'static str)],
+    pub assignments: &'static [(&'static str, &'static str)],
+    pub returns: &'static [&'static str],
+    pub control_flow: &'static [&'static str],
+}
+
+/// Registration record for one declared class.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ClassDef {
+    pub name: &'static str,
+    pub bases: &'static [&'static str],
+    pub bl_idname: &'static str,
+    pub bl_label: &'static str,
+    pub bl_space_type: &'static str,
+    pub bl_region_type: &'static str,
+    pub bl_context: &'static str,
+    pub bl_category: &'static str,
+    pub bl_parent_id: &'static str,
+    pub bl_options: &'static [&'static str],
+    pub attrs: &'static [(&'static str, &'static str)],
+    pub properties: &'static [PropertyDef],
+    pub methods: &'static [MethodDef],
+}
+
+pub fn class_by_name(name: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| c.name == name)
+}
+
+pub fn class_by_idname(idname: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| !c.bl_idname.is_empty() && c.bl_idname == idname)
+}
+
+pub fn classes_in_space(space_type: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_space_type == space_type).collect()
+}
+
+/// Every operator idname referenced from any layout tree, in order.
+pub fn layout_operator_targets() -> Vec<&'static str> {
+    let mut out = Vec::new();
+    for class in CLASSES {
+        for method in class.methods {
+            for node in method.layout {
+                if node.kind == "operator" && !node.target.is_empty() {
+                    out.push(node.target);
+                }
+            }
+        }
+    }
+    out
+}
+
+pub fn layout_node_count() -> usize {
+    CLASSES.iter().flat_map(|c| c.methods.iter()).map(|m| m.layout.len()).sum()
+}
+
+pub const CLASSES: &[ClassDef] = &[
+    ClassDef {
+        name: "TEXTURE_MT_context_menu", bases: &["Menu"],
+        bl_idname: "", bl_label: "Texture Specials",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Texture Specials"), ("COMPAT_ENGINES", "BLENDER_RENDER")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "_context"], decorators: &[],
+            calls: &["layout.operator", "layout.operator"],
+            layout: &[
+                LayoutNode { kind: "operator", receiver: "layout", target: "texture.slot_copy", text: "", icon: "COPYDOWN" },
+                LayoutNode { kind: "operator", receiver: "layout", target: "texture.slot_paste", text: "", icon: "PASTEDOWN" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_UL_texslots", bases: &["UIList"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw_item", args: &["self", "_context", "layout", "_data", "item", "icon", "_active_data", "_active_propname", "_index"], decorators: &[],
+            calls: &["layout.prop", "layout.label"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "layout", target: "name", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "layout", target: "", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("slot", "item"), ("tex", "slot.texture if slot else None")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TextureButtonsPanel", bases: &[],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "PROPERTIES", bl_region_type: "WINDOW",
+        bl_context: "texture", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_space_type", "PROPERTIES"), ("bl_region_type", "WINDOW"), ("bl_context", "texture")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_preview", bases: &["TextureButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Preview",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Preview"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("tex.type", "NotEq 'NONE'"), ("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("tex", "context.texture")],
+            returns: &["tex and (tex.type != 'NONE' or tex.use_nodes) and (context.engine in cls.COMPAT_ENGINES)"], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["getattr", "context_tex_datablock", "layout.template_preview", "layout.template_preview", "context_tex_datablock", "isinstance", "layout.prop"],
+            layout: &[
+                LayoutNode { kind: "template_preview", receiver: "layout", target: "tex", text: "", icon: "" },
+                LayoutNode { kind: "template_preview", receiver: "layout", target: "tex", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "layout", target: "use_preview_alpha", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("tex", "context.texture"), ("slot", "getattr()"), ("idblock", "context_tex_datablock()"), ("idblock", "context_tex_datablock()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_context", bases: &["TextureButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "texture", bl_category: "",
+        bl_parent_id: "", bl_options: &["HIDE_HEADER"],
+        attrs: &[("bl_label", ""), ("bl_context", "texture"), ("bl_options", "HIDE_HEADER"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "isinstance", "col.template_texture_user", "col.separator", "col.template_ID", "col.template_ID", "col.separator", "col.split", "split.label", "split.prop"],
+            layout: &[
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "template_texture_user", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "template_ID", receiver: "col", target: "pin_id", text: "", icon: "" },
+                LayoutNode { kind: "template_ID", receiver: "col", target: "user", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "split", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "split", target: "", text: "Type", icon: "" },
+                LayoutNode { kind: "prop", receiver: "split", target: "type", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("tex", "context.texture"), ("space", "context.space_data"), ("pin_id", "space.pin_id"), ("use_pin_id", "space.use_pin_id"), ("user", "context.texture_user"), ("col", "layout.column()"), ("pin_id", "None"), ("propname", "context.texture_user_property.identifier"), ("split", "col.split()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_node", bases: &["TextureButtonsPanel", "Panel"],
+        bl_idname: "", bl_label: "Node",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "texture", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Node"), ("bl_context", "texture"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("node", "context.texture_node")],
+            returns: &["node and context.engine in cls.COMPAT_ENGINES"], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.template_node_view"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "template_node_view", receiver: "layout", target: "ntree", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("node", "context.texture_node"), ("ntree", "node.id_data")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TextureTypePanel", bases: &["TextureButtonsPanel"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("tex.type", "Eq cls.tex_type"), ("engine", "In cls.COMPAT_ENGINES")], assignments: &[("tex", "context.texture"), ("engine", "context.engine")],
+            returns: &["tex and ((tex.type == cls.tex_type and (not tex.use_nodes)) and engine in cls.COMPAT_ENGINES)"], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_clouds", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Clouds",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Clouds"), ("tex_type", "CLOUDS"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.prop", "col.separator", "flow.column", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_type", text: "Type", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "cloud_type", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_depth", text: "Depth", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "nabla", text: "Nabla", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_wood", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Wood",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Wood"), ("tex_type", "WOOD"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.prop", "col.separator", "flow.column", "col.prop", "col.column", "col.prop", "col.separator", "flow.column", "sub.prop", "sub.prop", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "wood_type", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis_2", text: "Second Basis", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "col", target: "tex.wood_type in {'RINGNOISE', 'BANDNOISE'}", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_type", text: "Type", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "tex.wood_type in {'RINGNOISE', 'BANDNOISE'}", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "turbulence", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "nabla", text: "", icon: "" },
+            ],
+            checks: &[("tex.wood_type", "In {'RINGNOISE', 'BANDNOISE'}"), ("tex.wood_type", "In {'RINGNOISE', 'BANDNOISE'}")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "col.column()"), ("col.active", "tex.wood_type in {'RINGNOISE', 'BANDNOISE'}"), ("sub", "flow.column()"), ("sub.active", "tex.wood_type in {'RINGNOISE', 'BANDNOISE'}")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_marble", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Marble",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Marble"), ("tex_type", "MARBLE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "marble_type", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis_2", text: "Second Basis", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_type", text: "Type", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_depth", text: "Depth", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "turbulence", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "nabla", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_magic", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Magic",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Magic"), ("tex_type", "MAGIC"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_depth", text: "Depth", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "turbulence", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_blend", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Blend",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Blend"), ("tex_type", "BLEND"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "flow.column", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "progression", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "col", target: "tex.progression in {'LINEAR', 'QUADRATIC', 'EASING', 'RADIAL'}", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_flip_axis", text: "Orientation", icon: "" },
+            ],
+            checks: &[("tex.progression", "In {'LINEAR', 'QUADRATIC', 'EASING', 'RADIAL'}")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col.active", "tex.progression in {'LINEAR', 'QUADRATIC', 'EASING', 'RADIAL'}")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_stucci", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Stucci",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Stucci"), ("tex_type", "STUCCI"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.row()", "col.row", "col.separator", "flow.column", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col.row()", target: "stucci_type", text: "", icon: "" },
+                LayoutNode { kind: "row", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_type", text: "Type", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "turbulence", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Image",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Image"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "_context"], decorators: &[],
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("layout", "self.layout")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image_settings", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Settings",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_image", bl_options: &[],
+        attrs: &[("bl_label", "Settings"), ("bl_parent_id", "TEXTURE_PT_image"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.template_image"],
+            layout: &[
+                LayoutNode { kind: "template_image", receiver: "layout", target: "image", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("tex", "context.texture")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image_sampling", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Sampling",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_image", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Sampling"), ("bl_options", "DEFAULT_CLOSED"), ("bl_parent_id", "TEXTURE_PT_image"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_interpolation", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "filter_size", text: "Size", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image_alpha", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Alpha",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_image", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Alpha"), ("bl_options", "DEFAULT_CLOSED"), ("bl_parent_id", "TEXTURE_PT_image"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_alpha", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("tex", "context.texture")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "bool", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "col", target: "bool()", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_calculate_alpha", text: "Calculate", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "invert_alpha", text: "Invert", icon: "" },
+            ],
+            checks: &[("tex.image.alpha_mode", "NotEq 'NONE'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("tex", "context.texture"), ("col", "layout.column()"), ("col.active", "bool()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image_mapping", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Mapping",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_image", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Mapping"), ("bl_options", "DEFAULT_CLOSED"), ("bl_parent_id", "TEXTURE_PT_image"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.column", "col.prop", "col.separator", "layout.column", "subcol.prop", "layout.grid_flow", "flow.column", "col.column", "sub.prop", "sub.prop", "flow.column", "col.column", "sub.prop", "col.column", "sub.prop", "subcol.separator", "flow.column", "col.prop", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_flip_axis", text: "Flip Axes", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "subcol", target: "extension", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "repeat_x", text: "Repeat X", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "repeat_y", text: "Y", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "tex.repeat_x > 1", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "use_mirror_x", text: "X", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "tex.repeat_y > 1", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "use_mirror_y", text: "Y", icon: "" },
+                LayoutNode { kind: "separator", receiver: "subcol", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "checker_distance", text: "Distance", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_checker_even", text: "Even", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_checker_odd", text: "Odd", icon: "" },
+            ],
+            checks: &[("tex.extension", "Eq 'REPEAT'"), ("tex.repeat_x", "Gt 1"), ("tex.repeat_y", "Gt 1"), ("tex.extension", "Eq 'CHECKER'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("tex", "context.texture"), ("col", "layout.column()"), ("subcol", "layout.column()"), ("flow", "layout.grid_flow()"), ("col", "flow.column()"), ("sub", "col.column()"), ("col", "flow.column()"), ("sub", "col.column()"), ("sub.active", "tex.repeat_x > 1"), ("sub", "col.column()"), ("sub.active", "tex.repeat_y > 1"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_image_mapping_crop", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Crop",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_image_mapping", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Crop"), ("bl_options", "DEFAULT_CLOSED"), ("bl_parent_id", "TEXTURE_PT_image_mapping"), ("tex_type", "IMAGE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.prop", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "crop_min_x", text: "Minimum X", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "crop_min_y", text: "Y", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "crop_max_x", text: "Maximum X", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "crop_max_y", text: "Y", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_musgrave", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Musgrave",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Musgrave"), ("tex_type", "MUSGRAVE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.prop", "col.separator", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "musgrave_type", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "nabla", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "dimension_max", text: "Dimension", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "lacunarity", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "octaves", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "offset", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_intensity", text: "Intensity", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "gain", text: "", icon: "" },
+            ],
+            checks: &[("musgrave_type", "In {'HETERO_TERRAIN', 'RIDGED_MULTIFRACTAL', 'HYBRID_MULTIFRACTAL'}"), ("musgrave_type", "In {'RIDGED_MULTIFRACTAL', 'HYBRID_MULTIFRACTAL'}")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("musgrave_type", "tex.musgrave_type"), ("col", "flow.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_voronoi", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Voronoi",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Voronoi"), ("tex_type", "VORONOI"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.column", "sub.prop", "sub.separator", "flow.column", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "distance_metric", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "sub", target: "tex.distance_metric == 'MINKOVSKY'", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "minkovsky_exponent", text: "Exponent", icon: "" },
+                LayoutNode { kind: "separator", receiver: "sub", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "color_mode", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_intensity", text: "Intensity", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "nabla", text: "", icon: "" },
+            ],
+            checks: &[("tex.distance_metric", "Eq 'MINKOVSKY'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("sub", "col.column()"), ("sub.active", "tex.distance_metric == 'MINKOVSKY'"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_voronoi_feature_weights", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Feature Weights",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_voronoi", bl_options: &[],
+        attrs: &[("bl_label", "Feature Weights"), ("bl_parent_id", "TEXTURE_PT_voronoi"), ("tex_type", "VORONOI"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.prop", "flow.column", "sub.prop", "sub.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "weight_1", text: "First", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "weight_2", text: "Second", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "weight_3", text: "Third", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "weight_4", text: "Fourth", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("sub", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_distortednoise", bases: &["TextureTypePanel", "Panel"],
+        bl_idname: "", bl_label: "Distorted Noise",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Distorted Noise"), ("tex_type", "DISTORTED_NOISE"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "col.separator", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_basis", text: "Noise Basis", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_distortion", text: "Distortion", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "distortion", text: "Amount", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "noise_scale", text: "Size", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "nabla", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TextureSlotPanel", bases: &["TextureButtonsPanel"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["hasattr"],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["False", "context.engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_mapping", bases: &["TextureSlotPanel", "Panel"],
+        bl_idname: "", bl_label: "Mapping",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_label", "Mapping"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["context_tex_datablock", "isinstance", "getattr"],
+            layout: &[],
+            checks: &[("engine", "In cls.COMPAT_ENGINES")], assignments: &[("idblock", "context_tex_datablock()"), ("engine", "context.engine")],
+            returns: &["False", "False", "engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "context_tex_datablock", "isinstance", "brush_texture_settings", "flow.column", "col.prop", "col.prop_search", "col.prop", "col.prop", "col.separator", "isinstance", "flow.column", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.column()", "col.column", "flow.column", "col.column()", "col.column"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "texture_coords", text: "Coordinates", icon: "" },
+                LayoutNode { kind: "prop_search", receiver: "col", target: "uv_layer", text: "Map", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "uv_layer", text: "Map", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "object", text: "Object", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "mapping", text: "Projection", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "mapping_x", text: "Mapping X", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "mapping_y", text: "Y", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "mapping_z", text: "Z", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col.column()", target: "offset", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col.column()", target: "scale", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "col", target: "", text: "", icon: "" },
+            ],
+            checks: &[("tex.texture_coords", "Eq 'UV'"), ("ob.type", "Eq 'MESH'"), ("tex.texture_coords", "Eq 'OBJECT'")], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("idblock", "context_tex_datablock()"), ("tex", "context.texture_slot"), ("col", "flow.column()"), ("ob", "context.object"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_influence", bases: &["TextureSlotPanel", "Panel"],
+        bl_idname: "", bl_label: "Influence",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Influence"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["context_tex_datablock", "isinstance", "getattr"],
+            layout: &[],
+            checks: &[("engine", "In cls.COMPAT_ENGINES")], assignments: &[("idblock", "context_tex_datablock()"), ("engine", "context.engine")],
+            returns: &["False", "False", "engine in cls.COMPAT_ENGINES"], control_flow: &["if"] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "context_tex_datablock", "layout.row", "getattr", "row.prop", "row.row", "sub.prop", "isinstance", "flow.column", "factor_but", "factor_but", "factor_but", "factor_but", "col.separator", "flow.column", "factor_but", "factor_but", "factor_but", "factor_but", "col.separator", "flow.column", "factor_but", "factor_but", "factor_but", "flow.column", "factor_but", "factor_but", "factor_but", "isinstance", "flow.column", "factor_but", "factor_but", "isinstance", "flow.column", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "row", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "set:active", receiver: "row", target: "getattr()", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "row", target: "tex", text: "", icon: "" },
+                LayoutNode { kind: "row", receiver: "row", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "sub", target: "tex", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "blend_type", text: "Blend", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "color", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("idblock", "context_tex_datablock()"), ("tex", "context.texture_slot"), ("row", "layout.row()"), ("row.active", "getattr()"), ("sub", "row.row()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &["sub"], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TextureColorsPoll", bases: &[],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("tex.type", "NotEq 'NONE'"), ("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[("tex", "context.texture")],
+            returns: &["tex and (tex.type != 'NONE' or tex.use_nodes) and (context.engine in cls.COMPAT_ENGINES)"], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_colors", bases: &["TextureButtonsPanel", "TextureColorsPoll", "Panel"],
+        bl_idname: "", bl_label: "Colors",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Colors"), ("bl_options", "DEFAULT_CLOSED"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["layout.grid_flow", "flow.column", "col.prop", "flow.column", "col.prop", "col.prop", "col.prop", "col.separator", "flow.column", "col.prop", "col.prop", "col.prop"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "grid_flow", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "use_clamp", text: "Clamp", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "factor_red", text: "Multiply R", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "factor_green", text: "G", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "factor_blue", text: "B", icon: "" },
+                LayoutNode { kind: "separator", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "flow", target: "", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "intensity", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "contrast", text: "", icon: "" },
+                LayoutNode { kind: "prop", receiver: "col", target: "saturation", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("flow", "layout.grid_flow()"), ("tex", "context.texture"), ("col", "flow.column()"), ("col", "flow.column()"), ("col", "flow.column()")],
+            returns: &[], control_flow: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_colors_ramp", bases: &["TextureButtonsPanel", "TextureColorsPoll", "Panel"],
+        bl_idname: "", bl_label: "Color Ramp",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "TEXTURE_PT_colors", bl_options: &["DEFAULT_CLOSED"],
+        attrs: &[("bl_label", "Color Ramp"), ("bl_options", "DEFAULT_CLOSED"), ("bl_parent_id", "TEXTURE_PT_colors"), ("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "draw_header", args: &["self", "context"], decorators: &[],
+            calls: &["self.layout.prop"],
+            layout: &[
+                LayoutNode { kind: "prop", receiver: "self.layout", target: "use_color_ramp", text: "", icon: "" },
+            ],
+            checks: &[], assignments: &[("tex", "context.texture")],
+            returns: &[], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["bool", "layout.template_color_ramp", "layout.label"],
+            layout: &[
+                LayoutNode { kind: "template_color_ramp", receiver: "layout", target: "color_ramp", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "layout", target: "", text: "Enable the Color Ramp first", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("tex", "context.texture"), ("is_active", "bool()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_animation", bases: &["TextureButtonsPanel", "PropertiesAnimationMixin", "PropertyPanel", "Panel"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &["bool"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["bool(context.texture)"], control_flow: &[] },
+        MethodDef { name: "draw", args: &["self", "context"], decorators: &[],
+            calls: &["hasattr", "layout.column", "col.label", "self.draw_action_and_slot_selector", "layout.column", "col.label", "self.draw_action_and_slot_selector", "layout.column", "col.label", "self.draw_action_and_slot_selector"],
+            layout: &[
+                LayoutNode { kind: "set:use_property_split", receiver: "layout", target: "True", text: "", icon: "" },
+                LayoutNode { kind: "set:use_property_decorate", receiver: "layout", target: "False", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "col", target: "", text: "", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "col", target: "", text: "Texture", icon: "" },
+                LayoutNode { kind: "column", receiver: "layout", target: "", text: "", icon: "" },
+                LayoutNode { kind: "label", receiver: "col", target: "", text: "Shader Node Tree", icon: "" },
+            ],
+            checks: &[], assignments: &[("layout", "self.layout"), ("layout.use_property_split", "True"), ("layout.use_property_decorate", "False"), ("texture", "context.texture"), ("texture_user_id", "texture_user.id_data"), ("col", "layout.column()"), ("col", "layout.column()"), ("col", "layout.column()")],
+            returns: &[], control_flow: &["if"] },
+        ],
+    },
+    ClassDef {
+        name: "TEXTURE_PT_custom_props", bases: &["TextureButtonsPanel", "PropertyPanel", "Panel"],
+        bl_idname: "", bl_label: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("COMPAT_ENGINES", "BLENDER_RENDER, BLENDER_EEVEE, BLENDER_WORKBENCH"), ("_context_path", "texture"), ("_property_type", "Texture")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            calls: &[],
+            layout: &[],
+            checks: &[("context.engine", "In cls.COMPAT_ENGINES")], assignments: &[],
+            returns: &["context.texture and context.engine in cls.COMPAT_ENGINES"], control_flow: &[] },
+        ],
+    },
+];
+
+pub const FUNCTIONS: &[MethodDef] = &[
+    MethodDef { name: "context_tex_datablock", args: &["context"], decorators: &[],
+        calls: &[],
+        layout: &[],
+        checks: &[], assignments: &[("idblock", "context.brush"), ("idblock", "context.line_style"), ("idblock", "context.particle_system.settings")],
+        returns: &["idblock", "idblock", "idblock"], control_flow: &["if"] },
+];
+pub const REGISTERED_CLASSES: &[&str] = &["TEXTURE_MT_context_menu", "TEXTURE_UL_texslots", "TEXTURE_PT_preview", "TEXTURE_PT_context", "TEXTURE_PT_node", "TEXTURE_PT_clouds", "TEXTURE_PT_wood", "TEXTURE_PT_marble", "TEXTURE_PT_magic", "TEXTURE_PT_blend", "TEXTURE_PT_stucci", "TEXTURE_PT_image", "TEXTURE_PT_image_settings", "TEXTURE_PT_image_alpha", "TEXTURE_PT_image_mapping", "TEXTURE_PT_image_mapping_crop", "TEXTURE_PT_image_sampling", "TEXTURE_PT_musgrave", "TEXTURE_PT_voronoi", "TEXTURE_PT_voronoi_feature_weights", "TEXTURE_PT_distortednoise", "TEXTURE_PT_influence", "TEXTURE_PT_mapping", "TEXTURE_PT_colors", "TEXTURE_PT_colors_ramp", "TEXTURE_PT_animation", "TEXTURE_PT_custom_props", "cls"];
+pub const MENU_HOOKS: &[(&str, &str)] = &[];
+pub const CONSTANTS: &[(&str, &str)] = &[("classes", "(TEXTURE_MT_context_menu, TEXTURE_UL_texslots, TEXTURE_PT_preview, TEXTURE_PT_context, TEXTURE_PT_node, TEXTURE_PT_clouds, TEXTURE_PT_wood, TEXTURE_PT_marble, TEXTURE_PT_magic, TEXTURE_PT_blend, TEXTURE_PT_stucci, TEXTURE_PT_image, TEXTURE_PT_image_settings, TEXTURE_PT_image_alpha, TEXTURE_PT_image_mapping, TEXTURE_PT_image_mapping_crop, TEXTURE_PT_image_sampling, TEXTURE_PT_musgrave, TEXTURE_PT_voronoi, TEXTURE_PT_voronoi_feature_weights, TEXTURE_PT_distortednoise, TEXTURE_PT_influence, TEXTURE_PT_mapping, TEXTURE_PT_colors, TEXTURE_PT_colors_ramp, TEXTURE_PT_animation, TEXTURE_PT_custom_props)")];
+pub const SCRIPT_CALLS: &[&str] = &["register_class"];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test] fn class_count() { assert_eq!(CLASSES.len(), 31); }
+    #[test] fn function_count() { assert_eq!(FUNCTIONS.len(), 1); }
+    #[test] fn first_class() { assert_eq!(CLASSES[0].name, "TEXTURE_MT_context_menu"); assert!(class_by_name("TEXTURE_MT_context_menu").is_some()); }
+    #[test] fn registered_known() { for name in REGISTERED_CLASSES { assert!(class_by_name(name).is_some() || *name == "cls", "{name}"); } }
+    #[test] fn layout_ops_have_targets() { for t in layout_operator_targets() { assert!(!t.is_empty()); } }
+    #[test] fn original_identity() { assert_eq!(ORIGINAL_PATH, "scripts/startup/bl_ui/properties_texture.py"); assert_eq!(ORIGINAL_LINES, 1000); }
+}
