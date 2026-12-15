@@ -630,7 +630,7 @@ mod tests {
         map.add(6, Box::new(0));
         map.add_overwrite(7, Box::new(0));
         map.lookup_or_add(8, Box::new(0));
-        map.pop_default(9, Box::new(0));
+        map.pop_default(&9, Box::new(0));
         assert_eq!(&**map.lookup_ref(&1) as *const i32, value1_ptr);
         assert!(map.lookup_ptr(&100).is_none());
     }
@@ -786,9 +786,9 @@ mod tests {
         assert!(map.keys().iter().any(|v| **v == 1));
         assert!(map.values().iter().any(|v| **v == 1));
         assert!(map.items().iter().any(|item| *item.1 == 1));
-        assert_eq!(map.values().iter().filter(|v| **v == 2).count(), 2);
-        assert_eq!(map.values().iter().filter(|v| **v == 4).count(), 1);
-        assert_eq!(map.keys().iter().filter(|v| **v == 7).count(), 1);
+        assert_eq!(map.values().iter().filter(|&v| **v == 2).count(), 2);
+        assert_eq!(map.values().iter().filter(|&v| **v == 4).count(), 1);
+        assert_eq!(map.keys().iter().filter(|&v| **v == 7).count(), 1);
     }
     #[test]
     fn map_add_as_variadic() {

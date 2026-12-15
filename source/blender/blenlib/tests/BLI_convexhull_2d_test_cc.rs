@@ -348,7 +348,7 @@ mod tests {
         let mut rng = Rng::new(SEED);
         for _ in 0..ITER {
             let mut points: Vec<Float2> = (0..POLY_NUM)
-                .map(|i| sin_cos_fraction(i, POLY_NUM as i32)).collect();
+                .map(|i| sin_cos_fraction(i as i32, POLY_NUM as i32)).collect();
             rng.shuffle(&mut points);
             let _angle = convexhull_aabb_fit_points_2d(&points);
         }

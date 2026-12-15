@@ -47,12 +47,19 @@ pub fn bli_assert_failed(file: &str, line: u32, id: &str, extra: Option<&str>) {
     }
 }
 
+// Coupling: the macro expansions below refer to
+// `$crate::bli_assert_hh::...`, i.e. they assume this file is mounted
+// as module `bli_assert_hh` at the root of the invoking crate (as in
+// the blenlib check crate, `crates/blenlib/src/lib.rs`).
+// `#[macro_export]` puts the macros themselves at the crate root, but
+// the handler functions live in this module, not at the root. If the
+// mount point is renamed, update these paths to match.
 #[macro_export]
 macro_rules! bli_assert {
     ($a:expr) => {{
         #[cfg(debug_assertions)]
         if !($a) {
-            $crate::bli_assert_failed(file!(), line!(), stringify!($a), None);
+            $crate::bli_assert_hh::bli_assert_failed(file!(), line!(), stringify!($a), None);
         }
     }};
 }
@@ -61,7 +68,7 @@ macro_rules! bli_assert_msg {
     ($a:expr, $msg:expr) => {{
         #[cfg(debug_assertions)]
         if !($a) {
-            $crate::bli_assert_failed(file!(), line!(), stringify!($a), Some($msg));
+            $crate::bli_assert_hh::bli_assert_failed(file!(), line!(), stringify!($a), Some($msg));
         }
     }};
 }
@@ -83,7 +90,7 @@ macro_rules! bli_static_assert_align {
 #[macro_export]
 macro_rules! bli_assert_unreachable {
     () => {{
-        $crate::bli_assert_unreachable_print(file!(), line!(), "<fn>");
+        $crate::bli_assert_hh::bli_assert_unreachable_print(file!(), line!(), "<fn>");
         $crate::bli_assert_msg!(false, "This line of code is marked to be unreachable.");
     }};
 }

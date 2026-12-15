@@ -16,11 +16,11 @@ pub fn min_list(v:&[[f32;3]])->[f32;3]{let mut r=v[0];for x in &v[1..]{for i in 
 pub fn max_list(v:&[[f32;3]])->[f32;3]{let mut r=v[0];for x in &v[1..]{for i in 0..3{
  r[i]=if r[i].is_nan(){f32::NAN}else{r[i].max(x[i])};}}r}
 #[cfg(test)] mod tests{use super::*;
-#[test] fn clamp_vec_with_floats(){for(a,e)in[([-1.,-1.],[0.,0.]),([0.5,0.5],[0.5,0.5]),([2.,2.],[1.,1.])]
+#[test] fn clamp_vec_with_floats(){for(a,e)in[([-1.0f32,-1.],[0.,0.]),([0.5,0.5],[0.5,0.5]),([2.,2.],[1.,1.])]
  {assert_eq!([a[0].clamp(0.,1.),a[1].clamp(0.,1.)],e);}}
 #[test] fn test_invert_v3_safe(){let inv=|v:[f32;3]|map3(v,|x|if x==0.{0.}else{1./x});
  assert_eq!(inv([0.,2.,3.]),[0.,0.5,1./3.]);assert_eq!(inv([1.,2.,3.]),map3([1.,2.,3.],|x|1./x));}
-#[test] fn clamp(){let v=[0,100,-100];assert_eq!([v[0].clamp(5,7),v[1].clamp(40,45),v[2].clamp(-95,5)],[5,45,-95]);
+#[test] fn clamp(){let v:[i32;3]=[0,100,-100];assert_eq!([v[0].clamp(5,7),v[1].clamp(40,45),v[2].clamp(-95,5)],[5,45,-95]);
  assert_eq!([v[0].clamp(-50,50),v[1].clamp(-50,50),v[2].clamp(-50,50)],[0,50,-50]);}
 #[test] fn min_list_t(){assert_eq!(min_list(&[[1.,2.,3.]]),[1.,2.,3.]);
  assert_eq!(min_list(&[[1.,2.,3.],[0.,5.,2.]]),[0.,2.,2.]);
@@ -42,7 +42,7 @@ pub fn max_list(v:&[[f32;3]])->[f32;3]{let mut r=v[0];for x in &v[1..]{for i in 
  assert_eq!(std::array::from_fn::<i32,3,_>(|i|((a[i]+b[i]-1)/b[i])*b[i]),[24,16,0]);}
 #[test] fn divide_ceil(){let(a,b)=([21,16,0],[8,16,15]);
  assert_eq!(std::array::from_fn::<i32,3,_>(|i|(a[i]+b[i]-1)/b[i]),[3,1,0]);}
-#[test] fn sign(){assert_eq!([-21,16,0].map(|x|x.signum()),[-1,1,0]);}
+#[test] fn sign(){assert_eq!([-21i32,16,0].map(|x|x.signum()),[-1,1,0]);}
 #[test] fn sqrt_t(){assert_eq!(map3([1.,4.,9.],f32::sqrt),[1.,2.,3.]);}
 #[test] fn safe_sqrt(){assert_eq!(map3([1.,-4.,9.],|x|x.max(0.).sqrt()),[1.,0.,3.]);}
 #[test] fn rcp(){assert_eq!(map3([1.,2.,4.],|x|1./x),[1.,0.5,0.25]);}

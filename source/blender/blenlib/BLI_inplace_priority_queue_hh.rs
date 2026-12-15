@@ -169,13 +169,17 @@ mod tests {
     #[test]
     fn priority_change() {
         let mut data = [10, 20, 30];
-        let mut queue = InplacePriorityQueue::new(&data);
-        assert_eq!(queue.peek_index(), 2);
-        data[0] = 100;
+        {
+            let queue = InplacePriorityQueue::new(&data);
+            assert_eq!(queue.peek_index(), 2);
+        }
         // Queue borrows data immutably in Rust; upstream reads through a
-        // span while the caller mutates. Rebuild models the re-read here,
-        // priority_changed itself is exercised on a fresh queue below.
-        drop(queue);
+        // span while the caller mutates. The borrow must end (scope
+        // above, not a later `drop(queue)`, which would itself keep the
+        // borrow live across the assignment) before mutating. A fresh
+        // queue models the re-read here; priority_changed itself is
+        // exercised on it below.
+        data[0] = 100;
         let mut queue = InplacePriorityQueue::new(&data);
         queue.priority_changed(0);
         assert_eq!(queue.peek(), &100);

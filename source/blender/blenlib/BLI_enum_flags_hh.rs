@@ -48,39 +48,47 @@ pub fn flag_update<T: EnumFlags>(flags: &mut T, flag_to_set: T, new_flag_value: 
 }
 
 /// Generate the full operator set for a type implementing `EnumFlags`.
+///
+/// Coupling: the expansion refers to `$crate::bli_enum_flags_hh::...`,
+/// i.e. it assumes this file is mounted as module `bli_enum_flags_hh`
+/// at the root of the invoking crate (as in the blenlib check crate,
+/// `crates/blenlib/src/lib.rs`). `#[macro_export]` puts the macro itself
+/// at the crate root, but `EnumFlags`/`BitwiseNotEnumValue` live in this
+/// module, not at the root. If the mount point is renamed, update these
+/// paths to match.
 #[macro_export]
 macro_rules! enum_operators {
     ($t:ty) => {
         impl core::ops::BitOr for $t {
             type Output = Self;
             fn bitor(self, rhs: Self) -> Self {
-                <$t as $crate::EnumFlags>::from_bits(
-                    <$t as $crate::EnumFlags>::bits(self)
-                        | <$t as $crate::EnumFlags>::bits(rhs),
+                <$t as $crate::bli_enum_flags_hh::EnumFlags>::from_bits(
+                    <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(self)
+                        | <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(rhs),
                 )
             }
         }
         impl core::ops::BitAnd for $t {
             type Output = Self;
             fn bitand(self, rhs: Self) -> Self {
-                <$t as $crate::EnumFlags>::from_bits(
-                    <$t as $crate::EnumFlags>::bits(self)
-                        & <$t as $crate::EnumFlags>::bits(rhs),
+                <$t as $crate::bli_enum_flags_hh::EnumFlags>::from_bits(
+                    <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(self)
+                        & <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(rhs),
                 )
             }
         }
-        impl core::ops::BitAnd<$crate::BitwiseNotEnumValue<$t>> for $t {
+        impl core::ops::BitAnd<$crate::bli_enum_flags_hh::BitwiseNotEnumValue<$t>> for $t {
             type Output = Self;
-            fn bitand(self, rhs: $crate::BitwiseNotEnumValue<$t>) -> Self {
-                <$t as $crate::EnumFlags>::from_bits(
-                    <$t as $crate::EnumFlags>::bits(self) & rhs.value,
+            fn bitand(self, rhs: $crate::bli_enum_flags_hh::BitwiseNotEnumValue<$t>) -> Self {
+                <$t as $crate::bli_enum_flags_hh::EnumFlags>::from_bits(
+                    <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(self) & rhs.value,
                 )
             }
         }
         impl core::ops::Not for $t {
-            type Output = $crate::BitwiseNotEnumValue<$t>;
+            type Output = $crate::bli_enum_flags_hh::BitwiseNotEnumValue<$t>;
             fn not(self) -> Self::Output {
-                $crate::BitwiseNotEnumValue::new(!<$t as $crate::EnumFlags>::bits(self))
+                $crate::bli_enum_flags_hh::BitwiseNotEnumValue::new(!<$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(self))
             }
         }
         impl core::ops::BitOrAssign for $t {
@@ -89,16 +97,16 @@ macro_rules! enum_operators {
         impl core::ops::BitAndAssign for $t {
             fn bitand_assign(&mut self, rhs: Self) { *self = *self & rhs; }
         }
-        impl core::ops::BitAndAssign<$crate::BitwiseNotEnumValue<$t>> for $t {
-            fn bitand_assign(&mut self, rhs: $crate::BitwiseNotEnumValue<$t>) {
+        impl core::ops::BitAndAssign<$crate::bli_enum_flags_hh::BitwiseNotEnumValue<$t>> for $t {
+            fn bitand_assign(&mut self, rhs: $crate::bli_enum_flags_hh::BitwiseNotEnumValue<$t>) {
                 *self = *self & rhs;
             }
         }
         impl core::ops::BitXorAssign for $t {
             fn bitxor_assign(&mut self, rhs: Self) {
-                *self = <$t as $crate::EnumFlags>::from_bits(
-                    <$t as $crate::EnumFlags>::bits(*self)
-                        ^ <$t as $crate::EnumFlags>::bits(rhs),
+                *self = <$t as $crate::bli_enum_flags_hh::EnumFlags>::from_bits(
+                    <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(*self)
+                        ^ <$t as $crate::bli_enum_flags_hh::EnumFlags>::bits(rhs),
                 );
             }
         }

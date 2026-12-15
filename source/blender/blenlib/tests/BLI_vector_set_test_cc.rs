@@ -9,8 +9,13 @@ pub const ORIGINAL_LINES: u32 = 516;
 pub const STATUS: &str = "written";
 
 // ---- local subject: VectorSet (insertion-ordered set, swap-remove) ----
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct VectorSet<T: PartialEq> { items: Vec<T> }
+// Manual `Default`: an empty set needs no `T: Default` (the derive would
+// add that bound, breaking `mem::take` for element types without it).
+impl<T: PartialEq> Default for VectorSet<T> {
+    fn default() -> Self { Self::new() }
+}
 impl<T: PartialEq> VectorSet<T> {
     pub fn new() -> Self { Self { items: Vec::new() } }
     pub fn from_slice(items: &[T]) -> Self where T: Clone {

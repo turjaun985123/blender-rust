@@ -30,9 +30,13 @@ mod tests {
         num: i128,
         den: i128,
     }
-    fn gcd(mut a: i128, mut b: i128) -> i128 {
-        a = a.abs();
-        b = b.abs();
+    const fn gcd(mut a: i128, mut b: i128) -> i128 {
+        if a < 0 {
+            a = -a;
+        }
+        if b < 0 {
+            b = -b;
+        }
         while b != 0 {
             let t = a % b;
             a = b;
@@ -45,7 +49,7 @@ mod tests {
         }
     }
     impl Frac {
-        fn new(num: i128, den: i128) -> Self {
+        const fn new(num: i128, den: i128) -> Self {
             assert!(den != 0);
             let g = gcd(num, den);
             let (mut n, mut d) = (num / g, den / g);
@@ -55,10 +59,10 @@ mod tests {
             }
             Self { num: n, den: d }
         }
-        fn from_int(v: i128) -> Self {
+        const fn from_int(v: i128) -> Self {
             Self { num: v, den: 1 }
         }
-        fn zero() -> Self {
+        const fn zero() -> Self {
             Self::from_int(0)
         }
         fn parse(s: &str) -> Self {
@@ -120,7 +124,15 @@ mod tests {
     }
     impl PartialOrd for Frac {
         fn partial_cmp(&self, o: &Self) -> Option<std::cmp::Ordering> {
-            Some((self.num * o.den).cmp(&(o.num * self.den)))
+            Some(self.cmp(o))
+        }
+    }
+    // Total order: denominators are always positive and fractions are
+    // normalized by construction, so cross-multiplication agrees with
+    // the derived `Eq`. Provides `Ord::min`/`max` used in `on_seg`.
+    impl Ord for Frac {
+        fn cmp(&self, o: &Self) -> std::cmp::Ordering {
+            (self.num * o.den).cmp(&(o.num * self.den))
         }
     }
 

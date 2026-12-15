@@ -363,7 +363,7 @@ mod tests {
             self.push_raw(value[..len].to_string());
         }
     }
-    fn vec_of<T: Clone>(values: &[T]) -> Vector<T> { Vector::from_slice(values) }
+    fn vec_of<T: Clone>(values: &[T]) -> Vector<T> { Vector::<T, 16>::from_slice(values) }
     fn assert_span<T: PartialEq + std::fmt::Debug, const N: usize>(
         vec: &Vector<T, N>, expected: &[T]) {
         assert_eq!(vec.as_slice(), expected);
@@ -462,7 +462,7 @@ mod tests {
     // TrivialTypeSizeConstructor: omitted (see file header).
     #[test]
     fn vector_size_value_constructor() {
-        let vec = Vector::with_size_value(4, &10);
+        let vec: Vector<i32> = Vector::with_size_value(4, &10);
         assert_eq!(vec.size(), 4);
         assert_eq!(vec[0], 10);
         assert_eq!(vec[1], 10);
@@ -499,7 +499,7 @@ mod tests {
     #[test]
     fn vector_copy_constructor() {
         let mut vec1 = vec_of(&[1, 2, 3]);
-        let vec2 = Vector::copy_from(&vec1);
+        let vec2: Vector<i32> = Vector::copy_from(&vec1);
         assert_eq!(vec2.size(), 3);
         assert_eq!(vec2.as_slice(), &[1, 2, 3]);
         vec1[1] = 5;
@@ -536,7 +536,7 @@ mod tests {
     #[test]
     fn vector_move_constructor() {
         let mut vec1 = vec_of(&[1, 2, 3, 4]);
-        let vec2 = Vector::move_from(&mut vec1);
+        let vec2: Vector<i32> = Vector::move_from(&mut vec1);
         assert_eq!(vec1.size(), 0);
         assert_eq!(vec2.size(), 4);
         assert_eq!(vec2.as_slice(), &[1, 2, 3, 4]);
@@ -752,7 +752,7 @@ mod tests {
     fn vector_remove_if_non_trivial_destructible() {
         let mut vec: Vector<Vector<i32, 0>> = Vector::new();
         for _ in 0..10 {
-            vec.append_move(Vector::with_size(100));
+            vec.append_move(Vector::<i32, 0>::with_size(100));
         }
         vec.remove_if(|_| true);
         assert!(vec.is_empty());
@@ -777,13 +777,13 @@ mod tests {
     fn vector_extend_move_from_small_vector() {
         let mut a: Vector<Vector<u64, 0>> = Vector::from_iter_values(
             [vec![1, 2, 3, 4, 5], vec![6, 7, 8]].into_iter()
-                .map(|v| Vector::from_slice(&v)));
+                .map(|v| Vector::<u64, 0>::from_slice(&v)));
         let mut b: Vector<Vector<u64, 0>> = Vector::from_iter_values(
             [vec![9, 10, 11, 12], vec![13, 14, 15, 16]].into_iter()
-                .map(|v| Vector::from_slice(&v)));
+                .map(|v| Vector::<u64, 0>::from_slice(&v)));
         let c: Vector<Vector<u64, 0>> = Vector::from_iter_values(
             [vec![1, 2, 3, 4, 5], vec![6, 7, 8], vec![9, 10, 11, 12],
-             vec![13, 14, 15, 16]].into_iter().map(|v| Vector::from_slice(&v)));
+             vec![13, 14, 15, 16]].into_iter().map(|v| Vector::<u64, 0>::from_slice(&v)));
         a.extend_move(&mut b);
         assert!(a == c);
         assert!(b.is_empty());
@@ -857,7 +857,8 @@ mod tests {
     }
     #[test]
     fn vector_size_value_constructor_calls_copy_constructor() {
-        let vec = Vector::with_size_value(3, &TypeConstructMock::new());
+        let vec: Vector<TypeConstructMock> =
+            Vector::with_size_value(3, &TypeConstructMock::new());
         assert!(vec[0].copy_constructed);
         assert!(vec[1].copy_constructed);
         assert!(vec[2].copy_constructed);
@@ -1150,7 +1151,7 @@ mod tests {
         my_vector: Vector<RecursiveType, 0>,
     }
     impl Default for RecursiveType {
-        fn default() -> Self { Self { my_vector: Vector::new() } }
+        fn default() -> Self { Self { my_vector: Vector::<RecursiveType, 0>::new() } }
     }
     impl MoveConstruct for RecursiveType {}
     #[test]
@@ -1218,7 +1219,7 @@ mod tests {
     }
     #[test]
     fn vector_release_allocated() {
-        let mut vec = Vector::with_size_value(50, &3);
+        let mut vec: Vector<i32> = Vector::with_size_value(50, &3);
         let data_ptr = vec.data();
         assert!(!vec.is_inline());
         assert_eq!(vec[0], 3);

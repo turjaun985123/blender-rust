@@ -138,7 +138,7 @@ mod tests {
         assert_eq!(to_byte(interp_fl(-0.5, 2.0, Kernel::Bilinear, Wrap::Repeat, Wrap::Repeat)), [65, 66, 67, 68]);
         assert_eq!(to_byte(interp_fl(1.25, 2.9, Kernel::Bilinear, Wrap::Repeat, Wrap::Repeat)), [218, 203, 190, 182]);
         assert_eq!(to_byte(interp_fl(2.2, -0.1, Kernel::Bilinear, Wrap::Repeat, Wrap::Repeat)), [229, 171, 114, 64]);
-        let _ = to_byte(interp_fl(f32::INFINITY, f32::NEG_f32::INFINITY, Kernel::Bilinear, Wrap::Repeat, Wrap::Repeat)); // no assertion upstream (must not assert/panic)
+        let _ = to_byte(interp_fl(f32::INFINITY, f32::NEG_INFINITY, Kernel::Bilinear, Wrap::Repeat, Wrap::Repeat)); // no assertion upstream (must not assert/panic)
     }
     #[test] fn bilinear_float_partially_outside_image_border() {
         near4(interp_fl(-0.5, 2.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.5, 1.0, 1.5, 2.0]);
@@ -162,24 +162,24 @@ mod tests {
         near4(interp_fl(-0.5, 5.75, Kernel::Bilinear, Wrap::Extend, Wrap::Repeat), [191.5, 191.0, 163.5, 163.0]);
     }
     #[test] fn bilinear_char_fully_outside_image() {
-        assert_eq!(to_byte(interp_fl(-1.5, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(-1.1, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(3, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(5, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(0, -3.2, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(0, -1.5, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(0, 3.1, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
-        assert_eq!(to_byte(interp_fl(0, 500.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(-1.5, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(-1.1, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(3.0, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(5.0, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(0.0, -3.2, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(0.0, -1.5, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(0.0, 3.1, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
+        assert_eq!(to_byte(interp_fl(0.0, 500.0, Kernel::Bilinear, Wrap::Border, Wrap::Border)), [0, 0, 0, 0]);
     }
     #[test] fn bilinear_float_fully_outside_image() {
-        near4(interp_fl(-1.5, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(-1.1, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(3, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(5, 0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(0, -3.2, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(0, -1.5, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(0, 3.1, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
-        near4(interp_fl(0, 500.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(-1.5, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(-1.1, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(3.0, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(5.0, 0.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(0.0, -3.2, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(0.0, -1.5, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(0.0, 3.1, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
+        near4(interp_fl(0.0, 500.0, Kernel::Bilinear, Wrap::Border, Wrap::Border), [0.0, 0.0, 0.0, 0.0]);
     }
     #[test] fn cubic_b_spline_char_exact_samples() {
         assert_eq!(to_byte(interp_fl(1.0, 2.0, Kernel::CubicBSpline, Wrap::Extend, Wrap::Extend)), [69, 90, 116, 172]);

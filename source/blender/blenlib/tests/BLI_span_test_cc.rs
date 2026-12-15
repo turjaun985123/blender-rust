@@ -175,7 +175,8 @@ mod tests {
         let mut a = vec![1, 2, 3, 4, 5];
         let slice1 = Span::new(&a).slice_safe(3, 100);
         assert_eq!(slice1.size(), 2); assert_eq!(slice1[0], 4); assert_eq!(slice1[1], 5);
-        let slice2 = MutableSpan::new(&mut a).slice_safe(3, 100);
+        let mut span = MutableSpan::new(&mut a);
+        let slice2 = span.slice_safe(3, 100);
         assert_eq!(slice2.size(), 2); assert_eq!(slice2[0], 4); assert_eq!(slice2[1], 5);
     }
     #[test] fn contains() {

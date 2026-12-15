@@ -149,7 +149,7 @@ mod tests {
         }
     }
 
-    #[derive(Copy, PartialEq, Eq, Debug)]
+    #[derive(PartialEq, Eq, Debug)]
     struct ExceptionThrower {
         throw_during_copy: std::cell::Cell<bool>,
         throw_during_move: std::cell::Cell<bool>,
@@ -738,7 +738,7 @@ mod tests {
         let set = set_of(&[1, 20, 30, 40]);
         assert!(!set.iter_values().iter().any(|v| **v == 5));
         assert!(set.iter_values().iter().any(|v| **v == 30));
-        assert_eq!(set.iter_values().iter().filter(|v| **v == 20).count(), 1);
+        assert_eq!(set.iter_values().iter().filter(|&v| **v == 20).count(), 1);
     }
     #[test]
     fn set_remove_during_iteration() {

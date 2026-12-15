@@ -25,5 +25,5 @@ pub fn multi_eval<A:Copy,B>(input:&[A],output:&mut[B],mut f:impl FnMut(A)->B){
  assert!(out.is_empty());}
 #[test] fn unroll_attribute(){let input:Vec<i32>=(0..1000).collect();let mut out=vec![0;1000];
  for chunk in input.chunks(8).zip(out.chunks_mut(8)){for(i,&x)in chunk.0.iter().enumerate(){chunk.1[i]=x*x;}}
- for i in 0..1000{assert_eq!(out[i],i*i);}}
+ for i in 0..1000{assert_eq!(out[i],(i as i32)*(i as i32));}}
 }

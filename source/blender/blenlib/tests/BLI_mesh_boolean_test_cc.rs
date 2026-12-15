@@ -120,7 +120,14 @@ mod tests {
     }
     impl PartialOrd for Frac {
         fn partial_cmp(&self, o: &Self) -> Option<std::cmp::Ordering> {
-            Some((self.num * o.den).cmp(&(o.num * self.den)))
+            Some(self.cmp(o))
+        }
+    }
+    impl Ord for Frac {
+        fn cmp(&self, o: &Self) -> std::cmp::Ordering {
+            // Denominators are always positive (normalised in `new`),
+            // so cross-multiplication preserves the ordering.
+            (self.num * o.den).cmp(&(o.num * self.den))
         }
     }
 

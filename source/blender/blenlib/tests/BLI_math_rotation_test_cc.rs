@@ -719,42 +719,42 @@ mod tests {
     fn math_rotation_quaternion_from_vector() {
         let v1 = [0.927091, 0.211322, -0.124857];
         let v2 = [-0.051681, 0.498261, -0.86146];
-        assert_v4_near(from_vector(v1, AxisSigned::XPos, Axis::X).0, [0.129047, 0, -0.50443, -0.853755], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::XPos, Axis::X).0, [0.129047, 0.0, -0.50443, -0.853755], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::XPos, Axis::Y).0, [0.12474, 0.0330631, -0.706333, -0.696017], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::XPos, Axis::Z).0, [0.111583, -0.0648251, -0.00729451, -0.991612], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::YPos, Axis::X).0, [0.476074, 0.580363, -0.403954, 0.522832], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::YPos, Axis::Y).0, [0.62436, 0.104259, 0, 0.774148], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::YPos, Axis::Y).0, [0.62436, 0.104259, 0.0, 0.774148], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::YPos, Axis::Z).0, [0.622274, 0.0406802, 0.0509963, 0.780077], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::ZPos, Axis::X).0, [0.747014, 0.0737433, -0.655337, 0.0840594], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::ZPos, Axis::Z).0, [0.751728, 0.146562, -0.642981, 0], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::ZPos, Axis::Z).0, [0.751728, 0.146562, -0.642981, 0], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::XNeg, Axis::X).0, [0.991638, 0, 0.0656442, 0.111104], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::ZPos, Axis::Z).0, [0.751728, 0.146562, -0.642981, 0.0], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::ZPos, Axis::Z).0, [0.751728, 0.146562, -0.642981, 0.0], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::XNeg, Axis::X).0, [0.991638, 0.0, 0.0656442, 0.111104], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::XNeg, Axis::Y).0, [0.706333, 0.696017, 0.12474, 0.0330631], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::XNeg, Axis::Z).0, [0.991612, -0.0072946, 0.0648251, 0.111583], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::YNeg, Axis::X).0, [0.580363, -0.476074, -0.522832, -0.403954], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::YNeg, Axis::Y).0, [0.781137, -0.083334, 0, -0.618774], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::YNeg, Axis::Y).0, [0.781137, -0.083334, 0.0, -0.618774], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::YNeg, Axis::Z).0, [0.780077, -0.0509963, 0.0406802, -0.622274], 1e-5);
         assert_v4_near(from_vector(v1, AxisSigned::ZNeg, Axis::X).0, [0.0737433, -0.747014, -0.0840594, -0.655337], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::ZNeg, Axis::Z).0, [0.659473, -0.167065, 0.732929, 0], 1e-5);
-        assert_v4_near(from_vector(v1, AxisSigned::ZNeg, Axis::Z).0, [0.659473, -0.167065, 0.732929, 0], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::XPos, Axis::X).0, [0.725211, 0, -0.596013, -0.344729], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::ZNeg, Axis::Z).0, [0.659473, -0.167065, 0.732929, 0.0], 1e-5);
+        assert_v4_near(from_vector(v1, AxisSigned::ZNeg, Axis::Z).0, [0.659473, -0.167065, 0.732929, 0.0], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::XPos, Axis::X).0, [0.725211, 0.0, -0.596013, -0.344729], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::XPos, Axis::Y).0, [0.691325, 0.219092, -0.672309, -0.148561], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::XPos, Axis::Z).0, [0.643761, -0.333919, -0.370346, -0.580442], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::YPos, Axis::X).0, [0.320473, 0.593889, 0.383792, 0.630315], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::YPos, Axis::Y).0, [0.499999, 0.864472, 0, -0.0518617], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::YPos, Axis::Y).0, [0.499999, 0.864472, 0.0, -0.0518617], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::YPos, Axis::Z).0, [0.0447733, 0.0257574, -0.49799, -0.865643], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::ZPos, Axis::X).0, [0.646551, 0.193334, -0.174318, 0.717082], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::ZPos, Axis::Z).0, [0.965523, 0.258928, 0.0268567, 0], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::ZPos, Axis::Z).0, [0.965523, 0.258928, 0.0268567, 0], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::XNeg, Axis::X).0, [0.688527, 0, 0.627768, 0.363095], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::ZPos, Axis::Z).0, [0.965523, 0.258928, 0.0268567, 0.0], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::ZPos, Axis::Z).0, [0.965523, 0.258928, 0.0268567, 0.0], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::XNeg, Axis::X).0, [0.688527, 0.0, 0.627768, 0.363095], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::XNeg, Axis::Y).0, [0.672309, 0.148561, 0.691325, 0.219092], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::XNeg, Axis::Z).0, [0.580442, -0.370345, 0.333919, 0.643761], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::YNeg, Axis::X).0, [0.593889, -0.320473, -0.630315, 0.383792], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::YNeg, Axis::Y).0, [0.866026, -0.499102, 0, 0.0299423], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::YNeg, Axis::Y).0, [0.866026, -0.499102, 0.0, 0.0299423], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::YNeg, Axis::Z).0, [0.865643, -0.49799, -0.0257574, 0.0447733], 1e-5);
         assert_v4_near(from_vector(v2, AxisSigned::ZNeg, Axis::X).0, [0.193334, -0.646551, -0.717082, -0.174318], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::ZNeg, Axis::Z).0, [0.260317, -0.960371, -0.0996123, 0], 1e-5);
-        assert_v4_near(from_vector(v2, AxisSigned::ZNeg, Axis::Z).0, [0.260317, -0.960371, -0.0996123, 0], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::ZNeg, Axis::Z).0, [0.260317, -0.960371, -0.0996123, 0.0], 1e-5);
+        assert_v4_near(from_vector(v2, AxisSigned::ZNeg, Axis::Z).0, [0.260317, -0.960371, -0.0996123, 0.0], 1e-5);
     }
     #[test]
     fn math_rotation_quaternion_wrapped_around() {

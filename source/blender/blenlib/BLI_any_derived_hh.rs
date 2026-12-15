@@ -49,13 +49,16 @@ impl<Base: ?Sized, const CAP: usize> AnyDerived<Base, CAP> {
     pub fn new() -> Self {
         Self { storage: Storage::Empty, marker: PhantomData }
     }
-    /// Store an owned implementation (`emplace<ImplT>`).
-    pub fn emplace<ImplT>(&mut self, value: ImplT)
-    where
-        ImplT: 'static,
-        Box<ImplT>: Into<Box<Base>>,
-    {
-        self.storage = Storage::Owned(Box::new(value).into());
+    /// Store an owned implementation (`emplace<ImplT>`), replacing any
+    /// current contents. The caller boxes the implementation
+    /// (`a.emplace(Box::new(Square(3.0)))`): stable Rust cannot express
+    /// the `ImplT: Unsize<Base>` bound a by-value generic version would
+    /// need (there is no `From<Box<ImplT>> for Box<Base>` unsizing
+    /// conversion), whereas the unsizing coercion
+    /// `Box<ImplT> -> Box<Base>` applies at the call site, where `Base`
+    /// is concrete.
+    pub fn emplace(&mut self, value: Box<Base>) {
+        self.storage = Storage::Owned(value);
     }
     pub fn from_owned(value: Box<Base>) -> Self {
         Self { storage: Storage::Owned(value), marker: PhantomData }
@@ -148,7 +151,7 @@ mod tests {
     fn owned_shared_borrowed() {
         let mut a: AnyDerived<dyn Shape> = AnyDerived::new();
         assert!(a.is_empty());
-        a.emplace(Square(3.0));
+        a.emplace(Box::new(Square(3.0)));
         assert_eq!(a.area(), 9.0);
         assert!(a.try_clone().is_none());
         let shared: AnyDerived<dyn Shape> =

@@ -28,6 +28,11 @@ pub type Uint3 = Vec<u32, 3>;
 pub type Uint4 = Vec<u32, 4>;
 pub type Double2 = Vec<f64, 2>;
 pub type Double4 = Vec<f64, 4>;
+impl<T, const N: usize> Vec<T, N> {
+    /// Construct from components. Type aliases (e.g. `Float3`) cannot be
+    /// used as tuple-struct constructors, so callers use `Float3::new([..])`.
+    pub fn new(v: [T; N]) -> Self { Self(v) }
+}
 impl<T: Copy, const N: usize> Vec<T, N> {
     pub fn splat(v: T) -> Self { Self([v; N]) }
     pub fn cast<U: Copy>(&self, f: impl Fn(T) -> U) -> Vec<U, N> {
@@ -181,110 +186,110 @@ mod tests {
         assert_eq!(d[0], 5.2f32); assert_eq!(d[1], 5.2f32);
     }
     #[test] fn multi_scalar_constructor_vec2() {
-        let i = Int2([5, -1]);
+        let i = Int2::new([5, -1]);
         assert_eq!(i[0], 5); assert_eq!(i[1], -1);
     }
     #[test] fn multi_scalar_constructor_vec3() {
-        let i = Int3([5, -1, 6u32 as i32]);
+        let i = Int3::new([5, -1, 6u32 as i32]);
         assert_eq!(i[0], 5); assert_eq!(i[1], -1); assert_eq!(i[2], 6);
     }
     #[test] fn multi_scalar_constructor_vec4() {
-        let i = Int4([5, -1, 6u32 as i32, 0]);
+        let i = Int4::new([5, -1, 6u32 as i32, 0]);
         assert_eq!(i[0], 5); assert_eq!(i[1], -1); assert_eq!(i[2], 6); assert_eq!(i[3], 0);
     }
     #[test] fn mixed_scalar_vector_constructor_vec3() {
         let a = Float2::splat(5.5);
-        let fl_v2 = Float3([a[0], a[1], 1.8]);
+        let fl_v2 = Float3::new([a[0], a[1], 1.8]);
         assert_eq!(fl_v2.0, [5.5, 5.5, 1.8]);
-        let v2_fl = Float3([1.8, a[0], a[1]]);
+        let v2_fl = Float3::new([1.8, a[0], a[1]]);
         assert_eq!(v2_fl.0, [1.8, 5.5, 5.5]);
     }
     #[test] fn mixed_scalar_vector_constructor_vec4() {
         let v = Float2::splat(1.0);
-        assert_eq!(Int4([v[0] as i32, v[1] as i32, 2, 3]).0, [1, 1, 2, 3]);
+        assert_eq!(Int4::new([v[0] as i32, v[1] as i32, 2, 3]).0, [1, 1, 2, 3]);
         let i2 = Int2::splat(2);
-        assert_eq!(Float4([1.0, i2[0] as f32, i2[1] as f32, 3.0]).0, [1.0, 2.0, 2.0, 3.0]);
+        assert_eq!(Float4::new([1.0, i2[0] as f32, i2[1] as f32, 3.0]).0, [1.0, 2.0, 2.0, 3.0]);
         let d2 = Double2::splat(3.0);
-        assert_eq!(Double4([1.0, 2.0, d2[0], d2[1]]).0, [1.0, 2.0, 3.0, 3.0]);
+        assert_eq!(Double4::new([1.0, 2.0, d2[0], d2[1]]).0, [1.0, 2.0, 3.0, 3.0]);
         let u2 = Uint2::splat(2);
-        assert_eq!(Int4([v[0] as i32, v[1] as i32, u2[0] as i32, u2[1] as i32]).0, [1, 1, 2, 2]);
+        assert_eq!(Int4::new([v[0] as i32, v[1] as i32, u2[0] as i32, u2[1] as i32]).0, [1, 1, 2, 2]);
         let u3 = Uint3::splat(1);
-        assert_eq!(Float4([u3[0] as f32, u3[1] as f32, u3[2] as f32, 2.0]).0, [1.0, 1.0, 1.0, 2.0]);
+        assert_eq!(Float4::new([u3[0] as f32, u3[1] as f32, u3[2] as f32, 2.0]).0, [1.0, 1.0, 1.0, 2.0]);
         let f3 = Float3::splat(2.0);
-        assert_eq!(Uint4([1, f3[0] as u32, f3[1] as u32, f3[2] as u32]).0, [1, 2, 2, 2]);
+        assert_eq!(Uint4::new([1, f3[0] as u32, f3[1] as u32, f3[2] as u32]).0, [1, 2, 2, 2]);
     }
     #[test] fn component_masking() {
-        let i = Int4([0, 1, 2, 3]);
-        let f2 = Float2([i[0] as f32, i[1] as f32]);
+        let i = Int4::new([0, 1, 2, 3]);
+        let f2 = Float2::new([i[0] as f32, i[1] as f32]);
         assert_eq!(f2[0], 0.0); assert_eq!(f2[1], 1.0);
     }
     #[test] fn pointer_conversion() {
         let array = [1.0f32, 2.0, 3.0];
-        let farray = Float3(array);
+        let farray = Float3::new(array);
         assert_eq!(farray.0, [1.0, 2.0, 3.0]);
     }
     #[test] fn pointer_array_conversion() {
         let array = [[1.0f32, 2.0, 3.0]];
         let ptr = &array[0];
-        let fptr = Float3(*ptr);
+        let fptr = Float3::new(*ptr);
         assert_eq!(fptr.0, [1.0, 2.0, 3.0]);
     }
     #[test] fn vector_type_conversion() {
-        let d = Float2([5.75, -1.57]).cast(|v| v as i32).cast(|v| v as f64);
+        let d = Float2::new([5.75, -1.57]).cast(|v| v as i32).cast(|v| v as f64);
         assert_eq!(d[0], 5.0); assert_eq!(d[1], -1.0);
     }
     #[test] fn add() {
-        let result = Float2([1.0, 2.0]) + Float2([0.5, 2.0]);
+        let result = Float2::new([1.0, 2.0]) + Float2::new([0.5, 2.0]);
         assert_eq!(result.x(), 1.5); assert_eq!(result.y(), 4.0);
-        let mut result2 = Float2([1.0, 2.0]);
-        result2 += Float2([0.5, 2.0]);
+        let mut result2 = Float2::new([1.0, 2.0]);
+        result2 += Float2::new([0.5, 2.0]);
         assert_eq!(result2.x(), 1.5); assert_eq!(result2.y(), 4.0);
     }
     #[test] fn add_float_by_vector() {
-        let result = Float2([0.5, 2.0]) + 2.0;
+        let result = Float2::new([0.5, 2.0]) + 2.0;
         assert_eq!(result.0, [2.5, 4.0]);
-        let result2 = 2.0f32 + Float2([0.5, 2.0]);
+        let result2 = 2.0f32 + Float2::new([0.5, 2.0]);
         assert_eq!(result2.0, [2.5, 4.0]);
-        let mut result3 = Float2([0.5, 2.0]);
+        let mut result3 = Float2::new([0.5, 2.0]);
         result3 += 2.0;
         assert_eq!(result3.0, [2.5, 4.0]);
     }
     #[test] fn sub() {
-        let result = Float2([1.0, 2.0]) - Float2([0.5, 2.0]);
+        let result = Float2::new([1.0, 2.0]) - Float2::new([0.5, 2.0]);
         assert_eq!(result.0, [0.5, 0.0]);
-        let mut result2 = Float2([1.0, 2.0]);
-        result2 -= Float2([0.5, 2.0]);
+        let mut result2 = Float2::new([1.0, 2.0]);
+        result2 -= Float2::new([0.5, 2.0]);
         assert_eq!(result2.0, [0.5, 0.0]);
-        let result3 = -Float2([1.0, 2.0]);
+        let result3 = -Float2::new([1.0, 2.0]);
         assert_eq!(result3.0, [-1.0, -2.0]);
     }
     #[test] fn sub_float_by_vector() {
-        assert_eq!((Float2([0.5, 2.0]) - 2.0).0, [-1.5, 0.0]);
-        assert_eq!((2.0f32 - Float2([0.5, 2.0])).0, [1.5, 0.0]);
-        let mut result3 = Float2([0.5, 2.0]);
+        assert_eq!((Float2::new([0.5, 2.0]) - 2.0).0, [-1.5, 0.0]);
+        assert_eq!((2.0f32 - Float2::new([0.5, 2.0])).0, [1.5, 0.0]);
+        let mut result3 = Float2::new([0.5, 2.0]);
         result3 -= 2.0;
         assert_eq!(result3.0, [-1.5, 0.0]);
     }
     #[test] fn mul() {
-        assert_eq!((Float2([1.0, 2.0]) * Float2([0.5, 2.0])).0, [0.5, 4.0]);
-        let mut result2 = Float2([1.0, 2.0]);
-        result2 *= Float2([0.5, 2.0]);
+        assert_eq!((Float2::new([1.0, 2.0]) * Float2::new([0.5, 2.0])).0, [0.5, 4.0]);
+        let mut result2 = Float2::new([1.0, 2.0]);
+        result2 *= Float2::new([0.5, 2.0]);
         assert_eq!(result2.0, [0.5, 4.0]);
     }
     #[test] fn mul_float_by_vector() {
-        assert_eq!((Float2([0.5, 2.0]) * 2.0).0, [1.0, 4.0]);
-        assert_eq!((2.0f32 * Float2([0.5, 2.0])).0, [1.0, 4.0]);
-        let mut result3 = Float2([0.5, 2.0]);
+        assert_eq!((Float2::new([0.5, 2.0]) * 2.0).0, [1.0, 4.0]);
+        assert_eq!((2.0f32 * Float2::new([0.5, 2.0])).0, [1.0, 4.0]);
+        let mut result3 = Float2::new([0.5, 2.0]);
         result3 *= 2.0;
         assert_eq!(result3.0, [1.0, 4.0]);
     }
     #[test] fn divide() {
-        let result = Float2([1.0, 2.0]) / Float2([0.5, 2.0]);
+        let result = Float2::new([1.0, 2.0]) / Float2::new([0.5, 2.0]);
         assert_eq!(result.0, [2.0, 1.0]);
     }
     #[test] fn divide_float_by_vector() {
         let a = 2.0f32;
-        let result = a / Float2([0.5, 2.0]);
+        let result = a / Float2::new([0.5, 2.0]);
         assert_eq!(result.0, [4.0, 1.0]);
     }
     #[test] fn divide_float_by_vector_small() {
@@ -292,12 +297,12 @@ mod tests {
         assert_eq!(result.0, [1.0, 1.0]);
     }
     #[test] fn swizzle_reinterpret() {
-        let v01 = Float2([0.0, 1.0]);
-        let v12 = Float2([1.0, 2.0]);
-        let v23 = Float2([2.0, 3.0]);
-        let v012 = Float3([0.0, 1.0, 2.0]);
-        let v123 = Float3([1.0, 2.0, 3.0]);
-        let v0123 = Float4([0.0, 1.0, 2.0, 3.0]);
+        let v01 = Float2::new([0.0, 1.0]);
+        let v12 = Float2::new([1.0, 2.0]);
+        let v23 = Float2::new([2.0, 3.0]);
+        let v012 = Float3::new([0.0, 1.0, 2.0]);
+        let v123 = Float3::new([1.0, 2.0, 3.0]);
+        let v0123 = Float4::new([0.0, 1.0, 2.0, 3.0]);
         assert_eq!(v01.xy(), v01);
         assert_eq!(v012.xyz(), v012);
         assert_eq!(v0123.xyzw(), v0123);
@@ -308,8 +313,8 @@ mod tests {
         assert_eq!(v0123.yzw(), v123);
     }
     #[test] fn swizzle_float2() {
-        let mut v = Float2([1.0, 2.0]);
-        let mut b = Float2([1.0, 2.0]);
+        let mut v = Float2::new([1.0, 2.0]);
+        let mut b = Float2::new([1.0, 2.0]);
         v = v.xy();
         b = v;
         assert_eq!(b.0, [1.0, 2.0]);
@@ -319,12 +324,12 @@ mod tests {
         let xx = v.xx();
         v.set_swizzle(0, xx); // v.xy() = v.xx()
         assert_eq!(v.0, [2.0, 2.0]);
-        v.set_swizzle(0, Float2([1.0, 2.0]));
+        v.set_swizzle(0, Float2::new([1.0, 2.0]));
         let t: Float4 = v.xyxy();
         assert_eq!(t.0, [1.0, 2.0, 1.0, 2.0]);
     }
     #[test] fn swizzle_float3() {
-        let mut v = Float3([3.0, 4.0, 5.0]);
+        let mut v = Float3::new([3.0, 4.0, 5.0]);
         v = v.xyz();
         assert_eq!(v.0, [3.0, 4.0, 5.0]);
         v = v.zyx();
@@ -337,8 +342,8 @@ mod tests {
         assert_eq!(v.0, [4.0, 3.0, 5.0]);
         // v.yyy = v.yyy: no-op, must not corrupt.
         assert_eq!(v.0, [4.0, 3.0, 5.0]);
-        let a = Float3([0.0, 1.0, 2.0]);
-        let mut b = Float3([3.0, 4.0, 5.0]);
+        let a = Float3::new([0.0, 1.0, 2.0]);
+        let mut b = Float3::new([3.0, 4.0, 5.0]);
         b[1] = a[1];
         assert_eq!(b.0, [3.0, 1.0, 5.0]);
         b.set_swizzle(1, a.yz());
@@ -352,7 +357,7 @@ mod tests {
         assert_eq!(b.0, [3.0, 2.0, 2.0]);
     }
     #[test] fn swizzle_float4() {
-        let mut v = Float4([6.0, 7.0, 8.0, 9.0]);
+        let mut v = Float4::new([6.0, 7.0, 8.0, 9.0]);
         v = v.xyzw();
         assert_eq!(v.0, [6.0, 7.0, 8.0, 9.0]);
         v = v.wzyx();
@@ -362,16 +367,16 @@ mod tests {
         assert_eq!(v.0, [9.0, 8.0, 7.0, 6.0]);
     }
     #[test] fn swizzle_assignment() {
-        let mut v = Float4([1.0, 2.0, 3.0, 4.0]);
-        let a = Float2([9.0, 8.0]);
-        let b = Float3([7.0, 6.0, 5.0]);
+        let mut v = Float4::new([1.0, 2.0, 3.0, 4.0]);
+        let a = Float2::new([9.0, 8.0]);
+        let b = Float3::new([7.0, 6.0, 5.0]);
         v.set_swizzle(1, a);
         assert_eq!(v.0, [1.0, 9.0, 8.0, 4.0]);
         v.set_swizzle(1, b.zzz());
         assert_eq!(v.0, [1.0, 5.0, 5.0, 5.0]);
     }
     #[test] fn swizzle_operators() {
-        let mut v = Float4([1.0, 2.0, 3.0, 4.0]);
+        let mut v = Float4::new([1.0, 2.0, 3.0, 4.0]);
         v.add_swizzle::<2>(0, 1.0);
         assert_eq!(v.0, [2.0, 3.0, 3.0, 4.0]);
         v.sub_swizzle::<2>(1, 1.0);
@@ -380,7 +385,7 @@ mod tests {
         assert_eq!(v.0, [2.0, 2.0, 4.0, 8.0]);
         v.div_swizzle::<3>(1, 2.0);
         assert_eq!(v.0, [2.0, 1.0, 2.0, 4.0]);
-        let mut i = Int4([1 << 0, 1 << 2, 1 << 3, 1 << 4]);
+        let mut i = Int4::new([1 << 0, 1 << 2, 1 << 3, 1 << 4]);
         let a = -i.xyzw();
         assert_eq!(a.0, [-(1 << 0), -(1 << 2), -(1 << 3), -(1 << 4)]);
         let b = !i.xyzw();
@@ -398,8 +403,8 @@ mod tests {
                           (((1 << 2) & 2) | 2) ^ 2, (1 << 4) | 2]);
     }
     #[test] fn swizzle_comparison() {
-        let a = Int4([1, 2, 3, 4]);
-        let b = Int3([1, 2, 3]);
+        let a = Int4::new([1, 2, 3, 4]);
+        let b = Int3::new([1, 2, 3]);
         assert_eq!(a.xyzw() == a, true);
         assert_eq!(a == a.xyzw(), true);
         assert_eq!(a.wzyx() == a.xyzw(), false);

@@ -22,7 +22,7 @@ pub fn perform_binary_operation(a:i32,b:i32,op:&dyn Fn(i32,i32)->i32)->i32{op(a,
  let f=||{let v=counter.get();counter.set(v+1);v};let r:&dyn Fn()->i32=&f;
  assert_eq!(r(),0);assert_eq!(r(),1);assert_eq!(r(),2);}
 #[test] fn null(){let r:FunctionRef<(),i32>=None;assert!(r.is_none());
- let f=||1;let r:FunctionRef<(),i32>=Some(&f);assert!(r.is_some());
+ let f=|_:()|1;let r:FunctionRef<(),i32>=Some(&f);assert!(r.is_some());
  let r:FunctionRef<(),i32>=None;assert!(r.is_none());}
 #[test] fn copy_does_not_reference_function_ref(){let f=||1;let x:&dyn Fn()->i32=&f;let y=x;assert_eq!(y(),1);}
 #[test] fn copy_does_not_reference_function_ref2(){let f=||1;let y:&dyn Fn()->i32=&f;let x=y;assert_eq!(x(),1);}

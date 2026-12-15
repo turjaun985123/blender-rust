@@ -20,6 +20,11 @@ pub type Float4x4 = Mat<f32, 4, 4>;
 pub type Float3x4 = Mat<f32, 3, 4>;
 pub type Float2x4 = Mat<f32, 2, 4>;
 pub type Double3x2 = Mat<f64, 3, 2>;
+impl<T, const C: usize, const R: usize> Mat<T, C, R> {
+    /// Construct from columns. Type aliases (e.g. `Float3x3`) cannot be
+    /// used as tuple-struct constructors, so callers use `Float3x3::new([..])`.
+    pub fn new(v: [[T; R]; C]) -> Self { Self(v) }
+}
 impl<T: Copy + Default, const C: usize, const R: usize> Default for Mat<T, C, R> {
     fn default() -> Self { Self([[T::default(); R]; C]) }
 }
@@ -201,45 +206,45 @@ mod tests {
         assert_eq!(m.0, [[1.0; 2]; 2]);
     }
     #[test] fn vector_constructor() {
-        let m = Float3x2([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
+        let m = Float3x2::new([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
         assert_eq!(m[0], [1.0, 2.0]); assert_eq!(m[1], [3.0, 4.0]); assert_eq!(m[2], [5.0, 6.0]);
     }
     #[test] fn smaller_matrix_constructor() {
-        let m2 = Float2x2([[1.0, 2.0], [3.0, 4.0]]);
+        let m2 = Float2x2::new([[1.0, 2.0], [3.0, 4.0]]);
         let m3: Float3x3 = m2.resized();
         assert_eq!(m3.0, [[1.0, 2.0, 0.0], [3.0, 4.0, 0.0], [0.0, 0.0, 1.0]]);
     }
     #[test] fn component_masking() {
-        let m3 = Float3x3([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
+        let m3 = Float3x3::new([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
         let m2: Float2x2 = m3.resized();
         assert_eq!(m2.0, [[1.1, 1.2], [2.1, 2.2]]);
     }
     #[test] fn pointer_conversion() {
         let array = [1.0f32, 2.0, 3.0, 4.0];
-        let m2 = Float2x2([[array[0], array[1]], [array[2], array[3]]]);
+        let m2 = Float2x2::new([[array[0], array[1]], [array[2], array[3]]]);
         assert_eq!(m2.0, [[1.0, 2.0], [3.0, 4.0]]);
     }
     #[test] fn type_conversion() {
-        let d = Double3x2([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
-        let m = Mat::<f32, 3, 2>(d.0.map(|col| col.map(|v| v as f32)));
+        let d = Double3x2::new([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
+        let m = Mat::<f32, 3, 2>::new(d.0.map(|col| col.map(|v| v as f32)));
         assert_eq!(m.0, [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
-        let d2 = Mat::<f64, 3, 2>(m.0.map(|col| col.map(|v| v as f64)));
+        let d2 = Mat::<f64, 3, 2>::new(m.0.map(|col| col.map(|v| v as f64)));
         assert_eq!(d2.0, d.0);
     }
     #[test] fn pointer_array_conversion() {
         let array = [[1.0f32, 2.0], [3.0, 4.0]];
-        let m2 = Float2x2(array);
+        let m2 = Float2x2::new(array);
         assert_eq!(m2.0, [[1.0, 2.0], [3.0, 4.0]]);
     }
     #[test] fn component_access() {
-        let m3 = Float3x3([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
+        let m3 = Float3x3::new([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
         assert_eq!(m3[0][0], 1.1); // m3.x.x
         assert_eq!(m3[0][1], 1.2); // m3.x.y
         assert_eq!(m3[1][0], 2.1); // m3.y.x
         assert_eq!(m3[1][1], 2.2); // m3.y.y
     }
     #[test] fn add_operator() {
-        let mut m3 = Float3x3([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
+        let mut m3 = Float3x3::new([[1.1, 1.2, 1.3], [2.1, 2.2, 2.3], [3.1, 3.2, 3.3]]);
         m3 = m3 + Float3x3::diagonal(2.0);
         assert_eq!(m3[0][0], 3.1); assert_eq!(m3[0][2], 1.3);
         assert_eq!(m3[2][0], 3.1); assert_eq!(m3[2][2], 5.3);
@@ -257,7 +262,7 @@ mod tests {
         assert_eq!(m3[2][0], 6.1); assert_eq!(m3[2][2], 7.3);
     }
     #[test] fn subtract_operator() {
-        let mut m3 = Float3x3([[10.0, 10.2, 10.3], [20.1, 20.2, 20.3], [30.1, 30.2, 30.3]]);
+        let mut m3 = Float3x3::new([[10.0, 10.2, 10.3], [20.1, 20.2, 20.3], [30.1, 30.2, 30.3]]);
         m3 = m3 - Float3x3::diagonal(2.0);
         assert_eq!(m3[0][0], 8.0); assert_eq!(m3[0][2], 10.3);
         assert_eq!(m3[2][0], 30.1); assert_eq!(m3[2][2], 28.3);
@@ -275,7 +280,7 @@ mod tests {
         assert_eq!(m3[2][0], -27.1); assert_eq!(m3[2][2], -26.3);
     }
     #[test] fn multiply_operator() {
-        let mut m3 = Float3x3([[1.0; 3], [2.0; 3], [2.0; 3]]);
+        let mut m3 = Float3x3::new([[1.0; 3], [2.0; 3], [2.0; 3]]);
         m3 = m3 * 2.0;
         assert_eq!(m3[0][0], 2.0); assert_eq!(m3[2][2], 4.0);
         m3 = 2.0 * m3;
@@ -284,8 +289,8 @@ mod tests {
         assert_eq!(m3[0][0], 8.0); assert_eq!(m3[2][2], 16.0);
     }
     #[test] fn matrix_multiply_operator() {
-        let a = Float2x2([[1.0, 2.0], [3.0, 4.0]]);
-        let b = Float2x2([[5.0, 6.0], [7.0, 8.0]]);
+        let a = Float2x2::new([[1.0, 2.0], [3.0, 4.0]]);
+        let b = Float2x2::new([[5.0, 6.0], [7.0, 8.0]]);
         let mut result = a * b;
         assert_eq!(result.0, [[23.0, 34.0], [31.0, 46.0]]);
         result = a;
@@ -295,16 +300,16 @@ mod tests {
                    Float4x4::diagonal(12.0));
         assert_eq!(Float3x3::diagonal(2.0) * Float3x3::diagonal(6.0),
                    Float3x3::diagonal(12.0));
-        let a4 = Float3x2([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
-        let b4 = Float2x3([[11.0, 7.0, 5.0], [13.0, 11.0, 17.0]]);
-        let expect4 = Float2x2([[57.0, 80.0], [131.0, 172.0]]);
+        let a4 = Float3x2::new([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
+        let b4 = Float2x3::new([[11.0, 7.0, 5.0], [13.0, 11.0, 17.0]]);
+        let expect4 = Float2x2::new([[57.0, 80.0], [131.0, 172.0]]);
         assert_eq!((a4 * b4).0, expect4.0);
-        let a5 = Float3x4([[1.0; 4], [3.0; 4], [5.0; 4]]);
-        let expect5 = Float2x4([[57.0; 4], [131.0; 4]]);
+        let a5 = Float3x4::new([[1.0; 4], [3.0; 4], [5.0; 4]]);
+        let expect5 = Float2x4::new([[57.0; 4], [131.0; 4]]);
         assert_eq!((a5 * b4).0, expect5.0);
     }
     #[test] fn vector_multiply_operator() {
-        let mat = Float3x2([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
+        let mat = Float3x2::new([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]);
         assert_eq!(mat * [7.0, 8.0, 9.0], [76.0, 100.0]);
         // float2 * mat
         let v = [2.0f32, 3.0];
@@ -312,7 +317,7 @@ mod tests {
         assert_eq!(result2, [8.0, 18.0, 28.0]);
     }
     fn seq4() -> Float4x4 {
-        Float4x4([[1.0, 2.0, 3.0, 4.0], [5.0, 6.0, 7.0, 8.0],
+        Float4x4::new([[1.0, 2.0, 3.0, 4.0], [5.0, 6.0, 7.0, 8.0],
                   [9.0, 10.0, 11.0, 12.0], [13.0, 14.0, 15.0, 16.0]])
     }
     #[test] fn view_constructor() {
@@ -324,7 +329,7 @@ mod tests {
     }
     #[test] fn view_from_cstyle_matrix() {
         let c_style = seq4();
-        let expect = Float4x4([[2.0, 4.0, 6.0, 8.0], [10.0, 12.0, 14.0, 16.0],
+        let expect = Float4x4::new([[2.0, 4.0, 6.0, 8.0], [10.0, 12.0, 14.0, 16.0],
                                [18.0, 20.0, 22.0, 24.0], [26.0, 28.0, 30.0, 32.0]]);
         let mat = Float4x4::diagonal(2.0) * c_style;
         near_mat(expect, mat);
@@ -334,16 +339,16 @@ mod tests {
     }
     #[test] fn view_assignment() {
         let mut mat = seq4();
-        mat.set_view(1, 1, Float2x2([[-1.0, -2.0], [-3.0, -4.0]]));
-        near_mat(mat, Float4x4([[1.0, 2.0, 3.0, 4.0], [5.0, -1.0, -2.0, 8.0],
+        mat.set_view(1, 1, Float2x2::new([[-1.0, -2.0], [-3.0, -4.0]]));
+        near_mat(mat, Float4x4::new([[1.0, 2.0, 3.0, 4.0], [5.0, -1.0, -2.0, 8.0],
                                 [9.0, -3.0, -4.0, 12.0], [13.0, 14.0, 15.0, 16.0]]));
         let v: Float2x2 = mat.view(0, 0);
         mat.set_view(2, 2, v);
-        near_mat(mat, Float4x4([[1.0, 2.0, 3.0, 4.0], [5.0, -1.0, -2.0, 8.0],
+        near_mat(mat, Float4x4::new([[1.0, 2.0, 3.0, 4.0], [5.0, -1.0, -2.0, 8.0],
                                 [9.0, -3.0, 1.0, 2.0], [13.0, 14.0, 5.0, -1.0]]));
         let v: Float2x2 = mat.view(1, 1);
         mat.set_view(0, 0, v);
-        near_mat(mat, Float4x4([[-1.0, -2.0, 3.0, 4.0], [-3.0, 1.0, -2.0, 8.0],
+        near_mat(mat, Float4x4::new([[-1.0, -2.0, 3.0, 4.0], [-3.0, 1.0, -2.0, 8.0],
                                 [9.0, -3.0, 1.0, 2.0], [13.0, 14.0, 5.0, -1.0]]));
     }
     #[test] fn view_scalar_operators() {
@@ -358,7 +363,7 @@ mod tests {
             view.mul_scalar(4.0);
             assert_eq!(view.get().0, [[20.0, 24.0], [36.0, 40.0]]);
         }
-        near_mat(mat, Float4x4([[1.0, 2.0, 3.0, 4.0], [5.0, 20.0, 24.0, 8.0],
+        near_mat(mat, Float4x4::new([[1.0, 2.0, 3.0, 4.0], [5.0, 20.0, 24.0, 8.0],
                                 [9.0, 36.0, 40.0, 12.0], [13.0, 14.0, 15.0, 16.0]]));
         let mut view = MatView::<4, 4, 2, 2>::new(&mut mat, 1, 1);
         let neg = -view.get();
@@ -368,10 +373,10 @@ mod tests {
     #[test] fn view_matrix_multiply_operator() {
         let mut mat = seq4();
         let mut view = MatView::<4, 4, 2, 2>::new(&mut mat, 1, 1);
-        view.set(Float2x2([[1.0, 2.0], [3.0, 4.0]]));
-        let result = view.get() * Float2x2([[5.0, 6.0], [7.0, 8.0]]);
+        view.set(Float2x2::new([[1.0, 2.0], [3.0, 4.0]]));
+        let result = view.get() * Float2x2::new([[5.0, 6.0], [7.0, 8.0]]);
         assert_eq!(result.0, [[23.0, 34.0], [31.0, 46.0]]);
-        let product = view.get() * Float2x2([[5.0, 6.0], [7.0, 8.0]]);
+        let product = view.get() * Float2x2::new([[5.0, 6.0], [7.0, 8.0]]);
         view.set(product);
         assert_eq!(view.get().0, [[23.0, 34.0], [31.0, 46.0]]);
     }
@@ -389,7 +394,7 @@ mod tests {
         let mut mat = seq4();
         let normalized: Float3x3 = mat.view::<3, 3>(0, 0).normalize_columns();
         mat.set_view(0, 0, normalized);
-        near_mat(mat, Float4x4([
+        near_mat(mat, Float4x4::new([
             [0.267261236, 0.534522473, 0.80178368, 4.0],
             [0.476731300, 0.572077572, 0.66742378, 8.0],
             [0.517891824, 0.575435340, 0.63297885, 12.0],

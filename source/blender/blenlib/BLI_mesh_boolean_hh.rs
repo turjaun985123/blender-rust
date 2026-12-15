@@ -301,7 +301,8 @@ mod tests {
         let big = cube(&mut arena2, 0.0, 4.0, 0);
         let small = cube(&mut arena2, 1.0, 2.0, 1);
         let shape2 = |fi: usize| if big.contains(&fi) { 0 } else { 1 };
-        let all2 = IMesh::new([big, small].concat());
+        // Clone `big` into the combined mesh: `shape2` still borrows it.
+        let all2 = IMesh::new([big.clone(), small].concat());
         let d = boolean_mesh(&all2, BoolOpType::Difference, 2, shape2, false, false, &mut arena2);
         assert_eq!(d.face_size(), 12);
     }
