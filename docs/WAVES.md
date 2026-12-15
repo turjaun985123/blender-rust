@@ -52,7 +52,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/cycles (Wave 22) | 137 | 92 | 710 | 33,768 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph |
 
-| source/blender/windowmanager (Wave 14) | 18 | 40 | 23 | 28,490 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture |
+| source/blender/windowmanager (Wave 14) | 23 | 50 | 8 | 30,884 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture, WM5 gizmo/wm_cursors/dragdrop |
 
 | source/blender/io (Wave 17) | 114 | 180 | 56 | 46,205 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers, IO3 usd capi/readers, IO4 ply/spz/stl/usd-hydra, IO5 grease_pencil/otio/ply, IO6 alembic/fbx/common |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 246 | 81 | 199 | 24,540 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction |
 
-Cumulative: 2293 written + 3250 written-partial + 6237 stub = 11,782.
+Cumulative: 2298 written + 3260 written-partial + 6222 stub = 11,782.
