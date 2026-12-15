@@ -66,7 +66,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 42 | 57 | 53 | 19,804 | GH1 (36 window/XR), GH2, GH3, GH4 |
 
-| intern/libmv (Wave 23) | 32 | 23 | 117 | 12,027 | LMV1 |
+| intern/libmv (Wave 23) | 78 | 30 | 64 | 26,760 | LMV1, LMV2 |
 
 | intern/mantaflow (Wave 23) | 8 | 2 | 0 | 3,087 | MAN1 |
 
@@ -74,4 +74,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/rigidbody (Wave 23) | 3 | 2 | 0 | 3,881 | RBD1 (module complete) |
 
-Cumulative: 3219 written + 4138 written-partial + 4423 stub = 11,782.
+Cumulative: 3265 written + 4145 written-partial + 4370 stub = 11,782.
