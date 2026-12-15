@@ -24,6 +24,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 7 | containers-memory | 16 | 3 | 13 | 3,699 | 4a163866 |
 
-| 10 | string-path-file | 9 | 5 | 4 | 5,220 | (this commit) |
+| 10 | string-path-file | 9 | 5 | 4 | 5,220 | 839cf36c |
 
-Cumulative: 40 written + 48 written-partial of 517; 429 stub remaining.
+| 3 | math | 12 | 7 | 5 | 4,328 | (this commit) |
+
+Cumulative: 47 written + 53 written-partial of 517; 417 stub remaining.
