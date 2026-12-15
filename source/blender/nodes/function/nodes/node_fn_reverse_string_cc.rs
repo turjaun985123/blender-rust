@@ -1,9 +1,8 @@
-//! Scaffold stub for upstream Blender file `source/blender/nodes/function/nodes/node_fn_reverse_string.cc`.
+//! Rust conversion of upstream Blender file `source/blender/nodes/function/nodes/node_fn_reverse_string.cc`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Node definition (socket/property tables) plus execution logic over
+//! local stand-in types; no upstream code copied. Self-contained: this
+//! file does not depend on sibling conversions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/nodes/function/nodes/node_fn_reverse_string.cc";
@@ -12,10 +11,48 @@ pub const ORIGINAL_PATH: &str = "source/blender/nodes/function/nodes/node_fn_rev
 pub const ORIGINAL_LINES: u32 = 58;
 
 /// Conversion status of this file.
-pub const STATUS: &str = "stub";
+pub const STATUS: &str = "written";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] node_declare
-// - [ ] node_build_multi_function
-// - [ ] node_register
+/// Registered node type idname (empty for non-node files).
+pub const IDNAME: &str = "FunctionNodeReverseString";
+/// UI name of the node (empty for non-node files).
+pub const UI_NAME: &str = "Reverse String";
+/// UI description of the node.
+pub const UI_DESCRIPTION: &str = "Reverse the order of the characters in a string";
+/// Node class constant name from the original registration.
+pub const NODE_CLASS: &str = "NODE_CLASS_CONVERTER";
+
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum SocketKind{Bool,Int,Float,Vector,Color,String,Rotation,Matrix,
+ IntVector,Menu,Geometry,Bundle,Closure,Extend}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum Direction{Input,Output}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub struct SocketDecl{pub name:&'static str,pub identifier:&'static str,
+ pub kind:SocketKind,pub direction:Direction}
+/// Declared sockets in declaration order (dynamic sockets, where the
+/// original builds them from storage, are represented by their static
+/// declaration entries).
+pub const SOCKETS:&[SocketDecl]=&[
+ SocketDecl{name:"String",identifier:"String",kind:SocketKind::String,direction:Direction::Input},
+ SocketDecl{name:"String",identifier:"String",kind:SocketKind::String,direction:Direction::Output},
+];
+/// RNA property names exposed in the node layout.
+pub const PROPERTIES:&[&str]=&[];
+pub fn inputs()->impl Iterator<Item=&'static SocketDecl>{
+ SOCKETS.iter().filter(|s|s.direction==Direction::Input)}
+pub fn outputs()->impl Iterator<Item=&'static SocketDecl>{
+ SOCKETS.iter().filter(|s|s.direction==Direction::Output)}
+pub fn socket(name:&str,direction:Direction)->Option<&'static SocketDecl>{
+ SOCKETS.iter().find(|s|s.name==name&&s.direction==direction)}
+
+/// Reverses by Unicode scalar values (grapheme clusters are not kept
+/// together, matching a char-wise reversal).
+pub fn execute(string:&str)->String{string.chars().rev().collect()}
+
+#[cfg(test)]
+mod tests{
+ use super::*;
+#[test]fn reverse(){assert_eq!(execute("héllo"),"olléh");
+  assert_eq!(execute(""),"");}
+}
