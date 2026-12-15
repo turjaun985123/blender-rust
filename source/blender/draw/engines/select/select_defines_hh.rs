@@ -1,18 +1,15 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/select/select_defines.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/select/select_defines.hh` (write-only conversion, commit 7d892b4e).
+//! Selection shader binding slots.
+//! Tests below are written, not run (standing no-build order).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/select_defines.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const SELECT_DATA: i32 = 4;
+pub const SELECT_ID_IN: i32 = 5;
+pub const SELECT_ID_OUT: i32 = 6;
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn slots() { assert_eq!([SELECT_DATA,SELECT_ID_IN,SELECT_ID_OUT],[4,5,6]); }
+}

@@ -1,20 +1,21 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/select/select_instance.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/select/select_instance.cc` (write-only conversion, commit 7d892b4e).
+//! Selection overlay instance: overlay instance with selection enabled.
+//! Tests below are written, not run (standing no-build order).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/select_instance.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] Instance
-// - [ ] create_instance
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SelectionType { Disabled = 0, Enabled = 1 }
+/// select::Instance derives overlay::Instance(SelectionType::ENABLED).
+#[derive(Clone, Copy, Debug)]
+pub struct Instance { pub selection_type: SelectionType }
+impl Instance {
+    pub fn new() -> Self { Self { selection_type: SelectionType::Enabled } }
+}
+impl Default for Instance { fn default() -> Self { Self::new() } }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn enabled() { assert_eq!(Instance::new().selection_type, SelectionType::Enabled); }
+}

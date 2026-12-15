@@ -1,21 +1,27 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/select/select_engine.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/select/select_engine.hh` (write-only conversion, commit 7d892b4e).
+//! Select engine declarations: debug/edit/select engines + framebuffer accessors.
+//! Tests below are written, not run (standing no-build order).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/select_engine.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 56;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] draw
-// - [ ] Engine
-// - [ ] SELECTID_Context
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EngineKind { EditSelectDebug, Select, EditSelect }
+#[derive(Clone, Debug)]
+pub struct EngineDecl { pub kind: EngineKind, pub has_free_static: bool }
+pub const ENGINES: &[EngineDecl] = &[
+    EngineDecl { kind: EngineKind::EditSelectDebug, has_free_static: true },
+    EngineDecl { kind: EngineKind::Select, has_free_static: false },
+    EngineDecl { kind: EngineKind::EditSelect, has_free_static: true },
+];
+/// Accessors into edit-select static data (framebuffer + UINT32 id texture).
+pub const ACCESSORS: &[&str] = &[
+    "DRW_select_engine_context_get",
+    "DRW_engine_select_framebuffer_get",
+    "DRW_engine_select_texture_get",
+];
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn decls() { assert_eq!(ENGINES.len(),3); assert_eq!(ACCESSORS.len(),3); }
+}

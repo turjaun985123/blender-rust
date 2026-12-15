@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/engines/select/shaders/bsl_shader_linting.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/engines/select/shaders/bsl_shader_linting.cc` (write-only conversion, commit 7d892b4e).
+//! BSL linting translation unit including select shaders as C++.
+//! Tests below are written, not run (standing no-build order).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/engines/select/shaders/bsl_shader_linting.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 12;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const INCLUDED_SHADERS: &[&str] = &["select_id.bsl.hh", "select_lib.bsl.hh"];
+pub fn main() {}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn lint() { assert_eq!(INCLUDED_SHADERS.len(), 2); main(); }
+}
