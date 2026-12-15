@@ -11,7 +11,7 @@ pub const STATUS: &str = "written-partial: 256-bit via 4x u64 limbs; fuzzy vs i6
 // subject: UInt256/Int256 (4 little-endian u64 limbs, decimal parse/format).
 #[derive(Clone,Copy,Debug,PartialEq,Eq,PartialOrd,Ord)] pub struct UInt256(pub [u64;4]);
 impl UInt256{pub fn from_u64(x:u64)->Self{Self([x,0,0,0])}
- pub fn parse(s:&str)->Self{let mut r=Self([0;4]);for c in s.chars(){r=r.mul_small(10).add_small(c as u64-'0'as u64);}r}
+ pub fn parse(s:&str)->Self{let mut r=Self([0;4]);for c in s.chars(){r=r.mul_small(10).add_small(c as u64-'0' as u64);}r}
  fn mul_small(self,m:u64)->Self{let mut carry=0u128;let mut o=[0u64;4];
   for i in 0..4{let v=self.0[i]as u128*m as u128+carry;o[i]=v as u64;carry=v>>64;}Self(o)}
  fn add_small(self,a:u64)->Self{let mut carry=a as u128;let mut o=[0u64;4];

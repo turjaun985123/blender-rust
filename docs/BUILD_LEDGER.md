@@ -27,4 +27,5 @@ duplicate types do not collide during measurement and fixing.
 | Date | Commit | CI run | Command | Errors | Warnings | Files w/ errors | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | 19febe80 | 49560328522 | cargo check | **1024 (baseline)** | 0 | 237 | failure — 1021× E0753 (`//!` inner doc comments mid-file), 3 other |
-| 2026-12-15 | (fix 1) | (pending) | cargo check | ? | | | mechanical: all 3,414 `//!` lines in 517 files converted to `//` |
+| 2026-12-15 | d3dc18c5 | 49560528799 | cargo check | **3** | 0 | 3 | failure — mechanical `//!`->`//` in 517 files cleared 1021; 3 syntax errors remain (all in tests/) |
+| 2026-12-15 | (fix 2) | (pending) | cargo check | ? | | | fix 3 syntax errors: uncommented note line, extra `}`, `'0'as` spacing |

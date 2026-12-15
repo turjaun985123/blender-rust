@@ -3,7 +3,7 @@
 // gtest cases ported to Rust #[test] with same inputs/assertions.
 // Subject is a self-contained minimal local implementation (marked
 // `local subject`) where the real subject is not yet wired across files.
-calc_duplicates default visit order is index order locally (upstream: tree storage order); threaded-build case checks deterministic repeated builds instead of thread-count overrides.
+// calc_duplicates default visit order is index order locally (upstream: tree storage order); threaded-build case checks deterministic repeated builds instead of thread-count overrides.
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_kdtree_test.cc";
 pub const ORIGINAL_LINES: u32 = 726;
 pub const STATUS: &str = "written";

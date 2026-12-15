@@ -35,4 +35,3 @@ impl<T> ChunkedList<T>{pub fn new()->Self{Self{v:vec![]}} pub fn append(&mut sel
   for i in 0..iterations{l.append(i);}
   let values:Vec<_>=l.reversed().cloned().collect();assert_eq!(values.len(),iterations as usize);
   for i in 0..iterations{assert_eq!(values[i as usize],iterations-i-1);}}}}
-}
