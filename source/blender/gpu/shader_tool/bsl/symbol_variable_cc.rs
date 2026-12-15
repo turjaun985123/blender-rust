@@ -1,24 +1,236 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_variable.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust mirror of upstream Blender file `source/blender/gpu/shader_tool/bsl/symbol_variable.cc`.
+//! Self-contained; not module-wired. Written, not run (write-only program).
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/shader_tool/bsl/symbol_variable.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 154;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CompType {
+    Bool,
+    Uint,
+    #[default]
+    Int,
+    Float,
+}
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ConstexprValue {
+    pub values: Vec<u32>,
+    pub comp_type: CompType,
+}
+impl ConstexprValue {
+    pub fn error(v: i32) -> Self {
+        Self { values: vec![v as u32], comp_type: CompType::Int }
+    }
+    pub fn comp_type(&self) -> CompType { self.comp_type }
+    pub fn comp_as_int(&self, i: usize) -> i32 {
+        self.values.get(i).copied().unwrap_or(0) as i32
+    }
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] bsl
-// - [ ] SymbolVariable
-// - [ ] set_offset
-// - [ ] parent_class
-// - [ ] to_string_exact
-// - [ ] constexpr_to_string
-// - [ ] value_str
+/// Declarator stand-in carrying what the constructor reads.
+#[derive(Clone, Debug, Default)]
+pub struct Declarator {
+    pub identifier: String,
+    pub array_dimensions: i8,
+    /// Per-dimension size expressions; `None` = unsized/unknown.
+    pub array_sizes: Vec<Option<i32>>,
+    pub is_bitfield: bool,
+    pub is_static: bool,
+    pub is_constexpr: bool,
+    pub is_const: bool,
+    pub is_compilation_const: bool,
+    pub is_pointer: bool,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct SymbolVariable {
+    pub identifier: String,
+    pub original: String,
+    pub parent: i32,
+    pub ty: String,
+    pub type_size: i32,
+    pub type_align: i32,
+    pub value: ConstexprValue,
+    pub array_dimensions: i8,
+    pub array_elements: i32,
+    pub offset: i32,
+    pub is_bitfield: bool,
+    pub is_static: bool,
+    pub is_error: bool,
+    pub is_constexpr: bool,
+    pub is_const: bool,
+    pub is_compilation_const: bool,
+    pub is_ptr: bool,
+    pub parent_class_name: String,
+}
+
+impl SymbolVariable {
+    /// `array_sizes` are the constexpr-evaluated dimension sizes
+    /// (`None` when missing or non-constexpr, as in the original).
+    pub fn new(parent: i32, ty: &str, type_size: i32, type_align: i32,
+               decl: &Declarator) -> Self {
+        let mut var = Self {
+            identifier: decl.identifier.clone(),
+            original: decl.identifier.clone(),
+            parent,
+            ty: ty.to_string(),
+            type_size,
+            type_align,
+            value: ConstexprValue::error(0),
+            array_dimensions: decl.array_dimensions,
+            array_elements: 0,
+            offset: 0,
+            is_bitfield: decl.is_bitfield,
+            is_static: decl.is_static,
+            is_error: false,
+            is_constexpr: decl.is_constexpr,
+            is_const: decl.is_constexpr || decl.is_const,
+            is_compilation_const: decl.is_compilation_const,
+            is_ptr: decl.is_pointer,
+            parent_class_name: String::new(),
+        };
+        if decl.array_dimensions > 0 {
+            var.array_elements = 1;
+            for size in &decl.array_sizes {
+                match size {
+                    Some(n) => var.array_elements *= n,
+                    None => {
+                        var.array_elements = -1;
+                        break;
+                    }
+                }
+            }
+        }
+        var
+    }
+
+    pub fn set_offset(&mut self, is_union: bool, offset: &mut i32) {
+        if is_union {
+            self.offset = 0;
+        } else {
+            self.offset = pad(*offset, self.type_align);
+            *offset = self.offset;
+            let elements = if self.array_dimensions == 0 {
+                1
+            } else {
+                self.array_elements
+            };
+            if elements != -1 {
+                *offset += self.type_size * elements;
+            } else {
+                // Non-static array size: reserve one element.
+                *offset += self.type_size;
+            }
+        }
+    }
+
+    /// Parent class name; empty in global space.
+    pub fn parent_class(&self) -> Option<&str> {
+        if self.parent_class_name.is_empty() {
+            None
+        } else {
+            Some(&self.parent_class_name)
+        }
+    }
+
+    pub fn value_str(&self) -> String {
+        assert!(self.is_constexpr);
+        constexpr_to_string(&self.value)
+    }
+}
+
+/// Round `offset` up to `align` (alignment padding).
+pub fn pad(offset: i32, align: i32) -> i32 {
+    if align <= 1 { return offset; }
+    ((offset + align - 1) / align) * align
+}
+
+/// Exact float formatting: max_digits10 precision, `.0` if integral,
+/// trailing `f`.
+pub fn to_string_exact(val: f32) -> String {
+    let mut s = format!("{val:.prec$}", prec = 9);
+    // Trim to the shortest round-trip form like stream output.
+    while s.contains('.') && s.ends_with('0') {
+        let shorter = s[..s.len() - 1].to_string();
+        if shorter.parse::<f32>() == Ok(val) {
+            s = shorter;
+        } else {
+            break;
+        }
+    }
+    if !s.contains(['.', 'e', 'E']) {
+        s += ".0";
+    }
+    s + "f"
+}
+
+pub fn constexpr_to_string(v: &ConstexprValue) -> String {
+    let size = v.values.len();
+    let mut s = String::new();
+    if size > 1 {
+        s += match v.comp_type() {
+            CompType::Bool => "bool",
+            CompType::Uint => "uint",
+            CompType::Int => "int",
+            CompType::Float => "float",
+        };
+        s += &format!("{size}(");
+    }
+    for (i, raw) in v.values.iter().enumerate() {
+        match v.comp_type() {
+            CompType::Bool => s += if *raw != 0 { "true" } else { "false" },
+            CompType::Uint => s += &format!("{raw}u"),
+            CompType::Int => s += &format!("{}", *raw as i32),
+            CompType::Float => {
+                let f = f32::from_bits(*raw);
+                if f.is_nan() {
+                    s += "uintBitsToFloat(0x7FC00000u)";
+                } else {
+                    s += &to_string_exact(f);
+                }
+            }
+        }
+        if size > 1 && i + 1 < size {
+            s += ", ";
+        }
+    }
+    if size > 1 {
+        s += ")";
+    }
+    s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn offsets_and_values() {
+        let decl = Declarator {
+            identifier: "a".into(),
+            array_dimensions: 2,
+            array_sizes: vec![Some(3), Some(4)],
+            is_constexpr: true,
+            ..Default::default()
+        };
+        let mut var = SymbolVariable::new(0, "float", 4, 4, &decl);
+        assert_eq!(var.array_elements, 12);
+        assert!(var.is_const);
+        let mut offset = 6;
+        var.set_offset(false, &mut offset);
+        assert_eq!(var.offset, 8);
+        assert_eq!(offset, 8 + 48);
+        var.set_offset(true, &mut offset);
+        assert_eq!(var.offset, 0);
+        let v = ConstexprValue {
+            values: vec![1.5f32.to_bits(), 2.0f32.to_bits()],
+            comp_type: CompType::Float,
+        };
+        assert_eq!(constexpr_to_string(&v), "float2(1.5f, 2.0f)");
+        let v = ConstexprValue {
+            values: vec![f32::NAN.to_bits()],
+            comp_type: CompType::Float,
+        };
+        assert_eq!(constexpr_to_string(&v), "uintBitsToFloat(0x7FC00000u)");
+        assert_eq!(to_string_exact(3.0), "3.0f");
+    }
+}
