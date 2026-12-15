@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `extern/bullet2/src/BulletCollision/BroadphaseCollision/btDispatcher.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `extern/bullet2/src/BulletCollision/BroadphaseCollision/btDispatcher.cpp` (Bullet Physics, bundled in Blender `extern/bullet2`).
+//! Third-party license: zlib license, Copyright (c) 2003-2019 Erwin Coumans
+//! (Bullet Continuous Collision Detection and Physics Library). Altered
+//! source version: reimplemented in Rust, not the original C++.
+//! Self-contained: no cross-file wiring yet (dedupe at integration).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/bullet2/src/BulletCollision/BroadphaseCollision/btDispatcher.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 20;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+//! Original file contains only the out-of-line virtual destructor
+//! `btDispatcher::~btDispatcher()`; in Rust that is `Drop`, so this module
+//! records the translation and provides the default no-op drop hook type.
+pub struct BtDispatcherBase;
+impl BtDispatcherBase{pub fn new()->Self{Self}}
+impl Drop for BtDispatcherBase{fn drop(&mut self){}}
+#[cfg(test)]mod tests{use super::*;#[test]fn drop_hook(){let _d=BtDispatcherBase::new();}}

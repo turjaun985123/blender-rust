@@ -1,22 +1,35 @@
-//! Scaffold stub for upstream Blender file `extern/bullet2/src/BulletCollision/CollisionDispatch/btCollisionCreateFunc.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust port of `extern/bullet2/src/BulletCollision/CollisionDispatch/btCollisionCreateFunc.h` (Bullet Physics, bundled in Blender `extern/bullet2`).
+//! Third-party license: zlib license, Copyright (c) 2003-2019 Erwin Coumans
+//! (Bullet Continuous Collision Detection and Physics Library). Altered
+//! source version: reimplemented in Rust, not the original C++.
+//! Self-contained: no cross-file wiring yet (dedupe at integration).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/bullet2/src/BulletCollision/CollisionDispatch/btCollisionCreateFunc.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 43;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] btCollisionAlgorithm
-// - [ ] btCollisionObject
-// - [ ] btCollisionObjectWrapper
-// - [ ] btCollisionAlgorithmConstructionInfo
-// - [ ] btCollisionAlgorithmCreateFunc
+#[derive(Clone,Copy,Debug,Default)]
+pub struct BtCollisionAlgorithmConstructionInfo{
+  pub dispatcher:i64,pub manifold:Option<i64>}
+/// btCollisionAlgorithmCreateFunc: factory with swapped-pair flag.
+pub struct BtCollisionAlgorithmCreateFunc{pub swapped:bool}
+impl BtCollisionAlgorithmCreateFunc{
+ pub fn new()->Self{Self{swapped:false}}
+ /// Base implementation returns no algorithm (original returns 0).
+ pub fn create_collision_algorithm(&self,
+   _ci:&BtCollisionAlgorithmConstructionInfo,_body0:i64,_body1:i64)
+   ->Option<i64>{None}
+}
+impl Default for BtCollisionAlgorithmCreateFunc{fn default()->Self{Self::new()}}
+/// Concrete factory wrapping a closure-like function pointer.
+pub struct FnCreateFunc{
+  pub swapped:bool,
+  pub create:fn(&BtCollisionAlgorithmConstructionInfo,i64,i64)->Option<i64>}
+impl FnCreateFunc{
+ pub fn create_collision_algorithm(&self,
+   ci:&BtCollisionAlgorithmConstructionInfo,b0:i64,b1:i64)->Option<i64>{
+   if self.swapped{(self.create)(ci,b1,b0)}else{(self.create)(ci,b0,b1)}}}
+#[cfg(test)]mod tests{use super::*;
+ #[test]fn base_returns_none(){let f=BtCollisionAlgorithmCreateFunc::new();
+   assert!(f.create_collision_algorithm(
+     &BtCollisionAlgorithmConstructionInfo::default(),1,2).is_none());}}
