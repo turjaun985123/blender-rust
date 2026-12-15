@@ -303,7 +303,7 @@ void drw_debug_matrix_as_bbox(float4x4 mat)
 {
   drw_debug_matrix_as_bbox(mat, drw_debug_default_color);
 }
-##";
+"##;
 
 /// Host-side descriptor bundling the module's wiring metadata.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

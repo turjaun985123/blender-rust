@@ -77,7 +77,7 @@ impl CameraVelocity{pub fn velocity(&self)->Float2{let d=[self.next_ndc[0]-self.
 #[derive(Clone,Copy,Debug,Default,PartialEq)] pub struct VertOutVelocity{pub curr:Float4,pub prev:Float4,pub next:Float4}
 #[derive(Clone,Copy,Debug,Default,PartialEq)] pub struct GeometryVelocity{pub object_velocity:Float3,pub geometry_velocity:Float3}
 pub fn velocity_is_valid(v:Float2)->bool{v[0].abs()<VELOCITY_INVALID&&v[1].abs()<VELOCITY_INVALID}
-pub fn panoramic_wrap(delta:f32,period:f32)->f32{if period<=0.0{delta}else{let mut d=delta%period;if d>period*0.5{d-=period;}if d<-period*0.5{d+=period;}d}}
+pub fn panoramic_wrap(delta:f32,period:f32)->f32{if period<=0.0{delta}else{let mut d=delta%period;if d>period*0.5{d-=period;}if d < -period*0.5{d+=period;}d}}
 
 
 #[cfg(test)]

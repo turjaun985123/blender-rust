@@ -69,7 +69,7 @@ impl Accumulator{
  /// mirrored (weight boosted) so silhouettes do not leak background.
  pub fn accumulate_ring(&mut self,ring:&[DofGatherData],foreground:bool,reversed_occlusion:bool){
   for &s in ring{let mut s=s;
-   if foreground&&s.coc<-MIRRORING_MIN_DISTANCE{s.weight*=1.5;}
+   if foreground&&s.coc < -MIRRORING_MIN_DISTANCE{s.weight*=1.5;}
    if reversed_occlusion{s.occlusion=1.0-s.occlusion;}
    self.accumulate_sample(s);}}
  pub fn accumulate_center(&mut self,center:DofGatherData,foreground:bool,resolve:bool){

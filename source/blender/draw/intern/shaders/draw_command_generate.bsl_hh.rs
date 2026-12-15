@@ -190,7 +190,7 @@ mod tests{
                 custom_id:0}],
             command_buf:vec![DrawCommand::default();2],
             resource_id_buf:vec![0;2],
-            prototype_len:1,view_len:1,..Default::default(),
+            prototype_len:1,view_len:1,..Default::default()
         };
         gen.dispatch();
         assert_eq!(gen.command_buf[1].instance_len,0);

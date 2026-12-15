@@ -149,3 +149,4 @@ Wired 2026-12-15 after nodes green. Isolated crates `crates/draw` (564 modules; 
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | 519ef360 | 49608358481 | cargo check + test | draw check 5/5, gpu check 1/1 (all parse); eevee-lut GREEN check 0 test 1; test-compile draw 10, gpu 2 | 0 | 6 | baselines — tiny |

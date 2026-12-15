@@ -17,7 +17,7 @@ impl MipmapShader{
 pub fn shader_for(format:&str,layered:bool)->Option<MipmapShader>{
     use MipmapShader::*;
     Some(match(format,layered){
-        ("UNORM_8",false)=>Unorm8,("UNORM_8_8_8_8",false)=>Unorm8888,("SFLOAT_16",false)=>Sfloat16,("SFLOAT_16_16_16_16",false)=>Sfloat16161616,("SFLOAT_32",false)=>Sfloat32,("SFLOAT_32_32_32_32",false)=>Sfloat32323232,("SRGBA_8_8_8_8",false)=>Srgba8888,("UNORM_8",true)=>Unorm8Layered,("UNORM_8_8_8_8",true)=>Unorm8888Layered,("SFLOAT_16",true)=>Sfloat16Layered,("SFLOAT_16_16_16_16",true)=>Sfloat16161616Layered,("SFLOAT_32",true)=>Sfloat32Layered,("SFLOAT_32_32_32_32",true)=>Sfloat32323232Layered,("SRGBA_8_8_8_8",true)=>Srgba8888Layered,_=>return None})}
+        ("UNORM_8",false)=>Unorm8,("UNORM_8_8_8_8",false)=>Unorm8888,("SFLOAT_16",false)=>Sfloat16,("SFLOAT_16_16_16_16",false)=>Sfloat16161616,("SFLOAT_32",false)=>Sfloat32,("SFLOAT_32_32_32_32",false)=>Sfloat32323232,("SRGBA_8_8_8_8",false)=>Srgba8888,("UNORM_8",true)=>Unorm8Layered,("UNORM_8_8_8_8",true)=>Unorm8888Layered,("SFLOAT_16",true)=>Sfloat16Layered,("SFLOAT_16_16_16_16",true)=>Sfloat16161616Layered,("SFLOAT_32",true)=>Sfloat32Layered,("SFLOAT_32_32_32_32",true)=>Sfloat32323232Layered,("SRGBA_8_8_8_8",true)=>Srgba8888Layered,_=>return None})
 }
 pub const CHUNK_SIZE:i32=16;
 pub mod barrier{

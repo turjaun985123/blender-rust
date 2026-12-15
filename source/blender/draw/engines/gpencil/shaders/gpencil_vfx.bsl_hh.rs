@@ -60,7 +60,7 @@ pub const PIPELINES:&[&str]=&["gpencil_fx_composite","gpencil_fx_colorize","gpen
 pub const SHADER_SOURCE:&str="// VFX fragment effects over color/reveal buffers: composite, colorize, gaussian blur, glow, pixelize, rim, shadow, transform(wave/swirl/flip). Re-expressed.";
 pub fn gaussian_weight(x:f32)->f32{(-x*x*2.0).exp()}
 pub fn blur_kernel(radius:i32)->Vec<f32>{let r=radius.max(0);let mut k:Vec<f32>=(-r..=r).map(|i|gaussian_weight(i as f32/(r.max(1)as f32))).collect();
- let sum:k.iter().sum::<f32>();if sum>0.0{for v in k.iter_mut(){*v/=sum;}}k}
+ let sum: f32 = k.iter().sum();if sum>0.0{for v in k.iter_mut(){*v/=sum;}}k}
 pub fn blur_sample(samples:&[Float4],weights:&[f32])->Float4{let mut acc=[0.0;4];
  for (s,w) in samples.iter().zip(weights){for i in 0..4{acc[i]+=s[i]*w;}}acc}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum ColorizeMode{Gradient=0,Grayscale=1,Custom=2}
