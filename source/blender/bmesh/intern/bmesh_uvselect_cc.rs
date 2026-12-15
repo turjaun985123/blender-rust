@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_uvselect.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! UV/mesh selection synchronisation over an index-based mesh: loops
-//! carry UV-vert/UV-edge flags + UV coords, faces UV flag, verts/edges/
-//! faces mesh selection. Implements tests, connectivity checks, shared
-//! setters, picking, flush families, mode flush, sticky syncs, sync to
-//! mesh, post-subdivide fill and validation counts. Omissions: exact
-//! pick-mode isolated-element correction and mode-flush-update
-//! transition table are reduced to the documented rules; custom-data
-//! offsets become presence of the UV layer. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_uvselect.cc`.
+// Status: written-partial (written, unverified; no build run).
+// UV/mesh selection synchronisation over an index-based mesh: loops
+// carry UV-vert/UV-edge flags + UV coords, faces UV flag, verts/edges/
+// faces mesh selection. Implements tests, connectivity checks, shared
+// setters, picking, flush families, mode flush, sticky syncs, sync to
+// mesh, post-subdivide fill and validation counts. Omissions: exact
+// pick-mode isolated-element correction and mode-flush-update
+// transition table are reduced to the documented rules; custom-data
+// offsets become presence of the UV layer. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_uvselect.cc";
 pub const ORIGINAL_LINES: u32 = 2571;
 pub const STATUS: &str = "written-partial";

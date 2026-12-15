@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_marking.hh`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! Selection/hiding API declarations. Element types come from
-//! `bmesh_class.hh`; minimal index-addressed local copies keep this file
-//! self-contained. Short functions are implemented here in miniature; the
-//! full flushing/history logic is in `bmesh_marking_cc.rs`.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_marking.hh`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// Selection/hiding API declarations. Element types come from
+// `bmesh_class.hh`; minimal index-addressed local copies keep this file
+// self-contained. Short functions are implemented here in miniature; the
+// full flushing/history logic is in `bmesh_marking_cc.rs`.
 
 use std::collections::HashMap;
 

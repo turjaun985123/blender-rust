@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_beautify.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Beautify by rotating edges between triangles until no rotation improves
-//! beauty. Ported: `EdRotState` visited-state sets per edge slot (prevents
-//! eternal rotation loops), area method (project quad to dominant-axis 2D,
-//! compare sum of area/perimeter of both triangle pairs, with upstream's
-//! flipped/degenerate sign rules) and angle method (dihedral improvement),
-//! heap ordered by cost with neighbour cost updates after each rotation.
-//! Local indexed triangle mesh. Omissions: BMOperator flags output
-//! (returned instead), loop/custom-data handling, DEBUG_TIME timing.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_beautify.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Beautify by rotating edges between triangles until no rotation improves
+// beauty. Ported: `EdRotState` visited-state sets per edge slot (prevents
+// eternal rotation loops), area method (project quad to dominant-axis 2D,
+// compare sum of area/perimeter of both triangle pairs, with upstream's
+// flipped/degenerate sign rules) and angle method (dihedral improvement),
+// heap ordered by cost with neighbour cost updates after each rotation.
+// Local indexed triangle mesh. Omissions: BMOperator flags output
+// (returned instead), loop/custom-data handling, DEBUG_TIME timing.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_beautify.cc";

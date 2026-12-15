@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Operator runtime: init/exec/finish with nested tool-flag layers,
-//! slot get/set/copy/append, element-buffer filling from header/tool
-//! flags (respecting hide), mapping slots, slot iteration, the error
-//! stack, and the formatted-string init/call mini-language.
-//! Omissions: varargs become a typed argument queue (`BmOpArg`);
-//! MemArena/GHash become Vec/HashMap; selection flush/hide propagation
-//! into connected geometry (`BM_elem_select_set`/`hide_set`) is reduced
-//! to setting the element's own header flag; edit begin/end hooks
-//! (multires/normals/select validation) are represented by the
-//! `type_flag` recorded on the operator; unknown operator names fail
-//! cleanly instead of falling back to opcode 0. Flag-layer alloc/free
-//! copies layers exactly as upstream (push past level 0 allocates,
-//! pop frees, level 0 clears).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Operator runtime: init/exec/finish with nested tool-flag layers,
+// slot get/set/copy/append, element-buffer filling from header/tool
+// flags (respecting hide), mapping slots, slot iteration, the error
+// stack, and the formatted-string init/call mini-language.
+// Omissions: varargs become a typed argument queue (`BmOpArg`);
+// MemArena/GHash become Vec/HashMap; selection flush/hide propagation
+// into connected geometry (`BM_elem_select_set`/`hide_set`) is reduced
+// to setting the element's own header flag; edit begin/end hooks
+// (multires/normals/select validation) are represented by the
+// `type_flag` recorded on the operator; unknown operator names fail
+// cleanly instead of falling back to opcode 0. Flag-layer alloc/free
+// copies layers exactly as upstream (push past level 0 allocates,
+// pop frees, level 0 clears).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_operators.cc";

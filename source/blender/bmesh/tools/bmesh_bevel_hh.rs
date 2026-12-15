@@ -1,20 +1,20 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_bevel.hh`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run
-//! in this wave.
-//!
-//! The header declares a single entry point, `BM_mesh_bevel`, plus forward
-//! declarations of `CurveProfile` and `MDeformVert`. This port turns the
-//! 24-argument C signature into a typed parameter struct ([`BevelParams`])
-//! with the integer mode arguments replaced by enums whose discriminants
-//! match the upstream `bmesh_operators.hh` / DNA values, so values read
-//! from operators or modifiers round-trip unchanged.
-//!
-//! Semantics carried over from the header documentation:
-//! - only tagged verts/edges are beveled (depending on affect type);
-//! - newly created faces, edges and verts are tagged too, so the caller
-//!   must clear tags first if it relies on them;
-//! - `limit_offset` shrinks the offset to avoid geometry collisions;
-//! - all tagged edges must be manifold.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_bevel.hh`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run
+// in this wave.
+//
+// The header declares a single entry point, `BM_mesh_bevel`, plus forward
+// declarations of `CurveProfile` and `MDeformVert`. This port turns the
+// 24-argument C signature into a typed parameter struct ([`BevelParams`])
+// with the integer mode arguments replaced by enums whose discriminants
+// match the upstream `bmesh_operators.hh` / DNA values, so values read
+// from operators or modifiers round-trip unchanged.
+//
+// Semantics carried over from the header documentation:
+// - only tagged verts/edges are beveled (depending on affect type);
+// - newly created faces, edges and verts are tagged too, so the caller
+//   must clear tags first if it relies on them;
+// - `limit_offset` shrinks the offset to avoid geometry collisions;
+// - all tagged edges must be manifold.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_bevel.hh";

@@ -83,3 +83,18 @@ jobs:
       - name: cargo test blenkernel intern modules
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py blenkernel-test-intern -- test --release --manifest-path crates/blenkernel/Cargo.toml -- --nocapture intern__
+  bmesh:
+    name: bmesh check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check bmesh (error-counted)
+        run: python3 -u tools/ci_check.py bmesh-check -- check --manifest-path crates/bmesh/Cargo.toml
+      - name: cargo test bmesh root+operators+tools modules
+        run: timeout 8m python3 -u tools/ci_check.py bmesh-test-main -- test --release --manifest-path crates/bmesh/Cargo.toml -- --nocapture --skip intern__ --skip tests__
+      - name: cargo test bmesh intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py bmesh-test-rest -- test --release --manifest-path crates/bmesh/Cargo.toml -- --nocapture --skip bm_ --skip operators__ --skip tools__

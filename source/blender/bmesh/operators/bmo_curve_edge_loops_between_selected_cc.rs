@@ -1,11 +1,11 @@
-//! Rust port of upstream
-//! `source/blender/bmesh/operators/bmo_curve_edge_loops_between_selected.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Fit unselected chain verts to a linear / natural cubic spline through
-//! selected (knot) verts, parameterised by arc length or regularly.
-//! Omissions: quad-share chain traversal is reduced to wire/degree
-//! rules on supplied adjacency; length-parameterize helpers are local.
-//! No copied upstream code.
+// Rust port of upstream
+// `source/blender/bmesh/operators/bmo_curve_edge_loops_between_selected.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Fit unselected chain verts to a linear / natural cubic spline through
+// selected (knot) verts, parameterised by arc length or regularly.
+// Omissions: quad-share chain traversal is reduced to wire/degree
+// rules on supplied adjacency; length-parameterize helpers are local.
+// No copied upstream code.
 pub const ORIGINAL_PATH: &str =
     "source/blender/bmesh/operators/bmo_curve_edge_loops_between_selected.cc";
 pub const ORIGINAL_LINES: u32 = 657;

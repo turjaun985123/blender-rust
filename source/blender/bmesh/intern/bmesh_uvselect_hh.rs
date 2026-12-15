@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_uvselect.hh`.
-//! Status: written (written, unverified; no build run).
-//! Header only upstream: it declares the UV-selection synchronisation API
-//! and its validation records. Here those declarations become typed ids,
-//! flag constants, parameter/validation structs and a trait an
-//! implementation (see the `.cc` port) satisfies. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_uvselect.hh`.
+// Status: written (written, unverified; no build run).
+// Header only upstream: it declares the UV-selection synchronisation API
+// and its validation records. Here those declarations become typed ids,
+// flag constants, parameter/validation structs and a trait an
+// implementation (see the `.cc` port) satisfies. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_uvselect.hh";
 pub const ORIGINAL_LINES: u32 = 581;
 pub const STATUS: &str = "written";

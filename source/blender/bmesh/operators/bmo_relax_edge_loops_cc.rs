@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_relax_edge_loops.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Relax vertices along edge loops: chains are found from tagged edges,
-//! split into two phases (even knots/odd points, then swapped; closed
-//! loops get the upstream extended-index treatment), each phase fits a
-//! natural cubic spline (cyclic for closed loops) through its knots
-//! parameterised by cumulative chord length, samples it at the points'
-//! distances (or knot midpoints with even spacing), and moves each point
-//! halfway toward the sample. Linear interpolation is the alternative.
-//! Omissions: BMOperator slot plumbing; chain finding is a local walk
-//! over tagged edges instead of `BM_mesh_edgeloops_find`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_relax_edge_loops.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Relax vertices along edge loops: chains are found from tagged edges,
+// split into two phases (even knots/odd points, then swapped; closed
+// loops get the upstream extended-index treatment), each phase fits a
+// natural cubic spline (cyclic for closed loops) through its knots
+// parameterised by cumulative chord length, samples it at the points'
+// distances (or knot midpoints with even spacing), and moves each point
+// halfway toward the sample. Linear interpolation is the alternative.
+// Omissions: BMOperator slot plumbing; chain finding is a local walk
+// over tagged edges instead of `BM_mesh_edgeloops_find`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_relax_edge_loops.cc";

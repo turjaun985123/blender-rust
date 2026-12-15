@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers.cc`.
-//! Status: written (written, unverified; no build run).
-//! Generic walker engine: a worklist of states (front = next), visited
-//! sets, depth tracking. Depth-first inserts new states at the front,
-//! breadth-first at the back. Mempool/ListBase become a `VecDeque`;
-//! `BMW_end` is just dropping the walker. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers.cc`.
+// Status: written (written, unverified; no build run).
+// Generic walker engine: a worklist of states (front = next), visited
+// sets, depth tracking. Depth-first inserts new states at the front,
+// breadth-first at the back. Mempool/ListBase become a `VecDeque`;
+// `BMW_end` is just dropping the walker. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_walkers.cc";
 pub const ORIGINAL_LINES: u32 = 203;
 pub const STATUS: &str = "written";

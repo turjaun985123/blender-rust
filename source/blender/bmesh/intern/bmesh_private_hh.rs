@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_private.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Private grab-bag shared by bmesh internals: the internal `api_flag`
-//! bits, element checking, and `poly_rotate_plane`. The structure
-//! declarations upstream re-exports live in `bmesh_structure_hh.rs`.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_private.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Private grab-bag shared by bmesh internals: the internal `api_flag`
+// bits, element checking, and `poly_rotate_plane`. The structure
+// declarations upstream re-exports live in `bmesh_structure_hh.rs`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_private.hh";

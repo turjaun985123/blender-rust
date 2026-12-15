@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_rotate_edges.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Rotate edges shared by two faces. Ported structure: simple path when no
-//! two input edges share a face; otherwise the shared path with a min-heap
-//! ordered by negative squared edge length (longest first), a boundary
-//! pass before the all-edges pass (boundary = at most one adjacent face
-//! contains another rotating edge), re-queueing neighbours that become
-//! rotatable, and single-edge input skipping the degenerate check.
-//! Local indexed mesh; an edge rotates between two triangles (diagonal
-//! flip) or two quads (endpoint swap). Omissions: BMOperator slot
-//! plumbing, loop/custom-data handling, n-gon (len > 4) rotation.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_rotate_edges.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Rotate edges shared by two faces. Ported structure: simple path when no
+// two input edges share a face; otherwise the shared path with a min-heap
+// ordered by negative squared edge length (longest first), a boundary
+// pass before the all-edges pass (boundary = at most one adjacent face
+// contains another rotating edge), re-queueing neighbours that become
+// rotatable, and single-edge input skipping the degenerate check.
+// Local indexed mesh; an edge rotates between two triangles (diagonal
+// flip) or two quads (endpoint swap). Omissions: BMOperator slot
+// plumbing, loop/custom-data handling, n-gon (len > 4) rotation.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_rotate_edges.cc";

@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_iterators_parallel.hh` (commit 7d892b4e).
-//! Parallel mesh iteration declaration + implementation via scoped
-//! threads over element chunks.
+// Rust port of `source/blender/bmesh/intern/bmesh_iterators_parallel.hh` (commit 7d892b4e).
+// Parallel mesh iteration declaration + implementation via scoped
+// threads over element chunks.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_iterators_parallel.hh";

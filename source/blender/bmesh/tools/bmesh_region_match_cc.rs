@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Given a contiguous face region, find topologically matching
-//! regions elsewhere in the mesh. A pivot edge near the region's
-//! topological center seeds two lock-step "UID walks" (source region
-//! isolated by tags, candidate anywhere); vertices/faces get
-//! order-independent connectivity hashes that are rehashed each pass,
-//! and face groups with equal UIDs advance together. A fast per-vertex
-//! hash pre-filters candidate pivot edges.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Given a contiguous face region, find topologically matching
+// regions elsewhere in the mesh. A pivot edge near the region's
+// topological center seeds two lock-step "UID walks" (source region
+// isolated by tags, candidate anywhere); vertices/faces get
+// order-independent connectivity hashes that are rehashed each pass,
+// and face groups with equal UIDs advance together. A fast per-vertex
+// hash pre-filters candidate pivot edges.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_region_match.cc";
 pub const ORIGINAL_LINES: u32 = 1410;

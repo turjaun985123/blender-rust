@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_removedoubles.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Weld/merge family on a local indexed mesh with per-corner UVs:
-//! `weld_verts` (target map, optional centroid, degenerate face cleanup
-//! splitting faces that collapse), `pointmerge` (+ facedata averaging),
-//! `average_vert_facedata`, `collapse` (edge collapse to midpoint/target,
-//! UV-aware variant), `collapse_uvs`, and find/remove doubles by distance
-//! with clustering (keep-verts preference, centroid test) or by connected
-//! topology. KD-tree search is replaced by a spatial hash grid with the
-//! same neighbourhood semantics.
-//! Omissions: BMOperator slot plumbing, non-UV custom-data layers,
-//! selection-history repair.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_removedoubles.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Weld/merge family on a local indexed mesh with per-corner UVs:
+// `weld_verts` (target map, optional centroid, degenerate face cleanup
+// splitting faces that collapse), `pointmerge` (+ facedata averaging),
+// `average_vert_facedata`, `collapse` (edge collapse to midpoint/target,
+// UV-aware variant), `collapse_uvs`, and find/remove doubles by distance
+// with clustering (keep-verts preference, centroid test) or by connected
+// topology. KD-tree search is replaced by a spatial hash grid with the
+// same neighbourhood semantics.
+// Omissions: BMOperator slot plumbing, non-UV custom-data layers,
+// selection-history repair.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_removedoubles.cc";

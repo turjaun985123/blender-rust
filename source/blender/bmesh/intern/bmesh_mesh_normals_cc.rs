@@ -1,24 +1,24 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_normals.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! BM mesh normal calculation: face/vertex normals (angle-weighted),
-//! split loop normals over smooth fans, custom loop normals (`clnors`,
-//! encoded `[i16; 2]` per loop in a loop-normal space), sharp-edge
-//! tagging from angle, loop-normal-space invalidation/rebuild, and
-//! custom-normal edit data.
-//!
-//! Local model: index-addressed elements in `Vec`s; disk/radial cycles
-//! become scans. Upstream parallel iteration (per-vertex TLS chunks) is
-//! reduced sequentially with identical results. The loop-normal-space
-//! encoding here is an invertible tangent-frame encoding of the same
-//! data (reference normal + two tangent ratios); it is not bit-identical
-//! to `BKE_lnor_space_*`'s alpha/beta packing, which is the one named
-//! deviation. Fan walking, clnor averaging/fixing, fan splitting and
-//! sharp tagging follow upstream logic.
-//!
-//! STATUS note: written-partial for the encoding deviation above and
-//! for sequential (non-threaded) execution of the parallel drivers.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_normals.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// BM mesh normal calculation: face/vertex normals (angle-weighted),
+// split loop normals over smooth fans, custom loop normals (`clnors`,
+// encoded `[i16; 2]` per loop in a loop-normal space), sharp-edge
+// tagging from angle, loop-normal-space invalidation/rebuild, and
+// custom-normal edit data.
+//
+// Local model: index-addressed elements in `Vec`s; disk/radial cycles
+// become scans. Upstream parallel iteration (per-vertex TLS chunks) is
+// reduced sequentially with identical results. The loop-normal-space
+// encoding here is an invertible tangent-frame encoding of the same
+// data (reference normal + two tangent ratios); it is not bit-identical
+// to `BKE_lnor_space_*`'s alpha/beta packing, which is the one named
+// deviation. Fan walking, clnor averaging/fixing, fan splitting and
+// sharp tagging follow upstream logic.
+//
+// STATUS note: written-partial for the encoding deviation above and
+// for sequential (non-threaded) execution of the parallel drivers.
 
 use std::collections::HashMap;
 

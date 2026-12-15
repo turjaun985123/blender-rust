@@ -77,3 +77,11 @@ Wired 2026-12-15 after makesrna green. Pre-wiring: 3,340 `//!`/`#![` lines conve
 | 2026-12-15 | 370571bd | 49584428112 | cargo check | 105 | 11 | 60 | baseline — borrow/lifetime/derive layer, no mechanical mass errors |
 | 2026-12-15 | 69e5f2fe | 49585711249 | cargo check | 2 | 11 | 2 | failure — temporary borrow, token drop; test-compile 12/7 |
 | 2026-12-15 | 90fc146c | 49586692688 | cargo check + test | 0 check; 55 test failures | 11/22 | 41 | failure — root 255/5, intern 1498/50 |
+| 2026-12-15 | 8f32df0c | 49588787906 | cargo check + test | 0 | 11/22 | 0 | **success — blenkernel GREEN: check 0, tests 260+1548=1808 passed** |
+
+## bmesh (150 files, source/blender/bmesh)
+
+Wired 2026-12-15 after blenkernel green. Isolated crate `crates/bmesh`.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

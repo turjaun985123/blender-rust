@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_edgeloop.cc` (commit 7d892b4e).
-//! Edge-loop finding (chains, closed loops, junctions, path), centre/
-//! normal/order calculation and expansion. Omitted: upstream's exact
-//! junction-discarding order in pathological tagged graphs; expand
-//! with `split` inserts midpoint verts but does not retarget face
-//! loops the way `BM_edge_split` does.
+// Rust port of `source/blender/bmesh/intern/bmesh_edgeloop.cc` (commit 7d892b4e).
+// Edge-loop finding (chains, closed loops, junctions, path), centre/
+// normal/order calculation and expansion. Omitted: upstream's exact
+// junction-discarding order in pathological tagged graphs; expand
+// with `split` inserts midpoint verts but does not retarget face
+// loops the way `BM_edge_split` does.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_edgeloop.cc";

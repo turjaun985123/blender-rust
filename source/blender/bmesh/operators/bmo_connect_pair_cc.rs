@@ -1,12 +1,12 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_connect_pair.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Connect two verts across faces: build a separating plane from the
-//! pair direction and averaged normals, Dijkstra-search (shortest path
-//! heap, each element touched once) over plane-crossing edges and
-//! on-plane verts, split crossed edges, hand the resulting vert chain
-//! to connect-verts. Omissions: upstream per-face branching with
-//! two-direction min-distance pruning is reduced to graph neighbours;
-//! the final connect_verts sub-operator is the caller's. No copied code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_connect_pair.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Connect two verts across faces: build a separating plane from the
+// pair direction and averaged normals, Dijkstra-search (shortest path
+// heap, each element touched once) over plane-crossing edges and
+// on-plane verts, split crossed edges, hand the resulting vert chain
+// to connect-verts. Omissions: upstream per-face branching with
+// two-direction min-distance pruning is reduced to graph neighbours;
+// the final connect_verts sub-operator is the caller's. No copied code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_connect_pair.cc";
 pub const ORIGINAL_LINES: u32 = 757;
 pub const STATUS: &str = "written-partial";

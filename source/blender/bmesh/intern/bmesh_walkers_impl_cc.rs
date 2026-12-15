@@ -1,12 +1,12 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers_impl.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! All fourteen walker kinds over an index-based mesh (faces are vert
-//! loops; edges/loops are derived). Breadth-first kinds use a queue,
-//! depth-first kinds a stack / directional walk with rewind (walk one
-//! way, then the other) as upstream. Omissions: exact visitation order
-//! inside fans, ngon-hub edge-loop stepping, and island-boundary
-//! non-manifold error paths are simplified; mask/hidden/delimit rules
-//! are kept. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers_impl.cc`.
+// Status: written-partial (written, unverified; no build run).
+// All fourteen walker kinds over an index-based mesh (faces are vert
+// loops; edges/loops are derived). Breadth-first kinds use a queue,
+// depth-first kinds a stack / directional walk with rewind (walk one
+// way, then the other) as upstream. Omissions: exact visitation order
+// inside fans, ngon-hub edge-loop stepping, and island-boundary
+// non-manifold error paths are simplified; mask/hidden/delimit rules
+// are kept. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_walkers_impl.cc";
 pub const ORIGINAL_LINES: u32 = 2085;
 pub const STATUS: &str = "written-partial";

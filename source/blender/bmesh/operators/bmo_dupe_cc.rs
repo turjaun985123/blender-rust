@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_dupe.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Duplicate / split / delete / spin operators. Duplicate copies the input
-//! geometry (verts, then edges whose verts were copied, then faces),
-//! producing bidirectional vert/edge/face maps plus boundary and isolated-
-//! vert maps; elements referenced but not in the input map to themselves
-//! (or, for boundary edges, are recorded in `boundary_map.out`). Split
-//! duplicates then deletes the originals (faces-only mode keeps edges/
-//! verts shared with unselected faces). Delete removes by context. Spin
-//! duplicates-or-extrudes around an axis in steps, with optional merge of
-//! the final step back onto the first.
-//! Omissions: custom-data copy beyond material/smooth/UV, select-history
-//! handling, skin/shape-key data, and slot plumbing. Self-contained index
-//! mesh; spin extrude path is a region extrude of the current cap.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_dupe.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Duplicate / split / delete / spin operators. Duplicate copies the input
+// geometry (verts, then edges whose verts were copied, then faces),
+// producing bidirectional vert/edge/face maps plus boundary and isolated-
+// vert maps; elements referenced but not in the input map to themselves
+// (or, for boundary edges, are recorded in `boundary_map.out`). Split
+// duplicates then deletes the originals (faces-only mode keeps edges/
+// verts shared with unselected faces). Delete removes by context. Spin
+// duplicates-or-extrudes around an axis in steps, with optional merge of
+// the final step back onto the first.
+// Omissions: custom-data copy beyond material/smooth/UV, select-history
+// handling, skin/shape-key data, and slot plumbing. Self-contained index
+// mesh; spin extrude path is a region extrude of the current cap.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_dupe.cc";

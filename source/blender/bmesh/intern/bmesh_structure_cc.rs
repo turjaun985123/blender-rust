@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Lowest-level cycle surgery: the disk cycle (edges around a vertex), the
-//! radial cycle (loops around an edge) and the loop cycle (loops around a
-//! face). Upstream pointers become indices into [`Mesh`] arenas; `None`
-//! is a null link. The three cycles are maintained exactly as upstream:
-//! disk/radial order is unspecified, loop-cycle direction is face winding.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Lowest-level cycle surgery: the disk cycle (edges around a vertex), the
+// radial cycle (loops around an edge) and the loop cycle (loops around a
+// face). Upstream pointers become indices into [`Mesh`] arenas; `None`
+// is a null link. The three cycles are maintained exactly as upstream:
+// disk/radial order is unspecified, loop-cycle direction is face winding.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_structure.cc";

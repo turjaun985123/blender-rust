@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_construct.cc` (commit 7d892b4e).
-//! Construction implementations: verts/edges conversion, quad/tri and
-//! ngon creation, radial sort, attribute copy, whole-mesh copy.
-//! Omitted: DNA `Mesh` customdata init, copy-map layer matching
-//! (whole data blocks copied), shape-key handling in mesh copy.
+// Rust port of `source/blender/bmesh/intern/bmesh_construct.cc` (commit 7d892b4e).
+// Construction implementations: verts/edges conversion, quad/tri and
+// ngon creation, radial sort, attribute copy, whole-mesh copy.
+// Omitted: DNA `Mesh` customdata init, copy-map layer matching
+// (whole data blocks copied), shape-key handling in mesh copy.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_construct.cc";

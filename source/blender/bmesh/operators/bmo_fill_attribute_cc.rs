@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_attribute.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Fill in geometry with attributes of adjacent data: tagged faces flood-
-//! fill from untagged neighbours — each tagged face adjacent to an
-//! untagged one copies its face/loop attributes (`use_data`) and flips
-//! winding if the shared edge runs the same direction (`use_normals`),
-//! then untags, letting the fill propagate layer by layer. Tagged faces
-//! never reached are reported in `faces_fail.out`.
-//! Omissions: real CustomData layers (modelled here as material, smooth
-//! flag, and per-loop UVs copied by shared-vertex matching, which is what
-//! `BM_face_copy_shared` does per loop) and slot plumbing.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_attribute.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Fill in geometry with attributes of adjacent data: tagged faces flood-
+// fill from untagged neighbours — each tagged face adjacent to an
+// untagged one copies its face/loop attributes (`use_data`) and flips
+// winding if the shared edge runs the same direction (`use_normals`),
+// then untags, letting the fill propagate layer by layer. Tagged faces
+// never reached are reported in `faces_fail.out`.
+// Omissions: real CustomData layers (modelled here as material, smooth
+// flag, and per-loop UVs copied by shared-vertex matching, which is what
+// `BM_face_copy_shared` does per loop) and slot plumbing.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_fill_attribute.cc";

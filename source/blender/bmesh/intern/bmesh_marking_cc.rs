@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_marking.cc`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! Selection routines for BMesh structures: recounting, select-mode
-//! cleaning/flushing, per-element select/hide with flushing, flag
-//! enable/disable sweeps, active-element queries, edit-selection
-//! geometry, and selection history.
-//!
-//! Element types come from `bmesh_class.hh`; minimal index-addressed
-//! local copies keep this file self-contained (disk/radial cycles become
-//! scans over the element vectors). Upstream recount/flush use parallel
-//! mempool iteration with per-thread chunk counters; here the same chunk
-//! data structures are reduced sequentially, which yields identical
-//! counts. `BM_ELEM_TAG` etc. match `bmesh_class.hh`.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_marking.cc`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// Selection routines for BMesh structures: recounting, select-mode
+// cleaning/flushing, per-element select/hide with flushing, flag
+// enable/disable sweeps, active-element queries, edit-selection
+// geometry, and selection history.
+//
+// Element types come from `bmesh_class.hh`; minimal index-addressed
+// local copies keep this file self-contained (disk/radial cycles become
+// scans over the element vectors). Upstream recount/flush use parallel
+// mempool iteration with per-thread chunk counters; here the same chunk
+// data structures are reduced sequentially, which yields identical
+// counts. `BM_ELEM_TAG` etc. match `bmesh_class.hh`.
 
 use std::collections::HashMap;
 

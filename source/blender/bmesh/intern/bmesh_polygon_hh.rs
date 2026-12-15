@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Face geometry declarations: normals, area, perimeter, tangents,
-//! centers, tessellation, triangulation and split checks. Implementation
-//! is `bmesh_polygon_cc.rs`. Elements are arena indices; out-parameters
-//! become return values. Upstream's forward-declared `Heap`, `LinkNode`
-//! and `MemArena` scratch types are represented by plain owned buffers
-//! (`Vec`) in the signatures that used them.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Face geometry declarations: normals, area, perimeter, tangents,
+// centers, tessellation, triangulation and split checks. Implementation
+// is `bmesh_polygon_cc.rs`. Elements are arena indices; out-parameters
+// become return values. Upstream's forward-declared `Heap`, `LinkNode`
+// and `MemArena` scratch types are represented by plain owned buffers
+// (`Vec`) in the signatures that used them.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_polygon.hh";

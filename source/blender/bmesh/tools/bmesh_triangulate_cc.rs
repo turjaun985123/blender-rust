@@ -1,21 +1,21 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_triangulate.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Triangulates every face with at least `min_vertices` corners
-//! (optionally only tagged faces), either reporting an operator-style
-//! face map or silently removing duplicate triangles.
-//!
-//! Omissions / model differences: self-contained minimal mesh instead
-//! of the real BMesh (no edges/loops/custom data, no multires
-//! interpolation, no loop-normal handling). The per-face work upstream
-//! delegates to `BM_face_triangulate` / `BLI_polyfill_*` is implemented
-//! here: quad diagonals follow the same method rules, n-gons are
-//! ear-clipped on the dominant-axis projection, and the beauty n-gon
-//! method improves the fill by diagonal flips instead of upstream's
-//! heap-driven polyfill beautify, so exact triangle choice can differ
-//! on complex n-gons. The polyfill arena/heap allocations have no
-//! counterpart. As upstream, the source face stays alive holding one
-//! of its triangles and the remaining triangles are appended.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_triangulate.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Triangulates every face with at least `min_vertices` corners
+// (optionally only tagged faces), either reporting an operator-style
+// face map or silently removing duplicate triangles.
+//
+// Omissions / model differences: self-contained minimal mesh instead
+// of the real BMesh (no edges/loops/custom data, no multires
+// interpolation, no loop-normal handling). The per-face work upstream
+// delegates to `BM_face_triangulate` / `BLI_polyfill_*` is implemented
+// here: quad diagonals follow the same method rules, n-gons are
+// ear-clipped on the dominant-axis projection, and the beauty n-gon
+// method improves the fill by diagonal flips instead of upstream's
+// heap-driven polyfill beautify, so exact triangle choice can differ
+// on complex n-gons. The polyfill arena/heap allocations have no
+// counterpart. As upstream, the source face stays alive holding one
+// of its triangles and the remaining triangles are appended.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_triangulate.cc";
 pub const ORIGINAL_LINES: u32 = 159;

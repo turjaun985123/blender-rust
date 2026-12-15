@@ -1,5 +1,5 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_edgeloop.hh` (commit 7d892b4e).
-//! Edge-loop store type and find/calc API.
+// Rust port of `source/blender/bmesh/intern/bmesh_edgeloop.hh` (commit 7d892b4e).
+// Edge-loop store type and find/calc API.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_edgeloop.hh";

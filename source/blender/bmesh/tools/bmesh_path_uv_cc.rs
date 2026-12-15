@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_uv.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Shortest path between two elements in UV space (Dijkstra over
-//! loops/faces). Steps only cross where UVs are shared, so seams bound
-//! the search. Loops carry their UVs directly instead of a custom-data
-//! offset; `cd_loop_uv_offset` is kept in the params for parity.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_uv.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Shortest path between two elements in UV space (Dijkstra over
+// loops/faces). Steps only cross where UVs are shared, so seams bound
+// the search. Loops carry their UVs directly instead of a custom-data
+// offset; `cd_loop_uv_offset` is kept in the params for parity.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_uv.cc";
 pub const ORIGINAL_LINES: u32 = 619;

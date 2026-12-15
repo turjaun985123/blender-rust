@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_duplicate.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Duplicate geometry from one mesh into another (or within the same mesh).
-//! Upstream elements are mempool pointers and the caller passes arrays of
-//! source element pointers; here elements are index-addressed entries in
-//! `Vec`s and the caller passes source indices. The copied geometry must
-//! be completely isolated: every edge endpoint must be in the vertex list
-//! and every face loop's vertex/edge in the vertex/edge lists.
-//!
-//! Custom data: each domain has named layers and each element carries one
-//! value per layer. When source and destination differ, a copy map matches
-//! destination layers to source layers by name and value kind (upstream
-//! `CustomData_bmesh_copy_map_calc`); unmatched destination layers get
-//! their default. Within one mesh values copy layer-for-layer.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_duplicate.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Duplicate geometry from one mesh into another (or within the same mesh).
+// Upstream elements are mempool pointers and the caller passes arrays of
+// source element pointers; here elements are index-addressed entries in
+// `Vec`s and the caller passes source indices. The copied geometry must
+// be completely isolated: every edge endpoint must be in the vertex list
+// and every face loop's vertex/edge in the vertex/edge lists.
+//
+// Custom data: each domain has named layers and each element carries one
+// value per layer. When source and destination differ, a copy map matches
+// destination layers to source layers by name and value kind (upstream
+// `CustomData_bmesh_copy_map_calc`); unmatched destination layers get
+// their default. Within one mesh values copy layer-for-layer.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_duplicate.cc";

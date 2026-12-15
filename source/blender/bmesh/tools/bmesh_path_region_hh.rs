@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declarations for the region spanned by shortest paths between two
-//! elements (unordered: every element on some shortest path).
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declarations for the region spanned by shortest paths between two
+// elements (unordered: every element on some shortest path).
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_region.hh";
 pub const ORIGINAL_LINES: u32 = 38;

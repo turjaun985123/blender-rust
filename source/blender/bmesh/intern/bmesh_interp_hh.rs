@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_interp.hh` (commit 7d892b4e).
-//! Interpolation + data-layer API. Omitted: true multires displacement
-//! grid projection (loop-data projection onto the source face is used),
-//! `MemArena`/`LinkNode` plumbing (Vec groups instead).
+// Rust port of `source/blender/bmesh/intern/bmesh_interp.hh` (commit 7d892b4e).
+// Interpolation + data-layer API. Omitted: true multires displacement
+// grid projection (loop-data projection onto the source face is used),
+// `MemArena`/`LinkNode` plumbing (Vec groups instead).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_interp.hh";

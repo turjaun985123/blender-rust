@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_primitive.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Primitive creation on a local indexed mesh with per-corner UVs: grid,
-//! quadsphere (equi-angular and even-area cube mapping), UV sphere,
-//! icosphere (icosahedron subdivided and projected), circle, cone/cylinder,
-//! cube, plus the UV layout functions for grid/sphere/circle/cone/cube.
-//! All creators apply the supplied matrix and return created vert indices.
-//! Omissions: BMOperator slot plumbing; the Suzanne (monkey) vertex/face/UV
-//! data tables (271 verts / 250 faces of upstream data) are not copied —
-//! `create_monkey_from_tables` implements the exact mirroring/transform
-//! construction from caller-supplied tables; icosphere UV atlas layout is
-//! approximated by spherical UVs instead of the upstream net.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_primitive.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Primitive creation on a local indexed mesh with per-corner UVs: grid,
+// quadsphere (equi-angular and even-area cube mapping), UV sphere,
+// icosphere (icosahedron subdivided and projected), circle, cone/cylinder,
+// cube, plus the UV layout functions for grid/sphere/circle/cone/cube.
+// All creators apply the supplied matrix and return created vert indices.
+// Omissions: BMOperator slot plumbing; the Suzanne (monkey) vertex/face/UV
+// data tables (271 verts / 250 faces of upstream data) are not copied —
+// `create_monkey_from_tables` implements the exact mirroring/transform
+// construction from caller-supplied tables; icosphere UV atlas layout is
+// approximated by spherical UVs instead of the upstream net.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_primitive.cc";

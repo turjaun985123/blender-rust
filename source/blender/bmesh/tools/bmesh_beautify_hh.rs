@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_beautify.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Declaration header only: restriction flags plus the two entry points
-//! implemented in `bmesh_beautify_cc`, declared here against a minimal
-//! local mesh model so the header is usable standalone (duplicated types
-//! are reconciled at module-wiring time, as in Wave 1).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_beautify.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Declaration header only: restriction flags plus the two entry points
+// implemented in `bmesh_beautify_cc`, declared here against a minimal
+// local mesh model so the header is usable standalone (duplicated types
+// are reconciled at module-wiring time, as in Wave 1).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_beautify.hh";

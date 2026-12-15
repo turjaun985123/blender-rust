@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_normals.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Recalculate face normals to point outside: faces are grouped by
-//! manifold-edge connectivity; for each group containing an input face,
-//! the outermost loop (furthest vertex from the area-weighted centre,
-//! tie-broken by edge direction then loop-normal alignment) decides
-//! whether the group starts flipped, then winding consistency propagates
-//! across manifold edges with an explicit stack. Only input faces are
-//! actually flipped.
-//! Omissions: operator slot plumbing / BMesh flags; algorithm reproduced
-//! on a self-contained index mesh (face normals derived from winding).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_normals.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Recalculate face normals to point outside: faces are grouped by
+// manifold-edge connectivity; for each group containing an input face,
+// the outermost loop (furthest vertex from the area-weighted centre,
+// tie-broken by edge direction then loop-normal alignment) decides
+// whether the group starts flipped, then winding consistency propagates
+// across manifold edges with an explicit stack. Only input faces are
+// actually flipped.
+// Omissions: operator slot plumbing / BMesh flags; algorithm reproduced
+// on a self-contained index mesh (face normals derived from winding).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_normals.cc";

@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_beautify.cc`.
-//! Status: written (written, unverified; no build run).
-//! Thin operator wrapper: mark input triangles, keep rotatable manifold
-//! edges whose two faces are both marked, delegate the iterative edge
-//! rotation to `BeautifyFill` (upstream `BM_mesh_beautify_fill`, in
-//! bmesh_tools), report new edges/faces. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_beautify.cc`.
+// Status: written (written, unverified; no build run).
+// Thin operator wrapper: mark input triangles, keep rotatable manifold
+// edges whose two faces are both marked, delegate the iterative edge
+// rotation to `BeautifyFill` (upstream `BM_mesh_beautify_fill`, in
+// bmesh_tools), report new edges/faces. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_beautify.cc";
 pub const ORIGINAL_LINES: u32 = 73;
 pub const STATUS: &str = "written";

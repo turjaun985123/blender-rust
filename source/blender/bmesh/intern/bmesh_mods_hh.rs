@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mods.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Declarations for local topology modification (dissolve, join, split,
-//! collapse, edge rotate, rip). Implementations are in the `.cc` port on
-//! an index-based polygon-soup model; this header carries the shared
-//! flag type and option bundles. Original behaviour reimplemented
-//! idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mods.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Declarations for local topology modification (dissolve, join, split,
+// collapse, edge rotate, rip). Implementations are in the `.cc` port on
+// an index-based polygon-soup model; this header carries the shared
+// flag type and option bundles. Original behaviour reimplemented
+// idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mods.hh";

@@ -1,24 +1,24 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_convert.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! BM mesh conversion functions: `Mesh` (array-based) <-> `BMesh`
-//! (element-based), including attributes/custom data, selection history,
-//! UV selection, material/sharp/seam flags, and shape keys.
-//!
-//! Shape keys: entering edit mode (`bm_mesh_bm_from_me`) takes vertex
-//! locations from the active key block and stores every key block as a
-//! per-vertex layer; exiting (`bm_mesh_bm_to_me`) writes locations back,
-//! propagating basis edits to dependent keys as offsets, and restores
-//! basis coordinates into the mesh positions unless editing the basis.
-//!
-//! Local model: index-addressed BMesh elements with one attribute value
-//! per layer; Mesh attributes are named domain arrays (or single
-//! values). Named omissions (written-partial): parallel iteration is
-//! sequential; multires topology notification and external custom-data
-//! (`CD_MDISPS` external flag) are not modelled; legacy custom-data
-//! types are limited to the `AttrValue` kinds; depsgraph "is original"
-//! is a flag on `Mesh`.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_convert.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// BM mesh conversion functions: `Mesh` (array-based) <-> `BMesh`
+// (element-based), including attributes/custom data, selection history,
+// UV selection, material/sharp/seam flags, and shape keys.
+//
+// Shape keys: entering edit mode (`bm_mesh_bm_from_me`) takes vertex
+// locations from the active key block and stores every key block as a
+// per-vertex layer; exiting (`bm_mesh_bm_to_me`) writes locations back,
+// propagating basis edits to dependent keys as offsets, and restores
+// basis coordinates into the mesh positions unless editing the basis.
+//
+// Local model: index-addressed BMesh elements with one attribute value
+// per layer; Mesh attributes are named domain arrays (or single
+// values). Named omissions (written-partial): parallel iteration is
+// sequential; multires topology notification and external custom-data
+// (`CD_MDISPS` external flag) are not modelled; legacy custom-data
+// types are limited to the `AttrValue` kinds; depsgraph "is original"
+// is a flag on `Mesh`.
 
 use std::collections::HashSet;
 

@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_space_edge_loops_evenly.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Distribute vertices evenly along edge loops: chains from tagged edges
-//! (all-duplicate chains skipped), cumulative chord-length measurement,
-//! uniform resampling of the chain either linearly or through a natural
-//! cubic spline (cyclic for closed loops), blended by `factor`, with
-//! per-axis locks; open-chain endpoints stay anchored.
-//! Omissions: BMOperator slot plumbing; chain finding is a local walk
-//! over tagged edges instead of `BM_mesh_edgeloops_find`.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_space_edge_loops_evenly.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Distribute vertices evenly along edge loops: chains from tagged edges
+// (all-duplicate chains skipped), cumulative chord-length measurement,
+// uniform resampling of the chain either linearly or through a natural
+// cubic spline (cyclic for closed loops), blended by `factor`, with
+// per-axis locks; open-chain endpoints stay anchored.
+// Omissions: BMOperator slot plumbing; chain finding is a local walk
+// over tagged edges instead of `BM_mesh_edgeloops_find`.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_space_edge_loops_evenly.cc";

@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_construct.hh` (commit 7d892b4e).
-//! Construction helpers. Omitted: `Mesh`-array customdata init (DNA
-//! Mesh lives in another module; layer init from BMesh is provided),
-//! CustomData copy-map fast path (whole-block copies instead).
+// Rust port of `source/blender/bmesh/intern/bmesh_construct.hh` (commit 7d892b4e).
+// Construction helpers. Omitted: `Mesh`-array customdata init (DNA
+// Mesh lives in another module; layer init from BMesh is provided),
+// CustomData copy-map fast path (whole-block copies instead).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_construct.hh";

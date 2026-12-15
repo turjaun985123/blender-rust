@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operator_api.hh`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Operator/slot type system: operators are logical, executable mesh
-//! modules; each has named input/output slots (numbers, element
-//! buffers, mappings, pointers, vectors, matrices) and private tool-flag
-//! layers. Operators must never read header flags directly — selected
-//! elements are fed in through slots.
-//! Omission: C union slot storage, `void *` payloads and the MemArena
-//! become the typed `BmOpSlotData` enum (pointers are opaque ids);
-//! format-string call/init (`BMO_op_callf` etc.) is implemented in the
-//! `bmesh_operators.cc` port over typed arguments instead of varargs.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operator_api.hh`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Operator/slot type system: operators are logical, executable mesh
+// modules; each has named input/output slots (numbers, element
+// buffers, mappings, pointers, vectors, matrices) and private tool-flag
+// layers. Operators must never read header flags directly — selected
+// elements are fed in through slots.
+// Omission: C union slot storage, `void *` payloads and the MemArena
+// become the typed `BmOpSlotData` enum (pointers are opaque ids);
+// format-string call/init (`BMO_op_callf` etc.) is implemented in the
+// `bmesh_operators.cc` port over typed arguments instead of varargs.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_operator_api.hh";

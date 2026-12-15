@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/bmesh/bmesh_class.hh` (commit 7d892b4e).
-//! Core BMesh element structures. Pointers become arena ids; mempools
-//! become `Vec<Option<_>>` arenas. Omitted: `USE_BMESH_HOLES` loop-list
-//! variant (disabled upstream), Python handle invalidation, raw
-//! CustomData byte layout (flattened f32 blocks instead).
+// Rust port of `source/blender/bmesh/bmesh_class.hh` (commit 7d892b4e).
+// Core BMesh element structures. Pointers become arena ids; mempools
+// become `Vec<Option<_>>` arenas. Omitted: `USE_BMESH_HOLES` loop-list
+// variant (disabled upstream), Python handle invalidation, raw
+// CustomData byte layout (flattened f32 blocks instead).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/bmesh_class.hh";

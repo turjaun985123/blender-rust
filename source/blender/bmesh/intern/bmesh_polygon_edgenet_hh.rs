@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon_edgenet.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Splitting a face by an edge-net, and connecting isolated edge-net
-//! islands (holes) beforehand. Implementation is
-//! `bmesh_polygon_edgenet_cc.rs`. Upstream's `MemArena` scratch allocator
-//! becomes owned buffers returned to the caller, so no arena parameter
-//! remains; clear/reuse is the caller's `Vec` handling.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon_edgenet.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Splitting a face by an edge-net, and connecting isolated edge-net
+// islands (holes) beforehand. Implementation is
+// `bmesh_polygon_edgenet_cc.rs`. Upstream's `MemArena` scratch allocator
+// becomes owned buffers returned to the caller, so no arena parameter
+// remains; clear/reuse is the caller's `Vec` handling.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_polygon_edgenet.hh";

@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_dissolve.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Planar decimate: dissolve edges between near-coplanar faces into
-//! n-gons (cheapest angle first, heap-ordered), clean up wire edges
-//! left behind, then dissolve near-straight two-edge vertices with a
-//! degenerate-collapse guard.
-//! Omissions: one UV layer for the UV delimiter (upstream checks all
-//! float2 layers); face-join failure cases that upstream resolves by
-//! returning an existing face are treated as "cannot dissolve";
-//! custom data other than loop UVs is not interpolated.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_dissolve.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Planar decimate: dissolve edges between near-coplanar faces into
+// n-gons (cheapest angle first, heap-ordered), clean up wire edges
+// left behind, then dissolve near-straight two-edge vertices with a
+// degenerate-collapse guard.
+// Omissions: one UV layer for the UV delimiter (upstream checks all
+// float2 layers); face-join failure cases that upstream resolves by
+// returning an existing face are treated as "cannot dissolve";
+// custom data other than loop UVs is not interpolated.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_decimate_dissolve.cc";
 pub const ORIGINAL_LINES: u32 = 578;

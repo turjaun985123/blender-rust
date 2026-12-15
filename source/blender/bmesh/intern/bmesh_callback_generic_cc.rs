@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_callback_generic.cc` (commit 7d892b4e).
-//! Implementations of the generic hflag / identity filter callbacks.
-//! `void *user_data` becomes a packed `u32` (flags) or an element ref.
+// Rust port of `source/blender/bmesh/intern/bmesh_callback_generic.cc` (commit 7d892b4e).
+// Implementations of the generic hflag / identity filter callbacks.
+// `void *user_data` becomes a packed `u32` (flags) or an element ref.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_callback_generic.cc";

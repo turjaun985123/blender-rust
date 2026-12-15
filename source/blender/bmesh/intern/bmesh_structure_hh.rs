@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Declarations for the lowest-level cycle manipulation. These should not
-//! be used directly outside bmesh internals. The inline disk navigation
-//! re-exported upstream lives in `bmesh_structure_inline_hh.rs`; the
-//! implementation is `bmesh_structure_cc.rs`. Elements are arena indices.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Declarations for the lowest-level cycle manipulation. These should not
+// be used directly outside bmesh internals. The inline disk navigation
+// re-exported upstream lives in `bmesh_structure_inline_hh.rs`; the
+// implementation is `bmesh_structure_cc.rs`. Elements are arena indices.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_structure.hh";

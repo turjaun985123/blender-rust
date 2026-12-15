@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_inline.hh` (commit 7d892b4e).
-//! Inline header-flag and index accessors (`BM_elem_flag_*`,
-//! `BM_elem_index_*`) over a local header type.
+// Rust port of `source/blender/bmesh/intern/bmesh_inline.hh` (commit 7d892b4e).
+// Inline header-flag and index accessors (`BM_elem_flag_*`,
+// `BM_elem_index_*`) over a local header type.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_inline.hh";

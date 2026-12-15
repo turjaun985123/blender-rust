@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_validate.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Slow debug validation of mesh structure: hidden+selected elements,
-//! duplicate/degenerate edges, radial-loop consistency, duplicate
-//! verts/edges/loops inside a face, face length, and duplicate faces
-//! (winding-insensitive). Upstream is compiled out in release builds
-//! (`#ifndef NDEBUG`) and prints to stderr; here errors are collected.
-//! Omission: pointer prev/next and radial_prev/next identity checks —
-//! the index model below stores loops explicitly, so those links are
-//! checked as index consistency (loop's face/edge/vert references and
-//! next-vert-in-edge) instead of pointer identity.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_validate.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Slow debug validation of mesh structure: hidden+selected elements,
+// duplicate/degenerate edges, radial-loop consistency, duplicate
+// verts/edges/loops inside a face, face length, and duplicate faces
+// (winding-insensitive). Upstream is compiled out in release builds
+// (`#ifndef NDEBUG`) and prints to stderr; here errors are collected.
+// Omission: pointer prev/next and radial_prev/next identity checks —
+// the index model below stores loops explicitly, so those links are
+// checked as index consistency (loop's face/edge/vert references and
+// next-vert-in-edge) instead of pointer identity.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_validate.cc";

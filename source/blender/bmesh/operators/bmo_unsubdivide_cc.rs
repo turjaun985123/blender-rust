@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_unsubdivide.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream tags the input verts and delegates to
-//! `BM_mesh_decimate_unsubdivide_ex(bm, iterations, true)` (pattern-based
-//! reduction undoing a subdivide). That decimator lives elsewhere upstream;
-//! here the same idea runs on a local indexed quad mesh: each iteration
-//! dissolves tagged vertices whose incident quads form a simple fan with a
-//! quad outer ring (valence-4 centre of a subdivided quad, or valence-2
-//! edge midpoint), replacing the fan with the single outer-ring face.
-//! Omissions: BMOperator slot plumbing, non-quad patterns, custom data,
-//! isolated-vertex preservation (unreferenced verts are compacted away).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_unsubdivide.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream tags the input verts and delegates to
+// `BM_mesh_decimate_unsubdivide_ex(bm, iterations, true)` (pattern-based
+// reduction undoing a subdivide). That decimator lives elsewhere upstream;
+// here the same idea runs on a local indexed quad mesh: each iteration
+// dissolves tagged vertices whose incident quads form a simple fan with a
+// quad outer ring (valence-4 centre of a subdivided quad, or valence-2
+// edge midpoint), replacing the fan with the single outer-ring face.
+// Omissions: BMOperator slot plumbing, non-quad patterns, custom data,
+// isolated-vertex preservation (unreferenced verts are compacted away).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_unsubdivide.cc";

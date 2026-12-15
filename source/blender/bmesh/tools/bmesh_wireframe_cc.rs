@@ -1,20 +1,20 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_wireframe.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Creates a solid wireframe from connected faces: each wired face
-//! contributes an inset loop of vertices, two shells offset along the
-//! vertex normals, and quad walls joining them along every edge (plus
-//! outer walls along boundary edges when requested).
-//!
-//! Omissions / model differences: self-contained minimal mesh instead
-//! of the real BMesh. Edges are derived from faces into a map (no disk
-//! / radial cycles, so incident-edge order is by vertex index, not
-//! disk order); loop custom-data copying (`BM_elem_attrs_copy`) has no
-//! counterpart; the only custom data modelled is the `crease_edge`
-//! float layer and per-vertex deform weights. New vertices inherit
-//! the source normal. Upstream crashes on a boundary vertex whose
-//! tagged face loop cannot be found; this port yields a zero tangent
-//! instead. Element index dirty flags have no counterpart.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_wireframe.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Creates a solid wireframe from connected faces: each wired face
+// contributes an inset loop of vertices, two shells offset along the
+// vertex normals, and quad walls joining them along every edge (plus
+// outer walls along boundary edges when requested).
+//
+// Omissions / model differences: self-contained minimal mesh instead
+// of the real BMesh. Edges are derived from faces into a map (no disk
+// / radial cycles, so incident-edge order is by vertex index, not
+// disk order); loop custom-data copying (`BM_elem_attrs_copy`) has no
+// counterpart; the only custom data modelled is the `crease_edge`
+// float layer and per-vertex deform weights. New vertices inherit
+// the source normal. Upstream crashes on a boundary vertex whose
+// tagged face loop cannot be found; this port yields a zero tangent
+// instead. Element index dirty flags have no counterpart.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_wireframe.cc";
 pub const ORIGINAL_LINES: u32 = 590;

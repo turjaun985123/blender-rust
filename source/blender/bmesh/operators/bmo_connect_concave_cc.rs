@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_connect_concave.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Make concave faces convex: triangulate, then merge triangulation
-//! diagonals back (longest first, concave-concave diagonals last) while
-//! the merged polygon stays convex. Omissions: upstream polyfill
-//! beautification is replaced by ear clipping; duplicate-face cleanup
-//! is a set check. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_connect_concave.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Make concave faces convex: triangulate, then merge triangulation
+// diagonals back (longest first, concave-concave diagonals last) while
+// the merged polygon stays convex. Omissions: upstream polyfill
+// beautification is replaced by ear clipping; duplicate-face cleanup
+// is a set check. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_connect_concave.cc";
 pub const ORIGINAL_LINES: u32 = 214;
 pub const STATUS: &str = "written-partial";

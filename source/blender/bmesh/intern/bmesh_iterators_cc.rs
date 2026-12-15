@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_iterators.cc` (commit 7d892b4e).
-//! Iterator begin/step implementations for all 13 types plus count/
-//! bitmap/array helpers and the parallel entry point. Omitted: live
-//! cycle walking under mutation (snapshot order is identical for
-//! unmutated meshes) and mempool chunk threading (scoped threads).
+// Rust port of `source/blender/bmesh/intern/bmesh_iterators.cc` (commit 7d892b4e).
+// Iterator begin/step implementations for all 13 types plus count/
+// bitmap/array helpers and the parallel entry point. Omitted: live
+// cycle walking under mutation (snapshot order is identical for
+// unmutated meshes) and mempool chunk threading (scoped threads).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_iterators.cc";

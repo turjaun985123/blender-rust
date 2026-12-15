@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure_inline.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Disk-cycle navigation. Upstream pointers become indices into the
-//! caller's element arenas (`VertId`/`EdgeId`); a null link is `None`.
-//! The `_safe` variants return `None` for a vertex the edge does not use,
-//! the plain variants assert membership exactly like the upstream macros.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_structure_inline.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Disk-cycle navigation. Upstream pointers become indices into the
+// caller's element arenas (`VertId`/`EdgeId`); a null link is `None`.
+// The `_safe` variants return `None` for a vertex the edge does not use,
+// the plain variants assert membership exactly like the upstream macros.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_structure_inline.hh";

@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_dissolve.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Dissolve operators — remove geometry without creating holes:
-//! faces (merge a region into its boundary loop(s)), edges (merge the
-//! two faces sharing each edge, honouring angle threshold, quad
-//! preservation and face splitting), verts (splice out 2-edge verts,
-//! optionally tearing boundaries), limited dissolve (iteratively dissolve
-//! edges whose face angle is under the limit, respecting delimiters),
-//! and degenerate dissolve (collapse edges shorter than `dist`).
-//! Omissions: hole-in-region repair beyond boundary-loop faces, custom-
-//! data interpolation on merges, the blended edge-angle measure is
-//! approximated (raw + normal-projected blend), and slot plumbing.
-//! Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_dissolve.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Dissolve operators — remove geometry without creating holes:
+// faces (merge a region into its boundary loop(s)), edges (merge the
+// two faces sharing each edge, honouring angle threshold, quad
+// preservation and face splitting), verts (splice out 2-edge verts,
+// optionally tearing boundaries), limited dissolve (iteratively dissolve
+// edges whose face angle is under the limit, respecting delimiters),
+// and degenerate dissolve (collapse edges shorter than `dist`).
+// Omissions: hole-in-region repair beyond boundary-loop faces, custom-
+// data interpolation on merges, the blended edge-angle measure is
+// approximated (raw + normal-projected blend), and slot plumbing.
+// Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_dissolve.cc";

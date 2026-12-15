@@ -1,8 +1,8 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers_private.hh`.
-//! Status: written (written, unverified; no build run).
-//! Private per-walker state records. Upstream embeds a list link + depth
-//! header in every state and hides element pointers; here ids are typed
-//! and the header is a plain field. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers_private.hh`.
+// Status: written (written, unverified; no build run).
+// Private per-walker state records. Upstream embeds a list link + depth
+// header in every state and hides element pointers; here ids are typed
+// and the header is a plain field. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_walkers_private.hh";
 pub const ORIGINAL_LINES: u32 = 99;
 pub const STATUS: &str = "written";

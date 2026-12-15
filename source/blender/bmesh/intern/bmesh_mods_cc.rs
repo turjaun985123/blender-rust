@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mods.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Local topology modification: dissolve, face join/split, vertex/edge
-//! collapse, edge split, edge rotate, and face-loop separation (rip).
-//! Omissions: the pointer disk/radial kernel (`bmesh_kernel_*`),
-//! custom-data interpolation (loop/vertex data, multires `CD_MDISPS`
-//! handling in split/join) and API flag bookkeeping. The mesh here is a
-//! self-contained index model — vertices, edges, faces as vertex loops,
-//! with tombstones so indices stay stable — and the topological
-//! outcomes (including failure cases) follow upstream. Manifold tests
-//! are the soup equivalents of the disk/radial checks.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mods.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Local topology modification: dissolve, face join/split, vertex/edge
+// collapse, edge split, edge rotate, and face-loop separation (rip).
+// Omissions: the pointer disk/radial kernel (`bmesh_kernel_*`),
+// custom-data interpolation (loop/vertex data, multires `CD_MDISPS`
+// handling in split/join) and API flag bookkeeping. The mesh here is a
+// self-contained index model — vertices, edges, faces as vertex loops,
+// with tombstones so indices stay stable — and the topological
+// outcomes (including failure cases) follow upstream. Manifold tests
+// are the soup equivalents of the disk/radial checks.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mods.cc";

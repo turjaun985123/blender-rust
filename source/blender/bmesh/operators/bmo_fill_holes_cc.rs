@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_holes.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Fill boundary edge loop(s) with faces: run the edgenet filler over the
-//! input edges, delete created faces with more than `sides` sides (when
-//! `sides != 0`), then flood-fill attributes/normals from neighbouring
-//! faces; faces that could not be reached get their normals recomputed
-//! via recalc-face-normals.
-//! Omissions: the full `BM_mesh_edgenet` internals live in bmesh_tools
-//! (reproduced here as boundary-loop extraction + ngon creation, without
-//! its non-manifold splitting heuristics), custom-data attribute layers
-//! (material/smooth/winding are modelled), and slot plumbing.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_holes.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Fill boundary edge loop(s) with faces: run the edgenet filler over the
+// input edges, delete created faces with more than `sides` sides (when
+// `sides != 0`), then flood-fill attributes/normals from neighbouring
+// faces; faces that could not be reached get their normals recomputed
+// via recalc-face-normals.
+// Omissions: the full `BM_mesh_edgenet` internals live in bmesh_tools
+// (reproduced here as boundary-loop extraction + ngon creation, without
+// its non-manifold splitting heuristics), custom-data attribute layers
+// (material/smooth/winding are modelled), and slot plumbing.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_fill_holes.cc";

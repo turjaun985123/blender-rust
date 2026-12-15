@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_triangulate.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! `bmo_triangulate_exec` delegates to `BM_mesh_triangulate` upstream; here
-//! selected faces are triangulated directly: quads by beauty / fixed /
-//! fixed-alternate / shortest-diagonal, n-gons by ear clipping in the
-//! dominant-axis projection (beauty method then flips interior diagonals
-//! while the area/perimeter score improves). Face map output records the
-//! source face of each triangle. `bmo_triangle_fill_exec`: boundary edges
-//! are ordered into loops and ear-clipped, with upstream's normal
-//! estimation (largest cross product first, sign-aligned accumulation,
-//! vertex-normal fallback, +Z last resort), winding votes from existing
-//! boundary faces, optional beautify and dissolve of new interior edges.
-//! Omissions: BMOperator slot plumbing, scanfill holes/loose geometry,
-//! custom-data interpolation, exact `BM_mesh_triangulate` ngon clip mode.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_triangulate.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// `bmo_triangulate_exec` delegates to `BM_mesh_triangulate` upstream; here
+// selected faces are triangulated directly: quads by beauty / fixed /
+// fixed-alternate / shortest-diagonal, n-gons by ear clipping in the
+// dominant-axis projection (beauty method then flips interior diagonals
+// while the area/perimeter score improves). Face map output records the
+// source face of each triangle. `bmo_triangle_fill_exec`: boundary edges
+// are ordered into loops and ear-clipped, with upstream's normal
+// estimation (largest cross product first, sign-aligned accumulation,
+// vertex-normal fallback, +Z last resort), winding votes from existing
+// boundary faces, optional beautify and dissolve of new interior edges.
+// Omissions: BMOperator slot plumbing, scanfill holes/loose geometry,
+// custom-data interpolation, exact `BM_mesh_triangulate` ngon clip mode.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_triangulate.cc";

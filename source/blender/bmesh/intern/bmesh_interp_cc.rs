@@ -1,9 +1,9 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_interp.cc` (commit 7d892b4e).
-//! Interpolation implementations: data-block lerp, face/loop
-//! projection interpolation, layer add/free/copy, UV pin layers,
-//! loop-group merging. Omitted: multires mdisp grid resampling and
-//! flip equations (approximated by face projection), attribute
-//! type-specific interpolation rules beyond numeric lerp.
+// Rust port of `source/blender/bmesh/intern/bmesh_interp.cc` (commit 7d892b4e).
+// Interpolation implementations: data-block lerp, face/loop
+// projection interpolation, layer add/free/copy, UV pin layers,
+// loop-group merging. Omitted: multires mdisp grid resampling and
+// flip equations (approximated by face projection), attribute
+// type-specific interpolation rules beyond numeric lerp.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_interp.cc";

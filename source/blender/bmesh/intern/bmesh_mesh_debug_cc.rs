@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_debug.cc`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! Evaluated-mesh info printing to help track down output differences.
-//! The output can be evaluated as Python literals; `mesh_debug.cc` is the
-//! equivalent for the plain `Mesh` type. Upstream the whole file is
-//! `#ifndef NDEBUG`; here the entry points are gated on
-//! `debug_assertions`, while the data types stay available always.
-//!
-//! Local stand-ins: elements are index-addressed entries in `Vec`s (the
-//! counts upstream reads from `bm->totvert` etc. are the vector lengths),
-//! and each custom-data domain is a list of layer descriptors carrying the
-//! fields upstream's `CustomData_debug_info_from_layers` prints.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_debug.cc`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// Evaluated-mesh info printing to help track down output differences.
+// The output can be evaluated as Python literals; `mesh_debug.cc` is the
+// equivalent for the plain `Mesh` type. Upstream the whole file is
+// `#ifndef NDEBUG`; here the entry points are gated on
+// `debug_assertions`, while the data types stay available always.
+//
+// Local stand-ins: elements are index-addressed entries in `Vec`s (the
+// counts upstream reads from `bm->totvert` etc. are the vector lengths),
+// and each custom-data domain is a list of layer descriptors carrying the
+// fields upstream's `CustomData_debug_info_from_layers` prints.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_debug.cc";

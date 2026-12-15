@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_callback_generic.hh` (commit 7d892b4e).
-//! Generic element-filter callbacks: declarations plus the `*_simple`
-//! macro packings expressed as typed constructors.
+// Rust port of `source/blender/bmesh/intern/bmesh_callback_generic.hh` (commit 7d892b4e).
+// Generic element-filter callbacks: declarations plus the `*_simple`
+// macro packings expressed as typed constructors.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_callback_generic.hh";

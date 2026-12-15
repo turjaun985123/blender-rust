@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Slot-value enumerations for specific operators (values are part of
-//! the operator ABI and preserved exactly), plus declarations of the
-//! shared operator helper functions. Original behaviour reimplemented
-//! idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Slot-value enumerations for specific operators (values are part of
+// the operator ABI and preserved exactly), plus declarations of the
+// shared operator helper functions. Original behaviour reimplemented
+// idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_operators.hh";

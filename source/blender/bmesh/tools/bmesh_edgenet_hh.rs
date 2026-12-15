@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declaration for edge-net face filling.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declaration for edge-net face filling.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgenet.hh";
 pub const ORIGINAL_LINES: u32 = 26;

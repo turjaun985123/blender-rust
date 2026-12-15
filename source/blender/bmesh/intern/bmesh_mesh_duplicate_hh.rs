@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_duplicate.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Upstream this header declares only `BM_mesh_copy_arrays`. The element
-//! types come from `bmesh_class.hh`; minimal local copies keep this file
-//! self-contained, with a miniature implementation (full port, including
-//! custom-data copy maps: `bmesh_mesh_duplicate_cc.rs`).
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_duplicate.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Upstream this header declares only `BM_mesh_copy_arrays`. The element
+// types come from `bmesh_class.hh`; minimal local copies keep this file
+// self-contained, with a miniature implementation (full port, including
+// custom-data copy maps: `bmesh_mesh_duplicate_cc.rs`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_duplicate.hh";

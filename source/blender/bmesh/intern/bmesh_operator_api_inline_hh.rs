@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operator_api_inline.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Inline tool-flag access and mapping-slot insert/get helpers. Tool
-//! code must never put junk in header flags; it uses these per-operator
-//! flag layers instead. Upstream packs scalar map values into a
-//! pointer-sized union; here values are typed. Original behaviour
-//! reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operator_api_inline.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Inline tool-flag access and mapping-slot insert/get helpers. Tool
+// code must never put junk in header flags; it uses these per-operator
+// flag layers instead. Upstream packs scalar map values into a
+// pointer-sized union; here values are typed. Original behaviour
+// reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_operator_api_inline.hh";

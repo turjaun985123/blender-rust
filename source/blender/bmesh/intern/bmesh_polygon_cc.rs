@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Polygon geometry: normals (Newell), area, perimeter, tangents, centers,
-//! tessellation, triangulation and split legality. Elements are indices
-//! into [`Mesh`] arenas; loop UVs are stored on the loop (the single UV
-//! layer selected by `cd_loop_uv_offset`, kept for signature parity).
-//!
-//! Omissions (written-partial): ngon tessellation uses ear clipping
-//! instead of `BLI_polyfill` (same result for simple polygons, different
-//! degenerate-case choices) and the beautify pass is not applied;
-//! multires (`CD_MDISPS`) interpolation on triangulate/flip and general
-//! custom-data copying are not modeled — new loops copy the source loop's
-//! UV only. Quad beauty uses the concave-diagonal test plus a
-//! shortest-diagonal tie-break instead of rotate-beauty scoring.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Polygon geometry: normals (Newell), area, perimeter, tangents, centers,
+// tessellation, triangulation and split legality. Elements are indices
+// into [`Mesh`] arenas; loop UVs are stored on the loop (the single UV
+// layer selected by `cd_loop_uv_offset`, kept for signature parity).
+//
+// Omissions (written-partial): ngon tessellation uses ear clipping
+// instead of `BLI_polyfill` (same result for simple polygons, different
+// degenerate-case choices) and the beautify pass is not applied;
+// multires (`CD_MDISPS`) interpolation on triangulate/flip and general
+// custom-data copying are not modeled — new loops copy the source loop's
+// UV only. Quad beauty uses the concave-diagonal test plus a
+// shortest-diagonal tie-break instead of rotate-beauty scoring.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_polygon.cc";

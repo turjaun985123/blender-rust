@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_connect_nonplanar.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Iteratively split non-planar faces along the diagonal minimising
-//! total subset non-planarity, while the angle between subset normals
-//! exceeds the limit. Omission: upstream split-legality check is
-//! reduced to non-adjacency + non-degenerate subsets.
-//! No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_connect_nonplanar.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Iteratively split non-planar faces along the diagonal minimising
+// total subset non-planarity, while the angle between subset normals
+// exceeds the limit. Omission: upstream split-legality check is
+// reduced to non-adjacency + non-degenerate subsets.
+// No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_connect_nonplanar.cc";
 pub const ORIGINAL_LINES: u32 = 174;
 pub const STATUS: &str = "written-partial";

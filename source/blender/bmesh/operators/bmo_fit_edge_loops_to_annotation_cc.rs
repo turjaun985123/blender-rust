@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fit_edge_loops_to_annotation.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Stretch selected edge-loop vertices onto annotation strokes. Chains are
-//! extracted from tagged edges; each chain picks the least-used stroke
-//! (ties: nearest centre), or falls back to the straight line between its
-//! endpoints when no strokes exist. Chain direction is chosen by lower
-//! total alignment distance. Methods: spread evenly along the stroke,
-//! keep relative spacing, or project along rays (from connected
-//! unselected verts sharing a face with a tagged edge, falling back to
-//! the vertex normal) onto stroke segments. `factor` blends, axis locks
-//! pin coordinates.
-//! Omissions: annotation datablock access (strokes are plain point lists),
-//! `BM_mesh_edgeloops_find` junction handling beyond degree-based chain
-//! walking, and slot plumbing. Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fit_edge_loops_to_annotation.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Stretch selected edge-loop vertices onto annotation strokes. Chains are
+// extracted from tagged edges; each chain picks the least-used stroke
+// (ties: nearest centre), or falls back to the straight line between its
+// endpoints when no strokes exist. Chain direction is chosen by lower
+// total alignment distance. Methods: spread evenly along the stroke,
+// keep relative spacing, or project along rays (from connected
+// unselected verts sharing a face with a tagged edge, falling back to
+// the vertex normal) onto stroke segments. `factor` blends, axis locks
+// pin coordinates.
+// Omissions: annotation datablock access (strokes are plain point lists),
+// `BM_mesh_edgeloops_find` junction handling beyond degree-based chain
+// walking, and slot plumbing. Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_fit_edge_loops_to_annotation.cc";

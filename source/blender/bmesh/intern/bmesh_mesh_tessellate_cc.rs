@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_tessellate.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Polygon tessellation: triangles pass through, quads split on the
-//! 0-2 diagonal (flipped out of a degenerate state when needed), n-gons
-//! are projected along the dominant normal axis and ear-clipped.
-//! Omissions: multithreading above `BM_FACE_TESSELLATE_THREADED_LIMIT`
-//! faces (results are identical, only slower); the exact
-//! `BLI_polyfill_beautify` diagonal-flip metric (beauty mode here picks
-//! the quad diagonal with the better worst-triangle quality and
-//! ear-clips n-gons without beautify passes); MemArena scratch (Vec).
-//! Note: upstream `BM_mesh_calc_tessellation_with_partial` passes a null
-//! params pointer that the `_ex` function dereferences; here it uses
-//! default params (`face_normals = false`), the evident intent.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_tessellate.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Polygon tessellation: triangles pass through, quads split on the
+// 0-2 diagonal (flipped out of a degenerate state when needed), n-gons
+// are projected along the dominant normal axis and ear-clipped.
+// Omissions: multithreading above `BM_FACE_TESSELLATE_THREADED_LIMIT`
+// faces (results are identical, only slower); the exact
+// `BLI_polyfill_beautify` diagonal-flip metric (beauty mode here picks
+// the quad diagonal with the better worst-triangle quality and
+// ear-clips n-gons without beautify passes); MemArena scratch (Vec).
+// Note: upstream `BM_mesh_calc_tessellation_with_partial` passes a null
+// params pointer that the `_ex` function dereferences; here it uses
+// default params (`face_normals = false`), the evident intent.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_tessellate.cc";

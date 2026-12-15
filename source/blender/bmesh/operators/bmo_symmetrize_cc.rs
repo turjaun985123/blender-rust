@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_symmetrize.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream pipeline: bisect_plane (clear_outer, snap center) -> duplicate
-//! -> scale by -1 on the axis -> reverse_faces -> weld cut verts. Here the
-//! same pipeline runs on a local indexed mesh: faces are clipped to the
-//! kept half-space (Sutherland-Hodgman against the axis plane, vertices
-//! within `dist` snapped onto it), the clipped mesh is mirrored with
-//! reversed winding, and mirrored cut vertices weld onto the originals.
-//! `direction` 0..2 keeps the negative side of X/Y/Z (plane normal +axis,
-//! outer cleared), 3..5 keeps the positive side, matching upstream
-//! `axis = direction % 3`, `plane_no[axis] = direction > 2 ? -1 : 1`.
-//! Omissions: BMOperator slot plumbing, shape keys, custom-data mirroring,
-//! exact bisect edge/face splitting attributes.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_symmetrize.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream pipeline: bisect_plane (clear_outer, snap center) -> duplicate
+// -> scale by -1 on the axis -> reverse_faces -> weld cut verts. Here the
+// same pipeline runs on a local indexed mesh: faces are clipped to the
+// kept half-space (Sutherland-Hodgman against the axis plane, vertices
+// within `dist` snapped onto it), the clipped mesh is mirrored with
+// reversed winding, and mirrored cut vertices weld onto the originals.
+// `direction` 0..2 keeps the negative side of X/Y/Z (plane normal +axis,
+// outer cleared), 3..5 keeps the positive side, matching upstream
+// `axis = direction % 3`, `plane_no[axis] = direction > 2 ? -1 : 1`.
+// Omissions: BMOperator slot plumbing, shape keys, custom-data mirroring,
+// exact bisect edge/face splitting attributes.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_symmetrize.cc";

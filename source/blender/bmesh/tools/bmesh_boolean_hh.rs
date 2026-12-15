@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/tools/bmesh_boolean.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! The header declares `BM_mesh_boolean` and `BM_mesh_boolean_knife`.
-//! Both take a triangulation of the mesh (`looptris`: triples of loop
-//! indices tessellating the faces) and a `test_fn` classifying each face
-//! into operand 0, operand 1, or -1 (ignore). The knife variant cuts
-//! along intersections without removing anything.
-//!
-//! Upstream TODOs recorded in the header and kept here: `use_separate_all`
-//! (separate every face incident on an intersection edge) and propagating
-//! the selected flag of original faces to result faces.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/tools/bmesh_boolean.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// The header declares `BM_mesh_boolean` and `BM_mesh_boolean_knife`.
+// Both take a triangulation of the mesh (`looptris`: triples of loop
+// indices tessellating the faces) and a `test_fn` classifying each face
+// into operand 0, operand 1, or -1 (ignore). The knife variant cuts
+// along intersections without removing anything.
+//
+// Upstream TODOs recorded in the header and kept here: `use_separate_all`
+// (separate every face incident on an intersection edge) and propagating
+// the selected flag of original faces to result faces.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_boolean.hh";

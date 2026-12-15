@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators_private.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Prototypes of every operator exec callback (plus the one init
-//! callback, `bmo_dissolve_edges_init`), referenced by the operator
-//! definitions table. Here they are the callback type and the name
-//! registry; the operator bodies live in their own `operators/*.cc`
-//! files, outside this batch. Original behaviour reimplemented
-//! idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_operators_private.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Prototypes of every operator exec callback (plus the one init
+// callback, `bmo_dissolve_edges_init`), referenced by the operator
+// definitions table. Here they are the callback type and the name
+// registry; the operator bodies live in their own `operators/*.cc`
+// files, outside this batch. Original behaviour reimplemented
+// idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_operators_private.hh";

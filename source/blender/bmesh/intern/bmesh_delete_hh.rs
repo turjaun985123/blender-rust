@@ -1,5 +1,5 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_delete.hh` (commit 7d892b4e).
-//! Tagged/context deletion API (hflag and operator-flag variants).
+// Rust port of `source/blender/bmesh/intern/bmesh_delete.hh` (commit 7d892b4e).
+// Tagged/context deletion API (hflag and operator-flag variants).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_delete.hh";

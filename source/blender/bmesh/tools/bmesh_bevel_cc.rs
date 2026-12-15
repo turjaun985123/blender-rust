@@ -1,47 +1,47 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/tools/bmesh_bevel.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Bevel tagged edges (or tagged vertices) of a manifold mesh.
-//!
-//! What is ported faithfully:
-//! - the parameter/state types (`BevVert`, `EdgeHalf`, `BoundVert`,
-//!   `Profile`, `ProfileSpacing`, `VMesh`, face/angle kinds);
-//! - superellipse profile mathematics: exponent conversion, even-chord
-//!   spacing (including the line/circle/square special cases), the
-//!   unit-square map from profile space to 3D, custom-profile sampling;
-//! - offset-type conversion (offset/width/depth), weights, material
-//!   inheritance, seam/sharp marking of bevel boundaries, tagging of
-//!   newly created geometry, `limit_offset` clamping;
-//! - vertex analysis: incident edges ordered around the vertex normal
-//!   with the faces between them (`bevel_vert_construct`).
-//!
-//! Construction differs from upstream and is the main omission (hence
-//! `written-partial`): upstream builds a vertex mesh per affected
-//! vertex (ADJ subdivision pattern, cube-corner and pipe special cases,
-//! miter patch/arc patterns, cutoff method) and stitches profile
-//! strips between them. This port instead insets each affected face by
-//! offsetting its beveled edges in the face plane, builds profile
-//! strips between the inset edges of the two faces sharing a beveled
-//! edge, and fills the resulting boundary loop around each affected
-//! vertex with an n-gon (1 segment) or a centroid fan (more segments).
-//! Consequences, all named omissions:
-//! - no ADJ/cutoff vertex-mesh patterns, no miter patch/arc (sharp
-//!   miters only; `spread` unused), vertex patches are fans, so
-//!   multi-segment corners are less smooth than upstream;
-//! - no UV/custom-data interpolation or UV merging, no loop-data
-//!   representative-face choice (`MathLayerInfo`/`UVFace` are kept as
-//!   data only), custom-profile orientation is not regularized and
-//!   profile handles are sampled as a polyline;
-//! - offset adjustment is a single clamp, not upstream's iterative
-//!   width-evening (`adjust_offsets`) or collision search
-//!   (`bevel_limit_offset` uses face-local bounds only);
-//! - percent/absolute offset types and vertex-bevel width/depth are
-//!   approximated (documented at the conversion site);
-//! - harden-normals corner normals are approximated; face-strength
-//!   assignment is simplified;
-//! - non-manifold tagged edges are skipped (upstream asserts manifold);
-//!   wire edges are kept only when both endpoints survive.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/tools/bmesh_bevel.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Bevel tagged edges (or tagged vertices) of a manifold mesh.
+//
+// What is ported faithfully:
+// - the parameter/state types (`BevVert`, `EdgeHalf`, `BoundVert`,
+//   `Profile`, `ProfileSpacing`, `VMesh`, face/angle kinds);
+// - superellipse profile mathematics: exponent conversion, even-chord
+//   spacing (including the line/circle/square special cases), the
+//   unit-square map from profile space to 3D, custom-profile sampling;
+// - offset-type conversion (offset/width/depth), weights, material
+//   inheritance, seam/sharp marking of bevel boundaries, tagging of
+//   newly created geometry, `limit_offset` clamping;
+// - vertex analysis: incident edges ordered around the vertex normal
+//   with the faces between them (`bevel_vert_construct`).
+//
+// Construction differs from upstream and is the main omission (hence
+// `written-partial`): upstream builds a vertex mesh per affected
+// vertex (ADJ subdivision pattern, cube-corner and pipe special cases,
+// miter patch/arc patterns, cutoff method) and stitches profile
+// strips between them. This port instead insets each affected face by
+// offsetting its beveled edges in the face plane, builds profile
+// strips between the inset edges of the two faces sharing a beveled
+// edge, and fills the resulting boundary loop around each affected
+// vertex with an n-gon (1 segment) or a centroid fan (more segments).
+// Consequences, all named omissions:
+// - no ADJ/cutoff vertex-mesh patterns, no miter patch/arc (sharp
+//   miters only; `spread` unused), vertex patches are fans, so
+//   multi-segment corners are less smooth than upstream;
+// - no UV/custom-data interpolation or UV merging, no loop-data
+//   representative-face choice (`MathLayerInfo`/`UVFace` are kept as
+//   data only), custom-profile orientation is not regularized and
+//   profile handles are sampled as a polyline;
+// - offset adjustment is a single clamp, not upstream's iterative
+//   width-evening (`adjust_offsets`) or collision search
+//   (`bevel_limit_offset` uses face-local bounds only);
+// - percent/absolute offset types and vertex-bevel width/depth are
+//   approximated (documented at the conversion site);
+// - harden-normals corner normals are approximated; face-strength
+//   assignment is simplified;
+// - non-manifold tagged edges are skipped (upstream asserts manifold);
+//   wire edges are kept only when both endpoints survive.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_bevel.cc";

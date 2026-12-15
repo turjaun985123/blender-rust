@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Topological/geometric queries: sharing, counts, manifold/boundary
-//! tests, angles, shell factors, existence checks, volume and connected
-//! groups. Elements are indices into [`Mesh`] arenas; callbacks become
-//! closures. Scratch tagging uses the same header flag bits as upstream
-//! and is cleared on exit where upstream clears it.
-//!
-//! Omissions (written-partial): `BM_edge_is_contiguous_loop_cd` compares
-//! loop data-block suffixes from the given offset instead of typed
-//! custom-data equality; volume tessellation uses ear clipping instead of
-//! `BLI_polyfill` (same volume for simple faces).
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Topological/geometric queries: sharing, counts, manifold/boundary
+// tests, angles, shell factors, existence checks, volume and connected
+// groups. Elements are indices into [`Mesh`] arenas; callbacks become
+// closures. Scratch tagging uses the same header flag bits as upstream
+// and is cleared on exit where upstream clears it.
+//
+// Omissions (written-partial): `BM_edge_is_contiguous_loop_cd` compares
+// loop data-block suffixes from the given offset instead of typed
+// custom-data equality; volume tessellation uses ear clipping instead of
+// `BLI_polyfill` (same volume for simple faces).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_query.cc";

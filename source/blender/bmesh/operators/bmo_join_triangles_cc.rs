@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_join_triangles.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Convert triangles to quads: every interior edge shared by two input
-//! triangles is a merge candidate scored by quad error (planarity of the
-//! resulting quad + corner-angle shape quality, influenced by alignment
-//! with neighbouring quad edges via `topology_influence`). Candidates
-//! above the face/shape angle thresholds or delimited by seam/sharp/
-//! material/UV/colour mismatch are excluded. Merges proceed greedily
-//! lowest-error first with neighbour reprioritisation, up to
-//! `merge_limit`.
-//! Omissions: upstream's exact `quad_calc_error` / alignment math
-//! (reproduced in spirit: same inputs, thresholds and greedy order, but
-//! error values differ in detail), loop custom-data delimit beyond
-//! UV/colour continuity flags, debug neighbour visualisation, and slot
-//! plumbing. Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_join_triangles.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Convert triangles to quads: every interior edge shared by two input
+// triangles is a merge candidate scored by quad error (planarity of the
+// resulting quad + corner-angle shape quality, influenced by alignment
+// with neighbouring quad edges via `topology_influence`). Candidates
+// above the face/shape angle thresholds or delimited by seam/sharp/
+// material/UV/colour mismatch are excluded. Merges proceed greedily
+// lowest-error first with neighbour reprioritisation, up to
+// `merge_limit`.
+// Omissions: upstream's exact `quad_calc_error` / alignment math
+// (reproduced in spirit: same inputs, thresholds and greedy order, but
+// error values differ in detail), loop custom-data delimit beyond
+// UV/colour continuity flags, debug neighbour visualisation, and slot
+// plumbing. Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_join_triangles.cc";

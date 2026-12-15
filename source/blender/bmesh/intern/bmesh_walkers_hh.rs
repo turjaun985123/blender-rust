@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers.hh`.
-//! Status: written (written, unverified; no build run).
-//! Walker kinds, order/flag/delimit enums and per-kind metadata. The
-//! function-pointer table upstream becomes a `WalkerKind::descriptor`
-//! match; element kinds are a bitmask instead of `char` header types.
-//! Topology must not be modified while walking. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/intern/bmesh_walkers.hh`.
+// Status: written (written, unverified; no build run).
+// Walker kinds, order/flag/delimit enums and per-kind metadata. The
+// function-pointer table upstream becomes a `WalkerKind::descriptor`
+// match; element kinds are a bitmask instead of `char` header types.
+// Topology must not be modified while walking. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_walkers.hh";
 pub const ORIGINAL_LINES: u32 = 197;
 pub const STATUS: &str = "written";

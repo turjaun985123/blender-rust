@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_connect.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Connect tagged verts across faces by splitting polygons between
-//! consecutive non-adjacent tagged corners. Omissions: upstream
-//! legal/optimal split checks (`BM_face_splits_check_*`) are reduced to
-//! a non-degenerate-area test, and duplicate-face cleanup is a set
-//! check; tool-flag/slot plumbing is modelled with plain id lists.
-//! No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_connect.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Connect tagged verts across faces by splitting polygons between
+// consecutive non-adjacent tagged corners. Omissions: upstream
+// legal/optimal split checks (`BM_face_splits_check_*`) are reduced to
+// a non-degenerate-area test, and duplicate-face cleanup is a set
+// check; tool-flag/slot plumbing is modelled with plain id lists.
+// No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_connect.cc";
 pub const ORIGINAL_LINES: u32 = 220;
 pub const STATUS: &str = "written-partial";

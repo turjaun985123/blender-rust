@@ -1,5 +1,5 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_iterators_inline.hh` (commit 7d892b4e).
-//! Inline iterator init/step dispatch (`BM_iter_init/new/step`).
+// Rust port of `source/blender/bmesh/intern/bmesh_iterators_inline.hh` (commit 7d892b4e).
+// Inline iterator init/step dispatch (`BM_iter_init/new/step`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_iterators_inline.hh";

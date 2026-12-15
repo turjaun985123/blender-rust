@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_triangulate.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! Declaration only, mirroring the header: triangulate faces of a mesh.
-//! The upstream `int` method codes (from `DNA_modifier_types.h`) become
-//! enums with the same discriminants; the operator face-map output slots
-//! become returned `(new_face, source_face)` pairs. The implementation
-//! lives in the companion `bmesh_triangulate_cc` port.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_triangulate.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// Declaration only, mirroring the header: triangulate faces of a mesh.
+// The upstream `int` method codes (from `DNA_modifier_types.h`) become
+// enums with the same discriminants; the operator face-map output slots
+// become returned `(new_face, source_face)` pairs. The implementation
+// lives in the companion `bmesh_triangulate_cc` port.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_triangulate.hh";
 pub const ORIGINAL_LINES: u32 = 27;

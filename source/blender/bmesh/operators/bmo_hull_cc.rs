@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_hull.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Convex hull operator: hull triangles over the input verts become faces
-//! (`geom.out`); input elements inside the hull are `geom_interior.out`,
-//! input elements not used by the hull are `geom_unused.out`, and input
-//! boundary edges spanning hull verts but absent from the hull are
-//! `geom_holes.out`. With `use_existing_faces`, input faces matching a
-//! hull triangle are reused instead of duplicated.
-//! Omissions: upstream delegates hull construction to the Bullet physics
-//! library; this port computes the hull itself (supporting-plane search
-//! with coplanar-face merging — exact for the same convex hull, but
-//! O(n^4) worst case and triangle orientation on coplanar faces may
-//! differ from Bullet's). Custom-data copy and slot plumbing omitted.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_hull.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Convex hull operator: hull triangles over the input verts become faces
+// (`geom.out`); input elements inside the hull are `geom_interior.out`,
+// input elements not used by the hull are `geom_unused.out`, and input
+// boundary edges spanning hull verts but absent from the hull are
+// `geom_holes.out`. With `use_existing_faces`, input faces matching a
+// hull triangle are reused instead of duplicated.
+// Omissions: upstream delegates hull construction to the Bullet physics
+// library; this port computes the hull itself (supporting-plane search
+// with coplanar-face merging — exact for the same convex hull, but
+// O(n^4) worst case and triangle orientation on coplanar faces may
+// differ from Bullet's). Custom-data copy and slot plumbing omitted.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_hull.cc";

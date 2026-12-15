@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_offset_edgeloops.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Simple edge offset (topology only; actual offset is done afterwards by
-//! edge-slide): boundary verts are those touched by both tagged (input)
-//! and untagged edges. Untagged edges at boundary verts are split at the
-//! vert, creating new verts; faces around a boundary vert are then split
-//! by connecting the new verts flanking it, forming the offset loop.
-//! `use_cap_endpoint` controls capping at chain endpoints (verts with a
-//! single tagged edge); without it endpoint caps are joined away.
-//! Omissions: the >4-gon walk-back split path (`bm_face_split_walk_back`)
-//! is approximated by the same flank-connect split, loop custom-data
-//! interpolation on splits, and slot plumbing. Self-contained index mesh;
-//! new verts start coincident with their source (upstream OFFSET = 0).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_offset_edgeloops.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Simple edge offset (topology only; actual offset is done afterwards by
+// edge-slide): boundary verts are those touched by both tagged (input)
+// and untagged edges. Untagged edges at boundary verts are split at the
+// vert, creating new verts; faces around a boundary vert are then split
+// by connecting the new verts flanking it, forming the offset loop.
+// `use_cap_endpoint` controls capping at chain endpoints (verts with a
+// single tagged edge); without it endpoint caps are joined away.
+// Omissions: the >4-gon walk-back split path (`bm_face_split_walk_back`)
+// is approximated by the same flank-connect split, loop custom-data
+// interpolation on splits, and slot plumbing. Self-contained index mesh;
+// new verts start coincident with their source (upstream OFFSET = 0).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_offset_edgeloops.cc";

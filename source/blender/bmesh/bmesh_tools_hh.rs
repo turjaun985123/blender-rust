@@ -1,5 +1,5 @@
-//! Rust port of `source/blender/bmesh/bmesh_tools.hh` (commit 7d892b4e).
-//! Umbrella header for direct-BMesh utility tools (modifiers + operators).
+// Rust port of `source/blender/bmesh/bmesh_tools.hh` (commit 7d892b4e).
+// Umbrella header for direct-BMesh utility tools (modifiers + operators).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/bmesh_tools.hh";

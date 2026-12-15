@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/CMakeLists.txt` (commit 7d892b4e).
-//! Build description of the `bf_bmesh` library as Rust constants:
-//! sources, include dirs, link deps, conditional options and tests.
+// Rust port of `source/blender/bmesh/CMakeLists.txt` (commit 7d892b4e).
+// Build description of the `bf_bmesh` library as Rust constants:
+// sources, include dirs, link deps, conditional options and tests.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/CMakeLists.txt";

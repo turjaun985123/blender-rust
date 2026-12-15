@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect_edges.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declaration for auto-merge / split-at-intersections of edges.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect_edges.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declaration for auto-merge / split-at-intersections of edges.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_intersect_edges.hh";
 pub const ORIGINAL_LINES: u32 = 20;

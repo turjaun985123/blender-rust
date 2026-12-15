@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_log.hh`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! The BMLog stores undo/redo steps as a BMesh is modified, recording only
-//! changes: adding/removing vertices and faces, moving vertices, setting
-//! vertex paint-mask values and hflags. Only triangles are supported.
-//!
-//! Local model: elements live in `Option` slots (killed elements leave
-//! holes, restored elements take new slots, exactly as upstream element
-//! pointers change across undo/redo). Each live vert/face has a unique
-//! `u32` ID from the unused-ID pool; log entries key their records by ID.
-//! The full port is `bmesh_log_cc.rs`; this header port carries the same
-//! core so it is usable on its own.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_log.hh`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// The BMLog stores undo/redo steps as a BMesh is modified, recording only
+// changes: adding/removing vertices and faces, moving vertices, setting
+// vertex paint-mask values and hflags. Only triangles are supported.
+//
+// Local model: elements live in `Option` slots (killed elements leave
+// holes, restored elements take new slots, exactly as upstream element
+// pointers change across undo/redo). Each live vert/face has a unique
+// `u32` ID from the unused-ID pool; log entries key their records by ID.
+// The full port is `bmesh_log_cc.rs`; this header port carries the same
+// core so it is usable on its own.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 

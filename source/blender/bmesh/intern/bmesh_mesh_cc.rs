@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh.cc`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! BM mesh-level functions: creation/teardown, tool flags, element
-//! index/table maintenance, remapping, rebuilding into new pools, and
-//! vertex coordinate access.
-//!
-//! Element types come from `bmesh_class.hh`; minimal index-addressed
-//! local copies keep this file self-contained. Upstream mempools become
-//! `Vec` storage (alloc templates size capacities, chunk sizes are
-//! retained as constants); element pointers become indices, so remap /
-//! rebuild permute the vectors and rewrite connectivity indices instead
-//! of fixing up pointer webs. Python element references
-//! (`CD_BM_ELEM_PYPTR`) are modelled as an opaque token kept in place
-//! during remap, exactly as upstream keeps those layers in place.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh.cc`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// BM mesh-level functions: creation/teardown, tool flags, element
+// index/table maintenance, remapping, rebuilding into new pools, and
+// vertex coordinate access.
+//
+// Element types come from `bmesh_class.hh`; minimal index-addressed
+// local copies keep this file self-contained. Upstream mempools become
+// `Vec` storage (alloc templates size capacities, chunk sizes are
+// retained as constants); element pointers become indices, so remap /
+// rebuild permute the vectors and rewrite connectivity indices instead
+// of fixing up pointer webs. Python element references
+// (`CD_BM_ELEM_PYPTR`) are modelled as an opaque token kept in place
+// during remap, exactly as upstream keeps those layers in place.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh.cc";

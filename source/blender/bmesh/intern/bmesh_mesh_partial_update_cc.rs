@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_partial_update.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Builds the cached vertex/face sets used for partial normal and
-//! tessellation updates, in three flavours: all tagged + connected,
-//! single-group boundary faces, and multi-group boundary faces.
-//! Omission: upstream walks disk/radial links of a pointer BMesh and
-//! writes element indices inline; here the mesh is the self-contained
-//! index model below (faces as vertex-index loops), so index-ensure and
-//! pointer identity do not exist. The set-selection logic, including
-//! loose-vertex handling, is reproduced exactly.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_partial_update.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Builds the cached vertex/face sets used for partial normal and
+// tessellation updates, in three flavours: all tagged + connected,
+// single-group boundary faces, and multi-group boundary faces.
+// Omission: upstream walks disk/radial links of a pointer BMesh and
+// writes element indices inline; here the mesh is the self-contained
+// index model below (faces as vertex-index loops), so index-ensure and
+// pointer identity do not exist. The set-selection logic, including
+// loose-vertex handling, is reproduced exactly.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_partial_update.cc";

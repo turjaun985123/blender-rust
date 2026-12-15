@@ -1,0 +1,15 @@
+# Isolated check crate for the bmesh mirror module (build phase).
+# Empty [workspace] detaches it from the root package.
+[workspace]
+
+[package]
+name = "blender-bmesh"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Rust mirror of Blender source/blender/bmesh (build-phase check crate)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

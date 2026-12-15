@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh.hh`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! Mesh-level BMesh API declarations. Element types come from
-//! `bmesh_class.hh`; minimal index-addressed local copies keep this file
-//! self-contained. Functions whose bodies live in `bmesh_mesh.cc` are
-//! implemented here in miniature where that is short (creation, tables,
-//! coordinate access); the full port is `bmesh_mesh_cc.rs`.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh.hh`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// Mesh-level BMesh API declarations. Element types come from
+// `bmesh_class.hh`; minimal index-addressed local copies keep this file
+// self-contained. Functions whose bodies live in `bmesh_mesh.cc` are
+// implemented here in miniature where that is short (creation, tables,
+// coordinate access); the full port is `bmesh_mesh_cc.rs`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh.hh";

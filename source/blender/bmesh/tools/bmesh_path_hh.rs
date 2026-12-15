@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declarations for shortest-path search between two mesh elements.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declarations for shortest-path search between two mesh elements.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path.hh";
 pub const ORIGINAL_LINES: u32 = 46;

@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon_edgenet.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Splitting a face into regions defined by an edge-net, and connecting
-//! isolated edge-net islands (holes) so they form legal regions. Elements
-//! are indices into [`Mesh`] arenas; the same internal flag bits as
-//! upstream tag net faces/edges/verts during the walk and are cleared on
-//! exit. Vertex `edge` fields are temporarily abused as path back-pointers
-//! during the loop walk, exactly as upstream does.
-//!
-//! Omissions (written-partial): the BVH used for connection ray casts is
-//! replaced by a brute-force scan over the same edges (same hits, slower);
-//! loop custom-data interpolation for interior verts is not modeled (new
-//! loops keep default data); `MemArena` scratch becomes owned `Vec`s.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_polygon_edgenet.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Splitting a face into regions defined by an edge-net, and connecting
+// isolated edge-net islands (holes) so they form legal regions. Elements
+// are indices into [`Mesh`] arenas; the same internal flag bits as
+// upstream tag net faces/edges/verts during the walk and are cleared on
+// exit. Vertex `edge` fields are temporarily abused as path back-pointers
+// during the loop walk, exactly as upstream does.
+//
+// Omissions (written-partial): the BVH used for connection ray casts is
+// replaced by a brute-force scan over the same edges (same hits, slower);
+// loop custom-data interpolation for interior verts is not modeled (new
+// loops keep default data); `MemArena` scratch becomes owned `Vec`s.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_polygon_edgenet.cc";

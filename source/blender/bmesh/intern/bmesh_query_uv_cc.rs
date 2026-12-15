@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_uv.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! UV queries over face loops. Loop custom data is a byte block per loop,
-//! addressed by byte offset exactly as upstream (`cd_loop_uv_offset`);
-//! the mesh carries the loop-layer table needed to resolve UV map offsets
-//! and pin layers. Also implements the three functions declared in
-//! `bmesh_query_uv.hh` but defined nowhere upstream at this commit
-//! (edge length x2, share-edge-with-limit), with the obvious semantics.
-//!
-//! Omissions (written-partial): only float2/bool loop layers are modeled;
-//! other custom-data types and layer name truncation rules are not.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_uv.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// UV queries over face loops. Loop custom data is a byte block per loop,
+// addressed by byte offset exactly as upstream (`cd_loop_uv_offset`);
+// the mesh carries the loop-layer table needed to resolve UV map offsets
+// and pin layers. Also implements the three functions declared in
+// `bmesh_query_uv.hh` but defined nowhere upstream at this commit
+// (edge length x2, share-edge-with-limit), with the obvious semantics.
+//
+// Omissions (written-partial): only float2/bool loop layers are modeled;
+// other custom-data types and layer name truncation rules are not.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_query_uv.cc";

@@ -1,8 +1,8 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region_uv.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declarations for the UV-space region between two elements: like the
-//! mesh path region, but walking loops and only crossing where UVs are
-//! shared, so seams bound the region.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region_uv.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declarations for the UV-space region between two elements: like the
+// mesh path region, but walking loops and only crossing where UVs are
+// shared, so seams bound the region.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_region_uv.hh";
 pub const ORIGINAL_LINES: u32 = 41;

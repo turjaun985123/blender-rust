@@ -1,7 +1,7 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_error.hh` (commit 7d892b4e).
-//! Operator error stack. Omitted: `BMO_error_catch_op` (not implemented
-//! upstream either) and the C `BMESH_ASSERT` abort hook (a Rust
-//! `debug_assert`-style macro is provided instead).
+// Rust port of `source/blender/bmesh/intern/bmesh_error.hh` (commit 7d892b4e).
+// Operator error stack. Omitted: `BMO_error_catch_op` (not implemented
+// upstream either) and the C `BMESH_ASSERT` abort hook (a Rust
+// `debug_assert`-style macro is provided instead).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_error.hh";

@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_collapse.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Quadric-error edge-collapse decimation: per-vertex quadrics from
-//! face planes (plus weighted boundary planes), cheapest edge first
-//! from a heap, with degenerate-topology and face-flip guards,
-//! topology-cost fallback on flat areas, optional vertex weights,
-//! mirror symmetry, and temporary triangulation of quads/n-gons with
-//! re-joining afterwards when triangles are not wanted.
-//! Omissions: triangulation is a fan, not beauty polyfill; symmetry
-//! matching is brute force instead of a KD-tree; loop custom data is
-//! limited to UV blending at the kept vertex (vertex/edge data are
-//! interpolated); heap is lazy (stale entries skipped).
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_collapse.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Quadric-error edge-collapse decimation: per-vertex quadrics from
+// face planes (plus weighted boundary planes), cheapest edge first
+// from a heap, with degenerate-topology and face-flip guards,
+// topology-cost fallback on flat areas, optional vertex weights,
+// mirror symmetry, and temporary triangulation of quads/n-gons with
+// re-joining afterwards when triangles are not wanted.
+// Omissions: triangulation is a fan, not beauty polyfill; symmetry
+// matching is brute force instead of a KD-tree; loop custom data is
+// limited to UV blending at the kept vertex (vertex/edge data are
+// interpolated); heap is lazy (stale entries skipped).
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_decimate_collapse.cc";
 pub const ORIGINAL_LINES: u32 = 1541;

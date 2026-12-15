@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_inset.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Inset faces individually or as a region. Individual: each face gains an
-//! inner ring offset by `thickness` (miter-compensated with
-//! `use_even_offset`, scaled by face size with `use_relative_offset`) and
-//! raised by `depth` along the face normal; ring quads connect inner and
-//! outer loops. Region: the region boundary is offset inward (or outward
-//! with `use_outset`), side quads bridge old and new boundaries, interior
-//! verts are shared; `use_boundary` / `faces_exclude` control which
-//! boundary edges participate and `use_edge_rail` offsets along rail
-//! edges instead of face bisectors.
-//! Omissions: loop custom-data interpolation/merging (`use_interpolate`
-//! only blends UVs here), the split-edge length fallback machinery for
-//! degenerate region corners (approximated by bisector averaging), and
-//! slot plumbing. Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_inset.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Inset faces individually or as a region. Individual: each face gains an
+// inner ring offset by `thickness` (miter-compensated with
+// `use_even_offset`, scaled by face size with `use_relative_offset`) and
+// raised by `depth` along the face normal; ring quads connect inner and
+// outer loops. Region: the region boundary is offset inward (or outward
+// with `use_outset`), side quads bridge old and new boundaries, interior
+// verts are shared; `use_boundary` / `faces_exclude` control which
+// boundary edges participate and `use_edge_rail` offsets along rail
+// edges instead of face bisectors.
+// Omissions: loop custom-data interpolation/merging (`use_interpolate`
+// only blends UVs here), the split-edge length fallback machinery for
+// degenerate region corners (approximated by bisector averaging), and
+// slot plumbing. Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_inset.cc";

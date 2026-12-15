@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declaration for edge splitting (vertex separation along edges).
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declaration for edge splitting (vertex separation along edges).
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgesplit.hh";
 pub const ORIGINAL_LINES: u32 = 22;

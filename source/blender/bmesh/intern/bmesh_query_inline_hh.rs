@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_inline.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Inline topological predicates. Elements are indices into caller arenas;
-//! each predicate takes the few fields it reads, so no mesh type is needed.
-//! Radial neighbours are passed as the loop ids reached through
-//! `radial_next`, mirroring the upstream pointer chasing.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_inline.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Inline topological predicates. Elements are indices into caller arenas;
+// each predicate takes the few fields it reads, so no mesh type is needed.
+// Radial neighbours are passed as the loop ids reached through
+// `radial_next`, mirroring the upstream pointer chasing.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_query_inline.hh";

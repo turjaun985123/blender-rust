@@ -1,6 +1,6 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declaration for finding topologically matching face regions.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_region_match.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declaration for finding topologically matching face regions.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_region_match.hh";
 pub const ORIGINAL_LINES: u32 = 28;

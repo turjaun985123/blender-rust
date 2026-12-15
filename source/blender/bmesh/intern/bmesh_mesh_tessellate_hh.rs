@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_tessellate.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Tessellation entry-point declarations; a loop triangle is three loop
-//! indices (upstream `std::array<BMLoop *, 3>`). Implementation is in the
-//! `.cc` port. Original behaviour reimplemented idiomatically; no copied
-//! upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_tessellate.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Tessellation entry-point declarations; a loop triangle is three loop
+// indices (upstream `std::array<BMLoop *, 3>`). Implementation is in the
+// `.cc` port. Original behaviour reimplemented idiomatically; no copied
+// upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_tessellate.hh";

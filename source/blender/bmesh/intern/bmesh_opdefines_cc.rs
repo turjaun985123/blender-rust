@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_opdefines.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Definitions of all BMesh operators: name, input/output slots with
-//! types/subtypes/enum values, init/exec callback names, and type
-//! flags, in upstream table order. Operator and slot names must not be
-//! renamed (callers reference them by string). Geometry slot naming
-//! follows upstream convention (`verts`/`edges`/`faces`/`geom` in,
-//! `*.out` out).
-//! Omission: the per-operator documentation comments (parsed upstream
-//! for Python docs) are not reproduced; `bmo_convex_hull_def` is in the
-//! table unconditionally here (upstream gates it on WITH_BULLET).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_opdefines.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Definitions of all BMesh operators: name, input/output slots with
+// types/subtypes/enum values, init/exec callback names, and type
+// flags, in upstream table order. Operator and slot names must not be
+// renamed (callers reference them by string). Geometry slot naming
+// follows upstream convention (`verts`/`edges`/`faces`/`geom` in,
+// `*.out` out).
+// Omission: the per-operator documentation comments (parsed upstream
+// for Python docs) are not reproduced; `bmo_convex_hull_def` is in the
+// table unconditionally here (upstream gates it on WITH_BULLET).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_opdefines.cc";

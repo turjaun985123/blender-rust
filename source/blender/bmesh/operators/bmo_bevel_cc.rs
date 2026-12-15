@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_bevel.cc`.
-//! Status: written (written, unverified; no build run).
-//! Wrapper around the bevel engine (`BM_mesh_bevel`, bmesh_tools): read
-//! slots, tag input verts plus manifold input edges (and their verts),
-//! delegate, collect tagged output. Non-positive offset is a no-op.
-//! Custom profile / weight-layer offsets pass through opaquely.
-//! No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_bevel.cc`.
+// Status: written (written, unverified; no build run).
+// Wrapper around the bevel engine (`BM_mesh_bevel`, bmesh_tools): read
+// slots, tag input verts plus manifold input edges (and their verts),
+// delegate, collect tagged output. Non-positive offset is a no-op.
+// Custom profile / weight-layer offsets pass through opaquely.
+// No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_bevel.cc";
 pub const ORIGINAL_LINES: u32 = 96;
 pub const STATUS: &str = "written";

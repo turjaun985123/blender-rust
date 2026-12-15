@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Shortest path between two vertices, edges or faces (Dijkstra).
-//! All three searches share the upstream cost model: geometric length
-//! biased against sharp turns, or 1 per step for topology distance.
-//! Element indices replace pointers; the visited/tag flags upstream
-//! stores on elements are local arrays here, so the mesh is not mutated.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Shortest path between two vertices, edges or faces (Dijkstra).
+// All three searches share the upstream cost model: geometric length
+// biased against sharp turns, or 1 per step for topology distance.
+// Element indices replace pointers; the visited/tag flags upstream
+// stores on elements are local arrays here, so the mesh is not mutated.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path.cc";
 pub const ORIGINAL_LINES: u32 = 596;

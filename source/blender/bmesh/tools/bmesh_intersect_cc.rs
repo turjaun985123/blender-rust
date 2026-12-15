@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Cut meshes along intersections: triangle/triangle tests collect
-//! intersection vertices (cached per edge/triangle pair) and wire
-//! edges, vertices are spliced into existing edges, faces are split
-//! along the wire edge-nets, tessellation-only vertices dissolved,
-//! and optionally faces are separated along the cut or classified
-//! inside/outside by ray casting for a boolean result.
-//! Omissions: pair search is brute force instead of BVH overlap;
-//! face splitting handles chord chains through a face (island
-//! connection adds a single connecting edge); custom data is not
-//! interpolated; dissolve of intersection chains is a direct
-//! edge-pair merge rather than upstream's splice-list walk.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Cut meshes along intersections: triangle/triangle tests collect
+// intersection vertices (cached per edge/triangle pair) and wire
+// edges, vertices are spliced into existing edges, faces are split
+// along the wire edge-nets, tessellation-only vertices dissolved,
+// and optionally faces are separated along the cut or classified
+// inside/outside by ray casting for a boolean result.
+// Omissions: pair search is brute force instead of BVH overlap;
+// face splitting handles chord chains through a face (island
+// connection adds a single connecting edge); custom data is not
+// interpolated; dissolve of intersection chains is a direct
+// edge-pair merge rather than upstream's splice-list walk.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_intersect.cc";
 pub const ORIGINAL_LINES: u32 = 1643;

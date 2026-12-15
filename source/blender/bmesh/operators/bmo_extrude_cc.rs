@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_extrude.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Extrude operators: discrete faces (each face duplicated with side
-//! quads, original kept as the back), edge-only (duplicate edges, connect
-//! with quads), individual verts (duplicate verts, connect with edges),
-//! face region (duplicate region, side quads on boundary edges only,
-//! originals deleted unless `use_keep_orig`, normal flip / adjacent-normal
-//! / dissolve-ortho options), and solidify (reverse + extrude with keep,
-//! then offset the new shell along quality vertex normals by `thickness`).
-//! Omissions: loop custom-data copying from adjacent faces, skin-modifier
-//! root handling, multires flip, select history, and slot plumbing;
-//! material/smooth/UV are modelled. Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_extrude.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Extrude operators: discrete faces (each face duplicated with side
+// quads, original kept as the back), edge-only (duplicate edges, connect
+// with quads), individual verts (duplicate verts, connect with edges),
+// face region (duplicate region, side quads on boundary edges only,
+// originals deleted unless `use_keep_orig`, normal flip / adjacent-normal
+// / dissolve-ortho options), and solidify (reverse + extrude with keep,
+// then offset the new shell along quality vertex normals by `thickness`).
+// Omissions: loop custom-data copying from adjacent faces, skin-modifier
+// root handling, multires flip, select history, and slot plumbing;
+// material/smooth/UV are modelled. Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_extrude.cc";

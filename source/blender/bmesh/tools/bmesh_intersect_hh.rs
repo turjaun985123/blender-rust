@@ -1,7 +1,7 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declaration for cutting tessellated faces along their intersections
-//! (the exact-boolean front end), leaving resulting edges tagged.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declaration for cutting tessellated faces along their intersections
+// (the exact-boolean front end), leaving resulting edges tagged.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_intersect.hh";
 pub const ORIGINAL_LINES: u32 = 46;

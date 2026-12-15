@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect_edges.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Auto-merge / split selection: find active vertices and edges that
-//! come within `dist` of other geometry, split edges at the closest
-//! points, build a weld target map, and optionally split faces along
-//! the resulting edge-nets so welded vertices land inside faces.
-//! Omissions: pair search is brute force instead of BVH overlap
-//! (same pair sets, quadratic time); face splitting by an edge-net
-//! handles a single chord chain through a face, not general nets.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_intersect_edges.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Auto-merge / split selection: find active vertices and edges that
+// come within `dist` of other geometry, split edges at the closest
+// points, build a weld target map, and optionally split faces along
+// the resulting edge-nets so welded vertices land inside faces.
+// Omissions: pair search is brute force instead of BVH overlap
+// (same pair sets, quadratic time); face splitting by an edge-net
+// handles a single chord chain through a face, not general nets.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_intersect_edges.cc";
 pub const ORIGINAL_LINES: u32 = 1050;

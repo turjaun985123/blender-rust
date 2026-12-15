@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_convert.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Mesh <-> BMesh conversion API declarations. `Mesh`, `Main` and
-//! `CustomData_MeshMasks` come from elsewhere in Blender; minimal local
-//! copies keep this file self-contained, with miniature conversions
-//! (positions, topology, select/hide/sharp/seam/material flags). The full
-//! port with attributes and shape keys is `bmesh_mesh_convert_cc.rs`.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_convert.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Mesh <-> BMesh conversion API declarations. `Mesh`, `Main` and
+// `CustomData_MeshMasks` come from elsewhere in Blender; minimal local
+// copies keep this file self-contained, with miniature conversions
+// (positions, topology, select/hide/sharp/seam/material flags). The full
+// port with attributes and shape keys is `bmesh_mesh_convert_cc.rs`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_convert.hh";

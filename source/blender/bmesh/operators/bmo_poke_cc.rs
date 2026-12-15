@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_poke.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Pokes faces: each input face is replaced by a triangle fan around a new
-//! centre vertex, optionally pushed along the face normal by `offset`
-//! (absolute, or scaled by mean centre-to-vertex distance when
-//! `use_relative_offset`). Centre follows `center_mode`.
-//! Omissions: loop/face custom-data interpolation (UVs, colours, multires
-//! displacement) and operator slot plumbing; self-contained index mesh
-//! carrying position, normal, material, smooth flag only.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_poke.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Pokes faces: each input face is replaced by a triangle fan around a new
+// centre vertex, optionally pushed along the face normal by `offset`
+// (absolute, or scaled by mean centre-to-vertex distance when
+// `use_relative_offset`). Centre follows `center_mode`.
+// Omissions: loop/face custom-data interpolation (UVs, colours, multires
+// displacement) and operator slot plumbing; self-contained index mesh
+// carrying position, normal, material, smooth flag only.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_poke.cc";

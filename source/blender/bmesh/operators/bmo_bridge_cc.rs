@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_bridge.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Bridge edge loops: align winding, best rotation for closed loops,
-//! twist, expand the shorter loop by repeating verts (fan triangles),
-//! create quad/tri strip, or merge-splice equal loops by interpolation.
-//! Omissions: edgeloop discovery/ordering, loop-data attribute copying,
-//! winding votes from connected faces, and the triangulate+beautify
-//! post-pass for unequal loops. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_bridge.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Bridge edge loops: align winding, best rotation for closed loops,
+// twist, expand the shorter loop by repeating verts (fan triangles),
+// create quad/tri strip, or merge-splice equal loops by interpolation.
+// Omissions: edgeloop discovery/ordering, loop-data attribute copying,
+// winding votes from connected faces, and the triangulate+beautify
+// post-pass for unequal loops. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_bridge.cc";
 pub const ORIGINAL_LINES: u32 = 662;
 pub const STATUS: &str = "written-partial";

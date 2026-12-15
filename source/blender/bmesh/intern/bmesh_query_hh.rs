@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Topological/geometric query declarations; tool authors should use
-//! these instead of inspecting mesh structure directly. Implementation is
-//! `bmesh_query_cc.rs`, inline predicates are in
-//! `bmesh_query_inline_hh.rs` (re-exported upstream). Elements are arena
-//! indices, out-parameters become return values, and C callbacks with
-//! user-data become closures.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Topological/geometric query declarations; tool authors should use
+// these instead of inspecting mesh structure directly. Implementation is
+// `bmesh_query_cc.rs`, inline predicates are in
+// `bmesh_query_inline_hh.rs` (re-exported upstream). Elements are arena
+// indices, out-parameters become return values, and C callbacks with
+// user-data become closures.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_query.hh";

@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_edgenet.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Edge-net filling of open edge loops, plus `edgenet_prepare`: validate
-//! that no vertex has more than two tagged edges, walk the tagged edges
-//! into at most two open chains (closed loops are discarded), then connect
-//! chain endpoints — two chains get two connecting edges, choosing the
-//! pairing whose triangle pair is most planar (avoids bow-tie quads); a
-//! single open chain is closed with one edge.
-//! Omissions: `BM_mesh_edgenet` internals from bmesh_tools (boundary-loop
-//! extraction reproduced here), custom-data layers beyond material/smooth,
-//! and slot plumbing.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_edgenet.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Edge-net filling of open edge loops, plus `edgenet_prepare`: validate
+// that no vertex has more than two tagged edges, walk the tagged edges
+// into at most two open chains (closed loops are discarded), then connect
+// chain endpoints — two chains get two connecting edges, choosing the
+// pairing whose triangle pair is most planar (avoids bow-tie quads); a
+// single open chain is closed with one edge.
+// Omissions: `BM_mesh_edgenet` internals from bmesh_tools (boundary-loop
+// extraction reproduced here), custom-data layers beyond material/smooth,
+// and slot plumbing.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_edgenet.cc";

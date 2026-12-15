@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_debug.hh`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! Upstream this header only declares two debug-only functions
-//! (`BM_mesh_debug_info` / `BM_mesh_debug_print`, both `#ifndef NDEBUG`).
-//! The mesh type they operate on lives in `bmesh_class.hh`; the minimal
-//! local copy below keeps this file self-contained, and the two functions
-//! are implemented here in miniature (full port: `bmesh_mesh_debug_cc.rs`).
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_debug.hh`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// Upstream this header only declares two debug-only functions
+// (`BM_mesh_debug_info` / `BM_mesh_debug_print`, both `#ifndef NDEBUG`).
+// The mesh type they operate on lives in `bmesh_class.hh`; the minimal
+// local copy below keeps this file self-contained, and the two functions
+// are implemented here in miniature (full port: `bmesh_mesh_debug_cc.rs`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_debug.hh";

@@ -1,19 +1,19 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_grid.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Fill two isolated open edge loops with a grid of quads: the two input
-//! chains plus two connecting "rail" chains (found as paths along
-//! boundary/wire edges between chain endpoints, either pairing) form the
-//! grid boundary. Shorter chains of each pair are expanded by splitting
-//! their longest edges until lengths match. Interior verts are placed by
-//! boundary interpolation — simple bilinear blend with
-//! `use_interp_simple`, otherwise a Coons-style blend of the four
-//! boundaries (upstream uses barycentric triangle transforms; results
-//! differ in detail but share the boundary-exact property).
-//! Omissions: single-closed-loop rail extraction, collapsing the split
-//! edges back after filling, loop/vert custom-data interpolation, flip
-//! detection from boundary edges (winding follows chain orientation), and
-//! slot plumbing / error raising (errors return empty). Index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_grid.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Fill two isolated open edge loops with a grid of quads: the two input
+// chains plus two connecting "rail" chains (found as paths along
+// boundary/wire edges between chain endpoints, either pairing) form the
+// grid boundary. Shorter chains of each pair are expanded by splitting
+// their longest edges until lengths match. Interior verts are placed by
+// boundary interpolation — simple bilinear blend with
+// `use_interp_simple`, otherwise a Coons-style blend of the four
+// boundaries (upstream uses barycentric triangle transforms; results
+// differ in detail but share the boundary-exact property).
+// Omissions: single-closed-loop rail extraction, collapsing the split
+// edges back after filling, loop/vert custom-data interpolation, flip
+// detection from boundary edges (winding follows chain orientation), and
+// slot plumbing / error raising (errors return empty). Index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_fill_grid.cc";

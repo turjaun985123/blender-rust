@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_split_edges.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream is a thin wrapper: tag input edges (optionally verts), call
-//! `BM_mesh_edgesplit`, return tagged edges. The split lives in
-//! `bmesh_tools` upstream; here it is implemented on a local indexed mesh:
-//! faces are grouped by connectivity through untagged edges, and each
-//! group beyond the first gets its own copy of a split-edge endpoint, so
-//! faces no longer share vertices across the split. With `use_verts`,
-//! only tagged vertices are duplicated.
-//! Omissions: BMOperator slot plumbing, loop/custom-data duplication.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_split_edges.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream is a thin wrapper: tag input edges (optionally verts), call
+// `BM_mesh_edgesplit`, return tagged edges. The split lives in
+// `bmesh_tools` upstream; here it is implemented on a local indexed mesh:
+// faces are grouped by connectivity through untagged edges, and each
+// group beyond the first gets its own copy of a split-edge endpoint, so
+// faces no longer share vertices across the split. With `use_verts`,
+// only tagged vertices are duplicated.
+// Omissions: BMOperator slot plumbing, loop/custom-data duplication.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_split_edges.cc";

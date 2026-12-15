@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Edge-net fill: find cycles of boundary/wire edges and create faces
-//! from them. Two breadth-first walks grow from either end of a seed
-//! edge (passes `+n` / `-n`); when they meet through an edge whose
-//! sides touch different faces (or no face), the joined walk is a
-//! face. Candidate faces are re-checked against every edge of the
-//! cycle so a shorter cycle wins over a long strange one.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgenet.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Edge-net fill: find cycles of boundary/wire edges and create faces
+// from them. Two breadth-first walks grow from either end of a seed
+// edge (passes `+n` / `-n`); when they meet through an edge whose
+// sides touch different faces (or no face), the joined walk is a
+// face. Candidate faces are re-checked against every edge of the
+// cycle so a shorter cycle wins over a long strange one.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgenet.cc";
 pub const ORIGINAL_LINES: u32 = 482;

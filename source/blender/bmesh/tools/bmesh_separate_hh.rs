@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_separate.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! Declaration only, mirroring the header: disconnect every face matching
-//! a filter from all other faces, so the two sets share no vertices/edges.
-//! The `void *user_data` + function-pointer pair upstream becomes a
-//! borrowed `FnMut` closure here; the implementation lives in the
-//! companion `bmesh_separate_cc` port.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_separate.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// Declaration only, mirroring the header: disconnect every face matching
+// a filter from all other faces, so the two sets share no vertices/edges.
+// The `void *user_data` + function-pointer pair upstream becomes a
+// borrowed `FnMut` closure here; the implementation lives in the
+// companion `bmesh_separate_cc` port.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_separate.hh";
 pub const ORIGINAL_LINES: u32 = 21;

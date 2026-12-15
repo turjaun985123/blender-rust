@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/tools/bmesh_bisect_plane.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! The header declares `BM_mesh_bisect_plane`: cut geometry with a plane
-//! by splitting edges that span the plane and then splitting the faces
-//! along the resulting on-plane vertices. This port keeps the plane
-//! representation (`[a, b, c, d]` with `a*x + b*y + c*z + d = 0`, normal
-//! assumed normalized as upstream) and bundles the remaining arguments
-//! into [`BisectPlaneParams`].
+// Rust port of upstream Blender file
+// `source/blender/bmesh/tools/bmesh_bisect_plane.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// The header declares `BM_mesh_bisect_plane`: cut geometry with a plane
+// by splitting edges that span the plane and then splitting the faces
+// along the resulting on-plane vertices. This port keeps the plane
+// representation (`[a, b, c, d]` with `a*x + b*y + c*z + d = 0`, normal
+// assumed normalized as upstream) and bundles the remaining arguments
+// into [`BisectPlaneParams`].
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_bisect_plane.hh";

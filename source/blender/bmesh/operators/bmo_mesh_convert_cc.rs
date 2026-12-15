@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_mesh_convert.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Thin operator wrappers converting between a Mesh datablock and a BMesh:
-//! `mesh_to_bmesh` (honouring `use_shapekey` + the object's active shape
-//! key, clamping `shapenr` afterwards), `object_load_bmesh` (load the
-//! object's mesh into the BMesh), and `bmesh_to_mesh` (write back with
-//! object remap calculation).
-//! Omissions: DNA Object/Mesh/Key datablocks, CustomData layers, and the
-//! real `BM_mesh_bm_from_me` / `BM_mesh_bm_to_me` conversions in
-//! bmesh_mods; this port models the data shapes (positions, edges, polygon
-//! loops, shape keys, remap tables) and the operators' own logic —
-//! clamping, shape-key selection, loop/edge reconstruction, remap build —
-//! on self-contained types.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_mesh_convert.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Thin operator wrappers converting between a Mesh datablock and a BMesh:
+// `mesh_to_bmesh` (honouring `use_shapekey` + the object's active shape
+// key, clamping `shapenr` afterwards), `object_load_bmesh` (load the
+// object's mesh into the BMesh), and `bmesh_to_mesh` (write back with
+// object remap calculation).
+// Omissions: DNA Object/Mesh/Key datablocks, CustomData layers, and the
+// real `BM_mesh_bm_from_me` / `BM_mesh_bm_to_me` conversions in
+// bmesh_mods; this port models the data shapes (positions, edges, polygon
+// loops, shape keys, remap tables) and the operators' own logic —
+// clamping, shape-key selection, loop/edge reconstruction, remap build —
+// on self-contained types.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_mesh_convert.cc";

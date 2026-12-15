@@ -1,26 +1,26 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/tools/bmesh_bisect_plane.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Cut geometry in half with a plane. Following the upstream strategy:
-//! first split every (tagged, if requested) edge whose endpoints lie on
-//! opposite sides of the plane, creating on-plane vertices; then split
-//! each affected face along its on-plane vertices. The only complex
-//! case is an n-gon crossing the plane several times, handled by
-//! sorting the on-plane vertices across the face and cutting between
-//! alternate pairs (see `bm_face_bisect_verts`).
-//!
-//! The mesh here is a self-contained index-based model (verts, edges,
-//! polygon faces) standing in for `BMesh`; element tags and operator
-//! flags (`oflag`) are fields instead of header bits. Unlike upstream,
-//! which reuses the tag bit as scratch space (center/stack/cut marks)
-//! and clobbers caller tags, this port keeps scratch state in hash sets
-//! and preserves tags.
-//!
-//! Omissions (hence `written-partial`): loop custom-data interpolation
-//! (UVs etc.) on split edges/faces — new elements inherit material, tag
-//! and flags from their parent only; there is no custom-data layer model
-//! in this file.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/tools/bmesh_bisect_plane.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Cut geometry in half with a plane. Following the upstream strategy:
+// first split every (tagged, if requested) edge whose endpoints lie on
+// opposite sides of the plane, creating on-plane vertices; then split
+// each affected face along its on-plane vertices. The only complex
+// case is an n-gon crossing the plane several times, handled by
+// sorting the on-plane vertices across the face and cutting between
+// alternate pairs (see `bm_face_bisect_verts`).
+//
+// The mesh here is a self-contained index-based model (verts, edges,
+// polygon faces) standing in for `BMesh`; element tags and operator
+// flags (`oflag`) are fields instead of header bits. Unlike upstream,
+// which reuses the tag bit as scratch space (center/stack/cut marks)
+// and clobbers caller tags, this port keeps scratch state in hash sets
+// and preserves tags.
+//
+// Omissions (hence `written-partial`): loop custom-data interpolation
+// (UVs etc.) on split edges/faces — new elements inherit material, tag
+// and flags from their parent only; there is no custom-data layer model
+// in this file.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_bisect_plane.cc";

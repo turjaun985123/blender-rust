@@ -1,31 +1,31 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/tools/bmesh_boolean.cc` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Main functions for boolean on a mesh (used by the tool and modifier).
-//! Upstream this file is an adapter: it converts the `BMesh` plus a
-//! caller-supplied triangulation into the exact-arithmetic
-//! `meshintersect` kernel (`BLI_mesh_boolean`, GMP rationals), then
-//! applies the output mesh back, reusing original verts/faces where
-//! possible, keeping hidden and wire geometry, and tagging intersection
-//! edges. That adapter logic is ported faithfully here over a
-//! self-contained index-based mesh model.
-//!
-//! The kernel itself is *not* in this upstream file; where upstream
-//! calls `boolean_mesh`, this port substitutes a floating-point kernel
-//! of its own: triangles are split by the planes of triangles they
-//! intersect, and each fragment is classified inside/outside the other
-//! operand by generalized winding number. Hence `written-partial`:
-//! - no exact rational arithmetic (upstream requires GMP; without it
-//!   upstream returns `false` and does nothing);
-//! - coplanar overlapping faces are not resolved exactly (winding
-//!   number ~0.5 there; a keep/drop heuristic is used);
-//! - only two operands (upstream's adapter also only exposes two,
-//!   though its kernel is n-ary);
-//! - loop custom-data interpolation (UVs) on new faces is omitted;
-//!   material and selection are copied from the original face;
-//! - candidate triangle pairs are found by an O(n^2) scan with bounding
-//!   box rejection instead of a BVH.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/tools/bmesh_boolean.cc` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Main functions for boolean on a mesh (used by the tool and modifier).
+// Upstream this file is an adapter: it converts the `BMesh` plus a
+// caller-supplied triangulation into the exact-arithmetic
+// `meshintersect` kernel (`BLI_mesh_boolean`, GMP rationals), then
+// applies the output mesh back, reusing original verts/faces where
+// possible, keeping hidden and wire geometry, and tagging intersection
+// edges. That adapter logic is ported faithfully here over a
+// self-contained index-based mesh model.
+//
+// The kernel itself is *not* in this upstream file; where upstream
+// calls `boolean_mesh`, this port substitutes a floating-point kernel
+// of its own: triangles are split by the planes of triangles they
+// intersect, and each fragment is classified inside/outside the other
+// operand by generalized winding number. Hence `written-partial`:
+// - no exact rational arithmetic (upstream requires GMP; without it
+//   upstream returns `false` and does nothing);
+// - coplanar overlapping faces are not resolved exactly (winding
+//   number ~0.5 there; a keep/drop heuristic is used);
+// - only two operands (upstream's adapter also only exposes two,
+//   though its kernel is n-ary);
+// - loop custom-data interpolation (UVs) on new faces is omitted;
+//   material and selection are copied from the original face;
+// - candidate triangle pairs are found by an O(n^2) scan with bounding
+//   box rejection instead of a BVH.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_boolean.cc";

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file
-//! `source/blender/bmesh/intern/bmesh_mesh_normals.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! Normal-calculation API declarations. Element types come from
-//! `bmesh_class.hh`; minimal index-addressed local copies keep this file
-//! self-contained, with miniature implementations of the core entry
-//! points. The full port (loop-normal fans, custom normals, lnor spaces)
-//! is `bmesh_mesh_normals_cc.rs`.
+// Rust port of upstream Blender file
+// `source/blender/bmesh/intern/bmesh_mesh_normals.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// Normal-calculation API declarations. Element types come from
+// `bmesh_class.hh`; minimal index-addressed local copies keep this file
+// self-contained, with miniature implementations of the core entry
+// points. The full port (loop-normal fans, custom normals, lnor spaces)
+// is `bmesh_mesh_normals_cc.rs`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_normals.hh";

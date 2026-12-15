@@ -1,12 +1,12 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_circularize.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Circularize boundary chains: Newell plane, Gauss-Newton least-squares
-//! or contract (inside) circle fit, regular/irregular targets, factor,
-//! custom radius, rotation, axis locks, mirror-plane handling, inner
-//! loop falloff, projection back onto the mesh. Omissions: BVH nearest
-//! search (brute-force triangles here), edgeloop discovery (chains are
-//! supplied / extracted from boundary edges), tessellation cache.
-//! No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_circularize.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Circularize boundary chains: Newell plane, Gauss-Newton least-squares
+// or contract (inside) circle fit, regular/irregular targets, factor,
+// custom radius, rotation, axis locks, mirror-plane handling, inner
+// loop falloff, projection back onto the mesh. Omissions: BVH nearest
+// search (brute-force triangles here), edgeloop discovery (chains are
+// supplied / extracted from boundary edges), tessellation cache.
+// No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_circularize.cc";
 pub const ORIGINAL_LINES: u32 = 795;
 pub const STATUS: &str = "written-partial";

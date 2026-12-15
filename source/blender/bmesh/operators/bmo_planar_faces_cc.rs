@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_planar_faces.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Iteratively flatten 4+-sided faces: each keeps its original
-//! median-weighted centre and normal as a fixed plane; vertices project
-//! onto their faces' planes, projections average per vertex, positions move
-//! by `factor` towards the average. Faces touching moved verts re-queue;
-//! early-out when nothing moves beyond epsilon. Triangles skipped.
-//! Omissions: operator slot plumbing / BMesh flags; algorithm reproduced on
-//! a self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_planar_faces.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Iteratively flatten 4+-sided faces: each keeps its original
+// median-weighted centre and normal as a fixed plane; vertices project
+// onto their faces' planes, projections average per vertex, positions move
+// by `factor` towards the average. Faces touching moved verts re-queue;
+// early-out when nothing moves beyond epsilon. Triangles skipped.
+// Omissions: operator slot plumbing / BMesh flags; algorithm reproduced on
+// a self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_planar_faces.cc";

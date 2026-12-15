@@ -1,10 +1,10 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_wireframe.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//!
-//! Declaration only, mirroring the header: build a solid wireframe from
-//! connected faces (behaviour matches the solidify modifier's wireframe
-//! mode). The fifteen upstream parameters become one struct. The
-//! implementation lives in the companion `bmesh_wireframe_cc` port.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_wireframe.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+//
+// Declaration only, mirroring the header: build a solid wireframe from
+// connected faces (behaviour matches the solidify modifier's wireframe
+// mode). The fifteen upstream parameters become one struct. The
+// implementation lives in the companion `bmesh_wireframe_cc` port.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_wireframe.hh";
 pub const ORIGINAL_LINES: u32 = 39;

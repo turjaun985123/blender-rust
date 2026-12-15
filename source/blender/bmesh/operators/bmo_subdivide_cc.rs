@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_subdivide.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Edge subdivision on a local indexed mesh: selected edges are multicut
-//! into `cuts + 1` segments (per-edge percent override for single cuts),
-//! then each face is re-tessellated by pattern — quad 1/2/3/4-edge splits
-//! (path, inner-vert and fan variants for 2 edges), triangle 1/3-edge
-//! splits, n-gon fan/grid fill — with optional smoothing toward the
-//! neighbour average (falloff shapes), fractal random displacement
-//! (seeded), displacement along normals, and sphere projection.
-//! `bisect_edges` cuts each selected edge once at its percent.
-//! Omissions: BMOperator slot plumbing, custom patterns, shape-key and
-//! custom-data interpolation, exact upstream pattern vertex placement for
-//! grid-fill corner types beyond the named modes.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_subdivide.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Edge subdivision on a local indexed mesh: selected edges are multicut
+// into `cuts + 1` segments (per-edge percent override for single cuts),
+// then each face is re-tessellated by pattern — quad 1/2/3/4-edge splits
+// (path, inner-vert and fan variants for 2 edges), triangle 1/3-edge
+// splits, n-gon fan/grid fill — with optional smoothing toward the
+// neighbour average (falloff shapes), fractal random displacement
+// (seeded), displacement along normals, and sphere projection.
+// `bisect_edges` cuts each selected edge once at its percent.
+// Omissions: BMOperator slot plumbing, custom patterns, shape-key and
+// custom-data interpolation, exact upstream pattern vertex placement for
+// grid-fill corner types beyond the named modes.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_subdivide.cc";

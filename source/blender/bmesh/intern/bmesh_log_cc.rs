@@ -1,21 +1,21 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_log.cc`
-//! (commit 7d892b4e). Write-only conversion: tests are written but not run.
-//!
-//! The BMLog stores undo/redo steps as a BMesh is modified, recording only
-//! changes: adding/removing vertices and faces, moving vertices, setting
-//! vertex paint-mask values and hflags. Only triangles are supported.
-//!
-//! Local model: elements live in `Option` slots (killed elements leave
-//! holes, restored elements take new slots, exactly as upstream element
-//! pointers change across undo/redo). Each live vert/face has a unique
-//! `u32` ID from the unused-ID pool; log entries key their records by ID.
-//! This `.cc` port additionally models edges: restoring a face recreates
-//! its edges, and unmaking a face kills edges left wire, as upstream.
-//! The paint-mask custom-data offset is carried as `cd_vert_mask_offset`
-//! (`-1` = no layer); the single mask layer is stored on the vertex.
-//! Entry allocation pools upstream (`Pool<BMLogVert>` plus allocated
-//! lists) become owned map values plus allocation counters used by the
-//! entry-free consistency check.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_log.cc`
+// (commit 7d892b4e). Write-only conversion: tests are written but not run.
+//
+// The BMLog stores undo/redo steps as a BMesh is modified, recording only
+// changes: adding/removing vertices and faces, moving vertices, setting
+// vertex paint-mask values and hflags. Only triangles are supported.
+//
+// Local model: elements live in `Option` slots (killed elements leave
+// holes, restored elements take new slots, exactly as upstream element
+// pointers change across undo/redo). Each live vert/face has a unique
+// `u32` ID from the unused-ID pool; log entries key their records by ID.
+// This `.cc` port additionally models edges: restoring a face recreates
+// its edges, and unmaking a face kills edges left wire, as upstream.
+// The paint-mask custom-data offset is carried as `cd_vert_mask_offset`
+// (`-1` = no layer); the single mask layer is stored on the vertex.
+// Entry allocation pools upstream (`Pool<BMLogVert>` plus allocated
+// lists) become owned map values plus allocation counters used by the
+// entry-free consistency check.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Declarations for the three BMesh decimators: collapse, un-subdivide
-//! and planar dissolve. Implementations live in the matching `_cc` ports;
-//! this header port carries the parameter types and the mesh trait they
-//! operate on, so callers do not depend on a concrete mesh layout.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Declarations for the three BMesh decimators: collapse, un-subdivide
+// and planar dissolve. Implementations live in the matching `_cc` ports;
+// this header port carries the parameter types and the mesh trait they
+// operate on, so callers do not depend on a concrete mesh layout.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_decimate.hh";
 pub const ORIGINAL_LINES: u32 = 59;

@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_create.cc`.
-//! Status: written-partial (written, unverified; no build run).
-//! Contextual create (F-key): 2 verts -> edge; edge ring + one free vert
-//! -> two edges then fill; edgenet/edgeloop cycle fill; dissolve shared
-//! faces; vertex-cloud ngon sorted radially. Omissions: upstream
-//! sub-operators (edgenet_prepare/fill, dissolve_faces, edgeloop_fill)
-//! are reduced to cycle extraction / pairwise face merge here, and
-//! attribute copying is not modelled. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_create.cc`.
+// Status: written-partial (written, unverified; no build run).
+// Contextual create (F-key): 2 verts -> edge; edge ring + one free vert
+// -> two edges then fill; edgenet/edgeloop cycle fill; dissolve shared
+// faces; vertex-cloud ngon sorted radially. Omissions: upstream
+// sub-operators (edgenet_prepare/fill, dissolve_faces, edgeloop_fill)
+// are reduced to cycle extraction / pairwise face merge here, and
+// attribute copying is not modelled. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_create.cc";
 pub const ORIGINAL_LINES: u32 = 299;
 pub const STATUS: &str = "written-partial";

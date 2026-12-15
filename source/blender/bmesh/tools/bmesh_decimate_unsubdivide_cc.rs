@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_unsubdivide.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Grid un-subdivide: classify vertices by topology (interior/boundary
-//! fan, interior/wire chain), tag an alternating checkerboard of the
-//! eligible ones by flood fill, and dissolve the tagged set. Each
-//! iteration roughly halves grid density. Duplicate-face checks guard
-//! fan dissolves; they run at dissolve time, not when tagging, since
-//! topology changes as neighbours dissolve.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_decimate_unsubdivide.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Grid un-subdivide: classify vertices by topology (interior/boundary
+// fan, interior/wire chain), tag an alternating checkerboard of the
+// eligible ones by flood fill, and dissolve the tagged set. Each
+// iteration roughly halves grid density. Duplicate-face checks guard
+// fan dissolves; they run at dissolve time, not when tagging, since
+// topology changes as neighbours dissolve.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_decimate_unsubdivide.cc";
 pub const ORIGINAL_LINES: u32 = 573;

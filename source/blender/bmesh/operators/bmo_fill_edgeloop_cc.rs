@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_edgeloop.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Fill discrete edge loop(s) with faces: the input edges must form one or
-//! more closed loops (unique vert count == edge count, every vert touched
-//! by exactly two input edges); each loop becomes one ngon unless an
-//! identical face already exists. New faces take `mat_nr` / `use_smooth`.
-//! Omissions: operator slot plumbing / BMesh flags; algorithm reproduced
-//! on a self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_fill_edgeloop.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Fill discrete edge loop(s) with faces: the input edges must form one or
+// more closed loops (unique vert count == edge count, every vert touched
+// by exactly two input edges); each loop becomes one ngon unless an
+// identical face already exists. New faces take `mat_nr` / `use_smooth`.
+// Omissions: operator slot plumbing / BMesh flags; algorithm reproduced
+// on a self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_fill_edgeloop.cc";

@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_core.hh` (commit 7d892b4e).
-//! Core create/kill/kernel API declarations with working implementations
-//! over the local arena model. Omitted: multires (`mdisp`) flip data in
-//! loop-reverse, face holes, CustomData copy-map plumbing (data blocks
-//! are copied whole).
+// Rust port of `source/blender/bmesh/intern/bmesh_core.hh` (commit 7d892b4e).
+// Core create/kill/kernel API declarations with working implementations
+// over the local arena model. Omitted: multires (`mdisp`) flip data in
+// loop-reverse, face holes, CustomData copy-map plumbing (data blocks
+// are copied whole).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_core.hh";

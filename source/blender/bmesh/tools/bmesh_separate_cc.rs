@@ -1,18 +1,18 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_separate.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//!
-//! Disconnects the faces matched by a filter from all other faces, so
-//! the two sets share no vertices (and therefore no edges).
-//!
-//! Omissions / model differences: this port is self-contained, so it
-//! carries its own minimal mesh (vertices + polygonal faces) instead of
-//! the real BMesh. There are no explicit edge/loop objects, disk/radial
-//! cycles or custom-data layers: upstream's radial scan collecting the
-//! loops to split (`BM_face_loop_separate_multi`) becomes a scan of the
-//! matched faces for the shared vertex, and a duplicated vertex copies
-//! position and tag only. The filter is evaluated once per face and
-//! cached, where upstream re-evaluates it during the radial scan, so a
-//! filter with side effects / changing answers behaves differently.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_separate.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+//
+// Disconnects the faces matched by a filter from all other faces, so
+// the two sets share no vertices (and therefore no edges).
+//
+// Omissions / model differences: this port is self-contained, so it
+// carries its own minimal mesh (vertices + polygonal faces) instead of
+// the real BMesh. There are no explicit edge/loop objects, disk/radial
+// cycles or custom-data layers: upstream's radial scan collecting the
+// loops to split (`BM_face_loop_separate_multi`) becomes a scan of the
+// matched faces for the shared vertex, and a duplicated vertex copies
+// position and tag only. The filter is evaluated once per face and
+// cached, where upstream re-evaluates it during the radial scan, so a
+// filter with side effects / changing answers behaves differently.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_separate.cc";
 pub const ORIGINAL_LINES: u32 = 110;

@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tests/bmesh_core_test.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! The single upstream gtest (`BMeshCoreTest.BMVertCreate`) ported against a
-//! minimal local mesh model: vertex creation with/without coordinates, zero
-//! normal, element type/flags, custom float layer copied from an example
-//! vertex while the select flag is not, and element counting.
-//! Omissions: gtest fixture/`BlenderGTestBase`, tool-flag allocation, full
-//! CustomData layer system (one float layer stands in for it).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/tests/bmesh_core_test.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// The single upstream gtest (`BMeshCoreTest.BMVertCreate`) ported against a
+// minimal local mesh model: vertex creation with/without coordinates, zero
+// normal, element type/flags, custom float layer copied from an example
+// vertex while the select flag is not, and element counting.
+// Omissions: gtest fixture/`BlenderGTestBase`, tool-flag allocation, full
+// CustomData layer system (one float layer stands in for it).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tests/bmesh_core_test.cc";

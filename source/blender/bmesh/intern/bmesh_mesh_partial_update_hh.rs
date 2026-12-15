@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_partial_update.hh`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
-//! Cached vertex/face sets for partial normal/tessellation updates.
-//! Elements are indices into the mesh's vertex/face arrays (upstream
-//! stores `BMVert *`/`BMFace *`); creation lives in the `.cc` port.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_mesh_partial_update.hh`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified; no build run).
+// Cached vertex/face sets for partial normal/tessellation updates.
+// Elements are indices into the mesh's vertex/face arrays (upstream
+// stores `BMVert *`/`BMFace *`); creation lives in the `.cc` port.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_mesh_partial_update.hh";

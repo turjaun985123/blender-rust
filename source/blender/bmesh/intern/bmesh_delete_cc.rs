@@ -1,8 +1,8 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_delete.cc` (commit 7d892b4e).
-//! Deletion implementations for all `DEL_*` contexts, hflag and
-//! operator-flag variants. Omitted: upstream's exact tag-propagation
-//! order for `DEL_FACES_KEEP_BOUNDARY` edge cases with non-manifold
-//! boundaries (boundary edges/verts are kept, as specified).
+// Rust port of `source/blender/bmesh/intern/bmesh_delete.cc` (commit 7d892b4e).
+// Deletion implementations for all `DEL_*` contexts, hflag and
+// operator-flag variants. Omitted: upstream's exact tag-propagation
+// order for `DEL_FACES_KEEP_BOUNDARY` edge cases with non-manifold
+// boundaries (boundary edges/verts are kept, as specified).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_delete.cc";

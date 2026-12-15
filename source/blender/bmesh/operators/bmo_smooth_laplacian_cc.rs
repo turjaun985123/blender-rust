@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_smooth_laplacian.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Cotangent-weighted Laplacian smoothing as a linear system: boundary
-//! edges get inverse-length weights, selected faces contribute cotangent
-//! weights per loop corner, ring areas and per-vertex weight sums are
-//! accumulated, the diagonal encodes lambda (interior) or lambda_border
-//! (boundary), and the solution is validated against edge-length change
-//! limits (1.8x / 0.15x) before being applied, with optional volume
-//! preservation by uniform rescale. Eigen's least-squares solver is
-//! replaced by dense Gaussian elimination over the unlocked (selected)
-//! vertices; locked vertices keep their positions as Dirichlet data
-//! folded into the right-hand side.
-//! Omissions: BMOperator slot plumbing, Eigen sparse solver.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_smooth_laplacian.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Cotangent-weighted Laplacian smoothing as a linear system: boundary
+// edges get inverse-length weights, selected faces contribute cotangent
+// weights per loop corner, ring areas and per-vertex weight sums are
+// accumulated, the diagonal encodes lambda (interior) or lambda_border
+// (boundary), and the solution is validated against edge-length change
+// limits (1.8x / 0.15x) before being applied, with optional volume
+// preservation by uniform rescale. Eigen's least-squares solver is
+// replaced by dense Gaussian elimination over the unlocked (selected)
+// vertices; locked vertices keep their positions as Dirichlet data
+// folded into the right-hand side.
+// Omissions: BMOperator slot plumbing, Eigen sparse solver.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_smooth_laplacian.cc";

@@ -1,9 +1,9 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_uv.hh` (commit 7d892b4e).
-//! Write-only conversion: tests are written but not run in this wave.
-//!
-//! UV queries over a face's loops. Implementation is
-//! `bmesh_query_uv_cc.rs`. A `cd_loop_uv_offset` of -1 means "no layer",
-//! exactly as upstream; offsets index the loop custom-data block.
+// Rust port of upstream Blender file `source/blender/bmesh/intern/bmesh_query_uv.hh` (commit 7d892b4e).
+// Write-only conversion: tests are written but not run in this wave.
+//
+// UV queries over a face's loops. Implementation is
+// `bmesh_query_uv_cc.rs`. A `cd_loop_uv_offset` of -1 means "no layer",
+// exactly as upstream; offsets index the loop custom-data block.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_query_uv.hh";

@@ -1,10 +1,10 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_core.cc` (commit 7d892b4e).
-//! Core topology kernels: create/kill, splice, join/split/separate/
-//! unglue, double-geometry checks, element validation. Implemented over
-//! arena ids with cycle rebuilds. Omitted: multires mdisp flipping,
-//! face holes, systag api-flag bookkeeping beyond the checks below,
-//! exact upstream error-flag bit values in `bmesh_elem_check` (same
-//! conditions, local bits).
+// Rust port of `source/blender/bmesh/intern/bmesh_core.cc` (commit 7d892b4e).
+// Core topology kernels: create/kill, splice, join/split/separate/
+// unglue, double-geometry checks, element validation. Implemented over
+// arena ids with cycle rebuilds. Omitted: multires mdisp flipping,
+// face holes, systag api-flag bookkeeping beyond the checks below,
+// exact upstream error-flag bit values in `bmesh_elem_check` (same
+// conditions, local bits).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_core.cc";

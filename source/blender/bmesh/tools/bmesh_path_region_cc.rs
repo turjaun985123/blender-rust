@@ -1,11 +1,11 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.cc`.
-//! Upstream commit: 7d892b4e. Status: written (written, unverified).
-//! Region defined by the shortest path(s) between two elements
-//! (unordered). Breadth-first topological depths are computed from
-//! both endpoints; an element is in the region when the summed depths
-//! of its vertices are below the pass count needed to connect them,
-//! i.e. it lies on some shortest path. Chains of two-edge manifold
-//! vertices are treated as a single edge.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region.cc`.
+// Upstream commit: 7d892b4e. Status: written (written, unverified).
+// Region defined by the shortest path(s) between two elements
+// (unordered). Breadth-first topological depths are computed from
+// both endpoints; an element is in the region when the summed depths
+// of its vertices are below the pass count needed to connect them,
+// i.e. it lies on some shortest path. Chains of two-edge manifold
+// vertices are treated as a single edge.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_region.cc";
 pub const ORIGINAL_LINES: u32 = 482;

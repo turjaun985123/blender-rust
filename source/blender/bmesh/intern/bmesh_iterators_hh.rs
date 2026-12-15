@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/intern/bmesh_iterators.hh` (commit 7d892b4e).
-//! Iterator types, htype map, `BMIter` state and counting/bitmap API.
-//! Macros (`BM_ITER_MESH` etc.) become `BMIter` + `Iterator`.
+// Rust port of `source/blender/bmesh/intern/bmesh_iterators.hh` (commit 7d892b4e).
+// Iterator types, htype map, `BMIter` state and counting/bitmap API.
+// Macros (`BM_ITER_MESH` etc.) become `BMIter` + `Iterator`.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/intern/bmesh_iterators.hh";

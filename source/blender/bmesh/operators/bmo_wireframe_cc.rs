@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_wireframe.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Upstream tags input faces and delegates to `BM_mesh_wireframe` with
-//! thickness/offset/replace/boundary/even/relative/crease parameters. That
-//! builder lives in `tools/bmesh_wireframe` upstream; here a solid
-//! wireframe is built directly on a local indexed mesh: each selected
-//! face edge becomes a prism (box strip) of the given thickness centred
-//! per `offset` (-1..1 across the face plane normal), optionally
-//! replacing the original faces, optionally including boundary edges,
-//! with crease weight recorded per generated edge when requested.
-//! Omissions: BMOperator slot plumbing, even/relative offset solving,
-//! material index, vertex-group weights, mitered corner joins (prisms
-//! overlap at corners instead).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_wireframe.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Upstream tags input faces and delegates to `BM_mesh_wireframe` with
+// thickness/offset/replace/boundary/even/relative/crease parameters. That
+// builder lives in `tools/bmesh_wireframe` upstream; here a solid
+// wireframe is built directly on a local indexed mesh: each selected
+// face edge becomes a prism (box strip) of the given thickness centred
+// per `offset` (-1..1 across the face plane normal), optionally
+// replacing the original faces, optionally including boundary edges,
+// with crease weight recorded per generated edge when requested.
+// Omissions: BMOperator slot plumbing, even/relative offset solving,
+// material index, vertex-group weights, mitered corner joins (prisms
+// overlap at corners instead).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_wireframe.cc";

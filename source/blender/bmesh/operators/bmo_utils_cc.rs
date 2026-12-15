@@ -1,16 +1,16 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_utils.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Utility operators on a local indexed mesh with per-corner UV/color
-//! layers: create vert, transform (with space matrix conjugation and
-//! shape-key positions), translate/scale/rotate wrappers, reverse faces,
-//! flip quad tessellation, region extend expand/contract (face and vert
-//! modes, face-step variants, wire edges, hidden elements), smooth vert
-//! (neighbour average, factor, mirror clipping, axis toggles), and
-//! rotate/reverse UVs and colors per face.
-//! Omissions: BMOperator slot plumbing, multires displacement flipping,
-//! color layer type variants (float RGBA only), error raising for a bad
-//! color index (returns `Err` instead).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_utils.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Utility operators on a local indexed mesh with per-corner UV/color
+// layers: create vert, transform (with space matrix conjugation and
+// shape-key positions), translate/scale/rotate wrappers, reverse faces,
+// flip quad tessellation, region extend expand/contract (face and vert
+// modes, face-step variants, wire edges, hidden elements), smooth vert
+// (neighbour average, factor, mirror clipping, axis toggles), and
+// rotate/reverse UVs and colors per face.
+// Omissions: BMOperator slot plumbing, multires displacement flipping,
+// color layer type variants (float RGBA only), error raising for a bad
+// color index (returns `Err` instead).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_utils.cc";

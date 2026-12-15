@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region_uv.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Region defined by the shortest path(s) between two UV elements.
-//! Same two-sided breadth-first depth method as the mesh path region,
-//! but walking loops: depth flushes across loops that share a vertex
-//! and UV, so UV seams bound the region. Chains of two-edge manifold
-//! vertices are treated as a single edge.
-//! Omissions: loops carry UVs directly (no custom-data offset); the
-//! face variant flushes the face filter to loops, where upstream
-//! flushes it to vertices and leaves loop tags stale.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_path_region_uv.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Region defined by the shortest path(s) between two UV elements.
+// Same two-sided breadth-first depth method as the mesh path region,
+// but walking loops: depth flushes across loops that share a vertex
+// and UV, so UV seams bound the region. Chains of two-edge manifold
+// vertices are treated as a single edge.
+// Omissions: loops carry UVs directly (no custom-data offset); the
+// face variant flushes the face filter to loops, where upstream
+// flushes it to vertices and leaves loop tags stale.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_path_region_uv.cc";
 pub const ORIGINAL_LINES: u32 = 505;

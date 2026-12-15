@@ -1,6 +1,6 @@
-//! Rust port of `source/blender/bmesh/bmesh.hh` (commit 7d892b4e).
-//! Umbrella header: module documentation plus the list of public
-//! sub-headers it re-exports, and the naming/slot conventions as data.
+// Rust port of `source/blender/bmesh/bmesh.hh` (commit 7d892b4e).
+// Umbrella header: module documentation plus the list of public
+// sub-headers it re-exports, and the naming/slot conventions as data.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/bmesh.hh";

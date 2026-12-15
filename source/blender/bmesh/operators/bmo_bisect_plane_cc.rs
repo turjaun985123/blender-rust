@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/bmesh/operators/bmo_bisect_plane.cc`.
-//! Status: written (written, unverified; no build run).
-//! Wrapper around the bisect engine (`BM_mesh_bisect_plane`): build the
-//! plane, tag input geom, delegate the cut, optionally delete verts
-//! strictly outside/inside (offset by `dist`), collect outputs.
-//! Zero normal cancels. No copied upstream code.
+// Rust port of upstream `source/blender/bmesh/operators/bmo_bisect_plane.cc`.
+// Status: written (written, unverified; no build run).
+// Wrapper around the bisect engine (`BM_mesh_bisect_plane`): build the
+// plane, tag input geom, delegate the cut, optionally delete verts
+// strictly outside/inside (offset by `dist`), collect outputs.
+// Zero normal cancels. No copied upstream code.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_bisect_plane.cc";
 pub const ORIGINAL_LINES: u32 = 99;
 pub const STATUS: &str = "written";

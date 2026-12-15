@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
-//! Edge split: duplicate vertices along tagged edges so the face fans
-//! on either side no longer share vertices (or edges).
-//! Omissions: no custom-data layers (vertex copies inherit position,
-//! tag and selection only); selection history is a plain element list
-//! instead of `BMEditSelection` records. The separation itself is done
-//! in one rebuild pass rather than upstream's per-vertex kernel calls,
-//! with the same result: fans connected only through split edges get
-//! distinct vertex copies, and split edges become one edge per side.
+// Rust port of upstream Blender file `source/blender/bmesh/tools/bmesh_edgesplit.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified).
+// Edge split: duplicate vertices along tagged edges so the face fans
+// on either side no longer share vertices (or edges).
+// Omissions: no custom-data layers (vertex copies inherit position,
+// tag and selection only); selection history is a plain element list
+// instead of `BMEditSelection` records. The separation itself is done
+// in one rebuild pass rather than upstream's per-vertex kernel calls,
+// with the same result: fans connected only through split edges get
+// distinct vertex copies, and split edges become one edge per side.
 
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/tools/bmesh_edgesplit.cc";
 pub const ORIGINAL_LINES: u32 = 120;

@@ -1,15 +1,15 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_flatten.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Flatten vertices onto a plane per connected group: face groups first
-//! (edges of grouped faces are consumed), then remaining edge-only groups.
-//! Plane normal by `method`: best-fit (point-cloud covariance smallest
-//! eigenvector), average area-weighted face normal, or view direction;
-//! centre is the vertex centroid (best-fit centre for best-fit). Verts move
-//! by `factor` towards their projection, honouring axis locks. Normal
-//! method with no faces falls back to best-fit.
-//! Omissions: operator slot plumbing; group calculation reproduced via
-//! union-find over shared edges (faces) / shared verts (edges).
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_flatten.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Flatten vertices onto a plane per connected group: face groups first
+// (edges of grouped faces are consumed), then remaining edge-only groups.
+// Plane normal by `method`: best-fit (point-cloud covariance smallest
+// eigenvector), average area-weighted face normal, or view direction;
+// centre is the vertex centroid (best-fit centre for best-fit). Verts move
+// by `factor` towards their projection, honouring axis locks. Normal
+// method with no faces falls back to best-fit.
+// Omissions: operator slot plumbing; group calculation reproduced via
+// union-find over shared edges (faces) / shared verts (edges).
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_flatten.cc";

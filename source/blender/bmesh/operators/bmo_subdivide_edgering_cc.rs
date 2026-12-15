@@ -1,17 +1,17 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_subdivide_edgering.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Subdivide an edge ring: faces (len <= 4) containing at least two ring
-//! edges are sliced into `cuts + 1` strips across the ring; cut vertices
-//! on each ring edge are shared between adjacent faces. Interpolation
-//! modes: linear (straight), path (cubic Bezier whose handles come from
-//! the surface tangents at the ring edge endpoints, handle length by
-//! upstream's normal-dot rule), surface (Bezier plus smoothing toward
-//! the tangent plane scaled by `smooth`). Profile shape applies a
-//! symmetric falloff cache scaling displacement from the chord.
-//! Omissions: BMOperator slot plumbing, loop-pair ordering machinery for
-//! branching/non-quad rings (faces without exactly two ring edges are
-//! left unchanged), custom-data interpolation.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_subdivide_edgering.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Subdivide an edge ring: faces (len <= 4) containing at least two ring
+// edges are sliced into `cuts + 1` strips across the ring; cut vertices
+// on each ring edge are shared between adjacent faces. Interpolation
+// modes: linear (straight), path (cubic Bezier whose handles come from
+// the surface tangents at the ring edge endpoints, handle length by
+// upstream's normal-dot rule), surface (Bezier plus smoothing toward
+// the tangent plane scaled by `smooth`). Profile shape applies a
+// symmetric falloff cache scaling displacement from the chord.
+// Omissions: BMOperator slot plumbing, loop-pair ordering machinery for
+// branching/non-quad rings (faces without exactly two ring edges are
+// left unchanged), custom-data interpolation.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_subdivide_edgering.cc";

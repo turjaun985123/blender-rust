@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_mirror.cc`.
-//! Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
-//! Basic mirror: duplicate input geometry, scale the copy by -1 on `axis`
-//! (in the space given by `matrix`), optionally mirror UV layers, then weld
-//! duplicated verts whose originals lie within `merge_dist` of the mirror
-//! plane back onto those originals.
-//! Omissions: shape-key mirroring (`use_shapekey`), full custom-data copy,
-//! and operator slot plumbing; UVs are one layer per face loop here instead
-//! of N float2 layers, and `matrix` is applied as a plain 4x4 around the
-//! axis flip. Self-contained index mesh.
-//! Original behaviour reimplemented idiomatically; no copied upstream code.
+// Rust port of upstream Blender file `source/blender/bmesh/operators/bmo_mirror.cc`.
+// Upstream commit: 7d892b4e. Status: written-partial (written, unverified; no build run).
+// Basic mirror: duplicate input geometry, scale the copy by -1 on `axis`
+// (in the space given by `matrix`), optionally mirror UV layers, then weld
+// duplicated verts whose originals lie within `merge_dist` of the mirror
+// plane back onto those originals.
+// Omissions: shape-key mirroring (`use_shapekey`), full custom-data copy,
+// and operator slot plumbing; UVs are one layer per face loop here instead
+// of N float2 layers, and `matrix` is applied as a plain 4x4 around the
+// axis flip. Self-contained index mesh.
+// Original behaviour reimplemented idiomatically; no copied upstream code.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/bmesh/operators/bmo_mirror.cc";
