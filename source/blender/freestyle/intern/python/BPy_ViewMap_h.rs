@@ -1,18 +1,35 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/BPy_ViewMap.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Header declarations for ViewMap: type/wrapper descriptors over stand-ins, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/BPy_ViewMap.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 33;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Extern type object name declared here.
+pub const TYPE_NAME: &str = "ViewMap_Type";
+/// Wrapped struct declared here and its non-header fields, verbatim as descriptors.
+pub const STRUCT_NAME: &str = "BPy_ViewMap";
+pub const STRUCT_FIELDS: &[&str] = &["Freestyle::ViewMap *vm;"];
+pub const DECLARATIONS: &[&str] = &["ViewMap_Type", "ViewMap_Init"];
+/// Stand-in wrapper holding an optional wrapped-object id (borrowed or owned upstream).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BPy_ViewMap { pub inner: Option<u64>, pub borrowed: bool }
+impl BPy_ViewMap {
+    pub fn new(inner: u64) -> Self { Self { inner: Some(inner), borrowed: false } }
+    pub fn borrowed(inner: u64) -> Self { Self { inner: Some(inner), borrowed: true } }
+    pub fn is_initialized(&self) -> bool { self.inner.is_some() }
+}
+/// Mirrors the `BPy_ViewMap_Check` isinstance macro by type name.
+pub fn check_type(type_name: &str) -> bool { type_name == "ViewMap" }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BPy_ViewMap
+/// `ViewMap_Init(module)`: fails on a null module upstream.
+pub fn module_init(module_present: bool) -> Result<&'static str, String> {
+    if module_present { Ok("ViewMap") } else { Err("module is null".to_string()) } }
+
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn header_logic() {
+        assert_eq!(TYPE_NAME, "ViewMap_Type");
+        assert!(check_type("ViewMap")); assert!(!check_type("Other"));
+        assert!(BPy_ViewMap::new(1).is_initialized());
+        assert!(!BPy_ViewMap::default().is_initialized());
+    }
+}

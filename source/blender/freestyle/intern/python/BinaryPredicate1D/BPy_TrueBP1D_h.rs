@@ -1,18 +1,31 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/BinaryPredicate1D/BPy_TrueBP1D.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Header declarations for TrueBP1D: type/wrapper descriptors over stand-ins, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/BinaryPredicate1D/BPy_TrueBP1D.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 24;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Extern type object name declared here.
+pub const TYPE_NAME: &str = "TrueBP1D_Type";
+/// Wrapped struct declared here and its non-header fields, verbatim as descriptors.
+pub const STRUCT_NAME: &str = "BPy_TrueBP1D";
+pub const STRUCT_FIELDS: &[&str] = &["BPy_BinaryPredicate1D py_bp1D;"];
+pub const DECLARATIONS: &[&str] = &["TrueBP1D_Type"];
+/// Stand-in wrapper holding an optional wrapped-object id (borrowed or owned upstream).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BPy_TrueBP1D { pub inner: Option<u64>, pub borrowed: bool }
+impl BPy_TrueBP1D {
+    pub fn new(inner: u64) -> Self { Self { inner: Some(inner), borrowed: false } }
+    pub fn borrowed(inner: u64) -> Self { Self { inner: Some(inner), borrowed: true } }
+    pub fn is_initialized(&self) -> bool { self.inner.is_some() }
+}
+/// Mirrors the `BPy_TrueBP1D_Check` isinstance macro by type name.
+pub fn check_type(type_name: &str) -> bool { type_name == "TrueBP1D" }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] BPy_TrueBP1D
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn header_logic() {
+        assert_eq!(TYPE_NAME, "TrueBP1D_Type");
+        assert!(check_type("TrueBP1D")); assert!(!check_type("Other"));
+        assert!(BPy_TrueBP1D::new(1).is_initialized());
+        assert!(!BPy_TrueBP1D::default().is_initialized());
+    }
+}

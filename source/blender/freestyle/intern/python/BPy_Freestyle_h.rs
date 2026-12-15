@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/BPy_Freestyle.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Header declarations for BPy_Freestyle.h as descriptor tables over stand-ins, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/BPy_Freestyle.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 19;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// The `_freestyle` module created by `Freestyle_Init`.
+pub const MODULE_NAME: &str = "_freestyle";
+pub const DECLARATIONS: &[&str] = &["Freestyle_Init"];
+/// Module creation stand-in: fails only when creation itself fails upstream.
+pub fn freestyle_init(module_created: bool) -> Result<&'static str, String> {
+    if module_created { Ok(MODULE_NAME) } else { Err("module creation failed".to_string()) } }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn freestyle_header_logic() {
+        assert_eq!(freestyle_init(true).unwrap(), "_freestyle");
+        assert!(freestyle_init(false).is_err());
+    }
+}

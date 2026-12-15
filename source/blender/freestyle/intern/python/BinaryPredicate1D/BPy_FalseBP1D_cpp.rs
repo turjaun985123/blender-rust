@@ -1,18 +1,41 @@
-//! Scaffold stub for upstream Blender file `source/blender/freestyle/intern/python/BinaryPredicate1D/BPy_FalseBP1D.cpp`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Python binding for FalseBP1D: descriptor table plus logic over stand-ins, no CPython FFI.
 pub const ORIGINAL_PATH: &str = "source/blender/freestyle/intern/python/BinaryPredicate1D/BPy_FalseBP1D.cpp";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 86;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Method { pub name: &'static str, pub flags: &'static str }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct GetSet { pub name: &'static str, pub writable: bool }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PyTypeDescriptor { pub name: &'static str, pub base: &'static str, pub hierarchy: &'static str,
+    pub basetype: bool, pub methods: &'static [Method], pub getsets: &'static [GetSet],
+    pub type_constants: &'static [(&'static str, i64)], pub registered_types: &'static [&'static str] }
+pub const TYPE_DESCRIPTOR: PyTypeDescriptor = PyTypeDescriptor {
+    name: "FalseBP1D", base: "BinaryPredicate1D", hierarchy: ":class:`freestyle.types.BinaryPredicate1D` > :class:`FalseBP1D`", basetype: true,
+    methods: &[], getsets: &[],
+    type_constants: &[], registered_types: &[] };
+/// Mirrors the upstream `BPy_*_Check` isinstance test by type name (no CPython FFI).
+pub fn check_type(type_name: &str) -> bool { type_name == TYPE_DESCRIPTOR.name }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] FalseBP1D___init__
+/// Stand-in Interface1D summary the predicate compares.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Interface1DRec { pub length_2d: f64, pub shape_id: (i32, i32), pub gradient_norm: f64 }
+/// Binary predicate: always false. No constructor arguments upstream.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct FalseBP1D;
+impl FalseBP1D {
+    pub fn new() -> Self { Self }
+    pub fn call(&self, a: &Interface1DRec, b: &Interface1DRec) -> bool { let _ = (a, b); false }
+}
+
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn predicate_logic() {
+        assert_eq!(TYPE_DESCRIPTOR.name, "FalseBP1D");
+        assert_eq!(TYPE_DESCRIPTOR.base, "BinaryPredicate1D");
+        let a = Interface1DRec { length_2d: 1.0, shape_id: (1, 0), gradient_norm: 0.0 };
+        let b = Interface1DRec { length_2d: 2.0, shape_id: (1, 0), gradient_norm: 0.0 };
+        let _ = FalseBP1D::new().call(&a, &b);
+    }
+}
