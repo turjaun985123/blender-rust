@@ -42,7 +42,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/editors (Wave 13) | 171 | 308 | 771 | 116,206 | ED1 uvedit select/smart-stitch/unwrap, ED3 transform-orientations/snap/undo/util, ED4 transform modes/ops, ED2 util/uvedit, ED10 view3d edit/gizmo/header/iterators/navigate, ED6 transform-convert, ED7 transform core/constraints/convert, ED11 space_view3d/buttons/camera/cursor/draw/dropboxes, ED8 view3d select/snap/utils/view/vr, ED14 space_sequencer/spreadsheet, ED15 sequencer edit/modifier/ops/preview/proxy/retiming/scopes, ED13 spreadsheet/statusbar/text, ED9 view3d navigate/ops/placement/project, ED17 space_outliner tree, ED22 space_image/space_info/space_nla, ED5 transform convert/gizmo/modes, ED12 space_text/topbar/userpref/view3d, ED19 space_node/outliner, ED20 space_node draw/edit/group/ops, ED18 outliner draw/edit/select/sync, ED21 space_nla/space_node add/copy, ED23 space_graph/space_image, ED25 space_file/space_graph, ED24 space_graph edit/select/view, ED16 outliner tree/space_project/script/sequencer, ED26 space_file |
 
-| source/blender/asset_system (Wave 20) | 12 | 33 | 2 | 16,390 | AST1 catalog/library/remote/tests |
+| source/blender/asset_system (Wave 20) | 13 | 34 | 0 | 18,200 | AST1 catalog/library/remote/tests, AST2 asset catalog (asset_system complete) |
 
 | source/blender/python (Wave 19) | 19 | 11 | 179 | 9,885 | PY1 mathutils/rna-dump, PY2 bpy/mathutils |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 16 | 36 | 474 | 4,259 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators |
 
-Cumulative: 1706 written + 2129 written-partial + 7947 stub = 11,782.
+Cumulative: 1705 written + 2113 written-partial + 7964 stub = 11,782.
