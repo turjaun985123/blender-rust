@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `scripts/addons_core/rigify/rigs/spines/__init__.py`.
+//! Empty package marker for the spines rig subpackage.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust model of upstream `scripts/addons_core/rigify/rigs/spines/__init__.py` (commit 7d892b4e). Data tables are
+//! extracted in full; bpy object creation/mutation is the named omission
+//! in `STATUS` where present. No upstream Python is reproduced.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/addons_core/rigify/rigs/spines/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 0;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+
+/// Rig types provided by this subpackage.
+pub const RIG_TYPES: &[&str] = &["spines.basic_spine","spines.basic_tail",
+    "spines.super_head","spines.super_spine"];
+pub fn is_spine_rig(rig_type:&str)->bool{RIG_TYPES.contains(&rig_type)}
+#[cfg(test)] mod tests{use super::*;
+    #[test] fn types(){assert!(is_spine_rig("spines.super_head")); assert!(!is_spine_rig("limbs.arm"));}}
+
