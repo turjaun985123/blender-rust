@@ -466,20 +466,26 @@ impl KeyConfigState {
         regionid: i32,
         spaceid_or_empty: bool,
     ) -> Option<&WmKeyMap> {
-        let find = |c: &WmKeyConfig| {
+        fn find<'a>(
+            c: &'a WmKeyConfig,
+            idname: &str,
+            spaceid: i32,
+            regionid: i32,
+            spaceid_or_empty: bool,
+        ) -> Option<&'a WmKeyMap> {
             let pos = if spaceid_or_empty {
                 keymap_list_find_spaceid_or_empty(&c.keymaps, idname, spaceid, regionid)
             } else {
                 keymap_list_find(&c.keymaps, idname, spaceid, regionid)
             };
             pos.map(|p| &c.keymaps[p])
-        };
+        }
         if let Some(active) = self.active_config() {
-            if let Some(km) = find(active) {
+            if let Some(km) = find(active, idname, spaceid, regionid, spaceid_or_empty) {
                 return Some(km);
             }
         }
-        self.configs.iter().find_map(find)
+        self.configs.iter().find_map(|c| find(c, idname, spaceid, regionid, spaceid_or_empty))
     }
 
     /// The active (user) counterpart of a keymap from another config.

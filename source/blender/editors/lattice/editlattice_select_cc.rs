@@ -53,9 +53,9 @@ pub fn select_all(lt:&mut Lattice,action:SelectAction){
   if lt.selected_count()==lt.points.len()&&!lt.points.is_empty(){
    SelectAction::Deselect}else{SelectAction::Select}}else{action};
  for p in &mut lt.points{match action{
-  SelectAction::Select=>p.selected=true,
-  SelectAction::Deselect=>p.selected=false,
-  SelectAction::Invert=>p.selected=!p.selected,
+  SelectAction::Select=>{p.selected=true}
+  SelectAction::Deselect=>{p.selected=false}
+  SelectAction::Invert=>{p.selected=!p.selected}
   SelectAction::Toggle=>unreachable!()}}}}
 fn neighbours(lt:&Lattice,i:usize)->Vec<usize>{
  let (u,v,w)=(i%lt.pntsu,(i/lt.pntsu)%lt.pntsv,i/(lt.pntsu*lt.pntsv));

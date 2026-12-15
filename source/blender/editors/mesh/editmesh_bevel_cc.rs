@@ -139,8 +139,8 @@ impl BevelData{
   if snap&&VALUE_SNAP_INCREMENTS[kind]>0.0{
    let s=VALUE_SNAP_INCREMENTS[kind];v=(v/s).round()*s;}
   v=v.clamp(VALUE_CLAMP_MIN[kind],VALUE_CLAMP_MAX[kind]);
-  match kind{0=>props.offset=v,1=>props.offset_pct=v,
-   2=>props.profile=v,_=>props.segments=v.round() as i32}}
+  match kind{0=>{props.offset=v}1=>{props.offset_pct=v}
+   2=>{props.profile=v}_=>{props.segments=v.round() as i32}}}
  pub fn apply_modal(&mut self,props:&mut BevelProps,action:ModalAction)->bool{
   match action{
    ModalAction::Cancel=>{self.canceled=true;false}

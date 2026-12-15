@@ -2036,7 +2036,7 @@ pub fn radial_control_set_tex(rc: &mut RadialControl, image_id_is_brush: bool, i
         rc.has_texture = true;
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct RadialPaintGeometry {
     pub r1: f32,
     pub r2: f32,

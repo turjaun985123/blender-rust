@@ -373,12 +373,13 @@ pub fn event_add_simulate(
         event.prev_xy = win.eventstate.xy;
     } else if is_keyboard_or_button_type(event.event_type) {
         let mut prev_press_time = 0u64;
+        let is_keyboard = is_keyboard_type(event.event_type);
         event_state_update_and_click_set_ex(
             &mut event,
             u64::MAX,
             &mut win.eventstate,
             &mut prev_press_time,
-            is_keyboard_type(event.event_type),
+            is_keyboard,
             false,
             0,
             false,

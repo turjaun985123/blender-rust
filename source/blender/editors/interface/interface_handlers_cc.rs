@@ -1895,7 +1895,7 @@ pub fn menu_scroll_test(
     if block.clip_top && xy[1] as f32 > block.rect.ymax - zone {
         return Some('t');
     }
-    if block.clip_bottom && xy[1] as f32 < block.rect.ymin + zone {
+    if block.clip_bottom && (xy[1] as f32) < block.rect.ymin + zone {
         return Some('b');
     }
     None

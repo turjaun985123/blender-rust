@@ -74,7 +74,7 @@ pub struct FileGlobals {
     pub pid: i32,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum FileAction {
     Call(&'static str),
     ReportError(String),

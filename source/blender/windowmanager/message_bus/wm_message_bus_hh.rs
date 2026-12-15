@@ -25,7 +25,7 @@ pub type WmMsgSubscribeValueFreeDataFn = fn(&WmMsgSubscribeKey, &mut WmMsgSubscr
 pub type WmMsgSubscribeValueUpdateIdFn =
     fn(&mut BContext, Option<IdHandle>, Option<IdHandle>, &mut WmMsgSubscribeValue);
 
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
 pub struct WmMsg { pub msg_type: u32, pub id: String }
 
 #[derive(Clone, Debug, Default)]

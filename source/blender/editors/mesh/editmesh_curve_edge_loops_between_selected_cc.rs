@@ -98,8 +98,8 @@ pub fn curve_edge_loops(loop_points:&[Vec3],selected:&[bool],
    let orig=loop_points[i];
    let mut result=orig.add(target.sub(orig).scale(props.factor.clamp(0.0,1.0)));
    match props.clamp_elevation{
-    ClampElevation::Raise=>result.z=result.z.max(orig.z),
-    ClampElevation::Lower=>result.z=result.z.min(orig.z),
+    ClampElevation::Raise=>{result.z=result.z.max(orig.z)}
+    ClampElevation::Lower=>{result.z=result.z.min(orig.z)}
     ClampElevation::None=>{}}
    if props.lock[0]{result.x=orig.x;}
    if props.lock[1]{result.y=orig.y;}

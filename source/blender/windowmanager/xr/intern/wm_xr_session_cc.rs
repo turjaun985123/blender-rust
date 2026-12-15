@@ -320,8 +320,9 @@ pub fn wm_xr_session_create_cb(xr: &mut WmXrData, current_time: f64) {
     if xr.session_settings.base_scale < f32::EPSILON {
         xr.session_settings.base_scale = 1.0;
     }
+    let base_scale = xr.session_settings.base_scale;
     if let Some(state) = xr.state_mut() {
-        state.prev_base_scale = xr.session_settings.base_scale;
+        state.prev_base_scale = base_scale;
         state.vignette_aperture = 1.0;
         state.vignette_last_update_time = current_time;
     }

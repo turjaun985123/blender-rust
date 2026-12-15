@@ -176,3 +176,4 @@ Isolated crates per module.
 
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
+| 2026-12-16 | dadeb94c | 49622440106 | cargo check + test | baselines: editors check 4/3 test-compile 8/3, windowmanager check 12/8 test-compile 24/8 | 152 | 11 | failure |

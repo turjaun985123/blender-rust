@@ -26,7 +26,8 @@ pub fn wm_ghost_icon_generate<F: FnMut(&mut [u8], [i32; 2], f32, [f32; 2])>(
 ) -> bool {
     if icon_size <= 0 { return false; }
     let buffer_size = (icon_size as usize) * (icon_size as usize) * 4;
-    let buf = &mut pixels[..buffer_size.min(pixels.len())];
+    let buf_len = buffer_size.min(pixels.len());
+    let buf = &mut pixels[..buf_len];
     buf.fill(0);
     let Some(fit) = image_size.and_then(|s| icon_fit(s, icon_size)) else { return false };
     rasterize(buf, [icon_size, icon_size], fit.scale, fit.offset);

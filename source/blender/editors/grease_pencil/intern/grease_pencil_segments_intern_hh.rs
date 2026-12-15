@@ -23,7 +23,7 @@ impl Segment{
     Self{curve,src_points:points,points:[points.start,points.end()-1],
       full_wrap_loop:cyclic,..Default::default()}}
   pub fn from_intersections(curve:i32,points:IndexRange,point_start:Option<i32>,
-      point_end:Option<i32,factor_start:Option<f32>,factor_end:Option<f32>,
+      point_end:Option<i32>,factor_start:Option<f32>,factor_end:Option<f32>,
       inter_start:Option<i32>,inter_end:Option<i32>)->Self{
     Self{curve,src_points:points,
       points:[point_start.unwrap_or(points.start),point_end.unwrap_or(points.end()-1)],

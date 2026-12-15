@@ -157,7 +157,7 @@ pub struct GizmoPropertyCustomFunc {
 }
 
 /// A gizmo target property: RNA-bound or custom-function backed.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct WmGizmoProperty {
     pub type_idname: Option<String>,
     pub ptr_id: u64,
@@ -186,16 +186,21 @@ impl WmGizmoProperty {
         self.values.first().copied()
     }
     pub fn float_set(&mut self, value: f32) {
+        let value = self.clamp(value);
         if let Some(slot) = self.values.first_mut() {
-            *slot = self.clamp(value);
+            *slot = value;
         }
     }
     pub fn float_get_array(&self) -> &[f32] {
         &self.values
     }
     pub fn float_set_array(&mut self, values: &[f32]) {
+        let range = self.range;
         for (slot, value) in self.values.iter_mut().zip(values) {
-            *slot = self.clamp(*value);
+            *slot = match range {
+                Some((min, max)) => value.clamp(min, max),
+                None => *value,
+            };
         }
     }
     fn clamp(&self, value: f32) -> f32 {

@@ -96,7 +96,7 @@ pub fn anim_is_active_channel(ale:&AnimListElem,active:Option<usize>,index:usize
 pub fn anim_channel_setting_get(ale:&AnimListElem,setting:AnimChannelSetting)->bool{
  match setting{AnimChannelSetting::Select=>ale.selected,AnimChannelSetting::Expand=>ale.expanded,_=>false}}
 pub fn anim_channel_setting_set(ale:&mut AnimListElem,setting:AnimChannelSetting,value:bool){
- match setting{AnimChannelSetting::Select=>ale.selected=value,AnimChannelSetting::Expand=>ale.expanded=value,_=>{}}}
+ match setting{AnimChannelSetting::Select=>{ale.selected=value}AnimChannelSetting::Expand=>{ale.expanded=value}_=>{}}}
 // ---- UI metrics ------------------------------------------------------------
 pub fn anim_ui_get_keyframe_scale_factor()->f32{1.0}
 pub fn anim_ui_get_channel_scale_factor()->f32{1.0}

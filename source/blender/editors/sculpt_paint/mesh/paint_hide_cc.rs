@@ -54,7 +54,7 @@ pub fn partialvis_masked_update(vis:&mut Visibility,action:VisAction,faces:&[Vec
  for i in 0..vis.mask.len().min(hide.len()){if vis.mask[i]>MASK_THRESHOLD{hide[i]=value;}}}
 pub fn invert_visibility(vis:&mut Visibility){
  match &mut vis.hide_vert{Some(h)=>for v in h{*v=!*v;},
-  None=>vis.hide_vert=Some(vec![true;vis.mask.len()])}}
+  None=>{vis.hide_vert=Some(vec![true;vis.mask.len()])}}}
 #[derive(Clone,Debug)]
 pub struct DualBuffer{pub front:Vec<bool>,pub back:Vec<bool>}
 impl DualBuffer{pub fn new(init:&[bool])->Self{Self{front:init.to_vec(),back:init.to_vec()}}
