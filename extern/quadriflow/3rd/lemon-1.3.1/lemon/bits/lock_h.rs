@@ -1,20 +1,37 @@
-//! Scaffold stub for upstream Blender file `extern/quadriflow/3rd/lemon-1.3.1/lemon/bits/lock.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust conversion of `extern/quadriflow/3rd/lemon-1.3.1/lemon/bits/lock.h`.
+//! Third-party: LEMON 1.3.1 (EGRES), permissive licence — see its LICENSE.
+//! Original selects pthread / Win32 / no-op Lock by config macro; Rust
+//! always uses a real `std::sync::Mutex`, which subsumes all three.
 pub const ORIGINAL_PATH: &str = "extern/quadriflow/3rd/lemon-1.3.1/lemon/bits/lock.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 65;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] lemon
-// - [ ] bits
-// - [ ] Lock
+pub const STATUS: &str = "written";
+use std::sync::{Mutex, MutexGuard, TryLockError};
+/// Mutual-exclusion lock (original `lemon::bits::Lock`).
+#[derive(Debug, Default)]
+pub struct Lock { inner: Mutex<()> }
+impl Lock {
+    pub fn new() -> Self { Self { inner: Mutex::new(()) } }
+    pub fn lock(&self) -> MutexGuard<'_, ()> { self.inner.lock().unwrap_or_else(|e| e.into_inner()) }
+    pub fn try_lock(&self) -> Option<MutexGuard<'_, ()>> {
+        match self.inner.try_lock() {
+            Ok(g) => Some(g),
+            Err(TryLockError::Poisoned(e)) => Some(e.into_inner()),
+            Err(TryLockError::WouldBlock) => None,
+        }
+    }
+    pub fn is_locked(&self) -> bool { self.try_lock().is_none() }
+    pub fn with<R>(&self, f: impl FnOnce() -> R) -> R { let _g = self.lock(); f() }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn lock_excludes_and_releases() {
+        let l = Lock::new();
+        assert!(!l.is_locked());
+        let g = l.lock();
+        assert!(l.try_lock().is_none());
+        drop(g);
+        assert_eq!(l.with(|| 42), 42);
+    }
+}
