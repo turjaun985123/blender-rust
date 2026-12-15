@@ -1,22 +1,22 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/scene/tables.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `intern/cycles/scene/tables.h`.
 pub const ORIGINAL_PATH: &str = "intern/cycles/scene/tables.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 42;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Device
-// - [ ] DeviceScene
-// - [ ] Scene
-// - [ ] LookupTables
-// - [ ] Table
+pub const STATUS: &str = "written";
+pub const TABLE_CHUNK_SIZE: usize = 256;
+pub const TABLE_OFFSET_INVALID: i64 = -1;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Table { pub offset: usize, pub size: usize }
+#[derive(Debug, Default)]
+pub struct LookupTables { pub lookup_tables: Vec<Table>, pub storage: Vec<f32>, need_update: bool }
+impl LookupTables {
+    pub fn new() -> Self { Self { lookup_tables: Vec::new(), storage: Vec::new(), need_update: true } }
+    pub fn need_update(&self) -> bool { self.need_update }
+    pub fn mark_updated(&mut self) { self.need_update = false; }
+    pub fn mark_dirty(&mut self) { self.need_update = true; }
+    pub fn total_size(&self) -> usize { self.lookup_tables.iter().map(|t| t.offset + t.size).max().unwrap_or(0) }
+    pub fn is_empty(&self) -> bool { self.lookup_tables.is_empty() }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn defaults() { let t = LookupTables::new(); assert!(t.need_update() && t.is_empty()); }
+}

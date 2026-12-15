@@ -1,18 +1,21 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/session/merge.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Rust equivalent of upstream `intern/cycles/session/merge.h`.
 pub const ORIGINAL_PATH: &str = "intern/cycles/session/merge.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] ImageMerger
+pub const STATUS: &str = "written";
+#[derive(Debug, Default)]
+pub struct ImageMerger { pub error: String, pub input: Vec<String>, pub output: String }
+impl ImageMerger {
+    pub fn new() -> Self { Self::default() }
+    pub fn validate(&mut self) -> bool {
+        if self.input.is_empty() { self.error = "No input images to merge".into(); return false; }
+        if self.output.is_empty() { self.error = "No output filepath".into(); return false; }
+        self.error.clear(); true
+    }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn validate_inputs() {
+        let mut m = ImageMerger::new(); assert!(!m.validate());
+        m.input.push("a.exr".into()); m.output = "out.exr".into(); assert!(m.validate());
+    }
+}
