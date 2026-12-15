@@ -30,4 +30,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/geometry (Wave 7) | 25 | 6 | 94 | 5,621 | GEO1 uv/volume/tests/xpbd |
 
-Cumulative: 670 written + 1037 written-partial + 10075 stub = 11,782.
+| source/blender/functions (Wave 7) | 4 | 28 | 12 | 8,751 | FN1 multi-function/field/lazy-function |
+
+Cumulative: 673 written + 1057 written-partial + 10052 stub = 11,782.
