@@ -58,7 +58,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/draw (Wave 11) | 79 | 27 | 459 | 29,745 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders, DRW3 intern manager/pass/pbvh/view |
 
-| source/blender/imbuf (Wave 18) | 60 | 94 | 2 | 22,112 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio, IMB3 colormanagement/formats/oiio/openexr, IMB4 colormanagement/cineon/types |
+| source/blender/imbuf (Wave 18) | 61 | 95 | 0 | 22,640 | IMB1 movie/opencolorio/tests, IMB2 rectop..movie_write_audio, IMB3 colormanagement/formats/oiio/openexr, IMB4 colormanagement/cineon/types, IMB5 cmake/cache (imbuf complete) |
 
 | tests (Wave 26) | 66 | 52 | 272 | 98,560 | TST1 view_layer/workbench/utils |
 
