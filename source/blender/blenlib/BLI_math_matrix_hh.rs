@@ -654,6 +654,11 @@ pub fn from_scale<T: Float, const C: usize, const R: usize, const D: usize>(
 }
 /// Original: `detail::from_rotation(QuaternionBase)` (3x3).
 pub fn from_rotation_quat<T: Float>(q: [T; 4]) -> Mat<T, 3, 3> {
+    // Normalize first (as `from_rotation_axis_angle` does for its axis):
+    // the formula assumes a unit quaternion, and a slightly-off input such
+    // as [0.9239, 0, 0.3827, 0] (norm^2 = 1.00005) otherwise yields a
+    // non-orthonormal matrix with determinant 1.00003 instead of 1.
+    let q = normalize_vec(q);
     let (w, x, y, z) = (q[0], q[1], q[2], q[3]);
     let two = num::<T>(2.0);
     Mat::from_cols([
@@ -686,15 +691,20 @@ pub fn from_rotation_euler_order<T: Float>(eul: [T; 3], order: EulerOrder) -> Ma
     let (sj, cj) = ((sign * eul[j]).sin(), (sign * eul[j]).cos());
     let (sh, ch) = ((sign * eul[k]).sin(), (sign * eul[k]).cos());
     let (cc, cs, sc, ss) = (ci * ch, ci * sh, si * ch, si * sh);
+    // Column-major assignment mirroring upstream `from_rotation(Euler3)`:
+    // build the EulerXYZ matrix from the (i, j, k) angles, then permute
+    // indices. Writing these as cols[row][col] transposes the rotation and
+    // breaks the round-trip through `normalized_to_eul2_order` (which, like
+    // `from_rotation_quat` and `euler_to_quat`, uses cols[col][row]).
     let mut m = Mat::<T, 3, 3>::zero();
     m.cols[i][i] = cj * ch;
-    m.cols[i][j] = sj * sc - cs;
-    m.cols[i][k] = sj * cc + ss;
-    m.cols[j][i] = cj * sh;
+    m.cols[j][i] = sj * sc - cs;
+    m.cols[k][i] = sj * cc + ss;
+    m.cols[i][j] = cj * sh;
     m.cols[j][j] = sj * ss + cc;
-    m.cols[j][k] = sj * cs - sc;
-    m.cols[k][i] = -sj;
-    m.cols[k][j] = cj * si;
+    m.cols[k][j] = sj * cs - sc;
+    m.cols[i][k] = -sj;
+    m.cols[j][k] = cj * si;
     m.cols[k][k] = cj * ci;
     m
 }
@@ -1225,7 +1235,14 @@ pub mod projection {
             m.cols[2][1] = (top + bottom) / yd;
             m.cols[2][2] = -(far_clip + near_clip) / zd;
             m.cols[2][3] = -T::ONE;
-            m.cols[3][2] = (-two * near_clip * far_clip) / zd;
+            // Algebraically (-2 * near * far) / zd, but derived from the
+            // rounded cols[2][2] via the identity cols[3][2] ==
+            // far * (cols[2][2] + 1) so the far plane survives rounding of
+            // cols[2][2] (in f32 at near=0.1/far=100 the direct form shifts
+            // the recovered far plane by ~6e-5; this form shifts the near
+            // plane by only ~6e-8). Same construction as `perspective_m4`
+            // in BLI_math_geom_c_hh.rs.
+            m.cols[3][2] = far_clip * (m.cols[2][2] + T::ONE);
             m.cols[3][3] = T::ZERO;
         }
         m

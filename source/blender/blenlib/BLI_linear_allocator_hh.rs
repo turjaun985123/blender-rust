@@ -43,12 +43,20 @@ impl CppType {
     /// Descriptor for a concrete Rust type. `T: Default + Clone` covers the
     /// default/copy operations Blender requires of generic element types.
     pub fn of<T: 'static + Default + Clone>() -> &'static CppType {
-        // One descriptor per monomorphization, leaked once (like the
-        // process-wide CPPType registry upstream).
-        use std::sync::OnceLock;
-        static SLOT: OnceLock<CppType> = OnceLock::new();
-        // NOTE: each `of::<T>` instantiation has its own SLOT.
-        SLOT.get_or_init(|| CppType {
+        // One descriptor per type, leaked once (like the process-wide
+        // CPPType registry upstream). A plain `static` here would be
+        // shared by every monomorphization of `of::<T>` (statics are not
+        // generic), so descriptors are keyed by `TypeId` in a registry.
+        use std::collections::HashMap;
+        use std::sync::{Mutex, OnceLock};
+        static REGISTRY: OnceLock<Mutex<HashMap<std::any::TypeId, &'static CppType>>> =
+            OnceLock::new();
+        let registry = REGISTRY.get_or_init(|| Mutex::new(HashMap::new()));
+        let mut map = registry.lock().unwrap();
+        if let Some(ty) = map.get(&std::any::TypeId::of::<T>()) {
+            return *ty;
+        }
+        let ty: &'static CppType = Box::leak(Box::new(CppType {
             name: std::any::type_name::<T>(),
             size: std::mem::size_of::<T>() as i64,
             alignment: std::mem::align_of::<T>() as i64,
@@ -62,7 +70,9 @@ impl CppType {
             copy_assign_fn: |src, dst| unsafe { *dst.cast::<T>() = (*src.cast::<T>()).clone() },
             move_assign_fn: |src, dst| unsafe { *dst.cast::<T>() = std::mem::take(&mut *src.cast::<T>()) },
             destruct_fn: |ptr| unsafe { std::ptr::drop_in_place(ptr.cast::<T>()) },
-        })
+        }));
+        map.insert(std::any::TypeId::of::<T>(), ty);
+        ty
     }
     pub fn is<T: 'static>(&self) -> bool { self.type_id == std::any::TypeId::of::<T>() }
     pub fn pointer_has_valid_alignment(&self, ptr: *const u8) -> bool {

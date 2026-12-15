@@ -7,19 +7,24 @@ pub const STATUS: &str = "written";
 /// Append-only list in geometrically growing chunks (CapacityStart doubling
 /// to CapacityMax, then linear), keeping element addresses stable in spirit.
 pub struct VectorList<T, const CAPACITY_START: usize = 32, const CAPACITY_MAX: usize = 4096> {
-  vectors: Vec<Vec<T>>, used_vectors: usize, size: usize }
+  vectors: Vec<Vec<T>>, capacities: Vec<usize>, used_vectors: usize, size: usize }
 impl<T, const CS: usize, const CM: usize> VectorList<T, CS, CM> {
   pub fn new() -> Self { assert!(CS.is_power_of_two() && CM.is_power_of_two() && CS <= CM);
-    let mut s = Self { vectors: Vec::new(), used_vectors: 0, size: 0 };
+    let mut s = Self { vectors: Vec::new(), capacities: Vec::new(), used_vectors: 0, size: 0 };
     s.append_vector(); s.used_vectors = 1; s }
   fn append_vector(&mut self) {
     let cap = self.next_vector_capacity();
-    let mut v = Vec::new(); v.reserve(cap); self.vectors.push(v); }
+    let mut v = Vec::new(); v.reserve(cap); self.vectors.push(v);
+    self.capacities.push(cap); }
   fn next_vector_capacity(&self) -> usize {
-    if self.vectors.is_empty() { CS }
-    else { (self.vectors.last().unwrap().capacity() * 2).min(CM) } }
+    // Intended chunk capacities, tracked explicitly: `Vec::capacity()`
+    // may exceed the requested reserve (e.g. reserve(2) for i32 yields
+    // capacity 4), and `global_index_to_index_pair` assumes the exact
+    // geometric sequence CS, 2*CS, ..., CM, CM, ...
+    if self.capacities.is_empty() { CS }
+    else { (self.capacities.last().unwrap() * 2).min(CM) } }
   fn ensure_space_for_one(&mut self) -> &mut Vec<T> {
-    if self.vectors[self.used_vectors - 1].len() == self.vectors[self.used_vectors - 1].capacity() {
+    if self.vectors[self.used_vectors - 1].len() == self.capacities[self.used_vectors - 1] {
       if self.used_vectors == self.vectors.len() { self.append_vector(); }
       self.used_vectors += 1; }
     &mut self.vectors[self.used_vectors - 1] }
@@ -32,7 +37,7 @@ impl<T, const CS: usize, const CM: usize> VectorList<T, CS, CM> {
   pub fn is_empty(&self) -> bool { self.size == 0 }
   pub fn clear(&mut self) { for v in &mut self.vectors { v.clear(); }
     self.used_vectors = 1; self.size = 0; }
-  pub fn clear_and_shrink(&mut self) { self.vectors.clear();
+  pub fn clear_and_shrink(&mut self) { self.vectors.clear(); self.capacities.clear();
     self.append_vector(); self.used_vectors = 1; self.size = 0; }
   fn global_index_to_index_pair(&self, index: usize) -> (usize, usize) {
     assert!(index < self.size);

@@ -176,7 +176,20 @@ impl<'a> MutableBitSpan<'a> {
 }
 
 fn is_bounded(data_len: usize, range: &Range<usize>) -> bool {
-    range.end <= data_len * BITS_PER_INT
+    // Upstream `is_bounded_span`, plus this port's check that the range
+    // actually fits the supplied word slice.
+    if range.end > data_len * BITS_PER_INT {
+        return false;
+    }
+    let offset = range.start;
+    let size = range.end - range.start;
+    if offset >= BITS_PER_INT {
+        return false;
+    }
+    if size < BITS_PER_INT {
+        return offset + size <= BITS_PER_INT;
+    }
+    offset == 0
 }
 
 impl<'a> BoundedBitSpan<'a> {
@@ -188,12 +201,8 @@ impl<'a> BoundedBitSpan<'a> {
         Self(span)
     }
     pub fn offset(&self) -> usize { self.0.start & BIT_INDEX_MASK }
-    pub fn full_ints_num(&self) -> usize {
-        (self.0.size().saturating_sub(BITS_PER_INT - self.offset())) / BITS_PER_INT
-    }
-    pub fn final_bits_num(&self) -> usize {
-        (self.offset() + self.0.size()) & BIT_INDEX_MASK
-    }
+    pub fn full_ints_num(&self) -> usize { self.0.size() >> BIT_TO_INT_INDEX_SHIFT }
+    pub fn final_bits_num(&self) -> usize { self.0.size() & BIT_INDEX_MASK }
     pub fn take_front(&self, n: usize) -> Self { Self(self.0.take_front(n)) }
     pub fn as_span(&self) -> BitSpan<'a> { self.0 }
 }
@@ -211,12 +220,8 @@ impl<'a> MutableBoundedBitSpan<'a> {
         Self(span)
     }
     pub fn offset(&self) -> usize { self.0.start & BIT_INDEX_MASK }
-    pub fn full_ints_num(&self) -> usize {
-        (self.0.size().saturating_sub(BITS_PER_INT - self.offset())) / BITS_PER_INT
-    }
-    pub fn final_bits_num(&self) -> usize {
-        (self.offset() + self.0.size()) & BIT_INDEX_MASK
-    }
+    pub fn full_ints_num(&self) -> usize { self.0.size() >> BIT_TO_INT_INDEX_SHIFT }
+    pub fn final_bits_num(&self) -> usize { self.0.size() & BIT_INDEX_MASK }
     pub fn as_span(&self) -> BoundedBitSpan<'_> { BoundedBitSpan(self.0.as_span()) }
     pub fn copy_from(&mut self, other: BitSpan<'_>) { self.0.copy_from(other); }
 }
@@ -250,7 +255,7 @@ mod tests {
     use super::*;
     #[test]
     fn set_get_slice() {
-        let mut words = [0u64; 2];
+        let mut words = [0u64; 3];
         let mut m = MutableBitSpan::with_range(&mut words, 60..130);
         m.set(0, true);
         m.set(69, true);

@@ -487,7 +487,8 @@ mod tests {
         v.remove_and_reorder(0);
         assert_eq!(v.size(), 4);
         assert!(v.contains(&5));
-        assert_eq!(v.first_index_of(&5), 3);
+        // remove_and_reorder swaps the last element into the hole (upstream): [5,2,3,4]
+        assert_eq!(v.first_index_of(&5), 0);
     }
 
     #[test]

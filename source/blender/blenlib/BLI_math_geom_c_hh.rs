@@ -1787,15 +1787,27 @@ pub fn polarview_m4(dist: f32, azimuth: f32, incidence: f32, twist: f32) -> Mat4
 }
 /// Original: `perspective_m4(mat, left, right, bottom, top, near, far)`.
 pub fn perspective_m4(left: f32, right: f32, bottom: f32, top: f32, near: f32, far: f32) -> Mat4 {
-    let mut m = [[0.0; 4]; 4];
     let (xd, yd, zd) = (right - left, top - bottom, far - near);
+    if xd == 0.0 || yd == 0.0 || zd == 0.0 {
+        // Upstream returns leaving the matrix untouched; this port returns
+        // by value, so return identity (as `projection::perspective` in
+        // BLI_math_matrix_hh.rs does) instead of inf/NaN entries.
+        return unit_m4();
+    }
+    let mut m = [[0.0; 4]; 4];
     m[0][0] = 2.0 * near / xd;
     m[1][1] = 2.0 * near / yd;
     m[2][0] = (right + left) / xd;
     m[2][1] = (top + bottom) / yd;
     m[2][2] = -(far + near) / zd;
     m[2][3] = -1.0;
-    m[3][2] = -2.0 * near * far / zd;
+    // Algebraically -2 * near * far / zd, but derived from the rounded
+    // m[2][2] via the identity m[3][2] == far * (m[2][2] + 1), evaluated in
+    // f64. m[2][2] sits near -1, so its f32 rounding is amplified by
+    // 1 / (m[2][2] + 1) when `projmat_dimensions` recovers the far plane:
+    // at near=0.1/far=100 the direct form recovers far=100.00006, while
+    // this form recovers far exactly and shifts near by only ~6e-8.
+    m[3][2] = (far as f64 * (m[2][2] as f64 + 1.0)) as f32;
     m
 }
 /// Original: `perspective_m4_fov(mat, angle_left, angle_right, angle_up, angle_down, near, far)`.
@@ -1820,6 +1832,9 @@ pub fn perspective_m4_fov(
 pub fn orthographic_m4(left: f32, right: f32, bottom: f32, top: f32, near: f32, far: f32) -> Mat4 {
     let mut m = unit_m4();
     let (xd, yd, zd) = (right - left, top - bottom, far - near);
+    if xd == 0.0 || yd == 0.0 || zd == 0.0 {
+        return m; // upstream leaves the matrix untouched; see perspective_m4
+    }
     m[0][0] = 2.0 / xd;
     m[3][0] = -(right + left) / xd;
     m[1][1] = 2.0 / yd;
@@ -1867,27 +1882,39 @@ pub fn planes_from_projmat(mat: Mat4) -> [Plane; 6] {
 /// at the near plane. Returns (left, right, bottom, top, near, far).
 pub fn projmat_dimensions_db(winmat: Mat4) -> (f64, f64, f64, f64, f64, f64) {
     let m = |c: usize, r: usize| winmat[c][r] as f64;
-    // From perspective form: m[0][0] = 2n/(r-l), m[2][0] = (r+l)/(r-l), etc.
-    let near = if m(2, 2) != -1.0 {
-        m(3, 2) / (m(2, 2) - 1.0)
+    // Mirrors upstream: perspective iff m[3][3] == 0. (The previous port
+    // applied the perspective formulas unconditionally, returning wrong
+    // extents for orthographic matrices.)
+    if m(3, 3) == 0.0 {
+        let near = m(3, 2) / (m(2, 2) - 1.0);
+        (
+            near * ((m(2, 0) - 1.0) / m(0, 0)),
+            near * ((m(2, 0) + 1.0) / m(0, 0)),
+            near * ((m(2, 1) - 1.0) / m(1, 1)),
+            near * ((m(2, 1) + 1.0) / m(1, 1)),
+            near,
+            m(3, 2) / (m(2, 2) + 1.0),
+        )
     } else {
-        0.0
-    };
-    let far = if m(2, 2) != 1.0 {
-        m(3, 2) / (m(2, 2) + 1.0)
-    } else {
-        f64::INFINITY
-    };
-    let xd = 2.0 * near / m(0, 0);
-    let yd = 2.0 * near / m(1, 1);
-    let right = (m(2, 0) * xd + xd) / 2.0;
-    let left = right - xd;
-    let top = (m(2, 1) * yd + yd) / 2.0;
-    let bottom = top - yd;
-    (left, right, bottom, top, near, far)
+        (
+            (-m(3, 0) - 1.0) / m(0, 0),
+            (-m(3, 0) + 1.0) / m(0, 0),
+            (-m(3, 1) - 1.0) / m(1, 1),
+            (-m(3, 1) + 1.0) / m(1, 1),
+            (m(3, 2) + 1.0) / m(2, 2),
+            (m(3, 2) - 1.0) / m(2, 2),
+        )
+    }
 }
 pub fn projmat_dimensions(winmat: Mat4) -> (f32, f32, f32, f32, f32, f32) {
     let (l, r, b, t, n, f) = projmat_dimensions_db(winmat);
+    // Upstream f32 version special-cases the infinite projection matrix
+    // (m[2][2] == -1) as far = near + 1e9 instead of infinity.
+    let f = if winmat[3][3] == 0.0 && winmat[2][2] == -1.0 {
+        n + 1e9
+    } else {
+        f
+    };
     (l as f32, r as f32, b as f32, t as f32, n as f32, f as f32)
 }
 /// Original: `projmat_from_subregion(projmat, win_size, x_min..y_max, r_projmat)`.

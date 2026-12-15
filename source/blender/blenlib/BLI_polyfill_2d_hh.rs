@@ -11,8 +11,15 @@ fn cross(a: Float2, b: Float2, c: Float2) -> f32 { (b[0]-a[0])*(c[1]-a[1]) - (b[
 fn signed_area2(coords: &[Float2]) -> f32 {
     coords.iter().zip(coords.iter().cycle().skip(1)).map(|(a, b)| a[0]*b[1] - b[0]*a[1]).sum()
 }
-fn point_in_tri(p: Float2, a: Float2, b: Float2, c: Float2, sign: f32) -> bool {
-    cross(a, b, p) * sign > 0.0 && cross(b, c, p) * sign > 0.0 && cross(c, a, p) * sign > 0.0
+fn point_in_tri(p: Float2, a: Float2, b: Float2, c: Float2, sign: f32, inclusive: bool) -> bool {
+    // A vertex lying exactly on the ear's diagonal (a-c) must block the ear:
+    // clipping it would emit a triangle overlapping the rest of the polygon
+    // (e.g. the chevron test polygon, whose reflex vertex lies on the first
+    // ear's diagonal, triangulated to area 5 instead of 3). The strict form
+    // is only a fallback for degenerate rings where every ear is blocked
+    // solely by boundary vertices.
+    let inside = |v: f32| if inclusive { v >= 0.0 } else { v > 0.0 };
+    inside(cross(a, b, p) * sign) && inside(cross(b, c, p) * sign) && inside(cross(c, a, p) * sign)
 }
 /// Ear-clipping triangulation of a simple polygon. `coords_sign` > 0 forces
 /// CCW interpretation, < 0 CW, 0 auto-detects (upstream convention).
@@ -30,18 +37,22 @@ pub fn bli_polyfill_calc(coords: &[Float2], coords_sign: i32) -> Vec<[u32; 3]> {
         if guard > n * n + 16 { break; } // degenerate/self-intersecting guard
         let m = ring.len();
         let mut clipped = false;
-        for i in 0..m {
-            let (ia, ib, ic) = (ring[(i + m - 1) % m], ring[i], ring[(i + 1) % m]);
-            let (a, b, c) = (coords[ia], coords[ib], coords[ic]);
-            if cross(a, b, c) * sign <= 0.0 { continue; } // reflex/degenerate
-            let blocked = ring.iter().any(|&j| j != ia && j != ib && j != ic
-                && point_in_tri(coords[j], a, b, c, sign));
-            if !blocked {
-                tris.push([ia as u32, ib as u32, ic as u32]);
-                ring.remove(i);
-                clipped = true;
-                break;
+        // Boundary-inclusive blocking first; strict only if no ear qualifies.
+        for inclusive in [true, false] {
+            for i in 0..m {
+                let (ia, ib, ic) = (ring[(i + m - 1) % m], ring[i], ring[(i + 1) % m]);
+                let (a, b, c) = (coords[ia], coords[ib], coords[ic]);
+                if cross(a, b, c) * sign <= 0.0 { continue; } // reflex/degenerate
+                let blocked = ring.iter().any(|&j| j != ia && j != ib && j != ic
+                    && point_in_tri(coords[j], a, b, c, sign, inclusive));
+                if !blocked {
+                    tris.push([ia as u32, ib as u32, ic as u32]);
+                    ring.remove(i);
+                    clipped = true;
+                    break;
+                }
             }
+            if clipped { break; }
         }
         if !clipped { break; }
     }

@@ -119,7 +119,9 @@ mod tests {
     #[test]
     fn queries() {
         assert!(bli_system_memory_max_in_megabytes() > 0);
-        assert_eq!(bli_system_memory_max_in_megabytes_int(), i32::MAX.min(bli_system_memory_max_in_megabytes() as i64 as i32).max(0).min(i32::MAX));
+        // _int is the MB value clamped to i32 (MB itself is 2^44 on 64-bit;
+        // narrowing it with `as i32` would truncate to 0)
+        assert_eq!(bli_system_memory_max_in_megabytes_int(), bli_system_memory_max_in_megabytes().min(i32::MAX as usize) as i32);
         assert!(!bli_hostname_get().is_empty());
     }
 }

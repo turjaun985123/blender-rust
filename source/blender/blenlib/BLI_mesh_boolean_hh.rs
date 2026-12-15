@@ -192,37 +192,71 @@ pub fn write_obj_mesh(imesh: &IMesh, arena: &IMeshArena) -> String {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
 pub enum BoolOpType { None = -1, Intersect = 0, Union = 1, Difference = 2 }
-fn ray_tri(origin: [f64;3], dir: [f64;3], a: [f64;3], b: [f64;3], c: [f64;3]) -> bool {
-    // Moeller-Trumbore, counts crossings with t > eps.
+#[derive(Clone, Copy, PartialEq)]
+enum RayHit { Miss, Hit, Degenerate }
+fn ray_tri(origin: [f64;3], dir: [f64;3], a: [f64;3], b: [f64;3], c: [f64;3]) -> RayHit {
+    // Moeller-Trumbore, counts crossings with t > eps. A crossing on a
+    // triangle edge/vertex (or a ray coplanar with the triangle) is
+    // Degenerate: fan triangulation would count a shared diagonal twice
+    // and an edge-grazing ray arbitrarily, so the caller retries with a
+    // different ray direction instead of trusting that parity.
     let sub = |x: [f64;3], y: [f64;3]| [x[0]-y[0], x[1]-y[1], x[2]-y[2]];
     let cross = |x: [f64;3], y: [f64;3]| [x[1]*y[2]-x[2]*y[1], x[2]*y[0]-x[0]*y[2], x[0]*y[1]-x[1]*y[0]];
     let dot = |x: [f64;3], y: [f64;3]| x[0]*y[0] + x[1]*y[1] + x[2]*y[2];
     let (e1, e2) = (sub(b, a), sub(c, a));
     let p = cross(dir, e2);
     let det = dot(e1, p);
-    if det.abs() < 1e-14 { return false; }
+    if det.abs() < 1e-14 {
+        // Ray parallel to the triangle: degenerate only if coplanar.
+        let n = cross(e1, e2);
+        let scale = dot(n, n).sqrt();
+        if scale > 0.0 && dot(n, sub(origin, a)).abs() <= 1e-12 * scale {
+            return RayHit::Degenerate;
+        }
+        return RayHit::Miss;
+    }
     let inv = 1.0 / det;
     let tv = sub(origin, a);
     let u = dot(tv, p) * inv;
-    if !(0.0..=1.0).contains(&u) { return false; }
     let q = cross(tv, e1);
     let v = dot(dir, q) * inv;
-    if v < 0.0 || u + v > 1.0 { return false; }
-    dot(e2, q) * inv > 1e-9
+    let t = dot(e2, q) * inv;
+    if t <= 1e-9 { return RayHit::Miss; }
+    const EPS: f64 = 1e-9;
+    if u < -EPS || v < -EPS || u + v > 1.0 + EPS { return RayHit::Miss; }
+    if u <= EPS || v <= EPS || u + v >= 1.0 - EPS { return RayHit::Degenerate; }
+    RayHit::Hit
 }
 fn point_inside_mesh(p: [f64;3], faces: &[usize], arena: &IMeshArena) -> bool {
-    // Parity of +X ray crossings over fan-triangulated faces.
-    let mut crossings = 0;
-    for &fi in faces {
-        let f = &arena.faces[fi];
-        for i in 1..f.vert.len().saturating_sub(1) {
-            if ray_tri(p, [1.0, 0.0, 0.0], arena.verts[f.vert[0]].co,
-                       arena.verts[f.vert[i]].co, arena.verts[f.vert[i+1]].co) {
-                crossings += 1;
+    // Parity of ray crossings over fan-triangulated faces, retrying with
+    // perturbed directions when a ray hits an edge/vertex/diagonal
+    // exactly (common for face centroids of symmetric shapes).
+    const DIRS: [[f64;3]; 5] = [
+        [1.0, 0.0, 0.0],
+        [1.0, 0.123_456_789, 0.045_678_912],
+        [0.045_678_912, 1.0, 0.123_456_789],
+        [0.123_456_789, 0.045_678_912, 1.0],
+        [1.0, -0.271_828_182, 0.161_803_398],
+    ];
+    let mut fallback = false;
+    for dir in DIRS {
+        let mut crossings = 0;
+        let mut degenerate = false;
+        for &fi in faces {
+            let f = &arena.faces[fi];
+            for i in 1..f.vert.len().saturating_sub(1) {
+                match ray_tri(p, dir, arena.verts[f.vert[0]].co,
+                              arena.verts[f.vert[i]].co, arena.verts[f.vert[i+1]].co) {
+                    RayHit::Hit => crossings += 1,
+                    RayHit::Degenerate => degenerate = true,
+                    RayHit::Miss => {}
+                }
             }
         }
+        fallback = crossings % 2 == 1;
+        if !degenerate { return fallback; }
     }
-    crossings % 2 == 1
+    fallback
 }
 fn centroid(fi: usize, arena: &IMeshArena) -> [f64;3] {
     let f = &arena.faces[fi];

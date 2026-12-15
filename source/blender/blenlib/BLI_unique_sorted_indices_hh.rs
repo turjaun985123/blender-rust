@@ -171,7 +171,7 @@ mod tests {
         let indices = [1, 3, 4, 5, 9, 10];
         assert_eq!(
             find_content_range(&indices, IndexRange::new(3, 7)),
-            IndexRange::from_begin_end(1, 6)
+            IndexRange::from_begin_end(1, 5) // upstream excludes one_after_last (10)
         );
         assert_eq!(
             find_content_range(&indices, IndexRange::new(6, 3)),

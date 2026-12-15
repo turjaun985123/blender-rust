@@ -33,6 +33,8 @@ jobs:
       - name: cargo test blenlib root modules (bli_*)
         run: timeout 8m python3 -u tools/ci_check.py blenlib-test-root -- test --release --manifest-path crates/blenlib/Cargo.toml -- --nocapture --skip intern__ --skip tests__
       - name: cargo test blenlib intern modules
+        if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py blenlib-test-intern -- test --release --manifest-path crates/blenlib/Cargo.toml -- --nocapture intern__
       - name: cargo test blenlib test files
+        if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py blenlib-test-files -- test --release --manifest-path crates/blenlib/Cargo.toml -- --nocapture tests__

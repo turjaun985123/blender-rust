@@ -48,7 +48,11 @@ fn interp(a: f32, b: f32, t: f32) -> f32 { a * (1.0 - t) + b * t }
 pub fn whitepoint_to_temp_tint(white: [f32;3]) -> Option<(f32, f32)> {
   let denom = white[0] + 15.0*white[1] + 3.0*white[2];
   let uv = [4.0*white[0]/denom, 6.0*white[1]/denom];
-  let i = PLANCK_LOCUS.iter().position(|e| locus_dist(e, uv) >= 0.0)?;
+  // `locus_dist` decreases along the table (positive at low mired, negative
+  // at high mired), so the bracketing entry is the first with dist < 0,
+  // matching upstream's `upper_bound` search. (Searching for >= 0 matched
+  // entry 0 for every in-range white point and returned None.)
+  let i = PLANCK_LOCUS.iter().position(|e| locus_dist(e, uv) < 0.0)?;
   if i == 0 { return None; }
   let (low, high) = (&PLANCK_LOCUS[i-1], &PLANCK_LOCUS[i]);
   let d_low = locus_dist(low, uv) / (1.0 + low.2*low.2).sqrt();
@@ -82,17 +86,17 @@ pub fn chromatic_adaption_matrix(from_xyz: [f32;3], to_xyz: [f32;3]) -> [[f32;3]
   let from_lms = mul(b, from_xyz).map(|v| v / from_xyz[1]);
   let to_lms = mul(b, to_xyz).map(|v| v / to_xyz[1]);
   let scale = [to_lms[0]/from_lms[0], to_lms[1]/from_lms[1], to_lms[2]/from_lms[2]];
-  // invert(b) * diag(scale) * b
-  let det = b[0][0]*(b[1][1]*b[2][2]-b[1][2]*b[2][1])
-          - b[1][0]*(b[0][1]*b[2][2]-b[0][2]*b[2][1])
-          + b[2][0]*(b[0][1]*b[1][2]-b[0][2]*b[1][1]);
-  let adj = [[b[1][1]*b[2][2]-b[1][2]*b[2][1], b[2][1]*b[0][2]-b[2][2]*b[0][1], b[0][1]*b[1][2]-b[0][2]*b[1][1]],
-             [b[1][2]*b[2][0]-b[1][0]*b[2][2], b[2][2]*b[0][0]-b[2][0]*b[0][2], b[0][2]*b[1][0]-b[0][0]*b[1][2]],
-             [b[1][0]*b[2][1]-b[1][1]*b[2][0], b[2][0]*b[0][1]-b[2][1]*b[0][0], b[0][0]*b[1][1]-b[0][1]*b[1][0]]];
-  // adj is row-major inverse * det; convert to column-major inv[col][row]=adj[row][col]/det
+  // invert(b) * diag(scale) * b. Rows of invert(b) are cross products of
+  // *columns* of b (row i of the inverse dots column j of b to delta_ij);
+  // crossing rows instead inverts b transposed and does not even yield the
+  // identity for scale == 1.
+  let cross = |a: [f32;3], c: [f32;3]| [a[1]*c[2]-a[2]*c[1], a[2]*c[0]-a[0]*c[2], a[0]*c[1]-a[1]*c[0]];
+  let det = b[0][0]*cross(b[1], b[2])[0] + b[0][1]*cross(b[1], b[2])[1]
+          + b[0][2]*cross(b[1], b[2])[2];
+  let inv_rows = [cross(b[1], b[2]), cross(b[2], b[0]), cross(b[0], b[1])];
   let mut out = [[0.0f32;3];3];
   for col in 0..3 { for row in 0..3 {
-    out[col][row] = (0..3).map(|k| adj[row][k]/det * scale[k] * b[col][k]).sum(); } }
+    out[col][row] = (0..3).map(|k| inv_rows[row][k]/det * scale[k] * b[col][k]).sum(); } }
   out }
 #[cfg(test)] mod tests { use super::*;
  #[test] fn whitepoint() { let w = whitepoint_from_temp_tint(6500.0, 0.0);

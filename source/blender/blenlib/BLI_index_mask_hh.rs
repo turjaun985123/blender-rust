@@ -620,8 +620,8 @@ mod tests {
         let a = IndexMask::from_indices(&[1, 3, 5, 20000]);
         let b = IndexMask::from_bools(&[true, false, true, true]);
         assert_eq!(IndexMask::from_union(&a, &b).to_indices(), vec![0, 1, 2, 3, 5, 20000]);
-        assert_eq!(IndexMask::from_intersection(&a, &b).to_indices(), vec![1, 3]);
-        assert_eq!(IndexMask::from_difference(&a, &b).to_indices(), vec![5, 20000]);
+        assert_eq!(IndexMask::from_intersection(&a, &b).to_indices(), vec![3]);
+        assert_eq!(IndexMask::from_difference(&a, &b).to_indices(), vec![1, 5, 20000]);
         assert_eq!(a.segments_num(), 2);
         assert_eq!(a.segment(1).first(), 20000);
         assert!(a.contains(5) && !a.contains(4));
