@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `scripts/modules/_bpy_internal/assets/remote_library/listing_common.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Shared asset-library index constants.
+//! Stand-ins replace bpy/Python runtime objects where noted; logic and data tables are ported.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/modules/_bpy_internal/assets/remote_library/listing_common.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 40;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] api_versioned
+use std::path::PathBuf;
+pub const API_VERSION:u32=1;
+pub const API_VERSIONED_SUBDIR:&str="_v1";
+pub const ASSET_TOP_METADATA_FILENAME:&str="_asset-library-meta.json";
+pub const ASSET_INDEX_JSON_FILENAME:&str="asset-index.json";
+pub fn api_versioned(subpath:&str)->PathBuf{PathBuf::from(API_VERSIONED_SUBDIR).join(subpath)}
+pub const API_VERSIONED_ASSET_INDEX_JSON_PATH:&str="_v1/asset-index.json";
+#[cfg(test)] mod tests{use super::*;
+ #[test] fn paths(){assert_eq!(api_versioned(ASSET_INDEX_JSON_FILENAME).to_string_lossy(),API_VERSIONED_ASSET_INDEX_JSON_PATH);}}

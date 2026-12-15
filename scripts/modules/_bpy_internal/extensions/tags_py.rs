@@ -1,18 +1,11 @@
-//! Scaffold stub for upstream Blender file `scripts/modules/_bpy_internal/extensions/tags.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Extension tag names (for translation pickup).
+//! Stand-ins replace bpy/Python runtime objects where noted; logic and data tables are ported.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/modules/_bpy_internal/extensions/tags.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 66;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const ADDONS:&[&str]=&["3D View","Add Curve","Add Mesh","All","Animation","Bake","Camera","Compositing","Development","Game Engine","Geometry Nodes","Grease Pencil","Import-Export","Lighting","Material","Mesh","Modeling","Node","Object","Paint","Physics","Pipeline","Render","Rigging","Scene","Sculpt","Sequencer","System","Text Editor","Tracking","UV","User Interface"];
+pub const ASSET_LIBRARIES:&[&str]=&["Brush","Compositor","Geometry Nodes","Hair","Material","Model","Shading","World"];
+pub const THEMES:&[&str]=&["Accessibility","Colorful","Dark","High Contrast","Inspired By","Light","Print"];
+#[cfg(test)] mod tests{use super::*;#[test] fn tables(){assert!(ADDONS.contains(&"Animation"));assert!(THEMES.contains(&"Dark"));}}
