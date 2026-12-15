@@ -17,7 +17,13 @@ MAX_SHOWN = 40
 def main() -> int:
     label = sys.argv[1]
     assert sys.argv[2] == "--"
-    cmd = ["cargo"] + sys.argv[3:] + ["--message-format=json"]
+    rest = sys.argv[3:]
+    if "--" in rest:  # libtest args after second --
+        i = rest.index("--")
+        cargo_args, test_args = rest[:i], rest[i:]
+    else:
+        cargo_args, test_args = rest, []
+    cmd = ["cargo"] + cargo_args + ["--message-format=json"] + test_args
     print("+", " ".join(cmd), flush=True)
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True)

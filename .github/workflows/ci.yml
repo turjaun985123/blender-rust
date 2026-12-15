@@ -28,5 +28,5 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
       - name: cargo check blenlib (error-counted)
         run: python3 tools/ci_check.py blenlib-check -- check --manifest-path crates/blenlib/Cargo.toml
-      - name: cargo test blenlib (error-counted)
-        run: python3 tools/ci_check.py blenlib-test -- test --manifest-path crates/blenlib/Cargo.toml
+      - name: cargo test blenlib (error-counted, release, 25m timeout)
+        run: timeout 25m python3 tools/ci_check.py blenlib-test -- test --release --manifest-path crates/blenlib/Cargo.toml -- --nocapture
