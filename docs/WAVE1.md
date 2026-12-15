@@ -30,6 +30,8 @@ Status meanings: `written` = public API + core logic implemented in Rust;
 
 | 2 | math | 6 | 2 | 4 | 6,887 | c73520f1 |
 
-| 4 | math | 45 | 32 | 13 | 4,887 | (this commit) |
+| 4 | math | 45 | 32 | 13 | 4,887 | 0d751b73 |
 
-Cumulative: 81 written + 70 written-partial of 517; 366 stub remaining.
+| 13 | spatial-geometry | 1 | 1 | 0 | 11,401 | (this commit) |
+
+Cumulative: 82 written + 70 written-partial of 517; 365 stub remaining.
