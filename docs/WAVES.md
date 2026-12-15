@@ -36,7 +36,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/compositor (Wave 15) | 165 | 5 | 205 | 27,364 | COM1 shaders/infos/library/utilities |
 
-| source/blender/animrig (Wave 9) | 8 | 14 | 31 | 8,486 | ANIM1 animdata/bone-collections/evaluation/keyframing/nla/pose |
+| source/blender/animrig (Wave 9) | 14 | 39 | 0 | 19,033 | ANIM1 animdata/bone-collections/evaluation/keyframing/nla/pose, ANIM2 action/animdata (animrig complete) |
 
 | source/blender/sequencer (Wave 16) | 6 | 12 | 79 | 3,331 | SEQ1 render/scene-strip/sequencer/sound/strip-* |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1552 written + 1896 written-partial + 8334 stub = 11,782.
+Cumulative: 1555 written + 1918 written-partial + 8309 stub = 11,782.
