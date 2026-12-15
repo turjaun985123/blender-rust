@@ -1001,7 +1001,7 @@ impl SolidLight {
         smooth: 0.0,
         col: [0.8f32, 0.8f32, 0.8f32],
         spec: [0.8f32, 0.8f32, 0.8f32],
-        vec: [0.0f32, 0.0f32, 1.0f32],
+        vec: [0.0f32, 0.0f32, 1.0f32, 0.0f32],
     };
 }
 impl Default for SolidLight {

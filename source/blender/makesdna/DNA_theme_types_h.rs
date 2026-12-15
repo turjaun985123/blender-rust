@@ -12,6 +12,16 @@ pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_theme_types.h";
 pub const ORIGINAL_LINES: u32 = 573;
 pub const STATUS: &str = "written";
 
+// Upstream macros (DNA_theme_types.h) read the global UserDef `U`:
+//   #define UI_SCALE_FAC ((void)0, U.scale_factor)
+//   #define UI_INV_SCALE_FAC ((void)0, U.inv_scale_factor)
+//   #define UI_ICON_SIZE ((float)16 * U.scale_factor)
+// No global U exists in this standalone module; ported as functions of
+// the scale factor so callers pass U.scale_factor explicitly.
+pub fn UI_SCALE_FAC(scale_factor: f32) -> f32 { scale_factor }
+pub fn UI_INV_SCALE_FAC(inv_scale_factor: f32) -> f32 { inv_scale_factor }
+pub fn UI_ICON_SIZE(scale_factor: f32) -> f32 { 16.0 * scale_factor }
+
 /// Build a fixed-size byte array from a string literal (NUL padded),
 /// mirroring a C `char name[N] = "..."` initializer.
 pub const fn dna_str<const N: usize>(s: &str) -> [u8; N] {

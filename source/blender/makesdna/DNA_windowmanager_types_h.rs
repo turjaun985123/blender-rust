@@ -890,7 +890,7 @@ mod tests {
         let _ = KMAP_MAX_NAME;
         let _ = WM_OUTLINER_SYNC_SELECT_FROM_ALL;
         let _ = WM_KEYCONFIG_STR_DEFAULT;
-        let _ = ime_data;
+        let _ = core::mem::size_of::<wmWindow>();
         let v = ReportTimerInfo::default(); let _ = v.widthfac;
         assert!(core::mem::size_of::<ReportTimerInfo>() >= core::mem::align_of::<ReportTimerInfo>());
         let v = wmXrData::default(); let _ = v.runtime;

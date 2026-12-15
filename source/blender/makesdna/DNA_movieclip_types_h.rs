@@ -374,7 +374,7 @@ impl Clone for MovieClip_RuntimeGPUTexture {
 }
 impl PartialEq for MovieClip_RuntimeGPUTexture {
     fn eq(&self, other: &Self) -> bool {
-        match (&self.next, &other.next) { (None, None) => true, (Some(a), Some(b)) => (&**a as *const core::ffi::c_void) == (&**b as *const core::ffi::c_void), _ => false } && match (&self.prev, &other.prev) { (None, None) => true, (Some(a), Some(b)) => (&**a as *const core::ffi::c_void) == (&**b as *const core::ffi::c_void), _ => false } && self.user == other.user && self.gputexture == other.gputexture
+        match (&self.next, &other.next) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(a.as_ref(), b.as_ref()), _ => false } && match (&self.prev, &other.prev) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(a.as_ref(), b.as_ref()), _ => false } && self.user == other.user && self.gputexture == other.gputexture
     }
 }
 impl Clone for MovieClip {

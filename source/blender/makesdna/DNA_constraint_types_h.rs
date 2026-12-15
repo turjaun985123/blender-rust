@@ -15,7 +15,7 @@ pub const ORIGINAL_LINES: usize = 1204;
 pub const STATUS: &str = "written";
 
 
-pub const CON_SHRINKWRAP_PROJECT_CULL_MASK: u64 = (eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_FRONTFACE | eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_BACKFACE).0 as u64;
+pub const CON_SHRINKWRAP_PROJECT_CULL_MASK: u64 = (eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_FRONTFACE.0 | eShrinkwrap_Flags::CON_SHRINKWRAP_PROJECT_CULL_BACKFACE.0) as u64;
 
 /// Doubly-linked list head (first/last), as stored in .blend files.
 #[derive(Debug, PartialEq)]
