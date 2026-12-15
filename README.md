@@ -3,10 +3,9 @@
 An unofficial, file-by-file, folder-by-folder **scaffold mirror of Blender**,
 created as the starting point for a future Rust conversion.
 
-> **Status: Wave 1 (blenlib) written — 517/517 files (303 written, 214 written-partial, 0 stub), unverified.** See `docs/WAVE1.md`. The rest of the tree is still scaffold
-> to Rust yet, and no upstream code bodies are copied into this repository.
-> Every upstream file has exactly one placeholder counterpart here, so the
-> conversion can proceed module by module against a complete map of the tree.
+> **Status: Wave 1 (blenlib) written — 517/517 files (303 written, 214 written-partial, 0 stub), unverified.** See `docs/WAVE1.md`. The rest of the tree is still scaffold.
+> Every upstream file has exactly one counterpart here, so the conversion
+> can proceed module by module against a complete map of the tree.
 
 > **Not affiliated with the Blender Foundation.** "Blender" is a trademark of
 > the Blender Foundation. This is an independent, unofficial project that
