@@ -132,7 +132,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/blenfont (Wave 27) | 4 | 11 | 0 | 4,972 | SRC_blenfont |
 
-| source/blender/blenloader (Wave 27) | 13 | 23 | 14 | 23,775 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3, SRC_blenloader4 |
+| source/blender/blenloader (Wave 27) | 16 | 25 | 9 | 27,140 | SRC_blenloader, SRC_blenloader2, SRC_blenloader3, SRC_blenloader4, SRC_blenloader5 |
 
 | source/blender/blentranslation (Wave 27) | 12 | 0 | 0 | 3,245 | SRC_blentranslation |
 
@@ -148,4 +148,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/SRC_shader_fx (Wave 27) | 0 | 0 | 0 | 0 | SRC_shader_fx |
 
-Cumulative: 4518 written + 5549 written-partial + 1713 stub = 11,782.
+Cumulative: 4521 written + 5551 written-partial + 1708 stub = 11,782.
