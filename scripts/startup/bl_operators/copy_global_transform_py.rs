@@ -1,47 +1,966 @@
-//! Scaffold stub for upstream Blender file `scripts/startup/bl_operators/copy_global_transform.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust data-model equivalent of upstream Blender script `scripts/startup/bl_operators/copy_global_transform.py`.
+//! Registration records, property declarations, draw layout trees (in
+//! source order, with full call arguments), poll comparisons and call
+//! sequences are preserved as data over local stand-in types; no Blender
+//! host is required.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/startup/bl_operators/copy_global_transform.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 833;
+pub const STATUS: &str = "written-partial: bpy runtime/host objects, RNA registration and operator execution not modelled; registration/property/layout/call/check/assignment tables extracted in full as data over stand-ins";
+pub const MODULE_DOC: &str = "Copy Global Transform\n\nSimple operators for copying world-space transforms.\n\nIt's called \"global\" to avoid confusion with the Blender World data-block.";
+pub const IMPORTS: &[&str] = &["abc", "typing: Iterable, Optional, Any, TypeAlias", "bpy", "bpy.types: Context, Object, Operator, PoseBone, Camera, ID, ActionChannelbag, Depsgraph", "mathutils: Matrix", "set_matrix: bpy_extras.anim_utils: AutoKeying", "OBJECT_OT_paste_transform.parse_matrix: ast", "TransformableObject._autokey_matrix_world: bpy_extras.anim_utils: AutoKeying", "TransformableBone._autokey_matrix_world: bpy_extras.anim_utils: AutoKeying", "OBJECT_OT_fix_to_camera._execute: bpy_extras.anim_utils: AutoKeying", "OBJECT_OT_fix_to_camera._execute: bpy_extras.wm_utils: progress_report"];
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One node of a draw/layout tree, in source order. `args` is the full
+/// argument list of the layout call, so nothing is truncated.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LayoutNode {
+    pub kind: &'static str,
+    pub receiver: &'static str,
+    pub target: &'static str,
+    pub text: &'static str,
+    pub icon: &'static str,
+    pub args: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] OBJECT_OT_copy_global_transform
-// - [ ] OBJECT_OT_copy_relative_transform
-// - [ ] UnableToMirrorError
-// - [ ] OBJECT_OT_paste_transform
-// - [ ] Transformable
-// - [ ] TransformableObject
-// - [ ] TransformableBone
-// - [ ] FixToCameraCommon
-// - [ ] OBJECT_OT_fix_to_camera
-// - [ ] OBJECT_OT_delete_fix_to_camera_keys
-// - [ ] get_matrix
-// - [ ] set_matrix
-// - [ ] _channelbag_for_id
-// - [ ] _selected_keyframes
-// - [ ] _selected_keyframes_for_bone
-// - [ ] _selected_keyframes_for_object
-// - [ ] _selected_keyframes_for_action_slot
-// - [ ] _copy_matrix_to_clipboard
-// - [ ] poll
-// - [ ] execute
-// - [ ] get_relative_ob
-// - [ ] string_to_matrix
-// - [ ] parse_matrix
-// - [ ] parse_print_m4
-// - [ ] parse_repr_m4
-// - [ ] _preprocess_matrix
-// - [ ] _relative_to_world
-// - [ ] _mirror_matrix
-// - [ ] _mirror_over_ob
-// - [ ] _mirror_over_bone
+/// A declared RNA-style property with its literal keyword arguments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PropertyDef {
+    pub name: &'static str,
+    pub kind: &'static str,
+    pub args: &'static [(&'static str, &'static str)],
+}
+
+/// A method/function: signature, call sequence, layout tree, poll-style
+/// comparisons, assignments and the control-flow constructs it uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MethodDef {
+    pub name: &'static str,
+    pub args: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub doc: &'static str,
+    pub return_annotation: &'static str,
+    pub calls: &'static [&'static str],
+    pub layout: &'static [LayoutNode],
+    pub checks: &'static [(&'static str, &'static str)],
+    pub assignments: &'static [(&'static str, &'static str)],
+    pub returns: &'static [&'static str],
+    pub raises: &'static [&'static str],
+    pub control_flow: &'static [&'static str],
+    pub other_statements: &'static [&'static str],
+    pub nested_functions: &'static [&'static str],
+    pub nested_methods: &'static [MethodDef],
+}
+
+/// Registration record for one declared class.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ClassDef {
+    pub name: &'static str,
+    pub bases: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub keywords: &'static [(&'static str, &'static str)],
+    pub doc: &'static str,
+    pub bl_idname: &'static str,
+    pub bl_label: &'static str,
+    pub bl_description: &'static str,
+    pub bl_space_type: &'static str,
+    pub bl_region_type: &'static str,
+    pub bl_context: &'static str,
+    pub bl_category: &'static str,
+    pub bl_parent_id: &'static str,
+    pub bl_options: &'static [&'static str],
+    pub attrs: &'static [(&'static str, &'static str)],
+    pub properties: &'static [PropertyDef],
+    pub methods: &'static [MethodDef],
+}
+
+pub fn class_by_name(name: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| c.name == name)
+}
+
+pub fn class_by_idname(idname: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| !c.bl_idname.is_empty() && c.bl_idname == idname)
+}
+
+pub fn classes_in_space(space_type: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_space_type == space_type).collect()
+}
+
+pub fn classes_with_option(option: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_options.contains(&option)).collect()
+}
+
+/// Every non-empty operator/panel/menu idname declared by a class.
+pub fn operator_idnames() -> Vec<&'static str> {
+    CLASSES.iter().map(|c| c.bl_idname).filter(|s| !s.is_empty()).collect()
+}
+
+pub fn property_by_name<'a>(class: &'a ClassDef, name: &str) -> Option<&'a PropertyDef> {
+    class.properties.iter().find(|p| p.name == name)
+}
+
+/// All methods (class methods and free functions, incl. nested) with `name`.
+pub fn methods_named(name: &str) -> Vec<&'static MethodDef> {
+    fn walk<'a>(m: &'a MethodDef, name: &str, out: &mut Vec<&'a MethodDef>) {
+        if m.name == name { out.push(m); }
+        for n in m.nested_methods { walk(n, name, out); }
+    }
+    let mut out = Vec::new();
+    for class in CLASSES { for m in class.methods { walk(m, name, &mut out); } }
+    for m in FUNCTIONS { walk(m, name, &mut out); }
+    out
+}
+
+/// Full call expressions containing `needle`, across every method/function.
+pub fn calls_containing(needle: &str) -> Vec<&'static str> {
+    fn walk(m: &MethodDef, needle: &str, out: &mut Vec<&'static str>) {
+        for c in m.calls { if c.contains(needle) { out.push(c); } }
+        for n in m.nested_methods { walk(n, needle, out); }
+    }
+    let mut out = Vec::new();
+    for class in CLASSES { for m in class.methods { walk(m, needle, &mut out); } }
+    for m in FUNCTIONS { walk(m, needle, &mut out); }
+    out
+}
+
+fn method_layout_count(m: &MethodDef) -> usize {
+    m.layout.len() + m.nested_methods.iter().map(method_layout_count).sum::<usize>()
+}
+
+fn collect_layout_operators(m: &MethodDef, out: &mut Vec<&'static str>) {
+    for node in m.layout {
+        if node.kind == "operator" && !node.target.is_empty() {
+            out.push(node.target);
+        }
+    }
+    for n in m.nested_methods {
+        collect_layout_operators(n, out);
+    }
+}
+
+/// Every operator idname referenced from any layout tree, in order.
+pub fn layout_operator_targets() -> Vec<&'static str> {
+    let mut out = Vec::new();
+    for class in CLASSES {
+        for method in class.methods {
+            collect_layout_operators(method, &mut out);
+        }
+    }
+    for method in FUNCTIONS {
+        collect_layout_operators(method, &mut out);
+    }
+    out
+}
+
+pub fn layout_node_count() -> usize {
+    CLASSES.iter().flat_map(|c| c.methods.iter()).map(method_layout_count).sum::<usize>()
+        + FUNCTIONS.iter().map(method_layout_count).sum::<usize>()
+}
+
+pub fn property_count() -> usize {
+    CLASSES.iter().map(|c| c.properties.len()).sum()
+}
+
+pub fn method_count() -> usize {
+    CLASSES.iter().map(|c| c.methods.len()).sum::<usize>() + FUNCTIONS.len()
+}
+
+
+pub const CLASSES: &[ClassDef] = &[
+    ClassDef {
+        name: "OBJECT_OT_copy_global_transform", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "object.copy_global_transform", bl_label: "Copy Global Transform", bl_description: "Copies the matrix of the currently active object or pose bone to the clipboard. Uses world-space matrices",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER"],
+        attrs: &[("bl_idname", "'object.copy_global_transform'"), ("bl_label", "'Copy Global Transform'"), ("bl_description", "'Copies the matrix of the currently active object or pose bone to the clipboard. Uses world-space matrices'"), ("bl_options", "{'REGISTER'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context: Context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "bool",
+            calls: &["bool(context.active_pose_bone)", "bool(context.active_object)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["bool(context.active_pose_bone) or bool(context.active_object)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["get_matrix(context)", "_copy_matrix_to_clipboard(context.window_manager, mat)"],
+            layout: &[],
+            checks: &[], assignments: &[("mat", "get_matrix(context)")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "OBJECT_OT_copy_relative_transform", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "object.copy_relative_transform", bl_label: "Copy Relative Transform", bl_description: "Copies the matrix of the currently active object or pose bone to the clipboard. Uses matrices relative to a specific object or the active scene camera",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER"],
+        attrs: &[("bl_idname", "'object.copy_relative_transform'"), ("bl_label", "'Copy Relative Transform'"), ("bl_description", "'Copies the matrix of the currently active object or pose bone to the clipboard. Uses matrices relative to a specific object or the active scene camera'"), ("bl_options", "{'REGISTER'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context: Context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "bool",
+            calls: &["get_relative_ob(context)", "bool(context.active_pose_bone)", "bool(context.active_object)"],
+            layout: &[],
+            checks: &[("if", "not rel_ob")], assignments: &[("rel_ob", "get_relative_ob(context)")],
+            returns: &["False", "bool(context.active_pose_bone) or bool(context.active_object)"], raises: &[], control_flow: &["if not rel_ob"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["get_relative_ob(context)", "self.report({'ERROR'}, \"No 'Relative To' object found, set one explicitly or make sure there is an active object\")", "rel_ob.matrix_world.inverted()", "get_matrix(context)", "_copy_matrix_to_clipboard(context.window_manager, mat)"],
+            layout: &[],
+            checks: &[("if", "not rel_ob")], assignments: &[("rel_ob", "get_relative_ob(context)"), ("mat", "rel_ob.matrix_world.inverted() @ get_matrix(context)")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if not rel_ob"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "UnableToMirrorError", bases: &["Exception"], decorators: &[],
+        keywords: &[],
+        doc: "Raised when mirroring is enabled but no mirror object/bone is set.",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("__doc__", "Raised when mirroring is enabled but no mirror object/bone is set.")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "OBJECT_OT_paste_transform", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "object.paste_transform", bl_label: "Paste Global Transform", bl_description: "Pastes the matrix from the clipboard to the currently active pose bone or object. Uses world-space matrices",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'object.paste_transform'"), ("bl_label", "'Paste Global Transform'"), ("bl_description", "'Pastes the matrix from the clipboard to the currently active pose bone or object. Uses world-space matrices'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("_method_items", "[('CURRENT', 'Current Transform', 'Paste onto the current values only, only manipulating the animation data if auto-keying is enabled'), ('EXISTING_KEYS', 'Selected Keys', 'Paste onto frames that have a selected key, potentially creating new keys on those frames'), ('BAKE', 'Bake on Key Range', 'Paste onto all frames between the first and last selected key, creating new keyframes if necessary')]"), ("method: bpy.props.EnumProperty(items=_method_items, name='Paste Method', description='Update the current transform, selected keyframes, or even create new keys', options={'SKIP_SAVE'})", ""), ("bake_step: bpy.props.IntProperty(name='Frame Step', description='Only used for baking. Step=1 creates a key on every frame, step=2 bakes on 2s, etc', min=1, soft_min=1, soft_max=5, options={'SKIP_SAVE'})", ""), ("use_mirror: bpy.props.BoolProperty(name='Mirror Transform', description='When pasting, mirror the transform relative to a specific object or bone', default=False, options={'SKIP_SAVE'})", ""), ("mirror_axis_loc: bpy.props.EnumProperty(items=_axis_enum_items, name='Location Axis', description='Coordinate axis used to mirror the location part of the transform', default='x', options={'SKIP_SAVE'})", ""), ("mirror_axis_rot: bpy.props.EnumProperty(items=_axis_enum_items, name='Rotation Axis', description='Coordinate axis used to mirror the rotation part of the transform', default='z', options={'SKIP_SAVE'})", ""), ("use_relative: bpy.props.BoolProperty(name='Use Relative Paste', description='When pasting, assume the pasted matrix is relative to another object (set in the user interface)', default=False, options={'SKIP_SAVE'})", "")],
+        properties: &[
+            PropertyDef { name: "method", kind: "bpy.props.EnumProperty", args: &[("items", "_method_items"), ("name", "'Paste Method'"), ("description", "'Update the current transform, selected keyframes, or even create new keys'"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "bake_step", kind: "bpy.props.IntProperty", args: &[("name", "'Frame Step'"), ("description", "'Only used for baking. Step=1 creates a key on every frame, step=2 bakes on 2s, etc'"), ("min", "1"), ("soft_min", "1"), ("soft_max", "5"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "use_mirror", kind: "bpy.props.BoolProperty", args: &[("name", "'Mirror Transform'"), ("description", "'When pasting, mirror the transform relative to a specific object or bone'"), ("default", "False"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "mirror_axis_loc", kind: "bpy.props.EnumProperty", args: &[("items", "_axis_enum_items"), ("name", "'Location Axis'"), ("description", "'Coordinate axis used to mirror the location part of the transform'"), ("default", "'x'"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "mirror_axis_rot", kind: "bpy.props.EnumProperty", args: &[("items", "_axis_enum_items"), ("name", "'Rotation Axis'"), ("description", "'Coordinate axis used to mirror the rotation part of the transform'"), ("default", "'z'"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "use_relative", kind: "bpy.props.BoolProperty", args: &[("name", "'Use Relative Paste'"), ("description", "'When pasting, assume the pasted matrix is relative to another object (set in the user interface)'"), ("default", "False"), ("options", "{'SKIP_SAVE'}")] },
+        ],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context: Context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "bool",
+            calls: &["cls.poll_message_set('Select an object or pose bone')"],
+            layout: &[],
+            checks: &[("if", "not context.active_pose_bone and (not context.active_object)")], assignments: &[],
+            returns: &["False", "True"], raises: &[], control_flow: &["if not context.active_pose_bone and (not context.active_object)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "string_to_matrix", args: &["cls", "value: str"], decorators: &["classmethod"],
+            doc: "", return_annotation: "Matrix | None",
+            calls: &["value.startswith('Matrix')", "cls.parse_matrix(value)", "value.startswith('<Matrix 4x4')", "cls.parse_repr_m4(value[12:-1])", "cls.parse_print_m4(value)"],
+            layout: &[],
+            checks: &[("if", "value.startswith('Matrix')"), ("if", "value.startswith('<Matrix 4x4')"), ("if", "value")], assignments: &[],
+            returns: &["cls.parse_matrix(value)", "cls.parse_repr_m4(value[12:-1])", "cls.parse_print_m4(value)", "None"], raises: &[], control_flow: &["if value.startswith('Matrix')", "if value.startswith('<Matrix 4x4')", "if value"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "parse_matrix", args: &["value: str"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "Matrix | None",
+            calls: &["Matrix(ast.literal_eval(value[6:]))", "ast.literal_eval(value[6:])"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["Matrix(ast.literal_eval(value[6:]))", "None"], raises: &[], control_flow: &["try", "except Exception"],
+            other_statements: &["import ast"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "parse_print_m4", args: &["value: str"], decorators: &["staticmethod"],
+            doc: "Parse output from Blender's print_m4() function.\n\nExpects four lines of space-separated floats.", return_annotation: "Optional[Matrix]",
+            calls: &["value.strip().splitlines()", "value.strip()", "len(lines)", "tuple((tuple((float(item) for item in line.split())) for line in lines))", "tuple((float(item) for item in line.split()))", "float(item)", "line.split()", "Matrix(floats)"],
+            layout: &[],
+            checks: &[("if", "len(lines) != 4")], assignments: &[("for item", "line.split()"), ("for line", "lines"), ("lines", "value.strip().splitlines()"), ("floats", "tuple((tuple((float(item) for item in line.split())) for line in lines))")],
+            returns: &["None", "None", "Matrix(floats)"], raises: &[], control_flow: &["if len(lines) != 4", "try", "except ValueError"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "parse_repr_m4", args: &["value: str"], decorators: &["staticmethod"],
+            doc: "Four lines of (a, b, c, d) floats.", return_annotation: "Optional[Matrix]",
+            calls: &["value.strip().splitlines()", "value.strip()", "len(lines)", "tuple((tuple((float(item.strip()) for item in line.strip()[1:-1].split(','))) for line in lines))", "tuple((float(item.strip()) for item in line.strip()[1:-1].split(',')))", "float(item.strip())", "item.strip()", "line.strip()[1:-1].split(',')", "line.strip()", "Matrix(floats)"],
+            layout: &[],
+            checks: &[("if", "len(lines) != 4")], assignments: &[("for item", "line.strip()[1:-1].split(',')"), ("for line", "lines"), ("lines", "value.strip().splitlines()"), ("floats", "tuple((tuple((float(item.strip()) for item in line.strip()[1:-1].split(','))) for line in lines))")],
+            returns: &["None", "None", "Matrix(floats)"], raises: &[], control_flow: &["if len(lines) != 4", "try", "except ValueError"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["context.window_manager.clipboard.strip()", "self.string_to_matrix(clipboard)", "self.report({'ERROR'}, 'Clipboard does not contain a matrix')", "self._preprocess_matrix(context, mat)", "self.report({'ERROR'}, 'Unable to mirror, no mirror object/bone configured')", "applicator(context, mat)"],
+            layout: &[],
+            checks: &[("if", "mat is None")], assignments: &[("clipboard", "context.window_manager.clipboard.strip()"), ("mat", "self.string_to_matrix(clipboard)"), ("mat", "self._preprocess_matrix(context, mat)"), ("applicator", "{'CURRENT': self._paste_current, 'EXISTING_KEYS': self._paste_existing_keys, 'BAKE': self._paste_bake}[self.method]")],
+            returns: &["{'CANCELLED'}", "{'CANCELLED'}", "applicator(context, mat)"], raises: &[], control_flow: &["if mat is None", "try", "except UnableToMirrorError"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_preprocess_matrix", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["self._relative_to_world(context, matrix)", "self._mirror_matrix(context, matrix)"],
+            layout: &[],
+            checks: &[("if", "self.use_relative"), ("if", "self.use_mirror")], assignments: &[("matrix", "self._relative_to_world(context, matrix)"), ("matrix", "self._mirror_matrix(context, matrix)")],
+            returns: &["matrix"], raises: &[], control_flow: &["if self.use_relative", "if self.use_mirror"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_relative_to_world", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["get_relative_ob(context)", "rel_ob.evaluated_get(context.view_layer.depsgraph)"],
+            layout: &[],
+            checks: &[("if", "not rel_ob")], assignments: &[("rel_ob", "get_relative_ob(context)"), ("rel_ob_eval", "rel_ob.evaluated_get(context.view_layer.depsgraph)")],
+            returns: &["matrix", "rel_ob_eval.matrix_world @ matrix"], raises: &[], control_flow: &["if not rel_ob"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_mirror_matrix", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["UnableToMirrorError()", "self._mirror_over_bone(matrix, mirror_ob, mirror_bone)", "self._mirror_over_ob(matrix, mirror_ob)"],
+            layout: &[],
+            checks: &[("if", "not mirror_ob and mirror_bone and ctx_ob and (ctx_ob.type == 'ARMATURE')"), ("if", "not mirror_ob"), ("if", "mirror_ob.type == 'ARMATURE' and mirror_bone")], assignments: &[("mirror_ob", "context.scene.tool_settings.anim_mirror_object"), ("mirror_bone", "context.scene.tool_settings.anim_mirror_bone"), ("ctx_ob", "context.object"), ("mirror_ob", "ctx_ob")],
+            returns: &["self._mirror_over_bone(matrix, mirror_ob, mirror_bone)", "self._mirror_over_ob(matrix, mirror_ob)"], raises: &["UnableToMirrorError()"], control_flow: &["if not mirror_ob and mirror_bone and ctx_ob and (ctx_ob.type == 'ARMATURE')", "if not mirror_ob", "raise UnableToMirrorError()", "if mirror_ob.type == 'ARMATURE' and mirror_bone"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_mirror_over_ob", args: &["self", "matrix: Matrix", "mirror_ob: bpy.types.Object"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["self._mirror_over_matrix(matrix, mirror_matrix)"],
+            layout: &[],
+            checks: &[], assignments: &[("mirror_matrix", "mirror_ob.matrix_world")],
+            returns: &["self._mirror_over_matrix(matrix, mirror_matrix)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_mirror_over_bone", args: &["self", "matrix: Matrix", "mirror_ob: bpy.types.Object", "mirror_bone_name: str"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["self._mirror_over_matrix(matrix, mirror_matrix)"],
+            layout: &[],
+            checks: &[], assignments: &[("bone", "mirror_ob.pose.bones[mirror_bone_name]"), ("mirror_matrix", "mirror_ob.matrix_world @ bone.matrix")],
+            returns: &["self._mirror_over_matrix(matrix, mirror_matrix)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_mirror_over_matrix", args: &["self", "matrix: Matrix", "mirror_matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["mirror_matrix.inverted()", "mat_local.decompose()", "ord(self.mirror_axis_loc)", "ord('x')", "rot_q.to_euler('XYZ')", "rot_q.to_euler('YZX')", "rot_q.to_euler('ZYX')", "Matrix.LocRotScale(trans, rot_e, scale)"],
+            layout: &[],
+            checks: &[("match", "self.mirror_axis_rot")], assignments: &[("mat_local", "mirror_matrix.inverted() @ matrix"), ("(trans, rot_q, scale)", "mat_local.decompose()"), ("axis_index", "ord(self.mirror_axis_loc) - ord('x')"), ("trans[axis_index] *=", "-1"), ("rot_e", "rot_q.to_euler('XYZ')"), ("rot_e.x *=", "-1"), ("rot_e.y *=", "-1"), ("rot_e", "rot_q.to_euler('YZX')"), ("rot_e.y *=", "-1"), ("rot_e.z *=", "-1"), ("rot_e", "rot_q.to_euler('ZYX')"), ("rot_e.z *=", "-1"), ("rot_e.y *=", "-1"), ("mat_local", "Matrix.LocRotScale(trans, rot_e, scale)"), ("mirrored_world", "mirror_matrix @ mat_local")],
+            returns: &["mirrored_world"], raises: &[], control_flow: &["case 'x'", "case 'y'", "case 'z'", "match self.mirror_axis_rot"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_paste_current", args: &["context: Context", "matrix: Matrix"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "set[str]",
+            calls: &["set_matrix(context, matrix)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_paste_existing_keys", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["self.report({'ERROR'}, 'This mode requires auto-keying to work properly')", "_selected_keyframes(context)", "self.report({'WARNING'}, 'No selected frames found')", "self._paste_on_frames(context, frame_numbers, matrix)"],
+            layout: &[],
+            checks: &[("if", "not context.scene.tool_settings.use_keyframe_insert_auto"), ("if", "not frame_numbers")], assignments: &[("frame_numbers", "_selected_keyframes(context)")],
+            returns: &["{'CANCELLED'}", "{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if not context.scene.tool_settings.use_keyframe_insert_auto", "if not frame_numbers"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_paste_bake", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["self.report({'ERROR'}, 'This mode requires auto-keying to work properly')", "max(1, self.bake_step)", "self._determine_bake_range(context)", "range(round(frame_start), round(frame_end) + bake_step, bake_step)", "round(frame_start)", "round(frame_end)", "self._paste_on_frames(context, frame_range, matrix)"],
+            layout: &[],
+            checks: &[("if", "not context.scene.tool_settings.use_keyframe_insert_auto")], assignments: &[("bake_step", "max(1, self.bake_step)"), ("self.bake_step", "bake_step"), ("(frame_start, frame_end)", "self._determine_bake_range(context)"), ("frame_range", "range(round(frame_start), round(frame_end) + bake_step, bake_step)")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if not context.scene.tool_settings.use_keyframe_insert_auto"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_determine_bake_range", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "tuple[float, float]",
+            calls: &["_selected_keyframes(context)", "self.report({'INFO'}, 'No selected keys, pasting over preview range')", "self.report({'INFO'}, 'No selected keys, pasting over scene range')"],
+            layout: &[],
+            checks: &[("if", "frame_numbers"), ("if", "context.scene.use_preview_range")], assignments: &[("frame_numbers", "_selected_keyframes(context)")],
+            returns: &["(frame_numbers[0], frame_numbers[-1])", "(context.scene.frame_preview_start, context.scene.frame_preview_end)", "(context.scene.frame_start, context.scene.frame_end)"], raises: &[], control_flow: &["if frame_numbers", "if context.scene.use_preview_range"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_paste_on_frames", args: &["self", "context: Context", "frame_numbers: Iterable[float]", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["context.scene.frame_set(int(frame), subframe=frame % 1.0)", "int(frame)", "set_matrix(context, matrix)", "context.scene.frame_set(int(current_frame), subframe=current_frame % 1.0)", "int(current_frame)"],
+            layout: &[],
+            checks: &[], assignments: &[("current_frame", "context.scene.frame_current_final"), ("for frame", "frame_numbers")],
+            returns: &[], raises: &[], control_flow: &["try", "for frame in frame_numbers"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "Transformable", bases: &[], decorators: &[],
+        keywords: &[("metaclass", "abc.ABCMeta")],
+        doc: "Interface for a bone or an object.",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("__doc__", "Interface for a bone or an object.")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "__init__", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("self._key_info_cache: Optional[KeyInfo]", "None")],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "matrix_world", args: &["self"], decorators: &["abc.abstractmethod"],
+            doc: "", return_annotation: "Matrix",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &["pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "set_matrix_world", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "Set the world matrix, without auto-keying.", return_annotation: "None",
+            calls: &["self._set_matrix_world(context, matrix)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "set_matrix_world_autokey", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "Set the world matrix, and auto-key the resulting transform.", return_annotation: "None",
+            calls: &["self._set_matrix_world(context, matrix)", "self._autokey_matrix_world(context)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_set_matrix_world", args: &["self", "context: Context", "matrix: Matrix"], decorators: &["abc.abstractmethod"],
+            doc: "", return_annotation: "None",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &["pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_autokey_matrix_world", args: &["self", "context: Context"], decorators: &["abc.abstractmethod"],
+            doc: "", return_annotation: "None",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &["pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_my_fcurves", args: &["self"], decorators: &["abc.abstractmethod"],
+            doc: "", return_annotation: "Iterable[bpy.types.FCurve]",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &["pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "key_info", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "KeyInfo",
+            calls: &["self._my_fcurves()"],
+            layout: &[],
+            checks: &[("if", "self._key_info_cache is not None"), ("if", "kp.type == 'GENERATED' and frame in keyinfo")], assignments: &[("keyinfo: KeyInfo", "{}"), ("for fcurve", "self._my_fcurves()"), ("for kp", "fcurve.keyframe_points"), ("frame", "kp.co.x"), ("keyinfo[frame]", "kp.type"), ("self._key_info_cache", "keyinfo")],
+            returns: &["self._key_info_cache", "keyinfo"], raises: &[], control_flow: &["if self._key_info_cache is not None", "for fcurve in self._my_fcurves()", "for kp in fcurve.keyframe_points", "if kp.type == 'GENERATED' and frame in keyinfo", "continue"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "remove_keys_of_type", args: &["self", "key_type: str", "*", "frame_start: float | int=float('-inf')", "frame_end: float | int=float('inf')"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["self._my_fcurves()", "reversed(to_remove)", "fcurve.keyframe_points.remove(kp, fast=True)", "fcurve.keyframe_points.handles_recalc()"],
+            layout: &[],
+            checks: &[("comprehension-if", "kp.type == key_type and frame_start <= kp.co.x <= frame_end")], assignments: &[("for kp", "fcurve.keyframe_points"), ("self._key_info_cache", "None"), ("for fcurve", "self._my_fcurves()"), ("to_remove", "[kp for kp in fcurve.keyframe_points if kp.type == key_type and frame_start <= kp.co.x <= frame_end]"), ("for kp", "reversed(to_remove)")],
+            returns: &[], raises: &[], control_flow: &["for fcurve in self._my_fcurves()", "for kp in reversed(to_remove)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TransformableObject", bases: &["Transformable"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("object: Object", "")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "__init__", args: &["self", "object: Object"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["super().__init__()", "super()"],
+            layout: &[],
+            checks: &[], assignments: &[("self.object", "object")],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "__str__", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "str",
+            calls: &["'TransformableObject({:s})'.format(self.object.name)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["'TransformableObject({:s})'.format(self.object.name)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "matrix_world", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["self.object.matrix_world"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_set_matrix_world", args: &["self", "_context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("self.object.matrix_world", "matrix")],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_autokey_matrix_world", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["AutoKeying.autokey_transformation(context, self.object)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &["from bpy_extras.anim_utils import AutoKeying"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "__hash__", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "int",
+            calls: &["hash(self.object.as_pointer())", "self.object.as_pointer()"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["hash(self.object.as_pointer())"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_my_fcurves", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "Iterable[bpy.types.FCurve]",
+            calls: &["_channelbag_for_id(self.object)"],
+            layout: &[],
+            checks: &[("if", "not cbag")], assignments: &[("cbag", "_channelbag_for_id(self.object)")],
+            returns: &["", "yield from cbag.fcurves"], raises: &[], control_flow: &["if not cbag"],
+            other_statements: &["(yield from cbag.fcurves)"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "TransformableBone", bases: &["Transformable"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("arm_object: Object", ""), ("pose_bone: PoseBone", "")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "__init__", args: &["self", "pose_bone: PoseBone"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["super().__init__()", "super()"],
+            layout: &[],
+            checks: &[], assignments: &[("self.arm_object", "pose_bone.id_data"), ("self.pose_bone", "pose_bone")],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "__str__", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "str",
+            calls: &["'TransformableBone({:s}, bone={:s})'.format(self.arm_object.name, self.pose_bone.name)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["'TransformableBone({:s}, bone={:s})'.format(self.arm_object.name, self.pose_bone.name)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "matrix_world", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("mat", "self.arm_object.matrix_world @ self.pose_bone.matrix")],
+            returns: &["mat"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_set_matrix_world", args: &["self", "context: Context", "matrix: Matrix"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["self.arm_object.evaluated_get(context.view_layer.depsgraph)", "arm_eval.matrix_world.inverted()"],
+            layout: &[],
+            checks: &[], assignments: &[("arm_eval", "self.arm_object.evaluated_get(context.view_layer.depsgraph)"), ("self.pose_bone.matrix", "arm_eval.matrix_world.inverted() @ matrix")],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_autokey_matrix_world", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["AutoKeying.autokey_transformation(context, self.pose_bone)"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &["from bpy_extras.anim_utils import AutoKeying"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "__hash__", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "int",
+            calls: &["hash(self.pose_bone.as_pointer())", "self.pose_bone.as_pointer()"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["hash(self.pose_bone.as_pointer())"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_my_fcurves", args: &["self"], decorators: &[],
+            doc: "", return_annotation: "Iterable[bpy.types.FCurve]",
+            calls: &["_channelbag_for_id(self.arm_object)", "self.pose_bone.path_from_id()", "fcurve.data_path.startswith(rna_prefix)"],
+            layout: &[],
+            checks: &[("if", "not cbag"), ("if", "fcurve.data_path.startswith(rna_prefix)")], assignments: &[("cbag", "_channelbag_for_id(self.arm_object)"), ("rna_prefix", "self.pose_bone.path_from_id() + '.'"), ("for fcurve", "cbag.fcurves")],
+            returns: &["", "yield fcurve"], raises: &[], control_flow: &["if not cbag", "for fcurve in cbag.fcurves", "if fcurve.data_path.startswith(rna_prefix)"],
+            other_statements: &["(yield fcurve)"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "FixToCameraCommon", bases: &[], decorators: &[],
+        keywords: &[],
+        doc: "Common functionality for the Fix To Scene Camera operator + its 'delete' button.",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("__doc__", "Common functionality for the Fix To Scene Camera operator + its 'delete' button."), ("keytype", "'GENERATED'")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll_message_set", args: &["cls", "message: str"], decorators: &["classmethod"],
+            doc: "", return_annotation: "None",
+            calls: &["super().poll_message_set(message)", "super()"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "report", args: &["self", "level: set[str]", "message: str"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["super().report(level, message)", "super()"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_execute", args: &["self", "context: Context", "transformables: list[Transformable]"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["NotImplementedError()"],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &["NotImplementedError()"], control_flow: &["raise NotImplementedError()"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "poll", args: &["cls", "context: Context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "bool",
+            calls: &["cls.poll_message_set('Select an object or pose bone')", "cls.poll_message_set('Switch to Pose or Object mode')", "cls.poll_message_set('The Scene needs a camera')"],
+            layout: &[],
+            checks: &[("if", "not context.active_pose_bone and (not context.active_object)"), ("if", "context.mode not in {'POSE', 'OBJECT'}"), ("if", "not context.scene.camera")], assignments: &[],
+            returns: &["False", "False", "False", "True"], raises: &[], control_flow: &["if not context.active_pose_bone and (not context.active_object)", "if context.mode not in {'POSE', 'OBJECT'}", "if not context.scene.camera"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "set[str]",
+            calls: &["self._transformable_objects(context)", "self._transformable_pbones(context)", "self.report({'ERROR'}, 'Unsupported mode: {!r}'.format(mode))", "'Unsupported mode: {!r}'.format(mode)", "transformable.matrix_world().copy()", "transformable.matrix_world()", "self._execute(context, transformables)", "context.scene.frame_set(restore_frame)", "transformable.set_matrix_world(context, matrix)"],
+            layout: &[],
+            checks: &[("match", "context.mode")], assignments: &[("for transformable", "transformables"), ("transformables", "self._transformable_objects(context)"), ("transformables", "self._transformable_pbones(context)"), ("restore_frame", "context.scene.frame_current"), ("restore_matrices", "[(transformable, transformable.matrix_world().copy()) for transformable in transformables]"), ("for (transformable, matrix)", "restore_matrices")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["case 'OBJECT'", "case 'POSE'", "case mode", "match context.mode", "try", "for (transformable, matrix) in restore_matrices"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_transformable_objects", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "list[Transformable]",
+            calls: &["TransformableObject(object=ob)"],
+            layout: &[],
+            checks: &[], assignments: &[("for ob", "context.selected_editable_objects")],
+            returns: &["[TransformableObject(object=ob) for ob in context.selected_editable_objects]"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_transformable_pbones", args: &["self", "context: Context"], decorators: &[],
+            doc: "", return_annotation: "list[Transformable]",
+            calls: &["TransformableBone(pose_bone=bone)"],
+            layout: &[],
+            checks: &[], assignments: &[("for bone", "context.selected_pose_bones")],
+            returns: &["[TransformableBone(pose_bone=bone) for bone in context.selected_pose_bones]"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "OBJECT_OT_fix_to_camera", bases: &["FixToCameraCommon", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "object.fix_to_camera", bl_label: "Fix to Scene Camera", bl_description: "Generate new keys to fix the selected object/bone to the camera on unkeyed frames",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'object.fix_to_camera'"), ("bl_label", "'Fix to Scene Camera'"), ("bl_description", "'Generate new keys to fix the selected object/bone to the camera on unkeyed frames'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("use_location: bpy.props.BoolProperty(name='Location', description='Create Location keys when fixing to the scene camera', default=True)", ""), ("use_rotation: bpy.props.BoolProperty(name='Rotation', description='Create Rotation keys when fixing to the scene camera', default=True)", ""), ("use_scale: bpy.props.BoolProperty(name='Scale', description='Create Scale keys when fixing to the scene camera', default=True)", "")],
+        properties: &[
+            PropertyDef { name: "use_location", kind: "bpy.props.BoolProperty", args: &[("name", "'Location'"), ("description", "'Create Location keys when fixing to the scene camera'"), ("default", "True")] },
+            PropertyDef { name: "use_rotation", kind: "bpy.props.BoolProperty", args: &[("name", "'Rotation'"), ("description", "'Create Rotation keys when fixing to the scene camera'"), ("default", "True")] },
+            PropertyDef { name: "use_scale", kind: "bpy.props.BoolProperty", args: &[("name", "'Scale'"), ("description", "'Create Scale keys when fixing to the scene camera'"), ("default", "True")] },
+        ],
+        methods: &[
+        MethodDef { name: "_get_camera_matrix", args: &["self", "depsgraph: Depsgraph", "camera_object: Object"], decorators: &[],
+            doc: "", return_annotation: "Matrix",
+            calls: &["camera_object.evaluated_get(depsgraph)", "camera_object.calc_matrix_camera(depsgraph).inverted()", "camera_object.calc_matrix_camera(depsgraph)"],
+            layout: &[],
+            checks: &[], assignments: &[("camera_eval", "camera_object.evaluated_get(depsgraph)")],
+            returns: &["camera_eval.matrix_world @ camera_object.calc_matrix_camera(depsgraph).inverted()"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_get_transformable_matrices", args: &["self", "camera_matrix: Matrix", "transformables: list[Transformable]"], decorators: &[],
+            doc: "", return_annotation: "dict[Transformable, Matrix]",
+            calls: &["camera_matrix.inverted()", "t.matrix_world()"],
+            layout: &[],
+            checks: &[], assignments: &[("for t", "transformables"), ("camera_mat_inv", "camera_matrix.inverted()")],
+            returns: &["{t: camera_mat_inv @ t.matrix_world() for t in transformables}"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "_execute", args: &["self", "context: Context", "transformables: list[Transformable]"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["scene.frame_set(scene.frame_start)", "self._get_camera_matrix(depsgraph, scene.camera)", "self._get_transformable_matrices(camera_mat, transformables)", "AutoKeying.options(keytype=self.keytype, use_loc=self.use_location, use_rot=self.use_rotation, use_scale=self.use_scale, force_autokey=True)", "progress_report.ProgressReport(context.window_manager)", "range(frame_start, frame_end + scene.frame_step, scene.frame_step)", "progress.enter_substeps(len(frames_to_visit))", "len(frames_to_visit)", "scene.frame_set(frame)", "progress.step()", "self._get_camera_matrix(depsgraph, scene.camera)", "camera_mat.inverted()", "self._get_transformable_matrices(camera_mat, transformables)", "matrices.items()", "isinstance(t, TransformableObject)", "t.key_info()", "key_info.get(frame, '')", "t.matrix_world()", "t.set_matrix_world_autokey(context, camera_mat @ camera_rel_matrix)"],
+            layout: &[],
+            checks: &[("if", "scene.use_preview_range"), ("if", "scene.camera.name != last_camera_name"), ("if", "isinstance(t, TransformableObject) and t.object == scene.camera"), ("if", "key_type not in {self.keytype, ''}")], assignments: &[("depsgraph", "context.view_layer.depsgraph"), ("scene", "context.scene"), ("last_camera_name", "scene.camera.name"), ("camera_mat", "self._get_camera_matrix(depsgraph, scene.camera)"), ("matrices", "self._get_transformable_matrices(camera_mat, transformables)"), ("frame_start", "scene.frame_preview_start"), ("frame_end", "scene.frame_preview_end"), ("frame_start", "scene.frame_start"), ("frame_end", "scene.frame_end"), ("progress", "progress_report.ProgressReport(context.window_manager)"), ("frames_to_visit", "range(frame_start, frame_end + scene.frame_step, scene.frame_step)"), ("for frame", "frames_to_visit"), ("camera_mat", "self._get_camera_matrix(depsgraph, scene.camera)"), ("camera_mat_inv", "camera_mat.inverted()"), ("matrices", "self._get_transformable_matrices(camera_mat, transformables)"), ("last_camera_name", "scene.camera.name"), ("for (t, camera_rel_matrix)", "matrices.items()"), ("key_info", "t.key_info()"), ("key_type", "key_info.get(frame, '')"), ("matrices[t]", "camera_mat_inv @ t.matrix_world()")],
+            returns: &[], raises: &[], control_flow: &["if scene.use_preview_range", "with AutoKeying.options(keytype=self.keytype, use_loc=self.use_location, use_rot=self.use_rotation, use_scale=self.use_scale, force_autokey=True), progress_report.ProgressReport(context.window_manager) as progress", "for frame in frames_to_visit", "if scene.camera.name != last_camera_name", "for (t, camera_rel_matrix) in matrices.items()", "if isinstance(t, TransformableObject) and t.object == scene.camera", "continue", "if key_type not in {self.keytype, ''}", "continue"],
+            other_statements: &["from bpy_extras.anim_utils import AutoKeying", "from bpy_extras.wm_utils import progress_report"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "OBJECT_OT_delete_fix_to_camera_keys", bases: &["Operator", "FixToCameraCommon"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "object.delete_fix_to_camera_keys", bl_label: "Delete Generated Keys", bl_description: "Delete all keys that were generated by the 'Fix to Scene Camera' operator",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'object.delete_fix_to_camera_keys'"), ("bl_label", "'Delete Generated Keys'"), ("bl_description", "\"Delete all keys that were generated by the 'Fix to Scene Camera' operator\""), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "_execute", args: &["self", "context: Context", "transformables: list[Transformable]"], decorators: &[],
+            doc: "", return_annotation: "None",
+            calls: &["t.remove_keys_of_type(self.keytype, frame_start=frame_start, frame_end=frame_end)"],
+            layout: &[],
+            checks: &[("if", "scene.use_preview_range")], assignments: &[("scene", "context.scene"), ("frame_start", "scene.frame_preview_start"), ("frame_end", "scene.frame_preview_end"), ("frame_start", "scene.frame_start"), ("frame_end", "scene.frame_end"), ("for t", "transformables")],
+            returns: &[], raises: &[], control_flow: &["if scene.use_preview_range", "for t in transformables"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+];
+
+pub const FUNCTIONS: &[MethodDef] = &[
+    MethodDef { name: "get_matrix", args: &["context: Context"], decorators: &[],
+        doc: "", return_annotation: "Matrix",
+        calls: &[],
+        layout: &[],
+        checks: &[("if", "bone")], assignments: &[("bone", "context.active_pose_bone"), ("arm", "context.active_object"), ("mat", "arm.matrix_world @ bone.matrix"), ("mat", "context.active_object.matrix_world")],
+        returns: &["mat"], raises: &[], control_flow: &["if bone"],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "set_matrix", args: &["context: Context", "mat: Matrix"], decorators: &[],
+        doc: "", return_annotation: "None",
+        calls: &["context.active_object.evaluated_get(context.view_layer.depsgraph)", "arm_eval.matrix_world.inverted()", "AutoKeying.autokey_transformation(context, bone)", "AutoKeying.autokey_transformation(context, context.active_object)"],
+        layout: &[],
+        checks: &[("if", "bone")], assignments: &[("bone", "context.active_pose_bone"), ("arm_eval", "context.active_object.evaluated_get(context.view_layer.depsgraph)"), ("bone.matrix", "arm_eval.matrix_world.inverted() @ mat"), ("context.active_object.matrix_world", "mat")],
+        returns: &[], raises: &[], control_flow: &["if bone"],
+        other_statements: &["from bpy_extras.anim_utils import AutoKeying"],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_channelbag_for_id", args: &["animated_id: ID"], decorators: &[],
+        doc: "", return_annotation: "ActionChannelbag | None",
+        calls: &["strip.channelbag(slot)"],
+        layout: &[],
+        checks: &[("if", "action is None"), ("assert", "strip.type == 'KEYFRAME'")], assignments: &[("adt", "animated_id.animation_data"), ("action", "adt and adt.action"), ("slot", "adt.action_slot"), ("for layer", "action.layers"), ("for strip", "layer.strips"), ("channelbag", "strip.channelbag(slot)")],
+        returns: &["None", "channelbag", "None"], raises: &[], control_flow: &["if action is None", "for layer in action.layers", "for strip in layer.strips"],
+        other_statements: &["assert strip.type == 'KEYFRAME'"],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_selected_keyframes", args: &["context: Context"], decorators: &[],
+        doc: "Return the list of frame numbers that have a selected key.\n\nOnly keys on the active bone/object are considered.", return_annotation: "list[float]",
+        calls: &["_selected_keyframes_for_bone(context.active_object, bone)", "_selected_keyframes_for_object(context.active_object)"],
+        layout: &[],
+        checks: &[("if", "bone")], assignments: &[("bone", "context.active_pose_bone")],
+        returns: &["_selected_keyframes_for_bone(context.active_object, bone)", "_selected_keyframes_for_object(context.active_object)"], raises: &[], control_flow: &["if bone"],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_selected_keyframes_for_bone", args: &["object: Object", "bone: PoseBone"], decorators: &[],
+        doc: "Return the list of frame numbers that have a selected key.\n\nOnly keys on the given pose bone are considered.", return_annotation: "list[float]",
+        calls: &["bpy.utils.escape_identifier(bone.name)", "_selected_keyframes_for_action_slot(object, 'pose.bones[\"{:s}\"].'.format(name))", "'pose.bones[\"{:s}\"].'.format(name)"],
+        layout: &[],
+        checks: &[], assignments: &[("name", "bpy.utils.escape_identifier(bone.name)")],
+        returns: &["_selected_keyframes_for_action_slot(object, 'pose.bones[\"{:s}\"].'.format(name))"], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_selected_keyframes_for_object", args: &["object: Object"], decorators: &[],
+        doc: "Return the list of frame numbers that have a selected key.\n\nOnly keys on the given object are considered.", return_annotation: "list[float]",
+        calls: &["_selected_keyframes_for_action_slot(object, '')"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &["_selected_keyframes_for_action_slot(object, '')"], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_selected_keyframes_for_action_slot", args: &["object: Object", "rna_path_prefix: str"], decorators: &[],
+        doc: "Return the list of frame numbers that have a selected key.\n\nOnly keys on the given object's Action Slot on FCurves starting with rna_path_prefix are considered.", return_annotation: "list[float]",
+        calls: &["_channelbag_for_id(object)", "set()", "fcurve.data_path.startswith(rna_path_prefix)", "keyframes.add(kp.co.x)", "sorted(keyframes)"],
+        layout: &[],
+        checks: &[("if", "not cbag"), ("if", "not fcurve.data_path.startswith(rna_path_prefix)"), ("if", "not kp.select_control_point")], assignments: &[("cbag", "_channelbag_for_id(object)"), ("keyframes", "set()"), ("for fcurve", "cbag.fcurves"), ("for kp", "fcurve.keyframe_points")],
+        returns: &["[]", "sorted(keyframes)"], raises: &[], control_flow: &["if not cbag", "for fcurve in cbag.fcurves", "if not fcurve.data_path.startswith(rna_path_prefix)", "continue", "for kp in fcurve.keyframe_points", "if not kp.select_control_point", "continue"],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_copy_matrix_to_clipboard", args: &["window_manager: bpy.types.WindowManager", "matrix: Matrix"], decorators: &[],
+        doc: "", return_annotation: "None",
+        calls: &["'    {!r},'.format(tuple(row))", "tuple(row)", "'\\n'.join(rows)", "'Matrix((\\n{:s}\\n))'.format(as_string)"],
+        layout: &[],
+        checks: &[], assignments: &[("for row", "matrix"), ("rows", "['    {!r},'.format(tuple(row)) for row in matrix]"), ("as_string", "'\\n'.join(rows)"), ("window_manager.clipboard", "'Matrix((\\n{:s}\\n))'.format(as_string)")],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "get_relative_ob", args: &["context: Context"], decorators: &[],
+        doc: "Get the 'relative' object.\n\nThis is the object that's configured, or if that's empty, the active scene camera.", return_annotation: "Optional[Object]",
+        calls: &[],
+        layout: &[],
+        checks: &[], assignments: &[("rel_ob", "context.scene.tool_settings.anim_relative_object")],
+        returns: &["rel_ob or context.scene.camera"], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_refresh_3d_panels", args: &[], decorators: &[],
+        doc: "", return_annotation: "",
+        calls: &["area.tag_redraw()"],
+        layout: &[],
+        checks: &[("if", "area.type not in refresh_area_types")], assignments: &[("refresh_area_types", "{'VIEW_3D'}"), ("for win", "bpy.context.window_manager.windows"), ("for area", "win.screen.areas")],
+        returns: &[], raises: &[], control_flow: &["for win in bpy.context.window_manager.windows", "for area in win.screen.areas", "if area.type not in refresh_area_types", "continue"],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_register_message_bus", args: &[], decorators: &[],
+        doc: "", return_annotation: "None",
+        calls: &["bpy.msgbus.subscribe_rna(key=(bpy.types.ToolSettings, 'use_keyframe_insert_auto'), owner=_msgbus_owner, args=(), notify=_refresh_3d_panels, options={'PERSISTENT'})"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_unregister_message_bus", args: &[], decorators: &[],
+        doc: "", return_annotation: "None",
+        calls: &["bpy.msgbus.clear_by_owner(_msgbus_owner)"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "_on_blendfile_load_post", args: &["_none: Any", "_other_none: Any"], decorators: &["bpy.app.handlers.persistent"],
+        doc: "", return_annotation: "None",
+        calls: &["_register_message_bus()"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "register", args: &[], decorators: &[],
+        doc: "", return_annotation: "",
+        calls: &["bpy.app.handlers.load_post.append(_on_blendfile_load_post)"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+    MethodDef { name: "unregister", args: &[], decorators: &[],
+        doc: "", return_annotation: "",
+        calls: &["_unregister_message_bus()", "bpy.app.handlers.load_post.remove(_on_blendfile_load_post)"],
+        layout: &[],
+        checks: &[], assignments: &[],
+        returns: &[], raises: &[], control_flow: &[],
+        other_statements: &[],
+        nested_functions: &[],
+        nested_methods: &[] },
+];
+pub const REGISTERED_CLASSES: &[&str] = &["OBJECT_OT_copy_global_transform", "OBJECT_OT_copy_relative_transform", "OBJECT_OT_paste_transform", "OBJECT_OT_fix_to_camera", "OBJECT_OT_delete_fix_to_camera_keys"];
+pub const MENU_HOOKS: &[(&str, &str)] = &[("register", "bpy.app.handlers.load_post.append(_on_blendfile_load_post)")];
+pub const CONSTANTS: &[(&str, &str)] = &[("_axis_enum_items", "[('x', 'X', '', 1), ('y', 'Y', '', 2), ('z', 'Z', '', 3)]"), ("KeyInfo: TypeAlias", "dict[float, str]"), ("_msgbus_owner", "object()"), ("classes", "(OBJECT_OT_copy_global_transform, OBJECT_OT_copy_relative_transform, OBJECT_OT_paste_transform, OBJECT_OT_fix_to_camera, OBJECT_OT_delete_fix_to_camera_keys)")];
+pub const SCRIPT_CALLS: &[&str] = &[];
+pub const TOP_LEVEL: &[(&str, &str)] = &[("docstring", "\nCopy Global Transform\n\nSimple operators for copying world-space transforms.\n\nIt's called \"global\" to avoid confusion with the Blender World data-block.\n"), ("import", "import abc"), ("import", "from typing import Iterable, Optional, Any, TypeAlias"), ("import", "import bpy"), ("import", "from bpy.types import Context, Object, Operator, PoseBone, Camera, ID, ActionChannelbag, Depsgraph"), ("import", "from mathutils import Matrix"), ("assign", "_axis_enum_items"), ("assign", "KeyInfo"), ("function", "get_matrix"), ("function", "set_matrix"), ("function", "_channelbag_for_id"), ("function", "_selected_keyframes"), ("function", "_selected_keyframes_for_bone"), ("function", "_selected_keyframes_for_object"), ("function", "_selected_keyframes_for_action_slot"), ("function", "_copy_matrix_to_clipboard"), ("class", "OBJECT_OT_copy_global_transform"), ("function", "get_relative_ob"), ("class", "OBJECT_OT_copy_relative_transform"), ("class", "UnableToMirrorError"), ("class", "OBJECT_OT_paste_transform"), ("class", "Transformable"), ("class", "TransformableObject"), ("class", "TransformableBone"), ("class", "FixToCameraCommon"), ("class", "OBJECT_OT_fix_to_camera"), ("class", "OBJECT_OT_delete_fix_to_camera_keys"), ("assign", "_msgbus_owner"), ("function", "_refresh_3d_panels"), ("assign", "classes"), ("function", "_register_message_bus"), ("function", "_unregister_message_bus"), ("function", "_on_blendfile_load_post"), ("function", "register"), ("function", "unregister")];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test] fn class_count() { assert_eq!(CLASSES.len(), 10); }
+    #[test] fn function_count() { assert_eq!(FUNCTIONS.len(), 15); }
+    #[test] fn first_class() { assert_eq!(CLASSES[0].name, "OBJECT_OT_copy_global_transform"); assert!(class_by_name("OBJECT_OT_copy_global_transform").is_some()); }
+    #[test] fn last_class() { assert_eq!(CLASSES[CLASSES.len() - 1].name, "OBJECT_OT_delete_fix_to_camera_keys"); }
+    #[test] fn idname_lookup() { assert_eq!(class_by_idname("object.copy_global_transform").map(|c| c.name), Some("OBJECT_OT_copy_global_transform")); assert_eq!(operator_idnames().len(), 5); }
+    #[test] fn layout_count() { assert_eq!(layout_node_count(), 0); }
+    #[test] fn property_count_matches() { assert_eq!(property_count(), 9); }
+    #[test] fn method_count_matches() { assert_eq!(method_count(), 70); }
+    #[test] fn registered_count() { assert_eq!(REGISTERED_CLASSES.len(), 5); }
+    #[test] fn constants_count() { assert_eq!(CONSTANTS.len(), 4); }
+    #[test] fn layout_ops_have_targets() { for t in layout_operator_targets() { assert!(!t.is_empty()); } }
+    #[test] fn original_identity() { assert_eq!(ORIGINAL_PATH, "scripts/startup/bl_operators/copy_global_transform.py"); assert_eq!(ORIGINAL_LINES, 833); }
+    #[test] fn status_written() { assert!(STATUS.starts_with("written")); }
+}

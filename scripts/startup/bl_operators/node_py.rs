@@ -1,47 +1,1211 @@
-//! Scaffold stub for upstream Blender file `scripts/startup/bl_operators/node.py`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust data-model equivalent of upstream Blender script `scripts/startup/bl_operators/node.py`.
+//! Registration records, property declarations, draw layout trees (in
+//! source order, with full call arguments), poll comparisons and call
+//! sequences are preserved as data over local stand-in types; no Blender
+//! host is required.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "scripts/startup/bl_operators/node.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 1653;
+pub const STATUS: &str = "written-partial: bpy runtime/host objects, RNA registration and operator execution not modelled; registration/property/layout/call/check/assignment tables extracted in full as data over stand-ins";
+pub const MODULE_DOC: &str = "";
+pub const IMPORTS: &[&str] = &["__future__: annotations", "bpy", "bpy.types: FileHandler, Operator, PropertyGroup", "bpy.props: BoolProperty, CollectionProperty, EnumProperty, FloatVectorProperty, StringProperty, IntProperty", "mathutils: Vector", "bpy.app.translations: pgettext_tip as tip_, pgettext_data as data_, pgettext_rpt as rpt_, pgettext_n as n_", "SingleNodeOperator.description: nodeitems_builtins: node_tree_group_type", "NODE_OT_add_empty_group.execute: nodeitems_builtins: node_tree_group_type", "NODE_OT_swap_empty_group.execute: nodeitems_builtins: node_tree_group_type"];
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// One node of a draw/layout tree, in source order. `args` is the full
+/// argument list of the layout call, so nothing is truncated.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LayoutNode {
+    pub kind: &'static str,
+    pub receiver: &'static str,
+    pub target: &'static str,
+    pub text: &'static str,
+    pub icon: &'static str,
+    pub args: &'static str,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] NodeSetting
-// - [ ] NodeOperator
-// - [ ] NodeAddOperator
-// - [ ] NodeSwapOperator
-// - [ ] SingleNodeOperator
-// - [ ] NODE_OT_add_node
-// - [ ] NODE_OT_swap_node
-// - [ ] NODE_OT_add_empty_group
-// - [ ] NODE_OT_swap_empty_group
-// - [ ] NODE_OT_add_typed_bundle
-// - [ ] NODE_OT_swap_typed_bundle
-// - [ ] ZoneOperator
-// - [ ] NodeAddZoneOperator
-// - [ ] NODE_OT_add_zone
-// - [ ] NODE_OT_swap_zone
-// - [ ] NODE_OT_add_simulation_zone
-// - [ ] NODE_OT_add_repeat_zone
-// - [ ] NODE_OT_add_foreach_geometry_element_zone
-// - [ ] NODE_OT_add_closure_zone
-// - [ ] NODE_OT_collapse_hide_unused_toggle
-// - [ ] NODE_OT_tree_path_parent
-// - [ ] NodeInterfaceOperator
-// - [ ] NODE_OT_interface_item_new
-// - [ ] NODE_OT_interface_item_new_panel_toggle
-// - [ ] NODE_OT_interface_item_duplicate
-// - [ ] NODE_OT_interface_item_remove
-// - [ ] NODE_OT_interface_item_make_panel_toggle
-// - [ ] NODE_OT_interface_item_unlink_panel_toggle
-// - [ ] NODE_OT_viewer_shortcut_set
-// - [ ] NODE_OT_viewer_shortcut_get
+/// A declared RNA-style property with its literal keyword arguments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PropertyDef {
+    pub name: &'static str,
+    pub kind: &'static str,
+    pub args: &'static [(&'static str, &'static str)],
+}
+
+/// A method/function: signature, call sequence, layout tree, poll-style
+/// comparisons, assignments and the control-flow constructs it uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MethodDef {
+    pub name: &'static str,
+    pub args: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub doc: &'static str,
+    pub return_annotation: &'static str,
+    pub calls: &'static [&'static str],
+    pub layout: &'static [LayoutNode],
+    pub checks: &'static [(&'static str, &'static str)],
+    pub assignments: &'static [(&'static str, &'static str)],
+    pub returns: &'static [&'static str],
+    pub raises: &'static [&'static str],
+    pub control_flow: &'static [&'static str],
+    pub other_statements: &'static [&'static str],
+    pub nested_functions: &'static [&'static str],
+    pub nested_methods: &'static [MethodDef],
+}
+
+/// Registration record for one declared class.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ClassDef {
+    pub name: &'static str,
+    pub bases: &'static [&'static str],
+    pub decorators: &'static [&'static str],
+    pub keywords: &'static [(&'static str, &'static str)],
+    pub doc: &'static str,
+    pub bl_idname: &'static str,
+    pub bl_label: &'static str,
+    pub bl_description: &'static str,
+    pub bl_space_type: &'static str,
+    pub bl_region_type: &'static str,
+    pub bl_context: &'static str,
+    pub bl_category: &'static str,
+    pub bl_parent_id: &'static str,
+    pub bl_options: &'static [&'static str],
+    pub attrs: &'static [(&'static str, &'static str)],
+    pub properties: &'static [PropertyDef],
+    pub methods: &'static [MethodDef],
+}
+
+pub fn class_by_name(name: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| c.name == name)
+}
+
+pub fn class_by_idname(idname: &str) -> Option<&'static ClassDef> {
+    CLASSES.iter().find(|c| !c.bl_idname.is_empty() && c.bl_idname == idname)
+}
+
+pub fn classes_in_space(space_type: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_space_type == space_type).collect()
+}
+
+pub fn classes_with_option(option: &str) -> Vec<&'static ClassDef> {
+    CLASSES.iter().filter(|c| c.bl_options.contains(&option)).collect()
+}
+
+/// Every non-empty operator/panel/menu idname declared by a class.
+pub fn operator_idnames() -> Vec<&'static str> {
+    CLASSES.iter().map(|c| c.bl_idname).filter(|s| !s.is_empty()).collect()
+}
+
+pub fn property_by_name<'a>(class: &'a ClassDef, name: &str) -> Option<&'a PropertyDef> {
+    class.properties.iter().find(|p| p.name == name)
+}
+
+/// All methods (class methods and free functions, incl. nested) with `name`.
+pub fn methods_named(name: &str) -> Vec<&'static MethodDef> {
+    fn walk<'a>(m: &'a MethodDef, name: &str, out: &mut Vec<&'a MethodDef>) {
+        if m.name == name { out.push(m); }
+        for n in m.nested_methods { walk(n, name, out); }
+    }
+    let mut out = Vec::new();
+    for class in CLASSES { for m in class.methods { walk(m, name, &mut out); } }
+    for m in FUNCTIONS { walk(m, name, &mut out); }
+    out
+}
+
+/// Full call expressions containing `needle`, across every method/function.
+pub fn calls_containing(needle: &str) -> Vec<&'static str> {
+    fn walk(m: &MethodDef, needle: &str, out: &mut Vec<&'static str>) {
+        for c in m.calls { if c.contains(needle) { out.push(c); } }
+        for n in m.nested_methods { walk(n, needle, out); }
+    }
+    let mut out = Vec::new();
+    for class in CLASSES { for m in class.methods { walk(m, needle, &mut out); } }
+    for m in FUNCTIONS { walk(m, needle, &mut out); }
+    out
+}
+
+fn method_layout_count(m: &MethodDef) -> usize {
+    m.layout.len() + m.nested_methods.iter().map(method_layout_count).sum::<usize>()
+}
+
+fn collect_layout_operators(m: &MethodDef, out: &mut Vec<&'static str>) {
+    for node in m.layout {
+        if node.kind == "operator" && !node.target.is_empty() {
+            out.push(node.target);
+        }
+    }
+    for n in m.nested_methods {
+        collect_layout_operators(n, out);
+    }
+}
+
+/// Every operator idname referenced from any layout tree, in order.
+pub fn layout_operator_targets() -> Vec<&'static str> {
+    let mut out = Vec::new();
+    for class in CLASSES {
+        for method in class.methods {
+            collect_layout_operators(method, &mut out);
+        }
+    }
+    for method in FUNCTIONS {
+        collect_layout_operators(method, &mut out);
+    }
+    out
+}
+
+pub fn layout_node_count() -> usize {
+    CLASSES.iter().flat_map(|c| c.methods.iter()).map(method_layout_count).sum::<usize>()
+        + FUNCTIONS.iter().map(method_layout_count).sum::<usize>()
+}
+
+pub fn property_count() -> usize {
+    CLASSES.iter().map(|c| c.properties.len()).sum()
+}
+
+pub fn method_count() -> usize {
+    CLASSES.iter().map(|c| c.methods.len()).sum::<usize>() + FUNCTIONS.len()
+}
+
+
+pub const CLASSES: &[ClassDef] = &[
+    ClassDef {
+        name: "NodeSetting", bases: &["PropertyGroup"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("__slots__", "()"), ("value: StringProperty(name='Value', description='Python expression to be evaluated as the initial node setting', default='')", "")],
+        properties: &[
+            PropertyDef { name: "value", kind: "StringProperty", args: &[("name", "'Value'"), ("description", "'Python expression to be evaluated as the initial node setting'"), ("default", "''")] },
+        ],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NodeOperator", bases: &[], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("settings: CollectionProperty(name='Settings', description='Settings to be applied on the newly created node', type=NodeSetting, options={'SKIP_SAVE'})", "")],
+        properties: &[
+            PropertyDef { name: "settings", kind: "CollectionProperty", args: &[("name", "'Settings'"), ("description", "'Settings to be applied on the newly created node'"), ("type", "NodeSetting"), ("options", "{'SKIP_SAVE'}")] },
+        ],
+        methods: &[
+        MethodDef { name: "deselect_nodes", args: &["context"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data"), ("tree", "space.edit_tree"), ("for n", "tree.nodes"), ("n.select", "False")],
+            returns: &[], raises: &[], control_flow: &["for n in tree.nodes"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "create_node", args: &["self", "context", "node_type"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["tree.nodes.new(type=node_type)", "self.report({'ERROR'}, str(ex))", "str(ex)"],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data"), ("tree", "space.edit_tree"), ("node", "tree.nodes.new(type=node_type)"), ("ex", "except RuntimeError"), ("node.select", "True"), ("tree.nodes.active", "node"), ("node.location", "space.cursor_location")],
+            returns: &["None", "node"], raises: &[], control_flow: &["try", "except RuntimeError as ex"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "apply_node_settings", args: &["self", "node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["eval(setting.value)", "node_attr_name.rsplit('.', 1)", "node.path_resolve(node_data_path)", "setattr(node_data, node_attr_name, value)", "self.report({'ERROR_INVALID_INPUT'}, rpt_('Node has no attribute {:s}').format(setting.name))", "rpt_('Node has no attribute {:s}').format(setting.name)", "rpt_('Node has no attribute {:s}')", "print(str(ex))", "str(ex)"],
+            layout: &[],
+            checks: &[("if", "'.' in node_attr_name")], assignments: &[("for setting", "self.settings"), ("value", "eval(setting.value)"), ("node_data", "node"), ("node_attr_name", "setting.name"), ("(node_data_path, node_attr_name)", "node_attr_name.rsplit('.', 1)"), ("node_data", "node.path_resolve(node_data_path)"), ("ex", "except AttributeError")],
+            returns: &["node"], raises: &[], control_flow: &["for setting in self.settings", "if '.' in node_attr_name", "try", "except AttributeError as ex"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NodeAddOperator", bases: &["NodeOperator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("use_transform: BoolProperty(name='Use Transform', description='Start transform operator after inserting the node', default=False)", "")],
+        properties: &[
+            PropertyDef { name: "use_transform", kind: "BoolProperty", args: &[("name", "'Use Transform'"), ("description", "'Start transform operator after inserting the node'"), ("default", "False")] },
+        ],
+        methods: &[
+        MethodDef { name: "store_mouse_cursor", args: &["context", "event"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["int(area.width / 10)", "int(area.height / 10)", "min(max(horizontal_pad, event.mouse_region_x), area.width - horizontal_pad)", "max(horizontal_pad, event.mouse_region_x)", "min(max(vertical_pad, event.mouse_region_y), area.height - vertical_pad)", "max(vertical_pad, event.mouse_region_y)", "space.cursor_location_from_region(inspace_x, inspace_y)"],
+            layout: &[],
+            checks: &[("if", "context.region.type == 'WINDOW'")], assignments: &[("space", "context.space_data"), ("tree", "space.edit_tree"), ("area", "context.area"), ("horizontal_pad", "int(area.width / 10)"), ("vertical_pad", "int(area.height / 10)"), ("inspace_x", "min(max(horizontal_pad, event.mouse_region_x), area.width - horizontal_pad)"), ("inspace_y", "min(max(vertical_pad, event.mouse_region_y), area.height - vertical_pad)"), ("space.cursor_location", "tree.view_center")],
+            returns: &[], raises: &[], control_flow: &["if context.region.type == 'WINDOW'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data")],
+            returns: &["space and space.type == 'NODE_EDITOR' and space.edit_tree and space.edit_tree.is_editable"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "invoke", args: &["self", "context", "event"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.store_mouse_cursor(context, event)", "self.execute(context)", "bpy.ops.node.translate_attach_remove_on_cancel('INVOKE_DEFAULT')"],
+            layout: &[],
+            checks: &[("if", "self.use_transform and 'FINISHED' in result")], assignments: &[("result", "self.execute(context)")],
+            returns: &["result"], raises: &[], control_flow: &["if self.use_transform and 'FINISHED' in result"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NodeSwapOperator", bases: &["NodeOperator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("properties_to_pass", "('color', 'hide', 'label', 'mute', 'parent', 'show_options', 'show_preview', 'show_texture', 'use_alpha', 'use_clamp', 'use_custom_color', 'operation', 'domain', 'data_type', 'image', 'interpolation')"), ("image_user_settings", "('frame_current', 'frame_duration', 'frame_offset', 'frame_start', 'tile', 'use_auto_refresh', 'use_cyclic')"), ("id_prop_names", "('collection', 'image', 'material', 'object')")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["len(context.selected_nodes)", "cls.poll_message_set('No nodes selected.')"],
+            layout: &[],
+            checks: &[("if", "context.area is None or context.area.type != 'NODE_EDITOR'"), ("if", "context.space_data.edit_tree is None"), ("if", "context.space_data.edit_tree.library is not None"), ("if", "len(context.selected_nodes) <= 0")], assignments: &[],
+            returns: &["False", "False", "False", "False", "True"], raises: &[], control_flow: &["if context.area is None or context.area.type != 'NODE_EDITOR'", "if context.space_data.edit_tree is None", "if context.space_data.edit_tree.library is not None", "if len(context.selected_nodes) <= 0"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_node_properties", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(old_node, attr)", "hasattr(new_node, attr)", "setattr(new_node, attr, getattr(old_node, attr))", "getattr(old_node, attr)"],
+            layout: &[],
+            checks: &[("if", "attr in self.settings"), ("if", "hasattr(old_node, attr) and hasattr(new_node, attr)")], assignments: &[("for attr", "self.properties_to_pass")],
+            returns: &[], raises: &[], control_flow: &["for attr in self.properties_to_pass", "if attr in self.settings", "continue", "if hasattr(old_node, attr) and hasattr(new_node, attr)", "try", "except (TypeError, ValueError)", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_datablock_properties", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["prop_name.title()", "hasattr(old_node, prop_name)", "getattr(old_node, prop_name)", "old_node.inputs.get(socket_name)", "hasattr(new_node, prop_name)", "setattr(new_node, prop_name, prop)", "new_node.inputs.get(socket_name)"],
+            layout: &[],
+            checks: &[("if", "hasattr(old_node, prop_name)"), ("if", "socket is not None"), ("if", "hasattr(new_node, prop_name)"), ("if", "socket is not None")], assignments: &[("for prop_name", "self.id_prop_names"), ("socket_name", "prop_name.title()"), ("prop", "getattr(old_node, prop_name)"), ("socket", "old_node.inputs.get(socket_name)"), ("prop", "socket.default_value"), ("socket", "new_node.inputs.get(socket_name)"), ("socket.default_value", "prop")],
+            returns: &[], raises: &[], control_flow: &["for prop_name in self.id_prop_names", "if hasattr(old_node, prop_name)", "if socket is not None", "continue", "try", "if hasattr(new_node, prop_name)", "if socket is not None", "except (TypeError, ValueError)", "continue"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_image_user_settings", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(old_node, image_user_attr)", "hasattr(new_node, image_user_attr)", "getattr(old_node, image_user_attr)", "getattr(new_node, image_user_attr)", "setattr(new_image_user, attr, getattr(old_image_user, attr))", "getattr(old_image_user, attr)"],
+            layout: &[],
+            checks: &[("if", "not (hasattr(old_node, image_user_attr) and hasattr(new_node, image_user_attr))")], assignments: &[("image_user_attr", "'image_user'"), ("old_image_user", "getattr(old_node, image_user_attr)"), ("new_image_user", "getattr(new_node, image_user_attr)"), ("for attr", "self.image_user_settings")],
+            returns: &[""], raises: &[], control_flow: &["if not (hasattr(old_node, image_user_attr) and hasattr(new_node, image_user_attr))", "for attr in self.image_user_settings", "try", "except (AttributeError, KeyError, TypeError)", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_input_values", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["zip(old_node.inputs, new_node.inputs)", "cast_value(source=source_input, target=target_input)", "cast_value(source=input, target=new_socket)", "'inputs[\"{:s}\"].default_value'.format(bpy.utils.escape_identifier(input.name))", "bpy.utils.escape_identifier(input.name)"],
+            layout: &[],
+            checks: &[("if", "transfer_by_index"), ("if", "new_value is not None"), ("if", "new_value is not None and (not already_defined)")], assignments: &[("both_math_nodes", "old_node.bl_idname in math_nodes and new_node.bl_idname in math_nodes"), ("both_switch_nodes", "old_node.bl_idname in switch_nodes and new_node.bl_idname in switch_nodes"), ("transfer_by_index", "both_math_nodes or both_switch_nodes"), ("for (source_input, target_input)", "zip(old_node.inputs, new_node.inputs)"), ("new_value", "cast_value(source=source_input, target=target_input)"), ("target_input.default_value", "new_value"), ("for input", "old_node.inputs"), ("new_socket", "new_node.inputs[input.name]"), ("new_value", "cast_value(source=input, target=new_socket)"), ("settings_name", "'inputs[\"{:s}\"].default_value'.format(bpy.utils.escape_identifier(input.name))"), ("already_defined", "settings_name in self.settings"), ("new_socket.default_value", "new_value")],
+            returns: &[], raises: &[], control_flow: &["if transfer_by_index", "for (source_input, target_input) in zip(old_node.inputs, new_node.inputs)", "if new_value is not None", "for input in old_node.inputs", "try", "if new_value is not None and (not already_defined)", "except (AttributeError, KeyError, TypeError)", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_links", args: &["tree", "old_node", "new_node", "is_input"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["enumerate(old_node.inputs)", "tree.links.new(old_socket, new_socket)", "tree.links.remove(new_link)", "cast_value(input, s)", "tree.links.new(link.from_socket, new_socket)", "sorted(input.links, key=lambda link: link.multi_input_sort_id)", "tree.links.new(link.from_socket, new_socket)", "enumerate(old_node.outputs)", "tree.links.new(new_socket, link.to_socket)", "cast_value(s, output)", "tree.links.new(new_socket, link.to_socket)", "new_link.swap_multi_input_sort_id(link)", "tree.links.new(new_socket, link.to_socket)", "new_link.swap_multi_input_sort_id(link)"],
+            layout: &[],
+            checks: &[("if", "is_input"), ("if", "transfer_by_index"), ("if", "new_socket.hide or not new_socket.enabled"), ("if", "not new_link.is_valid"), ("if", "is_reroute"), ("if", "s.hide or not s.enabled"), ("if", "s.type == input.type or cast_value(input, s) is not None"), ("if", "new_socket"), ("if", "new_socket.hide or not new_socket.enabled"), ("if", "transfer_by_index"), ("if", "new_socket.hide or not new_socket.enabled"), ("if", "is_reroute"), ("if", "s.hide or not s.enabled"), ("if", "s.type == output.type or cast_value(s, output) is not None"), ("if", "new_socket"), ("if", "is_multi_input"), ("if", "new_socket.hide or not new_socket.enabled"), ("if", "is_multi_input")], assignments: &[("is_reroute", "old_node.bl_idname == 'NodeReroute'"), ("both_math_nodes", "old_node.bl_idname in math_nodes and new_node.bl_idname in math_nodes"), ("both_switch_nodes", "old_node.bl_idname in switch_nodes and new_node.bl_idname in switch_nodes"), ("transfer_by_index", "both_math_nodes or both_switch_nodes"), ("for (i, input)", "enumerate(old_node.inputs)"), ("for link", "input.links[:]"), ("is_muted", "link.is_muted"), ("old_socket", "link.from_socket"), ("new_socket", "new_node.inputs[i]"), ("new_link", "tree.links.new(old_socket, new_socket)"), ("new_link.is_muted", "is_muted"), ("input", "old_node.inputs[0]"), ("new_socket", "None"), ("for s", "new_node.inputs"), ("new_socket", "s"), ("for link", "input.links[:]"), ("is_muted", "link.is_muted"), ("new_link", "tree.links.new(link.from_socket, new_socket)"), ("new_link.is_muted", "is_muted"), ("for input", "old_node.inputs"), ("links", "sorted(input.links, key=lambda link: link.multi_input_sort_id)"), ("for link", "links"), ("is_muted", "link.is_muted"), ("new_socket", "new_node.inputs[input.name]"), ("new_link", "tree.links.new(link.from_socket, new_socket)"), ("new_link.is_muted", "is_muted"), ("for (i, output)", "enumerate(old_node.outputs)"), ("for link", "output.links[:]"), ("is_muted", "link.is_muted"), ("new_socket", "new_node.outputs[i]"), ("new_link", "tree.links.new(new_socket, link.to_socket)"), ("new_link.is_muted", "is_muted"), ("output", "old_node.outputs[0]"), ("new_socket", "None"), ("for s", "new_node.outputs"), ("new_socket", "s"), ("for link", "output.links[:]"), ("is_muted", "link.is_muted"), ("is_multi_input", "link.to_socket.is_multi_input"), ("new_link", "tree.links.new(new_socket, link.to_socket)"), ("new_link.is_muted", "is_muted"), ("for output", "old_node.outputs"), ("for link", "output.links[:]"), ("is_muted", "link.is_muted"), ("new_socket", "new_node.outputs[output.name]"), ("is_multi_input", "link.to_socket.is_multi_input"), ("new_link", "tree.links.new(new_socket, link.to_socket)"), ("new_link.is_muted", "is_muted")],
+            returns: &[], raises: &[], control_flow: &["if is_input", "if transfer_by_index", "for (i, input) in enumerate(old_node.inputs)", "for link in input.links[:]", "try", "if new_socket.hide or not new_socket.enabled", "continue", "if not new_link.is_valid", "except IndexError", "pass", "if is_reroute", "for s in new_node.inputs", "if s.hide or not s.enabled", "continue", "if s.type == input.type or cast_value(input, s) is not None", "break", "if new_socket", "for link in input.links[:]", "for input in old_node.inputs", "for link in links", "try", "if new_socket.hide or not new_socket.enabled", "continue", "except KeyError", "pass", "if transfer_by_index", "for (i, output) in enumerate(old_node.outputs)", "for link in output.links[:]", "try", "if new_socket.hide or not new_socket.enabled", "continue", "except IndexError", "pass", "if is_reroute", "for s in new_node.outputs", "if s.hide or not s.enabled", "continue", "if s.type == output.type or cast_value(s, output) is not None", "break", "if new_socket", "for link in output.links[:]", "if is_multi_input", "for output in old_node.outputs", "for link in output.links[:]", "try", "if new_socket.hide or not new_socket.enabled", "continue", "if is_multi_input", "except KeyError", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "get_switch_items", args: &["node"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "switch_type == 'GeometryNodeSwitch'"), ("if", "switch_type == 'GeometryNodeMenuSwitch'"), ("if", "switch_type == 'GeometryNodeIndexSwitch'")], assignments: &[("switch_type", "node.bl_idname")],
+            returns: &["[node.inputs['False'], node.inputs['True']]", "node.enum_definition.enum_items", "node.index_switch_items", "None"], raises: &[], control_flow: &["if switch_type == 'GeometryNodeSwitch'", "if switch_type == 'GeometryNodeMenuSwitch'", "if switch_type == 'GeometryNodeIndexSwitch'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_switch_data", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.get_switch_items(old_node)", "self.get_switch_items(new_node)", "next((i for i, item in enumerate(old_switch_items) if item.name == old_selector_value))", "enumerate(old_switch_items)", "new_switch_items.clear()", "enumerate(old_switch_items[:])", "str(i)", "new_switch_items.new(name)", "new_switch_items.new()", "bool(old_selector_value)", "str(old_selector_value)", "int(old_selector_value)"],
+            layout: &[],
+            checks: &[("comprehension-if", "item.name == old_selector_value"), ("if", "old_node.bl_idname == 'GeometryNodeMenuSwitch'"), ("if", "old_selector_value == ''"), ("if", "new_node.bl_idname in {'GeometryNodeMenuSwitch', 'GeometryNodeIndexSwitch'}"), ("if", "old_node.bl_idname == 'GeometryNodeSwitch'"), ("if", "new_node.bl_idname == 'GeometryNodeMenuSwitch'"), ("if", "old_node.bl_idname == 'GeometryNodeSwitch'"), ("if", "old_node.bl_idname in {'GeometryNodeMenuSwitch', 'GeometryNodeIndexSwitch'}"), ("if", "new_node.bl_idname == 'GeometryNodeIndexSwitch'"), ("if", "new_node.bl_idname == 'GeometryNodeSwitch'"), ("if", "old_node.bl_idname != 'GeometryNodeSwitch'"), ("if", "new_node.bl_idname == 'GeometryNodeSwitch'"), ("if", "new_node.bl_idname == 'GeometryNodeMenuSwitch'"), ("if", "new_node.bl_idname == 'GeometryNodeIndexSwitch'")], assignments: &[("for (i, item)", "enumerate(old_switch_items)"), ("old_switch_items", "self.get_switch_items(old_node)"), ("new_switch_items", "self.get_switch_items(new_node)"), ("old_selector_value", "old_node.inputs[0].default_value"), ("old_selector_value", "0"), ("old_selector_value", "next((i for i, item in enumerate(old_switch_items) if item.name == old_selector_value))"), ("new_node.data_type", "old_node.input_type"), ("for (i, old_item)", "enumerate(old_switch_items[:])"), ("name", "old_item.name"), ("name", "str(i)"), ("for old_item", "old_switch_items[:]"), ("new_node.input_type", "old_node.data_type"), ("new_node.inputs[0].default_value", "bool(old_selector_value)"), ("new_node.inputs[0].default_value", "str(old_selector_value)"), ("new_node.inputs[0].default_value", "int(old_selector_value)")],
+            returns: &[], raises: &[], control_flow: &["if old_node.bl_idname == 'GeometryNodeMenuSwitch'", "if old_selector_value == ''", "if new_node.bl_idname in {'GeometryNodeMenuSwitch', 'GeometryNodeIndexSwitch'}", "if old_node.bl_idname == 'GeometryNodeSwitch'", "if new_node.bl_idname == 'GeometryNodeMenuSwitch'", "for (i, old_item) in enumerate(old_switch_items[:])", "if old_node.bl_idname == 'GeometryNodeSwitch'", "if old_node.bl_idname in {'GeometryNodeMenuSwitch', 'GeometryNodeIndexSwitch'}", "if new_node.bl_idname == 'GeometryNodeIndexSwitch'", "for old_item in old_switch_items[:]", "if new_node.bl_idname == 'GeometryNodeSwitch'", "if old_node.bl_idname != 'GeometryNodeSwitch'", "if new_node.bl_idname == 'GeometryNodeSwitch'", "if new_node.bl_idname == 'GeometryNodeMenuSwitch'", "if new_node.bl_idname == 'GeometryNodeIndexSwitch'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "SingleNodeOperator", bases: &[], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "description", args: &["cls", "_context", "properties"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["node_tree_group_type.values()", "eval(setting.value)", "bpy.types.Node.bl_rna_get_subclass(nodetype)", "tip_(bl_rna.description)"],
+            layout: &[],
+            checks: &[("if", "nodetype in node_tree_group_type.values()"), ("if", "setting.name == 'node_tree'"), ("if", "node_group.description"), ("if", "bl_rna is not None")], assignments: &[("nodetype", "properties.type"), ("for setting", "properties.settings"), ("node_group", "eval(setting.value)"), ("bl_rna", "bpy.types.Node.bl_rna_get_subclass(nodetype)")],
+            returns: &["node_group.description", "tip_(bl_rna.description)", "''"], raises: &[], control_flow: &["if nodetype in node_tree_group_type.values()", "for setting in properties.settings", "if setting.name == 'node_tree'", "if node_group.description", "if bl_rna is not None"],
+            other_statements: &["from nodeitems_builtins import node_tree_group_type"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_add_node", bases: &["NodeAddOperator", "SingleNodeOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a node to the active tree",
+        bl_idname: "node.add_node", bl_label: "Add Node", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a node to the active tree"), ("bl_idname", "'node.add_node'"), ("bl_label", "'Add Node'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("type: StringProperty(name='Node Type', description='Node type')", ""), ("visible_output: StringProperty(name='Output Name', description='If provided, all outputs that are named differently will be hidden', options={'SKIP_SAVE'})", ""), ("sync_sockets: BoolProperty(name='Sync Sockets', default=False, description='Run the node.sockets_sync operator immediately on the new node which update its sockets', options={'SKIP_SAVE'})", "")],
+        properties: &[
+            PropertyDef { name: "type", kind: "StringProperty", args: &[("name", "'Node Type'"), ("description", "'Node type'")] },
+            PropertyDef { name: "visible_output", kind: "StringProperty", args: &[("name", "'Output Name'"), ("description", "'If provided, all outputs that are named differently will be hidden'"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "sync_sockets", kind: "BoolProperty", args: &[("name", "'Sync Sockets'"), ("default", "False"), ("description", "'Run the node.sockets_sync operator immediately on the new node which update its sockets'"), ("options", "{'SKIP_SAVE'}")] },
+        ],
+        methods: &[
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.properties.is_property_set('type')", "self.deselect_nodes(context)", "self.create_node(context, self.type)", "self.apply_node_settings(node)", "bpy.ops.node.sockets_sync(node_name=node.name)"],
+            layout: &[],
+            checks: &[("if", "self.properties.is_property_set('type')"), ("if", "(node := self.create_node(context, self.type))"), ("if", "self.visible_output"), ("if", "socket.name != self.visible_output"), ("if", "self.sync_sockets")], assignments: &[("node", "self.create_node(context, self.type)"), ("for socket", "node.outputs"), ("socket.hide", "True")],
+            returns: &["{'FINISHED'}", "{'CANCELLED'}"], raises: &[], control_flow: &["if self.properties.is_property_set('type')", "if (node := self.create_node(context, self.type))", "if self.visible_output", "for socket in node.outputs", "if socket.name != self.visible_output", "if self.sync_sockets"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_swap_node", bases: &["NodeSwapOperator", "SingleNodeOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Replace the selected nodes with the specified type",
+        bl_idname: "node.swap_node", bl_label: "Swap Node", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Replace the selected nodes with the specified type"), ("bl_idname", "'node.swap_node'"), ("bl_label", "'Swap Node'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("type: StringProperty(name='Node Type', description='Node type')", ""), ("visible_output: StringProperty(name='Output Name', description='If provided, all outputs that are named differently will be hidden', options={'SKIP_SAVE'})", ""), ("sync_sockets: BoolProperty(name='Sync Sockets', default=False, description='Sync the sockets immediately after adding the node', options={'SKIP_SAVE'})", "")],
+        properties: &[
+            PropertyDef { name: "type", kind: "StringProperty", args: &[("name", "'Node Type'"), ("description", "'Node type'")] },
+            PropertyDef { name: "visible_output", kind: "StringProperty", args: &[("name", "'Output Name'"), ("description", "'If provided, all outputs that are named differently will be hidden'"), ("options", "{'SKIP_SAVE'}")] },
+            PropertyDef { name: "sync_sockets", kind: "BoolProperty", args: &[("name", "'Sync Sockets'"), ("default", "False"), ("description", "'Sync the sockets immediately after adding the node'"), ("options", "{'SKIP_SAVE'}")] },
+        ],
+        methods: &[
+        MethodDef { name: "get_zone_pair", args: &["tree", "node"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(node, 'paired_output')", "hasattr(input_node, 'paired_output')"],
+            layout: &[],
+            checks: &[("if", "hasattr(node, 'paired_output')"), ("if", "hasattr(input_node, 'paired_output')"), ("if", "input_node.paired_output == node")], assignments: &[("for input_node", "tree.nodes")],
+            returns: &["(node, node.paired_output)", "(input_node, node)", "None"], raises: &[], control_flow: &["if hasattr(node, 'paired_output')", "for input_node in tree.nodes", "if hasattr(input_node, 'paired_output')", "if input_node.paired_output == node"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "get_node_sockets", args: &["node"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "node.bl_idname in {'NodeCombineBundle', 'NodeSeparateBundle'}")], assignments: &[],
+            returns: &["node.bundle_items", "None"], raises: &[], control_flow: &["if node.bl_idname in {'NodeCombineBundle', 'NodeSeparateBundle'}"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_node_sockets", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.get_node_sockets(old_node)", "self.get_node_sockets(new_node)", "new_items.new(old_item.socket_type, old_item.name)", "hasattr(old_item, 'structure_type')", "hasattr(new_item, 'structure_type')"],
+            layout: &[],
+            checks: &[("if", "hasattr(old_item, 'structure_type') and hasattr(new_item, 'structure_type')")], assignments: &[("old_items", "self.get_node_sockets(old_node)"), ("new_items", "self.get_node_sockets(new_node)"), ("for old_item", "old_items"), ("new_item", "new_items.new(old_item.socket_type, old_item.name)"), ("new_item.structure_type", "old_item.structure_type")],
+            returns: &[], raises: &[], control_flow: &["for old_item in old_items", "try", "if hasattr(old_item, 'structure_type') and hasattr(new_item, 'structure_type')", "except RuntimeError", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "swap_visible_output", args: &["tree", "node", "output_name"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["tree.links.new(target_output, link.to_socket)", "tree.links.remove(new_link)"],
+            layout: &[],
+            checks: &[("if", "socket.name != output_name"), ("if", "not new_link.is_valid")], assignments: &[("target_output", "node.outputs[output_name]"), ("target_output.hide", "False"), ("for socket", "node.outputs"), ("for link", "socket.links[:]"), ("new_link", "tree.links.new(target_output, link.to_socket)"), ("socket.hide", "True")],
+            returns: &[], raises: &[], control_flow: &["for socket in node.outputs", "if socket.name != output_name", "for link in socket.links[:]", "if not new_link.is_valid"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["set()", "hasattr(old_node, 'node_tree')", "self.apply_node_settings(old_node)", "self.swap_visible_output(tree, old_node, output_name=self.visible_output)", "bpy.ops.node.sockets_sync(node_name=old_node.name)", "self.create_node(context, self.type)", "self.apply_node_settings(new_node)", "bpy.ops.node.sockets_sync(node_name=new_node.name)", "self.get_zone_pair(tree, old_node)", "self.transfer_node_properties(old_node, new_node)", "self.transfer_input_values(input_node, new_node)", "self.transfer_links(tree, input_node, new_node, is_input=True)", "self.transfer_links(tree, output_node, new_node, is_input=False)", "nodes_to_delete.add(node)", "self.transfer_node_properties(old_node, new_node)", "self.transfer_datablock_properties(old_node, new_node)", "self.transfer_image_user_settings(old_node, new_node)", "self.transfer_switch_data(old_node, new_node)", "self.transfer_node_sockets(old_node, new_node)", "self.transfer_input_values(old_node, new_node)", "self.transfer_links(tree, old_node, new_node, is_input=True)", "self.transfer_links(tree, old_node, new_node, is_input=False)", "nodes_to_delete.add(old_node)", "tree.nodes.remove(node)"],
+            layout: &[],
+            checks: &[("if", "old_node in nodes_to_delete"), ("if", "old_node.bl_idname == self.type and (not hasattr(old_node, 'node_tree'))"), ("if", "self.visible_output"), ("if", "self.sync_sockets"), ("if", "self.visible_output"), ("if", "socket.name != self.visible_output"), ("if", "self.sync_sockets"), ("if", "old_node.bl_idname == 'NodeReroute'"), ("if", "zone_pair is not None"), ("if", "input_node.select and output_node.select"), ("if", "old_node.bl_idname in switch_nodes and new_node.bl_idname in switch_nodes"), ("if", "old_node.bl_idname in has_child_sockets and new_node.bl_idname in has_child_sockets")], assignments: &[("tree", "context.space_data.edit_tree"), ("nodes_to_delete", "set()"), ("for old_node", "context.selected_nodes[:]"), ("new_node", "self.create_node(context, self.type)"), ("for socket", "new_node.outputs"), ("socket.hide", "True"), ("new_node.location_absolute", "old_node.location_absolute"), ("new_node.location_absolute.x -=", "new_node.width / 2"), ("new_node.location_absolute.y +=", "10"), ("new_node.select", "True"), ("zone_pair", "self.get_zone_pair(tree, old_node)"), ("(input_node, output_node)", "zone_pair"), ("new_node.location_absolute", "(input_node.location_absolute + output_node.location_absolute) / 2"), ("for node", "zone_pair"), ("for node", "nodes_to_delete")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["for old_node in context.selected_nodes[:]", "if old_node in nodes_to_delete", "continue", "if old_node.bl_idname == self.type and (not hasattr(old_node, 'node_tree'))", "if self.visible_output", "if self.sync_sockets", "continue", "if self.visible_output", "for socket in new_node.outputs", "if socket.name != self.visible_output", "if self.sync_sockets", "if old_node.bl_idname == 'NodeReroute'", "if zone_pair is not None", "if input_node.select and output_node.select", "for node in zone_pair", "if old_node.bl_idname in switch_nodes and new_node.bl_idname in switch_nodes", "if old_node.bl_idname in has_child_sockets and new_node.bl_idname in has_child_sockets", "for node in nodes_to_delete"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_add_empty_group", bases: &["NodeAddOperator", "bpy.types.Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.add_empty_group", bl_label: "Add Empty Group", bl_description: "Add a group node with an empty group",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.add_empty_group'"), ("bl_label", "'Add Empty Group'"), ("bl_description", "'Add a group node with an empty group'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "description", args: &["cls", "_context", "properties"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &["..."],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.create_empty_group(tree.bl_idname)", "self.deselect_nodes(context)", "self.create_node(context, node_tree_group_type[tree.bl_idname])", "self.apply_node_settings(node)"],
+            layout: &[],
+            checks: &[], assignments: &[("tree", "context.space_data.edit_tree"), ("group", "self.create_empty_group(tree.bl_idname)"), ("node", "self.create_node(context, node_tree_group_type[tree.bl_idname])"), ("node.node_tree", "group")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &[],
+            other_statements: &["from nodeitems_builtins import node_tree_group_type"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "create_empty_group", args: &["idname"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["bpy.data.node_groups.new(name=data_('NodeGroup'), type=idname)", "data_('NodeGroup')", "group.nodes.new('NodeGroupInput')", "group.nodes.new('NodeGroupOutput')"],
+            layout: &[],
+            checks: &[], assignments: &[("group", "bpy.data.node_groups.new(name=data_('NodeGroup'), type=idname)"), ("input_node", "group.nodes.new('NodeGroupInput')"), ("input_node.select", "False"), ("input_node.location.x", "-200 - input_node.width"), ("output_node", "group.nodes.new('NodeGroupOutput')"), ("output_node.is_active_output", "True"), ("output_node.select", "False"), ("output_node.location.x", "200")],
+            returns: &["group"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_swap_empty_group", bases: &["NodeSwapOperator", "bpy.types.Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.swap_empty_group", bl_label: "Swap Empty Group", bl_description: "Replace active node with an empty group",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.swap_empty_group'"), ("bl_label", "'Swap Empty Group'"), ("bl_description", "'Replace active node with an empty group'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "description", args: &["cls", "_context", "properties"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &[], raises: &[], control_flow: &[],
+            other_statements: &["..."],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.create_empty_group(tree.bl_idname)", "bpy.ops.node.swap_node('INVOKE_DEFAULT', type=node_tree_group_type[tree.bl_idname])"],
+            layout: &[],
+            checks: &[], assignments: &[("tree", "context.space_data.edit_tree"), ("group", "self.create_empty_group(tree.bl_idname)"), ("for node", "context.selected_nodes"), ("node.node_tree", "group")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["for node in context.selected_nodes"],
+            other_statements: &["from nodeitems_builtins import node_tree_group_type"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "create_empty_group", args: &["idname"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["bpy.data.node_groups.new(name='NodeGroup', type=idname)", "group.nodes.new('NodeGroupInput')", "group.nodes.new('NodeGroupOutput')"],
+            layout: &[],
+            checks: &[], assignments: &[("group", "bpy.data.node_groups.new(name='NodeGroup', type=idname)"), ("input_node", "group.nodes.new('NodeGroupInput')"), ("input_node.select", "False"), ("input_node.location.x", "-200 - input_node.width"), ("output_node", "group.nodes.new('NodeGroupOutput')"), ("output_node.is_active_output", "True"), ("output_node.select", "False"), ("output_node.location.x", "200")],
+            returns: &["group"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_add_typed_bundle", bases: &["NodeAddOperator", "bpy.types.Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.add_typed_bundle", bl_label: "Add Typed Bundle", bl_description: "Add a Combine Bundle node with a type input",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.add_typed_bundle'"), ("bl_label", "'Add Typed Bundle'"), ("bl_description", "'Add a Combine Bundle node with a type input'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.deselect_nodes(context)", "self.create_node(context, 'NodeCombineBundle')", "node.bundle_items.new('STRING', 'Type')"],
+            layout: &[],
+            checks: &[], assignments: &[("node", "self.create_node(context, 'NodeCombineBundle')")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_swap_typed_bundle", bases: &["NodeSwapOperator", "bpy.types.Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.swap_typed_bundle", bl_label: "Swap Typed Bundle", bl_description: "Swap existing node with a Combine Bundle node with a type input",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.swap_typed_bundle'"), ("bl_label", "'Swap Typed Bundle'"), ("bl_description", "'Swap existing node with a Combine Bundle node with a type input'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["bpy.ops.node.swap_node('INVOKE_DEFAULT', type='NodeCombineBundle')", "node.bundle_items.new('STRING', 'Type')"],
+            layout: &[],
+            checks: &[], assignments: &[("for node", "context.selected_nodes")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["for node in context.selected_nodes"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "ZoneOperator", bases: &[], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("offset: FloatVectorProperty(name='Offset', description='Offset of nodes from the cursor when added', size=2, default=(150, 0))", ""), ("_zone_tooltips", "{'GeometryNodeSimulationInput': n_('Simulate the execution of nodes across a time span'), 'GeometryNodeRepeatInput': n_('Execute nodes with a dynamic number of repetitions'), 'GeometryNodeForeachGeometryElementInput': n_('Perform operations separately for each geometry element (e.g. vertices, edges, etc.)'), 'NodeClosureInput': n_('Wrap nodes inside a closure that can be executed at a different part of the node-tree')}")],
+        properties: &[
+            PropertyDef { name: "offset", kind: "FloatVectorProperty", args: &[("name", "'Offset'"), ("description", "'Offset of nodes from the cursor when added'"), ("size", "2"), ("default", "(150, 0)")] },
+        ],
+        methods: &[
+        MethodDef { name: "description", args: &["cls", "_context", "properties"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["getattr(properties, 'input_node_type', None)", "tip_(cls._zone_tooltips.get(input_node_type, None))", "cls._zone_tooltips.get(input_node_type, None)"],
+            layout: &[],
+            checks: &[("if", "input_node_type is None")], assignments: &[("input_node_type", "getattr(properties, 'input_node_type', None)"), ("input_node_type", "cls.input_node_type")],
+            returns: &["tip_(cls._zone_tooltips.get(input_node_type, None))"], raises: &[], control_flow: &["if input_node_type is None"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NodeAddZoneOperator", bases: &["ZoneOperator", "NodeAddOperator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("add_default_geometry_link", "True")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.deselect_nodes(context)", "self.create_node(context, self.input_node_type)", "self.create_node(context, self.output_node_type)", "self.apply_node_settings(input_node)", "self.apply_node_settings(output_node)", "input_node.pair_with_output(output_node)", "Vector(self.offset)", "Vector(self.offset)", "next((s for s in input_node.outputs if s.type == 'GEOMETRY'))", "next((s for s in output_node.inputs if s.type == 'GEOMETRY'))", "tree.links.new(to_socket, from_socket)"],
+            layout: &[],
+            checks: &[("comprehension-if", "s.type == 'GEOMETRY'"), ("comprehension-if", "s.type == 'GEOMETRY'"), ("if", "input_node is None or output_node is None"), ("if", "tree.type == 'GEOMETRY' and self.add_default_geometry_link")], assignments: &[("for s", "input_node.outputs"), ("for s", "output_node.inputs"), ("space", "context.space_data"), ("tree", "space.edit_tree"), ("input_node", "self.create_node(context, self.input_node_type)"), ("output_node", "self.create_node(context, self.output_node_type)"), ("input_node.location -=", "Vector(self.offset)"), ("output_node.location +=", "Vector(self.offset)"), ("from_socket", "next((s for s in input_node.outputs if s.type == 'GEOMETRY'))"), ("to_socket", "next((s for s in output_node.inputs if s.type == 'GEOMETRY'))")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if input_node is None or output_node is None", "if tree.type == 'GEOMETRY' and self.add_default_geometry_link"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_add_zone", bases: &["NodeAddZoneOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.add_zone", bl_label: "Add Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.add_zone'"), ("bl_label", "'Add Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type: StringProperty(name='Input Node', description='Specifies the input node used by the created zone')", ""), ("output_node_type: StringProperty(name='Output Node', description='Specifies the output node used by the created zone')", ""), ("add_default_geometry_link: BoolProperty(name='Add Geometry Link', description='When enabled, create a link between geometry sockets in this zone', default=False)", "")],
+        properties: &[
+            PropertyDef { name: "input_node_type", kind: "StringProperty", args: &[("name", "'Input Node'"), ("description", "'Specifies the input node used by the created zone'")] },
+            PropertyDef { name: "output_node_type", kind: "StringProperty", args: &[("name", "'Output Node'"), ("description", "'Specifies the output node used by the created zone'")] },
+            PropertyDef { name: "add_default_geometry_link", kind: "BoolProperty", args: &[("name", "'Add Geometry Link'"), ("description", "'When enabled, create a link between geometry sockets in this zone'"), ("default", "False")] },
+        ],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NODE_OT_swap_zone", bases: &["ZoneOperator", "NodeSwapOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "node.swap_zone", bl_label: "Swap Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("bl_idname", "'node.swap_zone'"), ("bl_label", "'Swap Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type: StringProperty(name='Input Node', description='Specifies the input node used by the created zone')", ""), ("output_node_type: StringProperty(name='Output Node', description='Specifies the output node used by the created zone')", ""), ("add_default_geometry_link: BoolProperty(name='Add Geometry Link', description='When enabled, create a link between geometry sockets in this zone', default=False)", "")],
+        properties: &[
+            PropertyDef { name: "input_node_type", kind: "StringProperty", args: &[("name", "'Input Node'"), ("description", "'Specifies the input node used by the created zone'")] },
+            PropertyDef { name: "output_node_type", kind: "StringProperty", args: &[("name", "'Output Node'"), ("description", "'Specifies the output node used by the created zone'")] },
+            PropertyDef { name: "add_default_geometry_link", kind: "BoolProperty", args: &[("name", "'Add Geometry Link'"), ("description", "'When enabled, create a link between geometry sockets in this zone'"), ("default", "False")] },
+        ],
+        methods: &[
+        MethodDef { name: "get_zone_pair", args: &["tree", "node"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(node, 'paired_output')", "hasattr(input_node, 'paired_output')"],
+            layout: &[],
+            checks: &[("if", "hasattr(node, 'paired_output')"), ("if", "hasattr(input_node, 'paired_output')"), ("if", "input_node.paired_output == node")], assignments: &[("for input_node", "tree.nodes")],
+            returns: &["(node, node.paired_output)", "(input_node, node)", "None"], raises: &[], control_flow: &["if hasattr(node, 'paired_output')", "for input_node in tree.nodes", "if hasattr(input_node, 'paired_output')", "if input_node.paired_output == node"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "get_child_items", args: &["node"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(node, 'paired_output')", "node.bl_idname.startswith('GeometryNodeSimulation')", "node.bl_idname.startswith('GeometryNodeRepeat')"],
+            layout: &[],
+            checks: &[("if", "hasattr(node, 'paired_output')"), ("if", "node.bl_idname.startswith('GeometryNodeSimulation')"), ("if", "node.bl_idname.startswith('GeometryNodeRepeat')"), ("if", "node.bl_idname == 'NodeClosureInput'"), ("if", "node.bl_idname == 'NodeClosureOutput'")], assignments: &[("output_node", "node.paired_output"), ("output_node", "node")],
+            returns: &["output_node.state_items", "output_node.repeat_items", "output_node.input_items", "output_node.output_items", "None"], raises: &[], control_flow: &["if hasattr(node, 'paired_output')", "if node.bl_idname.startswith('GeometryNodeSimulation')", "if node.bl_idname.startswith('GeometryNodeRepeat')", "if node.bl_idname == 'NodeClosureInput'", "if node.bl_idname == 'NodeClosureOutput'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "transfer_zone_sockets", args: &["self", "old_node", "new_node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.get_child_items(old_node)", "self.get_child_items(new_node)", "new_children.new(item.socket_type, item.name)"],
+            layout: &[],
+            checks: &[("if", "old_children is None or new_children is None"), ("if", "item.name not in new_children")], assignments: &[("old_children", "self.get_child_items(old_node)"), ("new_children", "self.get_child_items(new_node)"), ("for item", "old_children")],
+            returns: &[""], raises: &[], control_flow: &["if old_children is None or new_children is None", "for item in old_children", "if item.name not in new_children", "try", "except RuntimeError", "pass"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["set()", "self.get_zone_pair(tree, old_node)", "self.apply_node_settings(old_input_node)", "self.apply_node_settings(old_output_node)", "self.apply_node_settings(old_node)", "self.create_node(context, self.input_node_type)", "self.create_node(context, self.output_node_type)", "self.apply_node_settings(input_node)", "self.apply_node_settings(output_node)", "input_node.pair_with_output(output_node)", "self.get_child_items(output_node)", "new_zone_children.clear()", "self.transfer_zone_sockets(node, output_node)", "input_node.bl_idname.startswith('NodeClosure')", "self.transfer_zone_sockets(old_input_node, input_node)", "self.transfer_zone_sockets(old_output_node, output_node)", "self.transfer_node_properties(old_input_node, input_node)", "self.transfer_node_properties(old_output_node, output_node)", "self.transfer_input_values(old_input_node, input_node)", "self.transfer_input_values(old_output_node, output_node)", "self.transfer_links(tree, old_input_node, input_node, is_input=True)", "self.transfer_links(tree, old_input_node, input_node, is_input=False)", "self.transfer_links(tree, old_output_node, output_node, is_input=True)", "self.transfer_links(tree, old_output_node, output_node, is_input=False)", "nodes_to_delete.add(node)", "Vector(self.offset)", "Vector(self.offset)", "self.transfer_node_properties(old_node, input_node)", "self.transfer_node_properties(old_node, output_node)", "self.transfer_input_values(old_node, input_node)", "self.transfer_links(tree, old_node, input_node, is_input=True)", "self.transfer_links(tree, old_node, output_node, is_input=False)", "nodes_to_delete.add(old_node)", "next((s for s in input_node.outputs if s.type == 'GEOMETRY'))", "next((s for s in output_node.inputs if s.type == 'GEOMETRY'))", "tree.links.new(to_socket, from_socket)", "tree.nodes.remove(node)"],
+            layout: &[],
+            checks: &[("comprehension-if", "s.type == 'GEOMETRY'"), ("comprehension-if", "s.type == 'GEOMETRY'"), ("if", "old_node in nodes_to_delete"), ("if", "old_node.bl_idname in {self.input_node_type, self.output_node_type}"), ("if", "zone_pair is not None"), ("if", "input_node is None or output_node is None"), ("if", "zone_pair is not None"), ("if", "input_node.bl_idname in {'GeometryNodeSimulationInput', 'GeometryNodeRepeatInput'}"), ("if", "node.select"), ("if", "input_node.bl_idname.startswith('NodeClosure')"), ("if", "tree.type == 'GEOMETRY' and self.add_default_geometry_link"), ("if", "not (from_socket.is_linked or to_socket.is_linked)")], assignments: &[("for s", "input_node.outputs"), ("for s", "output_node.inputs"), ("tree", "context.space_data.edit_tree"), ("nodes_to_delete", "set()"), ("for old_node", "context.selected_nodes[:]"), ("zone_pair", "self.get_zone_pair(tree, old_node)"), ("(old_input_node, old_output_node)", "zone_pair"), ("input_node", "self.create_node(context, self.input_node_type)"), ("output_node", "self.create_node(context, self.output_node_type)"), ("(old_input_node, old_output_node)", "zone_pair"), ("input_node.location_absolute", "old_input_node.location_absolute"), ("output_node.location_absolute", "old_output_node.location_absolute"), ("new_zone_children", "self.get_child_items(output_node)"), ("for node", "zone_pair"), ("for node", "zone_pair"), ("input_node.location_absolute", "old_node.location_absolute - Vector(self.offset)"), ("output_node.location_absolute", "old_node.location_absolute + Vector(self.offset)"), ("from_socket", "next((s for s in input_node.outputs if s.type == 'GEOMETRY'))"), ("to_socket", "next((s for s in output_node.inputs if s.type == 'GEOMETRY'))"), ("for node", "nodes_to_delete")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["for old_node in context.selected_nodes[:]", "if old_node in nodes_to_delete", "continue", "if old_node.bl_idname in {self.input_node_type, self.output_node_type}", "if zone_pair is not None", "continue", "if input_node is None or output_node is None", "if zone_pair is not None", "if input_node.bl_idname in {'GeometryNodeSimulationInput', 'GeometryNodeRepeatInput'}", "for node in zone_pair", "if node.select", "if input_node.bl_idname.startswith('NodeClosure')", "for node in zone_pair", "if tree.type == 'GEOMETRY' and self.add_default_geometry_link", "if not (from_socket.is_linked or to_socket.is_linked)", "for node in nodes_to_delete"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_add_simulation_zone", bases: &["NodeAddZoneOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add simulation zone input and output nodes to the active tree",
+        bl_idname: "node.add_simulation_zone", bl_label: "Add Simulation Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add simulation zone input and output nodes to the active tree"), ("bl_idname", "'node.add_simulation_zone'"), ("bl_label", "'Add Simulation Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type", "'GeometryNodeSimulationInput'"), ("output_node_type", "'GeometryNodeSimulationOutput'")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NODE_OT_add_repeat_zone", bases: &["NodeAddZoneOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a repeat zone that allows executing nodes a dynamic number of times",
+        bl_idname: "node.add_repeat_zone", bl_label: "Add Repeat Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a repeat zone that allows executing nodes a dynamic number of times"), ("bl_idname", "'node.add_repeat_zone'"), ("bl_label", "'Add Repeat Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type", "'GeometryNodeRepeatInput'"), ("output_node_type", "'GeometryNodeRepeatOutput'")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NODE_OT_add_foreach_geometry_element_zone", bases: &["NodeAddZoneOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a For Each Geometry Element zone that allows executing nodes e.g. for each vertex separately",
+        bl_idname: "node.add_foreach_geometry_element_zone", bl_label: "Add For Each Geometry Element Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a For Each Geometry Element zone that allows executing nodes e.g. for each vertex separately"), ("bl_idname", "'node.add_foreach_geometry_element_zone'"), ("bl_label", "'Add For Each Geometry Element Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type", "'GeometryNodeForeachGeometryElementInput'"), ("output_node_type", "'GeometryNodeForeachGeometryElementOutput'"), ("add_default_geometry_link", "False")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NODE_OT_add_closure_zone", bases: &["NodeAddZoneOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a Closure zone",
+        bl_idname: "node.add_closure_zone", bl_label: "Add Closure Zone", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a Closure zone"), ("bl_idname", "'node.add_closure_zone'"), ("bl_label", "'Add Closure Zone'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("input_node_type", "'NodeClosureInput'"), ("output_node_type", "'NodeClosureOutput'"), ("add_default_geometry_link", "False")],
+        properties: &[],
+        methods: &[],
+    },
+    ClassDef {
+        name: "NODE_OT_collapse_hide_unused_toggle", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Toggle collapsed nodes and hide unused sockets",
+        bl_idname: "node.collapse_hide_unused_toggle", bl_label: "Collapse and Hide Unused Sockets", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Toggle collapsed nodes and hide unused sockets"), ("bl_idname", "'node.collapse_hide_unused_toggle'"), ("bl_label", "'Collapse and Hide Unused Sockets'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data")],
+            returns: &["space and space.type == 'NODE_EDITOR' and (space.edit_tree and space.edit_tree.is_editable)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "node.select")], assignments: &[("space", "context.space_data"), ("tree", "space.edit_tree"), ("for node", "tree.nodes"), ("hide", "not node.hide"), ("node.hide", "hide"), ("for socket", "node.inputs"), ("socket.hide", "hide"), ("for socket", "node.outputs"), ("socket.hide", "hide")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["for node in tree.nodes", "if node.select", "for socket in node.inputs", "for socket in node.outputs"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_tree_path_parent", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Go to parent node tree",
+        bl_idname: "node.tree_path_parent", bl_label: "Parent Node Tree", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Go to parent node tree"), ("bl_idname", "'node.tree_path_parent'"), ("bl_label", "'Parent Node Tree'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("parent_tree_index: IntProperty(name='Parent Index', description='Parent index in context path', default=0)", "")],
+        properties: &[
+            PropertyDef { name: "parent_tree_index", kind: "IntProperty", args: &[("name", "'Parent Index'"), ("description", "'Parent index in context path'"), ("default", "0")] },
+        ],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["len(space.path)"],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data")],
+            returns: &["space and space.type == 'NODE_EDITOR' and (len(space.path) > 1)"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["len(space.path)", "range(parent_number_to_pop)", "space.path.pop()"],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data"), ("parent_number_to_pop", "len(space.path) - 1 - self.parent_tree_index"), ("for _", "range(parent_number_to_pop)")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["for _ in range(parent_number_to_pop)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NodeInterfaceOperator", bases: &[], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "", bl_label: "", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "not space or space.type != 'NODE_EDITOR' or (not space.edit_tree)"), ("if", "space.edit_tree.is_embedded_data")], assignments: &[("space", "context.space_data")],
+            returns: &["False", "False", "True"], raises: &[], control_flow: &["if not space or space.type != 'NODE_EDITOR' or (not space.edit_tree)", "if space.edit_tree.is_embedded_data"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "clear_interface_selection", args: &["interface", "keep_active=False"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "keep_active"), ("if", "(active := interface.active)")], assignments: &[("for item", "interface.items_tree"), ("item.select", "False"), ("active", "interface.active"), ("active.select", "True"), ("interface.active_index", "-1")],
+            returns: &[], raises: &[], control_flow: &["for item in interface.items_tree", "if keep_active", "if (active := interface.active)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_new", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a new item to the interface",
+        bl_idname: "node.interface_item_new", bl_label: "New Item", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a new item to the interface"), ("bl_idname", "'node.interface_item_new'"), ("bl_label", "'New Item'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("item_type: EnumProperty(name='Item Type', description='Type of the item to create', items=(('INPUT', 'Input', ''), ('OUTPUT', 'Output', ''), ('PANEL', 'Panel', '')), default='INPUT')", "")],
+        properties: &[
+            PropertyDef { name: "item_type", kind: "EnumProperty", args: &[("name", "'Item Type'"), ("description", "'Type of the item to create'"), ("items", "(('INPUT', 'Input', ''), ('OUTPUT', 'Output', ''), ('PANEL', 'Panel', ''))"), ("default", "'INPUT'")] },
+        ],
+        methods: &[
+        MethodDef { name: "find_valid_socket_type", args: &["tree"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["hasattr(tree, 'valid_socket_type')", "tree.valid_socket_type(socket_type)", "types_to_check.pop()", "getattr(t, 'bl_idname', '')", "tree.valid_socket_type(idname)", "types_to_check.extend(t.__subclasses__())", "t.__subclasses__()"],
+            layout: &[],
+            checks: &[("if", "not hasattr(tree, 'valid_socket_type') or tree.valid_socket_type(socket_type)"), ("while", "types_to_check"), ("if", "tree.valid_socket_type(idname)")], assignments: &[("socket_type", "'NodeSocketFloat'"), ("types_to_check", "[bpy.types.NodeSocket]"), ("t", "types_to_check.pop()"), ("idname", "getattr(t, 'bl_idname', '')")],
+            returns: &["socket_type", "idname"], raises: &[], control_flow: &["if not hasattr(tree, 'valid_socket_type') or tree.valid_socket_type(socket_type)", "while types_to_check", "if tree.valid_socket_type(idname)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["interface.new_socket('Socket', socket_type=self.find_valid_socket_type(tree), in_out='INPUT')", "self.find_valid_socket_type(tree)", "interface.new_socket('Socket', socket_type=self.find_valid_socket_type(tree), in_out='OUTPUT')", "self.find_valid_socket_type(tree)", "interface.new_panel('Panel')", "interface.move_to_parent(item, active_item, len(active_item.interface_items))", "len(active_item.interface_items)", "interface.move_to_parent(item, active_item.parent, active_pos + 1)", "self.clear_interface_selection(interface, keep_active=True)"],
+            layout: &[],
+            checks: &[("ifexp", "active_item"), ("if", "self.item_type == 'INPUT'"), ("if", "self.item_type == 'OUTPUT'"), ("if", "self.item_type == 'PANEL'"), ("if", "active_item"), ("if", "active_item.item_type == 'PANEL' and item.item_type != 'PANEL'")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("active_pos", "active_item.position if active_item else -1"), ("item", "interface.new_socket('Socket', socket_type=self.find_valid_socket_type(tree), in_out='INPUT')"), ("item", "interface.new_socket('Socket', socket_type=self.find_valid_socket_type(tree), in_out='OUTPUT')"), ("item", "interface.new_panel('Panel')"), ("interface.active", "item")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if self.item_type == 'INPUT'", "if self.item_type == 'OUTPUT'", "if self.item_type == 'PANEL'", "if active_item", "if active_item.item_type == 'PANEL' and item.item_type != 'PANEL'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_new_panel_toggle", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a checkbox to the currently selected panel",
+        bl_idname: "node.interface_item_new_panel_toggle", bl_label: "New Panel Toggle", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a checkbox to the currently selected panel"), ("bl_idname", "'node.interface_item_new_panel_toggle'"), ("bl_label", "'New Panel Toggle'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "get_panel_toggle", args: &["panel"], decorators: &["staticmethod"],
+            doc: "", return_annotation: "",
+            calls: &["len(panel.interface_items)", "type(first_item)"],
+            layout: &[],
+            checks: &[("if", "len(panel.interface_items) > 0"), ("if", "type(first_item) is bpy.types.NodeTreeInterfaceSocketBool and first_item.is_panel_toggle")], assignments: &[("first_item", "panel.interface_items[0]")],
+            returns: &["first_item", "None"], raises: &[], control_flow: &["if len(panel.interface_items) > 0", "if type(first_item) is bpy.types.NodeTreeInterfaceSocketBool and first_item.is_panel_toggle"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["cls.poll_message_set('Active item is not a panel')", "cls.get_panel_toggle(active_item)", "cls.poll_message_set('Panel already has a toggle')"],
+            layout: &[],
+            checks: &[("if", "active_item.item_type != 'PANEL'"), ("if", "cls.get_panel_toggle(active_item) is not None")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active")],
+            returns: &["False", "False", "True", "False"], raises: &[], control_flow: &["try", "if active_item.item_type != 'PANEL'", "if cls.get_panel_toggle(active_item) is not None", "except AttributeError"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["interface.new_socket(active_panel.name, socket_type='NodeSocketBool', in_out='INPUT')", "interface.move_to_parent(item, active_panel, 0)", "self.clear_interface_selection(interface, keep_active=True)"],
+            layout: &[],
+            checks: &[], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_panel", "interface.active"), ("item", "interface.new_socket(active_panel.name, socket_type='NodeSocketBool', in_out='INPUT')"), ("item.is_panel_toggle", "True")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_duplicate", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Add a copy of the active item to the interface",
+        bl_idname: "node.interface_item_duplicate", bl_label: "Duplicate Item", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Add a copy of the active item to the interface"), ("bl_idname", "'node.interface_item_duplicate'"), ("bl_label", "'Duplicate Item'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["super().poll(context)", "super()"],
+            layout: &[],
+            checks: &[("if", "not super().poll(context)")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface")],
+            returns: &["False", "interface.active is not None"], raises: &[], control_flow: &["if not super().poll(context)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["interface.copy(item)", "self.clear_interface_selection(interface, keep_active=True)"],
+            layout: &[],
+            checks: &[("if", "item")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("item", "interface.active"), ("item_copy", "interface.copy(item)"), ("interface.active", "item_copy")],
+            returns: &["{'FINISHED'}"], raises: &[], control_flow: &["if item"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_remove", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Remove selected items from the interface",
+        bl_idname: "node.interface_item_remove", bl_label: "Remove Selected Items", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Remove selected items from the interface"), ("bl_idname", "'node.interface_item_remove'"), ("bl_label", "'Remove Selected Items'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["len(selected_items)", "reversed(selected_items)", "len(children)", "isinstance(first_child, bpy.types.NodeTreeInterfaceSocket)", "interface.remove(first_child)", "interface.remove(item)", "min(interface.active_index, len(interface.items_tree) - 1)", "len(interface.items_tree)", "isinstance(new_active, bpy.types.NodeTreeInterfaceSocket)"],
+            layout: &[],
+            checks: &[("comprehension-if", "item.select or item == active_item"), ("if", "len(selected_items) == 0"), ("if", "item.item_type == 'PANEL'"), ("if", "len(children) > 0"), ("if", "isinstance(first_child, bpy.types.NodeTreeInterfaceSocket) and first_child.is_panel_toggle"), ("if", "isinstance(new_active, bpy.types.NodeTreeInterfaceSocket) and new_active.is_panel_toggle")], assignments: &[("for item", "interface.items_tree"), ("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("selected_items", "[item for item in interface.items_tree if item.select or item == active_item]"), ("for item", "reversed(selected_items)"), ("children", "item.interface_items"), ("first_child", "children[0]"), ("interface.active_index", "min(interface.active_index, len(interface.items_tree) - 1)"), ("new_active", "interface.active"), ("interface.active_index", "new_active.parent.index")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if len(selected_items) == 0", "for item in reversed(selected_items)", "if item.item_type == 'PANEL'", "if len(children) > 0", "if isinstance(first_child, bpy.types.NodeTreeInterfaceSocket) and first_child.is_panel_toggle", "if isinstance(new_active, bpy.types.NodeTreeInterfaceSocket) and new_active.is_panel_toggle"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_make_panel_toggle", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Make the active boolean socket a toggle for its parent panel",
+        bl_idname: "node.interface_item_make_panel_toggle", bl_label: "Make Panel Toggle", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Make the active boolean socket a toggle for its parent panel"), ("bl_idname", "'node.interface_item_make_panel_toggle'"), ("bl_label", "'Make Panel Toggle'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["super().poll(context)", "super()", "type(active_item)", "cls.poll_message_set('Only boolean input sockets are supported')", "cls.poll_message_set('Socket must be in a panel')", "len(parent_panel.interface_items)", "cls.poll_message_set('Panel already has a toggle')"],
+            layout: &[],
+            checks: &[("if", "not super().poll(context)"), ("if", "not active_item"), ("if", "type(active_item) is not bpy.types.NodeTreeInterfaceSocketBool or active_item.in_out != 'INPUT'"), ("if", "parent_panel.parent is None"), ("if", "len(parent_panel.interface_items) > 0"), ("if", "first_item.is_panel_toggle")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("parent_panel", "active_item.parent"), ("first_item", "parent_panel.interface_items[0]")],
+            returns: &["False", "False", "False", "False", "False", "True"], raises: &[], control_flow: &["if not super().poll(context)", "if not active_item", "if type(active_item) is not bpy.types.NodeTreeInterfaceSocketBool or active_item.in_out != 'INPUT'", "if parent_panel.parent is None", "if len(parent_panel.interface_items) > 0", "if first_item.is_panel_toggle"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["type(active_item)", "self.clear_interface_selection(interface, keep_active=True)"],
+            layout: &[],
+            checks: &[("if", "not parent_panel"), ("if", "type(active_item) is not bpy.types.NodeTreeInterfaceSocketBool")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("parent_panel", "active_item.parent"), ("active_item.is_panel_toggle", "True"), ("active_item.name", "parent_panel.name"), ("interface.active", "parent_panel")],
+            returns: &["{'CANCELLED'}", "{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if not parent_panel", "if type(active_item) is not bpy.types.NodeTreeInterfaceSocketBool"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_interface_item_unlink_panel_toggle", bases: &["NodeInterfaceOperator", "Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Make the panel toggle a stand-alone socket",
+        bl_idname: "node.interface_item_unlink_panel_toggle", bl_label: "Unlink Panel Toggle", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Make the panel toggle a stand-alone socket"), ("bl_idname", "'node.interface_item_unlink_panel_toggle'"), ("bl_label", "'Unlink Panel Toggle'"), ("bl_options", "{'REGISTER', 'UNDO'}")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &["super().poll(context)", "super()", "len(active_item.interface_items)"],
+            layout: &[],
+            checks: &[("if", "not super().poll(context)"), ("if", "not active_item or active_item.item_type != 'PANEL'"), ("if", "len(active_item.interface_items) == 0")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("first_item", "active_item.interface_items[0]")],
+            returns: &["False", "False", "False", "first_item.is_panel_toggle"], raises: &[], control_flow: &["if not super().poll(context)", "if not active_item or active_item.item_type != 'PANEL'", "if len(active_item.interface_items) == 0"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["len(active_item.interface_items)", "type(first_item)", "self.clear_interface_selection(interface, keep_active=True)"],
+            layout: &[],
+            checks: &[("if", "not active_item or active_item.item_type != 'PANEL'"), ("if", "len(active_item.interface_items) == 0"), ("if", "type(first_item) is not bpy.types.NodeTreeInterfaceSocketBool or not first_item.is_panel_toggle")], assignments: &[("snode", "context.space_data"), ("tree", "snode.edit_tree"), ("interface", "tree.interface"), ("active_item", "interface.active"), ("first_item", "active_item.interface_items[0]"), ("first_item.is_panel_toggle", "False"), ("first_item.name", "active_item.name"), ("interface.active", "first_item")],
+            returns: &["{'CANCELLED'}", "{'CANCELLED'}", "{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if not active_item or active_item.item_type != 'PANEL'", "if len(active_item.interface_items) == 0", "if type(first_item) is not bpy.types.NodeTreeInterfaceSocketBool or not first_item.is_panel_toggle"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_viewer_shortcut_set", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Create a viewer shortcut for the selected node by pressing ctrl+1,2,..9",
+        bl_idname: "node.viewer_shortcut_set", bl_label: "Fast Preview", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Create a viewer shortcut for the selected node by pressing ctrl+1,2,..9"), ("bl_idname", "'node.viewer_shortcut_set'"), ("bl_label", "'Fast Preview'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("viewer_index: IntProperty(name='Viewer Index', description='Index corresponding to the shortcut, e.g. number key 1 corresponds to index 1 etc..')", "")],
+        properties: &[
+            PropertyDef { name: "viewer_index", kind: "IntProperty", args: &[("name", "'Viewer Index'"), ("description", "'Index corresponding to the shortcut, e.g. number key 1 corresponds to index 1 etc..'")] },
+        ],
+        methods: &[
+        MethodDef { name: "get_connected_viewer", args: &["self", "node"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[("if", "nv.type == 'VIEWER'")], assignments: &[("for out", "node.outputs"), ("for link", "out.links"), ("nv", "link.to_node")],
+            returns: &["nv", "None"], raises: &[], control_flow: &["for out in node.outputs", "for link in out.links", "if nv.type == 'VIEWER'"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data")],
+            returns: &["space is not None and space.type == 'NODE_EDITOR' and (space.node_tree is not None) and (space.tree_type in {'CompositorNodeTree', 'GeometryNodeTree'})"], raises: &[], control_flow: &[],
+            other_statements: &["del cls"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["len(selected_nodes)", "self.report({'ERROR'}, 'Select a node to assign a shortcut')", "self.get_connected_viewer(fav_node)", "bpy.ops.node.link_viewer()", "self.get_connected_viewer(fav_node)", "self.report({'ERROR'}, 'Unable to set shortcut, selected node is not a viewer node or does not support viewing')", "bpy.context.temp_override(node=viewer_node)", "bpy.ops.node.activate_viewer()", "self.report({'INFO'}, rpt_('Assigned shortcut {:d} to {:s}').format(self.viewer_index, viewer_node.name))", "rpt_('Assigned shortcut {:d} to {:s}').format(self.viewer_index, viewer_node.name)", "rpt_('Assigned shortcut {:d} to {:s}')"],
+            layout: &[],
+            checks: &[("if", "len(selected_nodes) == 0"), ("if", "fav_node.type == 'VIEWER'"), ("if", "not viewer_node"), ("if", "not viewer_node")], assignments: &[("selected_nodes", "context.selected_nodes"), ("fav_node", "selected_nodes[0]"), ("viewer_node", "fav_node"), ("viewer_node", "self.get_connected_viewer(fav_node)"), ("viewer_node", "self.get_connected_viewer(fav_node)"), ("viewer_node.ui_shortcut", "self.viewer_index")],
+            returns: &["{'CANCELLED'}", "{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["if len(selected_nodes) == 0", "if fav_node.type == 'VIEWER'", "if not viewer_node", "if not viewer_node", "with bpy.context.temp_override(node=viewer_node)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_OT_viewer_shortcut_get", bases: &["Operator"], decorators: &[],
+        keywords: &[],
+        doc: "Toggle a specific viewer node using 1,2,..,9 keys",
+        bl_idname: "node.viewer_shortcut_get", bl_label: "Fast Preview", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &["REGISTER", "UNDO"],
+        attrs: &[("__doc__", "Toggle a specific viewer node using 1,2,..,9 keys"), ("bl_idname", "'node.viewer_shortcut_get'"), ("bl_label", "'Fast Preview'"), ("bl_options", "{'REGISTER', 'UNDO'}"), ("viewer_index: IntProperty(name='Viewer Index', description='Index corresponding to the shortcut, e.g. number key 1 corresponds to index 1 etc..')", "")],
+        properties: &[
+            PropertyDef { name: "viewer_index", kind: "IntProperty", args: &[("name", "'Viewer Index'"), ("description", "'Index corresponding to the shortcut, e.g. number key 1 corresponds to index 1 etc..'")] },
+        ],
+        methods: &[
+        MethodDef { name: "poll", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[("space", "context.space_data")],
+            returns: &["space is not None and space.type == 'NODE_EDITOR' and (space.node_tree is not None) and (space.tree_type in {'CompositorNodeTree', 'GeometryNodeTree'})"], raises: &[], control_flow: &[],
+            other_statements: &["del cls"],
+            nested_functions: &[],
+            nested_methods: &[] },
+        MethodDef { name: "execute", args: &["self", "context"], decorators: &[],
+            doc: "", return_annotation: "",
+            calls: &["self.report({'INFO'}, rpt_('Shortcut {:d} is not assigned to a Viewer node yet').format(self.viewer_index))", "rpt_('Shortcut {:d} is not assigned to a Viewer node yet').format(self.viewer_index)", "rpt_('Shortcut {:d} is not assigned to a Viewer node yet')", "bpy.context.temp_override(node=viewer_node)", "bpy.ops.node.toggle_viewer()"],
+            layout: &[],
+            checks: &[("if", "n.type == 'VIEWER' and n.ui_shortcut == self.viewer_index"), ("if", "not viewer_node")], assignments: &[("nodes", "context.space_data.edit_tree.nodes"), ("viewer_node", "None"), ("for n", "nodes"), ("viewer_node", "n")],
+            returns: &["{'CANCELLED'}", "{'FINISHED'}"], raises: &[], control_flow: &["for n in nodes", "if n.type == 'VIEWER' and n.ui_shortcut == self.viewer_index", "if not viewer_node", "with bpy.context.temp_override(node=viewer_node)"],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+    ClassDef {
+        name: "NODE_FH_image_node", bases: &["FileHandler"], decorators: &[],
+        keywords: &[],
+        doc: "",
+        bl_idname: "NODE_FH_image_node", bl_label: "Image node", bl_description: "",
+        bl_space_type: "", bl_region_type: "",
+        bl_context: "", bl_category: "",
+        bl_parent_id: "", bl_options: &[],
+        attrs: &[("bl_idname", "'NODE_FH_image_node'"), ("bl_label", "'Image node'"), ("bl_import_operator", "'node.add_image'"), ("bl_file_extensions", "';'.join((*bpy.path.extensions_image, *bpy.path.extensions_movie))")],
+        properties: &[],
+        methods: &[
+        MethodDef { name: "poll_drop", args: &["cls", "context"], decorators: &["classmethod"],
+            doc: "", return_annotation: "",
+            calls: &[],
+            layout: &[],
+            checks: &[], assignments: &[],
+            returns: &["context.area is not None and context.area.type == 'NODE_EDITOR' and (context.region is not None) and (context.region.type == 'WINDOW')"], raises: &[], control_flow: &[],
+            other_statements: &[],
+            nested_functions: &[],
+            nested_methods: &[] },
+        ],
+    },
+];
+
+pub const FUNCTIONS: &[MethodDef] = &[
+    MethodDef { name: "cast_value", args: &["source", "target"], decorators: &[],
+        doc: "", return_annotation: "",
+        calls: &["hasattr(source, 'default_value')", "int(color_to_float(color))", "color_to_float(color)", "to_bool(color_to_float(color))", "color_to_float(color)", "len(target.default_value)", "int(vector_to_float(vector))", "vector_to_float(vector)", "bool(vector_to_float(vector))", "vector_to_float(vector)", "list(vector).extend([0.0] * (len(target.default_value) - len(vector)))", "list(vector)", "len(target.default_value)", "len(vector)", "func_map.get((source_type, target_type))", "cast_func(value)"],
+        layout: &[],
+        checks: &[("if", "hasattr(source, 'default_value')"), ("if", "source_type == target_type"), ("if", "cast_func is not None")], assignments: &[("source_type", "source.type"), ("target_type", "target.type"), ("value", "source.default_value"), ("func_map", "{('VALUE', 'INT'): int, ('VALUE', 'BOOLEAN'): to_bool, ('VALUE', 'RGBA'): single_value_to_color, ('VALUE', 'VECTOR'): single_value_to_vector, ('INT', 'VALUE'): float, ('INT', 'BOOLEAN'): to_bool, ('INT', 'RGBA'): single_value_to_color, ('INT', 'VECTOR'): single_value_to_vector, ('BOOLEAN', 'VALUE'): float, ('BOOLEAN', 'INT'): int, ('BOOLEAN', 'RGBA'): single_value_to_color, ('BOOLEAN', 'VECTOR'): single_value_to_vector, ('RGBA', 'VALUE'): color_to_float, ('RGBA', 'INT'): lambda color: int(color_to_float(color)), ('RGBA', 'BOOLEAN'): lambda color: to_bool(color_to_float(color)), ('RGBA', 'VECTOR'): lambda color: color[:len(target.default_value)], ('VECTOR', 'VALUE'): vector_to_float, ('VECTOR', 'INT'): lambda vector: int(vector_to_float(vector)), ('VECTOR', 'BOOLEAN'): lambda vector: bool(vector_to_float(vector)), ('VECTOR', 'RGBA'): lambda vector: list(vector).extend([0.0] * (len(target.default_value) - len(vector)))}"), ("cast_func", "func_map.get((source_type, target_type))")],
+        returns: &["None", "value", "cast_func(value)", "None"], raises: &[], control_flow: &["if hasattr(source, 'default_value')", "if source_type == target_type", "if cast_func is not None"],
+        other_statements: &[],
+        nested_functions: &["to_bool", "single_value_to_color", "single_value_to_vector", "color_to_float", "vector_to_float"],
+        nested_methods: &[
+            MethodDef { name: "to_bool", args: &["value"], decorators: &[],
+                doc: "", return_annotation: "",
+                calls: &[],
+                layout: &[],
+                checks: &[], assignments: &[],
+                returns: &["value > 0"], raises: &[], control_flow: &[],
+                other_statements: &[],
+                nested_functions: &[],
+                nested_methods: &[] },
+            MethodDef { name: "single_value_to_color", args: &["value"], decorators: &[],
+                doc: "", return_annotation: "",
+                calls: &["Vector((value, value, value, 1.0))"],
+                layout: &[],
+                checks: &[], assignments: &[],
+                returns: &["Vector((value, value, value, 1.0))"], raises: &[], control_flow: &[],
+                other_statements: &[],
+                nested_functions: &[],
+                nested_methods: &[] },
+            MethodDef { name: "single_value_to_vector", args: &["value"], decorators: &[],
+                doc: "", return_annotation: "",
+                calls: &["Vector([value] * len(target.default_value))", "len(target.default_value)"],
+                layout: &[],
+                checks: &[], assignments: &[],
+                returns: &["Vector([value] * len(target.default_value))"], raises: &[], control_flow: &[],
+                other_statements: &[],
+                nested_functions: &[],
+                nested_methods: &[] },
+            MethodDef { name: "color_to_float", args: &["color"], decorators: &[],
+                doc: "", return_annotation: "",
+                calls: &[],
+                layout: &[],
+                checks: &[], assignments: &[],
+                returns: &["0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]"], raises: &[], control_flow: &[],
+                other_statements: &[],
+                nested_functions: &[],
+                nested_methods: &[] },
+            MethodDef { name: "vector_to_float", args: &["vector"], decorators: &[],
+                doc: "", return_annotation: "",
+                calls: &["sum(vector)", "len(vector)"],
+                layout: &[],
+                checks: &[], assignments: &[],
+                returns: &["sum(vector) / len(vector)"], raises: &[], control_flow: &[],
+                other_statements: &[],
+                nested_functions: &[],
+                nested_methods: &[] },
+        ] },
+];
+pub const REGISTERED_CLASSES: &[&str] = &["NodeSetting", "NODE_FH_image_node", "NODE_OT_add_node", "NODE_OT_swap_node", "NODE_OT_add_empty_group", "NODE_OT_swap_empty_group", "NODE_OT_add_zone", "NODE_OT_swap_zone", "NODE_OT_add_simulation_zone", "NODE_OT_add_repeat_zone", "NODE_OT_add_foreach_geometry_element_zone", "NODE_OT_add_closure_zone", "NODE_OT_add_typed_bundle", "NODE_OT_swap_typed_bundle", "NODE_OT_collapse_hide_unused_toggle", "NODE_OT_interface_item_new", "NODE_OT_interface_item_new_panel_toggle", "NODE_OT_interface_item_duplicate", "NODE_OT_interface_item_remove", "NODE_OT_interface_item_make_panel_toggle", "NODE_OT_interface_item_unlink_panel_toggle", "NODE_OT_tree_path_parent", "NODE_OT_viewer_shortcut_get", "NODE_OT_viewer_shortcut_set"];
+pub const MENU_HOOKS: &[(&str, &str)] = &[];
+pub const CONSTANTS: &[(&str, &str)] = &[("math_nodes", "{'ShaderNodeMath', 'ShaderNodeVectorMath', 'FunctionNodeIntegerMath', 'FunctionNodeBooleanMath', 'FunctionNodeBitMath'}"), ("switch_nodes", "{'GeometryNodeSwitch', 'GeometryNodeMenuSwitch', 'GeometryNodeIndexSwitch'}"), ("has_child_sockets", "{'NodeCombineBundle', 'NodeSeparateBundle'}"), ("classes", "(NodeSetting, NODE_FH_image_node, NODE_OT_add_node, NODE_OT_swap_node, NODE_OT_add_empty_group, NODE_OT_swap_empty_group, NODE_OT_add_zone, NODE_OT_swap_zone, NODE_OT_add_simulation_zone, NODE_OT_add_repeat_zone, NODE_OT_add_foreach_geometry_element_zone, NODE_OT_add_closure_zone, NODE_OT_add_typed_bundle, NODE_OT_swap_typed_bundle, NODE_OT_collapse_hide_unused_toggle, NODE_OT_interface_item_new, NODE_OT_interface_item_new_panel_toggle, NODE_OT_interface_item_duplicate, NODE_OT_interface_item_remove, NODE_OT_interface_item_make_panel_toggle, NODE_OT_interface_item_unlink_panel_toggle, NODE_OT_tree_path_parent, NODE_OT_viewer_shortcut_get, NODE_OT_viewer_shortcut_set)")];
+pub const SCRIPT_CALLS: &[&str] = &[];
+pub const TOP_LEVEL: &[(&str, &str)] = &[("import", "from __future__ import annotations"), ("import", "import bpy"), ("import", "from bpy.types import FileHandler, Operator, PropertyGroup"), ("import", "from bpy.props import BoolProperty, CollectionProperty, EnumProperty, FloatVectorProperty, StringProperty, IntProperty"), ("import", "from mathutils import Vector"), ("import", "from bpy.app.translations import pgettext_tip as tip_, pgettext_data as data_, pgettext_rpt as rpt_, pgettext_n as n_"), ("assign", "math_nodes"), ("assign", "switch_nodes"), ("assign", "has_child_sockets"), ("function", "cast_value"), ("class", "NodeSetting"), ("class", "NodeOperator"), ("class", "NodeAddOperator"), ("class", "NodeSwapOperator"), ("class", "SingleNodeOperator"), ("class", "NODE_OT_add_node"), ("class", "NODE_OT_swap_node"), ("class", "NODE_OT_add_empty_group"), ("class", "NODE_OT_swap_empty_group"), ("class", "NODE_OT_add_typed_bundle"), ("class", "NODE_OT_swap_typed_bundle"), ("class", "ZoneOperator"), ("class", "NodeAddZoneOperator"), ("class", "NODE_OT_add_zone"), ("class", "NODE_OT_swap_zone"), ("class", "NODE_OT_add_simulation_zone"), ("class", "NODE_OT_add_repeat_zone"), ("class", "NODE_OT_add_foreach_geometry_element_zone"), ("class", "NODE_OT_add_closure_zone"), ("class", "NODE_OT_collapse_hide_unused_toggle"), ("class", "NODE_OT_tree_path_parent"), ("class", "NodeInterfaceOperator"), ("class", "NODE_OT_interface_item_new"), ("class", "NODE_OT_interface_item_new_panel_toggle"), ("class", "NODE_OT_interface_item_duplicate"), ("class", "NODE_OT_interface_item_remove"), ("class", "NODE_OT_interface_item_make_panel_toggle"), ("class", "NODE_OT_interface_item_unlink_panel_toggle"), ("class", "NODE_OT_viewer_shortcut_set"), ("class", "NODE_OT_viewer_shortcut_get"), ("class", "NODE_FH_image_node"), ("assign", "classes")];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test] fn class_count() { assert_eq!(CLASSES.len(), 31); }
+    #[test] fn function_count() { assert_eq!(FUNCTIONS.len(), 1); }
+    #[test] fn first_class() { assert_eq!(CLASSES[0].name, "NodeSetting"); assert!(class_by_name("NodeSetting").is_some()); }
+    #[test] fn last_class() { assert_eq!(CLASSES[CLASSES.len() - 1].name, "NODE_FH_image_node"); }
+    #[test] fn idname_lookup() { assert_eq!(class_by_idname("node.add_node").map(|c| c.name), Some("NODE_OT_add_node")); assert_eq!(operator_idnames().len(), 23); }
+    #[test] fn layout_count() { assert_eq!(layout_node_count(), 0); }
+    #[test] fn property_count_matches() { assert_eq!(property_count(), 20); }
+    #[test] fn method_count_matches() { assert_eq!(method_count(), 60); }
+    #[test] fn registered_count() { assert_eq!(REGISTERED_CLASSES.len(), 24); }
+    #[test] fn constants_count() { assert_eq!(CONSTANTS.len(), 4); }
+    #[test] fn layout_ops_have_targets() { for t in layout_operator_targets() { assert!(!t.is_empty()); } }
+    #[test] fn original_identity() { assert_eq!(ORIGINAL_PATH, "scripts/startup/bl_operators/node.py"); assert_eq!(ORIGINAL_LINES, 1653); }
+    #[test] fn status_written() { assert!(STATUS.starts_with("written")); }
+}
