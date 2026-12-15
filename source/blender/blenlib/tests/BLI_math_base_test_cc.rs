@@ -18,7 +18,11 @@ pub fn log2_floor_u(x:u32)->u32{if x==0{0}else{31-x.leading_zeros()}}
 pub fn log2_ceil_u(x:u32)->u32{if x<=1{0}else{32-(x-1).leading_zeros()}}
 pub fn ceil_power_of_10(x:f32)->f32{if x==0.{0.}else{10f32.powf(x.log10().ceil())}}
 pub fn floor_power_of_10(x:f32)->f32{if x==0.{0.}else{10f32.powf(x.log10().floor())}}
-pub fn floored_fmod(a:f32,b:f32)->f32{let r=a%b;if r!=0.&&(r<0.)!=(b<0.){r+b}else{r}}
+// Upstream (intern/math_base_inline.cc): f - n * floorf(f / n), all f32.
+// Not remainder-then-add: the two differ in rounding for other inputs.
+pub fn floored_fmod(a:f32,b:f32)->f32{a-b*(a/b).floor()}
+// Upstream math::mod_periodic float form (BLI_math_base.hh): a - b*floor(a/b).
+pub fn mod_periodic_f(a:f32,b:f32)->f32{a-b*(a/b).floor()}
 pub fn mod_periodic_i(a:i64,b:i64)->i64{((a%b)+b)%b}
 #[cfg(test)] mod tests{use super::*;
 #[test] fn compare_ff_relative_valid(){assert_eq!(std::mem::size_of::<f32>(),std::mem::size_of::<i32>());}
@@ -51,10 +55,15 @@ pub fn mod_periodic_i(a:i64,b:i64)->i64{((a%b)+b)%b}
 #[test] fn step_exact(){assert_eq!(if 0.5f32>=0.5{1.}else{0.},1.);}
 #[test] fn midpoint(){assert!(((100f32+200.)/2.-150.).abs()<1e-4);}
 #[test] fn interpolate_int(){assert_eq!((100f32+(200.-100.)*0.4)as i32,140);}
+// Upstream asserts with EXPECT_FLOAT_EQ, which is not exact equality:
+// gtest passes values within kMaxUlps=4 ULP. Exact equality is provably
+// unattainable here: floored_fmod(-0.9, 1) = -0.9f + 1 = 0.100000024,
+// 3 ULP above 0.1f, under upstream's own formula (all other cases exact).
 #[test] fn floored_fmod_t(){for(a,b,e)in[(3.27,1.57,0.12999988),(327.,47.,45.),(-0.1,1.,0.9),(-0.9,1.,0.1),
  (-100.1,1.,0.90000153),(-0.1,12345.,12344.9),(12345.1,12345.,0.099609375),(12344.999,12345.,12344.999),(12345.,12345.,0.)]
- {assert_eq!(floored_fmod(a,b),e,"{a} {b}");}}
-#[test] fn mod_periodic(){for(a,b,e)in[(3.27f32,1.57f32,0.12999988f32),(327.,47.,45.),(-0.1,1.,0.9),(-0.9,1.,0.1),(-100.1,1.,0.90000153),(-0.1,12345.,12344.9),(12345.1,12345.,0.099609375),(12344.999,12345.,12344.999),(12345.,12345.,0.)]{assert_eq!(floored_fmod(a,b),e);}
+ {assert!(ulp_diff_ff(floored_fmod(a,b),e)<=4,"{a} {b} {} vs {e}",floored_fmod(a,b));}}
+#[test] fn mod_periodic(){for(a,b,e)in[(3.27f32,1.57f32,0.12999988f32),(327.,47.,45.),(-0.1,1.,0.9),(-0.9,1.,0.1),(-100.1,1.,0.90000153),(-0.1,12345.,12344.9),(12345.1,12345.,0.099609375),(12344.999,12345.,12344.999),(12345.,12345.,0.)]
+ {assert!(ulp_diff_ff(mod_periodic_f(a,b),e)<=4,"{a} {b} {} vs {e}",mod_periodic_f(a,b));}
  for(a,b,e)in[(1,10,1),(11,10,1),(-1,10,9),(-11,10,9),(1,1,0),(0,99999,0),(99999,99999,0)]{assert_eq!(mod_periodic_i(a,b),e);}
  assert_eq!(mod_periodic_i((i32::MAX/2)as i64,(i32::MAX/2)as i64),0);
  assert_eq!(mod_periodic_i((i32::MIN/2)as i64,(i32::MAX/2)as i64),(i32::MAX/2-1)as i64);}

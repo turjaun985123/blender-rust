@@ -1943,9 +1943,10 @@ mod subject {
             self.edge_between(a, b)
         }
 
-        /// Lawson flips restoring the Delaunay condition for
-        /// non-constraint edges. Cocircular quads are normalized to a
-        /// preferred diagonal (see the tie-break below).
+        /// Lawson flips for non-constraint edges, restoring the
+        /// Delaunay condition subject to the vertex-kind preference
+        /// below (which mirrors the original's insertion order and can
+        /// override the incircle test; see the flip criterion).
         fn lawson(&mut self) {
             let mut queue: VecDeque<usize> = (0..self.edges.len()).collect();
             let mut in_queue = vec![true; self.edges.len()];
@@ -1977,28 +1978,88 @@ mod subject {
                     continue;
                 }
                 let inc = incircle_sign(&self.pts[a], &self.pts[b], &self.pts[c], &self.pts[d]);
-                let should_flip = if inc > 0 {
+                // Flip criterion: vertex-kind rank first, incircle
+                // second.
+                //
+                // The original does not triangulate all vertices at
+                // once: it Delaunay-triangulates the input vertices
+                // first (`initial_triangulation`), then inserts
+                // constraint edges one by one, creating intersection
+                // vertices on crossed edges and re-triangulating only
+                // the pseudo-polygon cavity each insertion opens
+                // (`re_delaunay_triangulate`). Diagonals incident to
+                // original vertices are therefore established first
+                // (splitting a triangle by an intersection point on
+                // one edge creates a spoke from the opposite,
+                // usually original, vertex), and a diagonal between
+                // two intersection vertices only appears when a
+                // cavity re-triangulation creates it. Edges outside
+                // the cavity are never rechecked, so the result is
+                // not always the true constrained Delaunay
+                // triangulation: e.g. in twoface2 the overlap
+                // pentagon 9-6-7-8-5 (5 original, the rest
+                // intersection vertices) is fanned from the original
+                // vertex 5 upstream, even though the fan from the
+                // intersection vertex 8 is the Delaunay one (8 lies
+                // inside the circumcircles of both (5,9,6) and
+                // (5,6,7); the quadruples are not cocircular).
+                //
+                // This subject instead triangulates original and
+                // intersection vertices together (Bowyer-Watson), so
+                // it starts from the true Delaunay triangulation and
+                // must actively restore the original's preference.
+                // The preference is specifically against diagonals
+                // between two intersection vertices: those are the
+                // ones the original creates last, if at all, while
+                // original-original diagonals (initial triangulation)
+                // and original-intersection spokes (created when an
+                // intersection point splits a triangle) are both
+                // established early. So an
+                // intersection-intersection diagonal carries a
+                // penalty: a flip that removes the penalty is always
+                // taken, and a flip that introduces it never is.
+                // Between diagonals of equal penalty the usual
+                // incircle test decides; cocircular quads then prefer
+                // the lower kind rank (original-original over
+                // original-intersection over
+                // intersection-intersection) and then the
+                // negative-slope diagonal over a horizontal /
+                // vertical one over a positive-slope one (e.g. the
+                // overlap-faces square
+                // (0.5,0.5)-(1,0.5)-(1,1)-(0.5,1), whose
+                // original-original diagonal is the positive-slope
+                // one and wins on penalty before slope is consulted).
+                //
+                // Termination: the lexicographic potential
+                // (number of penalized diagonals, negated Lawson
+                // angle vector, sum of kind ranks, sum of slope
+                // ranks) strictly decreases with every flip -- a
+                // penalty flip lowers the first component, an
+                // equal-penalty incircle flip keeps it and improves
+                // the angle vector, and an equal-penalty cocircular
+                // flip keeps both and lowers the kind-rank sum or,
+                // at equal kind rank, the slope-rank sum -- so flips
+                // cannot cycle and the hang this subject previously
+                // had cannot return through this criterion. (The
+                // guard below remains as a backstop.)
+                let kind_rank = |u: usize, v: usize| -> i32 {
+                    match (self.orig[u], self.orig[v]) {
+                        (true, true) => 0,
+                        (false, false) => 2,
+                        _ => 1,
+                    }
+                };
+                let rank_cur = kind_rank(a, b);
+                let rank_new = kind_rank(c, d);
+                let penalty_cur = i32::from(rank_cur == 2);
+                let penalty_new = i32::from(rank_new == 2);
+                let should_flip = if penalty_new < penalty_cur {
+                    true
+                } else if penalty_new > penalty_cur {
+                    false
+                } else if inc > 0 {
                     true
                 } else if inc == 0 {
-                    // Cocircular tie-break. The original inserts input
-                    // vertices before intersection vertices are created
-                    // during constraint insertion, so a diagonal between
-                    // two original vertices is established first and is
-                    // not displaced by a diagonal between two
-                    // intersection vertices (e.g. the overlap-faces
-                    // square (0.5,0.5)-(1,0.5)-(1,1)-(0.5,1), whose
-                    // original-original diagonal is the positive-slope
-                    // one). Within the same vertex-kind class, prefer
-                    // the negative-slope diagonal, then a horizontal /
-                    // vertical one. The preference is a fixed order per
-                    // quad, so flips cannot cycle on the same quad.
-                    let kind_rank = |u: usize, v: usize| -> i32 {
-                        match (self.orig[u], self.orig[v]) {
-                            (true, true) => 0,
-                            (false, false) => 2,
-                            _ => 1,
-                        }
-                    };
                     let cmp_sign = |ord: std::cmp::Ordering| -> i32 {
                         match ord {
                             std::cmp::Ordering::Less => -1,
@@ -2015,8 +2076,7 @@ mod subject {
                             _ => 2,
                         }
                     };
-                    (kind_rank(c, d), slope_rank(c, d))
-                        < (kind_rank(a, b), slope_rank(a, b))
+                    (rank_new, slope_rank(c, d)) < (rank_cur, slope_rank(a, b))
                 } else {
                     false
                 };

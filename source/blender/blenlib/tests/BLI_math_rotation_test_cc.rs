@@ -549,9 +549,17 @@ mod tests {
         ]);
         let expect_quat = Quat([0.99860459566116333, -0.052810292690992355,
                                 4.9985139582986449e-08, -3.93654971730939e-07]);
-        assert_eq!(expect_quat.dot(expect_quat) as f32, 1.0f32);
+        // Upstream ASSERT_FLOAT_EQ/EXPECT_FLOAT_EQ are gtest
+        // AlmostEquals (<= 4 ULP), not exact equality: the expected
+        // quat's f32 dot is 1.0000001 (1 ULP above 1.0), so an
+        // exact assert_eq port is provably wrong vs upstream.
+        fn assert_float_eq_4ulp(a: f32, b: f32) {
+            let ulp = (a.to_bits() as i64 - b.to_bits() as i64).abs();
+            assert!(ulp <= 4, "{a} vs {b} ({ulp} ULP)");
+        }
+        assert_float_eq_4ulp(expect_quat.dot(expect_quat) as f32, 1.0f32);
         let actual_quat = input.to_quat();
-        assert_eq!(actual_quat.dot(actual_quat) as f32, 1.0f32);
+        assert_float_eq_4ulp(actual_quat.dot(actual_quat) as f32, 1.0f32);
         assert_v4_near(expect_quat.0, actual_quat.0, FLT_EPSILON);
     }
     #[test]

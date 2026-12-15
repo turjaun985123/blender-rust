@@ -198,11 +198,12 @@ pub fn pseudo_invert<const N: usize>(m: &Mat<f32, N, N>) -> Mat<f32, N, N> {
             for c in 0..N { for r in 0..N { mm[c][r] += w * v[i][r] * v[i][c]; } }
         }
     }
-    // out = M * A^T : out[c][r] = sum_k M[k][r] * A^T[c][k] = sum_k mm[k][r]*a[c][k]
+    // out = M * A^T : out[c][r] = (M * A^T)[r][c] = sum_k M[r][k] * A[c][k]
+    // with column-major storage M[r][k] = mm[k][r] and A[c][k] = a[k][c].
     let mut out = [[0.0f32; N]; N];
     for c in 0..N { for r in 0..N {
         let mut s = 0.0;
-        for k in 0..N { s += mm[k][r] * a[c][k]; }
+        for k in 0..N { s += mm[k][r] * a[k][c]; }
         out[c][r] = s as f32;
     } }
     Mat(out)
@@ -292,8 +293,9 @@ impl EulerOrder {
             EulerOrder::ZXY => [2, 0, 1], EulerOrder::ZYX => [2, 1, 0],
         }
     }
-    fn parity(self) -> f32 {
-        match self { EulerOrder::XYZ | EulerOrder::YZX | EulerOrder::ZXY => 1.0, _ => -1.0 }
+    /// Upstream `Euler3::parity()`: true for odd axis permutations.
+    fn parity(self) -> bool {
+        match self { EulerOrder::XYZ | EulerOrder::YZX | EulerOrder::ZXY => false, _ => true }
     }
 }
 #[derive(Clone, Copy, Debug)]
@@ -310,55 +312,111 @@ pub fn mat3_from_quaternion(q: Quaternion) -> Float3x3 {
         [2.0 * (x * z + w * y), 2.0 * (y * z - w * x), 1.0 - 2.0 * (x * x + y * y)],
     ])
 }
+/// Upstream `to_quaternion(float3x3)`: `normalized_to_quat_with_checks`,
+/// i.e. a negative determinant converts `-mat` (quaternions cannot encode
+/// the axis flip), then `normalized_to_quat_fast` with canonical `w >= 0`.
 pub fn quat_from_mat3(m: &Float3x3) -> Quaternion {
-    // Standard trace / largest-diagonal method (also the legacy conversion).
-    let m00 = m.0[0][0]; let m11 = m.0[1][1]; let m22 = m.0[2][2];
-    let trace = m00 + m11 + m22;
-    if trace > 0.0 {
-        let s = (trace + 1.0).sqrt() * 2.0;
-        Quaternion::new(0.25 * s, (m.0[1][2] - m.0[2][1]) / s, (m.0[2][0] - m.0[0][2]) / s, (m.0[0][1] - m.0[1][0]) / s)
-    } else if m00 > m11 && m00 > m22 {
-        let s = (1.0 + m00 - m11 - m22).sqrt() * 2.0;
-        Quaternion::new((m.0[1][2] - m.0[2][1]) / s, 0.25 * s, (m.0[1][0] + m.0[0][1]) / s, (m.0[2][0] + m.0[0][2]) / s)
-    } else if m11 > m22 {
-        let s = (1.0 + m11 - m00 - m22).sqrt() * 2.0;
-        Quaternion::new((m.0[2][0] - m.0[0][2]) / s, (m.0[1][0] + m.0[0][1]) / s, 0.25 * s, (m.0[2][1] + m.0[1][2]) / s)
+    let det = determinant(m);
+    if !det.is_finite() { return Quaternion::new(1.0, 0.0, 0.0, 0.0); }
+    let m = if det < 0.0 { -*m } else { *m };
+    let mut q;
+    if m.0[2][2] < 0.0 {
+        if m.0[0][0] > m.0[1][1] {
+            let trace = 1.0 + m.0[0][0] - m.0[1][1] - m.0[2][2];
+            let mut s = 2.0 * trace.sqrt();
+            if m.0[1][2] < m.0[2][1] { s = -s; }
+            q = Quaternion::new((m.0[1][2] - m.0[2][1]) / s, 0.25 * s,
+                                (m.0[0][1] + m.0[1][0]) / s, (m.0[2][0] + m.0[0][2]) / s);
+            if trace == 1.0 && q.w == 0.0 && q.y == 0.0 && q.z == 0.0 { q.x = 1.0; }
+        } else {
+            let trace = 1.0 - m.0[0][0] + m.0[1][1] - m.0[2][2];
+            let mut s = 2.0 * trace.sqrt();
+            if m.0[2][0] < m.0[0][2] { s = -s; }
+            q = Quaternion::new((m.0[2][0] - m.0[0][2]) / s, (m.0[0][1] + m.0[1][0]) / s,
+                                0.25 * s, (m.0[2][1] + m.0[1][2]) / s);
+            if trace == 1.0 && q.w == 0.0 && q.x == 0.0 && q.z == 0.0 { q.y = 1.0; }
+        }
+    } else if m.0[0][0] < -m.0[1][1] {
+        let trace = 1.0 - m.0[0][0] - m.0[1][1] + m.0[2][2];
+        let mut s = 2.0 * trace.sqrt();
+        if m.0[0][1] < m.0[1][0] { s = -s; }
+        q = Quaternion::new((m.0[0][1] - m.0[1][0]) / s, (m.0[2][0] + m.0[0][2]) / s,
+                            (m.0[1][2] + m.0[2][1]) / s, 0.25 * s);
+        if trace == 1.0 && q.w == 0.0 && q.x == 0.0 && q.y == 0.0 { q.z = 1.0; }
     } else {
-        let s = (1.0 + m22 - m00 - m11).sqrt() * 2.0;
-        Quaternion::new((m.0[0][1] - m.0[1][0]) / s, (m.0[2][0] + m.0[0][2]) / s, (m.0[2][1] + m.0[1][2]) / s, 0.25 * s)
+        let trace = 1.0 + m.0[0][0] + m.0[1][1] + m.0[2][2];
+        let s = 2.0 * trace.sqrt();
+        q = Quaternion::new(0.25 * s, (m.0[1][2] - m.0[2][1]) / s,
+                            (m.0[2][0] - m.0[0][2]) / s, (m.0[0][1] - m.0[1][0]) / s);
+        if trace == 1.0 && q.x == 0.0 && q.y == 0.0 && q.z == 0.0 { q.w = 1.0; }
     }
+    let len_sq = q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z;
+    if (len_sq - 1.0).abs() >= 0.0002 { q = q.normalized(); }
+    q
+}
+/// Upstream `to_quaternion_legacy`: align z-axis, then x-axis.
+pub fn quat_legacy(m: &Float3x3) -> Quaternion {
+    let n_mat = normalize3(m);
+    let z_axis = n_mat.z_axis();
+    let nor_raw = [z_axis[1], -z_axis[0], 0.0];
+    let nor_len = len3(nor_raw);
+    let nor = if nor_len > 0.0 {
+        [nor_raw[0] / nor_len, nor_raw[1] / nor_len, 0.0]
+    } else { nor_raw };
+    let ha = 0.5 * z_axis[2].clamp(-1.0, 1.0).acos();
+    let q1 = Quaternion::new(ha.cos(), -nor[0] * ha.sin(), -nor[1] * ha.sin(), -nor[2] * ha.sin());
+    let conjugate = Quaternion::new(q1.w, -q1.x, -q1.y, -q1.z);
+    let x_axis = transform_point3(&mat3_from_quaternion(conjugate), n_mat.x_axis());
+    let ha2 = 0.5 * x_axis[1].atan2(x_axis[0]);
+    q1 * Quaternion::new(ha2.cos(), 0.0, 0.0, ha2.sin())
+}
+/// Upstream `normalized_to_quaternion_safe`: via Euler, so shearing input
+/// (which is not a pure rotation) still yields a valid rotation.
+pub fn quat_safe(m: &Float3x3) -> Quaternion {
+    euler_to_quaternion(euler_from_mat3(m, EulerOrder::XYZ))
+}
+/// Upstream `detail::normalized_to_eul2`: both equivalent Euler solutions
+/// for the (unit-scale) matrix, in column-major `m[col][row]` indexing.
+fn euler2_from_mat3(m: &Float3x3, order: EulerOrder) -> [Euler3; 2] {
+    let [i, j, k] = order.axes();
+    let cy = m.0[i][i].hypot(m.0[i][j]);
+    let mut eul = [Euler3 { xyz: [0.0; 3], order }, Euler3 { xyz: [0.0; 3], order }];
+    if cy > 16.0 * f32::EPSILON {
+        eul[0].xyz[i] = m.0[j][k].atan2(m.0[k][k]);
+        eul[0].xyz[j] = (-m.0[i][k]).atan2(cy);
+        eul[0].xyz[k] = m.0[i][j].atan2(m.0[i][i]);
+        eul[1].xyz[i] = (-m.0[j][k]).atan2(-m.0[k][k]);
+        eul[1].xyz[j] = (-m.0[i][k]).atan2(-cy);
+        eul[1].xyz[k] = (-m.0[i][j]).atan2(-m.0[i][i]);
+    } else {
+        eul[0].xyz[i] = (-m.0[k][j]).atan2(m.0[j][j]);
+        eul[0].xyz[j] = (-m.0[i][k]).atan2(cy);
+        eul[0].xyz[k] = 0.0;
+        eul[1] = eul[0];
+    }
+    if order.parity() {
+        for e in &mut eul { e.xyz = [-e.xyz[0], -e.xyz[1], -e.xyz[2]]; }
+    }
+    eul
 }
 pub fn euler_from_mat3(m: &Float3x3, order: EulerOrder) -> Euler3 {
-    let [i, j, k] = order.axes();
-    let parity = order.parity();
-    let beta = (parity * m.0[k][i]).clamp(-1.0, 1.0).asin();
-    let alpha = (-parity * m.0[k][j]).atan2(m.0[k][k]);
-    let gamma = (-parity * m.0[j][i]).atan2(m.0[i][i]);
-    let mut xyz = [0.0; 3];
-    xyz[i] = alpha; xyz[j] = beta; xyz[k] = gamma;
-    Euler3 { xyz, order }
+    // Upstream `to_euler`: the solution with the smaller Manhattan length.
+    let [eul1, eul2] = euler2_from_mat3(m, order);
+    let manhattan = |e: &Euler3| e.xyz.iter().map(|v| v.abs()).sum::<f32>();
+    if manhattan(&eul1) > manhattan(&eul2) { eul2 } else { eul1 }
 }
 pub fn to_nearest_euler(m: &Float3x3, reference: Euler3) -> Euler3 {
-    let base = euler_from_mat3(m, reference.order);
-    let axes = reference.order.axes();
-    // Alternate equivalent solution: first+pi, pi-middle, third+pi.
-    let mut alt = base.xyz;
-    alt[axes[0]] += std::f32::consts::PI;
-    alt[axes[1]] = std::f32::consts::PI - alt[axes[1]];
-    alt[axes[2]] += std::f32::consts::PI;
+    // Upstream: wrap both solutions around the reference, then pick the
+    // one with the smaller Manhattan distance to it.
     let tau = std::f32::consts::TAU;
-    let mut best = base.xyz;
-    let mut best_dist = f32::INFINITY;
-    for cand in [base.xyz, alt] {
-        let mut adjusted = cand;
+    let wrapped = euler2_from_mat3(m, reference.order).map(|mut e| {
         for a in 0..3 {
-            let k = ((reference.xyz[a] - cand[a]) / tau).round();
-            adjusted[a] = cand[a] + k * tau;
+            e.xyz[a] += ((reference.xyz[a] - e.xyz[a]) / tau).round() * tau;
         }
-        let dist: f32 = (0..3).map(|a| (adjusted[a] - reference.xyz[a]).powi(2)).sum();
-        if dist < best_dist { best_dist = dist; best = adjusted; }
-    }
-    Euler3 { xyz: best, order: reference.order }
+        e
+    });
+    let dist = |e: &Euler3| (0..3).map(|a| (e.xyz[a] - reference.xyz[a]).abs()).sum::<f32>();
+    if dist(&wrapped[0]) > dist(&wrapped[1]) { wrapped[1] } else { wrapped[0] }
 }
 
 pub fn mat4_from_mat3(m: &Float3x3) -> Float4x4 {
@@ -472,7 +530,8 @@ pub fn normalize3(m: &Float3x3) -> Float3x3 {
     out
 }
 /// Returns (rotation quaternion, scale). With `allow_negative`, a negative
-/// determinant is folded into a negative x scale.
+/// determinant negates the whole normalized matrix and every scale
+/// component, as upstream `to_rot_scale<AllowNegativeScale>`.
 pub fn to_rot_scale(m: &Float3x3, allow_negative: bool) -> (Quaternion, [f32; 3]) {
     let mut scale = [0.0; 3];
     let mut norm = *m;
@@ -481,8 +540,8 @@ pub fn to_rot_scale(m: &Float3x3, allow_negative: bool) -> (Quaternion, [f32; 3]
         if scale[c] > 0.0 { for r in 0..3 { norm.0[c][r] /= scale[c]; } }
     }
     if allow_negative && determinant(&norm) < 0.0 {
-        scale[0] = -scale[0];
-        for r in 0..3 { norm.0[0][r] = -norm.0[0][r]; }
+        norm = -norm;
+        scale = [-scale[0], -scale[1], -scale[2]];
     }
     (quat_from_mat3(&norm), scale)
 }
@@ -556,12 +615,14 @@ pub mod projection {
     use super::*;
     pub fn orthographic(l: f32, r: f32, b: f32, t: f32, n: f32, f: f32) -> Float4x4 {
         let mut m = Float4x4::identity();
-        m.0[0][0] = 2.0 / (r - l);
-        m.0[1][1] = 2.0 / (t - b);
-        m.0[2][2] = 2.0 / (f - n);
-        m.0[3][0] = -(r + l) / (r - l);
-        m.0[3][1] = -(t + b) / (t - b);
-        m.0[3][2] = -(f + n) / (f - n);
+        if r != l && t != b && f != n {
+            m.0[0][0] = 2.0 / (r - l);
+            m.0[1][1] = 2.0 / (t - b);
+            m.0[2][2] = -2.0 / (f - n); /* NOTE: negate Z, as upstream. */
+            m.0[3][0] = -(r + l) / (r - l);
+            m.0[3][1] = -(t + b) / (t - b);
+            m.0[3][2] = -(f + n) / (f - n);
+        }
         m
     }
     pub fn perspective(l: f32, r: f32, b: f32, t: f32, n: f32, f: f32) -> Float4x4 {
@@ -646,6 +707,11 @@ mod tests {
     fn near(a: f32, b: f32, eps: f32) { assert!((a - b).abs() <= eps, "{a} vs {b}"); }
     fn m_near<const C: usize, const R: usize>(a: &Mat<f32, C, R>, b: &Mat<f32, C, R>, eps: f32) {
         for c in 0..C { for r in 0..R { near(a.0[c][r], b.0[c][r], eps); } }
+    }
+    // Upstream EXPECT_M3_NEAR on a float4x4 checks only the first 3 columns'
+    // first 3 rows (testing.h); translation column and w are unchecked.
+    fn m3_near4(a: &Float4x4, b: &Float4x4, eps: f32) {
+        for c in 0..3 { for r in 0..3 { near(a.0[c][r], b.0[c][r], eps); } }
     }
     fn v3_near(a: [f32; 3], b: [f32; 3], eps: f32) { for i in 0..3 { near(a[i], b[i], eps); } }
     fn v2_near(a: [f32; 2], b: [f32; 2], eps: f32) { for i in 0..2 { near(a[i], b[i], eps); } }
@@ -809,14 +875,14 @@ mod tests {
         ]);
         let euler = Euler3 { xyz: [1.0, 2.0, 3.0], order: EulerOrder::XYZ };
         let quat = euler_to_quaternion(euler);
-        m_near(&from_rotation4_euler(euler), &expect, 1e-5);
-        m_near(&from_rotation4_quat(quat), &expect, 1e-5);
+        m3_near4(&from_rotation4_euler(euler), &expect, 1e-5);
+        m3_near4(&from_rotation4_quat(quat), &expect, 1e-5);
         // Axis-angle form of the same rotation.
         let axis_angle_q = quat.normalized();
         let angle = 2.0 * axis_angle_q.w.clamp(-1.0, 1.0).acos();
         let s = (angle * 0.5).sin();
         let axis = [axis_angle_q.x / s, axis_angle_q.y / s, axis_angle_q.z / s];
-        m_near(&from_rotation4_axis_angle(axis, angle), &expect, 1e-5);
+        m3_near4(&from_rotation4_axis_angle(axis, angle), &expect, 1e-5);
 
         let expect = t4([
             [0.823964, -1.66748, -0.735261, 3.28334],
@@ -829,7 +895,9 @@ mod tests {
             trans: Quaternion::new(0.5, 0.5, 0.5, 1.5),
             scale: Float4x4::diagonal(2.0),
         };
-        m_near(&from_rotation4_dual(&dual_quat), &expect, 1e-5);
+        // Upstream EXPECT_M3_NEAR: the dual-quat scale (diagonal 2) also
+        // scales translation and w to 2, which upstream does not check.
+        m3_near4(&from_rotation4_dual(&dual_quat), &expect, 1e-5);
 
         let m = from_scale4([1.0, 2.0, 3.0, 4.0]);
         let expect = Mat([[1.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 3.0, 0.0], [0.0, 0.0, 0.0, 4.0]]);
@@ -1002,7 +1070,7 @@ mod tests {
             [0.47251, 0.750174, -0.462572],
             [0.351241, 0.321087, 0.879507],
         ]);
-        v4_near(q4(quat_from_mat3(&mat)), [0.927091, -0.211322, 0.124857, -0.283295], 1e-5);
+        v4_near(q4(quat_legacy(&mat)), [0.927091, -0.211322, 0.124857, -0.283295], 1e-5);
     }
 
     #[test]
@@ -1118,7 +1186,7 @@ mod tests {
         expect.0[0] = [0.493316, 0.000000, 0.869850];
         expect.0[1] = [-0.000000, 1.000000, 0.000000];
         expect.0[2] = [-0.869850, -0.000000, 0.493316];
-        let rotation = quat_from_mat3(&normalize3(&mat));
+        let rotation = quat_safe(&normalize3(&mat));
         m_near(&mat3_from_quaternion(rotation), &expect, 1e-5);
     }
 

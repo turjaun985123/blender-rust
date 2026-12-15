@@ -109,10 +109,19 @@ pub fn isect_line_line(v1: V3, v2: V3, v3: V3, v4: V3) -> (i32, V3, V3) {
     let n = cross3(d1, d2);
     let denom = dot3(n, n);
     if denom == 0.0 { return (0, [0.0; 3], [0.0; 3]); }
-    let r = sub3(v1, v3);
+    // Upstream isect_line_line_epsilon_v3: c = v3 - v1 (the sign
+    // matters; v1 - v3 mirrors the intersection through v1).
+    let r = sub3(v3, v1);
     let t1 = dot3(cross3(r, d2), n) / denom;
     let t2 = dot3(cross3(r, d1), n) / denom;
-    (1, add3(v1, scale3(d1, t1)), add3(v3, scale3(d2, t2)))
+    let p1 = add3(v1, scale3(d1, t1));
+    if dot3(r, n).abs() <= 1e-6 {
+        // Coplanar: one intersection, both outputs equal.
+        (1, p1, p1)
+    } else {
+        // Skew: two closest points.
+        (2, p1, add3(v3, scale3(d2, t2)))
+    }
 }
 pub fn isect_line_plane(l1: V3, l2: V3, plane_co: V3, plane_no: V3) -> Option<V3> {
     let d = sub3(l2, l1);

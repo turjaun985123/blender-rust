@@ -11,10 +11,24 @@ pub const STATUS: &str = "written";
 
 // ---- Minimal local subject: IndexRange + unique_sorted_indices helpers ----
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, Eq, Default)]
 pub struct IndexRange {
     pub start: i64,
     pub size: i64,
+}
+
+/// Upstream `IndexRange::operator==` (BLI_index_range.hh):
+/// `a.size_ == b.size_ && (a.start_ == b.start_ || a.size_ == 0)`.
+/// All empty ranges are equal regardless of their start. This matters
+/// for `find_content_range`, which returns
+/// `IndexRange::from_begin_end(begin, end_exclusive)` verbatim: for
+/// data entirely below the queried range that is e.g. `(4, 0)`, which
+/// upstream compares equal to the default `IndexRange()` `(0, 0)`.
+/// A derived structural `PartialEq` made that comparison fail.
+impl PartialEq for IndexRange {
+    fn eq(&self, other: &Self) -> bool {
+        self.size == other.size && (self.start == other.start || self.size == 0)
+    }
 }
 impl IndexRange {
     pub fn new(start: i64, size: i64) -> Self {
@@ -112,7 +126,12 @@ pub fn split_to_ranges_and_spans(
             segments.push(RangeOrSpan::Range(range));
             break;
         }
-        if non_empty_is_range(&remaining[..range_threshold as usize]) {
+        // Upstream `remaining_indices.take_front(range_threshold)`
+        // clamps to the span size; slicing unclamped would panic on a
+        // non-range remainder shorter than the threshold (e.g. [7, 9]
+        // with threshold 3).
+        let front_len = (range_threshold as usize).min(remaining.len());
+        if non_empty_is_range(&remaining[..front_len]) {
             let segment_size = find_size_of_next_range(remaining);
             segments.push(RangeOrSpan::Range(IndexRange::new(
                 i64::from(remaining[0]),

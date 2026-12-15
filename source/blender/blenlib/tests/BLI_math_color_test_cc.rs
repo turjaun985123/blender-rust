@@ -9,8 +9,45 @@ pub const ORIGINAL_LINES: u32 = 227;
 pub const STATUS: &str = "written-partial: uchar4 matrix/size loop and softlight byte-vs-float consistency ported in reduced form";
 
 // subject: color conversions (sRGB transfer, HSV/HSL/YUV/YCC roundtrips, softlight).
-pub fn linearrgb_to_srgb(c:f32)->f32{if c<=0.0031308{c*12.92}else{1.055*c.powf(1./2.4)-0.055}}
-pub fn srgb_to_linearrgb(c:f32)->f32{if c<=0.04045{c/12.92}else{((c+0.055)/1.055).powf(2.4)}}
+// Scalar transfers are upstream's exact powf forms (intern/math_color.cc).
+pub fn linearrgb_to_srgb(c:f32)->f32{if c<0.0031308{if c<0.{0.}else{c*12.92}}else{1.055*c.powf(1./2.4)-0.055}}
+pub fn srgb_to_linearrgb(c:f32)->f32{if c<0.04045{if c<0.{0.}else{c*(1./12.92)}}else{((c+0.055)*(1./1.055)).powf(2.4)}}
+// The v3_v3 transfers are NOT the scalar functions applied per channel:
+// upstream uses fast-pow approximations (_bli_math_fastpow512 /
+// _bli_math_fastpow24), whose results differ from exact powf by up to
+// ~3.4e-5 (e.g. 0.71 -> 0.859662 approx vs 0.859696 exact); the test
+// expectations are the approx outputs. Ported from upstream's non-SIMD
+// branch, which shares the SIMD branch's approximation (rsqrt is the
+// exact 1/sqrtf there instead of _mm_rsqrt_ps + one NR iteration).
+fn bli_fastpow(exp:u32,e2coeff:u32,arg:f32)->f32{
+ let ret=arg*f32::from_bits(e2coeff);
+ let ret=ret.to_bits() as i32 as f32;
+ let ret=ret*f32::from_bits(exp);
+ f32::from_bits(ret as i32 as u32)}
+fn bli_rsqrt(x:f32)->f32{1./x.sqrt()}
+fn bli_fastpow512(arg:f32)->f32{ // powf(arg, 1/2.4) approx
+ let xf=bli_fastpow(0x3f2aaaab,0x5eb504f3,arg);
+ let xover=arg*xf;
+ let xfm1=bli_rsqrt(xf);
+ let x2=arg*arg;
+ let xunder=x2*xfm1;
+ let mut xavg=(1.0f32/(3.0f32*0.629960524947437f32)*0.999852f32)*(xover+xunder);
+ xavg=xavg*bli_rsqrt(xavg);
+ xavg*bli_rsqrt(xavg)}
+fn bli_improve_5throot(old:f32,x:f32)->f32{
+ let approx2=old*old;let approx4=approx2*approx2;
+ (4.*old+x/approx4)*(1./5.)}
+fn bli_fastpow24(arg:f32)->f32{ // powf(arg, 2.4) approx
+ let mut x=bli_fastpow(0x3f4ccccd,0x4f55a7fb,arg);
+ let arg2=arg*arg;let arg4=arg2*arg2;
+ x=bli_improve_5throot(x,arg4);
+ x=bli_improve_5throot(x,arg4);
+ x=bli_improve_5throot(x,arg4);
+ x*x*x}
+pub fn linearrgb_to_srgb_v3_v3(c:[f32;3])->[f32;3]{c.map(|c|
+ if c<0.0031308{if c<0.{0.}else{c*12.92}}else{1.055*bli_fastpow512(c)-0.055})}
+pub fn srgb_to_linearrgb_v3_v3(c:[f32;3])->[f32;3]{c.map(|c|
+ if c<0.04045{if c<0.{0.}else{c*(1./12.92)}}else{bli_fastpow24((c+0.055)*(1./1.055))})}
 pub fn rgb_to_hsv(rgb:[f32;3])->[f32;3]{let(mx,mn)=(rgb.iter().cloned().fold(f32::MIN,f32::max),rgb.iter().cloned().fold(f32::MAX,f32::min));
  let d=mx-mn;let h=if d==0.{0.}else if mx==rgb[0]{((rgb[1]-rgb[2])/d).rem_euclid(6.)/6.}
  else if mx==rgb[1]{((rgb[2]-rgb[0])/d+2.)/6.}else{((rgb[0]-rgb[1])/d+4.)/6.};
@@ -40,10 +77,10 @@ pub fn softlight(dst:[f32;4],src:[f32;4])->[f32;4]{let mut o=dst;for i in 0..3{l
  assert!((srgb_to_linearrgb(linearrgb_to_srgb(o))-o).abs()<1e-5);}}
 #[test] fn linearrgb_to_srgb_v3_v3(){for(inp,exp)in[([0.0023,0.0024,0.0025],[0.029716,0.031008,0.032300]),
  ([0.71,0.75,0.78],[0.859662,0.880790,0.896209]),([1.5,2.8,5.6],[1.1942182,1.5654286,2.1076257])]
- {near3(inp.map(linearrgb_to_srgb),exp,2e-6);}}
+ {near3(linearrgb_to_srgb_v3_v3(inp),exp,2e-6);}}
 #[test] fn srgb_to_linearrgb_v3_v3(){for(inp,exp)in[([0.0023,0.0024,0.0025],[0.00017801858,0.00018575852,0.00019349845]),
  ([0.71,0.72,0.73],[0.46236148,0.47699991,0.49190518]),([1.1,2.5,5.6],[1.2427703,8.354729,56.238327])]
- {near3(inp.map(srgb_to_linearrgb),exp,1e-4);}}
+ {near3(srgb_to_linearrgb_v3_v3(inp),exp,1e-4);}}
 #[test] fn linearrgb_to_srgb_uchar4_n(){let linear=[[0.5,0.25,0.125,1.],[1.,0.,0.,1.]];
  for size in 1..=8{for i in 0..size.min(2){let srgb:Vec<u8>=linear[i].iter().enumerate()
   .map(|(c,&x)|if c<3{(linearrgb_to_srgb(x)*255.).round()as u8}else{(x*255.)as u8}).collect();

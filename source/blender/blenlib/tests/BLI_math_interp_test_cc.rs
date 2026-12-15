@@ -31,24 +31,87 @@ fn kernel_weight(kernel: Kernel, x: f32) -> f32 {
     let x = x.abs();
     match kernel {
         Kernel::Bilinear => (1.0 - x).max(0.0),
-        Kernel::CubicBSpline => {
-            if x < 1.0 { (4.0 - 6.0 * x * x + 3.0 * x * x * x) / 6.0 }
-            else if x < 2.0 { (2.0 - x).powi(3) / 6.0 }
-            else { 0.0 }
-        }
-        Kernel::CubicMitchell => {
-            // Mitchell-Netravali B = C = 1/3.
-            if x < 1.0 {
-                (7.0 * x * x * x - 12.0 * x * x + 16.0 / 3.0) / 6.0
-            } else if x < 2.0 {
-                (-7.0 / 3.0 * x * x * x + 12.0 * x * x - 20.0 * x + 32.0 / 3.0) / 6.0
-            } else { 0.0 }
-        }
-        Kernel::Nearest => unreachable!(),
+        _ => unreachable!(),
     }
+}
+// Upstream `wrap_coord` (BLI_math_interp.hh): the *sample coordinate*
+// is wrapped/clamped per tap, never the sample position itself.
+// Border returns None (transparent black tap).
+fn wrap_coord(u: f32, size: i32, mode: Wrap) -> Option<i32> {
+    if u >= 0.0 {
+        if u < size as f32 {
+            return Some(u as i32);
+        }
+        return match mode {
+            Wrap::Extend => Some(size - 1),
+            Wrap::Repeat => Some((u as u32 % size as u32) as i32),
+            Wrap::Border => None,
+        };
+    }
+    match mode {
+        Wrap::Extend => Some(0),
+        Wrap::Repeat => {
+            let x = ((-u.floor()) as u32 % size as u32) as i32;
+            Some(if x != 0 { size - x } else { 0 })
+        }
+        Wrap::Border => None,
+    }
+}
+// Upstream `cubic_filter_coefficients` (intern/math_interp.cc):
+// weights for taps at -1, 0, +1, +2 given fractional offset f in 0..1.
+// The polynomial form (not a per-distance kernel) is what makes the
+// f32 results match upstream to <1e-5.
+fn cubic_coefficients(kernel: Kernel, f: f32) -> [f32; 4] {
+    let f2 = f * f;
+    let f3 = f2 * f;
+    match kernel {
+        // Cubic B-Spline (Mitchell-Netravali B=1, C=0).
+        Kernel::CubicBSpline => {
+            let w3 = f3 * (1.0f32 / 6.0f32);
+            let w0 = -w3 + f2 * 0.5f32 - f * 0.5f32 + 1.0f32 / 6.0f32;
+            let w1 = f3 * 0.5f32 - f2 * 1.0f32 + 2.0f32 / 3.0f32;
+            let w2 = 1.0f32 - w0 - w1 - w3;
+            [w0, w1, w2, w3]
+        }
+        // Cubic Mitchell-Netravali B=C=1/3.
+        Kernel::CubicMitchell => {
+            let w0 = -7.0f32 / 18.0f32 * f3 + 5.0f32 / 6.0f32 * f2 - 0.5f32 * f + 1.0f32 / 18.0f32;
+            let w1 = 7.0f32 / 6.0f32 * f3 - 2.0f32 * f2 + 8.0f32 / 9.0f32;
+            let w2 = -7.0f32 / 6.0f32 * f3 + 3.0f32 / 2.0f32 * f2 + 0.5f32 * f + 1.0f32 / 18.0f32;
+            let w3 = 7.0f32 / 18.0f32 * f3 - 1.0f32 / 3.0f32 * f2;
+            [w0, w1, w2, w3]
+        }
+        _ => unreachable!(),
+    }
+}
+// Upstream `bicubic_interpolation`: weights from the fractional part
+// of the unclamped position, each of the 4x4 tap coordinates wrapped
+// individually. Clamping the position first (the old code) shifts the
+// kernel near edges, e.g. (-0.5, 2.0) sampled as (0.0, 2.0).
+fn bicubic(u: f32, v: f32, kernel: Kernel, mode_u: Wrap, mode_v: Wrap) -> [f32; 4] {
+    let wx = cubic_coefficients(kernel, u - u.floor());
+    let wy = cubic_coefficients(kernel, v - v.floor());
+    let mut result = [0.0f32; 4];
+    for n in 0..4 {
+        let Some(y) = wrap_coord(v - 1.0 + n as f32, IMAGE_H, mode_v) else { continue };
+        for m in 0..4 {
+            let Some(x) = wrap_coord(u - 1.0 + m as f32, IMAGE_W, mode_u) else { continue };
+            let w = wx[m] * wy[n];
+            let pixel = IMAGE[(y * IMAGE_W + x) as usize];
+            for c in 0..4 { result[c] += pixel[c] * w; }
+        }
+    }
+    // Mitchell filter has negative lobes; prevent output going out of range.
+    if kernel == Kernel::CubicMitchell {
+        for c in 0..4 { result[c] = result[c].max(0.0); }
+    }
+    result
 }
 pub fn interp_fl(u: f32, v: f32, kernel: Kernel, mode_u: Wrap, mode_v: Wrap) -> [f32; 4] {
     if !u.is_finite() || !v.is_finite() { return [0.0; 4]; }
+    if matches!(kernel, Kernel::CubicBSpline | Kernel::CubicMitchell) {
+        return bicubic(u, v, kernel, mode_u, mode_v);
+    }
     let u = if mode_u == Wrap::Extend { u.clamp(0.0, (IMAGE_W - 1) as f32) } else { u };
     let v = if mode_v == Wrap::Extend { v.clamp(0.0, (IMAGE_H - 1) as f32) } else { v };
     if kernel == Kernel::Nearest {

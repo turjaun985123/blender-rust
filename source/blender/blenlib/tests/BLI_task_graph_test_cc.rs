@@ -17,12 +17,33 @@ impl Graph{pub fn new()->Self{Self{nodes:vec![]}}
  pub fn add(&mut self,deps:Vec<usize>,work:impl FnMut(&mut Data)+'static)->usize{
   self.nodes.push(Node{work:Box::new(work),deps,done:false});self.nodes.len()-1}
  pub fn push_work(&mut self,start:usize,data:&mut Data)->bool{
-  // run start (if deps done or start forced) then dependents in order
+  // Upstream `BLI_task_graph_node_push_work` runs the pushed node and
+  // then its successors (transitive dependents) only: serially it is
+  // `run_serial()`, which recurses into successors, and with TBB the
+  // continue_msg likewise only flows along outgoing edges. Ancestors
+  // of the pushed node and unrelated nodes do not run, and the pushed
+  // node runs even if its own predecessors never ran (that is the
+  // point of GraphStartAtAnyNode). A previous version ran every node
+  // whose deps were done, so pushing the last node of a chain also
+  // ran the whole chain from the first node.
+  // Reachable set: start plus its transitive dependents.
+  let mut reachable=vec![false;self.nodes.len()];
+  let mut stack=vec![start];
+  while let Some(i)=stack.pop(){
+   if reachable[i]{continue;}
+   reachable[i]=true;
+   for j in 0..self.nodes.len(){
+    if self.nodes[j].deps.contains(&i){stack.push(j);}}}
+  // Run reachable nodes in dependency order. A reachable node's
+  // dependencies outside the reachable set (predecessors of `start`)
+  // do not block it; dependencies inside the set must run first.
   let mut progress=true;let mut ran=false;
   while progress{progress=false;
-   for i in 0..self.nodes.len(){if self.nodes[i].done{continue;}
-    let ready=i==start||self.nodes[i].deps.iter().all(|&d|self.nodes[d].done);
-    if ready&&self.nodes[i].deps.iter().all(|&d|self.nodes[d].done||i==start){
+   for i in 0..self.nodes.len(){
+    if !reachable[i]||self.nodes[i].done{continue;}
+    let ready=self.nodes[i].deps.iter()
+     .all(|&d|!reachable[d]||self.nodes[d].done);
+    if ready{
      self.nodes[i].done=true;(self.nodes[i].work)(data);progress=true;ran=true;}}}
   ran}}
 #[cfg(test)] mod tests{use super::*;

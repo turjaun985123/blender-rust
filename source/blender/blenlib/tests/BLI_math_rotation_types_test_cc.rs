@@ -68,8 +68,12 @@ impl Euler3 {
         [self.xyz[a[0]], self.xyz[a[1]], self.xyz[a[2]]]
     }
     pub fn set_ijk(&mut self, ijk: [f32; 3]) {
+        // Upstream Swizzle assignment (BLI_math_euler_types.hh):
+        // xyz.x = angles[i_index], xyz.y = angles[j_index],
+        // xyz.z = angles[k_index]. This is *not* the inverse
+        // permutation of ijk() for the cyclic orders.
         let a = self.order.axes();
-        for i in 0..3 { self.xyz[a[i]] = ijk[i]; }
+        for c in 0..3 { self.xyz[c] = ijk[a[c]]; }
     }
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -167,22 +171,43 @@ impl DualQuaternion {
 impl std::ops::Mul<f32> for DualQuaternion {
     type Output = Self;
     fn mul(self, s: f32) -> Self {
+        // Upstream operator*= (BLI_math_quaternion.hh): the scale
+        // matrix/weight are only scaled when scale_weight > 0, so a
+        // uniform-scale dual quaternion keeps its (unused) scale.
+        let (scale, scale_weight) = if self.scale_weight > 0.0 {
+            (self.scale.map(|row| row.map(|v| v * s)), self.scale_weight * s)
+        } else {
+            (self.scale, self.scale_weight)
+        };
         Self {
             quat: self.quat * s,
             trans: self.trans * s,
-            scale: self.scale.map(|row| row.map(|v| v * s)),
-            scale_weight: self.scale_weight * s,
+            scale,
+            scale_weight,
             quat_weight: self.quat_weight * s,
         }
     }
 }
 impl std::ops::AddAssign for DualQuaternion {
     fn add_assign(&mut self, o: Self) {
-        self.quat = self.quat + o.quat;
-        self.trans = self.trans + o.trans;
-        for i in 0..4 { for j in 0..4 { self.scale[i][j] += o.scale[i][j]; } }
-        self.scale_weight += o.scale_weight;
+        // Upstream operator+=: flip the added quat/trans when it
+        // points the opposite way, and replace (not add to) the
+        // scale when there is no existing scale weight.
+        let dot = self.quat.w * o.quat.w + self.quat.x * o.quat.x
+            + self.quat.y * o.quat.y + self.quat.z * o.quat.z;
+        let sign = if dot < 0.0 { -1.0 } else { 1.0 };
+        self.quat = self.quat + o.quat * sign;
+        self.trans = self.trans + o.trans * sign;
         self.quat_weight += o.quat_weight;
+        if o.scale_weight > 0.0 {
+            if self.scale_weight > 0.0 {
+                for i in 0..4 { for j in 0..4 { self.scale[i][j] += o.scale[i][j]; } }
+                self.scale_weight += o.scale_weight;
+            } else {
+                self.scale = o.scale;
+                self.scale_weight = o.scale_weight;
+            }
+        }
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -212,25 +237,44 @@ pub fn quaternion_to_axis_angle(q: Quaternion) -> AxisAngle {
     AxisAngle { axis: [q.x / s, q.y / s, q.z / s], angle }
 }
 pub fn quaternion_to_mat3(q: Quaternion) -> Mat3 {
+    // Column-major storage like upstream MatBase: m[col][row].
     let Quaternion { w, x, y, z } = q.normalized();
     [
-        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - w * z), 2.0 * (x * z + w * y)],
-        [2.0 * (x * y + w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - w * x)],
-        [2.0 * (x * z - w * y), 2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y)],
+        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y + w * z), 2.0 * (x * z - w * y)],
+        [2.0 * (x * y - w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z + w * x)],
+        [2.0 * (x * z + w * y), 2.0 * (y * z - w * x), 1.0 - 2.0 * (x * x + y * y)],
     ]
 }
 pub fn euler_to_mat3(e: Euler3) -> Mat3 {
     quaternion_to_mat3(euler_to_quaternion(e))
 }
 pub fn mat3_to_euler(m: Mat3, order: EulerOrder) -> Euler3 {
+    // Upstream detail::normalized_to_eul2 (BLI_math_matrix.hh) on
+    // column-major m[col][row], then to_euler picks the candidate
+    // with the smaller Manhattan length. Odd-parity orders
+    // (XZY/YXZ/ZYX) negate both candidates.
     let [i, j, k] = order.axes();
-    let parity = if (j + 3 - i) % 3 == 1 { 1.0f32 } else { -1.0 };
-    let beta = (parity * m[i][k]).clamp(-1.0, 1.0).asin();
-    let alpha = (-parity * m[j][k]).atan2(m[k][k]);
-    let gamma = (-parity * m[i][j]).atan2(m[i][i]);
-    let mut xyz = [0.0; 3];
-    xyz[i] = alpha; xyz[j] = beta; xyz[k] = gamma;
-    Euler3::new(xyz, order)
+    let cy = m[i][i].hypot(m[i][j]);
+    let (mut eul1, mut eul2) = ([0.0f32; 3], [0.0f32; 3]);
+    if cy > 16.0 * f32::EPSILON {
+        eul1[i] = m[j][k].atan2(m[k][k]);
+        eul1[j] = (-m[i][k]).atan2(cy);
+        eul1[k] = m[i][j].atan2(m[i][i]);
+        eul2[i] = (-m[j][k]).atan2(-m[k][k]);
+        eul2[j] = (-m[i][k]).atan2(-cy);
+        eul2[k] = (-m[i][j]).atan2(-m[i][i]);
+    } else {
+        eul1[i] = (-m[k][j]).atan2(m[j][j]);
+        eul1[j] = (-m[i][k]).atan2(cy);
+        eul1[k] = 0.0;
+        eul2 = eul1;
+    }
+    if matches!(order, EulerOrder::XZY | EulerOrder::YXZ | EulerOrder::ZYX) {
+        eul1 = eul1.map(|v| -v);
+        eul2 = eul2.map(|v| -v);
+    }
+    let manhattan = |e: [f32; 3]| e[0].abs() + e[1].abs() + e[2].abs();
+    Euler3::new(if manhattan(eul1) > manhattan(eul2) { eul2 } else { eul1 }, order)
 }
 pub fn quaternion_to_euler(q: Quaternion, order: EulerOrder) -> Euler3 {
     mat3_to_euler(quaternion_to_mat3(q), order)
