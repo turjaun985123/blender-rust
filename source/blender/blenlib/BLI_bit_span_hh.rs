@@ -34,7 +34,8 @@ fn word_mask(start: usize, end: usize) -> u64 {
 #[derive(Debug)]
 pub struct BitSpan<'a> {
     data: &'a [BitInt],
-    bit_range: Range<usize>,
+    start: usize,
+    end: usize,
 }
 
 impl Clone for BitSpan<'_> {
@@ -46,7 +47,8 @@ impl Copy for BitSpan<'_> {}
 #[derive(Debug)]
 pub struct MutableBitSpan<'a> {
     data: &'a mut [BitInt],
-    bit_range: Range<usize>,
+    start: usize,
+    end: usize,
 }
 
 /// `blender::bits::BoundedBitSpan` (range verified to fit `data`).
@@ -58,24 +60,24 @@ pub struct MutableBoundedBitSpan<'a>(MutableBitSpan<'a>);
 
 impl<'a> BitSpan<'a> {
     pub fn new(data: &'a [BitInt], size_in_bits: usize) -> Self {
-        Self { data, bit_range: 0..size_in_bits }
+        Self { data, start: 0, end: size_in_bits }
     }
     pub fn with_range(data: &'a [BitInt], bit_range: Range<usize>) -> Self {
-        Self { data, bit_range }
+        Self { data, start: bit_range.start, end: bit_range.end }
     }
-    pub fn size(&self) -> usize { self.bit_range.end - self.bit_range.start }
+    pub fn size(&self) -> usize { self.end - self.start }
     pub fn is_empty(&self) -> bool { self.size() == 0 }
     pub fn index_range(&self) -> Range<usize> { 0..self.size() }
-    pub fn bit_range(&self) -> &Range<usize> { &self.bit_range }
+    pub fn bit_range(&self) -> Range<usize> { self.start..self.end }
     pub fn data(&self) -> &[BitInt] { self.data }
     pub fn get(&self, index: usize) -> bool {
         assert!(index < self.size());
-        let bit = self.bit_range.start + index;
+        let bit = self.start + index;
         (self.data[bit >> BIT_TO_INT_INDEX_SHIFT] >> (bit & BIT_INDEX_MASK)) & 1 == 1
     }
     fn sub(&self, start: usize, size: usize) -> Self {
         assert!(start + size <= self.size());
-        Self { data: self.data, bit_range: self.bit_range.start + start..self.bit_range.start + start + size }
+        Self { data: self.data, start: self.start + start, end: self.start + start + size }
     }
     pub fn take_front(&self, n: usize) -> Self { self.sub(0, n.min(self.size())) }
     pub fn take_back(&self, n: usize) -> Self {
@@ -102,23 +104,23 @@ impl<'a> BitSpan<'a> {
 
 impl<'a> MutableBitSpan<'a> {
     pub fn new(data: &'a mut [BitInt], size_in_bits: usize) -> Self {
-        Self { data, bit_range: 0..size_in_bits }
+        Self { data, start: 0, end: size_in_bits }
     }
     pub fn with_range(data: &'a mut [BitInt], bit_range: Range<usize>) -> Self {
-        Self { data, bit_range }
+        Self { data, start: bit_range.start, end: bit_range.end }
     }
-    pub fn size(&self) -> usize { self.bit_range.end - self.bit_range.start }
+    pub fn size(&self) -> usize { self.end - self.start }
     pub fn is_empty(&self) -> bool { self.size() == 0 }
     pub fn index_range(&self) -> Range<usize> { 0..self.size() }
-    pub fn bit_range(&self) -> &Range<usize> { &self.bit_range }
+    pub fn bit_range(&self) -> Range<usize> { self.start..self.end }
     pub fn get(&self, index: usize) -> bool {
         assert!(index < self.size());
-        let bit = self.bit_range.start + index;
+        let bit = self.start + index;
         (self.data[bit >> BIT_TO_INT_INDEX_SHIFT] >> (bit & BIT_INDEX_MASK)) & 1 == 1
     }
     pub fn set(&mut self, index: usize, value: bool) {
         assert!(index < self.size());
-        let bit = self.bit_range.start + index;
+        let bit = self.start + index;
         let word = &mut self.data[bit >> BIT_TO_INT_INDEX_SHIFT];
         let mask = 1u64 << (bit & BIT_INDEX_MASK);
         if value { *word |= mask; } else { *word &= !mask; }
@@ -127,7 +129,8 @@ impl<'a> MutableBitSpan<'a> {
         assert!(range.end <= self.size());
         MutableBitSpan {
             data: self.data,
-            bit_range: self.bit_range.start + range.start..self.bit_range.start + range.end,
+            start: self.start + range.start,
+            end: self.start + range.end,
         }
     }
     pub fn take_front(&mut self, n: usize) -> MutableBitSpan<'_> {
@@ -140,11 +143,11 @@ impl<'a> MutableBitSpan<'a> {
         self.slice(s..s + n)
     }
     pub fn as_span(&self) -> BitSpan<'_> {
-        BitSpan { data: self.data, bit_range: self.bit_range.clone() }
+        BitSpan { data: self.data, start: self.start, end: self.end }
     }
     fn fill_words(&mut self, value: bool) {
         if self.is_empty() { return; }
-        let (start, end) = (self.bit_range.start, self.bit_range.end);
+        let (start, end) = (self.start, self.end);
         let first = start >> BIT_TO_INT_INDEX_SHIFT;
         let last = (end - 1) >> BIT_TO_INT_INDEX_SHIFT;
         for w in first..=last {
@@ -181,10 +184,10 @@ impl<'a> BoundedBitSpan<'a> {
         Self::from_span(BitSpan::new(data, size_in_bits))
     }
     pub fn from_span(span: BitSpan<'a>) -> Self {
-        assert!(is_bounded(span.data.len(), &span.bit_range), "not a bounded bit span");
+        assert!(is_bounded(span.data.len(), &span.bit_range()), "not a bounded bit span");
         Self(span)
     }
-    pub fn offset(&self) -> usize { self.0.bit_range.start & BIT_INDEX_MASK }
+    pub fn offset(&self) -> usize { self.0.start & BIT_INDEX_MASK }
     pub fn full_ints_num(&self) -> usize {
         (self.0.size().saturating_sub(BITS_PER_INT - self.offset())) / BITS_PER_INT
     }
@@ -204,10 +207,10 @@ impl<'a> MutableBoundedBitSpan<'a> {
         Self::from_span(MutableBitSpan::new(data, size_in_bits))
     }
     pub fn from_span(span: MutableBitSpan<'a>) -> Self {
-        assert!(is_bounded(span.data.len(), &span.bit_range), "not a bounded bit span");
+        assert!(is_bounded(span.data.len(), &span.bit_range()), "not a bounded bit span");
         Self(span)
     }
-    pub fn offset(&self) -> usize { self.0.bit_range.start & BIT_INDEX_MASK }
+    pub fn offset(&self) -> usize { self.0.start & BIT_INDEX_MASK }
     pub fn full_ints_num(&self) -> usize {
         (self.0.size().saturating_sub(BITS_PER_INT - self.offset())) / BITS_PER_INT
     }

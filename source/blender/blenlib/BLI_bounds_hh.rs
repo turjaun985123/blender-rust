@@ -9,8 +9,6 @@ pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_bounds.hh";
 pub const ORIGINAL_LINES: u32 = 616;
 pub const STATUS: &str = "written-partial";
 
-use std::ops::{Add, Div, Mul, Sub};
-
 /// Element type supporting component-wise min/max and arithmetic.
 pub trait BoundValue: Copy + PartialOrd {
     fn add(self, other: Self) -> Self;
@@ -53,41 +51,34 @@ impl BoundValue for i32 {
     fn any_greater(self, o: Self) -> bool { self > o }
     fn any_less_or_equal(self, o: Self) -> bool { self <= o }
 }
-macro_rules! vec_bound {
-    ($n:expr) => {
-        impl<T: BoundValue> BoundValue for [T; $n] {
-            fn add(self, o: Self) -> Self {
-                std::array::from_fn(|i| self[i].add(o[i]))
-            }
-            fn sub(self, o: Self) -> Self {
-                std::array::from_fn(|i| self[i].sub(o[i]))
-            }
-            fn comp_min(self, o: Self) -> Self {
-                std::array::from_fn(|i| self[i].comp_min(o[i]))
-            }
-            fn comp_max(self, o: Self) -> Self {
-                std::array::from_fn(|i| self[i].comp_max(o[i]))
-            }
-            fn midpoint(self, o: Self) -> Self {
-                std::array::from_fn(|i| self[i].midpoint(o[i]))
-            }
-            fn abs(self) -> Self { std::array::from_fn(|i| self[i].abs()) }
-            fn scale(self, f: f64) -> Self { std::array::from_fn(|i| self[i].scale(f)) }
-            fn any_less(self, o: Self) -> bool {
-                (0..$n).any(|i| self[i].any_less(o[i]))
-            }
-            fn any_greater(self, o: Self) -> bool {
-                (0..$n).any(|i| self[i].any_greater(o[i]))
-            }
-            fn any_less_or_equal(self, o: Self) -> bool {
-                (0..$n).any(|i| self[i].any_less_or_equal(o[i]))
-            }
-        }
-    };
+impl<T: BoundValue, const N: usize> BoundValue for [T; N] {
+    fn add(self, o: Self) -> Self {
+        std::array::from_fn(|i| self[i].add(o[i]))
+    }
+    fn sub(self, o: Self) -> Self {
+        std::array::from_fn(|i| self[i].sub(o[i]))
+    }
+    fn comp_min(self, o: Self) -> Self {
+        std::array::from_fn(|i| self[i].comp_min(o[i]))
+    }
+    fn comp_max(self, o: Self) -> Self {
+        std::array::from_fn(|i| self[i].comp_max(o[i]))
+    }
+    fn midpoint(self, o: Self) -> Self {
+        std::array::from_fn(|i| self[i].midpoint(o[i]))
+    }
+    fn abs(self) -> Self { std::array::from_fn(|i| self[i].abs()) }
+    fn scale(self, f: f64) -> Self { std::array::from_fn(|i| self[i].scale(f)) }
+    fn any_less(self, o: Self) -> bool {
+        (0..N).any(|i| self[i].any_less(o[i]))
+    }
+    fn any_greater(self, o: Self) -> bool {
+        (0..N).any(|i| self[i].any_greater(o[i]))
+    }
+    fn any_less_or_equal(self, o: Self) -> bool {
+        (0..N).any(|i| self[i].any_less_or_equal(o[i]))
+    }
 }
-vec_bound!(2);
-vec_bound!(3);
-vec_bound!(4);
 // No `impl Add/Sub for [T; N]` (orphan rule); use BoundValue::add/sub.
 
 #[derive(Clone, Copy, Debug, PartialEq)]

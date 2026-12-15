@@ -423,13 +423,13 @@ pub fn strcasecmp_natural(s1: &str, s2: &str) -> i32 {
 }
 /// Upstream `BLI_strcmp_ignore_pad`: compare ignoring leading/trailing pad.
 pub fn strcmp_ignore_pad(str1: &str, str2: &str, pad: u8) -> i32 {
-    let trim = |s: &str| {
+    fn trim<'a>(s: &'a str, pad: u8) -> &'a [u8] {
         let b = s.as_bytes();
         let start = b.iter().take_while(|&&c| c == pad).count();
         let end = b.len() - b.iter().rev().take_while(|&&c| c == pad).count();
         &b[start..end.max(start)]
-    };
-    cmp_i32(trim(str1), trim(str2))
+    }
+    cmp_i32(trim(str1, pad), trim(str2, pad))
 }
 /// Upstream `BLI_str_index_in_array_n` / `BLI_str_index_in_array`.
 pub fn str_index_in_array(s: &str, array: &[&str]) -> i32 {
@@ -459,7 +459,8 @@ pub fn toupper_ascii(c: u8) -> u8 {
 }
 /// Upstream `BLI_str_tolower_ascii(str, len)` / `BLI_str_toupper_ascii`.
 pub fn str_tolower_ascii(s: &mut [u8], len: usize) {
-    for c in &mut s[..len.min(s.len())] {
+    let n = len.min(s.len());
+    for c in &mut s[..n] {
         if *c == 0 {
             break;
         }
@@ -467,7 +468,8 @@ pub fn str_tolower_ascii(s: &mut [u8], len: usize) {
     }
 }
 pub fn str_toupper_ascii(s: &mut [u8], len: usize) {
-    for c in &mut s[..len.min(s.len())] {
+    let n = len.min(s.len());
+    for c in &mut s[..n] {
         if *c == 0 {
             break;
         }

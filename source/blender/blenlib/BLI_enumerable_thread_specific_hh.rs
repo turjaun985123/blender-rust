@@ -34,12 +34,12 @@ pub struct EnumerableThreadSpecific<T> {
     initializer: Box<dyn Fn() -> T + Send + Sync>,
 }
 
-impl<T: Default> Default for EnumerableThreadSpecific<T> {
+impl<T: Default + 'static> Default for EnumerableThreadSpecific<T> {
     fn default() -> Self {
         Self::new()
     }
 }
-impl<T: Default> EnumerableThreadSpecific<T> {
+impl<T: Default + 'static> EnumerableThreadSpecific<T> {
     pub fn new() -> Self {
         Self::with_initializer(T::default)
     }
@@ -81,16 +81,16 @@ impl<T> EnumerableThreadSpecific<T> {
     }
 }
 
-pub struct LocalGuard<'a, T> {
+pub struct LocalGuard<'a, T: 'static> {
     guard: MutexGuard<'static, T>,
     _arc: Arc<Mutex<T>>,
     _marker: std::marker::PhantomData<&'a ()>,
 }
-impl<T> std::ops::Deref for LocalGuard<'_, T> {
+impl<T: 'static> std::ops::Deref for LocalGuard<'_, T> {
     type Target = T;
     fn deref(&self) -> &T { &self.guard }
 }
-impl<T> std::ops::DerefMut for LocalGuard<'_, T> {
+impl<T: 'static> std::ops::DerefMut for LocalGuard<'_, T> {
     fn deref_mut(&mut self) -> &mut T { &mut self.guard }
 }
 

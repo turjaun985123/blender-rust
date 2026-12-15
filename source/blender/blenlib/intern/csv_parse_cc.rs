@@ -21,11 +21,15 @@ impl Default for CsvParseOptions {
     }
 }
 
+/// A record view: `'x` is the borrow of the field-pointer array, `'a`
+/// the lifetime of the input buffer the fields point into. Keeping
+/// them separate is required: the array is a caller-owned scratch
+/// `Vec` reused between chunks, while the fields borrow the buffer.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct CsvRecord<'a> {
-    fields: &'a [&'a [u8]],
+pub struct CsvRecord<'x, 'a> {
+    fields: &'x [&'a [u8]],
 }
-impl<'a> CsvRecord<'a> {
+impl<'x, 'a> CsvRecord<'x, 'a> {
     pub fn size(&self) -> i64 { self.fields.len() as i64 }
     pub fn field(&self, index: i64) -> &'a [u8] {
         self.fields.get(index as usize).copied().unwrap_or(&[])
@@ -36,13 +40,13 @@ impl<'a> CsvRecord<'a> {
 }
 
 #[derive(Clone, Copy, Debug)]
-pub struct CsvRecords<'a> {
-    offsets: &'a [i64],
-    fields: &'a [&'a [u8]],
+pub struct CsvRecords<'x, 'a> {
+    offsets: &'x [i64],
+    fields: &'x [&'a [u8]],
 }
-impl<'a> CsvRecords<'a> {
+impl<'x, 'a> CsvRecords<'x, 'a> {
     pub fn size(&self) -> i64 { self.offsets.len().saturating_sub(1) as i64 }
-    pub fn record(&self, index: i64) -> CsvRecord<'a> {
+    pub fn record(&self, index: i64) -> CsvRecord<'_, 'a> {
         let (a, b) = (self.offsets[index as usize], self.offsets[index as usize + 1]);
         CsvRecord { fields: &self.fields[a as usize..b as usize] }
     }
@@ -184,10 +188,10 @@ fn parse_records<'a>(buffer: &'a [u8], options: &CsvParseOptions,
 pub fn parse_csv_in_chunks<'a, ChunkT>(
     buffer: &'a [u8],
     options: &CsvParseOptions,
-    process_header: &mut dyn FnMut(&CsvRecord<'a>),
-    process_records: &mut dyn FnMut(&CsvRecords<'a>) -> ChunkT,
+    process_header: &mut dyn for<'x> FnMut(&CsvRecord<'x, 'a>),
+    process_records: &mut dyn for<'x> FnMut(&CsvRecords<'x, 'a>) -> ChunkT,
 ) -> Option<Vec<ChunkT>> {
-    let mut header_fields: Vec<&[u8]> = Vec::new();
+    let mut header_fields: Vec<&'a [u8]> = Vec::new();
     let first_data = detail::parse_record_fields(
         buffer, 0, options.delimiter, options.quote,
         options.quote_escape_chars, &mut header_fields)?;
@@ -196,9 +200,9 @@ pub fn parse_csv_in_chunks<'a, ChunkT>(
     let data = &buffer[first_data..];
     let chunks = split_into_aligned_chunks(data, options.chunk_size_bytes);
     let mut results = Vec::new();
-    let (mut offsets, mut fields) = (Vec::new(), Vec::new());
+    let (mut offsets, mut fields): (Vec<i64>, Vec<&'a [u8]>) = (Vec::new(), Vec::new());
     let mut malformed = false;
-    for chunk in &chunks {
+    for chunk in chunks {
         if !parse_records(chunk, options, &mut offsets, &mut fields) {
             malformed = true;
             break;

@@ -6,10 +6,10 @@ pub const ORIGINAL_PATH: &str = "source/blender/blenlib/BLI_math_quaternion.hh";
 pub const ORIGINAL_LINES: u32 = 709;
 pub const STATUS: &str = "written-partial";
 
-use std::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub};
+use std::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Sub};
 
 pub trait QuatScalar: Copy + PartialOrd + Add<Output = Self> + Sub<Output = Self>
-    + Mul<Output = Self> + Neg<Output = Self> {
+    + Mul<Output = Self> + Div<Output = Self> + Neg<Output = Self> {
     const ZERO: Self; const ONE: Self;
     fn from_f64(v: f64) -> Self;
     fn sqrt(self) -> Self; fn sin(self) -> Self; fn cos(self) -> Self;

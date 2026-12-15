@@ -26,6 +26,18 @@ impl PartialEq for IndexRange {
 }
 impl Eq for IndexRange {}
 
+/// Const-compatible equivalent of `<i64 as Ord>::max`, which is not yet
+/// callable from `const fn` (E0658).
+const fn max_i64(a: i64, b: i64) -> i64 {
+    if a > b { a } else { b }
+}
+
+/// Const-compatible equivalent of `<i64 as Ord>::min`, which is not yet
+/// callable from `const fn` (E0658).
+const fn min_i64(a: i64, b: i64) -> i64 {
+    if a < b { a } else { b }
+}
+
 impl IndexRange {
     pub const fn new(size: i64) -> Self {
         assert!(size >= 0);
@@ -101,26 +113,25 @@ impl IndexRange {
     /// Intersection; empty (but a valid slice of `self`) when disjoint.
     pub const fn intersect(&self, other: IndexRange) -> IndexRange {
         let old_end = self.one_after_last();
-        let new_start = if old_end < other.start.max(self.start) { old_end }
-                        else { other.start.max(self.start) };
-        let new_end = new_start.max(old_end.min(other.one_after_last()));
+        let new_start = min_i64(old_end, max_i64(other.start, self.start));
+        let new_end = max_i64(new_start, min_i64(old_end, other.one_after_last()));
         IndexRange::from_begin_size(new_start, new_end - new_start)
     }
     pub const fn drop_front(&self, n: i64) -> IndexRange {
         assert!(n >= 0);
-        IndexRange::from_begin_size(self.start + n, (self.size - n).max(0))
+        IndexRange::from_begin_size(self.start + n, max_i64(self.size - n, 0))
     }
     pub const fn drop_back(&self, n: i64) -> IndexRange {
         assert!(n >= 0);
-        IndexRange::from_begin_size(self.start, (self.size - n).max(0))
+        IndexRange::from_begin_size(self.start, max_i64(self.size - n, 0))
     }
     pub const fn take_front(&self, n: i64) -> IndexRange {
         assert!(n >= 0);
-        IndexRange::from_begin_size(self.start, self.size.min(n))
+        IndexRange::from_begin_size(self.start, min_i64(self.size, n))
     }
     pub const fn take_back(&self, n: i64) -> IndexRange {
         assert!(n >= 0);
-        let new_size = self.size.min(n);
+        let new_size = min_i64(self.size, n);
         IndexRange::from_begin_size(self.start + self.size - new_size, new_size)
     }
     pub const fn shift(&self, n: i64) -> IndexRange {

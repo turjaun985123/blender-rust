@@ -56,7 +56,10 @@ impl LinearAllocator {
 /// unnecessary here since destructors capture their own pointers).
 pub struct ResourceScope {
     allocator: LinearAllocator,
-    destructors: Vec<Box<dyn FnOnce()>>,
+    // Destructors run at scope drop, which may be arbitrarily late,
+    // so everything they capture must be `'static` (see the `T:
+    // 'static` bounds on the `add*`/`construct` methods below).
+    destructors: Vec<Box<dyn FnOnce() + 'static>>,
 }
 impl ResourceScope {
     /// `ResourceScope(initial_size = 32)`.
@@ -80,8 +83,10 @@ impl ResourceScope {
     pub fn allocator(&mut self) -> &mut LinearAllocator {
         &mut self.allocator
     }
-    /// `add(unique_ptr<T>)`.
-    pub fn add<T>(&mut self, resource: Option<Box<T>>) -> *mut T {
+    /// `add(unique_ptr<T>)`. `T: 'static` because the stored
+    /// destructor drops the value when the scope ends, which must
+    /// not happen after anything `T` borrows has died.
+    pub fn add<T: 'static>(&mut self, resource: Option<Box<T>>) -> *mut T {
         match resource {
             None => std::ptr::null_mut(),
             Some(boxed) => {
@@ -92,7 +97,7 @@ impl ResourceScope {
         }
     }
     /// `add(shared_ptr<T>)`.
-    pub fn add_shared<T>(&mut self, resource: Option<Arc<T>>) -> *const T {
+    pub fn add_shared<T: 'static>(&mut self, resource: Option<Arc<T>>) -> *const T {
         match resource {
             None => std::ptr::null(),
             Some(arc) => {
@@ -103,15 +108,15 @@ impl ResourceScope {
         }
     }
     /// `add(destruct_ptr<T>)`: destruct in place at scope end.
-    pub fn add_destruct_ptr<T>(&mut self, resource: Option<Box<T>>) -> *mut T {
+    pub fn add_destruct_ptr<T: 'static>(&mut self, resource: Option<Box<T>>) -> *mut T {
         self.add(resource)
     }
     /// `add(void* userdata, void (*free)(void*))`.
-    pub fn add_raw<T>(&mut self, data: *mut T, free: impl FnOnce(*mut T) + 'static) {
+    pub fn add_raw<T: 'static>(&mut self, data: *mut T, free: impl FnOnce(*mut T) + 'static) {
         self.destructors.push(Box::new(move || free(data)));
     }
     /// `add_value(T&&)`.
-    pub fn add_value<T>(&mut self, value: T) -> &mut T {
+    pub fn add_value<T: 'static>(&mut self, value: T) -> &mut T {
         self.construct(value)
     }
     /// `add_destruct_call(Func)`.
@@ -119,7 +124,7 @@ impl ResourceScope {
         self.destructors.push(Box::new(func));
     }
     /// `construct<T>(args...)`.
-    pub fn construct<T>(&mut self, value: T) -> &mut T {
+    pub fn construct<T: 'static>(&mut self, value: T) -> &mut T {
         let ptr = self.add(Some(Box::new(value)));
         // SAFETY: owned by this scope; freed only in Drop.
         unsafe { &mut *ptr }

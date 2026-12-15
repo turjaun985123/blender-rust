@@ -339,7 +339,10 @@ impl ThreadQueue {
     pub fn cancel_work(&self, work_id: u64) -> bool {
         let mut state = self.state.lock().unwrap();
         let mut found = false;
-        for queue in [&mut state.low, &mut state.normal, &mut state.high] {
+        // Destructure through the guard first: disjoint field borrows
+        // do not split through `MutexGuard`'s `DerefMut`.
+        let QueueState { low, normal, high, .. } = &mut *state;
+        for queue in [low, normal, high] {
             let before = queue.len();
             queue.retain(|(id, _)| *id != work_id);
             found |= queue.len() != before;

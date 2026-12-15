@@ -59,7 +59,11 @@ where
     pub fn slice_range(&self, range: std::ops::Range<i64>) -> Self {
         self.slice(range.start, range.end - range.start)
     }
-    pub fn iter(&self) -> impl Iterator<Item = T> + 'a {
+    pub fn iter(&self) -> impl Iterator<Item = T> + 'a
+    where
+        T: 'a,
+        Base: 'a,
+    {
         let offset = self.offset;
         self.data.iter().map(move |&v| T::from_base(v) + offset)
     }

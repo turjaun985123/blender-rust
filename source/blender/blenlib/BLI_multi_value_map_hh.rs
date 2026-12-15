@@ -14,10 +14,17 @@ pub const STATUS: &str = "written";
 use std::collections::HashMap;
 use std::hash::Hash;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug)]
 pub struct MultiValueMap<Key, Value> {
     map: HashMap<Key, Vec<Value>>,
 }
+// Manual impls: derived bounds (Key: PartialEq) are too weak for
+// HashMap equality, which requires Key: Eq + Hash.
+impl<Key: Eq + Hash, Value: PartialEq> PartialEq for MultiValueMap<Key, Value> {
+    fn eq(&self, other: &Self) -> bool { self.map == other.map }
+}
+impl<Key: Eq + Hash, Value: Eq> Eq for MultiValueMap<Key, Value> {}
+
 impl<Key, Value> Default for MultiValueMap<Key, Value> {
     fn default() -> Self { Self { map: HashMap::new() } }
 }

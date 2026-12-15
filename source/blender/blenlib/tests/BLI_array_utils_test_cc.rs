@@ -13,7 +13,7 @@ use std::collections::HashMap;
 pub fn find_all_ranges(data:&[bool])->Vec<(usize,usize)>{let mut r=vec![];let mut i=0;
  while i<data.len(){if data[i]{let s=i;while i<data.len()&&data[i]{i+=1;}r.push((s,i-s));}else{i+=1;}}r}
 pub fn max_element_index(v:&[i32])->Option<usize>{if v.is_empty(){None}else{
- Some(v.iter().enumerate().max_by(|a,b|a.1.cmp(b.1).then(b.0.cmp(a.0))).unwrap().0)}}
+ Some(v.iter().enumerate().max_by(|a,b|a.1.cmp(b.1).then(b.0.cmp(&a.0))).unwrap().0)}}
 pub fn group_ids(ids:&[i32],mask:&[usize])->(usize,Vec<i32>,Vec<usize>){
  let mut seen:Vec<i32>=vec![];let mut first=vec![];let mut gi=vec![];
  for&i in mask{if !seen.contains(&ids[i]){seen.push(ids[i]);first.push(i);}

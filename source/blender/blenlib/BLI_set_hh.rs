@@ -47,7 +47,9 @@ fn hash_of<K: Hash + ?Sized>(key: &K) -> u64 {
 
 impl<K: Hash + Eq> Set<K> {
     pub fn new() -> Self {
-        Self { slots: vec![Slot::Empty; 8], occupied: 0, removed: 0 }
+        // Build slot-by-slot: `vec![Slot::Empty; n]` would require
+        // `Slot<K>: Clone`, i.e. `K: Clone`, which `Set` does not assume.
+        Self { slots: (0..8).map(|_| Slot::Empty).collect(), occupied: 0, removed: 0 }
     }
     pub fn from_slice(values: &[K]) -> Self where K: Clone {
         let mut s = Self::new();
@@ -117,7 +119,10 @@ impl<K: Hash + Eq> Set<K> {
         }
     }
     fn realloc_and_reinsert(&mut self, total: usize) {
-        let old = std::mem::replace(&mut self.slots, vec![Slot::Empty; total]);
+        let old = std::mem::replace(
+            &mut self.slots,
+            (0..total).map(|_| Slot::Empty).collect(),
+        );
         self.removed = 0;
         for slot in old {
             if let Slot::Occupied { key, hash } = slot {

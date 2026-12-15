@@ -150,7 +150,9 @@ impl LinearAllocator {
     /// Allocate `size` bytes at `alignment` (power of two). The memory is
     /// uninitialized and lives until this allocator is dropped.
     pub fn allocate(&mut self, size: i64, alignment: i64) -> *mut u8 {
-        assert!(size >= 0 && alignment >= 1 && alignment.is_power_of_two());
+        // `is_power_of_two` exists only on unsigned ints; the `alignment >= 1`
+        // guard (short-circuiting) makes the cast exact for accepted values.
+        assert!(size >= 0 && alignment >= 1 && (alignment as u64).is_power_of_two());
         let mask = (alignment - 1) as usize;
         let begin = (self.current_begin + mask) & !mask;
         let end = begin + size as usize;

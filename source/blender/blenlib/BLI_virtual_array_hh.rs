@@ -270,8 +270,13 @@ pub trait VArrayCommon<'a, T: Clone> {
         self.common_info().ty == CommonVArrayType::Single
     }
     /// Original: `get_internal_span()` — `None` if not span-backed or the
-    /// span is behind interior mutability.
-    fn get_internal_span(&self) -> Option<&[T]> {
+    /// span is behind interior mutability. The returned span borrows
+    /// through the `dyn VArrayImpl<T> + 'a` trait object, so the
+    /// borrow of `self` must not outlive `'a`.
+    fn get_internal_span<'s>(&'s self) -> Option<&'s [T]>
+    where
+        'a: 's,
+    {
         self.impl_ref().and_then(|i| i.as_span())
     }
     /// Original: `get_internal_single()` — asserts single.

@@ -54,8 +54,11 @@ impl<T> Pool<T> {
         };
         let slot = self.slot_mut(index);
         *slot = Some(value);
+        // Take the raw pointer first: it ends the mutable borrow of
+        // `self` through `slot`, so `self.size` can be updated after.
+        let ptr = slot.as_mut().expect("just filled") as *mut T;
         self.size += 1;
-        slot.as_mut().expect("just filled") as *mut T
+        ptr
     }
     /// Destructs the value at `ptr`, making its slot available for reuse.
     pub fn destruct(&mut self, ptr: *mut T) {

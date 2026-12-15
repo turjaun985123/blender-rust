@@ -30,7 +30,8 @@ impl LoadFileKey {
     pub fn hash(&self) -> u64 {
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
-        self.hash(&mut h);
+        // Fully qualified: the inherent `hash()` above shadows `Hash::hash`.
+        Hash::hash(self, &mut h);
         h.finish()
     }
 }

@@ -39,8 +39,13 @@ vs!(f32); vs!(f64);
 fn c<T: VecScalar>(v: f64) -> T { T::from_f64(v) }
 
 /// Minimal `VecBase<T, Size>` (full type in BLI_math_vector_types.hh).
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct VecBase<T, const N: usize> { pub values: [T; N] }
+// Manual `Default`: `[T; N]` does not implement `Default` for a
+// generic const `N`, so deriving it on `VecBase` fails (E0277).
+impl<T: Default, const N: usize> Default for VecBase<T, N> {
+    fn default() -> Self { Self { values: std::array::from_fn(|_| T::default()) } }
+}
 impl<T: Copy, const N: usize> VecBase<T, N> {
     pub const fn new(values: [T; N]) -> Self { Self { values } }
     pub const fn splat(v: T) -> Self { Self { values: [v; N] } }

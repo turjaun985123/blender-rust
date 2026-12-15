@@ -349,7 +349,7 @@ impl IndexMask {
     }
     /// Segments aligned to `MAX_SEGMENT_SIZE` (original `segment(i)`).
     pub fn segments(&self) -> Vec<IndexMaskSegment> {
-        let mut segments = Vec::new();
+        let mut segments: Vec<IndexMaskSegment> = Vec::new();
         for &i in &self.indices {
             let offset = i & !(MAX_SEGMENT_SIZE - 1);
             match segments.last_mut() {

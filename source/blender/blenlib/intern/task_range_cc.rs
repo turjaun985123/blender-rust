@@ -132,7 +132,7 @@ where
 pub enum TaskSizeHints<'a> {
     Static { size: i64 },
     IndividualLookup { full_size: Option<i64>, lookup: &'a dyn Fn(IndexRange, &mut [i64]) },
-    AccumulatedLookup { lookup: &'a dyn Fn(IndexRange) -> i64 },
+    AccumulatedLookup { lookup: &'a (dyn Fn(IndexRange) -> i64 + Sync) },
 }
 
 pub fn use_single_thread(hints: &TaskSizeHints<'_>, range: IndexRange, threshold: i64) -> bool {
@@ -201,7 +201,7 @@ pub fn parallel_for_with_hints<F>(
                 range: IndexRange,
                 grain_size: i64,
                 function: &F,
-                lookup: &dyn Fn(IndexRange) -> i64,
+                lookup: &(dyn Fn(IndexRange) -> i64 + Sync),
             ) {
                 if range.size == 1 || lookup(range) <= grain_size {
                     function(range);
@@ -281,7 +281,7 @@ pub fn parallel_reduce<Value, Function, Reduction>(
     reduction: Reduction,
 ) -> Value
 where
-    Value: Clone + Send,
+    Value: Clone + Send + Sync,
     Function: Fn(IndexRange, &Value) -> Value + Sync,
     Reduction: Fn(&Value, &Value) -> Value + Sync,
 {
@@ -296,7 +296,7 @@ pub fn parallel_deterministic_reduce<Value, Function, Reduction>(
     reduction: Reduction,
 ) -> Value
 where
-    Value: Clone + Send,
+    Value: Clone + Send + Sync,
     Function: Fn(IndexRange, &Value) -> Value + Sync,
     Reduction: Fn(&Value, &Value) -> Value + Sync,
 {
@@ -312,7 +312,7 @@ fn parallel_reduce_impl<Value, Function, Reduction>(
     deterministic: bool,
 ) -> Value
 where
-    Value: Clone + Send,
+    Value: Clone + Send + Sync,
     Function: Fn(IndexRange, &Value) -> Value + Sync,
     Reduction: Fn(&Value, &Value) -> Value + Sync,
 {
@@ -354,7 +354,7 @@ pub fn parallel_reduce_aligned<Value, Function, Reduction>(
     reduction: Reduction,
 ) -> Value
 where
-    Value: Clone + Send,
+    Value: Clone + Send + Sync,
     Function: Fn(IndexRange, &Value) -> Value + Sync,
     Reduction: Fn(&Value, &Value) -> Value + Sync,
 {
@@ -575,9 +575,9 @@ pub fn bli_task_parallel_range<Chunk, F>(
             let next = &next;
             let func = &func;
             let results = &results;
-            let template = &template;
+            let template = template.clone();
             scope.spawn(move || {
-                let mut tls = TaskParallelTls { userdata_chunk: template.clone() };
+                let mut tls = TaskParallelTls { userdata_chunk: template };
                 if let (Some(init), Some(chunk)) = (init, tls.userdata_chunk.as_mut()) {
                     init(chunk);
                 }

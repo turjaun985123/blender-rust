@@ -532,7 +532,7 @@ impl IndexMask {
     }
     /// Original: `to_ranges()`.
     pub fn to_ranges(&self) -> Vec<IndexRange> {
-        let mut ranges = Vec::new();
+        let mut ranges: Vec<IndexRange> = Vec::new();
         for &i in &self.indices {
             match ranges.last_mut() {
                 Some(r) if r.one_after_last() == i => *r = IndexRange::from_start_size(r.start(), r.size() + 1),

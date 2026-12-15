@@ -14,7 +14,7 @@ pub struct SharingInfo{data:RefCell<Vec<i32>>,version:Cell<u64>}
 pub struct Handle{info:Option<Rc<SharingInfo>>}
 impl Handle{pub fn new(data:Vec<i32>)->Self{Self{info:Some(Rc::new(SharingInfo{data:RefCell::new(data),version:Cell::new(0)}))}}
  pub fn clone_handle(&self)->Self{Self{info:self.info.clone()}}
- pub fn get_for_read(&self)->Option<*const Vec<i32>>{self.info.as_ref().map(|i|i.data.as_ptr())}
+ pub fn get_for_read(&self)->Option<*const Vec<i32>>{self.info.as_ref().map(|i|i.data.as_ptr() as *const Vec<i32>)}
  pub fn get_for_write(&mut self)->Option<*mut Vec<i32>>{
   if let Some(info)=&self.info{if Rc::strong_count(info)>1{
    let copy=info.data.borrow().clone();

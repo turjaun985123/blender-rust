@@ -41,7 +41,7 @@ pub struct AlignedIndexRanges {
 /// Split into unaligned prefix, alignment-sized middle, and suffix.
 pub fn split_index_range_by_alignment(range: IndexRange, alignment: i64)
     -> AlignedIndexRanges {
-    assert!(alignment > 0 && alignment.is_power_of_two());
+    assert!(alignment > 0 && (alignment as u64).is_power_of_two());
     let mask = alignment - 1;
     let start_chunk = range.start() & !mask;
     let end_chunk = range.one_after_last() & !mask;

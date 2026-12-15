@@ -118,22 +118,28 @@ impl<'a, T, const N: usize> Iterator for ChunkedListIterMut<'a, T, N> {
     type Item = &'a mut T;
     fn next(&mut self) -> Option<&'a mut T> {
         if self.index < 0 { return None; }
-        let segment = self.segment.as_mut()?;
+        // Take the segment out of `self`: borrowing it via `as_mut()`
+        // ties the reference to this `&mut self` call, so the next
+        // segment could not be stored back into `self.segment` ('a)
+        // and `self.segment` could not be assigned while borrowed.
+        // Owning the `&'a mut` locally lets it be split/put back.
+        let segment = self.segment.take()?;
         let index = self.index as usize;
         self.index -= 1;
+        let value_ptr = segment.values[index].as_mut_ptr();
         if self.index == -1 {
-            // Move to the next segment for the following call. The
-            // current segment reference is split so the returned element
-            // and the remaining list do not alias.
-            let next = segment.next.as_deref_mut();
-            self.index = next.as_ref().map_or(-1, |s| s.size - 1);
-            let value_ptr = segment.values[index].as_mut_ptr();
-            self.segment = next;
-            // SAFETY: slot initialized; segment not touched again here.
-            return Some(unsafe { &mut *value_ptr });
+            // Segment exhausted: advance to the next segment for the
+            // following call; this segment is not touched again, so
+            // the returned element cannot alias the remaining list.
+            self.index = segment.next.as_ref().map_or(-1, |s| s.size - 1);
+            self.segment = segment.next.as_deref_mut();
+        } else {
+            self.segment = Some(segment);
         }
-        // SAFETY: slot initialized and uniquely borrowed.
-        Some(unsafe { segment.values[index].assume_init_mut() })
+        // SAFETY: index < segment.size, so the slot is initialized;
+        // each slot is yielded once and the iterator holds the only
+        // mutable borrow of the list, so the reference is unique.
+        Some(unsafe { &mut *value_ptr })
     }
 }
 

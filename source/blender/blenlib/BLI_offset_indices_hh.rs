@@ -261,10 +261,12 @@ pub fn build_groups_from_indices_masked<'a>(
     indices: &[i32], groups_num: i32,
     offset_data: &'a mut Vec<i32>, index_data: &'a mut Vec<i32>, values: &[i32],
 ) -> GroupedSpan<'a, i32> {
-    let grouped = build_groups_from_indices(indices, groups_num, offset_data, index_data);
-    let offsets = grouped.offsets;
+    // Reborrow so the grouped view's borrow of `index_data` ends before
+    // the in-place remap below; the filled offsets/indices stay in the
+    // vecs, and fresh views are built for the return value.
+    let _ = build_groups_from_indices(indices, groups_num, &mut *offset_data, &mut *index_data);
     for slot in index_data.iter_mut() { *slot = values[*slot as usize]; }
-    GroupedSpan::new(offsets, index_data)
+    GroupedSpan::new(OffsetIndices::new(offset_data), index_data)
 }
 
 #[cfg(test)]

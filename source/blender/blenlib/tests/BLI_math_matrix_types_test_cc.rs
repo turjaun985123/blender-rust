@@ -33,7 +33,7 @@ impl<const C: usize, const R: usize> Mat<f32, C, R> {
     }
     pub fn identity() -> Self { Self::diagonal(1.0) }
     pub fn cast<U: Copy>(&self, f: impl Fn(f32) -> U) -> Mat<U, C, R> {
-        Mat(self.0.map(|col| col.map(f)))
+        Mat(self.0.map(|col| col.map(|v| f(v))))
     }
     /// Embed into a larger matrix (identity padding), or mask to smaller.
     pub fn resized<const C2: usize, const R2: usize>(&self) -> Mat<f32, C2, R2> {

@@ -81,16 +81,20 @@ pub fn bli_task_parallel_mempool<Item, Chunk, F>(
     let next = AtomicUsize::new(0);
     let results: Vec<std::sync::Mutex<Option<Chunk>>> =
         (0..tasks_num).map(|_| std::sync::Mutex::new(None)).collect();
-    let template = settings.userdata_chunk.clone();
+    // Clone the firstprivate chunk per task up front and move each
+    // clone into its thread: sharing `&Option<Chunk>` across threads
+    // would require `Chunk: Sync`, but chunks are per-task state and
+    // only need `Chunk: Send` (already bounded) to move in.
+    let templates: Vec<Option<Chunk>> =
+        (0..tasks_num).map(|_| settings.userdata_chunk.clone()).collect();
     let init = settings.func_init;
     std::thread::scope(|scope| {
-        for task in 0..tasks_num {
+        for (task, template) in templates.into_iter().enumerate() {
             let next = &next;
             let func = &func;
             let results = &results;
-            let template = &template;
             scope.spawn(move || {
-                let mut tls = TaskParallelTls { userdata_chunk: template.clone() };
+                let mut tls = TaskParallelTls { userdata_chunk: template };
                 if let (Some(init), Some(chunk)) = (init, tls.userdata_chunk.as_mut()) {
                     init(chunk);
                 }

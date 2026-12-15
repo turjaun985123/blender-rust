@@ -65,8 +65,13 @@ impl ResourceScope {
     pub fn allocator(&mut self) -> &mut LinearAllocator {
         &mut self.allocator
     }
+    // The scope itself carries no lifetime and drops owned resources
+    // whenever it is dropped, so anything it owns (and therefore the
+    // destructor closures stored as `Box<dyn FnOnce()>`) must be
+    // `'static`; a `T` borrowing shorter-lived data could otherwise
+    // be dropped after that data is gone.
     /// `add(unique_ptr<T>)`: take ownership, return raw pointer.
-    pub fn add<T>(&mut self, resource: Option<Box<T>>) -> *mut T {
+    pub fn add<T: 'static>(&mut self, resource: Option<Box<T>>) -> *mut T {
         match resource {
             None => std::ptr::null_mut(),
             Some(boxed) => {
@@ -80,7 +85,7 @@ impl ResourceScope {
         }
     }
     /// `add(shared_ptr<T>)`: decremented at scope destruction.
-    pub fn add_shared<T>(&mut self, resource: Option<Arc<T>>) -> *const T {
+    pub fn add_shared<T: 'static>(&mut self, resource: Option<Arc<T>>) -> *const T {
         match resource {
             None => std::ptr::null(),
             Some(arc) => {
@@ -91,7 +96,7 @@ impl ResourceScope {
         }
     }
     /// `add(void*, free)`.
-    pub fn add_raw<T>(&mut self, data: *mut T, free: impl FnOnce(*mut T) + 'static) {
+    pub fn add_raw<T: 'static>(&mut self, data: *mut T, free: impl FnOnce(*mut T) + 'static) {
         self.destructors.push(Box::new(move || free(data)));
     }
     /// `add_destruct_call(func)`.
@@ -99,13 +104,13 @@ impl ResourceScope {
         self.destructors.push(Box::new(func));
     }
     /// `construct<T>(args...)` / `add_value`: owned value, `&mut` out.
-    pub fn construct<T>(&mut self, value: T) -> &mut T {
+    pub fn construct<T: 'static>(&mut self, value: T) -> &mut T {
         let ptr = self.add(Some(Box::new(value)));
         // SAFETY: ptr is owned by this scope and freed only on drop,
         // after which the returned reference cannot be used (borrow).
         unsafe { &mut *ptr }
     }
-    pub fn add_value<T>(&mut self, value: T) -> &mut T {
+    pub fn add_value<T: 'static>(&mut self, value: T) -> &mut T {
         self.construct(value)
     }
 }

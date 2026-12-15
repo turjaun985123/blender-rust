@@ -33,9 +33,11 @@ pub trait GenericKey: Send + Sync {
 }
 impl GenericKey for String {
     fn hash(&self) -> u64 {
-        use std::hash::{Hash, Hasher};
+        use std::hash::Hasher;
         let mut h = std::collections::hash_map::DefaultHasher::new();
-        self.hash(&mut h); h.finish()
+        // Fully qualified: bare `self.hash(..)` is ambiguous with
+        // `GenericKey::hash` being implemented here.
+        std::hash::Hash::hash(self, &mut h); h.finish()
     }
     fn equal_to(&self, other: &dyn GenericKey) -> bool {
         other.as_any().downcast_ref::<String>() == Some(self)

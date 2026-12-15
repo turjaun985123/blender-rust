@@ -14,9 +14,15 @@ use std::ops::{Add, AddAssign, BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor,
 
 /// Original: `blender::VecBase<T, Size>` / `vec_struct_base`.
 /// Components are stored contiguously in `values` (x, y, z, w order).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(C)]
 pub struct VecBase<T, const N: usize> { pub values: [T; N] }
+
+// Manual `Default`: `[T; N]` does not implement `Default` for arbitrary
+// const `N`, so deriving it on `VecBase` fails (E0277).
+impl<T: Default, const N: usize> Default for VecBase<T, N> {
+    fn default() -> Self { Self { values: std::array::from_fn(|_| T::default()) } }
+}
 
 impl<T: Copy, const N: usize> VecBase<T, N> {
     pub const TYPE_LENGTH: usize = N;
@@ -56,27 +62,27 @@ impl<T: Copy> VecBase<T, 2> {
     pub const fn new(x: T, y: T) -> Self { Self { values: [x, y] } }
     pub const fn x(self) -> T { self.values[0] } pub const fn y(self) -> T { self.values[1] }
     pub const fn yx(self) -> Self { Self::new(self.values[1], self.values[0]) }
-    pub fn extend(self, z: T) -> VecBase<T, 3> { VecBase::new(self.values[0], self.values[1], z) }
+    pub fn extend(self, z: T) -> VecBase<T, 3> { VecBase::<T, 3>::new(self.values[0], self.values[1], z) }
 }
 impl<T: Copy> VecBase<T, 3> {
     pub const fn new(x: T, y: T, z: T) -> Self { Self { values: [x, y, z] } }
     pub const fn x(self) -> T { self.values[0] } pub const fn y(self) -> T { self.values[1] }
     pub const fn z(self) -> T { self.values[2] }
-    pub const fn xy(self) -> VecBase<T, 2> { VecBase::new(self.values[0], self.values[1]) }
-    pub const fn yz(self) -> VecBase<T, 2> { VecBase::new(self.values[1], self.values[2]) }
-    pub const fn xz(self) -> VecBase<T, 2> { VecBase::new(self.values[0], self.values[2]) }
+    pub const fn xy(self) -> VecBase<T, 2> { VecBase::<T, 2>::new(self.values[0], self.values[1]) }
+    pub const fn yz(self) -> VecBase<T, 2> { VecBase::<T, 2>::new(self.values[1], self.values[2]) }
+    pub const fn xz(self) -> VecBase<T, 2> { VecBase::<T, 2>::new(self.values[0], self.values[2]) }
     pub const fn zyx(self) -> Self { Self::new(self.values[2], self.values[1], self.values[0]) }
     pub fn extend(self, w: T) -> VecBase<T, 4> {
-        VecBase::new(self.values[0], self.values[1], self.values[2], w) }
+        VecBase::<T, 4>::new(self.values[0], self.values[1], self.values[2], w) }
 }
 impl<T: Copy> VecBase<T, 4> {
     pub const fn new(x: T, y: T, z: T, w: T) -> Self { Self { values: [x, y, z, w] } }
     pub const fn x(self) -> T { self.values[0] } pub const fn y(self) -> T { self.values[1] }
     pub const fn z(self) -> T { self.values[2] } pub const fn w(self) -> T { self.values[3] }
-    pub const fn xy(self) -> VecBase<T, 2> { VecBase::new(self.values[0], self.values[1]) }
-    pub const fn zw(self) -> VecBase<T, 2> { VecBase::new(self.values[2], self.values[3]) }
+    pub const fn xy(self) -> VecBase<T, 2> { VecBase::<T, 2>::new(self.values[0], self.values[1]) }
+    pub const fn zw(self) -> VecBase<T, 2> { VecBase::<T, 2>::new(self.values[2], self.values[3]) }
     pub const fn xyz(self) -> VecBase<T, 3> {
-        VecBase::new(self.values[0], self.values[1], self.values[2]) }
+        VecBase::<T, 3>::new(self.values[0], self.values[1], self.values[2]) }
     pub const fn wzyx(self) -> Self {
         Self::new(self.values[3], self.values[2], self.values[1], self.values[0]) }
 }

@@ -254,7 +254,10 @@ impl IMesh {
     pub fn populate_vert(&mut self, arena: &IMeshArena) {
         self.verts.clear();
         self.vert_to_index.clear();
-        for face_id in self.faces() {
+        // Collect first: `self.faces()` borrows `self`, which would conflict
+        // with mutating `vert_to_index`/`verts` in the loop (E0502).
+        let face_ids: Vec<usize> = self.faces().collect();
+        for face_id in face_ids {
             for &v in &arena.face(face_id).vert {
                 if !self.vert_to_index.contains_key(&v) {
                     self.vert_to_index.insert(v, self.verts.len() as i32);

@@ -996,8 +996,8 @@ pub fn dist_squared_ray_to_aabb_v3(origin: Vec3, direction: Vec3, min: Vec3, max
         })
         .collect();
     let mut best = f32::INFINITY;
-    for i in 0..8 {
-        for j in (i + 1)..8 {
+    for i in 0..8usize {
+        for j in (i + 1)..8usize {
             let diff = (i ^ j).count_ones();
             if diff == 1 {
                 best = best.min(dist_squared_ray_to_seg_v3(origin, direction, corners[i], corners[j]));

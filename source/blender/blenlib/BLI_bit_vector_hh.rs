@@ -274,7 +274,10 @@ impl<const INLINE_BUFFER_CAPACITY: i64> BitVector<INLINE_BUFFER_CAPACITY> {
         BoundedBitSpan::new(self.data(), self.size_in_bits)
     }
     pub fn as_mutable_span(&mut self) -> MutableBoundedBitSpan<'_> {
-        MutableBoundedBitSpan::new(self.data_mut(), self.size_in_bits)
+        // Hoist the size read: `data_mut()` mutably borrows all of `self`,
+        // so reading `self.size_in_bits` afterwards in the same call fails.
+        let size_in_bits = self.size_in_bits;
+        MutableBoundedBitSpan::new(self.data_mut(), size_in_bits)
     }
     fn ensure_space_for_one(&mut self) {
         if self.size_in_bits >= self.capacity_in_bits {

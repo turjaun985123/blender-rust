@@ -17,7 +17,7 @@ impl MemoryCache{pub fn new()->Self{Self{map:Mutex::new(HashMap::new())}}
   if let Some(v)=self.map.lock().unwrap().get(&key){return *v;}
   let v=compute();self.map.lock().unwrap().insert(key,v);v}
  pub fn remove_if(&self,pred:impl Fn(i32,i32)->bool){
-  self.map.lock().unwrap().retain(|&k,&v|!pred(k,v));}}
+  self.map.lock().unwrap().retain(|&k,&mut v|!pred(k,v));}}
 #[cfg(test)] mod tests{use super::*;use std::cell::Cell;
 #[test] fn simple(){let cache=MemoryCache::new();cache.clear();
  let newly=Cell::new(false);

@@ -61,7 +61,7 @@ impl<T> ListBase<T> {
     pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
         let mut cur = self.first.as_deref_mut();
         std::iter::from_fn(move || {
-            let node = cur?;
+            let node = cur.take()?;
             cur = node.next.as_deref_mut();
             Some(&mut node.data)
         })
@@ -307,7 +307,9 @@ impl<T: Named> ListBase<T> {
     }
     /// `BLI_rfindstring`.
     pub fn rfind_string(&self, id: &str) -> Option<&T> {
-        self.iter().rev().find(|v| v.name() == id)
+        // `iter()` is a forward-only `from_fn` iterator (no
+        // `DoubleEndedIterator`), so scan forward keeping the last match.
+        self.iter().filter(|v| v.name() == id).last()
     }
     /// `BLI_findstringindex`.
     pub fn find_string_index(&self, id: &str) -> i32 {
@@ -327,13 +329,13 @@ impl<T> ListBase<T> {
         self.iter().find(|v| extract(v) == ptr)
     }
     pub fn rfind_ptr<U: PartialEq>(&self, extract: impl Fn(&T) -> &U, ptr: &U) -> Option<&T> {
-        self.iter().rev().find(|v| extract(v) == ptr)
+        self.iter().filter(|v| extract(v) == ptr).last()
     }
     pub fn bytes_find(&self, extract: impl Fn(&T) -> &[u8], bytes: &[u8]) -> Option<&T> {
         self.iter().find(|v| extract(v) == bytes)
     }
     pub fn bytes_rfind(&self, extract: impl Fn(&T) -> &[u8], bytes: &[u8]) -> Option<&T> {
-        self.iter().rev().find(|v| extract(v) == bytes)
+        self.iter().filter(|v| extract(v) == bytes).last()
     }
     /// Name match, else `#<index>` style index match upstream.
     pub fn string_or_index_find(&self, extract: impl Fn(&T) -> &str, id: &str) -> Option<&T> {

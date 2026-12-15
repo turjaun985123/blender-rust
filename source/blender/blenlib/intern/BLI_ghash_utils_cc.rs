@@ -179,9 +179,10 @@ impl<K, V> GHash<K, V> {
     }
     fn grow_if_needed(&mut self) {
         if self.len * 2 < self.entries.len() { return; }
+        let new_capacity = self.entries.len() * 2;
         let old = std::mem::replace(
             &mut self.entries,
-            (0..self.entries.len() * 2).map(|_| None).collect());
+            (0..new_capacity).map(|_| None).collect());
         self.len = 0;
         for entry in old.into_iter().flatten() {
             self.insert(entry.0, entry.1);

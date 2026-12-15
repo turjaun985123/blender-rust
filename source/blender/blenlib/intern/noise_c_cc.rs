@@ -236,7 +236,7 @@ pub fn noise_voronoi(x: f32, y: f32, z: f32, me: f32, dtype: i32)
                     if d < da[slot] {
                         for s in (slot + 1..4).rev() {
                             da[s] = da[s - 1];
-                            pa[s * 3..s * 3 + 3].copy_from_slice(&pa[(s - 1) * 3..(s - 1) * 3 + 3]);
+                            pa.copy_within((s - 1) * 3..(s - 1) * 3 + 3, s * 3);
                         }
                         da[slot] = d;
                         pa[slot * 3..slot * 3 + 3].copy_from_slice(&p);

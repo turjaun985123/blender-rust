@@ -10,8 +10,13 @@ pub const STATUS: &str = "written";
 
 // ---- local subject: Vec<T, N> math vector types ----
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Not, Sub, SubAssign, MulAssign, DivAssign};
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Vec<T, const N: usize>(pub [T; N]);
+// Manual: derived Default would require `[T; N]: Default`, which does
+// not hold for generic N.
+impl<T: Copy + Default, const N: usize> Default for Vec<T, N> {
+    fn default() -> Self { Self([T::default(); N]) }
+}
 pub type Float2 = Vec<f32, 2>;
 pub type Float3 = Vec<f32, 3>;
 pub type Float4 = Vec<f32, 4>;

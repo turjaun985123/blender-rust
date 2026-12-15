@@ -53,7 +53,11 @@ impl<T> ListBase<T> {
     pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
         let mut cur = self.first.as_deref_mut();
         std::iter::from_fn(move || {
-            let node = cur?;
+            // `take()` moves the `&mut` out of the captured `cur`
+            // (a plain `cur?` would try to move out of the `FnMut`
+            // closure's captured variable); `cur` is then reseated
+            // on the next node, disjoint from the yielded `data`.
+            let node = cur.take()?;
             cur = node.next.as_deref_mut();
             Some(&mut node.data)
         })

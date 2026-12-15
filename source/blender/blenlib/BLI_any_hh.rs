@@ -11,19 +11,23 @@ pub const STATUS: &str = "written-partial";
 use std::any::{Any as StdAny, TypeId};
 
 trait CloneAny: StdAny {
-    fn clone_box(&self) -> Box<dyn CloneAny>;
-    fn as_any(&self) -> &dyn StdAny;
-    fn as_any_mut(&mut self) -> &mut dyn StdAny;
+    // Explicit `'static` on every trait object: without it, the elided
+    // lifetime bound on `dyn CloneAny` / `dyn StdAny` in return position
+    // is tied to the `&self` borrow, so the cloned box (and the
+    // downcast reference) would appear to borrow the source value.
+    fn clone_box(&self) -> Box<dyn CloneAny + 'static>;
+    fn as_any(&self) -> &(dyn StdAny + 'static);
+    fn as_any_mut(&mut self) -> &mut (dyn StdAny + 'static);
 }
 impl<T: Clone + 'static> CloneAny for T {
-    fn clone_box(&self) -> Box<dyn CloneAny> { Box::new(self.clone()) }
-    fn as_any(&self) -> &dyn StdAny { self }
-    fn as_any_mut(&mut self) -> &mut dyn StdAny { self }
+    fn clone_box(&self) -> Box<dyn CloneAny + 'static> { Box::new(self.clone()) }
+    fn as_any(&self) -> &(dyn StdAny + 'static) { self }
+    fn as_any_mut(&mut self) -> &mut (dyn StdAny + 'static) { self }
 }
 
 /// Holds a single value of any `Clone + 'static` type, or nothing.
 pub struct Any {
-    value: Option<Box<dyn CloneAny>>,
+    value: Option<Box<dyn CloneAny + 'static>>,
     type_id: Option<TypeId>,
 }
 impl Default for Any {
