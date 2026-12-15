@@ -64,7 +64,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 434 | 92 | 0 | 39,017 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke, FRE5 python UnaryFunction, FRE6 python Interface0D/iterators/shaders, FRE7 python BPy core, FRE8, FRE9 |
 
-| intern/ghost (Wave 23) | 78 | 63 | 11 | 25,149 | GH1 (36 window/XR), GH2, GH3, GH4, GH5 |
+| intern/ghost (Wave 23) | 88 | 64 | 0 | 27,727 | GH1 (36 window/XR), GH2, GH3, GH4, GH5, intern/ghost |
 
 | intern/libmv (Wave 23) | 130 | 42 | 0 | 30,925 | LMV1, LMV2, LMV3 |
 
@@ -82,4 +82,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/dualcon (Wave 23) | 4 | 2 | 10 | 2,497 | intern/dualcon |
 
-Cumulative: 3552 written + 4374 written-partial + 3854 stub = 11,782.
+Cumulative: 3561 written + 4375 written-partial + 3844 stub = 11,782.
