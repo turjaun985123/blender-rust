@@ -67,3 +67,15 @@ mod tests {
         let _ = PackedFile::default();
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for PackedFile {
+    fn clone(&self) -> Self {
+        Self { size: self.size.clone(), seek: self.seek.clone(), data: self.data, sharing_info: self.sharing_info.clone() }
+    }
+}
+impl PartialEq for PackedFile {
+    fn eq(&self, other: &Self) -> bool {
+        self.size == other.size && self.seek == other.seek && self.data == other.data && self.sharing_info == other.sharing_info
+    }
+}

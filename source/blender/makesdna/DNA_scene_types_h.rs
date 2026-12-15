@@ -10709,3 +10709,75 @@ mod tests {
         assert!((time2fra(24, 1.0, 2.0) - 48.0).abs() < 1e-9);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for ColorManagedViewSettings {
+    fn clone(&self) -> Self {
+        Self { flag: self.flag.clone(), _pad: self._pad.clone(), look: self.look.clone(), view_transform: self.view_transform.clone(), exposure: self.exposure.clone(), gamma: self.gamma.clone(), temperature: self.temperature.clone(), tint: self.tint.clone(), curve_mapping: self.curve_mapping.clone(), _pad2: self._pad2 }
+    }
+}
+impl PartialEq for ColorManagedViewSettings {
+    fn eq(&self, other: &Self) -> bool {
+        self.flag == other.flag && self._pad == other._pad && self.look == other.look && self.view_transform == other.view_transform && self.exposure == other.exposure && self.gamma == other.gamma && self.temperature == other.temperature && self.tint == other.tint && self.curve_mapping == other.curve_mapping && self._pad2 == other._pad2
+    }
+}
+impl Clone for View3DShading {
+    fn clone(&self) -> Self {
+        Self { r#type: self.r#type.clone(), prev_type: self.prev_type.clone(), prev_type_wire: self.prev_type_wire.clone(), color_type: self.color_type.clone(), flag: self.flag.clone(), light: self.light.clone(), background_type: self.background_type.clone(), cavity_type: self.cavity_type.clone(), wire_color_type: self.wire_color_type.clone(), use_compositor: self.use_compositor.clone(), _pad: self._pad.clone(), studio_light: self.studio_light.clone(), lookdev_light: self.lookdev_light.clone(), matcap: self.matcap.clone(), shadow_intensity: self.shadow_intensity.clone(), single_color: self.single_color.clone(), studiolight_rot_z: self.studiolight_rot_z.clone(), studiolight_background: self.studiolight_background.clone(), studiolight_intensity: self.studiolight_intensity.clone(), studiolight_blur: self.studiolight_blur.clone(), object_outline_color: self.object_outline_color.clone(), xray_alpha: self.xray_alpha.clone(), xray_alpha_wire: self.xray_alpha_wire.clone(), cavity_valley_factor: self.cavity_valley_factor.clone(), cavity_ridge_factor: self.cavity_ridge_factor.clone(), background_color: self.background_color.clone(), curvature_ridge_factor: self.curvature_ridge_factor.clone(), curvature_valley_factor: self.curvature_valley_factor.clone(), render_pass: self.render_pass.clone(), aov_name: self.aov_name.clone(), prop: self.prop.clone(), _pad2: self._pad2 }
+    }
+}
+impl PartialEq for View3DShading {
+    fn eq(&self, other: &Self) -> bool {
+        self.r#type == other.r#type && self.prev_type == other.prev_type && self.prev_type_wire == other.prev_type_wire && self.color_type == other.color_type && self.flag == other.flag && self.light == other.light && self.background_type == other.background_type && self.cavity_type == other.cavity_type && self.wire_color_type == other.wire_color_type && self.use_compositor == other.use_compositor && self._pad == other._pad && self.studio_light == other.studio_light && self.lookdev_light == other.lookdev_light && self.matcap == other.matcap && self.shadow_intensity == other.shadow_intensity && self.single_color == other.single_color && self.studiolight_rot_z == other.studiolight_rot_z && self.studiolight_background == other.studiolight_background && self.studiolight_intensity == other.studiolight_intensity && self.studiolight_blur == other.studiolight_blur && self.object_outline_color == other.object_outline_color && self.xray_alpha == other.xray_alpha && self.xray_alpha_wire == other.xray_alpha_wire && self.cavity_valley_factor == other.cavity_valley_factor && self.cavity_ridge_factor == other.cavity_ridge_factor && self.background_color == other.background_color && self.curvature_ridge_factor == other.curvature_ridge_factor && self.curvature_valley_factor == other.curvature_valley_factor && self.render_pass == other.render_pass && self.aov_name == other.aov_name && self.prop == other.prop && self._pad2 == other._pad2
+    }
+}
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference && self.runtime == other.runtime
+    }
+}
+impl Clone for ParticleEditSettings {
+    fn clone(&self) -> Self {
+        Self { flag: self.flag.clone(), totrekey: self.totrekey.clone(), totaddkey: self.totaddkey.clone(), brushtype: self.brushtype.clone(), brush: self.brush.clone(), paintcursor: self.paintcursor, emitterdist: self.emitterdist.clone(), _pad0: self._pad0.clone(), selectmode: self.selectmode.clone(), edittype: self.edittype.clone(), draw_step: self.draw_step.clone(), fade_frames: self.fade_frames.clone(), scene: self.scene.clone(), object: self.object.clone(), shape_object: self.shape_object.clone() }
+    }
+}
+impl PartialEq for ParticleEditSettings {
+    fn eq(&self, other: &Self) -> bool {
+        self.flag == other.flag && self.totrekey == other.totrekey && self.totaddkey == other.totaddkey && self.brushtype == other.brushtype && self.brush == other.brush && self.paintcursor == other.paintcursor && self.emitterdist == other.emitterdist && self._pad0 == other._pad0 && self.selectmode == other.selectmode && self.edittype == other.edittype && self.draw_step == other.draw_step && self.fade_frames == other.fade_frames && self.scene == other.scene && self.object == other.object && self.shape_object == other.shape_object
+    }
+}
+impl Clone for GP_Sculpt_Settings {
+    fn clone(&self) -> Self {
+        Self { paintcursor: self.paintcursor, flag: self.flag.clone(), lock_axis: self.lock_axis.clone(), isect_threshold: self.isect_threshold.clone(), _pad: self._pad.clone(), cur_falloff: self.cur_falloff.clone(), cur_primitive: self.cur_primitive.clone(), guide: self.guide.clone() }
+    }
+}
+impl PartialEq for GP_Sculpt_Settings {
+    fn eq(&self, other: &Self) -> bool {
+        self.paintcursor == other.paintcursor && self.flag == other.flag && self.lock_axis == other.lock_axis && self.isect_threshold == other.isect_threshold && self._pad == other._pad && self.cur_falloff == other.cur_falloff && self.cur_primitive == other.cur_primitive && self.guide == other.guide
+    }
+}
+impl Clone for Scene {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), adt: self.adt.clone(), camera: self.camera.clone(), world: self.world.clone(), set: self.set.clone(), base: self.base.clone(), basact: self.basact.clone(), cursor: self.cursor.clone(), lay: self.lay.clone(), layact: self.layact.clone(), _pad2: self._pad2.clone(), flag: self.flag.clone(), use_nodes: self.use_nodes.clone(), _pad3: self._pad3.clone(), nodetree: self.nodetree.clone(), compositing_node_group: self.compositing_node_group.clone(), compositor_effects: self.compositor_effects.clone(), ed: self.ed.clone(), toolsettings: self.toolsettings.clone(), safe_areas: self.safe_areas.clone(), r: self.r.clone(), audio: self.audio.clone(), markers: self.markers.clone(), transform_spaces: self.transform_spaces.clone(), orientation_slots: self.orientation_slots.clone(), fps_info: self.fps_info, depsgraph_hash: self.depsgraph_hash.clone(), playback_loop_mode: self.playback_loop_mode.clone(), _pad7: self._pad7.clone(), active_keyingset: self.active_keyingset.clone(), keyingsets: self.keyingsets.clone(), unit: self.unit.clone(), gpd: self.gpd.clone(), clip: self.clip.clone(), physics_settings: self.physics_settings.clone(), customdata_mask: self.customdata_mask.clone(), customdata_mask_modal: self.customdata_mask_modal.clone(), view_settings: self.view_settings.clone(), display_settings: self.display_settings.clone(), sequencer_colorspace_settings: self.sequencer_colorspace_settings.clone(), rigidbody_world: self.rigidbody_world.clone(), preview: self.preview.clone(), view_layers: self.view_layers.clone(), master_collection: self.master_collection.clone(), layer_properties: self.layer_properties.clone(), simulation_frame_start: self.simulation_frame_start.clone(), simulation_frame_end: self.simulation_frame_end.clone(), display: self.display.clone(), eevee: self.eevee.clone(), grease_pencil_settings: self.grease_pencil_settings.clone(), hydra: self.hydra.clone(), dynamic_override: self.dynamic_override.clone(), _pad4: self._pad4, runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for Scene {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.adt == other.adt && self.camera == other.camera && self.world == other.world && self.set == other.set && self.base == other.base && self.basact == other.basact && self.cursor == other.cursor && self.lay == other.lay && self.layact == other.layact && self._pad2 == other._pad2 && self.flag == other.flag && self.use_nodes == other.use_nodes && self._pad3 == other._pad3 && self.nodetree == other.nodetree && self.compositing_node_group == other.compositing_node_group && self.compositor_effects == other.compositor_effects && self.ed == other.ed && self.toolsettings == other.toolsettings && self.safe_areas == other.safe_areas && self.r == other.r && self.audio == other.audio && self.markers == other.markers && self.transform_spaces == other.transform_spaces && self.orientation_slots == other.orientation_slots && self.fps_info == other.fps_info && self.depsgraph_hash == other.depsgraph_hash && self.playback_loop_mode == other.playback_loop_mode && self._pad7 == other._pad7 && self.active_keyingset == other.active_keyingset && self.keyingsets == other.keyingsets && self.unit == other.unit && self.gpd == other.gpd && self.clip == other.clip && self.physics_settings == other.physics_settings && self.customdata_mask == other.customdata_mask && self.customdata_mask_modal == other.customdata_mask_modal && self.view_settings == other.view_settings && self.display_settings == other.display_settings && self.sequencer_colorspace_settings == other.sequencer_colorspace_settings && self.rigidbody_world == other.rigidbody_world && self.preview == other.preview && self.view_layers == other.view_layers && self.master_collection == other.master_collection && self.layer_properties == other.layer_properties && self.simulation_frame_start == other.simulation_frame_start && self.simulation_frame_end == other.simulation_frame_end && self.display == other.display && self.eevee == other.eevee && self.grease_pencil_settings == other.grease_pencil_settings && self.hydra == other.hydra && self.dynamic_override == other.dynamic_override && self._pad4 == other._pad4 && self.runtime == other.runtime
+    }
+}

@@ -186,3 +186,35 @@ mod tests {
         assert!(core::mem::size_of::<Text>() >= core::mem::align_of::<Text>());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference
+    }
+}
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_
+    }
+}
+impl Clone for Text {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), _pad1: self._pad1, filepath: self.filepath.clone(), compiled: self.compiled, flags: self.flags.clone(), _pad0: self._pad0.clone(), lines: self.lines.clone(), curl: self.curl.clone(), sell: self.sell.clone(), curc: self.curc.clone(), selc: self.selc.clone(), mtime: self.mtime.clone() }
+    }
+}
+impl PartialEq for Text {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self._pad1 == other._pad1 && self.filepath == other.filepath && self.compiled == other.compiled && self.flags == other.flags && self._pad0 == other._pad0 && self.lines == other.lines && self.curl == other.curl && self.sell == other.sell && self.curc == other.curc && self.selc == other.selc && self.mtime == other.mtime
+    }
+}

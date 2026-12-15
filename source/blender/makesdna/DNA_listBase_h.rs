@@ -425,3 +425,25 @@ mod tests {
         assert!(list.is_empty());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for LinkData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data }
+    }
+}
+impl PartialEq for LinkData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data
+    }
+}
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}

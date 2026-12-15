@@ -507,3 +507,15 @@ mod tests {
         assert_eq!(Scopes::default().ok, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ColorManagedViewSettings {
+    fn clone(&self) -> Self {
+        Self { flag: self.flag.clone(), _pad: self._pad.clone(), look: self.look.clone(), view_transform: self.view_transform.clone(), exposure: self.exposure.clone(), gamma: self.gamma.clone(), temperature: self.temperature.clone(), tint: self.tint.clone(), curve_mapping: self.curve_mapping.clone(), _pad2: self._pad2 }
+    }
+}
+impl PartialEq for ColorManagedViewSettings {
+    fn eq(&self, other: &Self) -> bool {
+        self.flag == other.flag && self._pad == other._pad && self.look == other.look && self.view_transform == other.view_transform && self.exposure == other.exposure && self.gamma == other.gamma && self.temperature == other.temperature && self.tint == other.tint && self.curve_mapping == other.curve_mapping && self._pad2 == other._pad2
+    }
+}

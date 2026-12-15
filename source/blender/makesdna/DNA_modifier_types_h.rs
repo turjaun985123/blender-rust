@@ -6665,3 +6665,355 @@ mod tests {
         assert_eq!(GreasePencilTextureModifierMode::MOD_GREASE_PENCIL_TEXTURE_STROKE_AND_FILL.0, 2 as i16);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ModifierData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), r#type: self.r#type.clone(), mode: self.mode.clone(), execution_time: self.execution_time.clone(), flag: self.flag.clone(), ui_expand_flag: self.ui_expand_flag.clone(), layout_panel_open_flag: self.layout_panel_open_flag.clone(), _pad: self._pad.clone(), persistent_uid: self.persistent_uid.clone(), name: self.name.clone(), error: self.error.clone(), system_properties: self.system_properties.clone(), runtime: None }
+    }
+}
+impl PartialEq for ModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.r#type == other.r#type && self.mode == other.mode && self.execution_time == other.execution_time && self.flag == other.flag && self.ui_expand_flag == other.ui_expand_flag && self.layout_panel_open_flag == other.layout_panel_open_flag && self._pad == other._pad && self.persistent_uid == other.persistent_uid && self.name == other.name && self.error == other.error && self.system_properties == other.system_properties && match (&self.runtime, &other.runtime) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for LatticeModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), name: self.name.clone(), strength: self.strength.clone(), flag: self.flag.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for LatticeModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.name == other.name && self.strength == other.strength && self.flag == other.flag && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for CurveModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), name: self.name.clone(), defaxis: self.defaxis.clone(), flag: self.flag.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for CurveModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.name == other.name && self.defaxis == other.defaxis && self.flag == other.flag && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for MaskModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), ob_arm: self.ob_arm.clone(), vgroup: self.vgroup.clone(), mode: self.mode.clone(), flag: self.flag.clone(), threshold: self.threshold.clone(), _pad1: None }
+    }
+}
+impl PartialEq for MaskModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.ob_arm == other.ob_arm && self.vgroup == other.vgroup && self.mode == other.mode && self.flag == other.flag && self.threshold == other.threshold && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for MirrorModifierData {
+    fn clone(&self) -> Self {
+        Self { axis: self.axis.clone(), flag: self.flag.clone(), tolerance: self.tolerance.clone(), bisect_threshold: self.bisect_threshold.clone(), use_correct_order_on_merge: self.use_correct_order_on_merge.clone(), _pad: self._pad.clone(), uv_offset: self.uv_offset.clone(), uv_offset_copy: self.uv_offset_copy.clone(), mirror_ob: self.mirror_ob.clone(), _pad1: None }
+    }
+}
+impl PartialEq for MirrorModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.axis == other.axis && self.flag == other.flag && self.tolerance == other.tolerance && self.bisect_threshold == other.bisect_threshold && self.use_correct_order_on_merge == other.use_correct_order_on_merge && self._pad == other._pad && self.uv_offset == other.uv_offset && self.uv_offset_copy == other.uv_offset_copy && self.mirror_ob == other.mirror_ob && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for FluidModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), domain: self.domain.clone(), flow: self.flow.clone(), effector: self.effector.clone(), time: self.time.clone(), r#type: self.r#type.clone(), _pad1: None }
+    }
+}
+impl PartialEq for FluidModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.domain == other.domain && self.flow == other.flow && self.effector == other.effector && self.time == other.time && self.r#type == other.r#type && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for CastModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), fac: self.fac.clone(), radius: self.radius.clone(), size: self.size.clone(), defgrp_name: self.defgrp_name.clone(), flag: self.flag.clone(), r#type: self.r#type.clone(), _pad1: None }
+    }
+}
+impl PartialEq for CastModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.fac == other.fac && self.radius == other.radius && self.size == other.size && self.defgrp_name == other.defgrp_name && self.flag == other.flag && self.r#type == other.r#type && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for WaveModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), texture: self.texture.clone(), map_object: self.map_object.clone(), map_bone: self.map_bone.clone(), uvlayer_name: self.uvlayer_name.clone(), _pad1: self._pad1.clone(), uvlayer_tmp: self.uvlayer_tmp.clone(), texmapping: self.texmapping.clone(), objectcenter: self.objectcenter.clone(), defgrp_name: self.defgrp_name.clone(), flag: self.flag.clone(), _pad2: self._pad2.clone(), startx: self.startx.clone(), starty: self.starty.clone(), height: self.height.clone(), width: self.width.clone(), narrow: self.narrow.clone(), speed: self.speed.clone(), damp: self.damp.clone(), falloff: self.falloff.clone(), timeoffs: self.timeoffs.clone(), lifetime: self.lifetime.clone(), _pad3: self._pad3.clone(), _pad4: None }
+    }
+}
+impl PartialEq for WaveModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.texture == other.texture && self.map_object == other.map_object && self.map_bone == other.map_bone && self.uvlayer_name == other.uvlayer_name && self._pad1 == other._pad1 && self.uvlayer_tmp == other.uvlayer_tmp && self.texmapping == other.texmapping && self.objectcenter == other.objectcenter && self.defgrp_name == other.defgrp_name && self.flag == other.flag && self._pad2 == other._pad2 && self.startx == other.startx && self.starty == other.starty && self.height == other.height && self.width == other.width && self.narrow == other.narrow && self.speed == other.speed && self.damp == other.damp && self.falloff == other.falloff && self.timeoffs == other.timeoffs && self.lifetime == other.lifetime && self._pad3 == other._pad3 && match (&self._pad4, &other._pad4) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for HookModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), subtarget: self.subtarget.clone(), flag: self.flag.clone(), falloff_type: self.falloff_type.clone(), _pad: self._pad.clone(), parentinv: self.parentinv.clone(), cent: self.cent.clone(), falloff: self.falloff.clone(), curfalloff: self.curfalloff.clone(), indexar: self.indexar.clone(), indexar_num: self.indexar_num.clone(), force: self.force.clone(), name: self.name.clone(), _pad1: None }
+    }
+}
+impl PartialEq for HookModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.subtarget == other.subtarget && self.flag == other.flag && self.falloff_type == other.falloff_type && self._pad == other._pad && self.parentinv == other.parentinv && self.cent == other.cent && self.falloff == other.falloff && self.curfalloff == other.curfalloff && self.indexar == other.indexar && self.indexar_num == other.indexar_num && self.force == other.force && self.name == other.name && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for ParticleSystemModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), psys: self.psys.clone(), mesh_final: self.mesh_final.clone(), mesh_original: self.mesh_original.clone(), totdmvert: self.totdmvert.clone(), totdmedge: self.totdmedge.clone(), totdmface: self.totdmface.clone(), flag: self.flag.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for ParticleSystemModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.psys == other.psys && self.mesh_final == other.mesh_final && self.mesh_original == other.mesh_original && self.totdmvert == other.totdmvert && self.totdmedge == other.totdmedge && self.totdmface == other.totdmface && self.flag == other.flag && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for ParticleInstanceModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), ob: self.ob.clone(), psys: self.psys.clone(), flag: self.flag.clone(), axis: self.axis.clone(), space: self.space.clone(), position: self.position.clone(), random_position: self.random_position.clone(), rotation: self.rotation.clone(), random_rotation: self.random_rotation.clone(), particle_amount: self.particle_amount.clone(), particle_offset: self.particle_offset.clone(), index_layer_name: self.index_layer_name.clone(), value_layer_name: self.value_layer_name.clone(), _pad1: None }
+    }
+}
+impl PartialEq for ParticleInstanceModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.ob == other.ob && self.psys == other.psys && self.flag == other.flag && self.axis == other.axis && self.space == other.space && self.position == other.position && self.random_position == other.random_position && self.rotation == other.rotation && self.random_rotation == other.random_rotation && self.particle_amount == other.particle_amount && self.particle_offset == other.particle_offset && self.index_layer_name == other.index_layer_name && self.value_layer_name == other.value_layer_name && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for ExplodeModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), facepa: None, flag: self.flag.clone(), vgroup: self.vgroup.clone(), protect: self.protect.clone(), uvname: self.uvname.clone(), _pad1: self._pad1.clone(), _pad2: None }
+    }
+}
+impl PartialEq for ExplodeModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && match (&self.facepa, &other.facepa) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.flag == other.flag && self.vgroup == other.vgroup && self.protect == other.protect && self.uvname == other.uvname && self._pad1 == other._pad1 && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for FluidsimModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), fss: self.fss.clone(), _pad1: None }
+    }
+}
+impl PartialEq for FluidsimModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.fss == other.fss && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for SimpleDeformModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), origin: self.origin.clone(), vgroup_name: self.vgroup_name.clone(), factor: self.factor.clone(), limit: self.limit.clone(), mode: self.mode.clone(), axis: self.axis.clone(), deform_axis: self.deform_axis.clone(), flag: self.flag.clone(), _pad1: None }
+    }
+}
+impl PartialEq for SimpleDeformModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.origin == other.origin && self.vgroup_name == other.vgroup_name && self.factor == other.factor && self.limit == other.limit && self.mode == other.mode && self.axis == other.axis && self.deform_axis == other.deform_axis && self.flag == other.flag && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for ScrewModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), ob_axis: self.ob_axis.clone(), steps: self.steps.clone(), render_steps: self.render_steps.clone(), iter: self.iter.clone(), screw_ofs: self.screw_ofs.clone(), angle: self.angle.clone(), merge_dist: self.merge_dist.clone(), flag: self.flag.clone(), axis: self.axis.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for ScrewModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.ob_axis == other.ob_axis && self.steps == other.steps && self.render_steps == other.render_steps && self.iter == other.iter && self.screw_ofs == other.screw_ofs && self.angle == other.angle && self.merge_dist == other.merge_dist && self.flag == other.flag && self.axis == other.axis && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for WarpModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), texture: self.texture.clone(), map_object: self.map_object.clone(), map_bone: self.map_bone.clone(), uvlayer_name: self.uvlayer_name.clone(), _pad1: self._pad1.clone(), uvlayer_tmp: self.uvlayer_tmp.clone(), texmapping: self.texmapping.clone(), object_from: self.object_from.clone(), object_to: self.object_to.clone(), bone_from: self.bone_from.clone(), bone_to: self.bone_to.clone(), curfalloff: self.curfalloff.clone(), defgrp_name: self.defgrp_name.clone(), strength: self.strength.clone(), falloff_radius: self.falloff_radius.clone(), flag: self.flag.clone(), falloff_type: self.falloff_type.clone(), _pad2: self._pad2.clone(), _pad3: None }
+    }
+}
+impl PartialEq for WarpModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.texture == other.texture && self.map_object == other.map_object && self.map_bone == other.map_bone && self.uvlayer_name == other.uvlayer_name && self._pad1 == other._pad1 && self.uvlayer_tmp == other.uvlayer_tmp && self.texmapping == other.texmapping && self.object_from == other.object_from && self.object_to == other.object_to && self.bone_from == other.bone_from && self.bone_to == other.bone_to && self.curfalloff == other.curfalloff && self.defgrp_name == other.defgrp_name && self.strength == other.strength && self.falloff_radius == other.falloff_radius && self.flag == other.flag && self.falloff_type == other.falloff_type && self._pad2 == other._pad2 && match (&self._pad3, &other._pad3) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for WeightVGEditModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), defgrp_name: self.defgrp_name.clone(), edit_flags: self.edit_flags.clone(), falloff_type: self.falloff_type.clone(), default_weight: self.default_weight.clone(), cmap_curve: self.cmap_curve.clone(), add_threshold: self.add_threshold.clone(), rem_threshold: self.rem_threshold.clone(), mask_constant: self.mask_constant.clone(), mask_defgrp_name: self.mask_defgrp_name.clone(), mask_tex_use_channel: self.mask_tex_use_channel.clone(), mask_texture: self.mask_texture.clone(), mask_tex_map_obj: self.mask_tex_map_obj.clone(), mask_tex_map_bone: self.mask_tex_map_bone.clone(), mask_tex_mapping: self.mask_tex_mapping.clone(), mask_tex_uvlayer_name: self.mask_tex_uvlayer_name.clone(), _pad1: None }
+    }
+}
+impl PartialEq for WeightVGEditModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.defgrp_name == other.defgrp_name && self.edit_flags == other.edit_flags && self.falloff_type == other.falloff_type && self.default_weight == other.default_weight && self.cmap_curve == other.cmap_curve && self.add_threshold == other.add_threshold && self.rem_threshold == other.rem_threshold && self.mask_constant == other.mask_constant && self.mask_defgrp_name == other.mask_defgrp_name && self.mask_tex_use_channel == other.mask_tex_use_channel && self.mask_texture == other.mask_texture && self.mask_tex_map_obj == other.mask_tex_map_obj && self.mask_tex_map_bone == other.mask_tex_map_bone && self.mask_tex_mapping == other.mask_tex_mapping && self.mask_tex_uvlayer_name == other.mask_tex_uvlayer_name && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for LaplacianDeformModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), anchor_grp_name: self.anchor_grp_name.clone(), verts_num: self.verts_num.clone(), repeat: self.repeat.clone(), vertexco: self.vertexco.clone(), vertexco_sharing_info: self.vertexco_sharing_info.clone(), cache_system: None, flag: self.flag.clone(), _pad: self._pad.clone() }
+    }
+}
+impl PartialEq for LaplacianDeformModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.anchor_grp_name == other.anchor_grp_name && self.verts_num == other.verts_num && self.repeat == other.repeat && self.vertexco == other.vertexco && self.vertexco_sharing_info == other.vertexco_sharing_info && match (&self.cache_system, &other.cache_system) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.flag == other.flag && self._pad == other._pad
+    }
+}
+impl Clone for DataTransferModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), ob_source: self.ob_source.clone(), data_types: self.data_types.clone(), vmap_mode: self.vmap_mode.clone(), emap_mode: self.emap_mode.clone(), lmap_mode: self.lmap_mode.clone(), pmap_mode: self.pmap_mode.clone(), map_max_distance: self.map_max_distance.clone(), map_ray_radius: self.map_ray_radius.clone(), islands_precision: self.islands_precision.clone(), _pad1: self._pad1.clone(), layers_select_src: self.layers_select_src.clone(), layers_select_dst: self.layers_select_dst.clone(), mix_mode: self.mix_mode.clone(), mix_factor: self.mix_factor.clone(), defgrp_name: self.defgrp_name.clone(), flags: self.flags.clone(), _pad2: None }
+    }
+}
+impl PartialEq for DataTransferModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.ob_source == other.ob_source && self.data_types == other.data_types && self.vmap_mode == other.vmap_mode && self.emap_mode == other.emap_mode && self.lmap_mode == other.lmap_mode && self.pmap_mode == other.pmap_mode && self.map_max_distance == other.map_max_distance && self.map_ray_radius == other.map_ray_radius && self.islands_precision == other.islands_precision && self._pad1 == other._pad1 && self.layers_select_src == other.layers_select_src && self.layers_select_dst == other.layers_select_dst && self.mix_mode == other.mix_mode && self.mix_factor == other.mix_factor && self.defgrp_name == other.defgrp_name && self.flags == other.flags && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for NormalEditModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), defgrp_name: self.defgrp_name.clone(), target: self.target.clone(), mode: self.mode.clone(), flag: self.flag.clone(), mix_mode: self.mix_mode.clone(), _pad: self._pad.clone(), mix_factor: self.mix_factor.clone(), mix_limit: self.mix_limit.clone(), offset: self.offset.clone(), _pad0: self._pad0.clone(), _pad1: None }
+    }
+}
+impl PartialEq for NormalEditModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.defgrp_name == other.defgrp_name && self.target == other.target && self.mode == other.mode && self.flag == other.flag && self.mix_mode == other.mix_mode && self._pad == other._pad && self.mix_factor == other.mix_factor && self.mix_limit == other.mix_limit && self.offset == other.offset && self._pad0 == other._pad0 && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for NodesModifierBake {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), flag: self.flag.clone(), bake_mode: self.bake_mode.clone(), bake_target: self.bake_target.clone(), _pad: self._pad.clone(), directory: self.directory.clone(), frame_start: self.frame_start.clone(), frame_end: self.frame_end.clone(), data_blocks_num: self.data_blocks_num.clone(), active_data_block: self.active_data_block.clone(), data_blocks: self.data_blocks.clone(), packed: self.packed.clone(), _pad2: None, bake_size: self.bake_size.clone() }
+    }
+}
+impl PartialEq for NodesModifierBake {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.flag == other.flag && self.bake_mode == other.bake_mode && self.bake_target == other.bake_target && self._pad == other._pad && self.directory == other.directory && self.frame_start == other.frame_start && self.frame_end == other.frame_end && self.data_blocks_num == other.data_blocks_num && self.active_data_block == other.active_data_block && self.data_blocks == other.data_blocks && self.packed == other.packed && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.bake_size == other.bake_size
+    }
+}
+impl Clone for MeshToVolumeModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), resolution_mode: self.resolution_mode.clone(), voxel_size: self.voxel_size.clone(), voxel_amount: self.voxel_amount.clone(), interior_band_width: self.interior_band_width.clone(), density: self.density.clone(), _pad2: self._pad2.clone(), _pad3: None }
+    }
+}
+impl PartialEq for MeshToVolumeModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.resolution_mode == other.resolution_mode && self.voxel_size == other.voxel_size && self.voxel_amount == other.voxel_amount && self.interior_band_width == other.interior_band_width && self.density == other.density && self._pad2 == other._pad2 && match (&self._pad3, &other._pad3) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for VolumeToMeshModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), object: self.object.clone(), threshold: self.threshold.clone(), adaptivity: self.adaptivity.clone(), flag: self.flag.clone(), resolution_mode: self.resolution_mode.clone(), voxel_size: self.voxel_size.clone(), voxel_amount: self.voxel_amount.clone(), grid_name: self.grid_name.clone(), _pad1: None }
+    }
+}
+impl PartialEq for VolumeToMeshModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.object == other.object && self.threshold == other.threshold && self.adaptivity == other.adaptivity && self.flag == other.flag && self.resolution_mode == other.resolution_mode && self.voxel_size == other.voxel_size && self.voxel_amount == other.voxel_amount && self.grid_name == other.grid_name && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilModifierInfluenceData {
+    fn clone(&self) -> Self {
+        Self { flag: self.flag.clone(), _pad1: self._pad1.clone(), layer_name: self.layer_name.clone(), material: self.material.clone(), layer_pass: self.layer_pass.clone(), material_pass: self.material_pass.clone(), vertex_group_name: self.vertex_group_name.clone(), custom_curve: self.custom_curve.clone(), _pad2: None }
+    }
+}
+impl PartialEq for GreasePencilModifierInfluenceData {
+    fn eq(&self, other: &Self) -> bool {
+        self.flag == other.flag && self._pad1 == other._pad1 && self.layer_name == other.layer_name && self.material == other.material && self.layer_pass == other.layer_pass && self.material_pass == other.material_pass && self.vertex_group_name == other.vertex_group_name && self.custom_curve == other.custom_curve && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilOpacityModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), color_mode: self.color_mode.clone(), _pad1: self._pad1.clone(), color_factor: self.color_factor.clone(), hardness_factor: self.hardness_factor.clone(), _pad2: None }
+    }
+}
+impl PartialEq for GreasePencilOpacityModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.color_mode == other.color_mode && self._pad1 == other._pad1 && self.color_factor == other.color_factor && self.hardness_factor == other.hardness_factor && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilSubdivModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), r#type: self.r#type.clone(), level: self.level.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for GreasePencilSubdivModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.r#type == other.r#type && self.level == other.level && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilColorModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), color_mode: self.color_mode.clone(), _pad1: self._pad1.clone(), hsv: self.hsv.clone(), _pad2: None }
+    }
+}
+impl PartialEq for GreasePencilColorModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.color_mode == other.color_mode && self._pad1 == other._pad1 && self.hsv == other.hsv && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilTintModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), color_mode: self.color_mode.clone(), tint_mode: self.tint_mode.clone(), factor: self.factor.clone(), radius: self.radius.clone(), color: self.color.clone(), object: self.object.clone(), color_ramp: self.color_ramp.clone(), _pad: None }
+    }
+}
+impl PartialEq for GreasePencilTintModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.color_mode == other.color_mode && self.tint_mode == other.tint_mode && self.factor == other.factor && self.radius == other.radius && self.color == other.color && self.object == other.object && self.color_ramp == other.color_ramp && match (&self._pad, &other._pad) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilSmoothModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), factor: self.factor.clone(), step: self.step.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for GreasePencilSmoothModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.factor == other.factor && self.step == other.step && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilOffsetModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), offset_mode: self.offset_mode.clone(), loc: self.loc.clone(), rot: self.rot.clone(), scale: self.scale.clone(), stroke_loc: self.stroke_loc.clone(), stroke_rot: self.stroke_rot.clone(), stroke_scale: self.stroke_scale.clone(), seed: self.seed.clone(), stroke_step: self.stroke_step.clone(), stroke_start_offset: self.stroke_start_offset.clone(), _pad1: self._pad1.clone(), _pad2: None }
+    }
+}
+impl PartialEq for GreasePencilOffsetModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.offset_mode == other.offset_mode && self.loc == other.loc && self.rot == other.rot && self.scale == other.scale && self.stroke_loc == other.stroke_loc && self.stroke_rot == other.stroke_rot && self.stroke_scale == other.stroke_scale && self.seed == other.seed && self.stroke_step == other.stroke_step && self.stroke_start_offset == other.stroke_start_offset && self._pad1 == other._pad1 && match (&self._pad2, &other._pad2) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilNoiseModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), factor: self.factor.clone(), factor_strength: self.factor_strength.clone(), factor_thickness: self.factor_thickness.clone(), factor_uvs: self.factor_uvs.clone(), noise_scale: self.noise_scale.clone(), noise_offset: self.noise_offset.clone(), noise_mode: self.noise_mode.clone(), _pad: self._pad.clone(), step: self.step.clone(), seed: self.seed.clone(), _pad1: None }
+    }
+}
+impl PartialEq for GreasePencilNoiseModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.factor == other.factor && self.factor_strength == other.factor_strength && self.factor_thickness == other.factor_thickness && self.factor_uvs == other.factor_uvs && self.noise_scale == other.noise_scale && self.noise_offset == other.noise_offset && self.noise_mode == other.noise_mode && self._pad == other._pad && self.step == other.step && self.seed == other.seed && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilThickModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), thickness_fac: self.thickness_fac.clone(), thickness: self.thickness.clone(), _pad: self._pad.clone(), _pad1: None }
+    }
+}
+impl PartialEq for GreasePencilThickModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.thickness_fac == other.thickness_fac && self.thickness == other.thickness && self._pad == other._pad && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilMultiModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), duplications: self.duplications.clone(), distance: self.distance.clone(), offset: self.offset.clone(), fading_center: self.fading_center.clone(), fading_thickness: self.fading_thickness.clone(), fading_opacity: self.fading_opacity.clone(), _pad0: self._pad0.clone(), _pad: None }
+    }
+}
+impl PartialEq for GreasePencilMultiModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.duplications == other.duplications && self.distance == other.distance && self.offset == other.offset && self.fading_center == other.fading_center && self.fading_thickness == other.fading_thickness && self.fading_opacity == other.fading_opacity && self._pad0 == other._pad0 && match (&self._pad, &other._pad) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilLengthModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), start_fac: self.start_fac.clone(), end_fac: self.end_fac.clone(), rand_start_fac: self.rand_start_fac.clone(), rand_end_fac: self.rand_end_fac.clone(), rand_offset: self.rand_offset.clone(), overshoot_fac: self.overshoot_fac.clone(), seed: self.seed.clone(), step: self.step.clone(), mode: self.mode.clone(), _pad: self._pad.clone(), point_density: self.point_density.clone(), segment_influence: self.segment_influence.clone(), max_angle: self.max_angle.clone(), _pad1: None }
+    }
+}
+impl PartialEq for GreasePencilLengthModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.start_fac == other.start_fac && self.end_fac == other.end_fac && self.rand_start_fac == other.rand_start_fac && self.rand_end_fac == other.rand_end_fac && self.rand_offset == other.rand_offset && self.overshoot_fac == other.overshoot_fac && self.seed == other.seed && self.step == other.step && self.mode == other.mode && self._pad == other._pad && self.point_density == other.point_density && self.segment_influence == other.segment_influence && self.max_angle == other.max_angle && match (&self._pad1, &other._pad1) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}
+impl Clone for GreasePencilWeightAngleModifierData {
+    fn clone(&self) -> Self {
+        Self { modifier: self.modifier.clone(), influence: self.influence.clone(), flag: self.flag.clone(), min_weight: self.min_weight.clone(), axis: self.axis.clone(), space: self.space.clone(), angle: self.angle.clone(), target_vgname: self.target_vgname.clone(), _pad: None }
+    }
+}
+impl PartialEq for GreasePencilWeightAngleModifierData {
+    fn eq(&self, other: &Self) -> bool {
+        self.modifier == other.modifier && self.influence == other.influence && self.flag == other.flag && self.min_weight == other.min_weight && self.axis == other.axis && self.space == other.space && self.angle == other.angle && self.target_vgname == other.target_vgname && match (&self._pad, &other._pad) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}

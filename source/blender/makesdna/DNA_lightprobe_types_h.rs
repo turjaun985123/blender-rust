@@ -800,3 +800,15 @@ mod tests {
         assert_eq!(eLightProbe_GridFlag::LIGHTPROBE_GRID_CAPTURE_EMISSION.to_raw() as i64, 4);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for LightProbeGridCacheFrame {
+    fn clone(&self) -> Self {
+        Self { size: self.size.clone(), data_layout: self.data_layout.clone(), block_len: self.block_len.clone(), block_size: self.block_size.clone(), block_infos: self.block_infos.clone(), baking: self.baking.clone(), irradiance: self.irradiance.clone(), visibility: self.visibility.clone(), connectivity: self.connectivity.clone(), _pad: self._pad.clone(), surfels_len: self.surfels_len.clone(), surfels: self.surfels }
+    }
+}
+impl PartialEq for LightProbeGridCacheFrame {
+    fn eq(&self, other: &Self) -> bool {
+        self.size == other.size && self.data_layout == other.data_layout && self.block_len == other.block_len && self.block_size == other.block_size && self.block_infos == other.block_infos && self.baking == other.baking && self.irradiance == other.irradiance && self.visibility == other.visibility && self.connectivity == other.connectivity && self._pad == other._pad && self.surfels_len == other.surfels_len && self.surfels == other.surfels
+    }
+}

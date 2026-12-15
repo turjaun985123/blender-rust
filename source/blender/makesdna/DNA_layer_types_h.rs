@@ -832,3 +832,35 @@ mod tests {
         assert_eq!(eViewLayerAOVType::AOV_TYPE_VALUE.to_raw() as i64, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for LinkData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data }
+    }
+}
+impl PartialEq for LinkData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data
+    }
+}
+impl Clone for LayerCollection {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), collection: self.collection.clone(), _pad1: self._pad1, flag: self.flag.clone(), runtime_flag: self.runtime_flag.clone(), _pad: self._pad.clone(), layer_collections: self.layer_collections.clone(), local_collections_bits: self.local_collections_bits.clone(), _pad2: self._pad2.clone() }
+    }
+}
+impl PartialEq for LayerCollection {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.collection == other.collection && self._pad1 == other._pad1 && self.flag == other.flag && self.runtime_flag == other.runtime_flag && self._pad == other._pad && self.layer_collections == other.layer_collections && self.local_collections_bits == other.local_collections_bits && self._pad2 == other._pad2
+    }
+}

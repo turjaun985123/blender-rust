@@ -705,3 +705,35 @@ mod tests {
         assert!(me_using_mirror_x_vertex_groups(&me));
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for LinkData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data }
+    }
+}
+impl PartialEq for LinkData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data
+    }
+}
+impl Clone for TFace {
+    fn clone(&self) -> Self {
+        Self { tpage: self.tpage, uv: self.uv.clone(), col: self.col.clone(), flag: self.flag.clone(), transp: self.transp.clone(), mode: self.mode.clone(), tile: self.tile.clone(), unwrap: self.unwrap.clone() }
+    }
+}
+impl PartialEq for TFace {
+    fn eq(&self, other: &Self) -> bool {
+        self.tpage == other.tpage && self.uv == other.uv && self.col == other.col && self.flag == other.flag && self.transp == other.transp && self.mode == other.mode && self.tile == other.tile && self.unwrap == other.unwrap
+    }
+}

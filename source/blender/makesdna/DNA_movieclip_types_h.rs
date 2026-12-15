@@ -365,3 +365,25 @@ mod tests {
         assert_eq!(eMovieClipProxy_RenderFlag::MCLIP_PROXY_RENDER_USE_FALLBACK_RENDER.0, 2 as i16);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for MovieClip_RuntimeGPUTexture {
+    fn clone(&self) -> Self {
+        Self { next: None, prev: None, user: self.user.clone(), gputexture: self.gputexture.clone() }
+    }
+}
+impl PartialEq for MovieClip_RuntimeGPUTexture {
+    fn eq(&self, other: &Self) -> bool {
+        match (&self.next, &other.next) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && match (&self.prev, &other.prev) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.user == other.user && self.gputexture == other.gputexture
+    }
+}
+impl Clone for MovieClip {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), adt: self.adt.clone(), filepath: self.filepath.clone(), source: self.source.clone(), lastsize: self.lastsize.clone(), aspx: self.aspx.clone(), aspy: self.aspy.clone(), _pad: self._pad.clone(), anim: self.anim.clone(), cache: self.cache.clone(), gpd: self.gpd.clone(), tracking: self.tracking.clone(), tracking_context: None, proxy: self.proxy.clone(), flag: self.flag.clone(), len: self.len.clone(), start_frame: self.start_frame.clone(), frame_offset: self.frame_offset.clone(), _pad1: self._pad1.clone(), colorspace_settings: self.colorspace_settings.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for MovieClip {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.adt == other.adt && self.filepath == other.filepath && self.source == other.source && self.lastsize == other.lastsize && self.aspx == other.aspx && self.aspy == other.aspy && self._pad == other._pad && self.anim == other.anim && self.cache == other.cache && self.gpd == other.gpd && self.tracking == other.tracking && match (&self.tracking_context, &other.tracking_context) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.proxy == other.proxy && self.flag == other.flag && self.len == other.len && self.start_frame == other.start_frame && self.frame_offset == other.frame_offset && self._pad1 == other._pad1 && self.colorspace_settings == other.colorspace_settings && self.runtime == other.runtime
+    }
+}

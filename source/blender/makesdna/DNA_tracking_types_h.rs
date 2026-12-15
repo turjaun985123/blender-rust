@@ -846,3 +846,25 @@ mod tests {
         assert!(core::mem::size_of::<MovieTracking>() >= core::mem::align_of::<MovieTracking>());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_
+    }
+}
+impl Clone for MovieTrackingCamera {
+    fn clone(&self) -> Self {
+        Self { intrinsics: self.intrinsics, distortion_model: self.distortion_model.clone(), _pad: self._pad.clone(), sensor_width: self.sensor_width.clone(), pixel_aspect: self.pixel_aspect.clone(), focal: self.focal.clone(), units: self.units.clone(), _pad1: self._pad1.clone(), principal_point: self.principal_point.clone(), principal_legacy: self.principal_legacy.clone(), k1: self.k1.clone(), k2: self.k2.clone(), k3: self.k3.clone(), division_k1: self.division_k1.clone(), division_k2: self.division_k2.clone(), nuke_k1: self.nuke_k1.clone(), nuke_k2: self.nuke_k2.clone(), nuke_p1: self.nuke_p1.clone(), nuke_p2: self.nuke_p2.clone(), brown_k1: self.brown_k1.clone(), brown_k2: self.brown_k2.clone(), brown_k3: self.brown_k3.clone(), brown_k4: self.brown_k4.clone(), brown_p1: self.brown_p1.clone(), brown_p2: self.brown_p2.clone() }
+    }
+}
+impl PartialEq for MovieTrackingCamera {
+    fn eq(&self, other: &Self) -> bool {
+        self.intrinsics == other.intrinsics && self.distortion_model == other.distortion_model && self._pad == other._pad && self.sensor_width == other.sensor_width && self.pixel_aspect == other.pixel_aspect && self.focal == other.focal && self.units == other.units && self._pad1 == other._pad1 && self.principal_point == other.principal_point && self.principal_legacy == other.principal_legacy && self.k1 == other.k1 && self.k2 == other.k2 && self.k3 == other.k3 && self.division_k1 == other.division_k1 && self.division_k2 == other.division_k2 && self.nuke_k1 == other.nuke_k1 && self.nuke_k2 == other.nuke_k2 && self.nuke_p1 == other.nuke_p1 && self.nuke_p2 == other.nuke_p2 && self.brown_k1 == other.brown_k1 && self.brown_k2 == other.brown_k2 && self.brown_k3 == other.brown_k3 && self.brown_k4 == other.brown_k4 && self.brown_p1 == other.brown_p1 && self.brown_p2 == other.brown_p2
+    }
+}

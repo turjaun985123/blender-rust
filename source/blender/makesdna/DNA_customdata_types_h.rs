@@ -363,3 +363,15 @@ mod tests {
         assert_eq!(eCustomDataType::CD_ORIGSPACE_MLOOP.to_raw() as i64, 31);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for CustomDataLayer {
+    fn clone(&self) -> Self {
+        Self { r#type: self.r#type.clone(), offset: self.offset.clone(), flag: self.flag.clone(), active: self.active.clone(), active_rnd: self.active_rnd.clone(), uid: self.uid.clone(), name: self.name.clone(), _pad1: self._pad1.clone(), data: self.data, sharing_info: self.sharing_info.clone() }
+    }
+}
+impl PartialEq for CustomDataLayer {
+    fn eq(&self, other: &Self) -> bool {
+        self.r#type == other.r#type && self.offset == other.offset && self.flag == other.flag && self.active == other.active && self.active_rnd == other.active_rnd && self.uid == other.uid && self.name == other.name && self._pad1 == other._pad1 && self.data == other.data && self.sharing_info == other.sharing_info
+    }
+}

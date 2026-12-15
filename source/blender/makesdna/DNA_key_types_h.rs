@@ -409,3 +409,35 @@ mod tests {
         assert_eq!(ShapekeyContainerType::KEY_RELATIVE.to_raw() as i64, 1);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for LinkData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data }
+    }
+}
+impl PartialEq for LinkData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data
+    }
+}
+impl Clone for KeyBlock {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), pos: self.pos.clone(), curval: self.curval.clone(), r#type: self.r#type.clone(), _pad1: self._pad1.clone(), relative: self.relative.clone(), flag: self.flag.clone(), totelem: self.totelem.clone(), uid: self.uid.clone(), data: self.data, name: self.name.clone(), vgroup: self.vgroup.clone(), slidermin: self.slidermin.clone(), slidermax: self.slidermax.clone() }
+    }
+}
+impl PartialEq for KeyBlock {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.pos == other.pos && self.curval == other.curval && self.r#type == other.r#type && self._pad1 == other._pad1 && self.relative == other.relative && self.flag == other.flag && self.totelem == other.totelem && self.uid == other.uid && self.data == other.data && self.name == other.name && self.vgroup == other.vgroup && self.slidermin == other.slidermin && self.slidermax == other.slidermax
+    }
+}

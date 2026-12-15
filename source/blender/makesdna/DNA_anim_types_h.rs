@@ -1406,3 +1406,35 @@ mod tests {
         assert_eq!(FMod_Noise::default().depth, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for FModifier {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), curve: self.curve.clone(), data: self.data, name: self.name.clone(), r#type: self.r#type.clone(), flag: self.flag.clone(), ui_expand_flag: self.ui_expand_flag.clone(), _pad: self._pad.clone(), influence: self.influence.clone(), sfra: self.sfra.clone(), efra: self.efra.clone(), blendin: self.blendin.clone(), blendout: self.blendout.clone() }
+    }
+}
+impl PartialEq for FModifier {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.curve == other.curve && self.data == other.data && self.name == other.name && self.r#type == other.r#type && self.flag == other.flag && self.ui_expand_flag == other.ui_expand_flag && self._pad == other._pad && self.influence == other.influence && self.sfra == other.sfra && self.efra == other.efra && self.blendin == other.blendin && self.blendout == other.blendout
+    }
+}
+impl Clone for ChannelDriver {
+    fn clone(&self) -> Self {
+        Self { variables: self.variables.clone(), expression: self.expression.clone(), expr_comp: self.expr_comp, expr_simple: self.expr_simple.clone(), curval: self.curval.clone(), influence: self.influence.clone(), r#type: self.r#type.clone(), flag: self.flag.clone() }
+    }
+}
+impl PartialEq for ChannelDriver {
+    fn eq(&self, other: &Self) -> bool {
+        self.variables == other.variables && self.expression == other.expression && self.expr_comp == other.expr_comp && self.expr_simple == other.expr_simple && self.curval == other.curval && self.influence == other.influence && self.r#type == other.r#type && self.flag == other.flag
+    }
+}
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference && self.runtime == other.runtime
+    }
+}

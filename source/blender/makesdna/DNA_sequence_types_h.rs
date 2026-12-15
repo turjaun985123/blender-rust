@@ -3377,3 +3377,25 @@ mod tests {
         assert!(!channel.is_muted());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for Strip {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), name: self.name.clone(), flag: self.flag.clone(), r#type: self.r#type.clone(), len: self.len.clone(), start: self.start.clone(), startofs: self.startofs.clone(), endofs: self.endofs.clone(), startstill_legacy: self.startstill_legacy.clone(), endstill_legacy: self.endstill_legacy.clone(), channel: self.channel.clone(), startdisp: self.startdisp.clone(), enddisp: self.enddisp.clone(), sat: self.sat.clone(), mul: self.mul.clone(), streamindex: self.streamindex.clone(), _pad1: self._pad1.clone(), multicam_source: self.multicam_source.clone(), clip_flag: self.clip_flag.clone(), data: self.data.clone(), scene: self.scene.clone(), scene_camera: self.scene_camera.clone(), scene_view_layer_name: self.scene_view_layer_name.clone(), clip: self.clip.clone(), mask: self.mask.clone(), effect_fader: self.effect_fader.clone(), speed_fader_legacy: self.speed_fader_legacy.clone(), input1: self.input1.clone(), input2: self.input2.clone(), seqbase: self.seqbase.clone(), channels: self.channels.clone(), connections: self.connections.clone(), sound: self.sound.clone(), volume: self.volume.clone(), pitch_legacy: self.pitch_legacy.clone(), pan: self.pan.clone(), strobe: self.strobe.clone(), sound_offset: self.sound_offset.clone(), _pad4: self._pad4.clone(), effectdata: self.effectdata, anim_startofs: self.anim_startofs.clone(), anim_endofs: self.anim_endofs.clone(), blend_mode: self.blend_mode.clone(), blend_opacity: self.blend_opacity.clone(), color_tag: self.color_tag.clone(), alpha_mode: self.alpha_mode.clone(), _pad2: self._pad2.clone(), _pad9: self._pad9.clone(), sfra: self.sfra.clone(), views_format: self.views_format.clone(), _pad3: self._pad3.clone(), stereo3d_format: self.stereo3d_format.clone(), prop: self.prop.clone(), system_properties: self.system_properties.clone(), modifiers: self.modifiers.clone(), media_playback_rate: self.media_playback_rate.clone(), speed_factor: self.speed_factor.clone(), retiming_keys: self.retiming_keys.clone(), retiming_keys_num: self.retiming_keys_num.clone(), _pad6: self._pad6.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for Strip {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.name == other.name && self.flag == other.flag && self.r#type == other.r#type && self.len == other.len && self.start == other.start && self.startofs == other.startofs && self.endofs == other.endofs && self.startstill_legacy == other.startstill_legacy && self.endstill_legacy == other.endstill_legacy && self.channel == other.channel && self.startdisp == other.startdisp && self.enddisp == other.enddisp && self.sat == other.sat && self.mul == other.mul && self.streamindex == other.streamindex && self._pad1 == other._pad1 && self.multicam_source == other.multicam_source && self.clip_flag == other.clip_flag && self.data == other.data && self.scene == other.scene && self.scene_camera == other.scene_camera && self.scene_view_layer_name == other.scene_view_layer_name && self.clip == other.clip && self.mask == other.mask && self.effect_fader == other.effect_fader && self.speed_fader_legacy == other.speed_fader_legacy && self.input1 == other.input1 && self.input2 == other.input2 && self.seqbase == other.seqbase && self.channels == other.channels && self.connections == other.connections && self.sound == other.sound && self.volume == other.volume && self.pitch_legacy == other.pitch_legacy && self.pan == other.pan && self.strobe == other.strobe && self.sound_offset == other.sound_offset && self._pad4 == other._pad4 && self.effectdata == other.effectdata && self.anim_startofs == other.anim_startofs && self.anim_endofs == other.anim_endofs && self.blend_mode == other.blend_mode && self.blend_opacity == other.blend_opacity && self.color_tag == other.color_tag && self.alpha_mode == other.alpha_mode && self._pad2 == other._pad2 && self._pad9 == other._pad9 && self.sfra == other.sfra && self.views_format == other.views_format && self._pad3 == other._pad3 && self.stereo3d_format == other.stereo3d_format && self.prop == other.prop && self.system_properties == other.system_properties && self.modifiers == other.modifiers && self.media_playback_rate == other.media_playback_rate && self.speed_factor == other.speed_factor && self.retiming_keys == other.retiming_keys && self.retiming_keys_num == other.retiming_keys_num && self._pad6 == other._pad6 && self.runtime == other.runtime
+    }
+}

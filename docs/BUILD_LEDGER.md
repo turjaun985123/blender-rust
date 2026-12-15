@@ -51,3 +51,4 @@ Wired 2026-12-15 after blenlib green. Pre-wiring: 1,136 `//!` lines and 83 mid-f
 | Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
 |---|---|---|---|---|---|---|---|
 | 2026-12-15 | bf553905 | 49576967820 | cargo check | 1113 | 60 | 46 | baseline — bitorassign naming 596, large-array Default 81, c_void Clone/Eq, enum discriminants, const ops |
+| 2026-12-15 | 6db740f4 | 49577510643 | cargo check | 818 | 60 | 68 | failure — derive removal cascaded into parent structs; manual Clone/PartialEq for c_void structs instead |

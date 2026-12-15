@@ -770,3 +770,35 @@ mod tests {
         assert_eq!(core::mem::size_of::<ListBaseT<u8>>(), 2 * core::mem::size_of::<usize>());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for RigidBodyOb_Shared {
+    fn clone(&self) -> Self {
+        Self { physics_object: self.physics_object, physics_shape: self.physics_shape }
+    }
+}
+impl PartialEq for RigidBodyOb_Shared {
+    fn eq(&self, other: &Self) -> bool {
+        self.physics_object == other.physics_object && self.physics_shape == other.physics_shape
+    }
+}
+impl Clone for RigidBodyCon {
+    fn clone(&self) -> Self {
+        Self { ob1: self.ob1.clone(), ob2: self.ob2.clone(), r#type: self.r#type.clone(), num_solver_iterations: self.num_solver_iterations.clone(), flag: self.flag.clone(), breaking_threshold: self.breaking_threshold.clone(), spring_type: self.spring_type.clone(), _pad: self._pad.clone(), limit_lin_x_lower: self.limit_lin_x_lower.clone(), limit_lin_x_upper: self.limit_lin_x_upper.clone(), limit_lin_y_lower: self.limit_lin_y_lower.clone(), limit_lin_y_upper: self.limit_lin_y_upper.clone(), limit_lin_z_lower: self.limit_lin_z_lower.clone(), limit_lin_z_upper: self.limit_lin_z_upper.clone(), limit_ang_x_lower: self.limit_ang_x_lower.clone(), limit_ang_x_upper: self.limit_ang_x_upper.clone(), limit_ang_y_lower: self.limit_ang_y_lower.clone(), limit_ang_y_upper: self.limit_ang_y_upper.clone(), limit_ang_z_lower: self.limit_ang_z_lower.clone(), limit_ang_z_upper: self.limit_ang_z_upper.clone(), spring_stiffness_x: self.spring_stiffness_x.clone(), spring_stiffness_y: self.spring_stiffness_y.clone(), spring_stiffness_z: self.spring_stiffness_z.clone(), spring_stiffness_ang_x: self.spring_stiffness_ang_x.clone(), spring_stiffness_ang_y: self.spring_stiffness_ang_y.clone(), spring_stiffness_ang_z: self.spring_stiffness_ang_z.clone(), spring_damping_x: self.spring_damping_x.clone(), spring_damping_y: self.spring_damping_y.clone(), spring_damping_z: self.spring_damping_z.clone(), spring_damping_ang_x: self.spring_damping_ang_x.clone(), spring_damping_ang_y: self.spring_damping_ang_y.clone(), spring_damping_ang_z: self.spring_damping_ang_z.clone(), motor_lin_target_velocity: self.motor_lin_target_velocity.clone(), motor_ang_target_velocity: self.motor_ang_target_velocity.clone(), motor_lin_max_impulse: self.motor_lin_max_impulse.clone(), motor_ang_max_impulse: self.motor_ang_max_impulse.clone(), physics_constraint: self.physics_constraint }
+    }
+}
+impl PartialEq for RigidBodyCon {
+    fn eq(&self, other: &Self) -> bool {
+        self.ob1 == other.ob1 && self.ob2 == other.ob2 && self.r#type == other.r#type && self.num_solver_iterations == other.num_solver_iterations && self.flag == other.flag && self.breaking_threshold == other.breaking_threshold && self.spring_type == other.spring_type && self._pad == other._pad && self.limit_lin_x_lower == other.limit_lin_x_lower && self.limit_lin_x_upper == other.limit_lin_x_upper && self.limit_lin_y_lower == other.limit_lin_y_lower && self.limit_lin_y_upper == other.limit_lin_y_upper && self.limit_lin_z_lower == other.limit_lin_z_lower && self.limit_lin_z_upper == other.limit_lin_z_upper && self.limit_ang_x_lower == other.limit_ang_x_lower && self.limit_ang_x_upper == other.limit_ang_x_upper && self.limit_ang_y_lower == other.limit_ang_y_lower && self.limit_ang_y_upper == other.limit_ang_y_upper && self.limit_ang_z_lower == other.limit_ang_z_lower && self.limit_ang_z_upper == other.limit_ang_z_upper && self.spring_stiffness_x == other.spring_stiffness_x && self.spring_stiffness_y == other.spring_stiffness_y && self.spring_stiffness_z == other.spring_stiffness_z && self.spring_stiffness_ang_x == other.spring_stiffness_ang_x && self.spring_stiffness_ang_y == other.spring_stiffness_ang_y && self.spring_stiffness_ang_z == other.spring_stiffness_ang_z && self.spring_damping_x == other.spring_damping_x && self.spring_damping_y == other.spring_damping_y && self.spring_damping_z == other.spring_damping_z && self.spring_damping_ang_x == other.spring_damping_ang_x && self.spring_damping_ang_y == other.spring_damping_ang_y && self.spring_damping_ang_z == other.spring_damping_ang_z && self.motor_lin_target_velocity == other.motor_lin_target_velocity && self.motor_ang_target_velocity == other.motor_ang_target_velocity && self.motor_lin_max_impulse == other.motor_lin_max_impulse && self.motor_ang_max_impulse == other.motor_ang_max_impulse && self.physics_constraint == other.physics_constraint
+    }
+}

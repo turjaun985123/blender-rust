@@ -3005,3 +3005,65 @@ mod tests {
         assert!(areamap_from_screen(&screen).vertbase.is_empty());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference && self.runtime == other.runtime
+    }
+}
+impl Clone for bScreen {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), vertbase: self.vertbase.clone(), edgebase: self.edgebase.clone(), areabase: self.areabase.clone(), regionbase: self.regionbase.clone(), scene: self.scene.clone(), flag: self.flag.clone(), winid: self.winid.clone(), redraws_flag: self.redraws_flag.clone(), temp: self.temp.clone(), state: self.state.clone(), do_draw: self.do_draw.clone(), do_refresh: self.do_refresh.clone(), do_draw_gesture: self.do_draw_gesture.clone(), do_draw_cursor_overlay: self.do_draw_cursor_overlay.clone(), do_draw_drag: self.do_draw_drag.clone(), skip_handling: self.skip_handling.clone(), scrubbing: self.scrubbing.clone(), _pad: self._pad.clone(), active_region: self.active_region.clone(), animtimer: self.animtimer.clone(), context: self.context, fullscreen_flag: self.fullscreen_flag.clone(), _pad2: self._pad2.clone(), tool_tip: self.tool_tip.clone(), preview: self.preview.clone() }
+    }
+}
+impl PartialEq for bScreen {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.vertbase == other.vertbase && self.edgebase == other.edgebase && self.areabase == other.areabase && self.regionbase == other.regionbase && self.scene == other.scene && self.flag == other.flag && self.winid == other.winid && self.redraws_flag == other.redraws_flag && self.temp == other.temp && self.state == other.state && self.do_draw == other.do_draw && self.do_refresh == other.do_refresh && self.do_draw_gesture == other.do_draw_gesture && self.do_draw_cursor_overlay == other.do_draw_cursor_overlay && self.do_draw_drag == other.do_draw_drag && self.skip_handling == other.skip_handling && self.scrubbing == other.scrubbing && self._pad == other._pad && self.active_region == other.active_region && self.animtimer == other.animtimer && self.context == other.context && self.fullscreen_flag == other.fullscreen_flag && self._pad2 == other._pad2 && self.tool_tip == other.tool_tip && self.preview == other.preview
+    }
+}
+impl Clone for Panel {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), r#type: self.r#type.clone(), layout: self.layout.clone(), panelname: self.panelname.clone(), drawname: self.drawname.clone(), ofsx: self.ofsx.clone(), ofsy: self.ofsy.clone(), sizex: self.sizex.clone(), sizey: self.sizey.clone(), blocksizex: self.blocksizex.clone(), blocksizey: self.blocksizey.clone(), labelofs: self.labelofs.clone(), flag: self.flag.clone(), runtime_flag: self.runtime_flag.clone(), _pad: self._pad.clone(), sortorder: self.sortorder.clone(), activedata: self.activedata, children: self.children.clone(), layout_panel_states: self.layout_panel_states.clone(), layout_panel_states_clock: self.layout_panel_states_clock.clone(), _pad2: self._pad2.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for Panel {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.r#type == other.r#type && self.layout == other.layout && self.panelname == other.panelname && self.drawname == other.drawname && self.ofsx == other.ofsx && self.ofsy == other.ofsy && self.sizex == other.sizex && self.sizey == other.sizey && self.blocksizex == other.blocksizex && self.blocksizey == other.blocksizey && self.labelofs == other.labelofs && self.flag == other.flag && self.runtime_flag == other.runtime_flag && self._pad == other._pad && self.sortorder == other.sortorder && self.activedata == other.activedata && self.children == other.children && self.layout_panel_states == other.layout_panel_states && self.layout_panel_states_clock == other.layout_panel_states_clock && self._pad2 == other._pad2 && self.runtime == other.runtime
+    }
+}
+impl Clone for uiListDyn {
+    fn clone(&self) -> Self {
+        Self { free_runtime_data_fn: self.free_runtime_data_fn.clone(), height: self.height.clone(), visual_height: self.visual_height.clone(), visual_height_min: self.visual_height_min.clone(), items_len: self.items_len.clone(), items_shown: self.items_shown.clone(), resize: self.resize.clone(), resize_prev: self.resize_prev.clone(), customdata: self.customdata, items_filter_flags: self.items_filter_flags.clone(), items_filter_neworder: self.items_filter_neworder.clone(), custom_drag_optype: self.custom_drag_optype.clone() }
+    }
+}
+impl PartialEq for uiListDyn {
+    fn eq(&self, other: &Self) -> bool {
+        self.free_runtime_data_fn == other.free_runtime_data_fn && self.height == other.height && self.visual_height == other.visual_height && self.visual_height_min == other.visual_height_min && self.items_len == other.items_len && self.items_shown == other.items_shown && self.resize == other.resize && self.resize_prev == other.resize_prev && self.customdata == other.customdata && self.items_filter_flags == other.items_filter_flags && self.items_filter_neworder == other.items_filter_neworder && self.custom_drag_optype == other.custom_drag_optype
+    }
+}
+impl Clone for ARegion {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), v2d: self.v2d.clone(), winrct: self.winrct.clone(), winx: self.winx.clone(), winy: self.winy.clone(), category_scroll: self.category_scroll.clone(), regiontype: self.regiontype.clone(), alignment: self.alignment.clone(), flag: self.flag.clone(), sizex: self.sizex.clone(), sizey: self.sizey.clone(), overlap: self.overlap.clone(), flagfullscreen: self.flagfullscreen.clone(), _pad: self._pad.clone(), panels: self.panels.clone(), panels_category_active: self.panels_category_active.clone(), ui_lists: self.ui_lists.clone(), ui_previews: self.ui_previews.clone(), view_states: self.view_states.clone(), textbox_states: self.textbox_states.clone(), active_item_states: self.active_item_states.clone(), active_item_states_clock: self.active_item_states_clock.clone(), _pad1: self._pad1.clone(), regiondata: self.regiondata, runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for ARegion {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.v2d == other.v2d && self.winrct == other.winrct && self.winx == other.winx && self.winy == other.winy && self.category_scroll == other.category_scroll && self.regiontype == other.regiontype && self.alignment == other.alignment && self.flag == other.flag && self.sizex == other.sizex && self.sizey == other.sizey && self.overlap == other.overlap && self.flagfullscreen == other.flagfullscreen && self._pad == other._pad && self.panels == other.panels && self.panels_category_active == other.panels_category_active && self.ui_lists == other.ui_lists && self.ui_previews == other.ui_previews && self.view_states == other.view_states && self.textbox_states == other.textbox_states && self.active_item_states == other.active_item_states && self.active_item_states_clock == other.active_item_states_clock && self._pad1 == other._pad1 && self.regiondata == other.regiondata && self.runtime == other.runtime
+    }
+}

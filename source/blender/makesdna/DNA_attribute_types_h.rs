@@ -123,3 +123,35 @@ mod tests {
         assert_eq!(AttributeStorage::default().dna_attributes_num, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for AttributeArray {
+    fn clone(&self) -> Self {
+        Self { data: self.data, sharing_info: self.sharing_info.clone(), size: self.size.clone(), is_single: self.is_single.clone(), _pad: self._pad.clone() }
+    }
+}
+impl PartialEq for AttributeArray {
+    fn eq(&self, other: &Self) -> bool {
+        self.data == other.data && self.sharing_info == other.sharing_info && self.size == other.size && self.is_single == other.is_single && self._pad == other._pad
+    }
+}
+impl Clone for AttributeSingle {
+    fn clone(&self) -> Self {
+        Self { data: self.data, sharing_info: self.sharing_info.clone() }
+    }
+}
+impl PartialEq for AttributeSingle {
+    fn eq(&self, other: &Self) -> bool {
+        self.data == other.data && self.sharing_info == other.sharing_info
+    }
+}
+impl Clone for Attribute {
+    fn clone(&self) -> Self {
+        Self { name: self.name.clone(), data_type: self.data_type.clone(), domain: self.domain.clone(), storage_type: self.storage_type.clone(), _pad: self._pad.clone(), data: self.data }
+    }
+}
+impl PartialEq for Attribute {
+    fn eq(&self, other: &Self) -> bool {
+        self.name == other.name && self.data_type == other.data_type && self.domain == other.domain && self.storage_type == other.storage_type && self._pad == other._pad && self.data == other.data
+    }
+}

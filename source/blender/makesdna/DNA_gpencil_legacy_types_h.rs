@@ -1322,3 +1322,45 @@ mod tests {
         assert_eq!(eGPDframe_Flag::GP_FRAME_PAINT.to_raw() as i64, 1);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for LinkData {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data }
+    }
+}
+impl PartialEq for LinkData {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data
+    }
+}
+impl Clone for bGPDstroke_Runtime {
+    fn clone(&self) -> Self {
+        Self { tmp_layerinfo: self.tmp_layerinfo.clone(), multi_frame_falloff: self.multi_frame_falloff.clone(), stroke_start: self.stroke_start.clone(), fill_start: self.fill_start.clone(), vertex_start: self.vertex_start.clone(), curve_start: self.curve_start.clone(), _pad0: self._pad0.clone(), gps_orig: self.gps_orig.clone(), _pad2: self._pad2 }
+    }
+}
+impl PartialEq for bGPDstroke_Runtime {
+    fn eq(&self, other: &Self) -> bool {
+        self.tmp_layerinfo == other.tmp_layerinfo && self.multi_frame_falloff == other.multi_frame_falloff && self.stroke_start == other.stroke_start && self.fill_start == other.fill_start && self.vertex_start == other.vertex_start && self.curve_start == other.curve_start && self._pad0 == other._pad0 && self.gps_orig == other.gps_orig && self._pad2 == other._pad2
+    }
+}
+impl Clone for bGPDstroke {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), points: self.points.clone(), triangles: self.triangles.clone(), totpoints: self.totpoints.clone(), tot_triangles: self.tot_triangles.clone(), thickness: self.thickness.clone(), flag: self.flag.clone(), _pad: self._pad.clone(), inittime: self.inittime.clone(), colorname: self.colorname.clone(), mat_nr: self.mat_nr.clone(), caps: self.caps.clone(), hardness: self.hardness.clone(), aspect_ratio: self.aspect_ratio.clone(), fill_opacity_fac: self.fill_opacity_fac.clone(), uv_rotation: self.uv_rotation.clone(), uv_translation: self.uv_translation.clone(), uv_scale: self.uv_scale.clone(), select_index: self.select_index.clone(), _pad4: self._pad4.clone(), dvert: self.dvert.clone(), _pad3: self._pad3, vert_color_fill: self.vert_color_fill.clone(), editcurve: self.editcurve.clone(), runtime: self.runtime.clone(), _pad5: self._pad5 }
+    }
+}
+impl PartialEq for bGPDstroke {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.points == other.points && self.triangles == other.triangles && self.totpoints == other.totpoints && self.tot_triangles == other.tot_triangles && self.thickness == other.thickness && self.flag == other.flag && self._pad == other._pad && self.inittime == other.inittime && self.colorname == other.colorname && self.mat_nr == other.mat_nr && self.caps == other.caps && self.hardness == other.hardness && self.aspect_ratio == other.aspect_ratio && self.fill_opacity_fac == other.fill_opacity_fac && self.uv_rotation == other.uv_rotation && self.uv_translation == other.uv_translation && self.uv_scale == other.uv_scale && self.select_index == other.select_index && self._pad4 == other._pad4 && self.dvert == other.dvert && self._pad3 == other._pad3 && self.vert_color_fill == other.vert_color_fill && self.editcurve == other.editcurve && self.runtime == other.runtime && self._pad5 == other._pad5
+    }
+}

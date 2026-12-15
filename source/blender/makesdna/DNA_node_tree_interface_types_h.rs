@@ -297,3 +297,15 @@ mod tests {
         assert_eq!(NodeDefaultInputType::NODE_DEFAULT_INPUT_ID_INDEX_FIELD.0, 2 as i16);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for bNodeTreeInterfaceSocket {
+    fn clone(&self) -> Self {
+        Self { item: self.item.clone(), name_: self.name_.clone(), description_: self.description_.clone(), socket_type: self.socket_type.clone(), flag: self.flag.clone(), attribute_domain: self.attribute_domain.clone(), default_input: self.default_input.clone(), default_attribute_name: self.default_attribute_name.clone(), identifier: self.identifier.clone(), socket_data: None, properties: self.properties.clone(), structure_type: self.structure_type.clone(), is_pixel_socket_forward_compat: self.is_pixel_socket_forward_compat.clone(), _pad: self._pad.clone() }
+    }
+}
+impl PartialEq for bNodeTreeInterfaceSocket {
+    fn eq(&self, other: &Self) -> bool {
+        self.item == other.item && self.name_ == other.name_ && self.description_ == other.description_ && self.socket_type == other.socket_type && self.flag == other.flag && self.attribute_domain == other.attribute_domain && self.default_input == other.default_input && self.default_attribute_name == other.default_attribute_name && self.identifier == other.identifier && match (&self.socket_data, &other.socket_data) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.properties == other.properties && self.structure_type == other.structure_type && self.is_pixel_socket_forward_compat == other.is_pixel_socket_forward_compat && self._pad == other._pad
+    }
+}

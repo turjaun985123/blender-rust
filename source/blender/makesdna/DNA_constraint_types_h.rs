@@ -1896,3 +1896,15 @@ mod tests {
         assert_eq!(bMinMaxConstraint::default().minmaxflag, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for bConstraint {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), data: self.data, r#type: self.r#type.clone(), flag: self.flag.clone(), ownspace: self.ownspace.clone(), tarspace: self.tarspace.clone(), ui_expand_flag: self.ui_expand_flag.clone(), space_object: self.space_object.clone(), space_subtarget: self.space_subtarget.clone(), name: self.name.clone(), enforce: self.enforce.clone(), headtail: self.headtail.clone(), lin_error: self.lin_error.clone(), rot_error: self.rot_error.clone() }
+    }
+}
+impl PartialEq for bConstraint {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.data == other.data && self.r#type == other.r#type && self.flag == other.flag && self.ownspace == other.ownspace && self.tarspace == other.tarspace && self.ui_expand_flag == other.ui_expand_flag && self.space_object == other.space_object && self.space_subtarget == other.space_subtarget && self.name == other.name && self.enforce == other.enforce && self.headtail == other.headtail && self.lin_error == other.lin_error && self.rot_error == other.rot_error
+    }
+}

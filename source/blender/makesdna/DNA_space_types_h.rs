@@ -3763,3 +3763,75 @@ mod tests {
         let _: TrackingMarkerFlag = Default::default();
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference
+    }
+}
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_
+    }
+}
+impl Clone for SpaceProperties {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), regionbase: self.regionbase.clone(), spacetype: self.spacetype.clone(), link_flag: self.link_flag.clone(), _pad0: self._pad0.clone(), v2d: self.v2d.clone(), space_subtype: self.space_subtype.clone(), mainb: self.mainb.clone(), mainbo: self.mainbo.clone(), mainbuser: self.mainbuser.clone(), visible_tabs: self.visible_tabs.clone(), preview: self.preview.clone(), flag: self.flag.clone(), outliner_sync: self.outliner_sync.clone(), path: self.path, pathflag: self.pathflag.clone(), dataicon: self.dataicon.clone(), pinid: self.pinid.clone(), texuser: self.texuser, runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for SpaceProperties {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.regionbase == other.regionbase && self.spacetype == other.spacetype && self.link_flag == other.link_flag && self._pad0 == other._pad0 && self.v2d == other.v2d && self.space_subtype == other.space_subtype && self.mainb == other.mainb && self.mainbo == other.mainbo && self.mainbuser == other.mainbuser && self.visible_tabs == other.visible_tabs && self.preview == other.preview && self.flag == other.flag && self.outliner_sync == other.outliner_sync && self.path == other.path && self.pathflag == other.pathflag && self.dataicon == other.dataicon && self.pinid == other.pinid && self.texuser == other.texuser && self.runtime == other.runtime
+    }
+}
+impl Clone for FileSelectParams {
+    fn clone(&self) -> Self {
+        Self { title: self.title.clone(), dir: self.dir.clone(), file: self.file.clone(), renamefile: self.renamefile.clone(), rename_flag: self.rename_flag.clone(), _pad: self._pad.clone(), rename_id: self.rename_id.clone(), _pad3: self._pad3, filter_glob: self.filter_glob.clone(), filter_search: self.filter_search.clone(), filter_id: self.filter_id.clone(), active_file: self.active_file.clone(), highlight_file: self.highlight_file.clone(), sel_first: self.sel_first.clone(), sel_last: self.sel_last.clone(), thumbnail_size: self.thumbnail_size.clone(), list_thumbnail_size: self.list_thumbnail_size.clone(), list_column_size: self.list_column_size.clone(), type_: self.type_.clone(), flag: self.flag.clone(), sort: self.sort.clone(), display: self.display.clone(), details_flags: self.details_flags.clone(), _pad1: self._pad1.clone(), filter: self.filter.clone(), recursion_level: self.recursion_level.clone(), _pad2: self._pad2.clone() }
+    }
+}
+impl PartialEq for FileSelectParams {
+    fn eq(&self, other: &Self) -> bool {
+        self.title == other.title && self.dir == other.dir && self.file == other.file && self.renamefile == other.renamefile && self.rename_flag == other.rename_flag && self._pad == other._pad && self.rename_id == other.rename_id && self._pad3 == other._pad3 && self.filter_glob == other.filter_glob && self.filter_search == other.filter_search && self.filter_id == other.filter_id && self.active_file == other.active_file && self.highlight_file == other.highlight_file && self.sel_first == other.sel_first && self.sel_last == other.sel_last && self.thumbnail_size == other.thumbnail_size && self.list_thumbnail_size == other.list_thumbnail_size && self.list_column_size == other.list_column_size && self.type_ == other.type_ && self.flag == other.flag && self.sort == other.sort && self.display == other.display && self.details_flags == other.details_flags && self._pad1 == other._pad1 && self.filter == other.filter && self.recursion_level == other.recursion_level && self._pad2 == other._pad2
+    }
+}
+impl Clone for SpaceFile {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), regionbase: self.regionbase.clone(), spacetype: self.spacetype.clone(), link_flag: self.link_flag.clone(), _pad0: self._pad0.clone(), browse_mode: self.browse_mode.clone(), _pad1: self._pad1.clone(), tags: self.tags.clone(), scroll_offset: self.scroll_offset.clone(), params: self.params.clone(), asset_params: self.asset_params.clone(), _pad2: self._pad2, files: self.files.clone(), folders_prev: self.folders_prev.clone(), folders_next: self.folders_next.clone(), folder_histories: self.folder_histories.clone(), op: self.op.clone(), smoothscroll_timer: self.smoothscroll_timer.clone(), previews_timer: self.previews_timer.clone(), layout: self.layout.clone(), recentnr: self.recentnr.clone(), bookmarknr: self.bookmarknr.clone(), systemnr: self.systemnr.clone(), system_bookmarknr: self.system_bookmarknr.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for SpaceFile {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.regionbase == other.regionbase && self.spacetype == other.spacetype && self.link_flag == other.link_flag && self._pad0 == other._pad0 && self.browse_mode == other.browse_mode && self._pad1 == other._pad1 && self.tags == other.tags && self.scroll_offset == other.scroll_offset && self.params == other.params && self.asset_params == other.asset_params && self._pad2 == other._pad2 && self.files == other.files && self.folders_prev == other.folders_prev && self.folders_next == other.folders_next && self.folder_histories == other.folder_histories && self.op == other.op && self.smoothscroll_timer == other.smoothscroll_timer && self.previews_timer == other.previews_timer && self.layout == other.layout && self.recentnr == other.recentnr && self.bookmarknr == other.bookmarknr && self.systemnr == other.systemnr && self.system_bookmarknr == other.system_bookmarknr && self.runtime == other.runtime
+    }
+}
+impl Clone for Script {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), py_draw: self.py_draw, py_event: self.py_event, py_button: self.py_button, py_browsercallback: self.py_browsercallback, py_globaldict: self.py_globaldict, flags: self.flags.clone(), lastspace: self.lastspace.clone(), scriptname: self.scriptname.clone(), scriptarg: self.scriptarg.clone() }
+    }
+}
+impl PartialEq for Script {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.py_draw == other.py_draw && self.py_event == other.py_event && self.py_button == other.py_button && self.py_browsercallback == other.py_browsercallback && self.py_globaldict == other.py_globaldict && self.flags == other.flags && self.lastspace == other.lastspace && self.scriptname == other.scriptname && self.scriptarg == other.scriptarg
+    }
+}
+impl Clone for SpaceScript {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), regionbase: self.regionbase.clone(), spacetype: self.spacetype.clone(), link_flag: self.link_flag.clone(), _pad0: self._pad0.clone(), script: self.script.clone(), flags: self.flags.clone(), menunr: self.menunr.clone(), _pad1: self._pad1.clone(), but_refs: self.but_refs }
+    }
+}
+impl PartialEq for SpaceScript {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.regionbase == other.regionbase && self.spacetype == other.spacetype && self.link_flag == other.link_flag && self._pad0 == other._pad0 && self.script == other.script && self.flags == other.flags && self.menunr == other.menunr && self._pad1 == other._pad1 && self.but_refs == other.but_refs
+    }
+}

@@ -7754,3 +7754,45 @@ mod tests {
         assert_eq!(NodeSocketInterfaceStructureType::Dynamic.0, 2 as i8);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for bNodeStack {
+    fn clone(&self) -> Self {
+        Self { vec: self.vec.clone(), min: self.min.clone(), max: self.max.clone(), data: None, hasinput: self.hasinput.clone(), hasoutput: self.hasoutput.clone(), datatype: self.datatype.clone(), sockettype: self.sockettype.clone(), is_copy: self.is_copy.clone(), external: self.external.clone(), _pad: self._pad.clone() }
+    }
+}
+impl PartialEq for bNodeStack {
+    fn eq(&self, other: &Self) -> bool {
+        self.vec == other.vec && self.min == other.min && self.max == other.max && match (&self.data, &other.data) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.hasinput == other.hasinput && self.hasoutput == other.hasoutput && self.datatype == other.datatype && self.sockettype == other.sockettype && self.is_copy == other.is_copy && self.external == other.external && self._pad == other._pad
+    }
+}
+impl Clone for bNodeSocket {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), prop: self.prop.clone(), identifier: self.identifier.clone(), name: self.name.clone(), storage: None, r#type: self.r#type.clone(), flag: self.flag.clone(), limit: self.limit.clone(), in_out: self.in_out.clone(), typeinfo: self.typeinfo.clone(), idname: self.idname.clone(), default_value: None, stack_index: self.stack_index.clone(), display_shape: self.display_shape.clone(), attribute_domain: self.attribute_domain.clone(), _pad: self._pad.clone(), label: self.label.clone(), description: self.description.clone(), default_attribute_name: self.default_attribute_name.clone(), own_index: self.own_index.clone(), to_index: self.to_index.clone(), link: self.link.clone(), ns: self.ns.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for bNodeSocket {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.prop == other.prop && self.identifier == other.identifier && self.name == other.name && match (&self.storage, &other.storage) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.r#type == other.r#type && self.flag == other.flag && self.limit == other.limit && self.in_out == other.in_out && self.typeinfo == other.typeinfo && self.idname == other.idname && match (&self.default_value, &other.default_value) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.stack_index == other.stack_index && self.display_shape == other.display_shape && self.attribute_domain == other.attribute_domain && self._pad == other._pad && self.label == other.label && self.description == other.description && self.default_attribute_name == other.default_attribute_name && self.own_index == other.own_index && self.to_index == other.to_index && self.link == other.link && self.ns == other.ns && self.runtime == other.runtime
+    }
+}
+impl Clone for bNode {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), inputs: self.inputs.clone(), outputs: self.outputs.clone(), name: self.name.clone(), identifier: self.identifier.clone(), flag: self.flag.clone(), idname: self.idname.clone(), typeinfo: self.typeinfo.clone(), type_legacy: self.type_legacy.clone(), ui_order: self.ui_order.clone(), custom1: self.custom1.clone(), custom2: self.custom2.clone(), custom3: self.custom3.clone(), custom4: self.custom4.clone(), warning_propagation: self.warning_propagation.clone(), _pad: self._pad.clone(), id: self.id.clone(), storage: None, prop: self.prop.clone(), system_properties: self.system_properties.clone(), parent: self.parent.clone(), location: self.location.clone(), width: self.width.clone(), height: self.height.clone(), locx_legacy: self.locx_legacy.clone(), locy_legacy: self.locy_legacy.clone(), offsetx_legacy: self.offsetx_legacy.clone(), offsety_legacy: self.offsety_legacy.clone(), label: self.label.clone(), color: self.color.clone(), num_panel_states: self.num_panel_states.clone(), panel_states_array: self.panel_states_array.clone(), runtime: self.runtime.clone() }
+    }
+}
+impl PartialEq for bNode {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.inputs == other.inputs && self.outputs == other.outputs && self.name == other.name && self.identifier == other.identifier && self.flag == other.flag && self.idname == other.idname && self.typeinfo == other.typeinfo && self.type_legacy == other.type_legacy && self.ui_order == other.ui_order && self.custom1 == other.custom1 && self.custom2 == other.custom2 && self.custom3 == other.custom3 && self.custom4 == other.custom4 && self.warning_propagation == other.warning_propagation && self._pad == other._pad && self.id == other.id && match (&self.storage, &other.storage) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false } && self.prop == other.prop && self.system_properties == other.system_properties && self.parent == other.parent && self.location == other.location && self.width == other.width && self.height == other.height && self.locx_legacy == other.locx_legacy && self.locy_legacy == other.locy_legacy && self.offsetx_legacy == other.offsetx_legacy && self.offsety_legacy == other.offsety_legacy && self.label == other.label && self.color == other.color && self.num_panel_states == other.num_panel_states && self.panel_states_array == other.panel_states_array && self.runtime == other.runtime
+    }
+}
+impl Clone for NodeScriptDict {
+    fn clone(&self) -> Self {
+        Self { node: None }
+    }
+}
+impl PartialEq for NodeScriptDict {
+    fn eq(&self, other: &Self) -> bool {
+        match (&self.node, &other.node) { (None, None) => true, (Some(a), Some(b)) => core::ptr::eq(&**a, &**b), _ => false }
+    }
+}

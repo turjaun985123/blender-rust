@@ -170,3 +170,25 @@ mod tests {
         assert_eq!(align_of::<StructWithEnumMembers>(), 4);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for TestStruct {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, name: self.name.clone(), flag: self.flag.clone(), _pad1: self._pad1.clone(), some_list: self.some_list.clone(), tag: self.tag.clone(), _pad2: self._pad2.clone() }
+    }
+}
+impl PartialEq for TestStruct {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.name == other.name && self.flag == other.flag && self._pad1 == other._pad1 && self.some_list == other.some_list && self.tag == other.tag && self._pad2 == other._pad2
+    }
+}

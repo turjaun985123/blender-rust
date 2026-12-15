@@ -464,3 +464,15 @@ mod tests {
         assert_eq!(BoidSettings::default().last_state_id, 0);
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for BoidState {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), rules: self.rules.clone(), conditions: self.conditions, actions: self.actions, name: self.name.clone(), id: self.id.clone(), flag: self.flag.clone(), ruleset_type: self.ruleset_type.clone(), rule_fuzziness: self.rule_fuzziness.clone(), signal_id: self.signal_id.clone(), channels: self.channels.clone(), volume: self.volume.clone(), falloff: self.falloff.clone() }
+    }
+}
+impl PartialEq for BoidState {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.rules == other.rules && self.conditions == other.conditions && self.actions == other.actions && self.name == other.name && self.id == other.id && self.flag == other.flag && self.ruleset_type == other.ruleset_type && self.rule_fuzziness == other.rule_fuzziness && self.signal_id == other.signal_id && self.channels == other.channels && self.volume == other.volume && self.falloff == other.falloff
+    }
+}

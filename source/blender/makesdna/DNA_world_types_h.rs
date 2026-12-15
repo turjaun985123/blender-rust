@@ -271,3 +271,35 @@ mod tests {
         assert!(core::mem::size_of::<World>() >= core::mem::align_of::<World>());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ID {
+    fn clone(&self) -> Self {
+        Self { next: self.next, prev: self.prev, newid: self.newid.clone(), lib: self.lib.clone(), asset_data: self.asset_data.clone(), name: self.name.clone(), flag: self.flag.clone(), tag: self.tag.clone(), us: self.us.clone(), icon_id: self.icon_id.clone(), recalc: self.recalc.clone(), recalc_up_to_undo_push: self.recalc_up_to_undo_push.clone(), recalc_after_undo_push: self.recalc_after_undo_push.clone(), session_uid: self.session_uid.clone(), deep_hash: self.deep_hash.clone(), properties: self.properties.clone(), system_properties: self.system_properties.clone(), _pad1: self._pad1, override_library: self.override_library.clone(), orig_id: self.orig_id.clone(), py_instance: self.py_instance, library_weak_reference: self.library_weak_reference.clone() }
+    }
+}
+impl PartialEq for ID {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.newid == other.newid && self.lib == other.lib && self.asset_data == other.asset_data && self.name == other.name && self.flag == other.flag && self.tag == other.tag && self.us == other.us && self.icon_id == other.icon_id && self.recalc == other.recalc && self.recalc_up_to_undo_push == other.recalc_up_to_undo_push && self.recalc_after_undo_push == other.recalc_after_undo_push && self.session_uid == other.session_uid && self.deep_hash == other.deep_hash && self.properties == other.properties && self.system_properties == other.system_properties && self._pad1 == other._pad1 && self.override_library == other.override_library && self.orig_id == other.orig_id && self.py_instance == other.py_instance && self.library_weak_reference == other.library_weak_reference
+    }
+}
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_
+    }
+}
+impl Clone for World {
+    fn clone(&self) -> Self {
+        Self { id: self.id.clone(), adt: self.adt.clone(), _pad0: self._pad0.clone(), texact: self.texact.clone(), mistype: self.mistype.clone(), horr: self.horr.clone(), horg: self.horg.clone(), horb: self.horb.clone(), exposure: self.exposure.clone(), exp: self.exp.clone(), range: self.range.clone(), mode: self.mode.clone(), flag: self.flag.clone(), misi: self.misi.clone(), miststa: self.miststa.clone(), mistdist: self.mistdist.clone(), misthi: self.misthi.clone(), aodist: self.aodist.clone(), aoenergy: self.aoenergy.clone(), probe_resolution: self.probe_resolution.clone(), sun_threshold: self.sun_threshold.clone(), sun_angle: self.sun_angle.clone(), sun_shadow_maximum_resolution: self.sun_shadow_maximum_resolution.clone(), sun_shadow_jitter_overblur: self.sun_shadow_jitter_overblur.clone(), sun_shadow_filter_radius: self.sun_shadow_filter_radius.clone(), pr_texture: self.pr_texture.clone(), use_nodes: self.use_nodes.clone(), preview: self.preview.clone(), nodetree: self.nodetree.clone(), lightgroup: self.lightgroup.clone(), _pad1: self._pad1, gpumaterial: self.gpumaterial.clone(), last_update: self.last_update.clone() }
+    }
+}
+impl PartialEq for World {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id && self.adt == other.adt && self._pad0 == other._pad0 && self.texact == other.texact && self.mistype == other.mistype && self.horr == other.horr && self.horg == other.horg && self.horb == other.horb && self.exposure == other.exposure && self.exp == other.exp && self.range == other.range && self.mode == other.mode && self.flag == other.flag && self.misi == other.misi && self.miststa == other.miststa && self.mistdist == other.mistdist && self.misthi == other.misthi && self.aodist == other.aodist && self.aoenergy == other.aoenergy && self.probe_resolution == other.probe_resolution && self.sun_threshold == other.sun_threshold && self.sun_angle == other.sun_angle && self.sun_shadow_maximum_resolution == other.sun_shadow_maximum_resolution && self.sun_shadow_jitter_overblur == other.sun_shadow_jitter_overblur && self.sun_shadow_filter_radius == other.sun_shadow_filter_radius && self.pr_texture == other.pr_texture && self.use_nodes == other.use_nodes && self.preview == other.preview && self.nodetree == other.nodetree && self.lightgroup == other.lightgroup && self._pad1 == other._pad1 && self.gpumaterial == other.gpumaterial && self.last_update == other.last_update
+    }
+}

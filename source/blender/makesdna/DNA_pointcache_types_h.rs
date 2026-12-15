@@ -440,3 +440,35 @@ mod tests {
         assert_eq!(core::mem::size_of::<ListBaseT<u8>>(), 2 * core::mem::size_of::<usize>());
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for ListBase {
+    fn clone(&self) -> Self {
+        Self { first_: self.first_, last_: self.last_ }
+    }
+}
+impl PartialEq for ListBase {
+    fn eq(&self, other: &Self) -> bool {
+        self.first_ == other.first_ && self.last_ == other.last_
+    }
+}
+impl Clone for PTCacheExtra {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), r#type: self.r#type.clone(), _pad: self._pad.clone(), totdata: self.totdata.clone(), data: self.data }
+    }
+}
+impl PartialEq for PTCacheExtra {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.r#type == other.r#type && self._pad == other._pad && self.totdata == other.totdata && self.data == other.data
+    }
+}
+impl Clone for PTCacheMem {
+    fn clone(&self) -> Self {
+        Self { next: self.next.clone(), prev: self.prev.clone(), frame: self.frame.clone(), totpoint: self.totpoint.clone(), data_types: self.data_types.clone(), flag: self.flag.clone(), data: self.data, extradata: self.extradata.clone() }
+    }
+}
+impl PartialEq for PTCacheMem {
+    fn eq(&self, other: &Self) -> bool {
+        self.next == other.next && self.prev == other.prev && self.frame == other.frame && self.totpoint == other.totpoint && self.data_types == other.data_types && self.flag == other.flag && self.data == other.data && self.extradata == other.extradata
+    }
+}

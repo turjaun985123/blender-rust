@@ -87,3 +87,15 @@ mod tests {
         let _ = FileGlobal::default();
     }
 }
+
+// manual Clone/PartialEq (c_void fields): tools/fix_dna_clone_eq.py
+impl Clone for FileGlobal {
+    fn clone(&self) -> Self {
+        Self { subvstr: self.subvstr.clone(), subversion: self.subversion.clone(), minversion: self.minversion.clone(), minsubversion: self.minsubversion.clone(), _pad: self._pad.clone(), curscreen: self.curscreen.clone(), curscene: self.curscene.clone(), cur_view_layer: self.cur_view_layer.clone(), _pad1: self._pad1, fileflags: self.fileflags.clone(), globalf: self.globalf.clone(), build_commit_timestamp: self.build_commit_timestamp.clone(), build_hash: self.build_hash.clone(), filepath: self.filepath.clone(), colorspace_scene_linear_name: self.colorspace_scene_linear_name.clone(), colorspace_scene_linear_to_xyz: self.colorspace_scene_linear_to_xyz.clone(), _pad2: self._pad2.clone() }
+    }
+}
+impl PartialEq for FileGlobal {
+    fn eq(&self, other: &Self) -> bool {
+        self.subvstr == other.subvstr && self.subversion == other.subversion && self.minversion == other.minversion && self.minsubversion == other.minsubversion && self._pad == other._pad && self.curscreen == other.curscreen && self.curscene == other.curscene && self.cur_view_layer == other.cur_view_layer && self._pad1 == other._pad1 && self.fileflags == other.fileflags && self.globalf == other.globalf && self.build_commit_timestamp == other.build_commit_timestamp && self.build_hash == other.build_hash && self.filepath == other.filepath && self.colorspace_scene_linear_name == other.colorspace_scene_linear_name && self.colorspace_scene_linear_to_xyz == other.colorspace_scene_linear_to_xyz && self._pad2 == other._pad2
+    }
+}
