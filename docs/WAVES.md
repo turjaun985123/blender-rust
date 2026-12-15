@@ -66,4 +66,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 22 | 43 | 87 | 10,435 | GH1 (36 window/XR), GH2, GH3 |
 
-Cumulative: 2862 written + 3947 written-partial + 4971 stub = 11,782.
+| intern/libmv (Wave 23) | 32 | 23 | 117 | 12,027 | LMV1 |
+
+Cumulative: 2970 written + 3965 written-partial + 4845 stub = 11,782.
