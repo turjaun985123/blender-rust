@@ -28,7 +28,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/depsgraph (Wave 6) | 84 | 45 | 0 | 26,076 | DG3 cmake/headers/builder, DG1 node/eval/query/tag/light/physics, DG2 builder-relations/pipeline/debug |
 
-| source/blender/geometry (Wave 7) | 25 | 6 | 94 | 5,621 | GEO1 uv/volume/tests/xpbd |
+| source/blender/geometry (Wave 7) | 31 | 16 | 78 | 8,630 | GEO1 uv/volume/tests/xpbd, GEO2 mesh/curves/instances |
 
 | source/blender/functions (Wave 7) | 4 | 28 | 12 | 8,751 | FN1 multi-function/field/lazy-function |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 10 | 12 | 504 | 2,612 | FRE1 view_map/winged_edge |
 
-Cumulative: 1526 written + 1876 written-partial + 8380 stub = 11,782.
+Cumulative: 1532 written + 1885 written-partial + 8365 stub = 11,782.
