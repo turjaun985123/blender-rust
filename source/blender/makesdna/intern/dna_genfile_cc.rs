@@ -1,21 +1,21 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_genfile.cc`.
-//!
-//! Lowest-level handling of the SDNA block stored in `.blend` files:
-//! decoding the encoded struct descriptions, comparing an old SDNA
-//! against the current one, reconstructing struct data field by field
-//! across versions (including 32/64-bit pointer conversion and
-//! primitive casts), encoding a subset SDNA for writing, alias
-//! (renamed) name views, version-patch helpers, pointer gathering and
-//! struct printing.
-//!
-//! SDNA blob layout: `SDNA`, then `NAME` (member names), `TYPE` (type
-//! names), `TLEN` (type sizes as `short`s) and `STRC` (struct
-//! definitions as short index pairs), each section 4-byte aligned.
-//! Integers are stored in native endianness, as upstream.
-//!
-//! Self-contained: SDNA record types, rename tables and member-name
-//! helpers are duplicated locally. Ownership replaces upstream's
-//! borrowed pointers into the blob: names and structs are owned.
+// Rust port of upstream `source/blender/makesdna/intern/dna_genfile.cc`.
+//
+// Lowest-level handling of the SDNA block stored in `.blend` files:
+// decoding the encoded struct descriptions, comparing an old SDNA
+// against the current one, reconstructing struct data field by field
+// across versions (including 32/64-bit pointer conversion and
+// primitive casts), encoding a subset SDNA for writing, alias
+// (renamed) name views, version-patch helpers, pointer gathering and
+// struct printing.
+//
+// SDNA blob layout: `SDNA`, then `NAME` (member names), `TYPE` (type
+// names), `TLEN` (type sizes as `short`s) and `STRC` (struct
+// definitions as short index pairs), each section 4-byte aligned.
+// Integers are stored in native endianness, as upstream.
+//
+// Self-contained: SDNA record types, rename tables and member-name
+// helpers are duplicated locally. Ownership replaces upstream's
+// borrowed pointers into the blob: names and structs are owned.
 
 use std::collections::{HashMap, HashSet};
 use std::io::Write;

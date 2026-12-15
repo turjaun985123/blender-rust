@@ -1,16 +1,16 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_scene_enums.h` (DNA data definitions).
-//!
-//! Field order and the explicit `_pad*` members mirror the C++ structs
-//! exactly: DNA layout is part of the .blend file format, so these types
-//! are `#[repr(C)]` and padding is preserved rather than recomputed.
-//! Pointer fields stay raw pointers (non-owning, as in DNA; null by
-//! default), char buffers stay fixed-size `[i8; N]` arrays, and C++
-//! flag/plain enums become transparent newtypes over their DNA integer
-//! type so flag combinations and values read from older files remain
-//! representable. Neighbour types used by value are duplicated locally
-//! (marked as such) until module wiring dedupes them; pointer-only
-//! neighbours are opaque. Deprecated DNA members kept under
-//! `DNA_DEPRECATED_ALLOW` in C++ are included so old files can be read.
+// Rust port of Blender's `source/blender/makesdna/DNA_scene_enums.h` (DNA data definitions).
+//
+// Field order and the explicit `_pad*` members mirror the C++ structs
+// exactly: DNA layout is part of the .blend file format, so these types
+// are `#[repr(C)]` and padding is preserved rather than recomputed.
+// Pointer fields stay raw pointers (non-owning, as in DNA; null by
+// default), char buffers stay fixed-size `[i8; N]` arrays, and C++
+// flag/plain enums become transparent newtypes over their DNA integer
+// type so flag combinations and values read from older files remain
+// representable. Neighbour types used by value are duplicated locally
+// (marked as such) until module wiring dedupes them; pointer-only
+// neighbours are opaque. Deprecated DNA members kept under
+// `DNA_DEPRECATED_ALLOW` in C++ are included so old files can be read.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_scene_enums.h";

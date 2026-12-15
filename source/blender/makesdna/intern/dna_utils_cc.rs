@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_utils.cc`.
-//!
-//! Utilities shared by the stand-alone `makesdna` tool and Blender:
-//! member-name parsing/manipulation, rename-map construction from
-//! `dna_rename_defs.h`, the legacy struct-name hack, and the internal
-//! byte-copy helpers. Self-contained: neighbour types and the rename
-//! tables are duplicated locally.
+// Rust port of upstream `source/blender/makesdna/intern/dna_utils.cc`.
+//
+// Utilities shared by the stand-alone `makesdna` tool and Blender:
+// member-name parsing/manipulation, rename-map construction from
+// `dna_rename_defs.h`, the legacy struct-name hack, and the internal
+// byte-copy helpers. Self-contained: neighbour types and the rename
+// tables are duplicated locally.
 
 use std::collections::HashMap;
 

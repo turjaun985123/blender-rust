@@ -1,14 +1,14 @@
-//! Rust port of `source/blender/makesdna/DNA_colorband_types.h` (Blender makesdna DNA definitions).
-//!
-//! Data definitions only: struct field order, names, types, padding fields,
-//! default values and enum/flag values follow the original so layouts stay
-//! .blend-compatible on 64-bit. Pointers become owning `Option<Box<T>>`
-//! handles (raw pointers for `void *` / `char *`); flag enums with bitwise
-//! operators become transparent wrapper structs so combinations are valid
-//! values. Neighbour types used by value are duplicated locally; pointer-only
-//! neighbours are opaque handles. C++ defaulted copy/constructors from
-//! DNA_DEFINE_CXX_METHODS are covered by `Default`/`Clone` derives/impls.
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+// Rust port of `source/blender/makesdna/DNA_colorband_types.h` (Blender makesdna DNA definitions).
+//
+// Data definitions only: struct field order, names, types, padding fields,
+// default values and enum/flag values follow the original so layouts stay
+// .blend-compatible on 64-bit. Pointers become owning `Option<Box<T>>`
+// handles (raw pointers for `void *` / `char *`); flag enums with bitwise
+// operators become transparent wrapper structs so combinations are valid
+// values. Neighbour types used by value are duplicated locally; pointer-only
+// neighbours are opaque handles. C++ defaulted copy/constructors from
+// DNA_DEFINE_CXX_METHODS are covered by `Default`/`Clone` derives/impls.
+// #![allow(non_camel_case_types, non_snake_case, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_colorband_types.h";
 pub const ORIGINAL_LINES: usize = 80;

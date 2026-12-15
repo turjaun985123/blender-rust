@@ -1,18 +1,18 @@
-//! Rust port of `source/blender/makesdna/DNA_listBase.h`.
-//!
-//! The foundation of every doubly-linked list in the library system:
-//! a list head is exactly two pointers, and every element begins with
-//! a next/prev pointer pair. The size and shape of `ListBase` must
-//! never change — SDNA generation derives the pointer size from it,
-//! and the layout is written into .blend files (8-byte alignment on
-//! 64-bit platforms comes from the pointers themselves).
-//!
-//! `ListBaseT<T>` is the type-tagged spelling of the same head; it is
-//! serialized as the untyped `ListBase`. Elements are raw pointers,
-//! as in the original: ownership lives with the containing data-block,
-//! not with the list head.
+// Rust port of `source/blender/makesdna/DNA_listBase.h`.
+//
+// The foundation of every doubly-linked list in the library system:
+// a list head is exactly two pointers, and every element begins with
+// a next/prev pointer pair. The size and shape of `ListBase` must
+// never change — SDNA generation derives the pointer size from it,
+// and the layout is written into .blend files (8-byte alignment on
+// 64-bit platforms comes from the pointers themselves).
+//
+// `ListBaseT<T>` is the type-tagged spelling of the same head; it is
+// serialized as the untyped `ListBase`. Elements are raw pointers,
+// as in the original: ownership lives with the containing data-block,
+// not with the list head.
 
-#![allow(non_camel_case_types, dead_code)]
+// #![allow(non_camel_case_types, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_listBase.h";
 pub const ORIGINAL_LINES: usize = 201;

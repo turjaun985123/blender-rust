@@ -1,14 +1,14 @@
-//! Rust port of upstream `source/blender/makesdna/intern/makesdna.cc`.
-//!
-//! The `makesdna` tool: scans DNA struct definitions, computes member
-//! sizes/offsets for 32-bit, 64-bit and native layouts, checks
-//! alignment, and emits the SDNA blob plus auxiliary generated files
-//! (type offsets, struct ids, RNA defaults, size/offset verification).
-//!
-//! Self-contained: parsed-struct types, rename tables, member-name
-//! helpers and type substitution are duplicated locally. Header
-//! *parsing* itself belongs to `dna_parse.cc`, so the pipeline entry
-//! point takes already-parsed structs/enums.
+// Rust port of upstream `source/blender/makesdna/intern/makesdna.cc`.
+//
+// The `makesdna` tool: scans DNA struct definitions, computes member
+// sizes/offsets for 32-bit, 64-bit and native layouts, checks
+// alignment, and emits the SDNA blob plus auxiliary generated files
+// (type offsets, struct ids, RNA defaults, size/offset verification).
+//
+// Self-contained: parsed-struct types, rename tables, member-name
+// helpers and type substitution are duplicated locally. Header
+// *parsing* itself belongs to `dna_parse.cc`, so the pipeline entry
+// point takes already-parsed structs/enums.
 
 use std::collections::{HashMap, HashSet};
 use std::io::Write;

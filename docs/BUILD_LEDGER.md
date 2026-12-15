@@ -42,3 +42,11 @@ duplicate types do not collide during measurement and fixing.
 | 2026-12-15 | e876cd33 | 49573862919 | cargo test | 4 compile errors, 1 file | 70 | 1 | failure — delaunay subject: `.sign()` vs sign field, borrow in gcd shift; check green |
 | 2026-12-15 | 4c9e2005 | 49574205371 | cargo test | root 347/347, intern 283/283, test-files 1812/1839 (54 ignored, 24.3s) | 74 | | failure — delaunay hang fixed; 27 failures in test-files: matrix x6, interp x5, rotation_types x4, delaunay two_face2 x2, index_mask_expression x2, math_base x2, ghash, math_color, math_geom_hh, math_rotation, task_graph, unique_sorted_indices |
 | 2026-12-15 | 14cc210a | 49575790448 | cargo test | 5 compile errors, 2 files | 70 | 2 | failure — test fn names shadow subject fns (math_color), ghash borrow in drain loop; check green |
+| 2026-12-15 | 900afc8d | 49576246356 | cargo check + test | 0 errors | 33/74 | 0 | **success — blenlib GREEN: check 0, tests 347+283+1839=2469 passed, 54 ignored** |
+
+## makesdna (114 files, source/blender/makesdna)
+
+Wired 2026-12-15 after blenlib green. Pre-wiring: 1,136 `//!` lines and 83 mid-file `#![allow]` inner attributes converted to comments (tools/fix_inner_doc.py). Isolated crate `crates/makesdna`.
+
+| Date | Commit | CI run | Command | Errors | Warnings | Files | Verdict |
+|---|---|---|---|---|---|---|---|

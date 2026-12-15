@@ -1,11 +1,11 @@
-//! Rust port of `source/blender/makesdna/CMakeLists.txt`.
-//!
-//! The original is a 10-line CMake fragment: it propagates the
-//! `WITH_FREESTYLE` compile definition when Freestyle support is enabled
-//! and recurses into the `intern` and `tests` subdirectories. There is no
-//! library target here; the actual makesdna target is defined under
-//! `intern`. This port records that build structure as data so the Rust
-//! tree can mirror it.
+// Rust port of `source/blender/makesdna/CMakeLists.txt`.
+//
+// The original is a 10-line CMake fragment: it propagates the
+// `WITH_FREESTYLE` compile definition when Freestyle support is enabled
+// and recurses into the `intern` and `tests` subdirectories. There is no
+// library target here; the actual makesdna target is defined under
+// `intern`. This port records that build structure as data so the Rust
+// tree can mirror it.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/CMakeLists.txt";
 pub const ORIGINAL_LINES: usize = 10;

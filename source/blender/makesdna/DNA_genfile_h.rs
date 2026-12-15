@@ -1,17 +1,17 @@
-//! Rust port of `source/blender/makesdna/DNA_genfile.h`.
-//!
-//! This header declares the SDNA (struct DNA) machinery used by the
-//! .blend file reader/writer: the primitive type tags, the built-in
-//! type table, and the functions that decode, compare, look up and
-//! reconstruct structs from an encoded SDNA block. The implementations
-//! live in the corresponding .cc file, so here the declarations are
-//! represented faithfully as data definitions plus function-pointer
-//! type aliases with the same signatures; `DNAstr`/`DNAlen` (the
-//! prebuilt SDNA blob for the current Blender version, generated at
-//! build time) are represented by the `CurrentSdna` descriptor a
-//! provider fills in.
+// Rust port of `source/blender/makesdna/DNA_genfile.h`.
+//
+// This header declares the SDNA (struct DNA) machinery used by the
+// .blend file reader/writer: the primitive type tags, the built-in
+// type table, and the functions that decode, compare, look up and
+// reconstruct structs from an encoded SDNA block. The implementations
+// live in the corresponding .cc file, so here the declarations are
+// represented faithfully as data definitions plus function-pointer
+// type aliases with the same signatures; `DNAstr`/`DNAlen` (the
+// prebuilt SDNA blob for the current Blender version, generated at
+// build time) are represented by the `CurrentSdna` descriptor a
+// provider fills in.
 
-#![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
+// #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_genfile.h";
 pub const ORIGINAL_LINES: usize = 286;

@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/makesdna/tests/CMakeLists.txt`.
-//!
-//! Build description for the makesdna test: when GoogleTest support is
-//! enabled, the `makesdna` tool is run over `dna/dna_test.h` to
-//! generate the test SDNA sources, which are then compiled into a test
-//! executable. This port represents that configuration as data plus a
-//! builder for the generation command; it does not drive CMake.
+// Rust port of upstream `source/blender/makesdna/tests/CMakeLists.txt`.
+//
+// Build description for the makesdna test: when GoogleTest support is
+// enabled, the `makesdna` tool is run over `dna/dna_test.h` to
+// generate the test SDNA sources, which are then compiled into a test
+// executable. This port represents that configuration as data plus a
+// builder for the generation command; it does not drive CMake.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/tests/CMakeLists.txt";
 pub const ORIGINAL_LINES: usize = 64;

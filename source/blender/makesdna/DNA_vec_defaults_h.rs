@@ -1,12 +1,12 @@
-//! Rust port of upstream Blender file `source/blender/makesdna/DNA_vec_defaults.h` (DNA type definitions).
-//!
-//! Field order and types mirror the original so the .blend DNA layout
-//! stays recognizable: `#[repr(C)]` structs, fixed arrays, raw pointers
-//! for runtime links (never serialized as-is), enums as their underlying
-//! integer type plus named constants holding the serialized values.
-//! `char` arrays are byte arrays (`[u8; N]`), as in the file format.
+// Rust port of upstream Blender file `source/blender/makesdna/DNA_vec_defaults.h` (DNA type definitions).
+//
+// Field order and types mirror the original so the .blend DNA layout
+// stays recognizable: `#[repr(C)]` structs, fixed arrays, raw pointers
+// for runtime links (never serialized as-is), enums as their underlying
+// integer type plus named constants holding the serialized values.
+// `char` arrays are byte arrays (`[u8; N]`), as in the file format.
 
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+// #![allow(non_camel_case_types, non_snake_case, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_vec_defaults.h";
 pub const ORIGINAL_LINES: u32 = 40;

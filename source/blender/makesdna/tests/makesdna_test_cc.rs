@@ -1,17 +1,17 @@
-//! Rust port of upstream `source/blender/makesdna/tests/makesdna_test.cc`.
-//!
-//! Tests for the SDNA generated from `dna/dna_test.h`: struct indices,
-//! struct sizes, member sizes and member offsets, including
-//! vector/matrix members (stored as C arrays) and enum members
-//! (stored as their underlying integer types).
-//!
-//! Upstream links the generated `test_dna.cc` blob (`test_DNAstr`)
-//! and decodes it with `DNA_sdna_from_data`. This file is
-//! self-contained, so it builds the equivalent blob itself (same
-//! structs, members, sizes and order makesdna would emit for
-//! `dna_test.h`, with static member names) and decodes it with a
-//! local minimal SDNA reader. The GoogleTest fixture becomes a plain
-//! setup function plus `#[cfg(test)]` tests.
+// Rust port of upstream `source/blender/makesdna/tests/makesdna_test.cc`.
+//
+// Tests for the SDNA generated from `dna/dna_test.h`: struct indices,
+// struct sizes, member sizes and member offsets, including
+// vector/matrix members (stored as C arrays) and enum members
+// (stored as their underlying integer types).
+//
+// Upstream links the generated `test_dna.cc` blob (`test_DNAstr`)
+// and decodes it with `DNA_sdna_from_data`. This file is
+// self-contained, so it builds the equivalent blob itself (same
+// structs, members, sizes and order makesdna would emit for
+// `dna_test.h`, with static member names) and decodes it with a
+// local minimal SDNA reader. The GoogleTest fixture becomes a plain
+// setup function plus `#[cfg(test)]` tests.
 
 use std::ffi::c_void;
 use std::mem::{offset_of, size_of};

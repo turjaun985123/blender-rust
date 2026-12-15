@@ -1,13 +1,13 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_sdna_type_ids.hh`.
-//!
-//! In C++ each DNA struct type has a generated `sdna_struct_id_get<T>()`
-//! specialisation returning an integer that is unique within one Blender
-//! build and indexes `SDNA.structs`. The generated table itself is produced
-//! by makesdna and is not part of this header, so this port provides the
-//! same lookup surface backed by an explicit registry: generated/wiring
-//! code registers each DNA struct type once (see
-//! [`register_sdna_struct_id`]), after which [`sdna_struct_id_get`] and
-//! [`sdna_struct_id_get_max`] behave like the C++ functions.
+// Rust port of Blender's `source/blender/makesdna/DNA_sdna_type_ids.hh`.
+//
+// In C++ each DNA struct type has a generated `sdna_struct_id_get<T>()`
+// specialisation returning an integer that is unique within one Blender
+// build and indexes `SDNA.structs`. The generated table itself is produced
+// by makesdna and is not part of this header, so this port provides the
+// same lookup surface backed by an explicit registry: generated/wiring
+// code registers each DNA struct type once (see
+// [`register_sdna_struct_id`]), after which [`sdna_struct_id_get`] and
+// [`sdna_struct_id_get_max`] behave like the C++ functions.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_sdna_type_ids.hh";

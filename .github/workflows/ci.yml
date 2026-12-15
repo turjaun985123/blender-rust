@@ -38,3 +38,18 @@ jobs:
       - name: cargo test blenlib test files
         if: ${{ !cancelled() }}
         run: timeout 8m python3 -u tools/ci_check.py blenlib-test-files -- test --release --manifest-path crates/blenlib/Cargo.toml -- --nocapture tests__
+  makesdna:
+    name: makesdna check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+      - name: cargo check makesdna (error-counted)
+        run: python3 -u tools/ci_check.py makesdna-check -- check --manifest-path crates/makesdna/Cargo.toml
+      - name: cargo test makesdna root modules
+        run: timeout 8m python3 -u tools/ci_check.py makesdna-test-root -- test --release --manifest-path crates/makesdna/Cargo.toml -- --nocapture --skip intern__ --skip tests__
+      - name: cargo test makesdna intern+tests modules
+        if: ${{ !cancelled() }}
+        run: timeout 8m python3 -u tools/ci_check.py makesdna-test-rest -- test --release --manifest-path crates/makesdna/Cargo.toml -- --nocapture --skip dna_

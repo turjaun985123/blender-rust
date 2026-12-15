@@ -1,9 +1,9 @@
-//! Rust port of upstream `source/blender/makesdna/tests/dna/dna_test.h`.
-//!
-//! DNA definitions used only by the makesdna test. Layout is part of
-//! the contract (`.blend` serialization), so every struct is
-//! `#[repr(C)]`, field order and explicit `_pad` members are kept, and
-//! sizes/offsets are asserted in the tests below.
+// Rust port of upstream `source/blender/makesdna/tests/dna/dna_test.h`.
+//
+// DNA definitions used only by the makesdna test. Layout is part of
+// the contract (`.blend` serialization), so every struct is
+// `#[repr(C)]`, field order and explicit `_pad` members are kept, and
+// sizes/offsets are asserted in the tests below.
 
 use std::ffi::c_void;
 

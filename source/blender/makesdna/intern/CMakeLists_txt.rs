@@ -1,14 +1,14 @@
-//! Rust port of upstream Blender file `source/blender/makesdna/intern/CMakeLists.txt`.
-//!
-//! The original is build-system logic, so this port captures it as data:
-//! include directories, linked libraries, source lists, the generated
-//! DNA files, and the three build targets (the `makesdna` code generator
-//! executable plus the `bf_dna`, `bf_dna_defaults` and `bf_dna_blenlib`
-//! libraries), including the conditional pieces (ASAN thread sources,
-//! `HAVE_MALLOC_STATS_H`). A future Rust build driver can consume these
-//! tables directly; nothing here invokes CMake.
+// Rust port of upstream Blender file `source/blender/makesdna/intern/CMakeLists.txt`.
+//
+// The original is build-system logic, so this port captures it as data:
+// include directories, linked libraries, source lists, the generated
+// DNA files, and the three build targets (the `makesdna` code generator
+// executable plus the `bf_dna`, `bf_dna_defaults` and `bf_dna_blenlib`
+// libraries), including the conditional pieces (ASAN thread sources,
+// `HAVE_MALLOC_STATS_H`). A future Rust build driver can consume these
+// tables directly; nothing here invokes CMake.
 
-#![allow(dead_code)]
+// #![allow(dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/intern/CMakeLists.txt";
 pub const ORIGINAL_LINES: u32 = 187;

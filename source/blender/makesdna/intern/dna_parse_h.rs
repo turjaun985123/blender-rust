@@ -1,10 +1,10 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_parse.h`.
-//!
-//! Declarations for the DNA header parser used by the `makesdna` tool:
-//! the parsed-struct/enum records plus the three entry points. The
-//! implementations live in the `dna_parse.cc` port; this file is
-//! self-contained, so the entry points are expressed as a trait that an
-//! implementation (or a test double) can provide.
+// Rust port of upstream `source/blender/makesdna/intern/dna_parse.h`.
+//
+// Declarations for the DNA header parser used by the `makesdna` tool:
+// the parsed-struct/enum records plus the three entry points. The
+// implementations live in the `dna_parse.cc` port; this file is
+// self-contained, so the entry points are expressed as a trait that an
+// implementation (or a test double) can provide.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/intern/dna_parse.h";
 pub const ORIGINAL_LINES: usize = 57;

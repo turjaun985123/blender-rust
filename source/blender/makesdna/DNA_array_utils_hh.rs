@@ -1,14 +1,14 @@
-//! Rust port of `source/blender/makesdna/DNA_array_utils.hh`.
-//!
-//! Helpers for arrays stored inside DNA structs. In the original these
-//! operate on a raw `T **` plus a separate element count (and optionally
-//! an active index), reallocating through Blender's guarded allocator and
-//! calling a caller-supplied destructor for removed elements, because DNA
-//! structs are trivial types whose elements may still need semantic
-//! cleanup. Here the same operations work on a `Vec<T>` plus an optional
-//! active index; the destructor callback is kept so callers can run the
-//! same per-element cleanup before an element disappears. Element order
-//! of the survivors is preserved exactly as in the original.
+// Rust port of `source/blender/makesdna/DNA_array_utils.hh`.
+//
+// Helpers for arrays stored inside DNA structs. In the original these
+// operate on a raw `T **` plus a separate element count (and optionally
+// an active index), reallocating through Blender's guarded allocator and
+// calling a caller-supplied destructor for removed elements, because DNA
+// structs are trivial types whose elements may still need semantic
+// cleanup. Here the same operations work on a `Vec<T>` plus an optional
+// active index; the destructor callback is kept so callers can run the
+// same per-element cleanup before an element disappears. Element order
+// of the survivors is preserved exactly as in the original.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_array_utils.hh";
 pub const ORIGINAL_LINES: usize = 129;

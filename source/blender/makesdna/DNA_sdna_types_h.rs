@@ -1,13 +1,13 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_sdna_types.h`.
-//!
-//! These types describe the SDNA reflection data stored in a .blend file:
-//! type names and sizes, struct definitions, and member names. The two
-//! small view structs keep their exact C++ layout (`#[repr(C)]`, including
-//! the flexible array member). The owning `SDNA` container maps Blender's
-//! `Array`/`Vector`/`Map`/`StringRef` onto `Vec`/`HashMap`/`&'static str`;
-//! in C++ the string views borrow from the encoded data buffer, so the
-//! `'static` here is a lifetime erasure the caller must honour by keeping
-//! the buffer alive (see `SDNA::data`).
+// Rust port of Blender's `source/blender/makesdna/DNA_sdna_types.h`.
+//
+// These types describe the SDNA reflection data stored in a .blend file:
+// type names and sizes, struct definitions, and member names. The two
+// small view structs keep their exact C++ layout (`#[repr(C)]`, including
+// the flexible array member). The owning `SDNA` container maps Blender's
+// `Array`/`Vector`/`Map`/`StringRef` onto `Vec`/`HashMap`/`&'static str`;
+// in C++ the string views borrow from the encoded data buffer, so the
+// `'static` here is a lifetime erasure the caller must honour by keeping
+// the buffer alive (see `SDNA::data`).
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_sdna_types.h";

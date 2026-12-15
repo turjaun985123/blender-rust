@@ -1,11 +1,11 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_parse.cc`.
-//!
-//! Parser for DNA header files used by `makesdna`. It understands the
-//! basic subset of C/C++ needed for struct and member declarations;
-//! code inside `#ifdef __cplusplus` blocks is skipped so more advanced
-//! C++ never has to be parsed. Self-contained: neighbour types from
-//! `dna_parse.h` and the member-id helper from `dna_utils` are
-//! duplicated locally.
+// Rust port of upstream `source/blender/makesdna/intern/dna_parse.cc`.
+//
+// Parser for DNA header files used by `makesdna`. It understands the
+// basic subset of C/C++ needed for struct and member declarations;
+// code inside `#ifdef __cplusplus` blocks is skipped so more advanced
+// C++ never has to be parsed. Self-contained: neighbour types from
+// `dna_parse.h` and the member-id helper from `dna_utils` are
+// duplicated locally.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicI32, Ordering};

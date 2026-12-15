@@ -1,13 +1,13 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_utils.h`.
-//!
-//! Shared declarations for DNA member-name handling and rename maps.
-//! Terminology used throughout: a *full* member name includes pointer
-//! prefixes and array suffixes (`*var[3]`), while the *member id* is the
-//! bare identifier (`var`). "Static" names are the ones stored in
-//! blend-files; "alias" names are the current C++ source names.
-//!
-//! Implementations live in the `dna_utils.cc` port; this file is
-//! self-contained, so the free functions are expressed as a trait.
+// Rust port of upstream `source/blender/makesdna/intern/dna_utils.h`.
+//
+// Shared declarations for DNA member-name handling and rename maps.
+// Terminology used throughout: a *full* member name includes pointer
+// prefixes and array suffixes (`*var[3]`), while the *member id* is the
+// bare identifier (`var`). "Static" names are the ones stored in
+// blend-files; "alias" names are the current C++ source names.
+//
+// Implementations live in the `dna_utils.cc` port; this file is
+// self-contained, so the free functions are expressed as a trait.
 
 use std::collections::HashMap;
 

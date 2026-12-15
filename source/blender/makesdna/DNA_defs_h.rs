@@ -1,14 +1,14 @@
-//! Rust port of `source/blender/makesdna/DNA_defs.h`.
-//!
-//! The original header is mostly preprocessor machinery: deprecation
-//! markers, a macro that injects shallow-copy/zero-initialise operations
-//! into every DNA struct, and the tag/wrapper types those operations use.
-//! In Rust the deprecation markers map to `#[deprecated]` (noted below),
-//! and the injected operations map to the generic helpers in this file:
-//! a DNA struct opts in simply by being `Copy` (plain-old-data layout),
-//! which is what makes a byte-for-byte shallow copy meaningful.
+// Rust port of `source/blender/makesdna/DNA_defs.h`.
+//
+// The original header is mostly preprocessor machinery: deprecation
+// markers, a macro that injects shallow-copy/zero-initialise operations
+// into every DNA struct, and the tag/wrapper types those operations use.
+// In Rust the deprecation markers map to `#[deprecated]` (noted below),
+// and the injected operations map to the generic helpers in this file:
+// a DNA struct opts in simply by being `Copy` (plain-old-data layout),
+// which is what makes a byte-for-byte shallow copy meaningful.
 
-#![allow(non_camel_case_types, dead_code)]
+// #![allow(non_camel_case_types, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_defs.h";
 pub const ORIGINAL_LINES: usize = 170;

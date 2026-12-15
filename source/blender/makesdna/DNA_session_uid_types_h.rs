@@ -1,9 +1,9 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_session_uid_types.h`.
-//!
-//! A session UID is a DNA struct rather than a bare integer so that more
-//! bits can be added later (for example a second 64-bit word) without
-//! changing every use site; makesdna also does not recognise custom types
-//! as DNA members. Layout is `#[repr(C)]` and matches the C++ struct.
+// Rust port of Blender's `source/blender/makesdna/DNA_session_uid_types.h`.
+//
+// A session UID is a DNA struct rather than a bare integer so that more
+// bits can be added later (for example a second 64-bit word) without
+// changing every use site; makesdna also does not recognise custom types
+// as DNA members. Layout is `#[repr(C)]` and matches the C++ struct.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_session_uid_types.h";

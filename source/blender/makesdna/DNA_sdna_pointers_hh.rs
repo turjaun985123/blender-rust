@@ -1,11 +1,11 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_sdna_pointers.hh`.
-//!
-//! Computes, for every DNA struct, the byte offsets at which pointer
-//! members live (including pointers inside nested by-value structs and
-//! arrays of them). The gathering logic mirrors the C++ implementation in
-//! `dna_genfile.cc`. The `SDNA` model below is a local duplicate of the
-//! reflection data from `DNA_sdna_types.h`, reduced to the fields this
-//! computation reads, so the file is self-contained until module wiring.
+// Rust port of Blender's `source/blender/makesdna/DNA_sdna_pointers.hh`.
+//
+// Computes, for every DNA struct, the byte offsets at which pointer
+// members live (including pointers inside nested by-value structs and
+// arrays of them). The gathering logic mirrors the C++ implementation in
+// `dna_genfile.cc`. The `SDNA` model below is a local duplicate of the
+// reflection data from `DNA_sdna_types.h`, reduced to the fields this
+// computation reads, so the file is self-contained until module wiring.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_sdna_pointers.hh";

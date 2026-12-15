@@ -1,13 +1,13 @@
-//! Rust port of Blender's `source/blender/makesdna/DNA_print.hh`.
-//!
-//! Debug printing of DNA struct contents using SDNA reflection data,
-//! mainly for observing what is written to a .blend file. The printing
-//! logic mirrors the C++ implementation in `dna_genfile.cc`. The `SDNA`
-//! model below is a local duplicate of the reflection data from
-//! `DNA_sdna_types.h`, reduced to the fields printing reads, so the file
-//! is self-contained until module wiring. Reading member values out of
-//! raw memory is inherently unsafe in the same way as in C++: the caller
-//! guarantees `data` points to `element_num` values of the named struct.
+// Rust port of Blender's `source/blender/makesdna/DNA_print.hh`.
+//
+// Debug printing of DNA struct contents using SDNA reflection data,
+// mainly for observing what is written to a .blend file. The printing
+// logic mirrors the C++ implementation in `dna_genfile.cc`. The `SDNA`
+// model below is a local duplicate of the reflection data from
+// `DNA_sdna_types.h`, reduced to the fields printing reads, so the file
+// is self-contained until module wiring. Reading member values out of
+// raw memory is inherently unsafe in the same way as in C++: the caller
+// guarantees `data` points to `element_num` values of the named struct.
 
 /// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_print.hh";

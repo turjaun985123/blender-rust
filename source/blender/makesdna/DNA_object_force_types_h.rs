@@ -1,13 +1,13 @@
-//! Rust port of upstream Blender DNA header `DNA_object_force_types.h` (makesdna).
-//!
-//! DNA structs are the on-disk `.blend` data definitions: field order and the
-//! explicit `_pad` members are preserved, and `#[repr(C)]` is used so layout
-//! intent (alignment/padding) matches the C++ definition. C++ pointers become
-//! `Option<Box<..>>` handles (`None` for null); in a `.blend` file these are
-//! stored as remapped addresses, not inline data. Enums are transparent
-//! newtypes over their C++ underlying type so flag combinations and values
-//! without a named variant stay representable, exactly as in C++.
-#![allow(non_camel_case_types, non_snake_case, dead_code)]
+// Rust port of upstream Blender DNA header `DNA_object_force_types.h` (makesdna).
+//
+// DNA structs are the on-disk `.blend` data definitions: field order and the
+// explicit `_pad` members are preserved, and `#[repr(C)]` is used so layout
+// intent (alignment/padding) matches the C++ definition. C++ pointers become
+// `Option<Box<..>>` handles (`None` for null); in a `.blend` file these are
+// stored as remapped addresses, not inline data. Enums are transparent
+// newtypes over their C++ underlying type so flag combinations and values
+// without a named variant stay representable, exactly as in C++.
+// #![allow(non_camel_case_types, non_snake_case, dead_code)]
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/DNA_object_force_types.h";
 pub const ORIGINAL_LINES: usize = 415;

@@ -1,32 +1,32 @@
-//! Rust port of upstream `source/blender/makesdna/intern/dna_rename_defs.h`.
-//!
-//! This header exists only to define blend-file storage names. It lets
-//! structs and members be renamed in the C++ source without breaking
-//! file compatibility: the *old* (static) name is what is written into
-//! the SDNA blob, the *new* (alias) name is what current code uses.
-//!
-//! Rules carried over from upstream, in my own words:
-//! - When renaming a member of a renamed struct, refer to the newer
-//!   struct name.
-//! - Entries here only affect generated `makesdna`/`makesrna` output;
-//!   they do not change runtime layout.
-//! - Re-renaming something is done by editing the existing entry; the
-//!   intermediate name was never written to disk.
-//! - A new name must not be the old name of another struct, or of
-//!   another member in the same struct (`makesdna` errors, apart from
-//!   a small known-collisions list).
-//! - Old names are not sanity-checked anywhere else, so a typo here
-//!   silently breaks backwards and forwards compatibility.
-//! - Old names may also appear as strings in versioning code, which
-//!   must be updated together with this table.
-//! - Before editing, hash the generated `dna.cc` and compare after the
-//!   edit to prove the DNA itself is unchanged.
-//!
-//! Upstream has no include guard on purpose: the file is included
-//! several times with different macro definitions. Here the two macro
-//! kinds become two constant tables, in upstream (sorted) order. The
-//! trailing `wmWindow.global_areas` entry is kept last, as upstream,
-//! because old versions crash on a non-null `global_areas`.
+// Rust port of upstream `source/blender/makesdna/intern/dna_rename_defs.h`.
+//
+// This header exists only to define blend-file storage names. It lets
+// structs and members be renamed in the C++ source without breaking
+// file compatibility: the *old* (static) name is what is written into
+// the SDNA blob, the *new* (alias) name is what current code uses.
+//
+// Rules carried over from upstream, in my own words:
+// - When renaming a member of a renamed struct, refer to the newer
+//   struct name.
+// - Entries here only affect generated `makesdna`/`makesrna` output;
+//   they do not change runtime layout.
+// - Re-renaming something is done by editing the existing entry; the
+//   intermediate name was never written to disk.
+// - A new name must not be the old name of another struct, or of
+//   another member in the same struct (`makesdna` errors, apart from
+//   a small known-collisions list).
+// - Old names are not sanity-checked anywhere else, so a typo here
+//   silently breaks backwards and forwards compatibility.
+// - Old names may also appear as strings in versioning code, which
+//   must be updated together with this table.
+// - Before editing, hash the generated `dna.cc` and compare after the
+//   edit to prove the DNA itself is unchanged.
+//
+// Upstream has no include guard on purpose: the file is included
+// several times with different macro definitions. Here the two macro
+// kinds become two constant tables, in upstream (sorted) order. The
+// trailing `wmWindow.global_areas` entry is kept last, as upstream,
+// because old versions crash on a non-null `global_areas`.
 
 pub const ORIGINAL_PATH: &str = "source/blender/makesdna/intern/dna_rename_defs.h";
 pub const ORIGINAL_LINES: usize = 336;
