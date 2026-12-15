@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `extern/gmock/src/gmock-all.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `extern/gmock/src/gmock-all.cc` (vendored GoogleTest/GoogleMock).
+//! Third-party license: BSD-3-Clause (Google LLC) — see upstream LICENSE.
+//! Upstream commit: 7d892b4e. Original 46 lines.
+//! Self-contained; not yet module-wired. No verbatim C++ copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/gmock/src/gmock-all.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 46;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+//! Amalgamated translation unit: in C++ it #includes every gmock .cc.
+//! In Rust the modules are separate files; this records the manifest.
+pub const AMALGAMATED_SOURCES: &[&str] = &[
+ "gmock-cardinalities.cc","gmock-internal-utils.cc","gmock-matchers.cc",
+ "gmock-spec-builders.cc","gmock.cc"];
+pub fn amalgamated_source_count()->usize{AMALGAMATED_SOURCES.len()}
+pub fn includes_source(name:&str)->bool{AMALGAMATED_SOURCES.contains(&name)}
+#[cfg(test)] mod tests{use super::*;#[test]fn manifest(){assert_eq!(amalgamated_source_count(),5);assert!(includes_source("gmock.cc"));}}

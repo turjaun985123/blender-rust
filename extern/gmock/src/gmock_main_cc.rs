@@ -1,20 +1,21 @@
-//! Scaffold stub for upstream Blender file `extern/gmock/src/gmock_main.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `extern/gmock/src/gmock_main.cc` (vendored GoogleTest/GoogleMock).
+//! Third-party license: BSD-3-Clause (Google LLC) — see upstream LICENSE.
+//! Upstream commit: 7d892b4e. Original 73 lines.
+//! Self-contained; not yet module-wired. No verbatim C++ copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/gmock/src/gmock_main.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 73;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] setup
-// - [ ] _tmain
-// - [ ] main
+//! gmock_main: InitGoogleMock + RUN_ALL_TESTS entry point analogue.
+#[derive(Clone,Debug,Default)] pub struct MainConfig{pub verbose:String,pub filter:String}
+pub fn parse_main_args(args:&[String])->MainConfig{
+ let mut c=MainConfig::default();
+ for a in args{
+  if let Some(v)=a.strip_prefix("--gmock_verbose="){c.verbose=v.into();}
+  if let Some(v)=a.strip_prefix("--gtest_filter="){c.filter=v.into();} }
+ c}
+/// Returns process exit code: 0 iff all `results` passed.
+pub fn run_all_tests(results:&[bool])->i32{if results.iter().all(|&r|r){0}else{1}}
+pub fn main_exit_code(args:&[String],results:&[bool])->i32{let _=parse_main_args(args);run_all_tests(results)}
+#[cfg(test)] mod tests{use super::*;#[test]fn main_code(){assert_eq!(run_all_tests(&[true,true]),0);assert_eq!(run_all_tests(&[true,false]),1);}}

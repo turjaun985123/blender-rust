@@ -1,18 +1,13 @@
-//! Scaffold stub for upstream Blender file `extern/gtest/include/gtest/internal/custom/gtest.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Port of upstream Blender file `extern/gtest/include/gtest/internal/custom/gtest.h` (vendored GoogleTest/GoogleMock).
+//! Third-party license: BSD-3-Clause (Google LLC) — see upstream LICENSE.
+//! Upstream commit: 7d892b4e. Original 37 lines.
+//! Self-contained; not yet module-wired. No verbatim C++ copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "extern/gtest/include/gtest/internal/custom/gtest.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 37;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+//! Custom gtest header: empty upstream customization point.
+pub const CUSTOM_GTEST_OVERRIDES: &[&str] = &[];
+pub fn has_custom_gtest_overrides()->bool{!CUSTOM_GTEST_OVERRIDES.is_empty()}
+#[cfg(test)] mod tests{use super::*;#[test]fn custom(){assert!(!has_custom_gtest_overrides());}}
