@@ -50,7 +50,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | extern (Wave 24) | 41 | 63 | 1190 | 32,731 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c, EXT5 toml11, EXT6 rangetree/renderdoc/tinygltf, EXT7 quadriflow/rangetree, EXT8 |
 
-| intern/cycles (Wave 22) | 167 | 118 | 654 | 44,505 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8 |
+| intern/cycles (Wave 22) | 180 | 133 | 626 | 51,112 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph, CYC7 scene hair/image/light/mesh, CYC8, CYC9 |
 
 | source/blender/windowmanager (Wave 14) | 27 | 54 | 0 | 35,845 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture, WM5 gizmo/wm_cursors/dragdrop, WM6 (8, module complete) |
 
@@ -66,4 +66,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/ghost (Wave 23) | 22 | 38 | 92 | 7,500 | GH1 (36 window/XR), GH2 |
 
-Cumulative: 2678 written + 3657 written-partial + 5445 stub = 11,782.
+Cumulative: 2729 written + 3693 written-partial + 5358 stub = 11,782.
