@@ -1,18 +1,19 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_state.hh`.
+//! Declarations for `source/blender/python/gpu/gpu_py_state.hh`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime and any live backend are named omissions in `STATUS`; no
+//! upstream C++ is copied, only the public API shape and verified
+//! constants are reproduced.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_state.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+pub const INIT_SYMBOL: &str = "bpygpu_state_init";
+pub const MODULE_NAME: &str = "gpu.state";
+#[derive(Debug, Clone, PartialEq)]
+pub struct StateModuleDecl { pub name: &'static str }
+pub fn bpygpu_state_init() -> StateModuleDecl { StateModuleDecl { name: MODULE_NAME } }
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn decl() { assert_eq!(bpygpu_state_init().name, "gpu.state"); } }

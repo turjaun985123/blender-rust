@@ -1,19 +1,27 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/gpu/gpu_py_vertex_format.hh`.
+//! Declarations for `source/blender/python/gpu/gpu_py_vertex_format.hh`.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Python-bridge logic modelled over stand-in records. The CPython C-API
+//! runtime and any live backend are named omissions in `STATUS`; no
+//! upstream C++ is copied, only the public API shape and verified
+//! constants are reproduced.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/gpu/gpu_py_vertex_format.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 28;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/PyTypeObject creation, refcounting, argument parsing)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] BPyGPUVertFormat
+pub const TYPE_NAME: &str = "GPUVertFormat";
+pub const TYPE_SYMBOL: &str = "BPyGPUVertFormat_Type";
+/// `BPyGPUVertFormat { GPUVertFormat fmt; }` — stored by value, unlike the
+/// handle wrappers. The format record itself lives in the `.cc` unit;
+/// here only its identity (attribute count) is declared.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct BPyGpuVertFormat { pub attr_count: usize }
+impl BPyGpuVertFormat {
+    pub fn check(type_name: &str) -> bool { type_name == TYPE_NAME }
+}
+pub fn create_py_object(attr_count: usize) -> BPyGpuVertFormat {
+    BPyGpuVertFormat { attr_count }
+}
+#[cfg(test)]
+mod tests { use super::*;
+    #[test] fn decl() { assert_eq!(create_py_object(2).attr_count, 2); } }
