@@ -965,7 +965,17 @@ pub fn pose_channel_in_ik_chain(pose: &Pose, arm: &Armature, pchan_name: &str) -
             }
         }
         if let Some(bone) = pchan.bone_get(arm) {
-            for child in &bone.children {
+            // Upstream walks `bone->childbase`; this model also records
+            // the inverse `parent` link, so union both (deduped) rather
+            // than trusting only one side of the redundant pair.
+            let mut children: Vec<&str> = bone.children.iter().map(String::as_str).collect();
+            for other in &arm.bones {
+                if other.parent.as_deref() == Some(name) && !children.contains(&other.name.as_str())
+                {
+                    children.push(other.name.as_str());
+                }
+            }
+            for child in children {
                 if pose.channel_find_name(child).is_some()
                     && recurse(pose, arm, child, level + 1, depth + 1)
                 {

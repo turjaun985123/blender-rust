@@ -201,20 +201,24 @@ pub fn apply_vgroup(cloth: &mut Cloth, sim: &SimParams, coll: &CollParams,
     }
 }
 
-/// Direction from edge midpoint toward opposite face vertex, projected
-/// perpendicular to the edge (`cloth_bend_poly_dir` role).
+/// `cloth_bend_poly_dir`: normal of the triangle (edge[0], edge[1],
+/// centroid of the polygon). Here the polygon is the face triangle
+/// (edge[0], edge[1], opp), the only verts this model stores.
 pub fn bend_poly_dir(positions: &[Vec3], edge: [usize;2], opp: usize) -> Vec3 {
-    let mid = scale(add(positions[edge[0]], positions[edge[1]]), 0.5);
-    let e = normalize(sub(positions[edge[1]], positions[edge[0]]));
-    let d = sub(positions[opp], mid);
-    normalize(sub(d, scale(e, dot(d,e))))
+    let cent = scale(add(add(positions[edge[0]], positions[edge[1]]),
+                         positions[opp]), 1.0/3.0);
+    tri_normal(positions[edge[0]], positions[edge[1]], cent)
 }
-/// Dihedral rest angle of an angular bending spring.
+/// `cloth_spring_angle`: signed angle between the two face normals,
+/// atan2(sin, cos) about the edge vector ij-kl. Coplanar faces: 0.
 pub fn spring_angle(positions: &[Vec3], ij: usize, kl: usize,
                     pa: usize, pb: usize) -> f32 {
-    let da = bend_poly_dir(positions, [ij,kl], pa);
+    let da = bend_poly_dir(positions, [kl,ij], pa);
     let db = bend_poly_dir(positions, [ij,kl], pb);
-    dot(da,db).clamp(-1.0,1.0).acos()
+    let vec_e = normalize(sub(positions[ij], positions[kl]));
+    let cos = dot(da,db);
+    let sin = dot(cross(da,db), vec_e);
+    sin.atan2(cos)
 }
 
 fn ordered(a: usize, b: usize) -> (usize,usize) {
@@ -666,7 +670,13 @@ mod tests {
             .filter(|s| s.spring_type & CLOTH_SPRING_BENDING != 0
                         && s.pa.is_some()).collect();
         assert_eq!(bend.len(), 1);
-        assert!((bend[0].restang-std::f32::consts::PI).abs() < 1e-4);
+        // Upstream cloth_spring_angle is the signed angle between face
+        // normals (atan2), so coplanar tris have restang 0, not PI.
+        assert!(bend[0].restang.abs() < 1e-4, "{}", bend[0].restang);
+        // Folded 90 degrees about edge 0-1: signed +PI/2.
+        let folded = [[0.0,0.0,0.0],[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]];
+        let ang = spring_angle(&folded, 0, 1, 2, 3);
+        assert!((ang-std::f32::consts::FRAC_PI_2).abs() < 1e-5, "{ang}");
     }
     #[test]
     fn vgroup_pin_and_goal() {

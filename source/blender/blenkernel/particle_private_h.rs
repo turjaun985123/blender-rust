@@ -199,9 +199,10 @@ pub fn do_kink(
 
     // Kink direction: chosen axis, object-transformed, parent-rotated,
     // then made perpendicular to the strand tangent.
+    // Upstream `do_kink` starts from {1,0,0} and sets kink[axis] = 1
+    // (so axis 1/2 keep the x component); mirror that exactly.
     let mut kink = [1.0, 0.0, 0.0];
     if kink_type != PART_KINK_RADIAL {
-        kink = [0.0; 3];
         kink[axis.min(2)] = 1.0;
         if let Some(mat) = obmat {
             kink = mat3_transform(mat, kink);
@@ -223,16 +224,26 @@ pub fn do_kink(
             }
             add(result, scale(par_vec, -amplitude * t.sin()))
         }
-        PART_KINK_WAVE => add(state.co, scale(kink, amplitude * t.sin() * dt)),
+        PART_KINK_WAVE => {
+            // Upstream: full sine offset (dt only blends at the end),
+            // plus flat projections along kink and strand directions.
+            let mut result = add(state.co, scale(kink, amplitude * t.sin()));
+            if flat > 0.0 {
+                result = add(result, scale(project(par_vec, kink), flat));
+                result = add(result, scale(project(par_vec, par_vel), flat));
+            }
+            result
+        }
         PART_KINK_BRAID => {
             // Two opposed sine strands: phase from shaped time, with
             // the flat factor pulling toward the parent strand.
-            let offset = scale(kink, amplitude * t.cos() * dt);
+            let offset = scale(kink, amplitude * t.cos());
             add(lerp3(state.co, par_co, flat), offset)
         }
         _ => state.co,
     };
-    state.co = result;
+    // Upstream blends the start of the kink by dt (smooth_start).
+    state.co = if dt < 1.0 { lerp3(state.co, result, dt) } else { result };
 }
 
 fn clump_level(
@@ -495,9 +506,10 @@ mod tests {
             None,
             false,
         );
-        // At time 0 the curl offset is amplitude along x, from parent.
+        // Upstream curl: interp(state, par_co, flat) + rotated offset;
+        // flat = 0 keeps the state position, so y stays 1 (not par_co).
         assert!((state.co[0] - 0.2).abs() < 1e-6);
-        assert_eq!(state.co[1], 0.0);
+        assert_eq!(state.co[1], 1.0);
     }
 
     #[test]

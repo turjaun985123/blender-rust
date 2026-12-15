@@ -1038,6 +1038,8 @@ mod tests {
         assert_eq!(vars.get_integer("resolution_x"), Some(960));
         assert_eq!(vars.get_string("camera_name"), Some("Camera"));
         let fps = vars.get_float("fps").unwrap();
-        assert!((fps - 29.970029970029973).abs() < 1e-12);
+        // frs_sec_base is a float upstream (DNA_scene_types.h), so the
+        // double division is 30 / f64(1.001f32), not 30 / 1.001f64.
+        assert!((fps - 29.970028570928392).abs() < 1e-12, "{fps}");
     }
 }

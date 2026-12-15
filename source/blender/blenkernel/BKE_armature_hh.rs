@@ -392,19 +392,45 @@ pub fn vec_roll_to_mat3(vec: [f32; 3], roll: f32) -> [[f32; 3]; 3] {
     vec_roll_to_mat3_normalized(normalize(vec), roll)
 }
 pub fn vec_roll_to_mat3_normalized(nor: [f32; 3], roll: f32) -> [[f32; 3]; 3] {
-    let y = if len(nor) > 0.0 { normalize(nor) } else { [0.0, 1.0, 0.0] };
-    // Reference axis least aligned with Y.
-    let reference = if y[2].abs() < 0.9 { [0.0, 0.0, 1.0] } else { [1.0, 0.0, 0.0] };
-    let mut x = normalize(cross(y, reference));
-    let mut z = cross(x, y);
-    if roll != 0.0 {
-        let (sin, cos) = roll.sin_cos();
-        let new_x = [x[0] * cos + z[0] * sin, x[1] * cos + z[1] * sin, x[2] * cos + z[2] * sin];
-        let new_z = [-x[0] * sin + z[0] * cos, -x[1] * sin + z[1] * cos, -x[2] * sin + z[2] * cos];
-        x = new_x;
-        z = new_z;
+    // Upstream `vec_roll_to_mat3_normalized` (armature.cc): zero-roll
+    // frame is the damped-track frame below (Y column = bone vector),
+    // then rolled by an axis-angle rotation about the bone vector.
+    // (The previous least-aligned-reference frame rolled the opposite
+    // way, so `mat3_to_vec_roll` recovered `-roll`.)
+    let nor = if len(nor) > 0.0 { normalize(nor) } else { [0.0, 1.0, 0.0] };
+    let (x, y, z) = (nor[0], nor[1], nor[2]);
+    const SAFE_THRESHOLD: f32 = 6.1e-3;
+    const CRITICAL_THRESHOLD: f32 = 2.5e-4;
+    let mut theta = 1.0 + y;
+    let theta_alt = x * x + z * z;
+    // Columns of the zero-roll matrix.
+    let base = if theta > SAFE_THRESHOLD || theta_alt > CRITICAL_THRESHOLD * CRITICAL_THRESHOLD {
+        if theta <= SAFE_THRESHOLD {
+            theta = theta_alt * 0.5 + theta_alt * theta_alt * 0.125;
+        }
+        [
+            [1.0 - x * x / theta, -x, -x * z / theta],
+            [x, y, z],
+            [-x * z / theta, -z, 1.0 - z * z / theta],
+        ]
+    } else {
+        // Bone aligned with -Y: symmetry by the Z axis.
+        [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
+    };
+    if roll == 0.0 {
+        return base;
     }
-    [x, y, z]
+    // Rodrigues rotation of each column about `nor` by `roll`.
+    let (sin, cos) = roll.sin_cos();
+    base.map(|col| {
+        let cr = cross(nor, col);
+        let d = dot(nor, col) * (1.0 - cos);
+        [
+            col[0] * cos + cr[0] * sin + nor[0] * d,
+            col[1] * cos + cr[1] * sin + nor[1] * d,
+            col[2] * cos + cr[2] * sin + nor[2] * d,
+        ]
+    })
 }
 /// Inverse of vec_roll_to_mat3: direction + roll from a matrix.
 pub fn mat3_to_vec_roll(mat: [[f32; 3]; 3]) -> ([f32; 3], f32) {

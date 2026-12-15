@@ -10,6 +10,7 @@
 // rewriting are named in [`STATUS`].
 
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard};
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenkernel/intern/main.cc";
@@ -263,9 +264,14 @@ pub struct Main {
     pub blen_thumb: Option<BlendThumbnail>,
     pub relations: Option<MainIdRelations>,
     pub is_action_slot_to_id_map_dirty: bool,
-    next_handle: IdHandle,
     lock: Mutex<()>,
 }
+
+/// Process-wide handle allocator. Upstream IDs are identified by pointer,
+/// which is unique across every Main; per-Main counters would collide when
+/// `merge` moves IDs from one Main into another (both starting at 1), making
+/// `find` return an unrelated pre-existing ID.
+static NEXT_HANDLE: AtomicU64 = AtomicU64::new(1);
 
 impl Default for Main {
     fn default() -> Self {
@@ -285,7 +291,6 @@ impl Main {
             blen_thumb: None,
             relations: None,
             is_action_slot_to_id_map_dirty: true,
-            next_handle: 1,
             lock: Mutex::new(()),
         }
     }
@@ -302,9 +307,7 @@ impl Main {
     }
 
     pub fn alloc_handle(&mut self) -> IdHandle {
-        let handle = self.next_handle;
-        self.next_handle += 1;
-        handle
+        NEXT_HANDLE.fetch_add(1, Ordering::Relaxed)
     }
 
     /// `which_libbase`: the list for an ID type.
@@ -333,7 +336,8 @@ impl Main {
     pub fn add_id(&mut self, mut id: Id) -> IdHandle {
         self.make_name_unique(&mut id);
         let handle = id.handle;
-        self.next_handle = self.next_handle.max(handle + 1);
+        // Keep future allocations clear of manually supplied handles.
+        NEXT_HANDLE.fetch_max(handle + 1, Ordering::Relaxed);
         let index = id_type_to_index(id.id_type).expect("known ID type");
         let list = &self.lists[index];
         let group: Vec<usize> = list

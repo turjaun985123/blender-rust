@@ -74,43 +74,47 @@ pub fn calculate_multiplicity_sequence(knots: &[f32]) -> Vec<i32> {
     }
     out
 }
-fn expand_multiplicities(mult: &[usize]) -> Vec<f32> {
-    let mut out = Vec::new();
-    for (i,&m) in mult.iter().enumerate() { for _ in 0..m { out.push(i as f32); } }
-    out
-}
 pub fn calculate_knots(points: usize, mode: i8, order: i8, cyclic: bool) -> Vec<f32> {
+    // Exact transcription of upstream curve_nurbs.cc calculate_knots:
+    // head repeats, inner repeats (order-1 for Bezier modes), then a
+    // tail replicating the head widths. E.g. 8 points, order 3,
+    // endpoint-Bezier: multiplicities [3, 2, 2, 4] (last absorbs the
+    // uneven remainder via the tail, not an extra inner span).
     let order = order.max(1) as usize;
-    let degree = order - 1;
     let total = knots_num(points, order as i8, cyclic);
-    match mode {
-        NURBS_KNOT_MODE_ENDPOINT if !cyclic => {
-            let mut knots = vec![0.0; order];
-            let inner = points.saturating_sub(order);
-            for i in 1..=inner { knots.push(i as f32); }
-            for _ in 0..order { knots.push((inner+1) as f32); }
-            knots.truncate(total); knots
-        }
-        NURBS_KNOT_MODE_ENDPOINT_BEZIER if !cyclic && degree > 0 => {
-            let segments = (points.saturating_sub(1) + degree - 1) / degree;
-            let mut mult = vec![degree; segments + 1];
-            mult[0] = order;
-            let used: usize = mult.iter().sum();
-            // Last multiplicity absorbs the remainder (uneven point counts).
-            mult[segments] = total.saturating_sub(used - degree);
-            expand_multiplicities(&mult)
-        }
-        NURBS_KNOT_MODE_BEZIER if !cyclic && degree > 0 => {
-            // Offset Bezier knots: first multiplicity 2 (order-2 clamped part
-            // is outside the domain), interior degree, last absorbs rest.
-            let mut mult = vec![2usize];
-            while mult.iter().sum::<usize>() + degree < total { mult.push(degree); }
-            let used: usize = mult.iter().sum();
-            mult.push(total - used);
-            expand_multiplicities(&mult)
-        }
-        _ => (0..total).map(|i| i as f32).collect(), // normal / cyclic: uniform
+    if order < 2 { return (0..total).map(|i| i as f32).collect(); }
+    let is_bezier = mode == NURBS_KNOT_MODE_BEZIER
+        || mode == NURBS_KNOT_MODE_ENDPOINT_BEZIER;
+    let is_end_point = mode == NURBS_KNOT_MODE_ENDPOINT
+        || mode == NURBS_KNOT_MODE_ENDPOINT_BEZIER;
+    let repeat_inner = if is_bezier { order - 1 } else { 1 };
+    let head = if is_end_point {
+        order - if cyclic { 1 } else { 0 }
+    } else if is_bezier {
+        repeat_inner.min(2)
+    } else { 1 };
+    let tail = if cyclic { 2 * order - 1 } else if is_end_point { order } else { 0 };
+    let mut knots = vec![0.0f32; total];
+    let mut r = head;
+    let mut current = 0.0f32;
+    let offset = if is_end_point && cyclic { 1 } else { 0 };
+    if offset == 1 {
+        knots[0] = current;
+        current += 1.0;
     }
+    for i in offset..total.saturating_sub(offset + tail) {
+        knots[i] = current;
+        r -= 1;
+        if r == 0 {
+            current += 1.0;
+            r = repeat_inner;
+        }
+    }
+    let tail_index = total - tail;
+    for i in 0..tail {
+        knots[tail_index + i] = current + (knots[i] - knots[0]);
+    }
+    knots
 }
 /// Distinct knot spans inside the valid domain [knots[degree], knots[points]].
 fn knot_spans(knots: &[f32], points: usize, order: usize) -> Vec<(f32,f32)> {

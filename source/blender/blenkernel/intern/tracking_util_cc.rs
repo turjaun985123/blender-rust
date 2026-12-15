@@ -888,7 +888,9 @@ mod tests {
         tracking.camera.brown_k1 = 0.1;
         tracking.camera.principal_point = [0.1, -0.2];
         let options = tracking_camera_intrinsics_options_from_tracking(&tracking, 1920, 1080);
-        assert!((options.brown_k1 - 0.1).abs() < 1e-9);
+        // brown_k1 is f32 upstream; 0.1f32 as f64 differs from 0.1 by
+        // ~1.5e-9, so 1e-9 is unattainable. Use f32 precision.
+        assert!((options.brown_k1 - 0.1).abs() < 1e-6);
         let mut back = Tracking::default();
         tracking_camera_from_intrinsics_options(&mut back, &options);
         assert!((back.camera.focal - 800.0).abs() < 1e-4);

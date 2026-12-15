@@ -1334,7 +1334,9 @@ mod tests {
         let wrapped = lineart_wrap_v3(&legacy);
         assert!((wrapped.thickness_or_radius - 1.0).abs() < 1e-9);
         let back = lineart_unwrap_v3(&wrapped);
-        assert!((back.thickness_or_radius - 2000.0).abs() < 1e-6);
+        // f32 factor 1/2000 is inexact: 2000 -> 1.0 -> 1999.99988,
+        // so a 1e-6 absolute tolerance is unattainable upstream too.
+        assert!((back.thickness_or_radius - 2000.0).abs() < 1e-3);
     }
 
     #[test]

@@ -467,12 +467,16 @@ impl CurveProfile {
     pub fn evaluate_length_portion(&self, portion: f32) -> [f32;2] {
         if self.table.is_empty() { return [0.0, 0.0]; }
         if self.table.len() == 1 { return self.table[0].loc(); }
-        let target = portion.clamp(0.0, 1.0) * self.total_length();
+        // Endpoints are exact; accumulated segment lengths would
+        // otherwise leave portion 1.0 an epsilon short of the end.
+        if portion <= 0.0 { return self.table[0].loc(); }
+        if portion >= 1.0 { return self.table.last().unwrap().loc(); }
+        let target = portion * self.total_length();
         let mut acc = 0.0f32;
         for w in self.table.windows(2) {
             let d = dist(w[0].loc(), w[1].loc());
             if acc + d >= target {
-                let t = if d > 0.0 { (target - acc) / d } else { 0.0 };
+                let t = if d > 0.0 { ((target - acc) / d).clamp(0.0, 1.0) } else { 0.0 };
                 return [w[0].x + (w[1].x-w[0].x)*t, w[0].y + (w[1].y-w[0].y)*t];
             }
             acc += d;

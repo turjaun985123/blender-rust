@@ -452,8 +452,15 @@ mod tests {
     #[test]
     fn dense_rejects_empty_and_huge_indices() {
         assert!(volume_grid_dense_floats(&SparseGrid::new(VolumeGridType::Float)).is_none());
+        // Upstream guard is max_bbox_index > (1 << 30): exactly 2^30
+        // is allowed, one past it is rejected.
         let mut grid = SparseGrid::new(VolumeGridType::Float);
         grid.set([1 << 30, 0, 0], Voxel::scalar(1.0));
+        assert_eq!(
+            volume_grid_dense_floats(&grid).expect("boundary index").resolution,
+            [1, 1, 1]
+        );
+        grid.set([(1 << 30) + 1, 0, 0], Voxel::scalar(1.0));
         assert!(volume_grid_dense_floats(&grid).is_none());
     }
 

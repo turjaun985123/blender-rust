@@ -189,8 +189,11 @@ fn sub(a: [f32; 3], b: [f32; 3]) -> [f32; 3] { [a[0] - b[0], a[1] - b[1], a[2] -
 fn len(v: [f32; 3]) -> f32 { (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt() }
 /// Build cloth verts/springs from a mesh (structural springs on edges).
 pub fn cloth_from_mesh(mesh: &Mesh, mass: f32) -> Cloth {
+    // Upstream `cloth_apply_vgroup`: without a mass vertex group the
+    // goal is 0 (`defgoal` also defaults to 0); a goal >= SOFTGOALSNAP
+    // from a pin group sets PINNED there, it does not snap in the step.
     let verts = mesh.vert_positions.iter().map(|&co| ClothVertex {
-        x: co, xold: co, xrest: co, xconst: co, mass, goal: 1.0, ..Default::default()
+        x: co, xold: co, xrest: co, xconst: co, mass, goal: 0.0, ..Default::default()
     }).collect();
     let springs = mesh.edges.iter().map(|e| ClothSpring {
         ij: e[0], kl: e[1], mn: -1,
@@ -251,9 +254,8 @@ pub fn cloth_modifier_do(
         for i in 0..3 {
             vert.x[i] += velocity[i] + clmd.gravity[i] * dt * dt;
         }
-        if vert.goal >= SOFTGOALSNAP {
-            vert.x = vert.xrest;
-        }
+        // No goal snap here: upstream converts goal >= SOFTGOALSNAP to
+        // the PINNED flag when applying the vertex group (handled above).
     }
     for _ in 0..clmd.quality.max(1) {
         for spring in &cloth.springs {

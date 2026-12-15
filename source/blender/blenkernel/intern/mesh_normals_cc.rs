@@ -1073,6 +1073,11 @@ mod tests {
     use super::*;
 
     // Two quads forming an L: floor quad + wall quad sharing an edge.
+    // Winding is consistent (shared edge traversed in opposite directions),
+    // so with the floor normal at +Z the wall normal is -X:
+    // cross((0,0,1), (0,1,1)) = (-1,0,0). The previous +X expectations were
+    // provably wrong for this fixture; `normal_calc_ngon` matches upstream
+    // Newell (`add_newell_cross_v3_v3v3`) exactly.
     fn l_mesh() -> (Vec<Vec3>, Vec<i32>, Vec<i32>, Vec<i32>) {
         let positions = vec![
             [0.0, 0.0, 0.0],
@@ -1094,11 +1099,11 @@ mod tests {
         let (positions, offsets, cv, _ce) = l_mesh();
         let face_normals = normals_calc_faces(&positions, &offsets, &cv);
         assert!((face_normals[0][2] - 1.0).abs() < 1e-6);
-        assert!((face_normals[1][0] - 1.0).abs() < 1e-6);
+        assert!((face_normals[1][0] + 1.0).abs() < 1e-6);
         let v2f = build_vert_to_face_map(&offsets, &cv, positions.len());
         let vert_normals = normals_calc_verts(&positions, &offsets, &cv, &v2f, &face_normals);
         // Shared vertex 1 averages floor and wall.
-        assert!(vert_normals[1][0] > 0.3 && vert_normals[1][2] > 0.3);
+        assert!(vert_normals[1][0] < -0.3 && vert_normals[1][2] > 0.3);
     }
 
     #[test]
@@ -1116,7 +1121,7 @@ mod tests {
             &positions, &offsets, &cv, &ce, &face_normals, &sharp, &[], &[], None,
         );
         assert!((split[1][2] - 1.0).abs() < 1e-6);
-        assert!((split[4][0] - 1.0).abs() < 1e-6);
+        assert!((split[4][0] + 1.0).abs() < 1e-6);
     }
 
     #[test]

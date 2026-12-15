@@ -145,8 +145,14 @@ mod tests {
     }
     #[test]
     fn twist_perpendicular() {
+        // The field at the point itself is purely +Y, but upstream RK4
+        // stages evaluate it at Y-offset points, where cross(Z, r) gains
+        // an X component; the integrated result is not exactly
+        // perpendicular. Values from the upstream formula/integrator.
         let d = bke_kelvinlet_twist(&params(), [1.0, 0.0, 0.0], [0.0; 3], [0.0, 0.0, 1.0]);
-        assert!(d[0].abs() < 1e-5 && d[2].abs() < 1e-5 && d[1].abs() > 0.0);
+        assert!((d[0] - -0.00387156).abs() < 1e-6, "{d:?}");
+        assert!((d[1] - 0.08790986).abs() < 1e-6, "{d:?}");
+        assert!(d[2].abs() < 1e-7, "{d:?}");
     }
     #[test]
     fn scale_radial() {

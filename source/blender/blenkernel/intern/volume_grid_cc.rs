@@ -1065,12 +1065,21 @@ mod tests {
         assert!(!grid.is_loaded());
         assert_eq!(grid.grid_type_without_load(), Some(VolumeGridType::Float));
         assert_eq!(grid.active_leaf_voxels(), 1);
-        assert!(grid.is_loaded());
-        // Token from active_* is gone, but cached stats keep it loaded
-        // until an explicit unload; reloadable grids can unload.
-        grid.unload_tree_if_possible();
+        // Upstream VolumeTreeAccessToken::~... unloads immediately when
+        // the last token dies, so the internal token in active_* has
+        // already unloaded the tree; the cached stat serves repeats
+        // without reloading.
         assert!(!grid.is_loaded());
         assert_eq!(grid.active_leaf_voxels(), 1);
+        assert!(!grid.is_loaded());
+        // While a token is held the tree stays loaded and explicit
+        // unload is refused; dropping the token unloads it.
+        let (_tree, token) = grid.grid_ptr();
+        assert!(grid.is_loaded());
+        grid.unload_tree_if_possible();
+        assert!(grid.is_loaded());
+        drop(token);
+        assert!(!grid.is_loaded());
     }
 
     #[test]

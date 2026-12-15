@@ -1267,8 +1267,10 @@ mod tests {
             "150 cm"
         );
         settings.scale_length = 0.01;
-        assert!((bke_unit_value_scale(&settings, B_UNIT_LENGTH, 100.0) - 1.0).abs() < 1e-9);
-        assert!((bke_unit_value_scale(&settings, B_UNIT_AREA, 10000.0) - 1.0).abs() < 1e-9);
+        // scale_length is f32 upstream; 0.01f32 scaled by 100 differs
+        // from 1.0 by ~2.2e-8, so 1e-9 is unattainable.
+        assert!((bke_unit_value_scale(&settings, B_UNIT_LENGTH, 100.0) - 1.0).abs() < 1e-6);
+        assert!((bke_unit_value_scale(&settings, B_UNIT_AREA, 10000.0) - 1.0).abs() < 1e-6);
         settings.system = USER_UNIT_NONE;
         assert_eq!(bke_unit_value_scale(&settings, B_UNIT_LENGTH, 100.0), 100.0);
     }
@@ -1292,9 +1294,11 @@ mod tests {
         assert!(changed);
         assert_eq!(text, "(10.1*1 )*1000");
         let (text, _) = bke_unit_replace_string("5'2\"", None, 1.0, USER_UNIT_IMPERIAL, B_UNIT_LENGTH);
-        assert_eq!(text, "(5*1 +2*0.0833333333 )*0.3048");
+        // Upstream SEP_CHR '#' is replaced in place by '+' (next is a
+        // value) or ' ' (next is an operator/')'), adding no space.
+        assert_eq!(text, "(5*1+2*0.0833333333 )*0.3048");
         let (text, _) = bke_unit_replace_string("-1m50cm", None, 1.0, USER_UNIT_METRIC, B_UNIT_LENGTH);
-        assert_eq!(text, "(-(1*1 +50*0.01 ))*1");
+        assert_eq!(text, "(-(1*1+50*0.01 ))*1");
     }
 
     #[test]

@@ -2013,18 +2013,25 @@ mod tests {
         assert!(!ptcache_id_exist(&pid, 2));
         assert_eq!(ptcache_find_frames_around(&pid, 2), (1, 3));
 
+        // Interpolate first: writing frame 3 after frame 1 sets
+        // FRAMES_SKIPPED with last_exact == 1, and upstream
+        // BKE_ptcache_read clears frames after max(cfra, last_exact)
+        // on every read -- an exact read at frame 1 first would
+        // delete frame 3 before it could be interpolated from.
         let mut read_back = soft_points(0.0);
-        assert_eq!(
-            ptcache_read(&mut pid, &mut read_back, 1.0, false),
-            PTCACHE_READ_EXACT
-        );
-        assert_eq!(read_back.pos[0][0], 0.0);
         // Interpolating at frame 2 first reads frame 1, then blends to 3.
         assert_eq!(
             ptcache_read(&mut pid, &mut read_back, 2.0, false),
             PTCACHE_READ_INTERPOLATED
         );
         assert!((read_back.pos[0][0] - 1.0).abs() < 0.01);
+        // That read cleared the skipped future frame (after frame 2).
+        assert!(!ptcache_id_exist(&pid, 3));
+        assert_eq!(
+            ptcache_read(&mut pid, &mut read_back, 1.0, false),
+            PTCACHE_READ_EXACT
+        );
+        assert_eq!(read_back.pos[0][0], 0.0);
     }
 
     #[test]

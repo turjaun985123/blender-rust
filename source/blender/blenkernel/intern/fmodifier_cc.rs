@@ -635,7 +635,8 @@ pub fn fcurve_bake_modifiers(modifiers: &mut Vec<FModifier>, fcu: &FCurveView,
                                   ..FModCycles::default() };
         let mut storage = TFcmedCycles::default();
         assert_eq!(fcm_cycles_time(Some(&fcu), &cycles, 25.0, &mut storage), 5.0);
-        assert_eq!(storage.cycyofs, 15.0);
+        // Upstream: ceil((25 - 10) / 10) = 2 cycles, times cycdy 5.
+        assert_eq!(storage.cycyofs, 10.0);
         let stepped = FModStepped::default();
         assert_eq!(fcm_stepped_time(&stepped, 7.0), 6.0);
         let limits = FModLimits { flag: FCM_LIMIT_YMAX,

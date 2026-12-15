@@ -1257,13 +1257,14 @@ pub fn bke_view_layer_blend_read_after_liblink(view_layer: &mut ViewLayer) {
 // AOVs and light groups
 
 fn aov_make_name_unique(view_layer: &mut ViewLayer) {
+    // Upstream `viewlayer_aov_make_name_unique` only renames the active
+    // AOV (dots replaced for OpenEXR channel naming); renaming every AOV
+    // would suffix the first duplicate instead of the newly added one.
+    let Some(index) = view_layer.active_aov else { return };
+    view_layer.aovs[index].name = view_layer.aovs[index].name.replace('.', "_");
     let mut names: Vec<String> = view_layer.aovs.iter().map(|a| a.name.clone()).collect();
-    for i in 0..names.len() {
-        uniquename(&mut names, i, "AOV", '_');
-    }
-    for (aov, name) in view_layer.aovs.iter_mut().zip(names) {
-        aov.name = name;
-    }
+    uniquename(&mut names, index, "AOV", '_');
+    view_layer.aovs[index].name = names[index].clone();
 }
 pub fn bke_view_layer_add_aov(view_layer: &mut ViewLayer) -> usize {
     view_layer.aovs.push(ViewLayerAov {

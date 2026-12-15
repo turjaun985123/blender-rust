@@ -491,9 +491,10 @@ mod tests {
         ];
         let refs = mesh_find_objects_with_vert_references(&objects, 0);
         assert_eq!(refs, vec![0, 1]);
-        // Vert 1 removed, others shifted.
+        // Vert 1 removed, others shifted: par1 0->0, par2 removed so
+        // keeps index 1 (upstream), par3 2->1.
         mesh_remap_object_vert_indices(&mut objects, &refs, 0, &[0, -1, 1, 2]);
-        assert_eq!((objects[0].par1, objects[0].par2, objects[0].par3), (0, 1, 2));
+        assert_eq!((objects[0].par1, objects[0].par2, objects[0].par3), (0, 1, 1));
         assert_eq!(objects[1].modifiers[0].hook_indexar, vec![0, 1, 2]);
     }
 

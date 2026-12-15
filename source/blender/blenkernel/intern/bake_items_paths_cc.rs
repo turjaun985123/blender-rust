@@ -12,14 +12,31 @@ pub fn frame_to_file_name(frame:SubFrame)->String{
     format!("{frame:011.5}").replace('.',"_")
 }
 pub fn file_name_to_frame(file_name:&str)->Option<SubFrame>{
-    // Upstream parses the leading float of the name (extension ignored by stof
-    // stopping at the first invalid char); mirror by taking a numeric prefix.
+    // Upstream `std::stof` parses the longest valid leading float and
+    // stops at the first invalid char (e.g. the `.` of `.json` after
+    // `00001.50000`); mirror that grammar: sign, digits, one optional
+    // fraction, one optional exponent.
     let replaced=file_name.replace('_',".");
+    let bytes=replaced.as_bytes();
     let mut end=0;
-    for (i,c) in replaced.char_indices(){
-        if c.is_ascii_digit()||matches!(c,'.'|'-'|'+'|'e'|'E'){ end=i+c.len_utf8(); } else { break; }
+    if end<bytes.len()&&matches!(bytes[end],b'-'|b'+'){ end+=1; }
+    let int_start=end;
+    while end<bytes.len()&&bytes[end].is_ascii_digit(){ end+=1; }
+    let mut digits=end-int_start;
+    if end<bytes.len()&&bytes[end]==b'.'{
+        let mut frac=end+1;
+        while frac<bytes.len()&&bytes[frac].is_ascii_digit(){ frac+=1; }
+        digits+=frac-(end+1);
+        end=frac;
     }
-    if end==0{return None;}
+    if digits==0{return None;}
+    if end<bytes.len()&&matches!(bytes[end],b'e'|b'E'){
+        let mut exp=end+1;
+        if exp<bytes.len()&&matches!(bytes[exp],b'-'|b'+'){ exp+=1; }
+        let exp_start=exp;
+        while exp<bytes.len()&&bytes[exp].is_ascii_digit(){ exp+=1; }
+        if exp>exp_start{ end=exp; }
+    }
     replaced[..end].parse::<SubFrame>().ok()
 }
 #[derive(Clone, Debug, PartialEq)]

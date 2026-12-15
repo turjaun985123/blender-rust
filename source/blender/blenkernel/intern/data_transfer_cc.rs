@@ -645,6 +645,9 @@ pub fn data_transfer_layersmapping_generate(
             continue;
         }
         let domain = domain_for_dt(dt);
+        // Upstream dispatches CD_FAKE_UV to the CD_PROP_FLOAT2 layer
+        // mapping; attribute matching/name strings use the real type.
+        let cd = if cd == CD_FAKE_UV { CD_PROP_FLOAT2 } else { cd };
         if dt == DT_TYPE_MDEFORMVERT {
             map.extend(vgroup_items(settings, mesh_src, mesh_dst));
             continue;
@@ -762,6 +765,8 @@ pub fn data_transfer_layersmapping_multisrc_to_dst(
     mesh_dst: &mut Mesh,
 ) -> Vec<LayerMapItem> {
     let cd = bke_object_data_transfer_dttype_to_cdtype(dt_type);
+    // As in layersmapping_generate: CD_FAKE_UV maps to CD_PROP_FLOAT2.
+    let cd = if cd == CD_FAKE_UV { CD_PROP_FLOAT2 } else { cd };
     let domain = domain_for_dt(dt_type);
     let mut map = Vec::new();
     for src in mesh_src

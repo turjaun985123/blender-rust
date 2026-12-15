@@ -86,7 +86,13 @@ impl Collection {
         }
     }
     pub fn child_add(&mut self, child: Id) -> bool {
-        if child == self.id || self.child_find(child).is_some() { return false; }
+        // Upstream `collection_child_add` rejects cycles via
+        // `BKE_collection_cycle_find`, which walks `runtime.parents`;
+        // the registry maintains those links on add (see below), so a
+        // direct parent can never be re-added as a child here. (Deeper
+        // ancestry needs the registry's `cycle_find`.)
+        if child == self.id || self.runtime.parents.contains(&child)
+            || self.child_find(child).is_some() { return false; }
         self.children.push(CollectionChild { collection: child, sort_index: self.children.len() as i32 });
         true
     }
@@ -142,7 +148,13 @@ impl CollectionRegistry {
         let id = self.next_id;
         let name = name.map(str::to_owned).unwrap_or_else(|| format!("Collection.{id:03}"));
         self.collections.insert(id, Collection::new(id, name));
-        if let Some(p) = parent { if let Some(c) = self.collections.get_mut(&p) { c.child_add(id); } }
+        if let Some(p) = parent {
+            // Maintain the runtime parent link at add time, as upstream
+            // `collection_child_add` does, not only on rebuild.
+            if self.collections.get_mut(&p).map(|c| c.child_add(id)).unwrap_or(false) {
+                if let Some(c) = self.collections.get_mut(&id) { c.runtime.parents.push(p); }
+            }
+        }
         id
     }
     pub fn master_add(&mut self) -> Id {
@@ -172,8 +184,13 @@ impl CollectionRegistry {
         self.next_id += 1; copy.id = self.next_id;
         copy.name = format!("{}.001", copy.name);
         let id = copy.id;
+        copy.runtime.parents.clear();
         self.collections.insert(id, copy);
-        if let Some(p) = parent { if let Some(c) = self.collections.get_mut(&p) { c.child_add(id); } }
+        if let Some(p) = parent {
+            if self.collections.get_mut(&p).map(|c| c.child_add(id)).unwrap_or(false) {
+                if let Some(c) = self.collections.get_mut(&id) { c.runtime.parents.push(p); }
+            }
+        }
         Some(id)
     }
     /// Depth-first object walk with cycle protection; `instanced` also
@@ -210,7 +227,9 @@ impl CollectionRegistry {
     }
     pub fn cycles_fix(&mut self) -> usize {
         let mut removed = 0;
-        let ids: Vec<Id> = self.collections.keys().copied().collect();
+        // Sorted: HashMap order made which cycle edge was cut random.
+        let mut ids: Vec<Id> = self.collections.keys().copied().collect();
+        ids.sort_unstable();
         for id in ids {
             let children: Vec<Id> = self.collections.get(&id)
                 .map(|c| c.children.iter().map(|ch| ch.collection).collect()).unwrap_or_default();

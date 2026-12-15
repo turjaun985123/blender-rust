@@ -108,7 +108,14 @@ impl Id {
             users: 0,
             tag: 0,
             flag: 0,
-            type_flags: 0,
+            // Scene and Library ID types carry IDTYPE_FLAGS_NEVER_UNUSED
+            // upstream (scene.cc / library.cc), making them enforced-used
+            // roots for recursive unused-ID detection.
+            type_flags: if code == ID_SCE || code == ID_LI {
+                IDTYPE_FLAGS_NEVER_UNUSED
+            } else {
+                0
+            },
             links: Vec::new(),
             embedded_owner: None,
         }

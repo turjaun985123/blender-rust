@@ -29,22 +29,25 @@ pub struct ViewLayer {
 }
 
 fn make_name_unique(view_layer: &mut ViewLayer) {
-    for i in 0..view_layer.aovs.len() {
-        loop {
-            let name = view_layer.aovs[i].name.clone();
-            let clash = view_layer.aovs.iter().enumerate().any(|(j, a)| j != i && a.name == name);
-            if !clash {
-                break;
-            }
-            // Split a trailing _NNN suffix and bump it, like uniquename.
-            let (root, num) = match name.rsplit_once('_') {
-                Some((root, digits)) if digits.len() == 3 && digits.chars().all(|c| c.is_ascii_digit()) => {
-                    (root.to_string(), digits.parse::<u32>().unwrap() + 1)
-                }
-                _ => (name.clone(), 1),
-            };
-            view_layer.aovs[i].name = format!("{root}_{num:03}");
+    // Upstream `viewlayer_aov_make_name_unique` only renames the active
+    // AOV (and replaces dots, for OpenEXR channel naming); renaming every
+    // AOV would suffix the first duplicate instead of the newly added one.
+    let Some(i) = view_layer.active_aov else { return };
+    view_layer.aovs[i].name = view_layer.aovs[i].name.replace('.', "_");
+    loop {
+        let name = view_layer.aovs[i].name.clone();
+        let clash = view_layer.aovs.iter().enumerate().any(|(j, a)| j != i && a.name == name);
+        if !clash {
+            break;
         }
+        // Split a trailing _NNN suffix and bump it, like uniquename.
+        let (root, num) = match name.rsplit_once('_') {
+            Some((root, digits)) if digits.len() == 3 && digits.chars().all(|c| c.is_ascii_digit()) => {
+                (root.to_string(), digits.parse::<u32>().unwrap() + 1)
+            }
+            _ => (name.clone(), 1),
+        };
+        view_layer.aovs[i].name = format!("{root}_{num:03}");
     }
 }
 

@@ -762,13 +762,19 @@ mod tests {
 
     #[test]
     fn long_names_are_shortened_to_fit_suffix() {
+        // Upstream `id_name_final_build` shortens the base by one char and
+        // `namemap_get_name` retries with it; if that shortened name is
+        // itself unused it is taken as-is, with no `.NNN` suffix forced.
+        // (The previous `.001` expectation was provably wrong vs upstream:
+        // shortening stops at the first base with a free suffix slot, it
+        // does not shorten enough to fit the suffix.)
         let mut main = MainNamemaps::new();
         let long = "A".repeat(MAX_NAME_LEN - 1);
         main.ids = vec![id(1, ID_OB, &long, None)];
         let (name, changed) = main.get_unique_name(ID_OB, None, None, &long);
         assert!(changed);
+        assert_eq!(name, "A".repeat(MAX_NAME_LEN - 2));
         assert!(name.len() < MAX_NAME_LEN);
-        assert!(name.ends_with(".001"));
     }
 
     #[test]

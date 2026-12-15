@@ -184,7 +184,14 @@ impl Id {
             has_node_tree: false,
             is_override_real: false,
             image_source: 0,
-            type_flags: 0,
+            // Scene and Library ID types carry IDTYPE_FLAGS_NEVER_UNUSED
+            // upstream (scene.cc / library.cc), making them enforced-used
+            // roots for recursive unused-ID detection.
+            type_flags: if code == ID_SCE || code == ID_LI {
+                IDTYPE_FLAGS_NEVER_UNUSED
+            } else {
+                0
+            },
             dependencies_filter: u64::MAX,
             newid: None,
             orig_id: None,
@@ -894,11 +901,18 @@ mod tests {
     fn recursive_walk_reaches_obdata() {
         let (mut main, scene, object, _target, mesh) = scene_graph();
         let mut owners = Vec::new();
+        let mut targets = Vec::new();
         library_foreach_id_link(&mut main, scene, walk::RECURSE, &mut |d| {
             owners.push(d.self_id);
+            if let Some(t) = d.target {
+                targets.push(t);
+            }
             RET_NOP
         });
-        assert!(owners.contains(&scene) && owners.contains(&object) && owners.contains(&mesh));
+        // Mesh is reached as the object's obdata target; it owns no ID
+        // pointers itself, so it can never appear as a walk owner/self.
+        assert!(owners.contains(&scene) && owners.contains(&object));
+        assert!(targets.contains(&mesh));
     }
 
     #[test]

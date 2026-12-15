@@ -9,7 +9,10 @@ pub const STATUS: &str = "written";
 pub type Vec3 = [f32; 3];
 
 pub fn segments_num(points_num: usize, cyclic: bool) -> usize {
-    if cyclic { points_num } else { points_num.saturating_sub(1) }
+    // Upstream BKE_curves.hh: (cyclic && points_num > 1) ? points_num
+    // : points_num - 1. A single cyclic point has zero segments, so
+    // calculate_evaluated_num yields max(0, 1) = 1 evaluated point.
+    if cyclic && points_num > 1 { points_num } else { points_num.saturating_sub(1) }
 }
 
 pub fn calculate_evaluated_num(points_num: usize, cyclic: bool, resolution: i32) -> usize {

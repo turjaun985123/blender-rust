@@ -147,7 +147,10 @@ pub fn bke_libblock_rename(main: &mut Main, old_name: &str, new_name: &str) -> I
         ..Main::default() };
     probe.next_session_uid = main.next_session_uid;
     let unique = unique_name(&probe, code, new_name);
-    let renamed = unique != new_name;
+    // Upstream `BKE_id_new_name_validate`: the generated unique name may
+    // end up being the ID's current name (UNCHANGED_COLLISION), which is
+    // not a rename.
+    let renamed = unique != main.ids[index].name;
     main.ids[index].name = unique.clone();
     IdNewNameResult { new_name: unique, was_renamed: renamed }
 }
@@ -348,9 +351,13 @@ mod tests {
         assert_eq!(cube, "Cube");
         assert_eq!(cube2, "Cube.001");
         let result = bke_libblock_rename(&mut main, "Cube.001", "Cube");
-        assert!(result.was_renamed);
+        // Upstream: renaming onto a taken name uniquifies against the
+        // other IDs, landing back on the current name (unchanged), so
+        // "Cube.001" is still taken and a copy of "Cube" is "Cube.002".
+        assert!(!result.was_renamed);
+        assert_eq!(result.new_name, "Cube.001");
         let copy = bke_id_copy(&mut main, "Cube").unwrap();
-        assert_eq!(copy, "Cube.001");
+        assert_eq!(copy, "Cube.002");
         if let Some(id) = main.find_mut("Cube") { id_us_plus(id); id_fake_user_set(id); }
         assert_eq!(main.find("Cube").unwrap().user_count, 1);
         bke_main_id_tag_all(&mut main, ID_TAG_DOIT, true);

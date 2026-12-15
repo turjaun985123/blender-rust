@@ -356,21 +356,34 @@ fn ray_tri_t(origin: Vec3, direction: Vec3, v0: Vec3, v1: Vec3, v2: Vec3) -> Opt
 }
 
 /// Signed distance: magnitude from the closest triangle, sign from ray
-/// parity along +X (odd crossings = inside = negative).
+/// parity (odd crossings = inside = negative). The rays use generic
+/// non-axis-aligned directions and vote: an axis-aligned ray from a grid
+/// point lying in a face/edge plane (the common case when the voxel size
+/// divides the bounds, e.g. 0.25 over a unit cube) grazes edges and
+/// miscounts crossings, flipping the sign and pushing the extracted
+/// surface a full voxel out.
 fn signed_distance(mesh: &RemeshMesh, tris: &[[i32; 3]], p: Vec3) -> f32 {
+    const RAY_DIRS: [Vec3; 3] = [
+        [1.0, 0.317_837_24, 0.113_429_71],
+        [0.211_318_47, 1.0, 0.419_273_85],
+        [0.523_914_62, 0.131_726_38, 1.0],
+    ];
     let mut best = f32::MAX;
-    let mut crossings = 0usize;
+    let mut crossings = [0usize; 3];
     for tri in tris {
         let [v0, v1, v2] = mesh.tri_positions(*tri);
         let d = dist(p, closest_point_tri(p, v0, v1, v2));
         if d < best {
             best = d;
         }
-        if ray_tri_t(p, [1.0, 0.0, 0.0], v0, v1, v2).is_some() {
-            crossings += 1;
+        for (i, dir) in RAY_DIRS.iter().enumerate() {
+            if ray_tri_t(p, *dir, v0, v1, v2).is_some() {
+                crossings[i] += 1;
+            }
         }
     }
-    if crossings % 2 == 1 {
+    let inside_votes = crossings.iter().filter(|&&c| c % 2 == 1).count();
+    if inside_votes >= 2 {
         -best
     } else {
         best
@@ -768,7 +781,9 @@ pub fn mesh_remesh_voxel_fix_poles(mesh: &RemeshMesh) -> RemeshMesh {
             .filter(|&v| counts[v as usize] == 3)
             .collect();
         if poles.len() >= 2 {
-            let (v1, v2) = (poles[0], poles[1]);
+            // Upstream keeps the first pole as v1 and overwrites v2 with
+            // each later pole, so the pair is (first, last).
+            let (v1, v2) = (poles[0], poles[poles.len() - 1]);
             if v1 != v2 && !edge_exists(&out, v1, v2) && !collapse.contains_key(&v2) {
                 collapse.insert(v2, v1);
             }
@@ -953,9 +968,29 @@ mod tests {
 
     #[test]
     fn fix_poles_smooths_and_keeps_mesh() {
-        let mesh = cube_mesh();
+        // A plain cube cannot be the fixture: every cube vertex is a
+        // 3-edge pole and every face is all-pole, so upstream fix_poles
+        // deletes all of them and returns an empty mesh. Use a 3x3 quad
+        // grid instead: boundary verts are 3-poles, interior verts are
+        // degree 4, and the corner faces each hold two diagonal poles
+        // that collapse (4 poles removed), keeping all 9 faces.
+        let mut mesh = RemeshMesh { face_offsets: vec![0], ..Default::default() };
+        for y in 0..4 {
+            for x in 0..4 {
+                mesh.positions.push([x as f32, y as f32, 0.0]);
+            }
+        }
+        for y in 0..3i32 {
+            for x in 0..3i32 {
+                let v = y * 4 + x;
+                mesh.corner_verts.extend_from_slice(&[v, v + 1, v + 5, v + 4]);
+                mesh.face_offsets.push(mesh.corner_verts.len() as i32);
+            }
+        }
+        calc_edges(&mut mesh);
         let out = mesh_remesh_voxel_fix_poles(&mesh);
-        assert!(out.faces_num() > 0);
+        assert_eq!(out.faces_num(), 9);
+        assert_eq!(out.positions.len(), 12);
         assert!(out.positions.iter().all(|p| p.iter().all(|v| v.is_finite())));
     }
 }

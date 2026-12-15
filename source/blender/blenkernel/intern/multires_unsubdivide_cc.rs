@@ -302,14 +302,18 @@ pub fn build_base_mesh_from_tags(mesh: &Mesh, tagged: &[bool]) -> (Mesh, Vec<i32
         if corners.len() != 4 {
             continue;
         }
-        // Order corners so consecutive ones share an incident face.
+        // Order corners around the center: consecutive base corners
+        // share an edge-midpoint neighbour (a neighbour of both corners
+        // that is itself adjacent to the center). They never share a
+        // subdivided face -- each such face holds exactly one corner.
         let mut ordered = vec![corners[0]];
         let mut remaining: Vec<i32> = corners[1..].to_vec();
         while !remaining.is_empty() {
             let last = *ordered.last().unwrap();
             let pos = remaining.iter().position(|&c| {
-                vert_faces[center].iter().any(|&fi| {
-                    mesh.faces[fi].contains(&last) && mesh.faces[fi].contains(&c)
+                neighbors[last as usize].iter().any(|&mid| {
+                    neighbors[center].contains(&mid)
+                        && neighbors[c as usize].contains(&mid)
                 })
             });
             match pos {
@@ -440,73 +444,79 @@ pub fn extract_grid(
     let corner_vert = base_to_orig[base_face[corner] as usize];
     let next_vert = base_to_orig[base_face[(corner + 1) % n] as usize];
     let prev_vert = base_to_orig[base_face[(corner + n - 1) % n] as usize];
-    // First lattice neighbours of the corner toward next/prev corners:
-    // the original-mesh neighbour lying on the straight walk to them.
+    if grid_size == 0 {
+        return None;
+    }
+    // The corner grid spans half of each base edge: `steps` lattice
+    // steps from the corner to the edge midpoint / face center, so the
+    // neighbouring base corners are `2 * steps` straight steps away.
     let steps = grid_size - 1;
+    if steps == 0 {
+        return Some(vec![original.positions[corner_vert as usize]]);
+    }
+    let neighbors = original.vert_neighbors();
     let first_toward = |target: i32| -> Option<i32> {
-        // Neighbour of corner from which walking straight reaches target
-        // in `steps` steps (or is the target itself at level 1... grid 2).
-        let neighbors = original.vert_neighbors();
-        for &nb in &neighbors[corner_vert as usize] {
-            if walk_lattice(original, corner_vert, nb, steps) == Some(target) {
-                return Some(nb);
-            }
-        }
-        None
+        neighbors[corner_vert as usize]
+            .iter()
+            .copied()
+            .find(|&nb| walk_lattice(original, corner_vert, nb, 2 * steps) == Some(target))
     };
     let toward_next = first_toward(next_vert)?;
     let toward_prev = first_toward(prev_vert)?;
+    if toward_next == toward_prev {
+        return None;
+    }
+    // Assign lattice coordinates (u toward next corner, v toward prev
+    // corner) over the base face's subdivided patch by quad
+    // parallelogram propagation: in a quad v0,v1,v2,v3 the coordinates
+    // satisfy c0 + c2 == c1 + c3, so three known corners fix the
+    // fourth. Seeding only the corner and its two axis neighbours
+    // confines propagation to this base face (outside quads never
+    // reach three known corners), and the [0, 2*steps] box rejects
+    // any wrap-around assignment from poles elsewhere.
+    let limit = (2 * steps) as i32;
+    let mut coord: HashMap<i32, (i32, i32)> = HashMap::new();
+    coord.insert(corner_vert, (0, 0));
+    coord.insert(toward_next, (1, 0));
+    coord.insert(toward_prev, (0, 1));
+    loop {
+        let mut changed = false;
+        for face in &original.faces {
+            if face.len() != 4 {
+                continue;
+            }
+            let known: Vec<Option<(i32, i32)>> =
+                face.iter().map(|v| coord.get(v).copied()).collect();
+            if known.iter().filter(|k| k.is_some()).count() != 3 {
+                continue;
+            }
+            let missing = known.iter().position(|k| k.is_none()).unwrap();
+            let a = known[(missing + 1) % 4].unwrap();
+            let b = known[(missing + 3) % 4].unwrap();
+            let opp = known[(missing + 2) % 4].unwrap();
+            let c = (a.0 + b.0 - opp.0, a.1 + b.1 - opp.1);
+            if (0..=limit).contains(&c.0) && (0..=limit).contains(&c.1) {
+                coord.insert(face[missing], c);
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let mut by_coord: HashMap<(i32, i32), i32> = HashMap::new();
+    for (vert, c) in coord {
+        by_coord.entry(c).or_insert(vert);
+    }
+    // Grid (x, y) is offset (steps - x) toward next and (steps - y)
+    // toward prev from the corner: (max, max) is the corner itself,
+    // (0, 0) the face center.
     let mut grid = vec![[0.0; 3]; grid_size * grid_size];
     for y in 0..grid_size {
-        // Row start: walk (steps - y) toward prev corner from corner.
-        let row_steps = steps - y;
-        let row_start = if row_steps == 0 {
-            corner_vert
-        } else {
-            walk_lattice(original, corner_vert, toward_prev, row_steps)?
-        };
-        // Direction along the row is toward the next corner side: find
-        // the neighbour continuing the lattice in +x. At the corner row
-        // that is toward_next; other rows step straight from row_start
-        // away from the prev-corner edge, found via edge_step from the
-        // previous row point when available.
         for x in 0..grid_size {
-            let col_steps = steps - x;
-            let vert = if col_steps == 0 {
-                row_start
-            } else if y == steps {
-                walk_lattice(original, corner_vert, toward_next, col_steps)?
-            } else {
-                // Walk from the corner column point: first to (x, max)
-                // along next edge, then toward prev.
-                let col_base = walk_lattice(original, corner_vert, toward_next, col_steps)?;
-                // Neighbour of col_base heading toward prev side: the
-                // straight continuation is ambiguous, so use the
-                // neighbour that reaches prev-side lattice by walking.
-                let neighbors = original.vert_neighbors();
-                let mut found = None;
-                for &nb in &neighbors[col_base as usize] {
-                    if let Some(v) = walk_lattice(original, col_base, nb, row_steps) {
-                        // Accept the walk whose endpoint is on the row
-                        // through row_start (same y): it must be able to
-                        // walk back along x to row_start.
-                        if v == row_start
-                            || walk_lattice(original, v, row_start, 1).is_some()
-                                && col_steps == 1
-                        {
-                            found = Some(v);
-                            break;
-                        }
-                        if found.is_none() && nb != corner_vert {
-                            // Keep first plausible interior walk; regular
-                            // lattices make this the prev direction.
-                            found = Some(v);
-                        }
-                    }
-                }
-                found?
-            };
-            grid[y * grid_size + x] = original.positions[vert as usize];
+            let c = ((steps - x) as i32, (steps - y) as i32);
+            let vert = by_coord.get(&c)?;
+            grid[y * grid_size + x] = original.positions[*vert as usize];
         }
     }
     Some(grid)

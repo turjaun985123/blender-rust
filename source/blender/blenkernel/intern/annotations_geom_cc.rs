@@ -124,8 +124,28 @@ pub fn polyfill_calc(points2d: &[Vec2], direction: i32) -> Vec<[u32; 3]> {
     if n < 3 {
         return Vec::new();
     }
-    // Desired signed-area sign for ears.
-    let want = if direction >= 0 { -1.0f32 } else { 1.0 };
+    // Desired signed-area sign for ears. Upstream `stroke_2d_flat`'s
+    // cross sum omits the closing edge, so it can mis-sign `direction`
+    // (a CCW unit square sums to exactly 0 -> direction 1); upstream
+    // polyfill still emits n-2 triangles then. Verify against the full
+    // signed area (the `coords_sign == 0` auto-detect path upstream)
+    // and only fall back to `direction` for degenerate polygons.
+    let signed_area2: f32 = (0..n)
+        .map(|i| {
+            let a = points2d[i];
+            let b = points2d[(i + 1) % n];
+            a[0] * b[1] - b[0] * a[1]
+        })
+        .sum();
+    let want = if signed_area2 > 0.0 {
+        1.0f32
+    } else if signed_area2 < 0.0 {
+        -1.0
+    } else if direction >= 0 {
+        -1.0
+    } else {
+        1.0
+    };
     let mut idx: Vec<u32> = (0..n as u32).collect();
     let mut tris = Vec::with_capacity(n - 2);
     let mut guard = 0usize;

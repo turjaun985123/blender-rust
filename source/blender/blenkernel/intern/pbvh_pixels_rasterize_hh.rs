@@ -89,7 +89,12 @@ mod tests {
         let r = TriRasterizer::new([0.0,0.0],[1.0,0.0],[0.0,1.0],[4,4]);
         assert_eq!(r.bounds, Bounds2i{min:[0,0],max:[4,4]});
         assert!(r.inside(0,0) && !r.inside(3,3));
-        assert_eq!(r.covered_count(), 10);
+        // Upstream watertight rule: positive side uses >=, negative
+        // side uses <. The hypotenuse is a negative-side edge, so
+        // pixel centres exactly on it (x + y == 3) are excluded --
+        // 6 pixels, not the 10 a closed triangle would cover.
+        assert!(r.inside(2,0) && !r.inside(3,0));
+        assert_eq!(r.covered_count(), 6);
     }
     #[test]
     fn shared_edge_watertight() {

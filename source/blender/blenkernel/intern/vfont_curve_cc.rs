@@ -686,6 +686,10 @@ struct LineDraft {
     end: usize, // exclusive, excluding the newline
     width: f32, // in em units
     wspace_nr: usize,
+    /// Index of the space this line wrapped at, if any. Upstream keeps
+    /// a CharTrans entry for it (marked do_break/is_wrap), so it still
+    /// gets a placement even though it starts no glyph on either line.
+    wrap_separator: Option<usize>,
 }
 
 /// Advance width of one character in em units, including spacing/kern.
@@ -742,6 +746,7 @@ fn break_lines(
                 end: i,
                 width: line_width,
                 wspace_nr: text[start..i].iter().filter(|c| **c == ' ').count(),
+                wrap_separator: None,
             });
             i += 1;
             start = i;
@@ -761,6 +766,7 @@ fn break_lines(
                             .iter()
                             .filter(|c| **c == ' ')
                             .count(),
+                        wrap_separator: Some(break_at - 1),
                     });
                     // Re-measure the remainder of the line.
                     start = break_at;
@@ -776,6 +782,7 @@ fn break_lines(
                 end: i,
                 width: line_width,
                 wspace_nr: text[start..i].iter().filter(|c| **c == ' ').count(),
+                wrap_separator: None,
             });
             start = i;
             line_width = 0.0;
@@ -793,6 +800,7 @@ fn break_lines(
         end: text.len(),
         width: line_width,
         wspace_nr: text[start..].iter().filter(|c| **c == ' ').count(),
+        wrap_separator: None,
     });
     lines
 }
@@ -1036,6 +1044,26 @@ pub fn vfont_to_curve(
                 if ch == ' ' {
                     x += justify_extra;
                 }
+            }
+
+            if let Some(separator) = draft.wrap_separator {
+                let index = remaining_start + separator;
+                let info = info_at(index);
+                let (advance, _, _) = char_advance(
+                    settings,
+                    fonts,
+                    text_info.text[index],
+                    &info,
+                    &mut placeholder,
+                );
+                result.placements.push(CharPlacement {
+                    index,
+                    x: x * font_size,
+                    y: y_offset * font_size,
+                    width: advance * font_size,
+                    line: line_index,
+                });
+                x += advance;
             }
 
             result.lines.push(TempLineInfo {

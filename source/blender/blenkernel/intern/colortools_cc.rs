@@ -680,7 +680,8 @@ fn filmic_like(x: f32) -> f32 {
 /* ------------------------------------------------------------------ */
 
 pub fn get_bin_float(f: f32) -> usize {
-    ((f * 255.0) + 0.5).clamp(0.0, 255.0) as usize
+    // Upstream: truncate, then clamp the integer bin to [0, 255].
+    (((f * 255.0) + 0.5) as i32).clamp(0, 255) as usize
 }
 
 #[derive(Clone, Debug)]
@@ -740,20 +741,19 @@ impl Histogram {
         }
     }
 
-    /// Normalize so the tallest bin is 1.
+    /// Normalize each channel by its own tallest bin, as upstream
+    /// `BKE_scopes_update` does (divl/divr/divg/divb/diva separately):
+    /// counts become proportional to that channel's max count.
     pub fn normalize(&mut self) {
-        let max = [&self.data_luma, &self.data_r, &self.data_g, &self.data_b]
-            .iter()
-            .flat_map(|d| d.iter())
-            .fold(0.0f32, |a, &b| a.max(b));
-        if max > 0.0 {
-            for data in [
-                &mut self.data_luma,
-                &mut self.data_r,
-                &mut self.data_g,
-                &mut self.data_b,
-                &mut self.data_a,
-            ] {
+        for data in [
+            &mut self.data_luma,
+            &mut self.data_r,
+            &mut self.data_g,
+            &mut self.data_b,
+            &mut self.data_a,
+        ] {
+            let max = data.iter().fold(0.0f32, |a, &b| a.max(b));
+            if max > 0.0 {
                 data.iter_mut().for_each(|v| *v /= max);
             }
         }
@@ -827,6 +827,8 @@ impl Scopes {
         for row in pixels.chunks(width) {
             self.histogram.update_line(row);
         }
+        // Upstream BKE_scopes_update stores per-channel proportions.
+        self.histogram.normalize();
         self.ok = true;
     }
 }

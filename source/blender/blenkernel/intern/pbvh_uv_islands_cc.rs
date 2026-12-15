@@ -953,7 +953,10 @@ mod tests {
         // verts 0..5: quad A (0,1,2,3), quad B (1,4,5,2) sharing 1-2.
         let pos = vec![[0.0,0.0,0.0],[1.0,0.0,0.0],[1.0,1.0,0.0],
                        [0.0,1.0,0.0],[2.0,0.0,0.0],[2.0,1.0,0.0]];
-        let shift = if seam { 0.5 } else { 0.0 };
+        // Seam: B's shared-edge UVs move off A's (0.5 -> 0.75). A
+        // 0.5 shift would collapse B onto the line u == 1 (zero
+        // area), whose border can never be CCW upstream either.
+        let shift = if seam { 0.25 } else { 0.0 };
         let uv = vec![
             [0.0,0.0],[0.5,0.0],[0.5,1.0],[0.0,1.0],       // A corners
             [0.5+shift,0.0],[1.0,0.0],[1.0,1.0],[0.5+shift,1.0], // B

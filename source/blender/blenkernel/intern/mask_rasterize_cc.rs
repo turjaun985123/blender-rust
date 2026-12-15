@@ -67,32 +67,27 @@ pub struct MaskSpline {
 impl MaskSpline {
     pub fn is_cyclic(&self) -> bool { self.flag & MASK_SPLINE_CYCLIC != 0 }
 
-    /// Sample the spline as a polyline. Control points are interpolated
-    /// with a Catmull-Rom spline through them (`resolution` samples per
-    /// segment); a 2-point or non-cyclic spline stays near-linear.
+    /// Sample the spline as a polyline: `resolution` samples per segment,
+    /// linearly interpolated between control points. This model carries no
+    /// Bezier handles, so segments must stay straight; a Catmull-Rom through
+    /// the points would invent curvature (a unit square bulged to x=1.125,
+    /// swallowing feather samples outside the edge).
     pub fn sample_polyline(&self, resolution: usize) -> Vec<[f32; 2]> {
         let n = self.points.len();
         if n == 0 {
             return Vec::new();
         }
-        if n < 3 || resolution <= 1 {
+        if n < 2 || resolution <= 1 {
             return self.points.iter().map(|p| p.co).collect();
         }
-        let get = |i: isize| -> [f32; 2] {
-            if self.is_cyclic() {
-                self.points[i.rem_euclid(n as isize) as usize].co
-            } else {
-                self.points[i.clamp(0, n as isize - 1) as usize].co
-            }
-        };
         let segments = if self.is_cyclic() { n } else { n - 1 };
         let mut out = Vec::with_capacity(segments * resolution + 1);
         for seg in 0..segments {
-            let (p0, p1, p2, p3) = (get(seg as isize - 1), get(seg as isize),
-                                    get(seg as isize + 1), get(seg as isize + 2));
+            let a = self.points[seg].co;
+            let b = self.points[(seg + 1) % n].co;
             for step in 0..resolution {
                 let t = step as f32 / resolution as f32;
-                out.push(catmull_rom(p0, p1, p2, p3, t));
+                out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
             }
         }
         if !self.is_cyclic() {
@@ -100,16 +95,6 @@ impl MaskSpline {
         }
         out
     }
-}
-
-fn catmull_rom(p0: [f32; 2], p1: [f32; 2], p2: [f32; 2], p3: [f32; 2], t: f32) -> [f32; 2] {
-    let t2 = t * t;
-    let t3 = t2 * t;
-    [0, 1].map(|i| {
-        0.5 * ((2.0 * p1[i]) + (-p0[i] + p2[i]) * t
-            + (2.0 * p0[i] - 5.0 * p1[i] + 4.0 * p2[i] - p3[i]) * t2
-            + (-p0[i] + 3.0 * p1[i] - 3.0 * p2[i] + p3[i]) * t3)
-    })
 }
 
 /// Outset points: push each polyline point away from the centroid along

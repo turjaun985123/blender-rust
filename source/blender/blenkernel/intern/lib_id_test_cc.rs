@@ -442,7 +442,11 @@ mod tests {
         }
         let a = ctx.add_id(*b"OB", "Foo", None);
         assert_eq!(ctx.ids[a].display_name(), "Foo.010");
-        let b = ctx.add_id(*b"OB", "Foo.123", None);
+        // Upstream creates 600 IDs, so "Foo.123" is already taken and
+        // the duplicate fills the freed Foo.020 spot. At this scaled
+        // size Foo.123 is free (and would correctly be kept as-is), so
+        // duplicate the highest taken suffix, Foo.119, instead.
+        let b = ctx.add_id(*b"OB", "Foo.119", None);
         assert_eq!(ctx.ids[b].display_name(), "Foo.020");
         let c = ctx.add_id(*b"OB", "Foo", None);
         assert_eq!(ctx.ids[c].display_name(), "Foo.030");

@@ -962,10 +962,16 @@ mod tests {
 
     #[test]
     fn spiral_deform_moves_off_axis() {
+        // Half a turn (theta = pi): upstream formula rotates
+        // -amplitude*kink to +amplitude*kink, then adds amplitude*kink.
+        // (time 0.5 at freq 2 is a full turn, theta = 2*pi, where the
+        // shape-0 spiral provably returns to the start point.)
         let mut co = [0.0; 3];
         do_kink_spiral_deform(&mut co, [0.0, 0.0, 1.0], [1.0, 0.0, 0.0],
-                              0.5, 2.0, 0.0, 0.3, [0.0; 3]);
+                              0.25, 2.0, 0.0, 0.3, [0.0; 3]);
         assert!(length(co) > 0.01);
+        assert!((co[0] - 0.6).abs() < 1e-6, "{co:?}");
+        assert!(co[1].abs() < 1e-6 && co[2].abs() < 1e-6, "{co:?}");
     }
 
     #[test]
@@ -980,8 +986,12 @@ mod tests {
             [0.0; 3], [0.0; 3], &IDENTITY_MAT4, &IDENTITY_MAT4, Some([1.0, 0.0, 0.0]),
             &mut keys, &parent, &mut no_guide,
         );
-        assert_eq!(keys[0].segments, 2);
-        assert_eq!(keys[2].col, [1.0, 0.0, 0.0]);
+        // Upstream check_path_length cuts only on strict `>`:
+        // step 0.25 reaches max_length 0.5 exactly at k=2 (kept), so
+        // the cut lands at k=3, truncated back onto keys[2].
+        assert_eq!(keys[0].segments, 3);
+        assert_eq!(keys[3].col, [1.0, 0.0, 0.0]);
+        assert_eq!(keys[3].co, keys[2].co);
     }
 
     #[test]

@@ -1199,10 +1199,23 @@ mod tests {
             .as_deref(),
             Some("pose.bones[\"Arm.Left\"].location")
         );
-        // Prefix must sit immediately before the infix.
+        // Upstream `rna_path_rename_fix` is a substring search: the
+        // prefix only has to sit immediately before the infix, so
+        // "bones" (right before `["Arm.L"]`) matches, while "pose"
+        // (not adjacent to the infix) does not.
+        assert_eq!(
+            animsys_fix_rna_path_rename(
+                "pose.bones[\"Arm.L\"].location",
+                "bones",
+                "Arm.L",
+                "Arm.Left"
+            )
+            .as_deref(),
+            Some("pose.bones[\"Arm.Left\"].location")
+        );
         assert!(animsys_fix_rna_path_rename(
             "pose.bones[\"Arm.L\"].location",
-            "bones",
+            "pose",
             "Arm.L",
             "Arm.Left"
         )

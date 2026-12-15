@@ -172,7 +172,8 @@ impl Text {
         self.sel = last;
     }
     pub fn pop_sel(&mut self) {
-        self.cur = self.sel;
+        // Upstream txt_pop_sel: sell = curl, selc = curc.
+        self.sel = self.cur;
     }
     fn curs_swap(&mut self) {
         std::mem::swap(&mut self.cur, &mut self.sel);
