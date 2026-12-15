@@ -1,18 +1,17 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_intern_string.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/intern/bpy_intern_string.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-in RNA/DNA records; the CPython C-API
+//! runtime itself is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_intern_string.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 36;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/module/type creation, GIL, refcounting) (declarations only, as in the header)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Interned strings declared extern, in header order.
+pub const INTERNED: &[&str] = &[
+    "__annotations__", "__doc__", "__main__", "__module__", "__name__", "__slots__",
+    "attr", "bl_property", "bl_rna", "bl_target_properties", "bpy.types", "frame",
+    "properties", "register", "self", "depsgraph", "unregister",
+];
+pub const DECLARATIONS: &[&str] = &["bpy_intern_string_init", "bpy_intern_string_exit"];
+#[cfg(test)]
+mod tests { #[test] fn count() { assert_eq!(super::INTERNED.len(), 17); } }

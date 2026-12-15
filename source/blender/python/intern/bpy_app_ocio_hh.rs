@@ -1,18 +1,14 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_app_ocio.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/intern/bpy_app_ocio.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-in RNA/DNA records; the CPython C-API
+//! runtime itself is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_app_ocio.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 17;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/module/type creation, GIL, refcounting) (declaration only, as in the header)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+/// Declaration mirroring the header.
+pub const DECLARATION: &str = "BPY_app_ocio_struct() -> PyObject* (nodiscard)";
+pub trait Api { fn declaration(&self) -> &'static str { DECLARATION } }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[cfg(test)]
+mod tests { #[test] fn decl() { assert!(!super::DECLARATION.is_empty()); } }

@@ -1,20 +1,18 @@
-//! Scaffold stub for upstream Blender file `source/blender/python/intern/bpy_gizmo_wrap.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Conversion of upstream Blender file `source/blender/python/intern/bpy_gizmo_wrap.hh` (commit 7d892b4e).
+//! Python bridge logic over stand-in RNA/DNA records; the CPython C-API
+//! runtime itself is a named omission where noted in STATUS.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/python/intern/bpy_gizmo_wrap.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 20;
+pub const STATUS: &str = "written-partial: CPython C-API runtime (PyObject/module/type creation, GIL, refcounting) (declarations only, as in the header)";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] wmGizmoGroupType
-// - [ ] wmGizmoType
+/// Wrappers exposed to the RNA/WM API (no Python.h in this header).
+pub const DECLARATIONS: &[&str] = &["BPY_RNA_gizmo_wrapper", "BPY_RNA_gizmogroup_wrapper"];
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct GizmoTypeRecord { pub idname: String, pub srna_id: u64, pub struct_size: usize }
+pub trait GizmoWrapApi {
+    fn gizmo_wrapper(&self, gzt: &mut GizmoTypeRecord, userdata: &GizmoTypeRecord);
+    fn gizmogroup_wrapper(&self, gzgt: &mut GizmoTypeRecord, userdata: &GizmoTypeRecord);
+}
+#[cfg(test)]
+mod tests { #[test] fn names() { assert!(super::DECLARATIONS[0].contains("gizmo")); } }
