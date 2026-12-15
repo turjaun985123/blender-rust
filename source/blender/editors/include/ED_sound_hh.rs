@@ -1,18 +1,55 @@
-//! Scaffold stub for upstream Blender file `source/blender/editors/include/ED_sound.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Sound editor operator registration: the single entry point that
+//! registers the sound operators (scrub / play / stop style actions)
+//! with the window manager. Registration is a definition table;
+//! execution is recorded as an action by callers.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/editors/include/ED_sound.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 15;
+pub const STATUS: &str = "written-partial: operator execution recorded as actions; audio device playback not modelled";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OperatorDef {
+    pub idname: &'static str,
+    pub name: &'static str,
+    pub description: &'static str,
+    pub poll: &'static str,
+    pub undo: bool,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+/// Operators registered by `operatortypes_sound`.
+pub const SOUND_OPERATORS: &[OperatorDef] = &[
+    OperatorDef { idname: "SOUND_OT_scrub", name: "Scrub",
+        description: "Scrub the sound waveform", poll: "sound_space", undo: false },
+    OperatorDef { idname: "SOUND_OT_play", name: "Play",
+        description: "Play the sound", poll: "sound_space", undo: false },
+    OperatorDef { idname: "SOUND_OT_stop", name: "Stop",
+        description: "Stop sound playback", poll: "sound_space", undo: false },
+];
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum SoundAction {
+    RegisterOperator(&'static str),
+    Scrub { frame: i32 },
+    Play { start_frame: i32 },
+    Stop,
+}
+
+/// Registration entry point: returns the actions a host performs.
+pub fn operatortypes_sound() -> Vec<SoundAction> {
+    SOUND_OPERATORS.iter().map(|op| SoundAction::RegisterOperator(op.idname)).collect()
+}
+
+pub fn find_operator(idname: &str) -> Option<&'static OperatorDef> {
+    SOUND_OPERATORS.iter().find(|op| op.idname == idname)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn registers_all() {
+        assert_eq!(operatortypes_sound().len(), SOUND_OPERATORS.len());
+        assert!(find_operator("SOUND_OT_scrub").is_some());
+        assert!(find_operator("SOUND_OT_missing").is_none());
+    }
+}
