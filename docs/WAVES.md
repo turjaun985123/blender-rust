@@ -84,4 +84,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/clog (Wave 23) | 3 | 0 | 0 | 2,236 | intern/clog |
 
-Cumulative: 3655 written + 4463 written-partial + 3659 stub = 11,779.
+| intern/sky (Wave 23) | 4 | 4 | 0 | 2,798 | intern/sky |
+
+Cumulative: 3659 written + 4467 written-partial + 3651 stub = 11,779.
