@@ -100,4 +100,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/utfconv (Wave 23) | 5 | 0 | 0 | 1,737 | intern/utfconv |
 
-Cumulative: 3805 written + 4552 written-partial + 3423 stub = 11,782.
+| build_files (Wave 27) | 8 | 21 | 189 | 4,752 | build_files |
+
+Cumulative: 3813 written + 4571 written-partial + 3396 stub = 11,782.
