@@ -1,21 +1,48 @@
-//! Scaffold stub for upstream Blender file `intern/cycles/scene/scene_attributes.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust mirror of upstream `intern/cycles/scene/scene_attributes.h`.
+//! Scene time/frame node: two float sockets, update flag constants.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/cycles/scene/scene_attributes.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 43;
+pub const STATUS: &str = "written";
+pub const NODE_TYPE_NAME: &str = "scene_attributes";
+pub const SOCKETS: &[(&str, &str, f32)] = &[("time", "Time", 0.0), ("frame", "Frame", 1.0)];
+pub const UPDATE_ALL: u32 = !0u32;
+pub const UPDATE_NONE: u32 = 0;
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SceneAttributes { pub time: f32, pub frame: f32, modified: bool }
+impl Default for SceneAttributes {
+    fn default() -> Self { Self { time: 0.0, frame: 1.0, modified: false } }
+}
+impl SceneAttributes {
+    pub fn new() -> Self { Self::default() }
+    pub fn set_time(&mut self, v: f32) {
+        if self.time != v { self.time = v; self.modified = true; }
+    }
+    pub fn set_frame(&mut self, v: f32) {
+        if self.frame != v { self.frame = v; self.modified = true; }
+    }
+    pub fn is_modified(&self) -> bool { self.modified }
+    pub fn clear_modified(&mut self) { self.modified = false; }
+    pub fn tag_modified(&mut self) { self.modified = true; }
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] Device
-// - [ ] DeviceScene
-// - [ ] Scene
-// - [ ] SceneAttributes
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn defaults_match_sockets() {
+        let a = SceneAttributes::new();
+        assert_eq!(a.time, SOCKETS[0].2);
+        assert_eq!(a.frame, SOCKETS[1].2);
+        assert_eq!(UPDATE_ALL, u32::MAX);
+    }
+    #[test]
+    fn same_value_not_modified() {
+        let mut a = SceneAttributes::new();
+        a.set_time(0.0);
+        assert!(!a.is_modified());
+        a.set_frame(2.0);
+        assert!(a.is_modified());
+    }
+}

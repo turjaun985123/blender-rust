@@ -50,7 +50,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | extern (Wave 24) | 11 | 10 | 1273 | 21,854 | EXT1 wcwidth/wintab/xdnd/xxhash, EXT2 vulkan-memory-allocator/wcwidth-cmake, EXT3 ufbx/volk/vma-cmake, EXT4 ufbx_c |
 
-| intern/cycles (Wave 22) | 123 | 85 | 731 | 25,243 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats |
+| intern/cycles (Wave 22) | 137 | 92 | 710 | 33,768 | CYC1 util md5..xml, CYC2 util hash..math, CYC3 subd/test/util, CYC4 scene/session/subd, CYC5 shader_nodes/stats, CYC6 scene object/shader/graph |
 
 | source/blender/windowmanager (Wave 14) | 18 | 40 | 23 | 28,490 | WM1 ime/message-bus/headers/xr, WM2 platform/playanim/window, WM3 wm_jobs/keymap/operators, WM4 wm_event_system/files/gesture |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 112 | 81 | 333 | 9,129 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators, FRE3 stroke/system/view_map, FRE4 python predicates/scene_graph/stroke |
 
-Cumulative: 2083 written + 2976 written-partial + 6721 stub = 11,782.
+Cumulative: 2097 written + 2982 written-partial + 6701 stub = 11,782.
