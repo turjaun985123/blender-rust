@@ -96,4 +96,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/profile (Wave 23) | 2 | 0 | 0 | 650 | intern/profile |
 
-Cumulative: 3797 written + 4550 written-partial + 3433 stub = 11,782.
+| intern/uriconvert (Wave 23) | 3 | 0 | 0 | 454 | intern/uriconvert |
+
+Cumulative: 3800 written + 4550 written-partial + 3430 stub = 11,782.
