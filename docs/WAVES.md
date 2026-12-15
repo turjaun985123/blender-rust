@@ -56,10 +56,10 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/io (Wave 17) | 26 | 60 | 264 | 5,157 | IO1 usd-writers/wavefront-obj, IO2 usd reader/skel/writers |
 
-| source/blender/draw (Wave 11) | 31 | 3 | 531 | 12,403 | DRW1 shaders/tests |
+| source/blender/draw (Wave 11) | 55 | 25 | 485 | 19,857 | DRW1 shaders/tests, DRW2 view/volume/mesh-extractors/shaders |
 
 | source/blender/imbuf (Wave 18) | 29 | 40 | 87 | 5,463 | IMB1 movie/opencolorio/tests |
 
 | tests (Wave 26) | 66 | 52 | 272 | 98,560 | TST1 view_layer/workbench/utils |
 
-Cumulative: 1252 written + 1521 written-partial + 9009 stub = 11,782.
+Cumulative: 1276 written + 1542 written-partial + 8964 stub = 11,782.

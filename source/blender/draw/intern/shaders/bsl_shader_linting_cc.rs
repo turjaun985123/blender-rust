@@ -1,18 +1,43 @@
-//! Scaffold stub for upstream Blender file `source/blender/draw/intern/shaders/bsl_shader_linting.cc`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Rust equivalent of upstream `source/blender/draw/intern/shaders/bsl_shader_linting.cc` (write-only conversion).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/draw/intern/shaders/bsl_shader_linting.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 35;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const LINTED_HEADERS: &[&str] = &[
+    "draw_aabb.bsl.hh",
+    "draw_colormanagement.bsl.hh",
+    "draw_curves_interpolation.bsl.hh",
+    "draw_curves_length_intercept.bsl.hh",
+    "draw_curves_topology.bsl.hh",
+    "draw_debug_draw_display.bsl.hh",
+    "draw_gsplat.bsl.hh",
+    "draw_gsplat_lib.bsl.hh",
+    "draw_math_geom.bsl.hh",
+    "draw_mesh_compress.bsl.hh",
+    "draw_mesh_to_corner.bsl.hh",
+    "draw_model.bsl.hh",
+    "draw_resource_finalize.bsl.hh",
+    "draw_shape.bsl.hh",
+    "draw_transparency_lib.bsl.hh",
+    "draw_view.bsl.hh",
+    "draw_view_finalize.bsl.hh",
+    "draw_visibility.bsl.hh",
+    "subdiv_attrib_interp.bsl.hh",
+    "subdiv_common.bsl.hh",
+    "subdiv_ibo_generate.bsl.hh",
+    "subdiv_patch_evaluation.bsl.hh",
+    "subdiv_vbo_generate.bsl.hh",
+];
+/// One translation unit including every header above, for syntax linting
+/// and IDE integration. The entry point intentionally does nothing.
+pub fn main() {}
+#[cfg(test)]
+mod tests{
+    use super::*;
+    #[test] fn header_list(){
+        assert_eq!(LINTED_HEADERS.len(),23);
+        assert!(LINTED_HEADERS.iter().all(|h|h.ends_with(".bsl.hh")));
+        main();
+    }
+}
