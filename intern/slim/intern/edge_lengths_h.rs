@@ -1,18 +1,21 @@
-//! Scaffold stub for upstream Blender file `intern/slim/intern/edge_lengths.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Declarations of `edge_lengths` / `squared_edge_lengths`: per-face
+//! lengths of the edges opposite each triangle corner. Definitions
+//! are included from `edge_lengths.cpp` (see `edge_lengths_cpp.rs`).
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "intern/slim/intern/edge_lengths.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 62;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] slim
+/// Inputs shared by both functions: `v` is #V×3 vertex positions and
+/// `f` is #F×3 triangle indices. (The upstream doc comment also
+/// mentions #F×2 edge lists and #T×4 tetrahedra, but the
+/// implementation asserts exactly 3 columns, so only triangles are
+/// declared here.)
+///
+/// Output shape: #F×3, where column `k` is the (squared) length of
+/// the edge opposite corner `k`, i.e. columns correspond to edges
+/// [1,2], [2,0], [0,1].
+pub trait EdgeLengths {
+    fn edge_lengths(v: &[[f64; 3]], f: &[[usize; 3]]) -> Vec<[f64; 3]>;
+    fn squared_edge_lengths(v: &[[f64; 3]], f: &[[usize; 3]]) -> Vec<[f64; 3]>;
+}

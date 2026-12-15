@@ -90,4 +90,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/guardedalloc (Wave 23) | 6 | 10 | 0 | 4,747 | intern/guardedalloc |
 
-Cumulative: 3746 written + 4511 written-partial + 3523 stub = 11,782.
+| intern/slim (Wave 23) | 19 | 3 | 0 | 3,741 | intern/slim |
+
+Cumulative: 3765 written + 4514 written-partial + 3501 stub = 11,782.
