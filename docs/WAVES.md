@@ -32,7 +32,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/functions (Wave 7) | 4 | 28 | 12 | 8,751 | FN1 multi-function/field/lazy-function |
 
-| source/blender/gpu (Wave 12) | 17 | 27 | 661 | 3,131 | GPU1 vulkan ray-tracing..work-in-flight |
+| source/blender/gpu (Wave 12) | 29 | 55 | 621 | 7,497 | GPU1 vulkan ray-tracing..work-in-flight, GPU2 vulkan context..query |
 
 | source/blender/compositor (Wave 15) | 165 | 5 | 205 | 27,364 | COM1 shaders/infos/library/utilities |
 
@@ -60,4 +60,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/imbuf (Wave 18) | 29 | 40 | 87 | 5,463 | IMB1 movie/opencolorio/tests |
 
-Cumulative: 1066 written + 1342 written-partial + 9374 stub = 11,782.
+Cumulative: 1145 written + 1422 written-partial + 9215 stub = 11,782.
