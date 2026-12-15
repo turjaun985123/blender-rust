@@ -68,4 +68,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/libmv (Wave 23) | 32 | 23 | 117 | 12,027 | LMV1 |
 
-Cumulative: 2900 written + 3991 written-partial + 4889 stub = 11,782.
+| intern/mantaflow (Wave 23) | 8 | 2 | 0 | 3,087 | MAN1 |
+
+Cumulative: 2912 written + 4001 written-partial + 4867 stub = 11,782.

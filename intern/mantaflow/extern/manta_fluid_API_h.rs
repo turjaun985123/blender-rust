@@ -1,20 +1,160 @@
-//! Scaffold stub for upstream Blender file `intern/mantaflow/extern/manta_fluid_API.h`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
-
-/// Path of the original file in the upstream Blender repository.
+//! Public fluid/smoke/liquid API declarations as a trait over stand-ins.
+//! Write-only conversion; not built or tested (standing order).
 pub const ORIGINAL_PATH: &str = "intern/mantaflow/extern/manta_fluid_API.h";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 198;
-
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] MANTA
-// - [ ] FluidModifierData
+pub const STATUS: &str = "written";
+#[derive(Clone,Debug,Default)] pub struct FluidModifierData{pub time:f32}
+#[derive(Clone,Debug,Default)] pub struct Manta;
+pub const API_FUNCTIONS: &[&str] = &["manta_init", "manta_free", "manta_ensure_obstacle", "manta_ensure_guiding", "manta_ensure_invelocity", "manta_ensure_outflow", "manta_write_config", "manta_write_data", "manta_write_noise", "manta_read_config", "manta_read_data", "manta_read_noise", "manta_read_mesh", "manta_read_particles", "manta_read_guiding", "manta_bake_data", "manta_bake_noise", "manta_bake_mesh", "manta_bake_particles", "manta_bake_guiding", "manta_has_data", "manta_has_noise", "manta_has_mesh", "manta_has_particles", "manta_has_guiding", "manta_update_variables", "manta_get_frame", "manta_get_timestep", "manta_adapt_timestep", "manta_needs_realloc", "manta_update_pointers", "manta_get_index", "manta_get_index2d", "manta_get_velocity_x", "manta_get_velocity_y", "manta_get_velocity_z", "manta_get_ob_velocity_x", "manta_get_ob_velocity_y", "manta_get_ob_velocity_z", "manta_get_guide_velocity_x", "manta_get_guide_velocity_y", "manta_get_guide_velocity_z", "manta_get_in_velocity_x", "manta_get_in_velocity_y", "manta_get_in_velocity_z", "manta_get_force_x", "manta_get_force_y", "manta_get_force_z", "manta_get_phiguide_in", "manta_get_num_obstacle", "manta_get_num_guide", "manta_get_res_x", "manta_get_res_y", "manta_get_res_z", "manta_get_phi_in", "manta_get_phistatic_in", "manta_get_phiobs_in", "manta_get_phiobsstatic_in", "manta_get_phiout_in", "manta_get_phioutstatic_in", "manta_get_phi", "manta_get_pressure", "manta_smoke_export_script", "manta_smoke_get_rgba", "manta_noise_get_rgba", "manta_smoke_get_rgba_fixed_color", "manta_noise_get_rgba_fixed_color", "manta_smoke_ensure_heat", "manta_smoke_ensure_fire", "manta_smoke_ensure_colors", "manta_smoke_get_density", "manta_smoke_get_fuel", "manta_smoke_get_react", "manta_smoke_get_heat", "manta_smoke_get_flame", "manta_smoke_get_shadow", "manta_smoke_get_color_r", "manta_smoke_get_color_g", "manta_smoke_get_color_b", "manta_smoke_get_flags", "manta_smoke_get_density_in", "manta_smoke_get_heat_in", "manta_smoke_get_color_r_in", "manta_smoke_get_color_g_in", "manta_smoke_get_color_b_in", "manta_smoke_get_fuel_in", "manta_smoke_get_react_in", "manta_smoke_get_emission_in", "manta_smoke_has_heat", "manta_smoke_has_fuel", "manta_smoke_has_colors", "manta_noise_get_density", "manta_noise_get_fuel", "manta_noise_get_react", "manta_noise_get_color_r", "manta_noise_get_color_g", "manta_noise_get_color_b", "manta_noise_get_texture_u", "manta_noise_get_texture_v", "manta_noise_get_texture_w", "manta_noise_get_texture_u2", "manta_noise_get_texture_v2", "manta_noise_get_texture_w2", "manta_noise_get_flame", "manta_noise_has_fuel", "manta_noise_has_colors", "manta_noise_get_res", "manta_noise_get_cells", "manta_liquid_export_script", "manta_liquid_ensure_sndparts", "manta_liquid_get_particle_res_x", "manta_liquid_get_particle_res_y", "manta_liquid_get_particle_res_z", "manta_liquid_get_mesh_res_x", "manta_liquid_get_mesh_res_y", "manta_liquid_get_mesh_res_z", "manta_liquid_get_particle_upres", "manta_liquid_get_mesh_upres", "manta_liquid_get_num_verts", "manta_liquid_get_num_normals", "manta_liquid_get_num_triangles", "manta_liquid_get_vertex_x_at", "manta_liquid_get_vertex_y_at", "manta_liquid_get_vertex_z_at", "manta_liquid_get_normal_x_at", "manta_liquid_get_normal_y_at", "manta_liquid_get_normal_z_at", "manta_liquid_get_triangle_x_at", "manta_liquid_get_triangle_y_at", "manta_liquid_get_triangle_z_at", "manta_liquid_get_vertvel_x_at", "manta_liquid_get_vertvel_y_at", "manta_liquid_get_vertvel_z_at", "manta_liquid_get_num_flip_particles", "manta_liquid_get_num_snd_particles", "manta_liquid_get_flip_particle_flag_at", "manta_liquid_get_snd_particle_flag_at", "manta_liquid_get_flip_particle_position_x_at", "manta_liquid_get_flip_particle_position_y_at", "manta_liquid_get_flip_particle_position_z_at", "manta_liquid_get_flip_particle_velocity_x_at", "manta_liquid_get_flip_particle_velocity_y_at", "manta_liquid_get_flip_particle_velocity_z_at", "manta_liquid_get_snd_particle_position_x_at", "manta_liquid_get_snd_particle_position_y_at", "manta_liquid_get_snd_particle_position_z_at", "manta_liquid_get_snd_particle_velocity_x_at", "manta_liquid_get_snd_particle_velocity_y_at", "manta_liquid_get_snd_particle_velocity_z_at"];
+pub trait MantaFluidApi: Sized {
+ fn manta_init(res:[i32;3],fmd:&FluidModifierData)->Self;
+ fn manta_free(self);
+ fn manta_get_index(x:i32,max_x:i32,y:i32,max_y:i32,z:i32)->usize{(x+y*max_x+z*max_x*max_y) as usize}
+ fn manta_get_index2d(x:i32,max_x:i32,y:i32)->usize{(x+y*max_x) as usize}
+ fn manta_ensure_obstacle(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_ensure_guiding(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_ensure_invelocity(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_ensure_outflow(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_write_config(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_write_data(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_write_noise(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_read_config(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_read_data(&mut self, fmd:&FluidModifierData, framenr:i32, resumable:bool)->bool;
+ fn manta_read_noise(&mut self, fmd:&FluidModifierData, framenr:i32, resumable:bool)->bool;
+ fn manta_read_mesh(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_read_particles(&mut self, fmd:&FluidModifierData, framenr:i32, resumable:bool)->bool;
+ fn manta_read_guiding(&mut self, fmd:&FluidModifierData, framenr:i32, source_domain:bool)->bool;
+ fn manta_bake_data(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_bake_noise(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_bake_mesh(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_bake_particles(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_bake_guiding(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_has_data(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_has_noise(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_has_mesh(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_has_particles(&mut self, fmd:&FluidModifierData, framenr:i32)->bool;
+ fn manta_has_guiding(&mut self, fmd:&FluidModifierData, framenr:i32, domain:bool)->bool;
+ fn manta_update_variables(&mut self, fmd:&FluidModifierData)->();
+ fn manta_get_frame(&self)->i32;
+ fn manta_get_timestep(&self)->f32;
+ fn manta_adapt_timestep(&mut self)->();
+ fn manta_needs_realloc(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_update_pointers(&mut self, fmd:&FluidModifierData, flush:bool)->();
+ fn manta_get_velocity_x(&self)->Option<&[f32]>;
+ fn manta_get_velocity_y(&self)->Option<&[f32]>;
+ fn manta_get_velocity_z(&self)->Option<&[f32]>;
+ fn manta_get_ob_velocity_x(&self)->Option<&[f32]>;
+ fn manta_get_ob_velocity_y(&self)->Option<&[f32]>;
+ fn manta_get_ob_velocity_z(&self)->Option<&[f32]>;
+ fn manta_get_guide_velocity_x(&self)->Option<&[f32]>;
+ fn manta_get_guide_velocity_y(&self)->Option<&[f32]>;
+ fn manta_get_guide_velocity_z(&self)->Option<&[f32]>;
+ fn manta_get_in_velocity_x(&self)->Option<&[f32]>;
+ fn manta_get_in_velocity_y(&self)->Option<&[f32]>;
+ fn manta_get_in_velocity_z(&self)->Option<&[f32]>;
+ fn manta_get_force_x(&self)->Option<&[f32]>;
+ fn manta_get_force_y(&self)->Option<&[f32]>;
+ fn manta_get_force_z(&self)->Option<&[f32]>;
+ fn manta_get_phiguide_in(&self)->Option<&[f32]>;
+ fn manta_get_num_obstacle(&self)->Option<&[f32]>;
+ fn manta_get_num_guide(&self)->Option<&[f32]>;
+ fn manta_get_res_x(&self)->i32;
+ fn manta_get_res_y(&self)->i32;
+ fn manta_get_res_z(&self)->i32;
+ fn manta_get_phi_in(&self)->Option<&[f32]>;
+ fn manta_get_phistatic_in(&self)->Option<&[f32]>;
+ fn manta_get_phiobs_in(&self)->Option<&[f32]>;
+ fn manta_get_phiobsstatic_in(&self)->Option<&[f32]>;
+ fn manta_get_phiout_in(&self)->Option<&[f32]>;
+ fn manta_get_phioutstatic_in(&self)->Option<&[f32]>;
+ fn manta_get_phi(&self)->Option<&[f32]>;
+ fn manta_get_pressure(&self)->Option<&[f32]>;
+ fn manta_smoke_export_script(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_smoke_get_rgba(&self, data:&mut [f32], sequential:i32)->();
+ fn manta_noise_get_rgba(&self, data:&mut [f32], sequential:i32)->();
+ fn manta_smoke_get_rgba_fixed_color(&self, color:[f32;3], data:&mut [f32], sequential:i32)->();
+ fn manta_noise_get_rgba_fixed_color(&self, color:[f32;3], data:&mut [f32], sequential:i32)->();
+ fn manta_smoke_ensure_heat(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_smoke_ensure_fire(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_smoke_ensure_colors(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_smoke_get_density(&self)->Option<&[f32]>;
+ fn manta_smoke_get_fuel(&self)->Option<&[f32]>;
+ fn manta_smoke_get_react(&self)->Option<&[f32]>;
+ fn manta_smoke_get_heat(&self)->Option<&[f32]>;
+ fn manta_smoke_get_flame(&self)->Option<&[f32]>;
+ fn manta_smoke_get_shadow(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_r(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_g(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_b(&self)->Option<&[f32]>;
+ fn manta_smoke_get_flags(&self)->Option<&[i32]>;
+ fn manta_smoke_get_density_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_heat_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_r_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_g_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_color_b_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_fuel_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_react_in(&self)->Option<&[f32]>;
+ fn manta_smoke_get_emission_in(&self)->Option<&[f32]>;
+ fn manta_smoke_has_heat(&self)->bool;
+ fn manta_smoke_has_fuel(&self)->bool;
+ fn manta_smoke_has_colors(&self)->bool;
+ fn manta_noise_get_density(&self)->Option<&[f32]>;
+ fn manta_noise_get_fuel(&self)->Option<&[f32]>;
+ fn manta_noise_get_react(&self)->Option<&[f32]>;
+ fn manta_noise_get_color_r(&self)->Option<&[f32]>;
+ fn manta_noise_get_color_g(&self)->Option<&[f32]>;
+ fn manta_noise_get_color_b(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_u(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_v(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_w(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_u2(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_v2(&self)->Option<&[f32]>;
+ fn manta_noise_get_texture_w2(&self)->Option<&[f32]>;
+ fn manta_noise_get_flame(&self)->Option<&[f32]>;
+ fn manta_noise_has_fuel(&self)->bool;
+ fn manta_noise_has_colors(&self)->bool;
+ fn manta_noise_get_res(&self, res:&mut [i32;3])->();
+ fn manta_noise_get_cells(&self)->i32;
+ fn manta_liquid_export_script(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_liquid_ensure_sndparts(&mut self, fmd:&FluidModifierData)->bool;
+ fn manta_liquid_get_particle_res_x(&self)->i32;
+ fn manta_liquid_get_particle_res_y(&self)->i32;
+ fn manta_liquid_get_particle_res_z(&self)->i32;
+ fn manta_liquid_get_mesh_res_x(&self)->i32;
+ fn manta_liquid_get_mesh_res_y(&self)->i32;
+ fn manta_liquid_get_mesh_res_z(&self)->i32;
+ fn manta_liquid_get_particle_upres(&self)->i32;
+ fn manta_liquid_get_mesh_upres(&self)->i32;
+ fn manta_liquid_get_num_verts(&self)->i32;
+ fn manta_liquid_get_num_normals(&self)->i32;
+ fn manta_liquid_get_num_triangles(&self)->i32;
+ fn manta_liquid_get_vertex_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_vertex_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_vertex_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_normal_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_normal_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_normal_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_triangle_x_at(&self, i:i32)->i32;
+ fn manta_liquid_get_triangle_y_at(&self, i:i32)->i32;
+ fn manta_liquid_get_triangle_z_at(&self, i:i32)->i32;
+ fn manta_liquid_get_vertvel_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_vertvel_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_vertvel_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_num_flip_particles(&self)->i32;
+ fn manta_liquid_get_num_snd_particles(&self)->i32;
+ fn manta_liquid_get_flip_particle_flag_at(&self, i:i32)->i32;
+ fn manta_liquid_get_snd_particle_flag_at(&self, i:i32)->i32;
+ fn manta_liquid_get_flip_particle_position_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_flip_particle_position_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_flip_particle_position_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_flip_particle_velocity_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_flip_particle_velocity_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_flip_particle_velocity_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_position_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_position_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_position_z_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_velocity_x_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_velocity_y_at(&self, i:i32)->f32;
+ fn manta_liquid_get_snd_particle_velocity_z_at(&self, i:i32)->f32;
+}
+#[cfg(test)] mod tests{use super::*;#[test]fn t(){assert!(API_FUNCTIONS.len()>120);assert!(API_FUNCTIONS.contains(&"manta_smoke_get_rgba"));}}
