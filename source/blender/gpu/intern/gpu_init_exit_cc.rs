@@ -1,21 +1,82 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/intern/gpu_init_exit.cc`.
+//! GPU subsystem init/exit: ordered bring-up of backend resources, shader
+//! dependencies, create-info registry, builtin shaders, pass cache and
+//! batches; teardown in reverse. Repeated init is a no-op.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Each subsystem step is recorded as an action.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_init_exit.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 69;
+pub const STATUS: &str = "written-partial: subsystem init/teardown bodies are recorded as actions";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    BackendInitResources,
+    ShaderDependencyInit,
+    ShaderCreateInfoInit,
+    ShaderBuiltinWarmUp,
+    PassCacheInit,
+    BatchInit,
+    BatchExit,
+    PassCacheFree,
+    MaterialDefaultsFreeGpu,
+    ShaderFreeBuiltinShaders,
+    BackendDeleteResources,
+    ShaderDependencyExit,
+    ShaderCreateInfoExit,
+}
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] GPU_init
-// - [ ] GPU_exit
-// - [ ] GPU_is_init
+#[derive(Debug, Default)]
+pub struct GpuLifecycle {
+    initialized: bool,
+    pub actions: Vec<Action>,
+}
+impl GpuLifecycle {
+    pub fn new() -> Self { Self::default() }
+    pub fn is_init(&self) -> bool { self.initialized }
+    pub fn init(&mut self) {
+        if self.initialized { return; }
+        self.initialized = true;
+        self.actions.extend([
+            Action::BackendInitResources,
+            Action::ShaderDependencyInit,
+            Action::ShaderCreateInfoInit,
+            Action::ShaderBuiltinWarmUp,
+            Action::PassCacheInit,
+            Action::BatchInit,
+        ]);
+    }
+    pub fn exit(&mut self) {
+        if !self.initialized { return; }
+        self.actions.extend([
+            Action::BatchExit,
+            Action::PassCacheFree,
+            Action::MaterialDefaultsFreeGpu,
+            Action::ShaderFreeBuiltinShaders,
+            Action::BackendDeleteResources,
+            Action::ShaderDependencyExit,
+            Action::ShaderCreateInfoExit,
+        ]);
+        self.initialized = false;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn init_idempotent_and_exit_reverses() {
+        let mut gpu = GpuLifecycle::new();
+        assert!(!gpu.is_init());
+        gpu.init();
+        gpu.init();
+        assert!(gpu.is_init());
+        assert_eq!(gpu.actions.len(), 6);
+        gpu.exit();
+        assert!(!gpu.is_init());
+        assert_eq!(gpu.actions.len(), 13);
+        gpu.exit();
+        assert_eq!(gpu.actions.len(), 13);
+        gpu.init();
+        assert!(gpu.is_init());
+    }
+}

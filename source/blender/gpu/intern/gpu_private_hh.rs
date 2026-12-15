@@ -1,18 +1,44 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/intern/gpu_private.hh`.
-//!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Private GPU interface: backend resource init/delete hooks shared by
+//! the init/exit unit and the backend unit.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/intern/gpu_private.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 18;
+pub const STATUS: &str = "written-partial: backend resource bodies live with the backend unit";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action { BackendInitResources, BackendDeleteResources }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
+#[derive(Debug, Default)]
+pub struct BackendResources {
+    pub initialized: bool,
+    pub actions: Vec<Action>,
+}
+impl BackendResources {
+    pub fn new() -> Self { Self::default() }
+    pub fn init_resources(&mut self) {
+        if self.initialized { return; }
+        self.initialized = true;
+        self.actions.push(Action::BackendInitResources);
+    }
+    pub fn delete_resources(&mut self) {
+        if !self.initialized { return; }
+        self.initialized = false;
+        self.actions.push(Action::BackendDeleteResources);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn init_delete_idempotent() {
+        let mut resources = BackendResources::new();
+        resources.init_resources();
+        resources.init_resources();
+        assert_eq!(resources.actions.len(), 1);
+        resources.delete_resources();
+        resources.delete_resources();
+        assert_eq!(resources.actions.len(), 2);
+        assert!(!resources.initialized);
+    }
+}
