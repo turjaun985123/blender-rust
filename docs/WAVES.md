@@ -52,4 +52,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/cycles (Wave 22) | 49 | 28 | 862 | 3,978 | CYC1 util md5..xml |
 
-Cumulative: 990 written + 1246 written-partial + 9546 stub = 11,782.
+| source/blender/windowmanager (Wave 14) | 11 | 14 | 56 | 9,031 | WM1 ime/message-bus/headers/xr |
+
+Cumulative: 1003 written + 1261 written-partial + 9518 stub = 11,782.
