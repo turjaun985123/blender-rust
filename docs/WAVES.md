@@ -114,4 +114,6 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | intern/meshoptimizer_bridge (Wave 23) | 4 | 3 | 0 | 1,190 | intern/meshoptimizer_bridge |
 
-Cumulative: 3894 written + 4689 written-partial + 3197 stub = 11,782.
+| intern/quadriflow (Wave 23) | 2 | 1 | 0 | 719 | intern/quadriflow |
+
+Cumulative: 3896 written + 4690 written-partial + 3194 stub = 11,782.
