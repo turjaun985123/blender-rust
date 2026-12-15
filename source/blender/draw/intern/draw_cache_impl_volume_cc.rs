@@ -254,9 +254,10 @@ pub fn volume_grid_cache_get<'a>(volume: &'a mut Volume, grid_name: &str) -> Opt
         return cache.grids.get(pos);
     }
     cache.uploads.push(UploadRequest::Texture3d { grid_name: grid.name.clone(), dims: grid.dims });
+    let has_texture = grid.has_texture || !grid.is_empty();
     cache.grids.push(CachedGrid {
         name: grid.name,
-        has_texture: grid.has_texture || !grid.is_empty(),
+        has_texture,
         dims: grid.dims,
     });
     cache.grids.last()

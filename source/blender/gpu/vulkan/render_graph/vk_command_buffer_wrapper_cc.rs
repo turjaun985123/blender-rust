@@ -474,7 +474,9 @@ mod tests {
         wrapper.set_stencil_reference(3);
         wrapper.end_recording();
         let names: Vec<&str> = wrapper.calls.iter().map(|c| c.function).collect();
-        assert_eq!(names, ["vkBeginCommandBuffer", "vkCmdDraw", "vkCmdSetStencilReference", "vkCmdEndCommandBuffer"]);
+        // Upstream end_recording calls vkEndCommandBuffer (no "Cmd",
+        // like vkBeginCommandBuffer); only recording commands are vkCmd*.
+        assert_eq!(names, ["vkBeginCommandBuffer", "vkCmdDraw", "vkCmdSetStencilReference", "vkEndCommandBuffer"]);
         assert!(wrapper.calls[0].arguments.contains("flags=0x1"));
     }
 

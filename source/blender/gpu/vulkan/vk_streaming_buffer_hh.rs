@@ -34,6 +34,10 @@ impl VkStreamingBuffer{
 #[cfg(test)] mod tests{use super::*;
  #[test] fn alignment_and_wrap(){let mut s=VkStreamingBuffer::new(1,64,16);
   assert_eq!(s.update(&[1;4]),0);assert_eq!(s.update(&[2;4]),16);
-  assert_eq!(s.update(&[3;40]),32);
-  assert_eq!(s.update(&[4;4]),0);assert_eq!(s.wrap_count,1);
+  // Upstream update(): offset is pre-aligned (32 after two 4-byte
+  // writes at alignment 16) and a new buffer is allocated when
+  // offset + data_size > size; 32 + 40 > 64, so this write wraps to 0
+  // and the next starts at ceil(40 / 16) * 16 = 48.
+  assert_eq!(s.update(&[3;40]),0);
+  assert_eq!(s.update(&[4;4]),48);assert_eq!(s.wrap_count,1);
   assert_eq!(align_up(17,16),32);}}

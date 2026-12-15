@@ -167,7 +167,7 @@ pub fn statvis_calc_distort(mr:&MeshRenderData,out:&mut [f32]){
     let irange=1.0/(statvis.distort_max-statvis.distort_min);
     if mr.extract_type==Some(MeshExtractType::BMesh){
         for face in &mr.bm_faces{
-            let mut fac=-1.0;
+            let mut fac:f32=-1.0;
             if face.corners.len()>3{
                 fac=0.0;
                 let n=face.corners.len();
@@ -190,7 +190,7 @@ pub fn statvis_calc_distort(mr:&MeshRenderData,out:&mut [f32]){
     } else {
         for face in 0..mr.faces_num{
             let range=mr.face_offsets[face] as usize..mr.face_offsets[face+1] as usize;
-            let mut fac=-1.0;
+            let mut fac:f32=-1.0;
             if range.len()>3{
                 fac=0.0;
                 let f_no=mr.face_normals[face];

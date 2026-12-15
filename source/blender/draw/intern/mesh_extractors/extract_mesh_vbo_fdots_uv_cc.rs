@@ -20,7 +20,7 @@ pub struct MeshRenderData{
 pub fn extract_face_dots_uv_mesh(mr:&MeshRenderData,out:&mut [Float2]){
     if mr.use_subsurf_fdots{
         for face in 0..mr.faces_num{
-            let range=mr.face_offsets[face] as usize..mr.face_offsets[face+1] as usize;
+            let mut range=mr.face_offsets[face] as usize..mr.face_offsets[face+1] as usize;
             let found=range.find(|&c|mr.facedot_tags
                 .get(mr.corner_verts[c] as usize).copied().unwrap_or(false));
             out[face]=match found{Some(c)=>mr.uv_map[c],None=>[0.0;2]};

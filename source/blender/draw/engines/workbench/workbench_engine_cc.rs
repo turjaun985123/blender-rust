@@ -100,7 +100,7 @@ pub fn draw_to_mesh_pass(xray_mode: bool, is_transparent: bool, in_front: bool)
     else { vec!["Opaque.Gbuffer"] }
 }
 
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct MeshSyncInput {
     pub use_per_material_batches: bool,
     pub texture_color: bool,

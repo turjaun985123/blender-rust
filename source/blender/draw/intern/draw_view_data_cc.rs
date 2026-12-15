@@ -89,9 +89,14 @@ impl DrwViewData {
     /// Construction creates the draw manager.
     pub fn new(manager_id: u64) -> Self {
         Self {
+            dfbl: DefaultFramebufferList::default(),
+            dtxl: DefaultTextureList::default(),
+            from_viewport: false,
+            texture_list_size: [0; 2],
+            engines: [EnginePointer::default(); ENGINE_COUNT],
+            viewport_compositor_passes: Vec::new(),
             manager: Some(Manager { id: manager_id }),
             next_framebuffer_id: 1,
-            ..Default::default()
         }
     }
 

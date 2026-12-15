@@ -13,7 +13,7 @@ pub const DRW_RESOURCE_ID_SLOT:u32=11;
 pub const DRW_COMMAND_GROUP_SIZE:u32=64;
 pub const GPU_PRIM_POINTS:u32=0; pub const GPU_PRIM_LINES:u32=1; pub const GPU_PRIM_TRIS:u32=2;
 pub const GPU_PRIM_TRI_STRIP:u32=3; pub const GPU_PRIM_NONE:u32=255;
-#[derive(Clone,Copy,Debug,PartialEq,Eq,Hash)] pub struct BatchId(pub u64);
+#[derive(Clone,Copy,Debug,Default,PartialEq,Eq,Hash)] pub struct BatchId(pub u64);
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Hash)] pub struct ShaderId(pub u64);
 pub fn procedural_batch_get(primitive:u32)->Option<BatchId>{
     match primitive{ GPU_PRIM_POINTS=>Some(BatchId(1)),GPU_PRIM_LINES=>Some(BatchId(2)),

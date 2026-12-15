@@ -201,7 +201,7 @@ pub struct Builtins {
     pub layer: bool, pub viewport_index: bool, pub clip_control: bool,
     pub barycentric_coord: bool,
 }
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct CreateInfo {
     pub compilation_constants: Vec<CompilationConstant>,
     pub shared_variables: Vec<SharedVariable>,
@@ -224,6 +224,39 @@ pub struct CreateInfo {
     pub geometry_max_vertices: i32,
     pub geometry_invocations: i32,
     pub compute_local_size: [i32; 3],
+}
+impl Default for CreateInfo {
+    fn default() -> Self {
+        Self {
+            compilation_constants: Vec::new(),
+            shared_variables: Vec::new(),
+            pass_resources: Vec::new(),
+            batch_resources: Vec::new(),
+            geometry_resources: Vec::new(),
+            push_constants: Vec::new(),
+            specialization_constant_count: 0,
+            vertex_inputs: Vec::new(),
+            vertex_out_interfaces: Vec::new(),
+            geometry_out_interfaces: Vec::new(),
+            fragment_outputs: Vec::new(),
+            subpass_inputs: Vec::new(),
+            builtins: Builtins::default(),
+            early_fragment_test: false,
+            depth_write: DepthWrite::default(),
+            // Upstream `geometry_source_` is an empty StringRefNull by
+            // default, so there is no geometry stage unless one is set;
+            // a derived Default would wrongly report a geometry source.
+            geometry_source_empty: true,
+            geometry_primitive_in: PrimitiveIn::default(),
+            geometry_primitive_out: PrimitiveOut::default(),
+            // Upstream sentinels: max_vertices = -1 ("set to -1 by
+            // default to check if used"), invocations defaults to -1 in
+            // `geometry_layout()`, compute local sizes default to -1.
+            geometry_max_vertices: -1,
+            geometry_invocations: -1,
+            compute_local_size: [-1; 3],
+        }
+    }
 }
 
 /// Context feature flags the codegen branches on.
@@ -1203,8 +1236,11 @@ mod tests {
             Caps { framebuffer_fetch: true, stencil_export: true, ..Default::default() });
         assert!(patch.starts_with("#version 430\n"));
         assert!(patch.contains("GL_EXT_shader_framebuffer_fetch"));
+        // Upstream overwrites the first two bytes of "#line " with '/'
+        // (concat_source[start_pos] and [start_pos + 1]), so "#line"
+        // becomes "//ine", not "//line".
         assert_eq!(neutralize_line_directives("#line 1 \"x\"\n#line 2"),
-                   "//line 1 \"x\"\n//line 2");
+                   "//ine 1 \"x\"\n//ine 2");
     }
     #[test]
     fn shader_lifecycle_and_specialization_cache() {

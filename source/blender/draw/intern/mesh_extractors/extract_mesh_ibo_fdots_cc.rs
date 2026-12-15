@@ -32,7 +32,7 @@ pub fn calc_face_visibility_mesh(mr:&MeshRenderData)->Vec<usize>{
     (0..mr.faces_num).filter(|&f|{
         if mr.hide_poly.get(f).copied().unwrap_or(false){return false;}
         if mr.use_subsurf_fdots{
-            let range=mr.face_offsets[f] as usize..mr.face_offsets[f+1] as usize;
+            let mut range=mr.face_offsets[f] as usize..mr.face_offsets[f+1] as usize;
             return range.any(|c|mr.facedot_tags
                 .get(mr.corner_verts[c] as usize).copied().unwrap_or(false));
         }

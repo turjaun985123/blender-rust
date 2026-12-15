@@ -92,7 +92,7 @@ pub fn ambient_occlusion_eval(distance:f32,radius:f32,strength:f32)->f32{
  clamp01(1.0-strength*clamp01(1.0-distance/radius.max(1e-6)))}
 pub fn raycast_eval(hit:bool,distance:f32,max_distance:f32)->f32{
  if hit{clamp01(distance/max_distance.max(1e-6))}else{1.0}}
-pub fn sheen_albedo(roughness:f32)->f32{let f=6.0/7.0;let r=clamp01(roughness);
+pub fn sheen_albedo(roughness:f32)->f32{let f:f32=6.0/7.0;let r=clamp01(roughness);
  (f.powi(5)*r+f.powi(6)*r*r).clamp(0.0,1.0)}
 pub fn bsdf_lut(roughness:f32,cos_theta:f32)->(f32,f32){
  let r=clamp01(roughness);let c=clamp01(cos_theta);

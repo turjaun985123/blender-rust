@@ -110,7 +110,11 @@ pub fn uint248_to_depth_stencil(v: u32) -> (f32, u8) {
     (depth24 as f32 / 16_777_215.0, (v & 0xff) as u8)
 }
 pub fn depth_stencil_to_uint248(depth: f32, stencil: u8) -> u32 {
-    let d = (clamp01(depth) * 16_777_215.0 + 0.5) as u32;
+    // Clamp to the 24-bit max: at depth 1.0 the f32 sum
+    // 16_777_215.0 + 0.5 ties-to-even up to 16_777_216.0 (2^24), which
+    // shifted left 8 wraps to depth 0. Upstream guards the same wrap
+    // ("depth 1.0 will not wrap around") in its normalized conversion.
+    let d = (clamp01(depth) * 16_777_215.0 + 0.5).min(16_777_215.0) as u32;
     (d << 8) | stencil as u32
 }
 
