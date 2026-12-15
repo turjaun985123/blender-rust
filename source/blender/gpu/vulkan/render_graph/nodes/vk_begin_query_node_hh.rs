@@ -1,20 +1,81 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/vulkan/render_graph/nodes/vk_begin_query_node.hh`.
+//! Render-graph node `VKBeginQueryNode` (BEGIN_QUERY).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+//! driver work is recorded as named calls. No upstream comments are copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/vulkan/render_graph/nodes/vk_begin_query_node.hh";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 70;
+pub const STATUS: &str = "written-partial: Vulkan handles/structs are stand-ins; commands and links are recorded by name with their access/layout flags";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ResourceWithHandle { pub resource_handle: u64, pub vk_handle: u64 }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ResourceAccessInfo { pub links: Vec<&'static str> }
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] blender
-// - [ ] VKBeginQueryData
-// - [ ] VKBeginQueryNode
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct VKBeginQueryData {
+    pub vk_query_pool: u64,
+    pub query_index: u32,
+    pub vk_query_control_flags: u32,
+}
+
+pub type CreateInfo = VKBeginQueryData;
+pub type Data = VKBeginQueryData;
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NodeSlot { pub storage_index: i64, pub data: Option<Data> }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Storage { pub items: Vec<Data> }
+impl Storage {
+    pub fn append_and_get_index(&mut self, data: Data) -> i64 {
+        self.items.push(data);
+        (self.items.len() - 1) as i64
+    }
+    pub fn alloc(&mut self, index: &mut i64) -> &mut Data {
+        self.items.push(Data::default());
+        *index = (self.items.len() - 1) as i64;
+        self.items.last_mut().expect("just pushed")
+    }
+}
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Link { pub access: String, pub stamp_write: bool }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Links { pub buffers: Vec<Link>, pub images: Vec<Link>, pub calls: Vec<&'static str> }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CommandBuffer {
+    pub use_multi_draw_indirect: bool,
+    pub commands: Vec<(&'static str, u64, u32, u32)>,
+}
+impl CommandBuffer {
+    pub fn record(&mut self, name: &'static str) { self.commands.push((name, 0, 0, 0)); }
+    pub fn record_with(&mut self, name: &'static str, a: u64, b: u32, c: u32) {
+        self.commands.push((name, a, b, c));
+    }
+}
+
+pub const ACCESS_FLAGS: &[&str] = &[];
+pub const IMAGE_LAYOUTS: &[&str] = &[];
+
+pub struct VKBeginQueryNode;
+impl VKBeginQueryNode {
+    pub const NODE_TYPE: &'static str = "BEGIN_QUERY";
+    pub const BASE: &'static str = "VKNodeInfo";
+    pub const PIPELINE_STAGE: &'static str = "VK_PIPELINE_STAGE_NONE";
+    pub const RESOURCE_USAGES: &'static str = "VKResourceType::NONE";
+
+    pub fn set_node_data(node: &mut NodeSlot, storage: &mut Storage, create_info: &CreateInfo) {
+        node.data = Some(create_info.clone());
+        let _ = storage;
+    }
+
+    pub fn build_links(links: &mut Links, create_info: &CreateInfo) {
+        let _ = create_info;
+        let _ = links;
+    }
+
+    pub fn build_commands(command_buffer: &mut CommandBuffer, data: &mut Data,
+                          _storage_push_constants: &[u8]) {
+        command_buffer.record("begin_query");
+        let _ = data;
+    }
+}

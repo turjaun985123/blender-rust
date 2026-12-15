@@ -1,18 +1,16 @@
-//! Scaffold stub for upstream Blender file `source/blender/gpu/tests/shaders/bsl_shader_linting.cc`.
+//! BSL lint translation unit.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Self-contained Rust equivalent: driver/GPU objects are stand-ins and
+//! driver work is recorded as named calls. No upstream comments are copied.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "source/blender/gpu/tests/shaders/bsl_shader_linting.cc";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 11;
+pub const STATUS: &str = "written-partial: the included gpu_math_test.bsl.hh is converted in its own file; this unit only re-exports it for linting";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
-
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+pub const INCLUDED: &str = "gpu_math_test.bsl.hh";
+pub fn main() {}
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn lint_unit_is_empty() { super::main(); }
+}

@@ -32,7 +32,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/functions (Wave 7) | 9 | 35 | 0 | 13,472 | FN1 multi-function/field/lazy-function, FN2 field/lazy/multi-function (functions complete) |
 
-| source/blender/gpu (Wave 12) | 42 | 75 | 588 | 25,994 | GPU1 vulkan ray-tracing..work-in-flight, GPU2 vulkan context..query, GPU3 vulkan render_graph/common |
+| source/blender/gpu (Wave 12) | 44 | 136 | 525 | 32,792 | GPU1 vulkan ray-tracing..work-in-flight, GPU2 vulkan context..query, GPU3 vulkan render_graph/common, GPU4 tests/render_graph nodes |
 
 | source/blender/compositor (Wave 15) | 235 | 20 | 120 | 44,025 | COM1 shaders/infos/library/utilities, COM2 intern/shaders |
 
@@ -64,4 +64,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/freestyle (Wave 21) | 16 | 36 | 474 | 4,259 | FRE1 view_map/winged_edge, FRE2 view_map detectors/iterators |
 
-Cumulative: 1702 written + 2056 written-partial + 8024 stub = 11,782.
+Cumulative: 1706 written + 2129 written-partial + 7947 stub = 11,782.
