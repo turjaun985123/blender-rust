@@ -70,25 +70,20 @@ impl OverrideRnaPathTreeBuilder {
     pub fn ensure_path(&mut self, root: &mut OverrideNode, path: &str) -> Vec<usize> {
         let mut prefix = String::new();
         let mut indices = Vec::new();
-        let mut current: *mut OverrideNode = root;
         for segment in Self::path_segments(path) {
             if !prefix.is_empty() { prefix.push('.'); }
             prefix.push_str(&segment);
             if let Some(existing) = self.path_map.get(&prefix) {
                 indices = existing.clone();
-                // Walk to the existing node.
-                current = root as *mut OverrideNode;
-                for &i in &indices { current = unsafe { &raw mut (*current).children[i] }; }
                 continue;
             }
-            // SAFETY: `current` always points into `root`'s tree, which outlives
-            // this call, and no other reference into the tree is held across
-            // the push. This mirrors the upstream raw TreeElement* map.
-            let node = unsafe { &mut *current };
+            // Walk from the root along the known index path each time; this
+            // mirrors the upstream raw TreeElement* map without raw pointers.
+            let mut node = &mut *root;
+            for &i in &indices { node = &mut node.children[i]; }
             node.children.push(OverrideNode::new("TreeElementLabel", segment.clone()));
             indices.push(node.children.len() - 1);
             self.path_map.insert(prefix.clone(), indices.clone());
-            current = node.children.last_mut().unwrap() as *mut OverrideNode;
         }
         indices
     }

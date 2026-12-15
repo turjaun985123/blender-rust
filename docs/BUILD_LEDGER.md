@@ -184,3 +184,4 @@ Isolated crates per module.
 | 2026-12-16 | b1b15f51 | 49627658453 | cargo check + test | editors check 125/58 semantic layer, test-compile 134/59 | 7 | 59 | failure |
 | 2026-12-16 | f7e24a0d | 49629195544 | cargo check + test | editors check 3/3, test-compile 24/15 | 10 | 15 | failure |
 | 2026-12-16 | 10220c88 | 49630202715 | cargo check + test | editors check 1/1 dangerous_implicit_autorefs, test-compile 2/1 | 18 | 1 | failure |
+| 2026-12-16 | bc9b5a2c | 49631146537 | cargo check + test | editors check 1/1 autoref persists via Vec index, test-compile 2/1 | 18 | 1 | failure |
