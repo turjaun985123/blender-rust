@@ -138,7 +138,7 @@ pub fn select_linked(m:&mut Mask,deselect:bool)->usize{
  let mut n=0;
  for layer in &mut m.layers{for spline in &mut layer.splines{
   if ed_mask_spline_select_check(spline){
-   ed_mask_spline_select_set(spline,!deselect);n+=1;}}}}
+   ed_mask_spline_select_set(spline,!deselect);n+=1;}}}
  n}
 pub fn select_linked_pick(m:&mut Mask,co:Vec2,threshold:f32,deselect:bool)->bool{
  let mut best:Option<(usize,usize,f32)>=None;

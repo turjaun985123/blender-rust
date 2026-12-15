@@ -178,3 +178,4 @@ Isolated crates per module.
 |---|---|---|---|---|---|---|---|
 | 2026-12-16 | dadeb94c | 49622440106 | cargo check + test | baselines: editors check 4/3 test-compile 8/3, windowmanager check 12/8 test-compile 24/8 | 152 | 11 | failure |
 | 2026-12-16 | c672f5a0 | 49623538666 | cargo check + test | editors check 1/1 parse, windowmanager check 0 tests 271/8 | 153 | 8 | failure |
+| 2026-12-16 | 820cc369 | 49624568907 | cargo check + test | **windowmanager GREEN 279**; editors check 1/1 parse (masked layer) | 153 | 1 | failure |
