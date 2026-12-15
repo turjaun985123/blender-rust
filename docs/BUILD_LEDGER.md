@@ -31,4 +31,5 @@ duplicate types do not collide during measurement and fixing.
 | 2026-12-15 | 1f42ebe2 | 49560735364 | cargo check | **4** | 0 | 4 | failure — parse errors were masking more: 3 uncommented prose lines + unclosed delimiter |
 | 2026-12-15 | 1f35a173 | 49560935819 | cargo check | **20** | 19 | 7 | failure — syntax clean, semantic errors surface (orphan impls, RefCell !Sync, macro token mixup, …) |
 | 2026-12-15 | 70bb7f0b | 49561188882 | cargo check | **124** | 28 | 44 | failure — next layer surfaces (E0369 divide T/T ×25, borrow errors, trait bounds…); ci_check now lists every file + compact errors for fixer partitioning |
-| 2026-12-15 | (fix 5) | (pending) | cargo check | ? | | | 8 fixer batches, disjoint files, all 44 files: Div bound (quaternion), const min/max helpers (index_range), manual Default for VecBase, Sync/lifetime bounds, borrow restructures, is_power_of_two casts, BitSpan start/end fields, BoundValue for [T; N] |
+| 2026-12-15 | b83f49a3 | 49562044184 | cargo check | **3** | 28 | 1 | failure — 124->3; all in BLI_any_hh (CloneAny trait-object receivers) |
+| 2026-12-15 | (fix 6) | (pending) | cargo check | ? | | | Any storage redesigned: Box<dyn Any> + clone fn-pointer |

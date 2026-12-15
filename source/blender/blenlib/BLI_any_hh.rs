@@ -10,24 +10,17 @@ pub const STATUS: &str = "written-partial";
 
 use std::any::{Any as StdAny, TypeId};
 
-trait CloneAny: StdAny {
-    // Explicit `'static` on every trait object: without it, the elided
-    // lifetime bound on `dyn CloneAny` / `dyn StdAny` in return position
-    // is tied to the `&self` borrow, so the cloned box (and the
-    // downcast reference) would appear to borrow the source value.
-    fn clone_box(&self) -> Box<dyn CloneAny + 'static>;
-    fn as_any(&self) -> &(dyn StdAny + 'static);
-    fn as_any_mut(&mut self) -> &mut (dyn StdAny + 'static);
-}
-impl<T: Clone + 'static> CloneAny for T {
-    fn clone_box(&self) -> Box<dyn CloneAny + 'static> { Box::new(self.clone()) }
-    fn as_any(&self) -> &(dyn StdAny + 'static) { self }
-    fn as_any_mut(&mut self) -> &mut (dyn StdAny + 'static) { self }
-}
+// Storage is `Box<dyn StdAny>` plus a monomorphized clone function
+// pointer captured at emplace time (upstream copies via the type's
+// copy constructor). A custom CloneAny trait object proved awkward:
+// blanket-impl method resolution on `dyn CloneAny` demanded
+// `'static` receivers at call sites.
+type CloneFn = fn(&dyn StdAny) -> Box<dyn StdAny>;
 
 /// Holds a single value of any `Clone + 'static` type, or nothing.
 pub struct Any {
-    value: Option<Box<dyn CloneAny + 'static>>,
+    value: Option<Box<dyn StdAny>>,
+    clone_fn: Option<CloneFn>,
     type_id: Option<TypeId>,
 }
 impl Default for Any {
@@ -35,11 +28,18 @@ impl Default for Any {
 }
 impl Clone for Any {
     fn clone(&self) -> Self {
-        Self { value: self.value.as_ref().map(|v| v.clone_box()), type_id: self.type_id }
+        Self {
+            value: match (self.value.as_ref(), self.clone_fn) {
+                (Some(v), Some(clone)) => Some(clone(&**v)),
+                _ => None,
+            },
+            clone_fn: self.clone_fn,
+            type_id: self.type_id,
+        }
     }
 }
 impl Any {
-    pub fn new() -> Self { Self { value: None, type_id: None } }
+    pub fn new() -> Self { Self { value: None, clone_fn: None, type_id: None } }
     pub fn from_value<T: Clone + 'static>(value: T) -> Self {
         let mut any = Self::new();
         any.emplace(value);
@@ -53,6 +53,7 @@ impl Any {
     pub fn has_value(&self) -> bool { self.value.is_some() }
     pub fn reset(&mut self) {
         self.value = None;
+        self.clone_fn = None;
         self.type_id = None;
     }
     pub fn is<T: 'static>(&self) -> bool { self.type_id == Some(TypeId::of::<T>()) }
@@ -63,6 +64,9 @@ impl Any {
             *self.get_mut::<T>() = value;
         } else {
             self.value = Some(Box::new(value));
+            self.clone_fn = Some(|v| {
+                Box::new(v.downcast_ref::<T>().expect("Any clone_fn type").clone())
+            });
             self.type_id = Some(TypeId::of::<T>());
         }
         self.get_mut::<T>()
@@ -70,11 +74,11 @@ impl Any {
     /// Panics if empty or holding a different type (upstream: UB + assert).
     pub fn get<T: 'static>(&self) -> &T {
         assert!(self.is::<T>(), "Any::get with wrong type");
-        self.value.as_ref().unwrap().as_any().downcast_ref::<T>().unwrap()
+        self.value.as_ref().unwrap().downcast_ref::<T>().unwrap()
     }
     pub fn get_mut<T: 'static>(&mut self) -> &mut T {
         assert!(self.is::<T>(), "Any::get_mut with wrong type");
-        self.value.as_mut().unwrap().as_any_mut().downcast_mut::<T>().unwrap()
+        self.value.as_mut().unwrap().downcast_mut::<T>().unwrap()
     }
     pub fn try_get<T: 'static>(&self) -> Option<&T> {
         if self.is::<T>() { Some(self.get::<T>()) } else { None }
