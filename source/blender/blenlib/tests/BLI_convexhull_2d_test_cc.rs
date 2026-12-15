@@ -70,36 +70,47 @@ pub fn convexhull_2d_as_array(points: &[Float2]) -> Vec<Float2> {
     convexhull_2d(points).iter().map(|&i| points[i]).collect()
 }
 /// Angle (radians) rotating points into a minimum-area AABB.
-/// Candidate angles come from hull edges (first minimum wins ties,
-/// matching upstream exact-value expectations).
+/// Mirrors upstream `convexhull_aabb_fit_hull_2d` (brute-force form):
+/// the candidate is the normalized hull edge itself as `(sin, cos)`,
+/// bounds use `sincos_rotate_cw_x/y`, and all arithmetic is `f32`.
+/// Both details are load-bearing for the exact-angle tests: `f32`
+/// area quantization makes mathematically tied edges (regular
+/// octagon, near-duplicates at any scale) compare exactly equal, so
+/// strict `<` keeps the first (smallest hull index) edge, matching
+/// upstream's index tie-break. Computing areas in `f64`, or
+/// normalizing the angle modulo pi, picks a different tied edge and
+/// returns e.g. 22.5/-45 degrees where upstream returns 67.5/90.
+/// The returned angle is `atan2(sin, cos)`, full quadrant, as upstream.
 pub fn convexhull_aabb_fit_points_2d(points: &[Float2]) -> f32 {
     let hull = convexhull_2d_as_array(points);
     if hull.len() < 2 { return 0.0; }
-    let mut best_angle = 0.0f64;
-    let mut best_area = f64::INFINITY;
+    let mut best_angle = 0.0f32;
+    let mut best_area = f32::MAX;
     for i in 0..hull.len() {
         let a = hull[i];
         let b = hull[(i + 1) % hull.len()];
-        let theta = (b[1] as f64 - a[1] as f64).atan2(b[0] as f64 - a[0] as f64);
-        let mut angle = std::f64::consts::FRAC_PI_2 - theta;
-        while angle <= -std::f64::consts::FRAC_PI_2 { angle += std::f64::consts::PI; }
-        while angle > std::f64::consts::FRAC_PI_2 { angle -= std::f64::consts::PI; }
-        let (sin, cos) = angle.sin_cos();
-        let (mut min_x, mut min_y) = (f64::INFINITY, f64::INFINITY);
-        let (mut max_x, mut max_y) = (f64::NEG_INFINITY, f64::NEG_INFINITY);
-        for p in points {
-            let x = p[0] as f64 * cos - p[1] as f64 * sin;
-            let y = p[0] as f64 * sin + p[1] as f64 * cos;
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        let length = (dx * dx + dy * dy).sqrt();
+        if length == 0.0 { continue; }
+        let sin = dx / length;
+        let cos = dy / length;
+        let (mut min_x, mut min_y) = (f32::MAX, f32::MAX);
+        let (mut max_x, mut max_y) = (-f32::MAX, -f32::MAX);
+        for p in &hull {
+            // Upstream `sincos_rotate_cw_x/y`.
+            let x = sin * p[0] + cos * p[1];
+            let y = cos * p[0] - sin * p[1];
             min_x = min_x.min(x); max_x = max_x.max(x);
             min_y = min_y.min(y); max_y = max_y.max(y);
         }
         let area = (max_x - min_x) * (max_y - min_y);
-        if area < best_area - 1e-12 {
+        if area < best_area {
             best_area = area;
-            best_angle = angle;
+            best_angle = sin.atan2(cos);
         }
     }
-    best_angle as f32
+    best_angle
 }
 pub struct Rng { x: u64 }
 impl Rng {
@@ -234,9 +245,28 @@ mod tests {
             }
         }
     }
+    // Port of upstream `sin_cos_from_fraction` (math_rotation_c.cc):
+    // octant symmetry makes points around the circle exactly
+    // symmetrical in f32. Naive sin/cos of the full angle is not
+    // (e.g. cos at 3/8 vs 5/8 turn differs by 1 ulp), which breaks
+    // the hull start point and the area ties the octagon tests rely on.
     fn sin_cos_fraction(num: i32, den: i32) -> Float2 {
-        let a = num as f32 / den as f32 * std::f32::consts::TAU;
-        [a.sin(), a.cos()]
+        let mut numerator = num * 8;
+        let octant = numerator / den;
+        let denominator = den * 8;
+        let mut cos_sign = 1.0f32;
+        let mut swap = false;
+        match octant {
+            0 => {}
+            1 | 2 => { numerator = denominator / 4 - numerator; swap = true; }
+            3 | 4 => { numerator = denominator / 2 - numerator; cos_sign = -1.0; }
+            5 | 6 => { numerator -= denominator * 3 / 4; swap = true; cos_sign = -1.0; }
+            _ => { numerator -= denominator; }
+        }
+        let angle = std::f32::consts::TAU * (numerator as f32 / denominator as f32);
+        let sin = angle.sin();
+        let cos = angle.cos() * cos_sign;
+        if swap { [cos, sin] } else { [sin, cos] }
     }
     #[test] fn octagon() {
         let mut rng = Rng::new(SEED);

@@ -364,18 +364,36 @@ fn ear_clip(ctx: &ScanFillContext, poly: &[usize]) -> Vec<[usize; 3]> {
         if guard > ring.len() * ring.len() + 64 { break; }
         let m = ring.len();
         let mut cut = None;
-        for i in 0..m {
-            let prev = ring[(i + m - 1) % m];
-            let cur = ring[i];
-            let next = ring[(i + 1) % m];
-            let (a, b, c) = (xy(prev), xy(cur), xy(next));
-            if orient(a, b, c) <= 0.0 { continue; } // reflex/collinear for CCW
-            let blocked = ring.iter().any(|&idx| {
-                if idx == prev || idx == cur || idx == next { return false; }
-                let p = xy(idx);
-                orient(a, b, p) > 0.0 && orient(b, c, p) > 0.0 && orient(c, a, p) > 0.0
-            });
-            if !blocked { cut = Some(i); break; }
+        // Boundary-inclusive blocking first: a vertex exactly on the ear's
+        // diagonal must block it, or clipping emits a triangle overlapping
+        // the rest of the polygon (chevron [[0,0],[2,0],[2,2],[1,1],[0,2]]
+        // triangulated to area 5 instead of 3 with strict-only blocking).
+        // The strict pass is a fallback for degenerate rings where every
+        // ear is blocked solely by boundary vertices. Vertices coincident
+        // with an ear corner never block: hole bridging repeats both
+        // bridge endpoints in the ring, and the duplicate copy of a corner
+        // must not block its own ear.
+        for inclusive in [true, false] {
+            for i in 0..m {
+                let prev = ring[(i + m - 1) % m];
+                let cur = ring[i];
+                let next = ring[(i + 1) % m];
+                let (a, b, c) = (xy(prev), xy(cur), xy(next));
+                if orient(a, b, c) <= 0.0 { continue; } // reflex/collinear for CCW
+                let blocked = ring.iter().any(|&idx| {
+                    if idx == prev || idx == cur || idx == next { return false; }
+                    let p = xy(idx);
+                    if p == a || p == b || p == c { return false; }
+                    let sides = [orient(a, b, p), orient(b, c, p), orient(c, a, p)];
+                    if inclusive {
+                        sides.iter().all(|&v| v >= 0.0)
+                    } else {
+                        sides.iter().all(|&v| v > 0.0)
+                    }
+                });
+                if !blocked { cut = Some(i); break; }
+            }
+            if cut.is_some() { break; }
         }
         match cut {
             Some(i) => {
@@ -427,6 +445,15 @@ mod tests {
         ctx.loop_add(&[[0.0,0.0,0.0],[2.0,0.0,0.0],[3.0,1.0,0.0],
                        [2.0,2.0,0.0],[0.0,2.0,0.0],[1.0,1.0,0.0]]);
         assert_eq!(ctx.calc(0), 4);
+        // Shoelace double-area of this hexagon is 8, so area is 4.0 (the
+        // pentagon without the [3,1] point would be 3.0); the previous
+        // 3.0 expectation was wrong.
+        assert!((area(&ctx) - 4.0).abs() < 1e-5);
+        // Reflex vertex exactly on the first ear's diagonal must block it.
+        let mut ctx = ScanFillContext::begin();
+        ctx.loop_add(&[[0.0,0.0,0.0],[2.0,0.0,0.0],[2.0,2.0,0.0],
+                       [1.0,1.0,0.0],[0.0,2.0,0.0]]);
+        assert_eq!(ctx.calc(0), 3);
         assert!((area(&ctx) - 3.0).abs() < 1e-5);
     }
     #[test]

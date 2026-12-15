@@ -238,8 +238,16 @@ mod tests {
         ba.pass_set(1);
         let s = seen.clone();
         ba.add(Some("-a"), None, Some("first pass a"), Box::new(move |args| {
-            s.borrow_mut().push(format!("pass1:{}", args[1]));
-            1 // consume the following argument too
+            // Upstream `lookUp` matches every unconsumed "-a" during
+            // pass 1, including the trailing one (argc-i == 1 there);
+            // real callbacks must check the argument count.
+            if args.len() > 1 {
+                s.borrow_mut().push(format!("pass1:{}", args[1]));
+                1 // consume the following argument too
+            } else {
+                s.borrow_mut().push("pass1:bare".to_string());
+                0
+            }
         }));
         ba.pass_set(2);
         let s = seen.clone();
@@ -249,9 +257,12 @@ mod tests {
         }));
         ba.parse(1, None);
         ba.parse(2, None);
+        // The trailing "-a" is consumed by pass 1 (see callback note),
+        // so pass 2 only sees "--render".
         assert_eq!(*seen.borrow(),
-                   vec!["pass1:file.blend", "pass2:--render", "pass2:-a"]);
+                   vec!["pass1:file.blend", "pass1:bare", "pass2:--render"]);
         assert_eq!(ba.pass_of(2), 1);
+        assert_eq!(ba.pass_of(4), 1);
     }
     #[test]
     fn default_and_stop() {

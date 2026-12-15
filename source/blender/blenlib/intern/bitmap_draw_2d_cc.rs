@@ -196,7 +196,10 @@ mod tests {
         assert!(!spans.is_empty());
         assert!(spans.iter().all(|(x, e, _)| e > x));
         let ys: Vec<i32> = spans.iter().map(|s| s.2).collect();
-        assert_eq!(*ys.iter().min().unwrap(), 0);
+        // Upstream top-flat case calls draw_tri_flat_min(p3, p2[1] + 1)
+        // ("avoid overlap" with an adjacent triangle sharing the top
+        // edge), so the y=0 scanline is intentionally not drawn.
+        assert_eq!(*ys.iter().min().unwrap(), 1);
         assert_eq!(*ys.iter().max().unwrap(), 4);
     }
     #[test]

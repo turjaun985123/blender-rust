@@ -344,7 +344,11 @@ mod tests {
         let mut z = [0.0, 0.0];
         assert_eq!(normalize_v2(&mut z), 0.0);
         assert!(compare_v3v3(&[1.0, 2.0, 3.0], &[1.0, 2.0, 3.1], 0.2));
-        assert_eq!(line_point_side_v2(&[0.0, 0.0], &[1.0, 0.0], &[0.5, 1.0]), -1.0);
+        // Upstream formula: (l1-pt) x (l2-pt) style determinant
+        // (l1[0]-pt[0])*(l2[1]-pt[1]) - (l2[0]-pt[0])*(l1[1]-pt[1])
+        // = (-0.5)(-1) - (0.5)(-1) = 1.0 for a point above the +x segment.
+        // (Implementation already matched upstream; -1.0 was wrong.)
+        assert_eq!(line_point_side_v2(&[0.0, 0.0], &[1.0, 0.0], &[0.5, 1.0]), 1.0);
     }
 }
 

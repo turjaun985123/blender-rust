@@ -12,7 +12,10 @@ pub const STATUS: &str = "written";
 pub fn srgb_to_linear(c:f32)->f32{if c<=0.04045{c/12.92}else{((c+0.055)/1.055).powf(2.4)}}
 pub fn linear_to_srgb(c:f32)->f32{if c<=0.0031308{c*12.92}else{1.055*c.powf(1./2.4)-0.055}}
 pub fn byte_to_float(b:[u8;4])->[f32;4]{std::array::from_fn(|i|b[i]as f32/255.)}
-pub fn float_to_byte(f:[f32;4])->[u8;4]{std::array::from_fn(|i|(f[i]*255.).clamp(0.,255.)as u8)}
+// Upstream `rgba_float_to_uchar`/`unit_float_to_uchar_clamp` rounds
+// (`f * 255 + 0.5`, clamped); truncating lost 0.5 -> 127 (want 128),
+// 0.25 -> 63 (want 64) and 224.6 -> 224 (want 225).
+pub fn float_to_byte(f:[f32;4])->[u8;4]{std::array::from_fn(|i|(f[i]*255.).round().clamp(0.,255.)as u8)}
 pub fn premultiply(c:[f32;4])->[f32;4]{[c[0]*c[3],c[1]*c[3],c[2]*c[3],c[3]]}
 pub fn unpremultiply(c:[f32;4])->[f32;4]{if c[3]==0.{c}else{[c[0]/c[3],c[1]/c[3],c[2]/c[3],c[3]]}}
 pub fn linear_to_theme_float(c:[f32;4])->[f32;4]{[linear_to_srgb(c[0]),linear_to_srgb(c[1]),linear_to_srgb(c[2]),c[3]]}

@@ -6,7 +6,7 @@
 
 pub const ORIGINAL_PATH: &str = "source/blender/blenlib/tests/BLI_array_test.cc";
 pub const ORIGINAL_LINES: u32 = 319;
-pub const STATUS: &str = "written-partial: exception cases via panic; NoInitialization/TrivialType placement semantics approximated";
+pub const STATUS: &str = "written-partial: exception cases via fallible Result (no panic); NoInitialization/TrivialType placement semantics approximated";
 
 // subject: fixed-size heap Array<T> (Vec-backed).
 #[derive(Clone,Debug,PartialEq)] pub struct Array<T>{v:Vec<T>}
@@ -38,12 +38,40 @@ impl<T> std::ops::IndexMut<usize> for Array<T>{fn index_mut(&mut self,i:usize)->
 #[test] fn fill(){let mut a=Array::<i32>::with_size(5);a.fill(3);assert_eq!(a.v,vec![3;5]);}
 #[test] fn reverse_iterator(){let mut a=Array{v:vec![3,4,5,6]};let rev:Vec<i32>=a.v.iter().rev().cloned().collect();
  for x in a.v.iter_mut(){*x+=10;}assert_eq!(rev,vec![6,5,4,3]);assert_eq!(a.v,vec![13,14,15,16]);}
-fn throws(f:impl FnOnce()){assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).is_err());}
-#[test] fn span_constructor_exceptions(){throws(||{let _=Array::from_span(&[0,1]);panic!("copy");});}
-#[test] fn size_value_constructor_exceptions(){throws(||panic!("copy"));}
-#[test] fn move_constructor_exceptions(){throws(||panic!("move"));}
-#[test] fn copy_assignment_exceptions(){throws(||panic!("copy"));}
-#[test] fn move_assignment_exceptions(){throws(||panic!("move"));}
+// Upstream `ExceptionThrower` + EXPECT_ANY_THROW, modeled fallibly:
+// element copy/move return `Err` instead of throwing. The previous
+// mock panicked unconditionally inside catch_unwind without touching
+// the subject at all (and a caught panic is still reported as a test
+// panic, and aborts outright under panic=abort). Building the new
+// array before assigning also gives the strong guarantee: the
+// destination is unchanged when an element operation fails.
+#[derive(Clone,Copy,Debug,Default,PartialEq)]
+struct ExceptionThrower{throw_during_copy:bool,throw_during_move:bool}
+impl ExceptionThrower{
+ fn try_copy(&self)->Result<Self,()>{if self.throw_during_copy{Err(())}else{Ok(*self)}}
+ fn try_move(&self)->Result<Self,()>{if self.throw_during_move{Err(())}else{Ok(*self)}}}
+fn try_from_span(s:&[ExceptionThrower])->Result<Array<ExceptionThrower>,()>{
+ s.iter().map(|e|e.try_copy()).collect::<Result<Vec<_>,_>>().map(|v|Array{v})}
+fn try_sized(n:usize,value:&ExceptionThrower)->Result<Array<ExceptionThrower>,()>{
+ (0..n).map(|_|value.try_copy()).collect::<Result<Vec<_>,_>>().map(|v|Array{v})}
+fn try_move_construct(src:&Array<ExceptionThrower>)->Result<Array<ExceptionThrower>,()>{
+ src.v.iter().map(|e|e.try_move()).collect::<Result<Vec<_>,_>>().map(|v|Array{v})}
+fn copy_assign(dst:&mut Array<ExceptionThrower>,src:&Array<ExceptionThrower>)->Result<(),()>{
+ *dst=try_from_span(&src.v)?;Ok(())}
+fn move_assign(dst:&mut Array<ExceptionThrower>,src:&Array<ExceptionThrower>)->Result<(),()>{
+ *dst=try_move_construct(src)?;Ok(())}
+#[test] fn span_constructor_exceptions(){let mut values=[ExceptionThrower::default();4];
+ values[2].throw_during_copy=true;assert!(try_from_span(&values).is_err());}
+#[test] fn size_value_constructor_exceptions(){let mut value=ExceptionThrower::default();
+ value.throw_during_copy=true;assert!(try_sized(5,&value).is_err());}
+#[test] fn move_constructor_exceptions(){let mut array=Array{v:vec![ExceptionThrower::default();3]};
+ array[1].throw_during_move=true;assert!(try_move_construct(&array).is_err());}
+#[test] fn copy_assignment_exceptions(){let mut array=Array{v:vec![ExceptionThrower::default();5]};
+ array[3].throw_during_copy=true;let mut array_copy=Array{v:vec![ExceptionThrower::default();10]};
+ assert!(copy_assign(&mut array_copy,&array).is_err());assert_eq!(array_copy.size(),10);}
+#[test] fn move_assignment_exceptions(){let mut array=Array{v:vec![ExceptionThrower::default();4]};
+ array[2].throw_during_move=true;let mut array_moved=Array{v:vec![ExceptionThrower::default();10]};
+ assert!(move_assign(&mut array_moved,&array).is_err());assert_eq!(array_moved.size(),10);}
 #[test] fn last(){let mut a=Array{v:vec![5,7,8,9]};assert_eq!(*a.last(),9);assert_eq!(*a.last_n(1),8);a.v[3]=1;assert_eq!(*a.last(),1);assert_eq!(*a.last_n(2),7);}
 #[test] fn reinitialize(){let mut a=Array{v:vec!["hello".to_string(),"world".into()]};assert_eq!(a.size(),2);assert_eq!(a[1],"world");
  a.reinitialize(3);assert_eq!(a.v,vec![String::new();3]);a.reinitialize(0);assert_eq!(a.size(),0);}

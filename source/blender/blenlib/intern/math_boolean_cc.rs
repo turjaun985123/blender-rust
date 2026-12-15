@@ -375,8 +375,14 @@ pub fn insphere_fast_value(
         x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0])
             + x[2] * (y[0] * z[1] - y[1] * z[0])
     };
-    lift(a) * det(b, c, d) - lift(b) * det(a, c, d) + lift(c) * det(a, b, d)
-        - lift(d) * det(a, b, c)
+    // Upstream `inspherefast` returns
+    // `(dlift * abc - clift * dab) + (blift * cda - alift * bcd)` where
+    // abc/bcd/cda/dab are det(a,b,c)/det(b,c,d)/det(c,d,a)/det(d,a,b);
+    // with det(c,d,a) = det(a,c,d) and det(d,a,b) = det(a,b,d) that is the
+    // negation of the alternating lift expansion below. The un-negated
+    // form reported inside points as outside.
+    -(lift(a) * det(b, c, d) - lift(b) * det(a, c, d) + lift(c) * det(a, b, d)
+        - lift(d) * det(a, b, c))
 }
 
 /// Original: `insphere(const double3&, ...)` — for a,b,c,d positively oriented
@@ -402,12 +408,14 @@ pub fn insphere(pa: [f64; 3], pb: [f64; 3], pc: [f64; 3], pd: [f64; 3], pe: [f64
     let det = |x: &[BigInt; 3], y: &[BigInt; 3], z: &[BigInt; 3]| {
         det3([[&x[0], &x[1], &x[2]], [&y[0], &y[1], &y[2]], [&z[0], &z[1], &z[2]]])
     };
+    // Same sign as `insphere_fast_value`: upstream's determinant is the
+    // negation of this alternating lift expansion (see there).
     let result = lift(&a)
         .mul(&det(&b, &c, &d))
         .sub(&lift(&b).mul(&det(&a, &c, &d)))
         .add(&lift(&c).mul(&det(&a, &b, &d)))
         .sub(&lift(&d).mul(&det(&a, &b, &c)));
-    result.sign as i32
+    -result.sign as i32
 }
 
 /// Original: `insphere_fast`.

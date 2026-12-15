@@ -77,7 +77,9 @@ mod tests {
         assert_eq!(optimal_size_for_real_transform(13), 14);
         assert_eq!(optimal_size_for_real_transform(17), 18);
         assert_eq!(optimal_size_for_real_transform(100), 100);
-        assert_eq!(optimal_size_for_real_transform(101), 102);
+        // 102 = 2*3*17 and 104 = 8*13 are not 7-smooth (upstream
+        // ignores the 11/13 factors), so the next even humble is 108.
+        assert_eq!(optimal_size_for_real_transform(101), 108);
         assert_eq!(optimal_size_for_real_transform_2d([17, 19]), [18, 20]);
         initialize_float();
     }

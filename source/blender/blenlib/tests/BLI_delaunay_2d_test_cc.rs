@@ -216,6 +216,182 @@ mod subject {
             let v = (top + next) * 2f64.powi(32 * (n as i32 - 1));
             if self.sign < 0 { -v } else { v }
         }
+        pub fn is_one(&self) -> bool {
+            self.sign == 1 && self.mag.len() == 1 && self.mag[0] == 1
+        }
+        /// Greatest common divisor of the magnitudes (non-negative).
+        pub fn gcd_abs(&self, other: &Self) -> Self {
+            let mag = mag_gcd(&self.mag, &other.mag);
+            if mag.is_empty() {
+                BigInt::zero()
+            } else {
+                BigInt { sign: 1, mag }
+            }
+        }
+        /// Exact division by a positive divisor that is known to divide
+        /// `self` (used to reduce rationals by their gcd).
+        pub fn div_exact(&self, g: &Self) -> Self {
+            if self.sign == 0 {
+                return BigInt::zero();
+            }
+            // Fast path: dividing by a power of two is a shift. This is
+            // common here because input coordinates are dyadic.
+            let nonzero: Vec<&u32> = g.mag.iter().filter(|&&x| x != 0).collect();
+            if nonzero.len() == 1 && nonzero[0].is_power_of_two() {
+                let mut mag = self.mag.clone();
+                mag_shr_in_place(&mut mag, mag_trailing_zeros(&g.mag));
+                return BigInt { sign: self.sign, mag }.normalized();
+            }
+            let (q, _r) = mag_divmod(&self.mag, &g.mag);
+            BigInt { sign: self.sign, mag: q }.normalized()
+        }
+    }
+
+    fn mag_normalize(m: &mut Vec<u32>) {
+        while m.last() == Some(&0) {
+            m.pop();
+        }
+    }
+
+    fn mag_cmp(a: &[u32], b: &[u32]) -> std::cmp::Ordering {
+        use std::cmp::Ordering::*;
+        let la = a.iter().rposition(|&x| x != 0).map_or(0, |i| i + 1);
+        let lb = b.iter().rposition(|&x| x != 0).map_or(0, |i| i + 1);
+        if la != lb {
+            return la.cmp(&lb);
+        }
+        for i in (0..la).rev() {
+            if a[i] != b[i] {
+                return a[i].cmp(&b[i]);
+            }
+        }
+        Equal
+    }
+
+    fn mag_trailing_zeros(a: &[u32]) -> usize {
+        for (i, &limb) in a.iter().enumerate() {
+            if limb != 0 {
+                return i * 32 + limb.trailing_zeros() as usize;
+            }
+        }
+        0
+    }
+
+    fn mag_shr_in_place(a: &mut Vec<u32>, bits: usize) {
+        let limb_shift = bits / 32;
+        let bit_shift = bits % 32;
+        if limb_shift >= a.len() {
+            a.clear();
+            return;
+        }
+        if limb_shift > 0 {
+            a.drain(..limb_shift);
+        }
+        if bit_shift > 0 {
+            for i in 0..a.len() {
+                let low = a[i] >> bit_shift;
+                let high = if i + 1 < a.len() {
+                    a[i + 1] << (32 - bit_shift)
+                } else {
+                    0
+                };
+                a[i] = low | high;
+            }
+        }
+        mag_normalize(a);
+    }
+
+    // Requires a >= b (as magnitudes).
+    fn mag_sub_in_place(a: &mut Vec<u32>, b: &[u32]) {
+        let mut borrow: i64 = 0;
+        for i in 0..a.len() {
+            let d = a[i] as i64 - *b.get(i).unwrap_or(&0) as i64 - borrow;
+            if d < 0 {
+                a[i] = (d + (1i64 << 32)) as u32;
+                borrow = 1;
+            } else {
+                a[i] = d as u32;
+                borrow = 0;
+            }
+        }
+        mag_normalize(a);
+    }
+
+    /// Binary (Stein) gcd of two magnitudes, in place on limb vectors.
+    fn mag_gcd(a: &[u32], b: &[u32]) -> Vec<u32> {
+        if mag_cmp(a, &[0]) == std::cmp::Ordering::Equal || a.is_empty() {
+            let mut out = b.to_vec();
+            mag_normalize(&mut out);
+            return out;
+        }
+        if b.is_empty() || mag_cmp(b, &[0]) == std::cmp::Ordering::Equal {
+            let mut out = a.to_vec();
+            mag_normalize(&mut out);
+            return out;
+        }
+        let shift = mag_trailing_zeros(a).min(mag_trailing_zeros(b));
+        let mut u = a.to_vec();
+        mag_shr_in_place(&mut u, mag_trailing_zeros(&u));
+        let mut v = b.to_vec();
+        mag_shr_in_place(&mut v, mag_trailing_zeros(&v));
+        loop {
+            if u == v {
+                break;
+            }
+            if mag_cmp(&u, &v) == std::cmp::Ordering::Less {
+                std::mem::swap(&mut u, &mut v);
+            }
+            // u > v, both odd, so u - v is even and non-zero.
+            mag_sub_in_place(&mut u, &v);
+            let tz = mag_trailing_zeros(&u);
+            mag_shr_in_place(&mut u, tz);
+        }
+        // Multiply back the common power of two.
+        let mut out = BigInt { sign: 1, mag: u }.shl(shift).mag;
+        mag_normalize(&mut out);
+        out
+    }
+
+    /// Binary long division of magnitudes; returns (quotient, remainder).
+    fn mag_divmod(a: &[u32], b: &[u32]) -> (Vec<u32>, Vec<u32>) {
+        if b.is_empty() || mag_cmp(b, &[0]) == std::cmp::Ordering::Equal {
+            return (Vec::new(), a.to_vec());
+        }
+        if mag_cmp(a, b) == std::cmp::Ordering::Less {
+            let mut r = a.to_vec();
+            mag_normalize(&mut r);
+            return (Vec::new(), r);
+        }
+        let top = a.iter().rposition(|&x| x != 0).unwrap_or(0);
+        let bit_len = top * 32 + (32 - a[top].leading_zeros() as usize);
+        let mut q = vec![0u32; a.len()];
+        let mut r: Vec<u32> = Vec::new();
+        for i in (0..bit_len).rev() {
+            // r = (r << 1) | bit i of a
+            let mut carry: u32 = 0;
+            for limb in r.iter_mut() {
+                let new_carry = *limb >> 31;
+                *limb = (*limb << 1) | carry;
+                carry = new_carry;
+            }
+            if carry > 0 {
+                r.push(carry);
+            }
+            if (a[i / 32] >> (i % 32)) & 1 == 1 {
+                if r.is_empty() {
+                    r.push(1);
+                } else {
+                    r[0] |= 1;
+                }
+            }
+            if mag_cmp(&r, b) != std::cmp::Ordering::Less {
+                mag_sub_in_place(&mut r, b);
+                q[i / 32] |= 1u32 << (i % 32);
+            }
+        }
+        mag_normalize(&mut q);
+        mag_normalize(&mut r);
+        (q, r)
     }
 
     #[derive(Clone, Debug)]
@@ -244,9 +420,13 @@ mod subject {
             } else {
                 (frac | (1u64 << 52), exp - 1075)
             };
-            let mut n = BigInt::from_i64(sign);
+            // Strip trailing zero bits so the rational is reduced
+            // (odd mantissa over a power of two).
+            let tz = mantissa.trailing_zeros() as i64;
+            let mantissa = mantissa >> tz;
+            let e = e + tz;
             // mantissa fits in i64 magnitude (< 2^53)
-            n = n.mul(&BigInt::from_i64(mantissa as i64));
+            let n = BigInt::from_i64(sign * mantissa as i64);
             if e >= 0 {
                 Rat { n: n.shl(e as usize), d: BigInt::one() }
             } else {
@@ -291,39 +471,54 @@ mod subject {
                 for _ in 0..scale {
                     n = n.mul_small(10);
                 }
-                Rat { n, d: BigInt::one() }
+                Rat::reduced(n, BigInt::one())
             } else {
                 let mut d = BigInt::one();
                 for _ in 0..(-scale) {
                     d = d.mul_small(10);
                 }
-                Rat { n: digits, d }
+                Rat::reduced(digits, d)
+            }
+        }
+        /// Build a rational in lowest terms with a positive denominator.
+        ///
+        /// Reduction is essential, not cosmetic: intersection points are
+        /// computed from endpoints that may themselves be earlier
+        /// intersection points, so unreduced numerator/denominator bit
+        /// lengths multiply at every generation and exact predicates
+        /// degenerate into arithmetic on thousand-bit integers. In
+        /// lowest terms an intersection of two input segments stays
+        /// bounded by the input coordinate size.
+        pub fn reduced(n: BigInt, d: BigInt) -> Self {
+            if n.is_zero() {
+                return Rat::zero();
+            }
+            let (n, d) = if d.sign < 0 { (n.neg(), d.neg()) } else { (n, d) };
+            let g = n.gcd_abs(&d);
+            if g.is_one() || g.is_zero() {
+                Rat { n, d }
+            } else {
+                Rat { n: n.div_exact(&g), d: d.div_exact(&g) }
             }
         }
         pub fn add(&self, other: &Self) -> Self {
-            Rat {
-                n: self.n.mul(&other.d).add(&other.n.mul(&self.d)),
-                d: self.d.mul(&other.d),
-            }
+            Rat::reduced(
+                self.n.mul(&other.d).add(&other.n.mul(&self.d)),
+                self.d.mul(&other.d),
+            )
         }
         pub fn sub(&self, other: &Self) -> Self {
-            Rat {
-                n: self.n.mul(&other.d).sub(&other.n.mul(&self.d)),
-                d: self.d.mul(&other.d),
-            }
+            Rat::reduced(
+                self.n.mul(&other.d).sub(&other.n.mul(&self.d)),
+                self.d.mul(&other.d),
+            )
         }
         pub fn mul(&self, other: &Self) -> Self {
-            Rat { n: self.n.mul(&other.n), d: self.d.mul(&other.d) }
+            Rat::reduced(self.n.mul(&other.n), self.d.mul(&other.d))
         }
         pub fn div(&self, other: &Self) -> Self {
             // Caller guarantees other != 0.
-            let mut n = self.n.mul(&other.d);
-            let mut d = self.d.mul(&other.n);
-            if d.sign < 0 {
-                n = n.neg();
-                d = d.neg();
-            }
-            Rat { n, d }
+            Rat::reduced(self.n.mul(&other.d), self.d.mul(&other.n))
         }
         pub fn neg(&self) -> Self {
             Rat { n: self.n.neg(), d: self.d.clone() }
@@ -365,12 +560,51 @@ mod subject {
         }
     }
 
-    fn orient_det_rat(a: &Pt, b: &Pt, c: &Pt) -> Rat {
-        let dx1 = b.x.sub(&a.x);
-        let dy1 = b.y.sub(&a.y);
-        let dx2 = c.x.sub(&a.x);
-        let dy2 = c.y.sub(&a.y);
-        dx1.mul(&dy2).sub(&dy1.mul(&dx2))
+    /// Numerator and (positive) denominator of `u - v` for reduced
+    /// rationals, without reducing the result.
+    fn diff_num_den(u: &Rat, v: &Rat) -> (BigInt, BigInt) {
+        (
+            u.n.mul(&v.d).sub(&v.n.mul(&u.d)),
+            u.d.mul(&v.d),
+        )
+    }
+
+    /// Homogeneous integer coordinates `(X, Y, W)` with `x = X / W`,
+    /// `y = Y / W` and `W > 0`.
+    fn homogeneous(p: &Pt) -> (BigInt, BigInt, BigInt) {
+        (
+            p.x.n.mul(&p.y.d),
+            p.y.n.mul(&p.x.d),
+            p.x.d.mul(&p.y.d),
+        )
+    }
+
+    fn cross3(
+        u: &(BigInt, BigInt, BigInt),
+        v: &(BigInt, BigInt, BigInt),
+    ) -> (BigInt, BigInt, BigInt) {
+        (
+            u.1.mul(&v.2).sub(&u.2.mul(&v.1)),
+            u.2.mul(&v.0).sub(&u.0.mul(&v.2)),
+            u.0.mul(&v.1).sub(&u.1.mul(&v.0)),
+        )
+    }
+
+    /// Exact orientation sign via an integer determinant: with
+    /// `dx1 = dx1n/dx1d` etc. (denominators positive), the determinant
+    /// `dx1*dy2 - dy1*dx2` has the sign of
+    /// `(dx1n*dy2n)*(dy1d*dx2d) - (dy1n*dx2n)*(dx1d*dy2d)`.
+    /// No rational arithmetic (and no gcd) is needed.
+    fn orient_sign_exact(a: &Pt, b: &Pt, c: &Pt) -> i32 {
+        let (dx1n, dx1d) = diff_num_den(&b.x, &a.x);
+        let (dy1n, dy1d) = diff_num_den(&b.y, &a.y);
+        let (dx2n, dx2d) = diff_num_den(&c.x, &a.x);
+        let (dy2n, dy2d) = diff_num_den(&c.y, &a.y);
+        let t1 = dx1n.mul(&dy2n);
+        let d1 = dx1d.mul(&dy2d);
+        let t2 = dy1n.mul(&dx2n);
+        let d2 = dy1d.mul(&dx2d);
+        t1.mul(&d2).sub(&t2.mul(&d1)).sign()
     }
 
     /// Sign of the orientation determinant: positive when `c` is left of
@@ -384,13 +618,22 @@ mod subject {
         let scale = (dx1 * dy2).abs() + (dy1 * dx2).abs();
         let coord = a.fx.abs().max(a.fy.abs()).max(b.fx.abs()).max(b.fy.abs())
             .max(c.fx.abs()).max(c.fy.abs());
-        let bound = 1e-11 * scale + 1e-13 * coord * coord;
+        // Filter bound: f64 evaluation error is a few ulps of `scale`
+        // (Shewchuk's bound is ~3.3e-16 * scale), and the stored f64
+        // coordinates differ from the exact rationals by at most a few
+        // ulps of `coord`, perturbing the determinant by at most
+        // ~4 * 2^-52 * coord * (|dx1|+|dy1|+|dx2|+|dy2|). The bound
+        // below keeps a wide margin over both while staying far tighter
+        // than a flat absolute epsilon, so exact evaluation is reserved
+        // for genuinely (near-)collinear triples.
+        let bound = 1e-14 * scale
+            + 1e-14 * coord * (dx1.abs() + dy1.abs() + dx2.abs() + dy2.abs());
         if det > bound {
             1
         } else if det < -bound {
             -1
         } else {
-            orient_det_rat(a, b, c).sign()
+            orient_sign_exact(a, b, c)
         }
     }
 
@@ -413,27 +656,51 @@ mod subject {
         let scale = (alift * bcdet).abs() + (blift * cadet).abs() + (clift * abdet).abs();
         let coord = a.fx.abs().max(a.fy.abs()).max(b.fx.abs()).max(b.fy.abs())
             .max(c.fx.abs()).max(c.fy.abs()).max(d.fx.abs()).max(d.fy.abs());
-        let bound = 1e-11 * scale + 1e-13 * coord.powi(4);
+        // Filter bound, as in `orient_sign`: f64 evaluation error is
+        // ~1e-15 * scale (Shewchuk), and the few-ulp gap between the
+        // stored f64 coordinates and the exact rationals perturbs the
+        // determinant by O(ulp(coord) * edge^3), bounded here by the
+        // lift-sum term with a wide margin.
+        let lift_sum = alift + blift + clift;
+        let bound = 4e-14 * scale + 1e-13 * coord * lift_sum * lift_sum.sqrt();
         if det > bound {
             return 1;
         }
         if det < -bound {
             return -1;
         }
-        // Exact evaluation.
-        let adx = a.x.sub(&d.x);
-        let ady = a.y.sub(&d.y);
-        let bdx = b.x.sub(&d.x);
-        let bdy = b.y.sub(&d.y);
-        let cdx = c.x.sub(&d.x);
-        let cdy = c.y.sub(&d.y);
-        let abdet = adx.mul(&bdy).sub(&bdx.mul(&ady));
-        let bcdet = bdx.mul(&cdy).sub(&cdx.mul(&bdy));
-        let cadet = cdx.mul(&ady).sub(&adx.mul(&cdy));
-        let alift = adx.mul(&adx).add(&ady.mul(&ady));
-        let blift = bdx.mul(&bdx).add(&bdy.mul(&bdy));
-        let clift = cdx.mul(&cdx).add(&cdy.mul(&cdy));
-        alift.mul(&bcdet).add(&blift.mul(&cadet)).add(&clift.mul(&abdet)).sign()
+        // Exact evaluation as an integer determinant. With homogeneous
+        // coordinates (X, Y, W) per point and
+        // Ua = (Xa*Wd - Xd*Wa, Ya*Wd - Yd*Wa) (so a - d = Ua/(Wa*Wd)),
+        // and Ub, Uc likewise, the incircle determinant
+        // alift*bcdet + blift*cadet + clift*abdet, multiplied by the
+        // positive factor Wa^2*Wb^2*Wc^2*Wd^4, equals
+        // Wb*Wc*|Ua|^2*cross(Ub,Uc) + Wc*Wa*|Ub|^2*cross(Uc,Ua)
+        //   + Wa*Wb*|Uc|^2*cross(Ua,Ub).
+        let (xa, ya, wa) = homogeneous(a);
+        let (xb, yb, wb) = homogeneous(b);
+        let (xc, yc, wc) = homogeneous(c);
+        let (xd, yd, wd) = homogeneous(d);
+        let ua = (
+            xa.mul(&wd).sub(&xd.mul(&wa)),
+            ya.mul(&wd).sub(&yd.mul(&wa)),
+        );
+        let ub = (
+            xb.mul(&wd).sub(&xd.mul(&wb)),
+            yb.mul(&wd).sub(&yd.mul(&wb)),
+        );
+        let uc = (
+            xc.mul(&wd).sub(&xd.mul(&wc)),
+            yc.mul(&wd).sub(&yd.mul(&wc)),
+        );
+        let cross = |u: &(BigInt, BigInt), v: &(BigInt, BigInt)| {
+            u.0.mul(&v.1).sub(&u.1.mul(&v.0))
+        };
+        let norm = |u: &(BigInt, BigInt)| u.0.mul(&u.0).add(&u.1.mul(&u.1));
+        let term1 = wb.mul(&wc).mul(&norm(&ua)).mul(&cross(&ub, &uc));
+        let term2 = wc.mul(&wa).mul(&norm(&ub)).mul(&cross(&uc, &ua));
+        let term3 = wa.mul(&wb).mul(&norm(&uc)).mul(&cross(&ua, &ub));
+        term1.add(&term2).add(&term3).sign()
     }
 
     /* ------------------------------------------------------------------ */
@@ -656,7 +923,11 @@ mod subject {
             let c0 = self.cell_of(ax.min(bx), ay.min(by));
             let c1 = self.cell_of(ax.max(bx), ay.max(by));
             let cells = (c1.0 - c0.0 + 1).saturating_mul(c1.1 - c0.1 + 1);
-            if cells > 512 {
+            // Cap grid entries per edge: long edges go to `big_edges`
+            // (scanned per query) instead of flooding hundreds of cell
+            // lists, which every later query would have to walk past
+            // (including after the edge is split and deleted).
+            if cells > 64 {
                 self.big_edges.push(idx);
                 return;
             }
@@ -795,15 +1066,20 @@ mod subject {
         }
         let p = arr.nodes[p_node].pt.clone();
         let q = arr.nodes[q_node].pt.clone();
+        if p.eq_exact(&q) {
+            return None;
+        }
         let mut events: Vec<SegEvent> = Vec::new();
         // Splits of existing atomics at the segment endpoints.
         let mut endpoint_splits: Vec<(usize, usize)> = Vec::new(); // (atomic, node)
 
         let candidates = arr.candidate_edges(&p, &q);
         for eidx in candidates {
-            let e = arr.atomics[eidx].clone();
-            let a = arr.nodes[e.a].pt.clone();
-            let b = arr.nodes[e.b].pt.clone();
+            // Borrow, do not clone: this loop runs over every candidate
+            // atomic for every inserted segment.
+            let (ea, eb) = (arr.atomics[eidx].a, arr.atomics[eidx].b);
+            let a = &arr.nodes[ea].pt;
+            let b = &arr.nodes[eb].pt;
             // Bounding box reject (with a small margin).
             if a.fx.max(b.fx) < p.fx.min(q.fx) - 1e-12
                 || a.fx.min(b.fx) > p.fx.max(q.fx) + 1e-12
@@ -812,14 +1088,14 @@ mod subject {
             {
                 continue;
             }
-            let o1 = orient_sign(&p, &q, &a);
-            let o2 = orient_sign(&p, &q, &b);
-            let o3 = orient_sign(&a, &b, &p);
-            let o4 = orient_sign(&a, &b, &q);
+            let o1 = orient_sign(&p, &q, a);
+            let o2 = orient_sign(&p, &q, b);
+            let o3 = orient_sign(a, b, &p);
+            let o4 = orient_sign(a, b, &q);
             if o1 == 0 && o2 == 0 {
                 // Collinear: endpoints of the existing edge lying in the
                 // interior of the new segment become split points.
-                for &(node, pt) in &[(e.a, &a), (e.b, &b)] {
+                for &(node, pt) in &[(ea, a), (eb, b)] {
                     if node != p_node && node != q_node {
                         let t = param_along(&p, &q, pt);
                         if rat_between_0_1(&t) {
@@ -836,13 +1112,13 @@ mod subject {
                 // Segment endpoints lying in the interior of the existing
                 // edge split it.
                 if o3 == 0 {
-                    let t = param_along(&a, &b, &p);
+                    let t = param_along(a, b, &p);
                     if rat_between_0_1(&t) {
                         endpoint_splits.push((eidx, p_node));
                     }
                 }
                 if o4 == 0 {
-                    let t = param_along(&a, &b, &q);
+                    let t = param_along(a, b, &q);
                     if rat_between_0_1(&t) {
                         endpoint_splits.push((eidx, q_node));
                     }
@@ -851,11 +1127,11 @@ mod subject {
             }
             let mut handled = false;
             if o1 == 0 {
-                let t = param_along(&p, &q, &a);
+                let t = param_along(&p, &q, a);
                 if rat_between_0_1(&t) {
                     events.push(SegEvent {
                         t,
-                        node: Some(e.a),
+                        node: Some(ea),
                         new_pt: None,
                         crossed: None,
                         crossed_first_id: 0,
@@ -864,11 +1140,11 @@ mod subject {
                 }
             }
             if o2 == 0 {
-                let t = param_along(&p, &q, &b);
+                let t = param_along(&p, &q, b);
                 if rat_between_0_1(&t) {
                     events.push(SegEvent {
                         t,
-                        node: Some(e.b),
+                        node: Some(eb),
                         new_pt: None,
                         crossed: None,
                         crossed_first_id: 0,
@@ -877,14 +1153,14 @@ mod subject {
                 }
             }
             if o3 == 0 {
-                let t = param_along(&a, &b, &p);
+                let t = param_along(a, b, &p);
                 if rat_between_0_1(&t) {
                     endpoint_splits.push((eidx, p_node));
                     handled = true;
                 }
             }
             if o4 == 0 {
-                let t = param_along(&a, &b, &q);
+                let t = param_along(a, b, &q);
                 if rat_between_0_1(&t) {
                     endpoint_splits.push((eidx, q_node));
                     handled = true;
@@ -894,18 +1170,23 @@ mod subject {
                 continue;
             }
             if o1 * o2 < 0 && o3 * o4 < 0 {
-                // Proper crossing. Compute the exact intersection point.
-                let d1x = q.x.sub(&p.x);
-                let d1y = q.y.sub(&p.y);
-                let d2x = b.x.sub(&a.x);
-                let d2y = b.y.sub(&a.y);
-                // t = cross(a - p, d2) / cross(d1, d2)
-                let numer = a.x.sub(&p.x).mul(&d2y).sub(&a.y.sub(&p.y).mul(&d2x));
-                let denom = d1x.mul(&d2y).sub(&d1y.mul(&d2x));
-                let t = numer.div(&denom);
-                let ix = p.x.add(&t.mul(&d1x));
-                let iy = p.y.add(&t.mul(&d1y));
-                let ipt = Pt::from_rats(ix, iy);
+                // Proper crossing. Compute the exact intersection point
+                // in homogeneous integer coordinates: the intersection of
+                // lines (p x q) and (a x b) is (p x q) x (a x b). This
+                // needs only two rational reductions (one per
+                // coordinate), and because the endpoints are reduced,
+                // the result stays bounded by the input size even when
+                // `a`/`b` are themselves earlier intersection points.
+                let line1 = cross3(&homogeneous(&p), &homogeneous(&q));
+                let line2 = cross3(&homogeneous(a), &homogeneous(b));
+                let (ixn, iyn, iw) = cross3(&line1, &line2);
+                let ipt = Pt::from_rats(
+                    Rat::reduced(ixn, iw.clone()),
+                    Rat::reduced(iyn, iw),
+                );
+                let t = param_along(&p, &q, &ipt);
+                let crossed_first_id =
+                    arr.atomics[eidx].ids.first().copied().unwrap_or(0);
                 // Epsilon snapping to an endpoint, as in the original.
                 let snap = |pt: &Pt| -> bool {
                     epsilon > 0.0
@@ -915,21 +1196,21 @@ mod subject {
                     endpoint_splits.push((eidx, p_node));
                 } else if snap(&q) {
                     endpoint_splits.push((eidx, q_node));
-                } else if snap(&a) {
+                } else if snap(a) {
                     events.push(SegEvent {
-                        t: param_along(&p, &q, &a),
-                        node: Some(e.a),
+                        t: param_along(&p, &q, a),
+                        node: Some(ea),
                         new_pt: None,
                         crossed: Some(eidx),
-                        crossed_first_id: e.ids.first().copied().unwrap_or(0),
+                        crossed_first_id,
                     });
-                } else if snap(&b) {
+                } else if snap(b) {
                     events.push(SegEvent {
-                        t: param_along(&p, &q, &b),
-                        node: Some(e.b),
+                        t: param_along(&p, &q, b),
+                        node: Some(eb),
                         new_pt: None,
                         crossed: Some(eidx),
-                        crossed_first_id: e.ids.first().copied().unwrap_or(0),
+                        crossed_first_id,
                     });
                 } else {
                     events.push(SegEvent {
@@ -937,7 +1218,7 @@ mod subject {
                         node: None,
                         new_pt: Some(ipt),
                         crossed: Some(eidx),
-                        crossed_first_id: e.ids.first().copied().unwrap_or(0),
+                        crossed_first_id,
                     });
                 }
             }
@@ -948,7 +1229,7 @@ mod subject {
             if nidx == p_node || nidx == q_node {
                 continue;
             }
-            let r = arr.nodes[nidx].pt.clone();
+            let r = &arr.nodes[nidx].pt;
             if r.fx < p.fx.min(q.fx) - 1e-12
                 || r.fx > p.fx.max(q.fx) + 1e-12
                 || r.fy < p.fy.min(q.fy) - 1e-12
@@ -956,8 +1237,8 @@ mod subject {
             {
                 continue;
             }
-            if orient_sign(&p, &q, &r) == 0 {
-                let t = param_along(&p, &q, &r);
+            if orient_sign(&p, &q, r) == 0 {
+                let t = param_along(&p, &q, r);
                 if rat_between_0_1(&t) {
                     events.push(SegEvent {
                         t,
@@ -1169,7 +1450,10 @@ mod subject {
         let mut tris: Vec<Tri> = vec![make_tri(&all, [n, n + 1, n + 2])];
 
         for pi in 0..n {
-            if pi % 1024 == 1023 {
+            // Compact dead cavity triangles regularly so the cavity scan
+            // below stays proportional to the live triangulation size
+            // rather than to every triangle ever created.
+            if pi % 256 == 255 {
                 tris.retain(|t| t.alive);
             }
             let p = &all[pi];
@@ -1272,10 +1556,19 @@ mod subject {
         outer: usize,
         edge_index: HashMap<(usize, usize), usize>,
         node_he: Vec<Option<usize>>,
+        // Half-edges that have ever originated at each vertex (entries
+        // may go stale after flips/dissolves and are filtered by the
+        // current `vert`/deleted state). Keeps vertex-local searches
+        // proportional to the vertex degree instead of all half-edges.
+        node_hes: Vec<Vec<usize>>,
+        // Whether each vertex is an original input vertex (as opposed
+        // to a segment-intersection vertex); used by the cocircular
+        // tie-break in `lawson`.
+        orig: Vec<bool>,
     }
 
     impl Dcel {
-        fn build(pts: Vec<Pt>, tris: &[[usize; 3]]) -> Dcel {
+        fn build(pts: Vec<Pt>, tris: &[[usize; 3]], orig: Vec<bool>) -> Dcel {
             let n = pts.len();
             let mut dcel = Dcel {
                 pts,
@@ -1285,6 +1578,8 @@ mod subject {
                 outer: 0,
                 edge_index: HashMap::new(),
                 node_he: vec![None; n],
+                node_hes: vec![Vec::new(); n],
+                orig,
             };
             // Outer face first so its index is stable.
             dcel.faces.push(DFace { he: None, ids: Vec::new(), hole: false, deleted: false });
@@ -1331,6 +1626,7 @@ mod subject {
                         dcel.hes[he].twin = other;
                         dcel.hes[other].twin = he;
                     }
+                    dcel.node_hes[a].push(he);
                     if dcel.node_he[a].is_none() {
                         dcel.node_he[a] = Some(he);
                     }
@@ -1370,6 +1666,7 @@ mod subject {
                 dcel.hes[h].twin = twin;
                 dcel.edges[edge].he[1] = twin;
                 twin_of.insert(h, twin);
+                dcel.node_hes[end].push(twin);
                 if dcel.node_he[end].is_none() {
                     dcel.node_he[end] = Some(twin);
                 }
@@ -1405,11 +1702,12 @@ mod subject {
                     return Some(he);
                 }
             }
-            // Search for a live outgoing half-edge.
-            for (i, he) in self.hes.iter().enumerate() {
-                if he.vert == v && !self.edges[he.edge].deleted {
-                    self.node_he[v] = Some(i);
-                    return Some(i);
+            // Search this vertex's own half-edges for a live one.
+            for i in 0..self.node_hes[v].len() {
+                let he = self.node_hes[v][i];
+                if self.hes[he].vert == v && !self.edges[self.hes[he].edge].deleted {
+                    self.node_he[v] = Some(he);
+                    return Some(he);
                 }
             }
             self.node_he[v] = None;
@@ -1479,7 +1777,21 @@ mod subject {
             self.node_he[b] = Some(h1);
             self.node_he[c] = Some(t);
             self.node_he[d] = Some(h);
+            // h now originates at d and t at c.
+            self.node_hes[d].push(h);
+            self.node_hes[c].push(t);
             true
+        }
+
+        /// Whether edge `e` properly crosses segment `a`-`b`.
+        fn edge_crosses_segment(&self, a: usize, b: usize, e: usize) -> bool {
+            let u = self.hes[self.edges[e].he[0]].vert;
+            let v = self.hes[self.edges[e].he[1]].vert;
+            let o1 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[u]);
+            let o2 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[v]);
+            let o3 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[a]);
+            let o4 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[b]);
+            o1 * o2 < 0 && o3 * o4 < 0
         }
 
         /// Insert constraint edge (a, b) by flipping crossed edges.
@@ -1492,12 +1804,19 @@ mod subject {
             let start_he = self.outgoing(a)?;
             let mut sector_face: Option<usize> = None;
             let mut he = start_he;
+            // Step bound: the search walks the fan around `a`, so it can
+            // legitimately visit each half-edge at most once. The bound
+            // turns any corrupted-fan cycle into a clean failure instead
+            // of a hang.
+            let mut steps = 0usize;
             loop {
+                steps += 1;
+                if steps > self.hes.len() + 1 {
+                    break;
+                }
                 let face = self.hes[he].face;
                 if face != self.outer {
                     let x = self.he_end(he);
-                    let y = self.hes[self.hes[he].next].vert;
-                    let _ = y;
                     let tri = [
                         self.hes[he].vert,
                         x,
@@ -1517,23 +1836,33 @@ mod subject {
                 }
                 // Next outgoing half-edge around a (counter-clockwise).
                 let prev = self.hes[he].prev;
+                if prev == NONE {
+                    break;
+                }
                 he = self.hes[prev].twin;
                 if he == start_he || he == NONE {
                     break;
                 }
             }
             let mut face = sector_face?;
-            // Walk from a to b collecting crossed edges.
+            // Walk from a to b collecting crossed edges. A straight
+            // segment enters each triangle at most once, so the number
+            // of faces is a hard bound on legitimate steps.
             let mut crossed: Vec<usize> = Vec::new();
             let mut entry_edge = NONE;
+            let mut walk_steps = 0usize;
             loop {
+                walk_steps += 1;
+                if walk_steps > self.faces.len() + 1 {
+                    break;
+                }
                 let fhe = self.faces[face].he?;
                 let mut verts = Vec::new();
                 let mut cur = fhe;
                 loop {
                     verts.push(self.hes[cur].vert);
                     cur = self.hes[cur].next;
-                    if cur == fhe || cur == NONE {
+                    if cur == fhe || cur == NONE || verts.len() > self.hes.len() {
                         break;
                     }
                 }
@@ -1542,22 +1871,19 @@ mod subject {
                 }
                 let mut advanced = false;
                 let mut cur = fhe;
+                let mut edge_steps = 0usize;
                 loop {
+                    edge_steps += 1;
+                    if edge_steps > self.hes.len() + 1 {
+                        break;
+                    }
                     let e = self.hes[cur].edge;
-                    if e != entry_edge {
-                        let u = self.hes[cur].vert;
-                        let v = self.he_end(cur);
-                        let o1 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[u]);
-                        let o2 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[v]);
-                        let o3 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[a]);
-                        let o4 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[b]);
-                        if o1 * o2 < 0 && o3 * o4 < 0 {
-                            crossed.push(e);
-                            entry_edge = e;
-                            face = self.hes[self.hes[cur].twin].face;
-                            advanced = true;
-                            break;
-                        }
+                    if e != entry_edge && self.edge_crosses_segment(a, b, e) {
+                        crossed.push(e);
+                        entry_edge = e;
+                        face = self.hes[self.hes[cur].twin].face;
+                        advanced = true;
+                        break;
                     }
                     cur = self.hes[cur].next;
                     if cur == fhe || cur == NONE {
@@ -1568,52 +1894,56 @@ mod subject {
                     break;
                 }
             }
-            // Flip crossed edges until the constraint appears.
+            // Flip crossed edges until the constraint appears, in
+            // rounds: a crossed edge whose quad is not yet convex is
+            // retried in the next round, after other flips have changed
+            // its quad. A round with no successful flip means the
+            // remaining crossed edges can never become flippable (the
+            // triangulation state is unchanged), so stop instead of
+            // re-queueing them until a large guard expires.
             let mut queue: VecDeque<usize> = crossed.into_iter().collect();
             let mut guard = 0usize;
-            while let Some(e) = queue.pop_front() {
+            'rounds: while !queue.is_empty() {
                 if let Some(found) = self.edge_between(a, b) {
                     return Some(found);
                 }
-                guard += 1;
-                if guard > 100000 {
-                    break;
-                }
-                if self.edges[e].deleted || self.edges[e].constrained {
-                    continue;
-                }
-                let h = self.edges[e].he[0];
-                let u = self.hes[h].vert;
-                let v = self.hes[self.edges[e].he[1]].vert;
-                let o1 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[u]);
-                let o2 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[v]);
-                let o3 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[a]);
-                let o4 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[b]);
-                if !(o1 * o2 < 0 && o3 * o4 < 0) {
-                    continue; // No longer crossed.
-                }
-                if self.flip(e) {
-                    // The new diagonal may still cross the segment.
-                    let h = self.edges[e].he[0];
-                    let u = self.hes[h].vert;
-                    let v = self.hes[self.edges[e].he[1]].vert;
-                    let o1 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[u]);
-                    let o2 = orient_sign(&self.pts[a], &self.pts[b], &self.pts[v]);
-                    let o3 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[a]);
-                    let o4 = orient_sign(&self.pts[u], &self.pts[v], &self.pts[b]);
-                    if o1 * o2 < 0 && o3 * o4 < 0 {
+                let round_len = queue.len();
+                let mut flipped = false;
+                for _ in 0..round_len {
+                    guard += 1;
+                    if guard > 100000 {
+                        break 'rounds;
+                    }
+                    let e = queue.pop_front().expect("round length checked");
+                    if self.edges[e].deleted || self.edges[e].constrained {
+                        continue;
+                    }
+                    if !self.edge_crosses_segment(a, b, e) {
+                        continue; // No longer crossed.
+                    }
+                    if self.flip(e) {
+                        flipped = true;
+                        if let Some(found) = self.edge_between(a, b) {
+                            return Some(found);
+                        }
+                        // The new diagonal may still cross the segment.
+                        if self.edge_crosses_segment(a, b, e) {
+                            queue.push_back(e);
+                        }
+                    } else {
                         queue.push_back(e);
                     }
-                } else {
-                    queue.push_back(e);
+                }
+                if !flipped {
+                    break;
                 }
             }
             self.edge_between(a, b)
         }
 
         /// Lawson flips restoring the Delaunay condition for
-        /// non-constraint edges. Cocircular quads are normalized to the
-        /// negative-slope diagonal.
+        /// non-constraint edges. Cocircular quads are normalized to a
+        /// preferred diagonal (see the tie-break below).
         fn lawson(&mut self) {
             let mut queue: VecDeque<usize> = (0..self.edges.len()).collect();
             let mut in_queue = vec![true; self.edges.len()];
@@ -1648,12 +1978,43 @@ mod subject {
                 let should_flip = if inc > 0 {
                     true
                 } else if inc == 0 {
-                    // Prefer the negative-slope diagonal.
-                    let dx = self.pts[b].x.sub(&self.pts[a].x);
-                    let dy = self.pts[b].y.sub(&self.pts[a].y);
-                    let dx2 = self.pts[d].x.sub(&self.pts[c].x);
-                    let dy2 = self.pts[d].y.sub(&self.pts[c].y);
-                    dx.mul(&dy).sign() > 0 && dx2.mul(&dy2).sign() < 0
+                    // Cocircular tie-break. The original inserts input
+                    // vertices before intersection vertices are created
+                    // during constraint insertion, so a diagonal between
+                    // two original vertices is established first and is
+                    // not displaced by a diagonal between two
+                    // intersection vertices (e.g. the overlap-faces
+                    // square (0.5,0.5)-(1,0.5)-(1,1)-(0.5,1), whose
+                    // original-original diagonal is the positive-slope
+                    // one). Within the same vertex-kind class, prefer
+                    // the negative-slope diagonal, then a horizontal /
+                    // vertical one. The preference is a fixed order per
+                    // quad, so flips cannot cycle on the same quad.
+                    let kind_rank = |u: usize, v: usize| -> i32 {
+                        match (self.orig[u], self.orig[v]) {
+                            (true, true) => 0,
+                            (false, false) => 2,
+                            _ => 1,
+                        }
+                    };
+                    let cmp_sign = |ord: std::cmp::Ordering| -> i32 {
+                        match ord {
+                            std::cmp::Ordering::Less => -1,
+                            std::cmp::Ordering::Equal => 0,
+                            std::cmp::Ordering::Greater => 1,
+                        }
+                    };
+                    let slope_rank = |u: usize, v: usize| -> i32 {
+                        let dx = cmp_sign(self.pts[v].x.cmp(&self.pts[u].x));
+                        let dy = cmp_sign(self.pts[v].y.cmp(&self.pts[u].y));
+                        match dx * dy {
+                            s if s < 0 => 0,
+                            0 => 1,
+                            _ => 2,
+                        }
+                    };
+                    (kind_rank(c, d), slope_rank(c, d))
+                        < (kind_rank(a, b), slope_rank(a, b))
                 } else {
                     false
                 };
@@ -1683,8 +2044,13 @@ mod subject {
 
     impl Dcel {
         fn vert_touches_face(&mut self, v: usize, face: usize) -> bool {
-            self.hes.iter().any(|he| {
-                he.vert == v && he.face == face && !self.edges[he.edge].deleted
+            // Vertex-local search via the adjacency list; scanning all
+            // half-edges here made valid-bmesh dissolving quadratic in
+            // the triangulation size.
+            self.node_hes[v].iter().any(|&he| {
+                self.hes[he].vert == v
+                    && self.hes[he].face == face
+                    && !self.edges[self.hes[he].edge].deleted
             })
         }
 
@@ -2176,12 +2542,12 @@ mod subject {
             return out;
         }
 
-        let mut dcel = Dcel::build(pts, &tris);
+        let orig_flags: Vec<bool> =
+            arr.nodes.iter().map(|n| !n.orig.is_empty()).collect();
+        let mut dcel = Dcel::build(pts, &tris, orig_flags);
 
         // Mark / insert constraint edges.
-        let atomics: Vec<Atomic> =
-            arr.atomics.iter().filter(|a| !a.deleted).cloned().collect();
-        for atomic in &atomics {
+        for atomic in arr.atomics.iter().filter(|a| !a.deleted) {
             if let Some(e) = dcel.insert_constraint(atomic.a, atomic.b) {
                 let he0 = dcel.edges[e].he[0];
                 let winding = if dcel.hes[he0].vert == atomic.a {
@@ -2222,7 +2588,12 @@ mod subject {
                 };
                 let mut flood_start: Option<usize> = None;
                 let mut he = start_he;
+                let mut fan_steps = 0usize;
                 loop {
+                    fan_steps += 1;
+                    if fan_steps > dcel.hes.len() + 1 {
+                        break;
+                    }
                     let e = dcel.hes[he].edge;
                     if dcel.edges[e].ids.contains(&label.edge_id) {
                         let end = dcel.he_end(he);
@@ -2471,7 +2842,13 @@ mod subject {
             {
                 let se_next_vert = dcel.he_end(se);
                 let mut se2 = dcel.hes[se].next;
+                let mut loop_steps = 0usize;
                 while dissolve && se2 != se && se2 != NONE {
+                    loop_steps += 1;
+                    if loop_steps > dcel.hes.len() + 1 {
+                        dissolve = false;
+                        break;
+                    }
                     let twin_face = dcel.hes[dcel.hes[se2].twin].face;
                     if twin_face == fright
                         || (dcel.hes[se2].vert != se_next_vert

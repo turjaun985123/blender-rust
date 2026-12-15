@@ -425,7 +425,12 @@ mod tests {
         assert_eq!(s.query("mark"), vec![&1, &3]);
         assert_eq!(s.query("seboulo"), vec![&2]);
         assert_eq!(s.query("xyzqq"), Vec::<&i32>::new());
-        assert_eq!(damerau_levenshtein_distance("ca", "abc"), 2);
+        // Upstream's three-row algorithm is the restricted (optimal string
+        // alignment) variant: a substring may be edited only once, so
+        // "ca" -> "abc" costs 3 there, not the true Damerau-Levenshtein 2
+        // (transpose then insert into the transposed substring). The port
+        // already matched upstream; the expectation was wrong.
+        assert_eq!(damerau_levenshtein_distance("ca", "abc"), 3);
         assert_eq!(get_fuzzy_match_errors("mark", "mark"), 0);
         assert_eq!(get_fuzzy_match_errors("m", "x"), -1);
         let (words, groups) = extract_normalized_words("A-B ▸ C/D");

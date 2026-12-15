@@ -16,10 +16,18 @@ pub fn double_round(x: f64, ndigits: i32) -> f64 {
   let mut z = y.round();
   if (y - z).abs() == 0.5 { z = 2.0 * (y / 2.0).round(); }
   if ndigits >= 0 { z / pow1 } else { z * pow1 } }
+// The exponent from ceil/floor(log10(1/f)) is integral, so evaluate the
+// power directly with `powi` instead of upstream's `1.0f / powf(10.0f, e)`:
+// the reciprocal form rounds twice (1/10^-3f = 999.99994, not 1000), while
+// 10^3 is exact. Clamping the exponent keeps extreme f (1/f overflowing
+// to inf, or underflowing to 0) on the same 0/inf result upstream gives.
+fn power_of_10_from_reciprocal_exp(exp: f32) -> f32 {
+  if exp.is_nan() { return f32::NAN; }
+  10.0f32.powi((-(exp.clamp(-50.0, 50.0) as i32))) }
 pub fn floor_power_of_10(f: f32) -> f32 { debug_assert!(f >= 0.0);
-  if f != 0.0 { 1.0 / 10.0f32.powf((1.0 / f).log10().ceil()) } else { 0.0 } }
+  if f != 0.0 { power_of_10_from_reciprocal_exp((1.0 / f).log10().ceil()) } else { 0.0 } }
 pub fn ceil_power_of_10(f: f32) -> f32 { debug_assert!(f >= 0.0);
-  if f != 0.0 { 1.0 / 10.0f32.powf((1.0 / f).log10().floor()) } else { 0.0 } }
+  if f != 0.0 { power_of_10_from_reciprocal_exp((1.0 / f).log10().floor()) } else { 0.0 } }
 #[cfg(test)] mod tests { use super::*;
  #[test] fn base() { assert_eq!(pow_i(3,4),81); assert_eq!(double_round(3.5,0),4.0);
    assert_eq!(floor_power_of_10(250.0),100.0); assert_eq!(ceil_power_of_10(250.0),1000.0); } }

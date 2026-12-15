@@ -127,10 +127,16 @@ pub fn polyfill_calc(coords: &[[f32; 2]], coords_sign: i32) -> Vec<[u32; 3]> {
     let mut tris: Vec<[u32; 3]> = Vec::with_capacity(n - 2);
 
     // Ear test (`pf_ear_tip_check`): convex corner (matching winding)
-    // whose triangle contains no other remaining vertex. Vertices exactly
-    // on the ear edge count as blocking only when strictly inside the
-    // segment span, so collinear runs still triangulate.
-    let is_ear = |ring: &[u32], i: usize| -> bool {
+    // whose triangle contains no other remaining vertex. A vertex lying
+    // exactly on the ear's diagonal (a-c) must block the ear in the
+    // boundary-inclusive pass: clipping it would emit a triangle
+    // overlapping the rest of the polygon (e.g. the chevron
+    // [[0,0],[2,0],[2,2],[1,1],[0,2]], whose reflex vertex lies on the
+    // first ear's diagonal, triangulated to area 5 instead of 3 when
+    // diagonal vertices were allowed). The strict pass is only a fallback
+    // for degenerate rings where every ear is blocked solely by boundary
+    // vertices. Vertices coincident with an ear corner never block.
+    let is_ear = |ring: &[u32], i: usize, inclusive: bool| -> bool {
         let m = ring.len();
         let prev = ring[(i + m - 1) % m];
         let cur = ring[i];
@@ -140,17 +146,21 @@ pub fn polyfill_calc(coords: &[[f32; 2]], coords_sign: i32) -> Vec<[u32; 3]> {
         let c = coords[next as usize];
         let area2 = area_tri_signed_v2_alt_2x(a, b, c);
         if area2 * sign <= 0.0 { return false; } // reflex or collinear
-        let tri = TriIsectPrecomputed::new([a, b, c]);
         for &idx in ring {
             if idx == prev || idx == cur || idx == next { continue; }
             let p = coords[idx as usize];
-            if tri.test(p) {
-                // On the a-c diagonal is acceptable (does not block);
-                // strictly inside blocks the ear.
-                if area_tri_signed_v2_alt_2x(a, c, p).abs() > f32::EPSILON {
-                    return false;
-                }
-            }
+            if p == a || p == b || p == c { continue; }
+            let sides = [
+                area_tri_signed_v2_alt_2x(a, b, p) * sign,
+                area_tri_signed_v2_alt_2x(b, c, p) * sign,
+                area_tri_signed_v2_alt_2x(c, a, p) * sign,
+            ];
+            let inside = if inclusive {
+                sides.iter().all(|&v| v >= 0.0)
+            } else {
+                sides.iter().all(|&v| v > 0.0)
+            };
+            if inside { return false; }
         }
         true
     };
@@ -162,8 +172,12 @@ pub fn polyfill_calc(coords: &[[f32; 2]], coords_sign: i32) -> Vec<[u32; 3]> {
             break; // degenerate input: fall through to fan completion
         }
         let mut cut = None;
-        for i in 0..ring.len() {
-            if is_ear(&ring, i) { cut = Some(i); break; }
+        // Boundary-inclusive blocking first; strict only if no ear qualifies.
+        for inclusive in [true, false] {
+            for i in 0..ring.len() {
+                if is_ear(&ring, i, inclusive) { cut = Some(i); break; }
+            }
+            if cut.is_some() { break; }
         }
         match cut {
             Some(i) => {
@@ -239,11 +253,18 @@ mod tests {
     }
     #[test]
     fn concave_arrow() {
-        // Arrow/chevron concave polygon, area 3.
+        // Arrow/chevron concave polygon. Shoelace double-area is 8, so the
+        // area is 4.0 (the pentagon without the [3,1] point would be 3.0);
+        // the previous 3.0 expectation was wrong for this hexagon.
         let p = [[0.0,0.0],[2.0,0.0],[3.0,1.0],[2.0,2.0],[0.0,2.0],[1.0,1.0]];
         let tris = polyfill_calc(&p, 0);
         assert_eq!(tris.len(), 4);
-        assert!((total_area(&p, &tris) - 3.0).abs() < 1e-5);
+        assert!((total_area(&p, &tris) - 4.0).abs() < 1e-5);
+        // Reflex vertex exactly on the first ear's diagonal must block it.
+        let chevron = [[0.0,0.0],[2.0,0.0],[2.0,2.0],[1.0,1.0],[0.0,2.0]];
+        let tris = polyfill_calc(&chevron, 0);
+        assert_eq!(tris.len(), 3);
+        assert!((total_area(&chevron, &tris) - 3.0).abs() < 1e-5);
     }
     #[test]
     fn degenerate_still_valid() {

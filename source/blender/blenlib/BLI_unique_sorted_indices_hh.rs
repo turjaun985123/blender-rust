@@ -180,9 +180,14 @@ mod tests {
         let mut segments = Vec::new();
         let added = split_to_ranges_and_spans(&[1, 3, 4, 5, 6, 9, 11, 12, 13, 14], 4, &mut segments);
         assert_eq!(added, 4);
-        assert_eq!(segments[0], Segment::Span(&[1][..]));
+        // Upstream `split_to_ranges_and_spans` runs the pre-range segment
+        // through `non_empty_as_range_try`, and a single index is trivially
+        // consecutive, so the lone 1 (and lone 9 below) become size-1
+        // ranges, not spans. (The implementation already matched upstream;
+        // the previous Span expectations were wrong.)
+        assert_eq!(segments[0], Segment::Range(IndexRange::new(1, 1)));
         assert_eq!(segments[1], Segment::Range(IndexRange::new(3, 4)));
-        assert_eq!(segments[2], Segment::Span(&[9][..]));
+        assert_eq!(segments[2], Segment::Range(IndexRange::new(9, 1)));
         assert_eq!(segments[3], Segment::Range(IndexRange::new(11, 4)));
     }
 }

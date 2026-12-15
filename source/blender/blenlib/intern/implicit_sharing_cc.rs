@@ -109,7 +109,8 @@ impl SharedBytes {
             info.tag_ensured_mutable();
         } else {
             let copied = self.as_slice().to_vec();
-            info.remove_user();
+            // No manual remove_user: assigning over `*self` drops the
+            // old value, whose Drop decrements the shared count once.
             *self = Self::from_vec(copied);
             self.info.as_ref().unwrap().tag_ensured_mutable();
         }
@@ -142,7 +143,7 @@ impl SharedBytes {
             let mut copied = vec![0u8; new_size];
             let keep = self.len().min(new_size);
             copied[..keep].copy_from_slice(&self.as_slice()[..keep]);
-            info.remove_user();
+            // Drop of the overwritten value decrements the count once.
             *self = Self::from_vec(copied);
         }
     }

@@ -716,7 +716,11 @@ mod tests {
         assert_eq!(a.overlap(&b), vec![BvhTreeOverlap { index_a: 10, index_b: 20 }]);
         assert!(a.overlap_self(&mut |_, _| true).is_empty());
         let (lo, hi) = a.bounding_box().unwrap();
-        assert_eq!((lo, hi), ([0.0,0.0,0.0], [6.0,6.0,5.0]));
+        // Upstream floors epsilon at FLT_EPSILON, inflates every leaf
+        // hull by it, and returns the raw root hull, so the box is
+        // epsilon-inflated (6.0/5.0 + EPSILON round back to 6.0/5.0).
+        assert_eq!((lo, hi),
+                   ([-f32::EPSILON; 3], [6.0, 6.0, 5.0]));
     }
     #[test]
     fn nearest_ray_range_plane() {
@@ -759,7 +763,9 @@ mod tests {
         assert!(tree.update_node(0, &[[10.0,0.0,0.0]], None));
         tree.update_tree();
         let (lo, hi) = tree.bounding_box().unwrap();
-        assert_eq!((lo[0], hi[0]), (1.0, 10.0));
+        // Epsilon-inflated hulls (see overlap_and_self): lo is
+        // 1.0 - FLT_EPSILON, hi 10.0 + FLT_EPSILON rounds to 10.0.
+        assert_eq!((lo[0], hi[0]), (1.0 - f32::EPSILON, 10.0));
         assert!(!tree.update_node(5, &[[0.0,0.0,0.0]], None));
         assert_eq!(bb_raycast([0.0,1.0,0.0,1.0,0.0,1.0],
                                [-2.0,0.5,0.5],[1.0,0.0,0.0]), 2.0);

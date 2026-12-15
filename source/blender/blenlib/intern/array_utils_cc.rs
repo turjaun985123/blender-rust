@@ -36,8 +36,12 @@ pub fn gather_group_to_group_bytes(
     for (dst_group, &src_group) in selection.iter().enumerate() {
         let (s0, s1) = (src_offsets[src_group as usize] as usize,
                         src_offsets[src_group as usize + 1] as usize);
-        let d0 = dst_offsets[dst_group] as usize;
-        let n = (s1 - s0) * type_size;
+        let (d0, d1) = (dst_offsets[dst_group] as usize,
+                        dst_offsets[dst_group + 1] as usize);
+        // Upstream copies `dst_range.size()` and asserts it equals the
+        // source group size.
+        debug_assert_eq!(s1 - s0, d1 - d0);
+        let n = (d1 - d0) * type_size;
         dst[d0 * type_size..d0 * type_size + n]
             .copy_from_slice(&src[s0 * type_size..s0 * type_size + n]);
     }
@@ -49,8 +53,9 @@ pub fn copy_group_to_group_bytes(
     let groups = src_offsets.len().saturating_sub(1);
     for g in 0..groups {
         let (s0, s1) = (src_offsets[g] as usize, src_offsets[g + 1] as usize);
-        let d0 = dst_offsets[g] as usize;
-        let n = (s1 - s0) * type_size;
+        let (d0, d1) = (dst_offsets[g] as usize, dst_offsets[g + 1] as usize);
+        debug_assert_eq!(s1 - s0, d1 - d0);
+        let n = (d1 - d0) * type_size;
         dst[d0 * type_size..d0 * type_size + n]
             .copy_from_slice(&src[s0 * type_size..s0 * type_size + n]);
     }
@@ -78,8 +83,9 @@ pub fn gather_ranges_to_groups_bytes(
     dst: &mut [u8], type_size: usize,
 ) {
     for (g, range) in src_ranges.iter().enumerate() {
-        let d0 = dst_offsets[g] as usize;
-        let n = range.len() * type_size;
+        let (d0, d1) = (dst_offsets[g] as usize, dst_offsets[g + 1] as usize);
+        debug_assert_eq!(range.len(), d1 - d0);
+        let n = (d1 - d0) * type_size;
         dst[d0 * type_size..d0 * type_size + n]
             .copy_from_slice(&src[range.start * type_size..range.start * type_size + n]);
     }
@@ -178,11 +184,14 @@ mod tests {
     #[test]
     fn byte_group_copy() {
         let src: Vec<u8> = (0..12).collect();
-        let mut dst = [0u8; 8];
-        // groups [0..2, 2..3] of 4-byte elems -> dst groups [0..1, 1..2] picking group 1 then 0 partially sized
+        // dst_offsets [0, 1, 3] describe 3 elems of 4 bytes = 12 bytes;
+        // upstream asserts src/dst group sizes match (1 then 2 here), so
+        // the destination cannot be only 8 bytes.
+        let mut dst = [0u8; 12];
         gather_group_to_group_bytes(&[0, 2, 3], &src, &[1, 0], &[0, 1, 3], &mut dst, 4);
         assert_eq!(&dst[0..4], &[8, 9, 10, 11]);
         assert_eq!(&dst[4..8], &[0, 1, 2, 3]);
+        assert_eq!(&dst[8..12], &[4, 5, 6, 7]);
     }
     #[test]
     fn counting_and_ids() {

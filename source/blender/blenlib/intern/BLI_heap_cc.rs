@@ -143,13 +143,15 @@ impl<T> Heap<T> {
     pub fn pop_min(&mut self) -> T {
         assert!(self.size != 0);
         let top = self.tree[0];
-        let ptr = self.free_node(top).expect("payload");
         self.size -= 1;
         if self.size > 0 {
+            // Upstream frees the node before heap_swap, relying on the
+            // chunk memory staying valid; here the pool slot becomes
+            // `None`, so swap/down must run while the node is live.
             self.swap(0, self.size);
             self.down(0);
         }
-        ptr
+        self.free_node(top).expect("payload")
     }
     pub fn remove(&mut self, node: HeapNodeId) {
         assert!(self.size != 0);
