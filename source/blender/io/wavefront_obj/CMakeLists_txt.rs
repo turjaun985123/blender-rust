@@ -21,5 +21,5 @@ pub const SOURCES:&[&str]=&[
 pub const LIBRARIES:&[&str]=&["bf::blenkernel","bf::blenlib","bf::bmesh","bf::depsgraph","bf::dna","bf::imbuf","bf::intern::clog","bf::intern::guardedalloc","bf_io_common","bf::extern::fast_float","bf::geometry","bf::nodes","bf::windowmanager"];
 pub const TEST_SUITE_NAME:&str="io_wavefront";
 pub const TEST_SOURCES:&[&str]=&["tests/obj_exporter_tests.cc","tests/obj_mtl_parser_tests.cc","tests/obj_nurbs_io_tests.cc"];
-#[cfg(test)]mod tests{use super::*;#[test]fn lists(){assert_eq!(SOURCES.len(),25);assert_eq!(TEST_SOURCES.len(),3);assert!(LIBRARIES.contains(&"bf_io_common"));}
+#[cfg(test)]mod tests{use super::*;#[test]fn lists(){assert_eq!(SOURCES.len(),26) /* entry-identical to upstream CMakeLists.txt SRC */;assert_eq!(TEST_SOURCES.len(),3);assert!(LIBRARIES.contains(&"bf_io_common"));}
 }

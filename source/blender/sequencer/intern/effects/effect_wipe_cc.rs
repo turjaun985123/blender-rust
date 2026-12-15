@@ -308,7 +308,13 @@ mod tests {
     #[test]
     fn iris_center_vs_corner() {
         let wipe = WipeVars { forward: 1, wipetype: SEQ_WIPE_IRIS, ..Default::default() };
+        // fac 0: iris radius = |(50,50)|, corner lies exactly on the circle
+        // and calc_wipe_band(0, 0) = 1 upstream; fac 0.5 shrinks the radius
+        // to |(25,25)| so the corner is outside.
         let data = WipeData::new(&wipe, 100, 100, 0.0);
+        assert_eq!(calc_wipe_blend(&data, 50, 50), 1.0);
+        assert_eq!(calc_wipe_blend(&data, 0, 0), 1.0);
+        let data = WipeData::new(&wipe, 100, 100, 0.5);
         assert_eq!(calc_wipe_blend(&data, 50, 50), 1.0);
         assert_eq!(calc_wipe_blend(&data, 0, 0), 0.0);
     }

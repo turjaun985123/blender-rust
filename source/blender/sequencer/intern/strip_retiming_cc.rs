@@ -113,13 +113,16 @@ pub fn retiming_key_index_get(strip:&Strip,frame:f64)->Option<usize>{
 pub fn left_fake_key_frame_get(strip:&Strip)->i32{strip.left_handle()-1}
 pub fn right_fake_key_frame_get(strip:&Strip)->i32{strip.right_handle()}
 pub fn fake_retiming_key_init(strip:&Strip,frame:i32)->RetimingKey{
+ // Upstream: strip_frame_index is relative to content start, not absolute.
  let dur=strip.source_duration().max(1) as f32;
- let factor=((frame-strip.left_handle()) as f32/dur).clamp(0.0,1.0);
- RetimingKey::new(frame as f64,factor)}
+ let rel=frame-strip.left_handle();
+ let factor=(rel as f32/dur).clamp(0.0,1.0);
+ RetimingKey::new(rel as f64,factor)}
 pub fn retiming_data_ensure(strip:&mut Strip){
  if strip.retiming_keys.is_empty()&&retiming_is_allowed(strip){
-  let l=fake_retiming_key_init(strip,strip.left_handle());
-  let r=fake_retiming_key_init(strip,strip.right_handle());
+  // Upstream retiming_data_ensure: keys at index 0 and source_duration.
+  let l=RetimingKey::new(0.0,0.0);
+  let r=RetimingKey::new(strip.source_duration() as f64,1.0);
   strip.retiming_keys=vec![l,r];}}
 pub fn retiming_data_clear(strip:&mut Strip){strip.retiming_keys.clear();}
 pub fn ensure_left_and_right_keys(strip:&mut Strip){

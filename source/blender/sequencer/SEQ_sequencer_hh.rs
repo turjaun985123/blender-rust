@@ -220,7 +220,12 @@ fn duplicate_recursive(strip: &Strip, next_id: &mut u64, dupe_flag: u8) -> Strip
     copy
 }
 pub fn strip_duplicate_recursive(dst: &mut SeqBase, strip: &Strip, dupe_flag: u8) -> u64 {
-    let mut next = dst.iter().map(|s| s.id).max().unwrap_or(0);
+    // Fresh ids must not collide with the source tree either (upstream
+    // duplicates get new session uids).
+    fn max_id(s: &Strip) -> u64 {
+        s.seqbase.iter().map(max_id).fold(s.id, u64::max)
+    }
+    let mut next = dst.iter().map(max_id).chain([max_id(strip)]).max().unwrap_or(0);
     let copy = duplicate_recursive(strip, &mut next, dupe_flag);
     let id = copy.id;
     dst.push(copy);

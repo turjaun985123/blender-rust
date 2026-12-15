@@ -66,4 +66,4 @@ impl PdfExporter{
 pub fn export_pdf(objects:&[GpObject],frames:&[i32],w:f32,h:f32)->Vec<u8>{PdfExporter::new(w,h).export_scene(objects,frames)}
 #[cfg(test)] mod tests{use super::*;#[test] fn pdf_bytes(){assert!((mm_to_points(25.4)-72.0).abs()<1e-9);
  let pdf=export_pdf(&[GpObject{name:"GP".into(),layers:vec![Layer{name:"L".into(),strokes:vec![Stroke{points:vec![Vec2{x:0.0,y:0.0},Vec2{x:10.0,y:10.0}],width:1.0,opacity:1.0,..Default::default()}]}]}],&[1],612.0,792.0);
- let s=String::from_utf8_lossy(&pdf);assert!(s.starts_with("%PDF-1.4")&&s.contains("%%EOF")&&s.contains(" S\n"));}}
+ let s=String::from_utf8_lossy(&pdf);assert!(s.starts_with("%PDF-1.4")&&s.contains("%%EOF")&&s.contains("\nS\n") /* stroke operator on its own line */);}}

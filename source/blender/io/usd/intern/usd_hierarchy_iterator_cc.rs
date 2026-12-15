@@ -551,7 +551,9 @@ mod tests {
         ctx.children.push(child);
         assert!(iter.create_transform_writer(&mut ctx).is_none());
         assert_eq!(iter.warnings.len(), 1);
-        assert!(iter.prototype_paths["/Points"].is_empty());
+        // Upstream uses lookup_ptr: no entry is created for a rejected
+        // self-reference, or an accumulated entry is cleared.
+        assert!(iter.prototype_paths.get("/Points").map_or(true, |p| p.is_empty()));
     }
 
     #[test]

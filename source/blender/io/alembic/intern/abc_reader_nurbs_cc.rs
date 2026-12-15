@@ -136,7 +136,12 @@ impl AbcNurbsReader {
             return;
         }
         if obj.children.is_empty() {
-            self.schemas.push((obj.full_name.clone(), obj.schema_valid));
+            // Deviation from upstream getNurbsPatches, which emplaces a leaf
+            // NuPatch child twice (once in the parent loop, once in the
+            // recursive leaf case): keep each patch once.
+            if !self.schemas.iter().any(|(path, _)| path == &obj.full_name) {
+                self.schemas.push((obj.full_name.clone(), obj.schema_valid));
+            }
             return;
         }
         for child in &obj.children {

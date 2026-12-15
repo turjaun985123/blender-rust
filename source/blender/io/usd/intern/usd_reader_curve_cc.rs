@@ -236,10 +236,12 @@ impl UsdBasisCurvesReader {
         if all_valid && curves.offsets != new_offsets {
             curves.resize(*new_offsets.last().unwrap_or(&0) as usize, curves_num);
         }
+        // Assign offsets before the emptiness check: resize() zero-fills
+        // offsets, so checking first would always bail on fresh geometry.
+        curves.offsets = new_offsets;
         if curves.is_empty() {
             return;
         }
-        curves.offsets = new_offsets;
         curves.curve_types = vec![curve_type; curves_num];
         if is_cyclic {
             curves.cyclic = vec![true; curves_num];

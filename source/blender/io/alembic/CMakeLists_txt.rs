@@ -176,9 +176,9 @@ mod tests {
     fn lists_match_original_counts() {
         assert_eq!(INC.len(), 5);
         assert!(INC_SYS.is_empty());
-        assert_eq!(SRC.len(), 54);
+        assert_eq!(SRC.len(), 55); // 28 .cc + 27 headers, entry-identical to upstream CMakeLists.txt
         assert_eq!(translation_units().len(), 28);
-        assert_eq!(headers().len(), 26);
+        assert_eq!(headers().len(), 27);
         assert_eq!(LIB.len(), 15);
         assert_eq!(TEST_SRC.len(), 2);
         assert!(TEST_INC.is_empty());
@@ -188,7 +188,7 @@ mod tests {
     #[test]
     fn grouping_and_visibility() {
         assert_eq!(sources_under("intern/").len(), 25);
-        assert_eq!(sources_under("exporter/").len(), 28);
+        assert_eq!(sources_under("exporter/").len(), 29); // 15 .cc + 14 headers upstream
         assert!(SRC.contains(&"ABC_alembic.h"));
         assert_eq!(lib_visibility("bf_io_common"), Some(false));
         assert_eq!(lib_visibility("bf::dna"), Some(true));

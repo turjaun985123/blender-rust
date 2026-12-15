@@ -256,7 +256,12 @@ mod tests {
     #[test]
     fn keyframing_removes_constant() {
         let mut provider = Fake::default();
-        let mut helper = CameraFCurveCreationHelper::new("/Cam", CameraData::default());
+        // Upstream flow: read_object_data already read the first sample into
+        // the camera before the keyframing helper is created, so the first
+        // set_fcurves_sample compares equal for constant properties.
+        let mut camera = CameraData::default();
+        read_camera_sample(&provider, "/Cam", SampleSelector { time: 0.0 }, &mut camera);
+        let mut helper = CameraFCurveCreationHelper::new("/Cam", camera);
         helper.create_fcurves(&mut provider, 3);
         assert_eq!(provider.created, 11);
         helper.set_fcurves_sample(&mut provider, 0, 1.0, SampleSelector { time: 0.0 });

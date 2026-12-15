@@ -284,10 +284,12 @@ impl UsdNurbsReader {
                 data.counts.len(),
             );
         }
+        // Assign offsets before the emptiness check: resize() zero-fills
+        // offsets, so checking first would always bail on fresh geometry.
+        curves.offsets = offsets.blender_offsets.clone();
         if curves.is_empty() {
             return;
         }
-        curves.offsets = offsets.blender_offsets.clone();
         curves.curve_types = vec![CURVE_TYPE_NURBS; data.counts.len()];
 
         if data.points.is_empty() {

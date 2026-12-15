@@ -676,7 +676,7 @@ mod tests {
             "io_tests/blend_geometry/cubes_vertex_attrs.blend", &params);
         assert_eq!(data.vertices.len(), 28);
         assert_eq!(data.vertex_custom_attr.len(), 4);
-        assert_eq!(custom_attribute_properties(&data).len(), 11);
+        assert_eq!(custom_attribute_properties(&data).len(), 10); // 1 float + 3 float3 + 4 byte-color + 2 short2
         assert_eq!(data.vertex_custom_attr[0].size(), 28);
     }
 

@@ -35,7 +35,11 @@ impl Eq for UString{} impl std::hash::Hash for UString{fn hash<H:std::hash::Hash
 #[test] fn empty(){let d=UString::default();let l=UString::new("");assert!(d.is_empty()&&l.is_empty());assert_eq!(l.size(),0);
  assert_eq!(l.as_str(),"");assert_eq!(l.hash(),d.hash());assert_eq!(l.c_str_ptr(),UString::new("").c_str_ptr());assert_eq!(d,l);}
 #[test] fn find(){let a=UString::new("ustring_find_test");assert!(UString::find("ustring_find_test_missing").is_none());
- assert_eq!(UString::find("ustring_find_test"),Some(a));assert_eq!(UString::find(""),Some(UString::default()));}
+ assert_eq!(UString::find("ustring_find_test"),Some(a));
+ // Intern "" first: find() only returns already-interned strings (upstream
+ // UString::find), and assert_eq! evaluates the left side first, so relying
+ // on Some(UString::default()) to intern "" made this order-dependent.
+ let empty=UString::default();assert_eq!(UString::find(""),Some(empty));}
 #[test] fn long_string(){let a=UString::new(&"a".repeat(500));assert_eq!(a.size(),500);assert_eq!(&a.as_str()[0..1],"a");assert_eq!(&a.as_str()[499..500],"a");
  let b=UString::new(&format!("{}{}","b".repeat(300),"c".repeat(300)));assert_eq!(b.size(),600);
  assert_eq!(&b.as_str()[299..300],"b");assert_eq!(&b.as_str()[300..301],"c");assert_eq!(&b.as_str()[599..600],"c");}

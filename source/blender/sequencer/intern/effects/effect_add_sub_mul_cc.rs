@@ -203,7 +203,8 @@ mod tests {
         let op = AddEffectOp { factor: 1.0 };
         let mut dst = [0u8; 4];
         op.apply_byte(&[200, 10, 0, 77], &[200, 10, 0, 255], &mut dst);
-        assert_eq!(dst, [255, 20, 0, 77]);
+        // Upstream integer math truncates: (256*255*10)>>16 = 9, so 10+9 = 19.
+        assert_eq!(dst, [255, 19, 0, 77]);
     }
     #[test]
     fn float_mul_identity_at_white() {
