@@ -124,7 +124,7 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | doc (Wave 27) | 10 | 119 | 0 | 6,299 | doc, doc |
 
-| tools (Wave 27) | 14 | 44 | 38 | 122,939 | tools, TOO2, TOO3 |
+| tools (Wave 27) | 47 | 49 | 0 | 132,765 | tools, TOO2, TOO3, TOO4 |
 
 | release (Wave 27) | 1 | 8 | 0 | 3,935 | release |
 
@@ -138,4 +138,4 @@ Total code files: **11,782**. Wave 1 (blenlib) detail: `docs/WAVE1.md`.
 
 | source/blender/blenloader_core (Wave 27) | 7 | 0 | 0 | 1,613 | SRC_blenloader_core |
 
-Cumulative: 4202 written + 5121 written-partial + 2457 stub = 11,782.
+Cumulative: 4235 written + 5122 written-partial + 2423 stub = 11,782.

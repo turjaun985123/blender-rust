@@ -1,18 +1,48 @@
-//! Scaffold stub for upstream Blender file `tools/debug/gdb/gdb/__init__.py`.
+//! Stub `gdb` package for type checking: re-exports the gdb module plus printing/types submodules.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Converted from upstream Blender `tools/debug/gdb/gdb/__init__.py` (commit 7d892b4e).
+//! Execution (subprocesses, network, external tools) is recorded as
+//! action/command values or supplied by caller closures; the decision
+//! logic itself is implemented here.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tools/debug/gdb/gdb/__init__.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 7;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] (no declared symbols extracted)
+/// Submodules re-exported by the package init.
+pub const SUBMODULES: &[&str] = &["gdb", "printing", "types"];
+
+/// Symbols star-imported from `.gdb`.
+pub const STAR_EXPORTS: &[&str] = &[
+    "TypeCode",
+    "Objfile",
+    "Type",
+    "Field",
+    "Value",
+    "lookup_type",
+    "lookup_global_symbol",
+    "execute",
+    "parse_and_eval",
+    "set_convenience_variable",
+    "convenience_variable",
+    "MemoryError",
+    "Command",
+    "CommandCode",
+    "CompleteCode",
+];
+
+pub fn is_exported(name: &str) -> bool {
+    STAR_EXPORTS.contains(&name) || SUBMODULES.contains(&name)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn exports() {
+        assert!(is_exported("Value"));
+        assert!(is_exported("printing"));
+        assert!(!is_exported("nope"));
+    }
+}

@@ -1,20 +1,42 @@
-//! Scaffold stub for upstream Blender file `tools/debug/gdb/gdb/printing.py`.
+//! Stub `gdb.printing` module for type checking: the PrettyPrinter base class.
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Converted from upstream Blender `tools/debug/gdb/gdb/printing.py` (commit 7d892b4e).
+//! Execution (subprocesses, network, external tools) is recorded as
+//! action/command values or supplied by caller closures; the decision
+//! logic itself is implemented here.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tools/debug/gdb/gdb/printing.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 13;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] PrettyPrinter
-// - [ ] __init__
-// - [ ] __call__
+/// Base class stub: a named printer with optional subprinters,
+/// callable on a value. Registration semantics live in real GDB.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PrettyPrinter {
+    pub name: String,
+    pub subprinters: Vec<String>,
+}
+
+impl PrettyPrinter {
+    pub fn new(name: &str, subprinters: Option<Vec<String>>) -> Self {
+        Self { name: name.to_string(), subprinters: subprinters.unwrap_or_default() }
+    }
+
+    /// The stub call returns nothing; real printers return a printer
+    /// object or `None` for values they do not handle.
+    pub fn call(&self, _value_type_name: Option<&str>) -> Option<String> {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stub_printer() {
+        let printer = PrettyPrinter::new("blender-pretty-printers", None);
+        assert_eq!(printer.name, "blender-pretty-printers");
+        assert!(printer.call(Some("int")).is_none());
+    }
+}

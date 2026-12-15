@@ -1,20 +1,81 @@
-//! Scaffold stub for upstream Blender file `tools/git/git_sort_commits.py`.
+//! Sort commit identifiers read from stdin by commit date, oldest first (for cherry-pick collection).
 //!
-//! Upstream commit: 7d892b4e. Status: stub — 0% converted.
-//! This file mirrors the upstream folder layout 1:1. It contains no
-//! copied upstream code, only the original path, its line count, and
-//! a checklist of declared symbol names to convert.
+//! Converted from upstream Blender `tools/git/git_sort_commits.py` (commit 7d892b4e).
+//! Execution (subprocesses, network, external tools) is recorded as
+//! action/command values or supplied by caller closures; the decision
+//! logic itself is implemented here.
 
-/// Path of the original file in the upstream Blender repository.
 pub const ORIGINAL_PATH: &str = "tools/git/git_sort_commits.py";
-
-/// Line count of the original file at the scaffolded upstream commit.
 pub const ORIGINAL_LINES: u32 = 50;
+pub const STATUS: &str = "written";
 
-/// Conversion status of this file.
-pub const STATUS: &str = "stub";
 
-// TODO(convert): declared symbols in the original, to be implemented in Rust:
-// - [ ] main
-// - [ ] strip_sha1
-// - [ ] date
+/// Strip an `rB`/`rBA`-style Phabricator prefix: leading `r` followed
+/// by uppercase letters.
+pub fn strip_sha1(sha1: &str) -> &str {
+    let bytes = sha1.as_bytes();
+    if bytes.first() == Some(&b'r') {
+        let mut i = 1;
+        while i < bytes.len() && bytes[i].is_ascii_uppercase() {
+            i += 1;
+        }
+        if i > 1 {
+            return &sha1[i..];
+        }
+    }
+    sha1
+}
+
+/// A commit with its date key, as supplied by the caller's git lookup.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Commit {
+    pub sha1: String,
+    /// Sortable date representation (epoch seconds upstream).
+    pub date: i64,
+}
+
+/// Parse whitespace-separated identifiers from stdin text, stripping
+/// prefixes, and look up dates through the caller.
+pub fn collect_commits(input: &str, date_of: impl Fn(&str) -> i64) -> Vec<Commit> {
+    input
+        .split_whitespace()
+        .map(|token| {
+            let sha1 = strip_sha1(token).to_string();
+            let date = date_of(&sha1);
+            Commit { sha1, date }
+        })
+        .collect()
+}
+
+/// Sort oldest first (stable for equal dates) and return the SHA1s
+/// to print, one per line.
+pub fn sort_commits(commits: &mut [Commit]) -> Vec<String> {
+    commits.sort_by_key(|c| c.date);
+    commits.iter().map(|c| c.sha1.clone()).collect()
+}
+
+pub fn main_output(input: &str, date_of: impl Fn(&str) -> i64) -> String {
+    let mut commits = collect_commits(input, date_of);
+    let mut out = sort_commits(&mut commits).join("\n");
+    if !out.is_empty() {
+        out.push('\n');
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stripping_and_sorting() {
+        assert_eq!(strip_sha1("rBabc123"), "abc123");
+        assert_eq!(strip_sha1("rBAabc"), "abc");
+        assert_eq!(strip_sha1("abc123"), "abc123");
+        let dates = |sha: &str| match sha {
+            "aaa" => 30,
+            "bbb" => 10,
+            _ => 20,
+        };
+        assert_eq!(main_output("rBaaa bbb ccc\n", dates), "bbb\nccc\naaa\n");
+    }
+}
