@@ -520,10 +520,10 @@ pub fn bmo_slot_copy(src: &BmOpSlot, dst: &mut BmOpSlot) {
     if src.slot_type != dst.slot_type {
         return;
     }
+    let dst_mask = dst.elem_mask();
+    let src_mask = src.elem_mask();
     match (&src.data, &mut dst.data) {
         (BmOpSlotData::ElementBuf(buf), BmOpSlotData::ElementBuf(out)) => {
-            let dst_mask = dst.elem_mask();
-            let src_mask = src.elem_mask();
             if src_mask | dst_mask == dst_mask {
                 *out = buf.clone();
             } else {

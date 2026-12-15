@@ -405,20 +405,17 @@ impl Mesh {
                 values: AttrStorage::Array(vec![AttrValue::Bool(false); size]),
             });
         }
-        match &mut self.attribute_mut(name, domain).expect("ensured").values {
+        let attr = self.attribute_mut(name, domain).expect("ensured");
+        if let AttrStorage::Single(value) = &attr.values {
+            let fill = value.clone();
+            attr.values = AttrStorage::Array(vec![fill; size]);
+        }
+        match &mut attr.values {
             AttrStorage::Array(values) => {
                 values.resize(size, AttrValue::Bool(false));
                 values
             }
-            AttrStorage::Single(value) => {
-                let fill = value.clone();
-                self.attribute_mut(name, domain).expect("ensured").values =
-                    AttrStorage::Array(vec![fill; size]);
-                match &mut self.attribute_mut(name, domain).expect("ensured").values {
-                    AttrStorage::Array(values) => values,
-                    AttrStorage::Single(_) => unreachable!(),
-                }
-            }
+            AttrStorage::Single(_) => unreachable!(),
         }
     }
     pub fn legacy_layers(&self, domain: AttrDomain) -> &[LegacyLayer] {

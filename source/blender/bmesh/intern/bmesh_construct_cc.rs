@@ -481,7 +481,17 @@ pub fn bm_face_copy_shared(bm: &mut BMesh, f: FaceId, filter: &dyn Fn(&BMesh, Lo
 fn sort_edges_winding(bm: &BMesh, v1: VertId, v2: VertId, edges: &[EdgeId]) -> Option<Vec<VertId>> {
     // walk edge chain starting v1 -> v2
     let mut remaining: Vec<EdgeId> = edges.to_vec();
-    let start = remaining.iter().position(|&e| { let ed = bm.edge(e)?; (ed.v1 == v1 && ed.v2 == v2) || (ed.v1 == v2 && ed.v2 == v1) })?;
+    // Explicit loop so a missing edge bails with `None` via `?`
+    // (a `position` closure returning `bool` cannot use `?`).
+    let mut start = None;
+    for (i, &e) in remaining.iter().enumerate() {
+        let ed = bm.edge(e)?;
+        if (ed.v1 == v1 && ed.v2 == v2) || (ed.v1 == v2 && ed.v2 == v1) {
+            start = Some(i);
+            break;
+        }
+    }
+    let start = start?;
     remaining.remove(start);
     let mut cycle = vec![v1, v2];
     while !remaining.is_empty() {

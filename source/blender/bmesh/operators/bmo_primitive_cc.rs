@@ -311,8 +311,9 @@ fn icosahedron() -> (Vec<[f32; 3]>, Vec<[usize; 3]>) {
     }
     // Faces by nearest-neighbour triples at minimal edge distance.
     let d2 = |a: [f32; 3], b: [f32; 3]| (0..3).map(|k| (a[k] - b[k]).powi(2)).sum::<f32>();
+    let verts_ref = &verts;
     let min_d = (0..12)
-        .flat_map(|i| (i + 1..12).map(move |j| d2(verts[i], verts[j])))
+        .flat_map(|i| (i + 1..12).map(move |j| d2(verts_ref[i], verts_ref[j])))
         .fold(f32::MAX, f32::min);
     let mut faces = Vec::new();
     for i in 0..12 {
@@ -419,11 +420,12 @@ pub fn calc_uvs_sphere(mesh: &mut Mesh, faces: &[usize]) {
             })
             .collect();
         // Unwrap u across the seam relative to the first corner.
+        let u0 = uvs.first().map_or(0.0, |uv| uv[0]);
         for uv in uvs.iter_mut().skip(1) {
-            while uv[0] - uvs[0][0] > 0.5 {
+            while uv[0] - u0 > 0.5 {
                 uv[0] -= 1.0;
             }
-            while uv[0] - uvs[0][0] < -0.5 {
+            while uv[0] - u0 < -0.5 {
                 uv[0] += 1.0;
             }
         }

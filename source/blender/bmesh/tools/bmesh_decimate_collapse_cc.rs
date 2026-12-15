@@ -858,7 +858,7 @@ impl Mesh {
         &mut self,
         e: usize,
         quadrics: &mut [Quadric],
-        vweights: Option<&mut [f32]>,
+        mut vweights: Option<&mut [f32]>,
         vweight_factor: f32,
         heap: &mut CostHeap,
         symmetry_map: Option<&mut [i32]>,

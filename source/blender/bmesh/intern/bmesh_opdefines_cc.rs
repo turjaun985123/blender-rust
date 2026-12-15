@@ -40,12 +40,18 @@ pub enum BmOpSlotType {
     ElementBuf = 9,
     Mapping = 10,
 }
+/// Upstream `eBMOpSlotSubType_Map` / `eBMOpSlotSubType_Int` values
+/// (`bmesh_operator_api.hh`); `i32` matches `BmOpSlotSubType::Elem`'s payload
+/// and the `#[repr(i32)]` subtype enums below, whose discriminants use them.
+pub const BMO_OP_SLOT_SUBTYPE_MAP_ELEM: i32 = 65;
+pub const BMO_OP_SLOT_SUBTYPE_MAP_FLT: i32 = 66;
+pub const BMO_OP_SLOT_SUBTYPE_INT_ENUM: i32 = 200;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
 pub enum BmOpSlotSubTypeMap {
     Empty = 64,
-    Elem = 65,
-    Flt = 66,
+    Elem = BMO_OP_SLOT_SUBTYPE_MAP_ELEM,
+    Flt = BMO_OP_SLOT_SUBTYPE_MAP_FLT,
     Int = 67,
     Bool = 68,
     Internal = 69,
@@ -62,7 +68,7 @@ pub enum BmOpSlotSubTypePtr {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(i32)]
 pub enum BmOpSlotSubTypeInt {
-    Enum = 200,
+    Enum = BMO_OP_SLOT_SUBTYPE_INT_ENUM,
     Flag = 201,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -310,7 +316,7 @@ pub const BMO_BISECT_EDGES_DEF: BmOpDefine = BmOpDefine {
     slot_types_in: &[
         BmoSlotType { name: "edges", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::EDGE), enum_flags: &[] },
         BmoSlotType { name: "cuts", slot_type: BmOpSlotType::Int, subtype: BmOpSlotSubType::None, enum_flags: &[] },
-        BmoSlotType { name: "edge_percents", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_FLT)), enum_flags: &[] },
+        BmoSlotType { name: "edge_percents", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Flt), enum_flags: &[] },
     ],
     slot_types_out: &[
         BmoSlotType { name: "geom_split.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::VERT | elem_subtype::EDGE | elem_subtype::FACE), enum_flags: &[] },
@@ -779,11 +785,11 @@ pub const BMO_DUPLICATE_DEF: BmOpDefine = BmOpDefine {
     slot_types_out: &[
         BmoSlotType { name: "geom_orig.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::VERT | elem_subtype::EDGE | elem_subtype::FACE), enum_flags: &[] },
         BmoSlotType { name: "geom.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::VERT | elem_subtype::EDGE | elem_subtype::FACE), enum_flags: &[] },
-        BmoSlotType { name: "vert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "edge_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "face_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "boundary_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "isovert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
+        BmoSlotType { name: "vert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "edge_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "face_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "boundary_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "isovert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
     ],
     init: None,
     exec: "bmo_duplicate_exec",
@@ -953,7 +959,7 @@ pub const BMO_FIND_DOUBLES_DEF: BmOpDefine = BmOpDefine {
         BmoSlotType { name: "dist", slot_type: BmOpSlotType::Flt, subtype: BmOpSlotSubType::None, enum_flags: &[] },
     ],
     slot_types_out: &[
-        BmoSlotType { name: "targetmap.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
+        BmoSlotType { name: "targetmap.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
     ],
     init: None,
     exec: "bmo_find_doubles_exec",
@@ -1072,7 +1078,7 @@ pub const BMO_MIRROR_DEF: BmOpDefine = BmOpDefine {
         BmoSlotType { name: "geom", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::VERT | elem_subtype::EDGE | elem_subtype::FACE), enum_flags: &[] },
         BmoSlotType { name: "matrix", slot_type: BmOpSlotType::Mat, subtype: BmOpSlotSubType::None, enum_flags: &[] },
         BmoSlotType { name: "merge_dist", slot_type: BmOpSlotType::Flt, subtype: BmOpSlotSubType::None, enum_flags: &[] },
-        BmoSlotType { name: "axis", slot_type: BmOpSlotType::Int, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_INT_ENUM)), enum_flags: flagsets::BMO_ENUM_AXIS_XYZ },
+        BmoSlotType { name: "axis", slot_type: BmOpSlotType::Int, subtype: BmOpSlotSubType::Int(BmOpSlotSubTypeInt::Enum), enum_flags: flagsets::BMO_ENUM_AXIS_XYZ },
         BmoSlotType { name: "mirror_u", slot_type: BmOpSlotType::Bool, subtype: BmOpSlotSubType::None, enum_flags: &[] },
         BmoSlotType { name: "mirror_v", slot_type: BmOpSlotType::Bool, subtype: BmOpSlotSubType::None, enum_flags: &[] },
         BmoSlotType { name: "mirror_udim", slot_type: BmOpSlotType::Bool, subtype: BmOpSlotSubType::None, enum_flags: &[] },
@@ -1408,8 +1414,8 @@ pub const BMO_SPLIT_DEF: BmOpDefine = BmOpDefine {
     ],
     slot_types_out: &[
         BmoSlotType { name: "geom.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::VERT | elem_subtype::EDGE | elem_subtype::FACE), enum_flags: &[] },
-        BmoSlotType { name: "boundary_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "isovert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
+        BmoSlotType { name: "boundary_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "isovert_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
     ],
     init: None,
     exec: "bmo_split_exec",
@@ -1605,8 +1611,8 @@ pub const BMO_TRIANGULATE_DEF: BmOpDefine = BmOpDefine {
     slot_types_out: &[
         BmoSlotType { name: "edges.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::EDGE), enum_flags: &[] },
         BmoSlotType { name: "faces.out", slot_type: BmOpSlotType::ElementBuf, subtype: BmOpSlotSubType::Elem(elem_subtype::FACE), enum_flags: &[] },
-        BmoSlotType { name: "face_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
-        BmoSlotType { name: "face_map_double.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
+        BmoSlotType { name: "face_map.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
+        BmoSlotType { name: "face_map_double.out", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
     ],
     init: None,
     exec: "bmo_triangulate_exec",
@@ -1629,7 +1635,7 @@ pub const BMO_UNSUBDIVIDE_DEF: BmOpDefine = BmOpDefine {
 pub const BMO_WELD_VERTS_DEF: BmOpDefine = BmOpDefine {
     opname: "weld_verts",
     slot_types_in: &[
-        BmoSlotType { name: "targetmap", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Elem(eBMOpSlotSubType_Elem(BMO_OP_SLOT_SUBTYPE_MAP_ELEM)), enum_flags: &[] },
+        BmoSlotType { name: "targetmap", slot_type: BmOpSlotType::Mapping, subtype: BmOpSlotSubType::Map(BmOpSlotSubTypeMap::Elem), enum_flags: &[] },
         BmoSlotType { name: "use_centroid", slot_type: BmOpSlotType::Bool, subtype: BmOpSlotSubType::None, enum_flags: &[] },
         BmoSlotType { name: "average_vert_data", slot_type: BmOpSlotType::Bool, subtype: BmOpSlotSubType::None, enum_flags: &[] },
     ],

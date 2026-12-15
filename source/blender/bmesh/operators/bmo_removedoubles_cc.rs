@@ -433,28 +433,35 @@ pub fn find_doubles_by_distance_connected(
         }
         out
     };
-    map.retain(|&src, &target| {
-        // BFS from src through verts that are duplicates of the same target.
-        let mut stack = vec![src];
-        let mut seen = vec![src];
-        while let Some(cur) = stack.pop() {
-            if cur == target {
-                return true;
-            }
-            for &(a, b) in &edges {
-                let next = if a == cur { Some(b) } else if b == cur { Some(a) } else { None };
-                if let Some(n) = next {
-                    if !seen.contains(&n)
-                        && (n == target || map.get(&n) == Some(&target))
-                    {
-                        seen.push(n);
-                        stack.push(n);
+    // Decide connectivity against the unfiltered map first (`retain`
+    // would borrow `map` mutably while the BFS reads it).
+    let connected: std::collections::HashSet<usize> = map
+        .iter()
+        .filter(|&(&src, &target)| {
+            // BFS from src through verts that are duplicates of the same target.
+            let mut stack = vec![src];
+            let mut seen = vec![src];
+            while let Some(cur) = stack.pop() {
+                if cur == target {
+                    return true;
+                }
+                for &(a, b) in &edges {
+                    let next = if a == cur { Some(b) } else if b == cur { Some(a) } else { None };
+                    if let Some(n) = next {
+                        if !seen.contains(&n)
+                            && (n == target || map.get(&n) == Some(&target))
+                        {
+                            seen.push(n);
+                            stack.push(n);
+                        }
                     }
                 }
             }
-        }
-        false
-    });
+            false
+        })
+        .map(|(&src, _)| src)
+        .collect();
+    map.retain(|src, _| connected.contains(src));
     map
 }
 

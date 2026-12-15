@@ -346,10 +346,12 @@ pub fn smooth_laplacian_vert(
             sys.zerola[e.1] = true;
         }
     }
+    // Materialise solved positions before writing back: `solved_pos`
+    // borrows `mesh` immutably, the write-back borrows it mutably.
+    let solved: Vec<[f32; 3]> = unknowns.iter().map(|&v| solved_pos(v)).collect();
     let volume_ini = if params.preserve_volume { mesh.calc_volume() } else { 0.0 };
-    for &v in &unknowns {
+    for (&v, &pos) in unknowns.iter().zip(&solved) {
         if !sys.zerola[v] {
-            let pos = solved_pos(v);
             for k in 0..3 {
                 if params.use_axis[k] {
                     mesh.verts[v][k] = pos[k];

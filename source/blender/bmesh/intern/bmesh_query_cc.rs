@@ -930,18 +930,20 @@ impl Mesh {
         if radial.len() > 1 {
             let base = radial[0];
             let base_pair = [base, self.loops[base].next];
-            let suffix = |mesh: &Mesh, l: LoopId| -> &[u8] {
+            // Inner fn (not a closure) so the returned slice's lifetime
+            // is tied to `mesh`.
+            fn suffix<'a>(mesh: &'a Mesh, l: LoopId, offset: i32) -> &'a [u8] {
                 let data = &mesh.loops[l].data;
                 if (offset as usize) < data.len() { &data[offset as usize..] } else { &[] }
-            };
+            }
             for &l in &radial[1..] {
                 let pair = if self.loops[l].v == self.loops[base_pair[0]].v {
                     [l, self.loops[l].next]
                 } else {
                     [self.loops[l].next, l]
                 };
-                if suffix(self, base_pair[0]) != suffix(self, pair[0])
-                    || suffix(self, base_pair[1]) != suffix(self, pair[1])
+                if suffix(self, base_pair[0], offset) != suffix(self, pair[0], offset)
+                    || suffix(self, base_pair[1], offset) != suffix(self, pair[1], offset)
                 {
                     return false;
                 }

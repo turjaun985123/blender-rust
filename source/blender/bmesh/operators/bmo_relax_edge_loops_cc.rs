@@ -367,7 +367,7 @@ fn execute_relax_phase(
     };
     for (pi, &v_index) in phase.point_indices.iter().enumerate() {
         let t = point_distances[pi];
-        let sampled = if interpolation == INTERP_LINEAR {
+        let sampled: [f32; 3] = if interpolation == INTERP_LINEAR {
             let (seg, fac) = sample(t);
             let (a, b) = (knot_positions[seg], knot_positions[seg + 1]);
             std::array::from_fn(|k| a[k] + (b[k] - a[k]) * fac)

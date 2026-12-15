@@ -478,16 +478,6 @@ pub fn bm_mesh_bisect_plane(mesh: &mut Mesh, params: &BisectParams) -> BisectRes
             }
         }
     }
-    let dir_of = |mesh: &Mesh, v: usize| -> i32 {
-        // New split verts are on the plane; anything not precomputed
-        // (untagged verts of a tagged face) is tested on demand.
-        if let Some(&d) = dir.get(&v) {
-            d
-        } else {
-            plane_point_test_v3(plane, mesh.verts[v].co, params.eps).0
-        }
-    };
-
     let mut center: HashSet<usize> = HashSet::new();
     let mut face_stack: Vec<usize> = Vec::new();
     let mut in_stack: HashSet<usize> = HashSet::new();
@@ -558,6 +548,17 @@ pub fn bm_mesh_bisect_plane(mesh: &mut Mesh, params: &BisectParams) -> BisectRes
         }
     }
 
+    // Defined after the cut loop: the loop inserts new center verts
+    // into `dir`, which this closure borrows immutably.
+    let dir_of = |mesh: &Mesh, v: usize| -> i32 {
+        // New split verts are on the plane; anything not precomputed
+        // (untagged verts of a tagged face) is tested on demand.
+        if let Some(&d) = dir.get(&v) {
+            d
+        } else {
+            plane_point_test_v3(plane, mesh.verts[v].co, params.eps).0
+        }
+    };
     while let Some(fi) = face_stack.pop() {
         bm_face_bisect_verts(mesh, fi, &center, &dir_of, params, &mut result);
     }

@@ -86,7 +86,7 @@ pub fn orientation(mesh: &Mesh, chain: &[VertId])
     for v in chain { center = add(center, mesh.coords[v.0]); }
     center = scale(center, 1.0 / chain.len() as f32);
     let mut normal = [0.0f32;3];
-    let mut prev = mesh.coords[*chain.last().unwrap()];
+    let mut prev = mesh.coords[chain.last().unwrap().0];
     for v in chain {
         let cur = mesh.coords[v.0];
         // Newell cross term.
@@ -262,7 +262,7 @@ pub fn circularize_exec(mesh: &mut Mesh, chains: &mut [VertChain],
         let (mut mirrored, mut mirror_axis) = (false, usize::MAX);
         if !chain.is_closed {
             let (s, e) = (mesh.coords[chain.verts[0].0],
-                          mesh.coords[*chain.verts.last().unwrap()]);
+                          mesh.coords[chain.verts.last().unwrap().0]);
             for i in 0..3 {
                 if params.mirror[i] && s[i].abs() < MIRROR_LIMIT && e[i].abs() < MIRROR_LIMIT {
                     mirrored = true; mirror_axis = i;

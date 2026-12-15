@@ -89,8 +89,8 @@ fn bridge_pair(mesh: &mut Mesh, a_in: &EdgeLoop, b_in: &EdgeLoop,
     // Align winding: open loops by end-to-end direction projected off
     // `dir`; closed loops by normal vs `dir` (flip b on disagreement).
     if !closed {
-        let da = sub(mesh.coords[a.verts[0].0], mesh.coords[*a.verts.last().unwrap()]);
-        let db = sub(mesh.coords[b.verts[0].0], mesh.coords[*b.verts.last().unwrap()]);
+        let da = sub(mesh.coords[a.verts[0].0], mesh.coords[a.verts.last().unwrap().0]);
+        let db = sub(mesh.coords[b.verts[0].0], mesh.coords[b.verts.last().unwrap().0]);
         let pa = cross(cross(da, dir), dir);
         let pb = cross(cross(db, dir), dir);
         let (ta, tb) = if len(pa) > 0.0 && len(pb) > 0.0 { (pa, pb) } else { (da, db) };

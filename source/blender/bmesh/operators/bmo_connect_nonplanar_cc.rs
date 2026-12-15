@@ -41,7 +41,7 @@ impl Mesh {
     pub fn subset_planar_error(&self, subset: &[VertId], normal: [f32;3]) -> f32 {
         // Dominant-axis frame: z row is the normal itself, which is what
         // the upstream axis matrix reduces to for the z component.
-        let mut prev = dot(normal, self.coords[*subset.last().unwrap()]);
+        let mut prev = dot(normal, self.coords[subset.last().unwrap().0]);
         let mut err = 0.0;
         for &v in subset {
             let z = dot(normal, self.coords[v.0]);
